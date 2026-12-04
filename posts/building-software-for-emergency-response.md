@@ -1,6 +1,12 @@
 ---
 title: Building software for emergency response
 subtitle: How my software career started
+summary: >
+  A personal account of how my software development career began in 2014,
+  building a Windows application for emergency response and radio communication.
+  The article reflects on hardware integration, close collaboration with
+  the product owner, rapid feedback loops and the rewarding experience
+  of developing software that helps save lives.
 published: 2022-10-06
 tags: [Work experience]
 ---

@@ -1,5 +1,11 @@
 ---
 title: My Programming Timeline
+summary: >
+  A personal timeline of my journey as a programmer and software developer,
+  from my childhood fascination with computers to professional software
+  development, personal projects, programming language design and
+  AI-assisted development. A look at the experiences, technologies and
+  projects that have shaped my skills and interests over the years.
 published: 2023-01-20
 tags: [Personal]
 ---

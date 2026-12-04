@@ -1,6 +1,12 @@
 ---
 title: Generics in Java vs .NET
 subtitle: A .NET developer's perspective
+summary: >
+  An in-depth comparison of generics in Java and .NET from a C# developer's
+  perspective. The article explores syntax, type constraints, type erasure,
+  reified generics and reflection, using practical code examples to demonstrate
+  how differences in runtime design affect type safety, expressiveness
+  and framework development.
 published: 2023-11-11
 tags: [C#, .NET, Java, Generics, Programming languages]
 ---

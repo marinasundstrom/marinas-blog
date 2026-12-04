@@ -1,5 +1,11 @@
 ---
 title: Scaling a Monolith - without Microservices
+summary: >
+  An exploration of how monolithic applications can be scaled horizontally
+  without adopting a microservices architecture. The article discusses
+  bounded contexts, modular design, asynchronous messaging and database
+  boundaries as ways to achieve scalability, fault tolerance and
+  maintainability within a single codebase.
 published: 2021-09-06
 tags: [Software engineering, Distributed applications]
 ---

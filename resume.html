@@ -2,7 +2,7 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
 
-  <title>Marina Sundström</title>
+  <!-- %%-PRERENDERING-DEFAULT-TITLE-%% Marina%20Sundstr%C3%B6m -->
 
   <meta name="description" content="Personal blog of Marina Sundström."/>
   <meta name="keywords" content="Blog, Personal, Software Development"/>
@@ -57,15 +57,22 @@
 
 <body class="bg-body-tertiary">
   <div id="app" class="h-100">
+<!-- %%-PRERENDERING-LOADER-BEGIN-%% -->
+    <div b-prerendering-loader style="position: fixed; inset: 0; z-index: 1; background: var(--bp-loader-background, Canvas);">
+<!-- %%-PRERENDERING-LOADER-END-%% -->
+
     <svg class="loading-progress">
       <circle r="40%" cx="50%" cy="50%"></circle>
       <circle r="40%" cx="50%" cy="50%"></circle>
     </svg>
     <div class="loading-progress-text"></div>
   
+<!-- %%-PRERENDERING-LOADER-BEGIN-%% -->
+</div>
+<div b-prerendering-container inert style="position: fixed; inset: 0; overflow: auto;">
+<!-- %%-PRERENDERING-LOADER-END-%% -->
 <!-- %%-PRERENDERING-BEGIN-%% -->
-<div style="opacity: 0; position: fixed; z-index: -1; top: 0; left: 0; bottom: 0; right: 0;">
-    <div class="app-container bg-body" b-1vlcskuc8v><header class="navbar navbar-expand-lg fixed-top navbar-dark bg-brand shadow-sm" b-kujckncdpz><nav class=" container px-4 px-md-3 flex-wrap flex-md-nowrap" aria-label="Main navigation" b-kujckncdpz><a href="" class="navbar-brand mr-auto mr-lg-0"><img src="/images/profile.jpeg" alt="Profile Image" class="rounded-circle profile" style="margin-right: 10px; height: 32px; font-weight: 700" b-kujckncdpz>
+<div class="app-container bg-body" b-1vlcskuc8v><header class="navbar navbar-expand-lg fixed-top navbar-dark bg-brand shadow-sm" b-kujckncdpz><nav class=" container px-4 px-md-3 flex-wrap flex-md-nowrap" aria-label="Main navigation" b-kujckncdpz><a href="" class="navbar-brand mr-auto mr-lg-0"><img src="/images/profile.jpeg" alt="Profile Image" class="rounded-circle profile" style="margin-right: 10px; height: 32px; font-weight: 700" b-kujckncdpz>
             Marina Sundström
         </a>
         <button class="navbar-toggler p-0 border-0" type="button" id="navbarSideCollapse" aria-label="Toggle navigation" b-kujckncdpz><span class="navbar-toggler-icon" b-kujckncdpz></span></button>
@@ -122,7 +129,7 @@
 </section><div style="font-family: unset; font-family: var(--font1) !important;" b-duje4fbsg8><section style="max-width: 920px" b-duje4fbsg8><div class="card bg-body-tertiary shadow-sm" b-duje4fbsg8><div class="card-body m-md-4" b-duje4fbsg8><div class="d-flex pb-4" b-duje4fbsg8><div class="flex-grow-1" b-duje4fbsg8><h2 id="experience" class="pt-0 mt-0" b-duje4fbsg8>Experience</h2></div>
             <div b-duje4fbsg8><a class="btn btn-sm btn-outline-secondary" href="/pages/resume.json" target="_blank" b-duje4fbsg8><i class="oi oi-data-transfer-download" b-duje4fbsg8></i><span b-duje4fbsg8> JSON</span></a></div></div>
 
-        <div class="mb-4" b-duje4fbsg8><div class="form-check" b-duje4fbsg8><input type="checkbox" name="IncludeAssignments" class="form-check-input" value="True" />
+        <div class="mb-4" b-duje4fbsg8><div class="form-check" b-duje4fbsg8><input type="checkbox" id="IncludeAssignments" name="IncludeAssignments" class="form-check-input" value="True" />
                 <label class="form-check-label" for="flexCheckIndeterminate" b-duje4fbsg8>
                     Show assignments as consultant
                 </label></div></div><div class="mt-4 mb-5" b-duje4fbsg8><div style="page-break-inside: avoid;" b-gzzl0v4m7v><div class="d-flex" b-gzzl0v4m7v><div class="col-logo" b-gzzl0v4m7v><a class="ms-md-3 me-md-4" href="https://www.itm8.se/" target="_blank" b-4svz09hi87><img src="/assets/logos/itm8.jpg" alt="Itm8 logo" class="mt-3" b-4svz09hi87 /></a></div>
@@ -223,8 +230,10 @@
                 by GitHub Pages</p></div></div></footer></div>
         <blazor-focus-on-navigate selector="h1"></blazor-focus-on-navigate>
 
-</div>
 <!-- %%-PRERENDERING-END-%% -->
+<!-- %%-PRERENDERING-LOADER-BEGIN-%% -->
+</div>
+<!-- %%-PRERENDERING-LOADER-END-%% -->
 </div>
 
   <div id="blazor-error-ui">

@@ -1,5 +1,11 @@
 ---
 title: Building distributed apps in .NET with MassTransit
+summary: >
+  A practical guide to building distributed applications in .NET using
+  MassTransit and RabbitMQ. The article introduces asynchronous messaging,
+  message producers and consumers, request-response communication,
+  error handling, sagas and the transactional outbox pattern, alongside
+  examples of testing, scaling and distributed tracing with OpenTelemetry.
 published: 2023-11-10
 tags: [C#, .NET, Distributed apps, Microservices, MassTransit, RabbitMQ]
 ---

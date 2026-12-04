@@ -2,7 +2,7 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
 
-  <title>Marina Sundström</title>
+  <!-- %%-PRERENDERING-DEFAULT-TITLE-%% Marina%20Sundstr%C3%B6m -->
 
   <meta name="description" content="Personal blog of Marina Sundström."/>
   <meta name="keywords" content="Blog, Personal, Software Development"/>
@@ -57,15 +57,22 @@
 
 <body class="bg-body-tertiary">
   <div id="app" class="h-100">
+<!-- %%-PRERENDERING-LOADER-BEGIN-%% -->
+    <div b-prerendering-loader style="position: fixed; inset: 0; z-index: 1; background: var(--bp-loader-background, Canvas);">
+<!-- %%-PRERENDERING-LOADER-END-%% -->
+
     <svg class="loading-progress">
       <circle r="40%" cx="50%" cy="50%"></circle>
       <circle r="40%" cx="50%" cy="50%"></circle>
     </svg>
     <div class="loading-progress-text"></div>
   
+<!-- %%-PRERENDERING-LOADER-BEGIN-%% -->
+</div>
+<div b-prerendering-container inert style="position: fixed; inset: 0; overflow: auto;">
+<!-- %%-PRERENDERING-LOADER-END-%% -->
 <!-- %%-PRERENDERING-BEGIN-%% -->
-<div style="opacity: 0; position: fixed; z-index: -1; top: 0; left: 0; bottom: 0; right: 0;">
-    <header class="navbar navbar-expand-lg fixed-top navbar-dark bg-brand shadow-sm" b-kujckncdpz><nav class=" container px-4 px-md-3 flex-wrap flex-md-nowrap" aria-label="Main navigation" b-kujckncdpz><a href="" class="navbar-brand mr-auto mr-lg-0 active" aria-current="page"><img src="/images/profile.jpeg" alt="Profile Image" class="rounded-circle profile" style="margin-right: 10px; height: 32px; font-weight: 700" b-kujckncdpz>
+<header class="navbar navbar-expand-lg fixed-top navbar-dark bg-brand shadow-sm" b-kujckncdpz><nav class=" container px-4 px-md-3 flex-wrap flex-md-nowrap" aria-label="Main navigation" b-kujckncdpz><a href="" class="navbar-brand mr-auto mr-lg-0 active" aria-current="page"><img src="/images/profile.jpeg" alt="Profile Image" class="rounded-circle profile" style="margin-right: 10px; height: 32px; font-weight: 700" b-kujckncdpz>
             Marina Sundström
         </a>
         <button class="navbar-toggler p-0 border-0" type="button" id="navbarSideCollapse" aria-label="Toggle navigation" b-kujckncdpz><span class="navbar-toggler-icon" b-kujckncdpz></span></button>
@@ -163,8 +170,10 @@
                 by GitHub Pages</p></div></div></footer>
         <blazor-focus-on-navigate selector="h1"></blazor-focus-on-navigate>
 
-</div>
 <!-- %%-PRERENDERING-END-%% -->
+<!-- %%-PRERENDERING-LOADER-BEGIN-%% -->
+</div>
+<!-- %%-PRERENDERING-LOADER-END-%% -->
 </div>
 
   <div id="blazor-error-ui">

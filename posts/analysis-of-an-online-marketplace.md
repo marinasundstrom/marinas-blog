@@ -1,6 +1,12 @@
 ---
 title: Analysis of an online marketplace
 subtitle: How the lack of consumer merchant awareness bites back
+summary: >
+  A consumer-focused analysis of the CDON Marketplace as it operated
+  in 2022, exploring the challenges of transitioning from retailer
+  to marketplace. The article examines merchant visibility, brand
+  recognition and consumer trust, proposing improvements to clarify
+  merchant responsibilities and enhance the shopping experience.
 published: 2023-01-18
 tags: [Business analysis]
 ---

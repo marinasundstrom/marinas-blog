@@ -2,51 +2,7 @@
     "Fields": {
         "Software development": {
             "Level": 4,
-            "Comment": "Started programming back in 2007. Been working professionally since 2014.",
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/Software_development"
-            }
-        }
-    },
-    "Competence areas": {
-        "Frontend development": {
-            "Level": 4,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/Frontend_and_backend"
-            }
-        },
-        "Backend development": {
-            "Level": 3,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/Frontend_and_backend"
-            }
-        },
-        "Software design": {
-            "Level": 4,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/Software_design"
-            }
-        },
-        "User experience (UX)": {
-            "Level": 3,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/User_experience"
-            }
-        },
-        "Mobile development": {
-            "Level": 3
-        },
-        "Internet of things (IoT)": {
-            "Level": 3,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/Internet_of_things"
-            }
+            "Comment": "Programming since 2007; professional software development since 2014, across product development, consultancy and independent projects."
         }
     },
     "Programming languages": {
@@ -55,103 +11,402 @@
             "Link": {
                 "Title": "Wikipedia",
                 "Href": "https://en.wikipedia.org/wiki/C_Sharp_(programming_language)"
-            }
+            },
+            "Comment": "My primary language for professional software development, business applications, distributed systems and compiler tooling."
+        },
+        "Java": {
+            "Level": 3,
+            "Comment": "Used professionally at Telavox for telecommunications backend development and independently in MyServiceBus."
         },
         "JavaScript": {
-            "Level": 4,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/JavaScript"
-            }
+            "Level": 3,
+            "Comment": "Used for browser interfaces, embedded-device applications and earlier mobile and web projects."
         },
         "TypeScript": {
+            "Level": 3,
+            "Comment": "Used in product-facing web applications at Axis and in independent projects such as YourBrand and CloudShell."
+        },
+        "SQL": {
             "Level": 4,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/TypeScript"
-            }
+            "Comment": "Used throughout my career for relational data modelling, queries, integrations and business application development."
         },
         "PHP": {
-            "Level": 3,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/PHP"
-            }
+            "Level": 2,
+            "Comment": "Earlier professional experience developing web applications and operational systems at Teleservice."
         },
         "C++": {
             "Level": 2,
-            "Link":  {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/C%2B%2B"
-            }
+            "Comment": "Experience working within a mixed native and managed medical-device software environment at CellaVision."
         }
     },
-    "Platforms": {
+    "Platforms and frameworks": {
         ".NET": {
             "Level": 5,
             "Link": {
                 "Title": "Website",
                 "Href": "https://dot.net/"
-            }
+            },
+            "Comment": "My primary development platform, spanning desktop, web, distributed applications and language tooling."
         },
-        "Web": {
+        ".NET Framework": {
             "Level": 4,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/World_Wide_Web"
-            }
+            "Comment": "Extensive earlier experience building and maintaining Windows applications and enterprise systems."
         },
-        "NodeJS": {
-            "Level": 3,
-            "Link": {
-                "Title": "Website",
-                "Href": "https://nodejs.org/"
-            }
-        }
-    },
-    "Frameworks": {
         "ASP.NET Core": {
             "Level": 4,
             "Link": {
                 "Title": "Wikipedia",
                 "Href": "https://en.wikipedia.org/wiki/ASP.NET_Core"
-            }
+            },
+            "Comment": "Used professionally and independently for backend services, APIs and web applications."
+        },
+        "ASP.NET Web API": {
+            "Level": 4,
+            "Comment": "Experience building HTTP integrations and backend endpoints, including enterprise search at Skanska."
+        },
+        "ASP.NET MVC": {
+            "Level": 3,
+            "Comment": "Earlier experience building server-rendered web applications and business systems."
         },
         "Blazor": {
             "Level": 4,
             "Link": {
                 "Title": "Website",
                 "Href": "https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor"
-            }
-        },
-        "React": {
-            "Level": 3,
-            "Link": {
-                "Title": "Website",
-                "Href": "https://reactjs.org/"
-            }
+            },
+            "Comment": "Used since its early development in personal projects and professionally for commerce and insurance applications."
         },
         "WPF": {
-            "Level": 3,
+            "Level": 4,
             "Link": {
                 "Title": "Wikipedia",
                 "Href": "https://en.wikipedia.org/wiki/Windows_Presentation_Foundation"
-            }
+            },
+            "Comment": "Extensive desktop application experience, including emergency response, camera management and insurance systems."
         },
-        "Xamarin": {
+        "XAML": {
+            "Level": 4,
+            "Comment": "Used to build desktop and mobile interfaces, particularly with WPF and Xamarin.Forms."
+        },
+        "React": {
             "Level": 2,
             "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/Xamarin"
-            }
+                "Title": "Website",
+                "Href": "https://react.dev/"
+            },
+            "Comment": "Professional experience with web interfaces at Axis and Tetra Pak."
+        },
+        "Angular": {
+            "Level": 2,
+            "Comment": "Experience working in an Angular and ASP.NET Core environment during the HSB modernization programme."
+        },
+        "Node.js": {
+            "Level": 2,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://nodejs.org/"
+            },
+            "Comment": "Earlier experience with JavaScript-based services and operational applications at Teleservice."
+        },
+        "Razor Pages": {
+            "Level": 3,
+            "Comment": "Used in ASP.NET Core web development, including the product-page experience at CDON."
+        },
+        "Xamarin.Forms": {
+            "Level": 3,
+            "Comment": "Built cross-platform mobile applications in independent projects including Commuter and Access Control."
+        },
+        "WCF": {
+            "Level": 2,
+            "Comment": "Experience working with established service integrations in medical-device software."
+        },
+        "ASP.NET Web Forms": {
+            "Level": 3,
+            "Comment": "Experience maintaining older ASP.NET business applications, including airline booking software."
         }
     },
-    "Technologies": {
-        "HTTP API": {
-            "Level": 4
+    "System integration and messaging": {
+        "System Integration": {
+            "Level": 4,
+            "Comment": "Connected business applications, external APIs, hardware and legacy systems across several professional domains."
         },
-        "Asynchronous messaging": {
-            "Level": 2
+        "API Design": {
+            "Level": 4,
+            "Comment": "Designed and implemented service interfaces in professional applications and independent developer tooling."
+        },
+        "REST APIs": {
+            "Level": 4,
+            "Comment": "Extensive experience implementing and consuming HTTP APIs across backend services and user-facing applications."
+        },
+        "Authentication": {
+            "Level": 3,
+            "Comment": "Implemented authentication flows in business applications and explored identity management in independent projects."
+        },
+        "BankID": {
+            "Level": 3,
+            "Comment": "Implemented BankID authentication in insurance and commerce applications."
+        },
+        "Serial Communication": {
+            "Level": 3,
+            "Comment": "Used serial communication in hardware-facing Windows applications and independent tooling."
+        },
+        "Hardware Integration": {
+            "Level": 3,
+            "Comment": "Built software interacting with automation equipment, radio communication systems and IoT devices."
+        },
+        "RabbitMQ": {
+            "Level": 3,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.rabbitmq.com/"
+            },
+            "Comment": "Explored messaging at Telavox and used RabbitMQ extensively in independent distributed application projects."
+        },
+        "MassTransit": {
+            "Level": 3,
+            "Comment": "Used in independent distributed systems such as YourBrand, exploring messaging and coordination patterns."
+        },
+        "Azure Service Bus": {
+            "Level": 2,
+            "Comment": "Experience with Azure messaging in integration work and independent distributed application projects."
+        }
+    },
+    "Architecture and design": {
+        "Software Architecture": {
+            "Level": 4,
+            "Comment": "Designed and evolved application structures across business systems, developer tools and independent products."
+        },
+        "System Design": {
+            "Level": 4,
+            "Comment": "Experience connecting application components, data, integrations and infrastructure into working systems."
+        },
+        "Distributed Systems": {
+            "Level": 4,
+            "Comment": "Designed independent distributed applications and worked with service-based professional systems."
+        },
+        "Microservices": {
+            "Level": 3,
+            "Comment": "Explored service boundaries, independent deployment and messaging through projects such as YourBrand."
+        },
+        "Event-Driven Architecture": {
+            "Level": 3,
+            "Comment": "Used event-based communication in independent business systems and explored its consistency trade-offs."
+        },
+        "Message-Driven Architecture": {
+            "Level": 4,
+            "Comment": "Designed asynchronous service communication in YourBrand and messaging abstractions in MyServiceBus."
+        },
+        "Distributed Monolith": {
+            "Level": 4,
+            "Comment": "Explored architectural trade-offs between distributed deployment and shared application boundaries in independent projects."
+        },
+        "Monolithic Architecture": {
+            "Level": 4,
+            "Comment": "Worked with established monolithic applications and explored modularity and scaling within a shared codebase."
+        },
+        "Layered Architecture": {
+            "Level": 4,
+            "Comment": "Applied separation of responsibilities across application, domain and infrastructure code."
+        },
+        "Domain Modelling": {
+            "Level": 4,
+            "Comment": "Modelled business concepts and workflows in commerce, insurance and independent enterprise software."
+        },
+        "SOLID Design": {
+            "Level": 4,
+            "Comment": "Applied object-oriented design principles to maintainable application code and reusable components."
+        },
+        "MVVM": {
+            "Level": 4,
+            "Comment": "Used extensively in WPF applications and explored reusable MVVM tooling in independent projects."
+        }
+    },
+    "Cloud and containers": {
+        "Microsoft Azure": {
+            "Level": 3,
+            "Comment": "Used Azure services in professional development and independent cloud application projects."
+        },
+        "Azure Functions": {
+            "Level": 3,
+            "Comment": "Worked with independently deployed data-processing functions in CDON's product-data pipeline."
+        },
+        "Azure Container Apps": {
+            "Level": 2,
+            "Comment": "Explored container-based cloud deployment in the YourBrand project."
+        },
+        "Azure Entra": {
+            "Level": 2,
+            "Comment": "Practical exposure to cloud identity configuration in independent application development."
+        },
+        "Azure Blob Storage": {
+            "Level": 2,
+            "Comment": "Used cloud object storage in independent business application development."
+        },
+        "Azure Event Hub": {
+            "Level": 2,
+            "Comment": "Used event-based cloud communication in the independent Access Control project."
+        },
+        "Docker": {
+            "Level": 4,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.docker.com/"
+            },
+            "Comment": "Used containers for application development, legacy modernization and independent hosting infrastructure."
+        },
+        "Docker Compose": {
+            "Level": 4,
+            "Comment": "Used declarative multi-container environments for local development and integration testing."
+        },
+        "Kubernetes": {
+            "Level": 2,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://kubernetes.io/"
+            },
+            "Comment": "Containerized a legacy application at Telavox as a proof of concept and explored orchestration independently."
+        },
+        "Microsoft Aspire": {
+            "Level": 2,
+            "Comment": "Used Aspire to compose and run distributed .NET applications in independent projects."
+        },
+        "Cloud-native Development": {
+            "Level": 3,
+            "Comment": "Explored containerized services, messaging, observability and deployment through independent projects."
+        }
+    },
+    "Databases": {
+        "SQL Server": {
+            "Level": 4,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.microsoft.com/en-us/sql-server"
+            },
+            "Comment": "Extensive experience with relational persistence in professional business applications and independent projects."
+        },
+        "MySQL": {
+            "Level": 2,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.mysql.com/"
+            },
+            "Comment": "Used in telecommunications backend development and earlier operational systems."
+        },
+        "Stored Procedures": {
+            "Level": 3,
+            "Comment": "Worked with database-side business logic in established enterprise applications."
+        }
+    },
+    "DevOps and observability": {
+        "CI/CD": {
+            "Level": 3,
+            "Comment": "Experience with automated builds and deployment in professional and independent software projects."
+        },
+        "GitHub Actions": {
+            "Level": 3,
+            "Comment": "Used automated workflows for independent projects, including website publishing and application builds."
+        },
+        "Azure DevOps": {
+            "Level": 3,
+            "Comment": "Used in professional .NET development environments for source control and delivery workflows."
+        },
+        "OpenTelemetry": {
+            "Level": 2,
+            "Comment": "Practical experience instrumenting independent distributed applications for observability."
+        },
+        "Distributed Tracing": {
+            "Level": 2,
+            "Comment": "Explored tracing service interactions and diagnosing distributed application behaviour in independent projects."
+        },
+        "Structured Logging": {
+            "Level": 3,
+            "Comment": "Used structured application logging to improve diagnostics in distributed software."
+        },
+        "Serilog": {
+            "Level": 2,
+            "Comment": "Used structured logging in independent .NET applications, including YourBrand."
+        },
+        "Grafana": {
+            "Level": 2,
+            "Comment": "Explored visualization of application telemetry in independent cloud-native projects."
+        }
+    },
+    "Engineering practices": {
+        "Software Quality": {
+            "Level": 4,
+            "Comment": "Focused on maintainability, correctness and feedback through testing, refactoring and practical design decisions."
+        },
+        "Software Testing": {
+            "Level": 3,
+            "Comment": "Experience with unit, integration and contract testing across professional and independent projects."
+        },
+        "Test-Driven Development": {
+            "Level": 2,
+            "Comment": "Familiar with test-first development and its application to software design."
+        },
+        "Refactoring": {
+            "Level": 4,
+            "Comment": "Improved existing code structures, including consolidation of diverged repositories at Tetra Pak."
+        },
+        "Legacy Modernization": {
+            "Level": 4,
+            "Comment": "Worked with mature systems and explored incremental modernization without wholesale replacement."
+        },
+        "AI-assisted Software Engineering": {
+            "Level": 4,
+            "Comment": "Use conversational AI and coding agents for research, implementation, refactoring and testing while directing technical decisions."
+        }
+    },
+    "Specialized engineering": {
+        "Developer Experience": {
+            "Level": 4,
+            "Comment": "Designed tooling and workflows that simplify application development, particularly in Raven and CloudShell."
+        },
+        "Developer Platforms": {
+            "Level": 4,
+            "Comment": "Designed CloudShell as an independent platform for resource modelling and application orchestration."
+        },
+        "Programming language design": {
+            "Level": 4,
+            "Comment": "Designed Raven, exploring syntax, type systems, pattern matching and language semantics."
+        },
+        "Compiler Architecture": {
+            "Level": 4,
+            "Comment": "Built Raven's compiler and tooling around a compiler-as-a-service architecture."
+        },
+        "Batch Processing": {
+            "Level": 3,
+            "Comment": "Experience with scheduled and batch-oriented processing in established business systems."
+        }
+    },
+    "Competence areas": {
+        "Full-Stack Development": {
+            "Level": 4,
+            "Comment": "Worked across user interfaces, backend services, databases and integrations in professional and independent products."
+        },
+        "Product Engineering": {
+            "Level": 4,
+            "Comment": "Experience translating business needs into working software and evolving products through feedback."
+        },
+        "User Experience": {
+            "Level": 3,
+            "Comment": "Designed user-facing workflows for desktop, web and mobile applications with attention to practical usability."
+        },
+        "Frontend development": {
+            "Level": 4,
+            "Comment": "Built web and desktop interfaces using Blazor, WPF, JavaScript and other UI frameworks."
+        },
+        "Backend development": {
+            "Level": 4,
+            "Comment": "Developed business logic, APIs, persistence and integrations across professional and independent systems."
+        },
+        "Mobile development": {
+            "Level": 3,
+            "Comment": "Built mobile applications using Xamarin.Forms, Cordova and earlier Windows Phone technologies."
+        },
+        "Internet of things (IoT)": {
+            "Level": 3,
+            "Comment": "Explored connected devices, sensors and cloud communication through Access Control and related projects."
         }
     },
     "Tools": {
@@ -160,157 +415,60 @@
             "Link": {
                 "Title": "Website",
                 "Href": "https://visualstudio.microsoft.com/"
-            }
+            },
+            "Comment": "Long-standing development environment for C#, .NET and Windows applications."
         },
         "VS Code": {
             "Level": 4,
             "Link": {
                 "Title": "Website",
                 "Href": "https://code.visualstudio.com/"
-            }
+            },
+            "Comment": "Used for application development and programming language tooling, including Raven."
         },
         "Git": {
             "Level": 4,
             "Link": {
                 "Title": "Website",
                 "Href": "https://git-scm.com/"
-            }
-        },
-        "Tye": {
-            "Level": 4,
-            "Link": {
-                "Title": "GitHub",
-                "Href": "https://github.com/dotnet/tye"
-            }
-        }
-    },
-    "Applications": {
-        "Microsoft SQL Server": {
-            "Level": 3,
-            "Link": {
-                "Title": "Website",
-                "Href": "https://www.microsoft.com/en-us/sql-server"
-            }
-        },
-        "MySQL": {
-            "Level": 3,
-            "Link": {
-                "Title": "Website",
-                "Href": "https://www.mysql.com/"
-            }
-        },
-        "RabbitMQ": {
-            "Level": 2,
-            "Link": {
-                "Title": "Website",
-                "Href": "https://www.rabbitmq.com/"
-            }
-        },
-        "Docker": {
-            "Level": 3,
-            "Link": {
-                "Title": "Website",
-                "Href": "https://www.docker.com/"
-            }
-        },
-        "Kubernetes": {
-            "Level": 2,
-            "Link": {
-                "Title": "Website",
-                "Href": "https://kubernetes.io/"
-            } 
+            },
+            "Comment": "Used version control throughout professional and independent software development."
         }
     },
     "Operating systems": {
-        "MacOS": {
+        "macOS": {
             "Level": 4,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/macOS"
-            } 
+            "Comment": "Daily development environment for cross-platform software projects."
         },
         "Windows": {
             "Level": 4,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/Microsoft_Windows"
-            } 
+            "Comment": "Extensive experience developing and running Windows-based software and development tools."
         },
         "Linux": {
             "Level": 3,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/Linux"
-            } 
-        }
-    },
-    "Methodologies": {
-        "Agile software development": {
-            "Level": 4,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/Agile_software_development"
-            } 
-        },
-        "Domain-driven design (DDD)": {
-            "Level": 3,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/Domain-driven_design"
-            } 
-        },
-        "Behavior-driven development (BDD)": {
-            "Level": 3,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/Behavior-driven_development"
-            } 
-        }
-    },
-    "Architecture": {
-        "Distributed Applications": {
-            "Level": 3
-        },
-        "Service Oriented Applications (SOA)": {
-            "Level": 3,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/Service-oriented_architecture"
-            } 
-        },
-        "Microservices": {
-            "Level": 3,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/Microservices"
-            } 
+            "Comment": "Used Linux environments for development, containers and hosting experiments."
         }
     },
     "Business domains": {
         "Enterprise Resource Planning (ERP)": {
             "Level": 3,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/Enterprise_resource_planning"
-            } 
+            "Comment": "Explored business workflows including orders, invoicing and related modules through YourBrand."
         },
         "Video Management (VMS)": {
-            "Level": 3
+            "Level": 3,
+            "Comment": "Gained domain experience working on Axis camera-system management software."
         },
         "Physical Access Control": {
             "Level": 3,
-            "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/Enterprise_resource_planning"
-            } 
+            "Comment": "Worked on Axis access-control products and built an independent connected access-control system."
         },
         "Insurance": {
             "Level": 1,
-            "Comment": "Basic knowledge about how insurance business works."
+            "Comment": "Gained domain familiarity through customer self-service and claims-management assignments."
         },
         "Housing cooperative": {
             "Level": 1,
-            "Comment": "Knowledge about how how housing cooperatives work."
+            "Comment": "Gained domain familiarity through apartment ownership-transfer workflows at HSB."
         }
     }
 }

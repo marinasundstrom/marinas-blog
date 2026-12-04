@@ -5,12 +5,34 @@ image_alt: "Northern Dellen (Dellen lakes) - View from Avholmsberget, Bjuråker 
 image_credit_name: "me, July 2021"
 ---
 
-I'm a Software engineer who is based in [Malmö, Sweden](https://www.google.se/maps/place/Malmö/@55.5702455,12.9457618,12z/data=!3m1!4b1!4m5!3m4!1s0x465305a574c491ff:0xd3a905dfbd4888e5!8m2!3d55.604981!4d13.003822?hl=en).
+I'm a software engineer based in Skåne, in southern Sweden.
 
-I have been doing programming since 2007. Ever since, in my career and in my free time, I have been learning a lot about software engineering and all the different aspects involved in building software, not just the technical but also the organizational side.
+I've been programming since 2007 and working professionally with
+software development since 2014. What started as a fascination with
+computers grew into a passion for creating software and understanding
+how things work.
 
-I have mainly worked with C#/.NET, but also Web development using JavaScript and frameworks like React.
+My technical home is C# and .NET, but my interests extend across
+application development, system integration, software architecture
+and developer tooling.
 
-Some of my interests are taking walks in beautiful nature, philosophizing while enjoying a good cup of coffee, and making tasty cocktails.
+I enjoy understanding the domains I work with, exploring ideas and
+turning them into useful software. I'm interested not only in how
+software is built, but also in why we build it and how we work
+together to make it happen.
+
+In my spare time, I develop my own software projects. These include
+Raven, a programming language and compiler; CloudShell, a hosting
+and developer platform; and YourBrand, a modular business platform.
+
+For me, software development is both a profession and a form of
+creative expression.
+
+Outside of technology, I enjoy taking walks in beautiful nature,
+philosophizing over a good cup of coffee, and making tasty cocktails.
+
+You can explore my [portfolio](/portfolio), read my
+[articles](/articles), or learn more about my professional
+experience in my [resumé](/resume).
 
 Here is a more extensive [presentation](/presentation) of myself.

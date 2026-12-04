@@ -12,7 +12,7 @@
             "current": false,
             "startDate": "2025-01-20",
             "endDate": "2025-05-05",
-            "description": "Joined a small team building a new customer self-service product for insurance. I initially focused on the frontend, where my previous Blazor experience helped the team establish the application structure, and later moved across the backend and integrations as well. I contributed to architectural discussions and implemented the BankID authentication flow, working across C#, .NET, ASP.NET Core, Blazor SSR, REST APIs, Azure, and Azure DevOps.",
+            "description": "Joined a small team building Solid Försäkring's customer self-service product. Established the initial Blazor application structure, implemented the supplied UI design using Bootstrap and component CSS isolation, and helped other developers adopt Blazor. Worked across frontend, ASP.NET Core APIs and service integrations, including implementing secure BankID authentication.",
             "skills": [
                 ".NET",
                 "C#",
@@ -22,7 +22,8 @@
                 "BankID",
                 "Microsoft Azure",
                 "Azure DevOps",
-                "Software architecture"
+                "Software architecture",
+                "Bootstrap"
             ]
         },
         {
@@ -57,7 +58,7 @@
             "current": false,
             "startDate": "2023-03-27",
             "endDate": "2023-12-27",
-            "description": "Worked on a large, long-lived telecommunications platform supporting customer management, provisioning, and support operations. My work was mainly in the Java/MySQL backend and customer-data flows, including GDPR-related handling and experiments with RabbitMQ for distributed communication. I also independently containerized the main legacy application and got it running in Kubernetes, which provided a concrete way to explore how the platform could be modernized.",
+            "description": "Contributed to the development and modernization of Telavox's central Java-based telecommunications platform, working with customer, account and provisioning data. Mapped the monolith's architecture and published diagrams in Confluence. Investigated GDPR-related customer-data cleanup and RabbitMQ-based communication between systems. Independently containerized the main application and ran it in Kubernetes as a proof of concept.",
             "skills": [
                 "Java",
                 "MySQL",
@@ -65,7 +66,10 @@
                 "Docker",
                 "Kubernetes",
                 "GitHub",
-                "Distributed systems"
+                "Distributed systems",
+                "JSP",
+                "JavaScript",
+                "System architecture"
             ]
         },
         {
@@ -79,7 +83,7 @@
             "current": false,
             "startDate": "2022-11-14",
             "endDate": "2023-01-15",
-            "description": "Worked on the product-page experience for CDON's Nordic e-commerce marketplace, across both the web application and the product-data pipeline behind it. One change involved extending the schema through independently deployed Azure Functions-based data refiners so new product information could travel reliably through the complete pipeline. The work spanned C#, ASP.NET Core, Razor Pages, Azure, and Azure DevOps.",
+            "description": "Developed the product-page experience for CDON's Nordic e-commerce marketplace across frontend and backend. Worked within a modular web architecture with independently deployed site components. Extended the Azure Functions-based data-refiner pipeline to propagate new product information to the product page, using Azure DevOps and CI/CD.",
             "skills": [
                 ".NET",
                 "C#",
@@ -120,14 +124,17 @@
             "current": false,
             "startDate": "2022-04-20",
             "endDate": "2022-09-12",
-            "description": "Worked in a distributed team building backend services for a new apartment ownership-transfer process as part of a larger modernization programme. The work involved ASP.NET Core services, legacy database migration, integrations, and collaboration across teams. I also participated in the programme's architecture forum, which gave me a wider view of how the new services fitted into the surrounding systems.",
+            "description": "Contributed to backend services for a new apartment ownership-transfer process within HSB's modernization programme. Worked with ASP.NET Core, legacy database imports and service integrations, and helped colleagues debug local services interacting with shared Azure Service Bus infrastructure. Participated in the programme's architecture forum.",
             "skills": [
                 ".NET",
                 "C#",
                 "ASP.NET Core",
                 "Angular",
                 "Microsoft Azure",
-                "System integration"
+                "System integration",
+                "SQL Server",
+                "Azure Service Bus",
+                "MassTransit"
             ]
         },
         {
@@ -159,14 +166,15 @@
             "current": false,
             "startDate": "2022-01-11",
             "endDate": "2022-03-20",
-            "description": "Worked on an established insurance claims-management system, integrating pet-insurance workflows into the existing application and business processes. The system combined a large WPF desktop application with backend processing, SQL, batch jobs, integrations, and complex insurance rules, so much of the work involved understanding how changes fitted safely into a mature system.",
+            "description": "Worked on integrating pet-insurance functionality into an established claims-management system. Investigated the questionnaire-driven claims workflow and business logic across a layered WPF and WCF application, including the implications of changes for databases and batch processing.",
             "skills": [
                 ".NET",
                 "C#",
                 "Windows Presentation Foundation (WPF)",
                 "SQL",
                 "Batch processing",
-                "Testing"
+                "Testing",
+                "WCF"
             ]
         },
         {
@@ -179,7 +187,7 @@
             "current": false,
             "startDate": "2020-05-01",
             "endDate": "2021-09-20",
-            "description": "Worked as the sole software developer on a new commerce and business platform, directly with the business owner. Rather than working from a fixed specification, I translated changing business and customer needs into software and evolved the architecture as our understanding developed. I worked end to end across domain modelling, ASP.NET Core, Blazor, SQL Server, APIs, BankID, customer-facing applications, payments, subscriptions, and invoicing.",
+            "description": "Designed and built a commerce and business platform as the sole software developer, working directly with the business owner. Translated evolving business needs into software across architecture, domain modelling, databases, APIs, integrations and customer-facing applications. Implemented functionality for customers, orders, subscriptions, payments, invoicing and BankID, including Razor-based PDF invoice generation.",
             "skills": [
                 ".NET",
                 "C#",
@@ -190,7 +198,10 @@
                 "BankID",
                 "Software architecture",
                 "Domain modelling",
-                "Product engineering"
+                "Product engineering",
+                "Entity Framework Core",
+                "TypeScript",
+                "Bootstrap"
             ]
         },
         {
@@ -205,12 +216,13 @@
             "current": false,
             "startDate": "2020-02-01",
             "endDate": "2020-05-01",
-            "description": "Worked as the sole software developer on a new commerce and business platform, directly with the business owner. Rather than working from a fixed specification, I translated changing business and customer needs into software and evolved the architecture as our understanding developed. I worked end to end across domain modelling, ASP.NET Core, Blazor, SQL Server, APIs, BankID, customer-facing applications, payments, subscriptions, and invoicing.",
+            "description": "Developed a customer-facing insurance commerce solution during an initial consulting assignment, working across frontend and backend with ASP.NET Core and Blazor. Implemented BankID-based customer onboarding and authentication. Continued developing the platform in a subsequent full-time role.",
             "skills": [
                 ".NET",
                 "C#",
                 "ASP.NET Core",
-                "Blazor"
+                "Blazor",
+                "BankID"
             ]
         },
         {
@@ -242,7 +254,7 @@
             "current": false,
             "startDate": "2019-01-01",
             "endDate": "2019-12-30",
-            "description": "Worked across a large industrial software platform used to support processing and packaging systems deployed at customer facilities around the world. My work crossed C# services, ASP.NET APIs, React, WPF tooling, SQL, reporting, installer verification, and migration tooling. I also played a central role in consolidating two repositories that had diverged over time, removing duplicated projects and restructuring the resulting solution so teams could work against a shared codebase.",
+            "description": "Contributed to a new release of an industrial software platform supporting processing and packaging systems. Worked across C# services, ASP.NET APIs, React, WPF tooling, SQL and reporting. Played a central role in consolidating two diverged repositories into a shared solution, removing duplicated projects and restructuring the codebase. Contributed to installer verification and database migration tooling.",
             "skills": [
                 ".NET",
                 "C#",
@@ -251,7 +263,8 @@
                 "React",
                 "SQL",
                 "Refactoring",
-                "Software architecture"
+                "Software architecture",
+                "REST APIs"
             ]
         },
         {
@@ -266,13 +279,14 @@
             "current": false,
             "startDate": "2018-04-01",
             "endDate": "2018-11-30",
-            "description": "Worked on a WPF-based Windows application for managing Axis camera systems for smaller installations. I joined while the product was being restructured to improve maintainability and automated testing and to prepare parts of the system for future cloud services. Alongside feature work, I explored areas such as contract testing and possible cross-platform UI approaches.",
+            "description": "Developed functionality for a WPF-based Windows application for managing Axis camera systems. Contributed during restructuring for maintainability, automated testing and future cloud services. Investigated Pact for contract testing and assisted with evaluating cross-platform desktop UI approaches.",
             "skills": [
                 ".NET",
                 "C#",
                 "Windows Presentation Foundation (WPF)",
                 "Automated testing",
-                "Contract testing"
+                "Contract testing",
+                "Pact"
             ]
         },
         {
@@ -287,14 +301,15 @@
             "current": false,
             "startDate": "2017-05-01",
             "endDate": "2018-04-01",
-            "description": "Worked in a cross-functional R&D team building installer experiences for Axis physical access-control products. The interfaces ran directly on embedded devices and communicated with device APIs, so the work sat close to both the underlying platform and the hardware. I worked with JavaScript, TypeScript, Ractive.js, and later React, while also taking part in API and product discussions with platform developers, product specialists, and hardware testers.",
+            "description": "Worked in a cross-functional R&D team building embedded web interfaces for Axis physical access-control products. Added support for door-lock configurations and authentication methods, implemented UI integration for SimonsVoss smart locks, and helped build a React-based installer experience for the Door Station product. Collaborated with platform developers on device API design and with product specialists and hardware testers.",
             "skills": [
                 "JavaScript",
                 "TypeScript",
                 "Ractive.js",
                 "React",
                 "Web APIs",
-                "Product engineering"
+                "Product engineering",
+                "Hardware integration"
             ]
         },
         {
@@ -327,13 +342,16 @@
             "current": false,
             "startDate": "2017-02-01",
             "endDate": "2017-05-01",
-            "description": "Built an authenticated enterprise-search integration for a new corporate intranet. The work connected the intranet to an external search platform through an ASP.NET Web API and included the browser-side search experience, giving me responsibility across both the integration boundary and the UI that exposed it to users.",
+            "description": "Built an authenticated enterprise-search integration for Skanska's new Episerver intranet, replacing SharePoint. Connected the intranet to an external search platform through ASP.NET Web API and implemented the browser-side search experience, including presentation of classified search results.",
             "skills": [
                 ".NET",
                 "C#",
                 "JavaScript",
-                "Web Development",
-                "ASP.NET"
+                "Web development",
+                "ASP.NET",
+                "ASP.NET Web API",
+                "Episerver",
+                "System integration"
             ]
         },
         {
@@ -372,13 +390,14 @@
             "current": false,
             "startDate": "2016-05-01",
             "endDate": "2016-07-01",
-            "description": "Maintained an internal system used to prepare quotations and bookings for charter flights. The existing application was built on older ASP.NET technology and a SQL Server backend with substantial stored-procedure logic. Alongside maintenance work, I explored how the user interface could be modernized without first replacing the underlying business system.",
+            "description": "Maintained an internal charter-flight quotation and booking system built on ASP.NET Web Forms and SQL Server. Explored modernizing the user interface while retaining the existing database and business logic, including integration of a modern ASP.NET frontend with the legacy backend.",
             "skills": [
                 ".NET",
                 "C#",
                 "ASP.NET",
                 "Knockout.js",
-                "SQL Server"
+                "SQL Server",
+                "ASP.NET Web Forms"
             ]
         },
         {
@@ -397,13 +416,13 @@
                 "C#",
                 "Windows Presentation Foundation (WPF)",
                 "MVVM",
-                "Serial Communication",
+                "Serial communication",
                 "PHP",
                 "JavaScript",
                 "Node.js",
                 "MySQL",
                 "ASP.NET MVC",
-                "System integrations"
+                "System integration"
             ]
         },
         {
@@ -422,7 +441,7 @@
                 "C#",
                 "Windows Presentation Foundation (WPF)",
                 "MVVM",
-                "Serial Communication",
+                "Serial communication",
                 "Hardware integration"
             ]
         },
@@ -475,7 +494,7 @@
             "endDate": "2012-01-01",
             "description": "Worked part-time on an interdisciplinary healthcare proof of concept exploring how software and game mechanics could support cardiac care. I developed the web component and collaborated with people from both software and healthcare backgrounds while another part of the team worked on the accompanying mobile application.",
             "skills": [
-                "Web Development",
+                "Web development",
                 "JavaScript",
                 "HTML"
             ]

@@ -70,3 +70,127 @@ dl.skills dd {
     background-color: #007bff;
     vertical-align: middle;
 }
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 2rem 2.5rem;
+}
+
+.skill-category {
+    min-width: 0;
+}
+
+.skill-category h5 {
+    font-size: 1.05rem;
+    font-weight: 650;
+    margin: 0 0 .5rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.skill-item {
+    margin: 0;
+    border-radius: 4px;
+}
+
+.skill-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .5rem .35rem;
+    cursor: pointer;
+    list-style: none;
+    border-radius: 4px;
+    transition: background-color .15s ease;
+}
+
+.skill-row::-webkit-details-marker {
+    display: none;
+}
+
+.skill-row::marker {
+    content: "";
+}
+
+.skill-row:hover {
+    background-color: var(--bs-tertiary-bg);
+}
+
+.skill-row:focus-visible {
+    outline: 2px solid var(--brand-color);
+    outline-offset: 2px;
+}
+
+.skill-name {
+    font-size: .9rem;
+    font-weight: 500;
+    min-width: 0;
+}
+
+.skill-level {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+.skill-segment {
+    width: 14px;
+    height: 7px;
+    border-radius: 2px;
+    background-color: var(--bs-border-color);
+}
+
+.skill-segment.filled {
+    background-color: var(--brand-color);
+}
+
+.skill-item[open] {
+    background-color: var(--bs-tertiary-bg);
+}
+
+.skill-description {
+    padding: .25rem .75rem .75rem;
+    font-size: .85rem;
+    line-height: 1.6;
+    color: var(--bs-secondary-color);
+}
+
+.skill-description p {
+    margin: .25rem 0 .5rem;
+}
+
+.skill-level-label {
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--bs-secondary-color);
+}
+
+.skill-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--bs-border-color);
+    font-size: .75rem;
+    color: var(--bs-secondary-color);
+}
+
+/* Dark mode */
+
+[data-bs-theme="dark"] .skill-segment.filled {
+    background-color: #7c9fbe;
+}
+
+/* Mobile */
+
+@media (max-width: 767.98px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}

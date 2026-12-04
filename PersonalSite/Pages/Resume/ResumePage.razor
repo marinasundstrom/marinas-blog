@@ -19,9 +19,17 @@
         }
         else 
         {
-        <section class="mb-4 mt-4">
+            <section class="mb-4 mt-4" style="max-width: 920px">
             <PersonalSite.Markdown.MarkdownView Content="@objectiveContent" />
         </section>
+
+        <div class="my-3">
+                <b>Links: </b> <a href="/resume#experience">Experience</a>
+                <text>&bull;</text>
+
+                <a href="/resume#education">Education</a>
+                <text>&bull;</text> <a href="/resume#skills">Skills</a>
+        </div>
 
             <div style="font-family: unset; font-family: var(--font1) !important;">
 
@@ -131,47 +139,79 @@
             </div>
 
             @if (skillAreas is null)
-            {
-                <text>Loading skills...</text>
-            }
-            else
-            {
-                                            
-                <div class="mb-5">
-                    <small class="text-muted">Click on a skill to learn more.</small>
-                </div>
+{
+    <text>Loading skills...</text>
+}
+else
+{
+    <div class="mb-4">
+        <small class="text-muted">
+            Click on a skill to learn more about my experience.
+        </small>
+    </div>
 
-                <div class="mb-4" style="page-break-inside: avoid;">
+    <div class="skills-grid">
+        @foreach (var (skillArea, skills) in skillAreas)
+        {
+            <section class="skill-category">
+                <h5 id="skills">@skillArea</h5>
 
-                <dl class="skills grid-dl">
+                @foreach (var (skillName, skillInfo) in skills)
+                {
+                    <details class="skill-item">
+                        <summary class="skill-row">
+                            <span class="skill-name">
+                                @skillName
+                            </span>
 
-                    @foreach (var (skillArea, skills) in skillAreas)
-                    {
-                        <dt>@skillArea</dt>
-                        <dd class="pt-2">
-                            @foreach (var (skillName, skillInfo) in skills)
+                            <span class="skill-level"
+                                  role="img"
+                                  aria-label="@SkillLevelToString(skillInfo.Level)"
+                                  title="@SkillLevelToString(skillInfo.Level)">
+
+                                @for (var i = 1; i <= 5; i++)
+                                {
+                                    <span class="skill-segment @(i <= skillInfo.Level ? "filled" : "")">
+                                    </span>
+                                }
+                            </span>
+                        </summary>
+
+                        <div class="skill-description">
+                            <div class="skill-level-label">
+                                @SkillLevelToString(skillInfo.Level)
+                            </div>
+
+                            @if (!string.IsNullOrWhiteSpace(skillInfo.Comment))
                             {
-                                var comment = (skillInfo.Comment is not null ? $"<div class=\"mt-2\"><b>Comment:</b><p> {skillInfo.Comment}</p></div>" : string.Empty);
-                                    
-                                var link = (skillInfo.Link is not null ? $"<div class=\"mt-2\"><small><a href=\"{skillInfo.Link.Href}\" target=\"_blank\">{skillInfo.Link.Title}</a></small></div>" : string.Empty);
+                                <p>@skillInfo.Comment</p>
+                            }
 
-                                    var content = $@"<div>
-                                        <div><b>Skill level:</b> {SkillLevelToString(skillInfo.Level)}</div>
-                                        {comment}
-                                        {link}
-                                    </div>";
-
-                                <a tabindex="0" class="badge mini rounded-pill tag me-1 mb-2 text-decoration-none" role="button" data-bs-toggle="popover" data-bs-trigger="focus" title="@skillName" data-bs-content="@content" data-bs-html="true">
-                                    @skillName
+                            @if (skillInfo.Link is not null)
+                            {
+                                <a href="@skillInfo.Link.Href"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    @skillInfo.Link.Title
                                 </a>
                             }
-                        </dd>
-                    }
+                        </div>
+                    </details>
+                }
+            </section>
+        }
+    </div>
 
-                </dl>
-
-                </div>
-            }
+    <div class="skill-legend mt-4">
+        @for (var level = 1; level <= 5; level++)
+        {
+            <span>
+                <strong>@level</strong>
+                @SkillLevelToString(level)
+            </span>
+        }
+    </div>
+}
                </div>
                     </div>
         </section>

@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Globalization;
 
 using Humanizer;
-using Humanizer.Localisation;
 
 using PersonalSite.Models;
 

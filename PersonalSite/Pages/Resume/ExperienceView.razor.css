@@ -2,10 +2,41 @@
     margin: 0 0 1.5rem;
 }
 .detail-heading {
-    font-size: .78rem;
+    font-size: .95rem;
     font-weight: 600;
-    letter-spacing: .045em;
-    text-transform: uppercase;
+    line-height: 1.5;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--bs-body-color);
+    margin: 0 0 .75rem;
+}
+
+.experience-header {
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+.employment-line {
+    margin-bottom: .2rem;
+}
+.experience-description {
+    margin-bottom: 1.25rem;
+}
+
+.experience-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .15rem .65rem;
     color: var(--bs-secondary-color, #64748b);
-    margin: 0 0 .85rem;
+    font-size: .875rem;
+    line-height: 1.5;
+}
+.metadata-location {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .65rem;
+}
+.metadata-location::before {
+    content: "•";
+    color: var(--bs-secondary-color, #64748b);
 }

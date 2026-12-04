@@ -11,15 +11,21 @@
 }
 
 <section class="mb-4" style="page-break-inside: avoid;">
-        <h4 style="margin-top: 32px !important;">@education.School</h4>
+        <h4 class="education-title">@education.School</h4>
 
-        <p>@education.FieldOfStudy</p>
+        <p class="education-field">@education.FieldOfStudy</p>
 
-        <p class="text-muted meta">@startDate.Humanize(endDate) • @startDate.Humanize2(endDate)<br />@education.Location</p>
+        <div class="experience-metadata education-metadata">
+            <span>@startDate.Humanize(endDate) • @startDate.Humanize2(endDate)</span>
+            @if (!string.IsNullOrWhiteSpace(education.Location))
+            {
+                <span class="metadata-location">@education.Location</span>
+            }
+        </div>
 
         @if(ShowMore) 
         {
-            <div class="mb-4">
+            <div class="mb-2">
                 <MarkdownView Content="@education.Description" />
             </div>
             
@@ -39,7 +45,7 @@
                 </dl>
             }
 
-            <div class="mt-5">
+            <div class="mt-2">
                 <small><a href="#" @onclick="ToggleShowMore" @onclick:preventDefault><i class="fa fa-chevron-up me-1"></i> Show less</a></small>
             </div>
         }
@@ -52,11 +58,11 @@
             }
             var content = breakIndex == -1 ? education.Description : education.Description.Substring(0, breakIndex + 1);
 
-            <div class="mb-4">
+            <div class="mb-2">
                 <MarkdownView Content="@content" />
             </div>
             
-            <div class="mt-5">
+            <div class="mt-2">
                 <small><a href="#" @onclick="ToggleShowMore" @onclick:preventDefault><i class="fa fa-chevron-down me-1"></i> Show more</a></small>  
             </div> 
         }

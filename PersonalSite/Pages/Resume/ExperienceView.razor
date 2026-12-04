@@ -10,39 +10,28 @@
     DateTime? endDate = experience.GetEndDate();
 }
 
-@if(Model.isSub) 
-{
-    <p>
-        @experience.EmploymentType
-
-        @if(experience.Consultant) 
+<div class="experience-header">
+    <div class="employment-line">
+        @if (!Model.isSub)
         {
-            @if(experience.For is not null) 
-            {
-                <span> with @experience.For</span>
-            }
-        } 
-    </p>
-}
-else 
-{
-    <p>
-        <b>@experience.Company</b> • @experience.EmploymentType
-        
-        @if(experience.Consultant) 
-        {
-            @if(experience.For is not null) 
-            {
-                <span> with @experience.For</span>
-            }
+            <strong>@experience.Company</strong><span> • </span>
         }
-    
-    </p>
-}
+        @experience.EmploymentType
+        @if (experience.Consultant && experience.For is not null)
+        {
+            <span> with @experience.For</span>
+        }
+    </div>
+    <div class="experience-metadata">
+        <span>@startDate.Humanize(endDate) • @startDate.Humanize2(endDate)</span>
+        @if (!string.IsNullOrWhiteSpace(experience.Location))
+        {
+            <span class="metadata-location">@experience.Location</span>
+        }
+    </div>
+</div>
 
-<p class="mt-2 mb-3 text-muted">@startDate.Humanize(endDate) • @startDate.Humanize2(endDate)<br />@experience.Location</p>
-
-    <div class="mb-4">
+    <div class="experience-description">
         <MarkdownView Content="@experience.Description" />
     </div>
 
@@ -57,24 +46,24 @@ else
     @if (experience.Projects?.Any() ?? false)
     {
         <section class="experience-detail-section">
-            <h6 class="detail-heading">Products &amp; Projects</h6>
+            <h6 class="detail-heading">Products &amp; projects</h6>
             <ExperienceProjectList Items="@experience.Projects" />
         </section>
     }
 
     @if(experience.Skills?.Any() ?? false)
     {
-        <dl>
-            <dt>Key skills</dt>
-            <dd style="padding-top: 0.8rem">
+        <section class="experience-detail-section">
+            <h6 class="detail-heading">Key skills</h6>
+            <div class="experience-skills">
                 @foreach (var skillName in experience.Skills)
                 {
                     <div class="badge mini rounded-pill tag me-2 mb-2 text-decoration-none">
                         @skillName
                     </div>
                 }
-            </dd>
-        </dl>
+            </div>
+        </section>
     }
 
 @code {

@@ -46,6 +46,22 @@ else
         <MarkdownView Content="@experience.Description" />
     </div>
 
+    @if (experience.Achievements?.Any() ?? false)
+    {
+        <section class="experience-detail-section">
+            <h6 class="detail-heading">Key contributions</h6>
+            <AchievementList Items="@experience.Achievements" />
+        </section>
+    }
+
+    @if (experience.Projects?.Any() ?? false)
+    {
+        <section class="experience-detail-section">
+            <h6 class="detail-heading">Products &amp; Projects</h6>
+            <ExperienceProjectList Items="@experience.Projects" />
+        </section>
+    }
+
     @if(experience.Skills?.Any() ?? false)
     {
         <dl>

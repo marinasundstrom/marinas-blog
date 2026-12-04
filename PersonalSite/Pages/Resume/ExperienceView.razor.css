@@ -1,0 +1,11 @@
+.experience-detail-section {
+    margin: 0 0 1.5rem;
+}
+.detail-heading {
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color, #64748b);
+    margin: 0 0 .85rem;
+}

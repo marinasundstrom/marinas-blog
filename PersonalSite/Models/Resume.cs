@@ -19,13 +19,13 @@ namespace PersonalSite.Models
     public partial class Experience
     {
         [JsonPropertyName("title")]
-        public string Title { get; set; }  = null!;
+        public string Title { get; set; } = null!;
 
         [JsonPropertyName("consultant")]
         public bool Consultant { get; set; }
 
         [JsonPropertyName("employmentType")]
-        public string EmploymentType { get; set; }  = null!;
+        public string EmploymentType { get; set; } = null!;
 
         [JsonPropertyName("for")]
         public string? For { get; set; }
@@ -34,16 +34,16 @@ namespace PersonalSite.Models
         public bool Highlight { get; set; }
 
         [JsonPropertyName("company")]
-        public string Company { get; set; }  = null!;
+        public string Company { get; set; } = null!;
 
         [JsonPropertyName("companyLogo")]
-        public string? CompanyLogo { get; set; }  = null!;
+        public string? CompanyLogo { get; set; }
 
         [JsonPropertyName("link")]
-        public string? Link { get; set; }  = null!;
+        public string? Link { get; set; }
 
         [JsonPropertyName("location")]
-        public string Location { get; set; }  = null!;
+        public string Location { get; set; } = null!;
 
         [JsonPropertyName("current")]
         public bool Current { get; set; }
@@ -58,7 +58,40 @@ namespace PersonalSite.Models
         public string Description { get; set; } = null!;
 
         [JsonPropertyName("skills")]
-        public string[] Skills { get; set; } = null!;
+        public string[] Skills { get; set; } = [];
+
+        [JsonPropertyName("projects")]
+        public ExperienceProject[] Projects { get; set; } = [];
+
+        [JsonPropertyName("achievements")]
+        public Achievement[] Achievements { get; set; } = [];
+    }
+
+    public partial class ExperienceProject
+    {
+        [JsonPropertyName("title")]
+        public string Title { get; set; } = null!;
+
+        [JsonPropertyName("description")]
+        public string? Description { get; set; }
+
+        [JsonPropertyName("skills")]
+        public string[] Skills { get; set; } = [];
+
+        [JsonPropertyName("achievements")]
+        public Achievement[] Achievements { get; set; } = [];
+
+        [JsonPropertyName("portfolioId")]
+        public string? PortfolioId { get; set; }
+    }
+
+    public partial class Achievement
+    {
+        [JsonPropertyName("title")]
+        public string Title { get; set; } = null!;
+
+        [JsonPropertyName("description")]
+        public string? Description { get; set; }
     }
 
     public partial class Education
@@ -85,13 +118,13 @@ namespace PersonalSite.Models
         public DateTime? EndDate { get; set; }
 
         [JsonPropertyName("activities")]
-        public string[] Activities { get; set; } = null!;
+        public string[] Activities { get; set; } = [];
 
         [JsonPropertyName("description")]
         public string Description { get; set; } = null!;
 
         [JsonPropertyName("courses")]
-        public string[] Courses { get; set; } = null!;
+        public string[] Courses { get; set; } = [];
 
         [JsonPropertyName("link")]
         public string? Link { get; set; }  = null!;

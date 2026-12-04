@@ -1,0 +1,14 @@
+.achievement-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: .55rem;
+    font-size: .875rem;
+    line-height: 1.55;
+}
+.achievement-list li::marker { color: #829ab1; }
+.achievement-title { font-weight: 500; }
+.achievement-description {
+    color: var(--bs-secondary-color, #64748b);
+    margin-top: .15rem;
+}

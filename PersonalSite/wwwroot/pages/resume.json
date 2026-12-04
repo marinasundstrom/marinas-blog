@@ -24,6 +24,22 @@
                 "Azure DevOps",
                 "Software architecture",
                 "Bootstrap"
+            ],
+            "projects": [
+                {
+                    "title": "My Pages",
+                    "description": "Contributed to the customer self-service application, including Blazor development and BankID authentication.",
+                    "achievements": [
+                        {
+                            "title": "Blazor application foundation",
+                            "description": "Established the initial application structure and helped colleagues adopt Blazor."
+                        },
+                        {
+                            "title": "BankID authentication",
+                            "description": "Implemented secure customer authentication."
+                        }
+                    ]
+                }
             ]
         },
         {
@@ -70,6 +86,35 @@
                 "JSP",
                 "JavaScript",
                 "System architecture"
+            ],
+            "projects": [
+                {
+                    "title": "Telecommunications platform",
+                    "description": "Backend development and modernization of customer, account and provisioning functionality."
+                },
+                {
+                    "title": "GDPR data retention service",
+                    "description": "Development of a service for coordinating the removal of outdated user data across multiple business systems.",
+                    "achievements": [
+                        {
+                            "title": "Event-driven data cleanup",
+                            "description": "Designed a messaging-based approach using RabbitMQ to notify downstream systems of user data requiring deletion, allowing each system to manage its own cleanup."
+                        }
+                    ],
+                    "skills": [
+                        "Java",
+                        "RabbitMQ",
+                        "System integration",
+                        "Distributed systems",
+                        "Message-driven architecture"
+                    ]
+                }
+            ],
+            "achievements": [
+                {
+                    "title": "Architecture documentation",
+                    "description": "Mapped the application architecture and shared system diagrams with colleagues."
+                }
             ]
         },
         {
@@ -93,6 +138,18 @@
                 "Microsoft Azure",
                 "Azure DevOps",
                 "CI/CD"
+            ],
+            "projects": [
+                {
+                    "title": "CDON Marketplace – Product pages",
+                    "description": "Contributed to the product-page experience and supporting product-data processing.",
+                    "achievements": [
+                        {
+                            "title": "Product-data integration",
+                            "description": "Extended the Azure Functions processing pipeline to make new product information available on product pages."
+                        }
+                    ]
+                }
             ]
         },
         {
@@ -135,6 +192,18 @@
                 "SQL Server",
                 "Azure Service Bus",
                 "MassTransit"
+            ],
+            "projects": [
+                {
+                    "title": "Apartment ownership transfer",
+                    "description": "Contributed to backend services and integration with existing systems.",
+                    "achievements": [
+                        {
+                            "title": "Legacy data integration",
+                            "description": "Worked on importing information from existing databases into the new service."
+                        }
+                    ]
+                }
             ]
         },
         {
@@ -175,6 +244,12 @@
                 "Batch processing",
                 "Testing",
                 "WCF"
+            ],
+            "projects": [
+                {
+                    "title": "Claims management",
+                    "description": "Investigated integration of pet-insurance functionality into the existing claims workflow."
+                }
             ]
         },
         {
@@ -202,6 +277,52 @@
                 "Entity Framework Core",
                 "TypeScript",
                 "Bootstrap"
+            ],
+            "projects": [
+                {
+                    "title": "Commerce and business platform",
+                    "description": "Designed and developed the platform as the sole software developer, working with the business owner.",
+                    "achievements": [
+                        {
+                            "title": "Customer and address management",
+                            "description": "Developed customer and address models and address lookup for customer-facing forms."
+                        },
+                        {
+                            "title": "Storefront APIs",
+                            "description": "Built APIs supporting customer-facing commerce applications."
+                        },
+                        {
+                            "title": "Orders and subscriptions",
+                            "description": "Designed order and subscription models and implemented recurrence and delivery generation."
+                        },
+                        {
+                            "title": "Payments and invoicing",
+                            "description": "Developed functionality for representing payments and invoices."
+                        },
+                        {
+                            "title": "PDF invoice generation",
+                            "description": "Built Razor-based invoice templates rendered to PDF for customer invoicing."
+                        },
+                        {
+                            "title": "Accounting and tax-related functionality",
+                            "description": "Worked on accounting-data presentation and ROT/RUT reporting flows."
+                        },
+                        {
+                            "title": "WordPress integration",
+                            "description": "Built customer websites using WordPress and developed booking and commerce integration functionality."
+                        }
+                    ]
+                }
+            ],
+            "achievements": [
+                {
+                    "title": "Platform architecture",
+                    "description": "Designed and implemented the overall technical solution as the sole developer."
+                },
+                {
+                    "title": "Source control",
+                    "description": "Introduced Git into the development workflow."
+                }
             ]
         },
         {
@@ -223,6 +344,18 @@
                 "ASP.NET Core",
                 "Blazor",
                 "BankID"
+            ],
+            "projects": [
+                {
+                    "title": "Insurance commerce website",
+                    "description": "Developed the customer-facing website and BankID onboarding.",
+                    "achievements": [
+                        {
+                            "title": "BankID onboarding",
+                            "description": "Implemented customer onboarding and authentication using BankID."
+                        }
+                    ]
+                }
             ]
         },
         {
@@ -265,6 +398,22 @@
                 "Refactoring",
                 "Software architecture",
                 "REST APIs"
+            ],
+            "projects": [
+                {
+                    "title": "PlantMaster",
+                    "description": "Contributed to a new release of the manufacturing execution system, including application development and codebase consolidation.",
+                    "achievements": [
+                        {
+                            "title": "Codebase consolidation",
+                            "description": "Played a central role in merging two repositories into a shared solution and restructuring duplicated projects."
+                        },
+                        {
+                            "title": "Database migration tooling",
+                            "description": "Assisted in developing a WPF migration tool."
+                        }
+                    ]
+                }
             ]
         },
         {
@@ -287,6 +436,18 @@
                 "Automated testing",
                 "Contract testing",
                 "Pact"
+            ],
+            "projects": [
+                {
+                    "title": "Camera management software",
+                    "description": "Contributed to the Windows application for managing camera systems.",
+                    "achievements": [
+                        {
+                            "title": "Contract testing evaluation",
+                            "description": "Investigated Pact for testing service integrations."
+                        }
+                    ]
+                }
             ]
         },
         {
@@ -310,6 +471,26 @@
                 "Web APIs",
                 "Product engineering",
                 "Hardware integration"
+            ],
+            "projects": [
+                {
+                    "title": "Physical access control",
+                    "description": "Developed embedded web interfaces, including support for smart locks.",
+                    "achievements": [
+                        {
+                            "title": "Smart-lock integration",
+                            "description": "Implemented the user-interface integration for SimonsVoss smart locks."
+                        },
+                        {
+                            "title": "Access-control configuration",
+                            "description": "Added support for additional door-lock configurations and authentication methods."
+                        }
+                    ]
+                },
+                {
+                    "title": "Door Station",
+                    "description": "Contributed to the React-based installer interface."
+                }
             ]
         },
         {
@@ -352,6 +533,18 @@
                 "ASP.NET Web API",
                 "Episerver",
                 "System integration"
+            ],
+            "projects": [
+                {
+                    "title": "Enterprise search integration",
+                    "description": "Developed the search integration and user interface for the intranet.",
+                    "achievements": [
+                        {
+                            "title": "Authenticated enterprise search",
+                            "description": "Implemented the API integration and browser-side search experience, including authenticated access to protected content."
+                        }
+                    ]
+                }
             ]
         },
         {
@@ -376,6 +569,16 @@
                 "Silverlight",
                 "SQL Server",
                 "Medical devices"
+            ],
+            "projects": [
+                {
+                    "title": "Automated blood-cell analysis software",
+                    "description": "Contributed to software development for laboratory analysis products."
+                },
+                {
+                    "title": "Blood-cell classification training application",
+                    "description": "Contributed to the browser-based training tool."
+                }
             ]
         },
         {
@@ -398,6 +601,18 @@
                 "Knockout.js",
                 "SQL Server",
                 "ASP.NET Web Forms"
+            ],
+            "projects": [
+                {
+                    "title": "Charter flight quotation and booking",
+                    "description": "Maintained and extended the existing application.",
+                    "achievements": [
+                        {
+                            "title": "Incremental modernization prototype",
+                            "description": "Built a prototype ASP.NET and Knockout.js interface using the existing database and stored procedures."
+                        }
+                    ]
+                }
             ]
         },
         {
@@ -423,6 +638,28 @@
                 "MySQL",
                 "ASP.NET MVC",
                 "System integration"
+            ],
+            "projects": [
+                {
+                    "title": "TBR – Broadband and fibre provisioning",
+                    "description": "Developed and maintained software supporting provisioning and customer information.",
+                    "achievements": [
+                        {
+                            "title": "Provisioning and incident workflows",
+                            "description": "Developed and maintained TBR for broadband and fibre provisioning, customer information and incident-related workflows."
+                        }
+                    ]
+                },
+                {
+                    "title": "FDT item-register tool",
+                    "description": "Developed a specialized item-register application for a customer."
+                }
+            ],
+            "achievements": [
+                {
+                    "title": "Productization",
+                    "description": "Continued developing BLIS Messenger after the internship and contributed to preparing it for commercial release."
+                }
             ]
         },
         {
@@ -443,6 +680,22 @@
                 "MVVM",
                 "Serial communication",
                 "Hardware integration"
+            ],
+            "projects": [
+                {
+                    "title": "BLIS Messenger",
+                    "description": "Developed a Windows application for emergency messaging and automation.",
+                    "achievements": [
+                        {
+                            "title": "Hardware-integrated application development",
+                            "description": "Implemented emergency messaging and automation functionality and tested it with the product specialist against real equipment."
+                        }
+                    ]
+                },
+                {
+                    "title": "BLIS Programmer",
+                    "description": "Rebuilt the configuration application for BLIS equipment."
+                }
             ]
         },
         {

@@ -1,0 +1,22 @@
+@using PersonalSite.Models
+
+@if (Items?.Length > 0)
+{
+    <ul class="achievement-list">
+        @foreach (var achievement in Items)
+        {
+            <li>
+                <span class="achievement-title">@achievement.Title</span>
+                @if (!string.IsNullOrWhiteSpace(achievement.Description))
+                {
+                    <div class="achievement-description">@achievement.Description</div>
+                }
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    [Parameter]
+    public Achievement[]? Items { get; set; }
+}

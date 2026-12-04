@@ -126,6 +126,21 @@ h2[b-7589bh6t3o] {
   .post-title h1:hover[b-j2zbuj81jx] {
     text-decoration: underline;
   }
+/* /Pages/Resume/AchievementList.razor.rz.scp.css */
+.achievement-list[b-fo1auna1jw] {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: .55rem;
+    font-size: .875rem;
+    line-height: 1.55;
+}
+.achievement-list li[b-fo1auna1jw]::marker { color: #829ab1; }
+.achievement-title[b-fo1auna1jw] { font-weight: 500; }
+.achievement-description[b-fo1auna1jw] {
+    color: var(--bs-secondary-color, #64748b);
+    margin-top: .15rem;
+}
 /* /Pages/Resume/ExperienceList.razor.rz.scp.css */
 .consultant-tag[b-gzzl0v4m7v] {
     display: inline;
@@ -197,7 +212,39 @@ ol.timeline > li[b-gzzl0v4m7v]:before {
         border: 3px solid #6f42c1;
     }
 }
+/* /Pages/Resume/ExperienceProjectList.razor.rz.scp.css */
+.project-list[b-uxfruvwc3t] {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+}
+.experience-project[b-uxfruvwc3t] {
+    border-inline-start: 2px solid #94a3b8;
+    padding-inline-start: .9rem;
+    min-width: 0;
+}
+.project-title[b-uxfruvwc3t] { font-size: .95rem; font-weight: 600; line-height: 1.5; }
+.project-description[b-uxfruvwc3t] {
+    font-size: .875rem;
+    line-height: 1.6;
+    color: var(--bs-secondary-color, #64748b);
+    margin: .25rem 0 0;
+}
+.project-achievements[b-uxfruvwc3t] { margin-top: .65rem; }
 /* /Pages/Resume/ExperienceView.razor.rz.scp.css */
+.experience-detail-section[b-tsvu0eooe1] {
+    margin: 0 0 1.5rem;
+}
+.detail-heading[b-tsvu0eooe1] {
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color, #64748b);
+    margin: 0 0 .85rem;
+}
 /* /Pages/Resume/ResumePage.razor.rz.scp.css */
 .card[b-duje4fbsg8] {
     border: 0;

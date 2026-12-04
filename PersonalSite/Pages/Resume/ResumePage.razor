@@ -1,7 +1,8 @@
 @page "/resume"
-@using System.Linq
 @using System.IO
+@using System.Linq
 @using System.Text.Json
+@using System.Text.Json.Serialization
 @using PersonalSite.Models
 @inject HttpClient Http
 @inject IJSRuntime JSRuntime
@@ -138,7 +139,7 @@
                 </div>
             </div>
 
-            @if (skillAreas is null)
+         @if (skillAreas is null)
 {
     <text>Loading skills...</text>
 }
@@ -147,6 +148,7 @@ else
     <div class="mb-4">
         <small class="text-muted">
             Click on a skill to learn more about my experience.
+            Proficiency levels are self-assessed.
         </small>
     </div>
 
@@ -154,14 +156,24 @@ else
         @foreach (var (skillArea, skills) in skillAreas)
         {
             <section class="skill-category">
-                <h5 id="skills">@skillArea</h5>
+                <h5>@skillArea</h5>
 
                 @foreach (var (skillName, skillInfo) in skills)
                 {
                     <details class="skill-item">
                         <summary class="skill-row">
-                            <span class="skill-name">
-                                @skillName
+                            <span class="skill-heading">
+                                <span class="skill-name">
+                                    @skillName
+                                </span>
+
+                                @if (skillInfo.ProfessionalYears is int years && years > 0)
+                                {
+                                    <span class="skill-experience">
+                                        @years @(years == 1 ? "year" : "years")
+                                        professional experience
+                                    </span>
+                                }
                             </span>
 
                             <span class="skill-level"
@@ -181,6 +193,25 @@ else
                             <div class="skill-level-label">
                                 @SkillLevelToString(skillInfo.Level)
                             </div>
+
+                            @if (skillInfo.Contexts is { Length: > 0 })
+                            {
+                                <div class="skill-contexts">
+                                    @foreach (var context in skillInfo.Contexts)
+                                    {
+                                        <span class="skill-context">
+                                            @SkillContextToString(context)
+                                        </span>
+                                    }
+                                </div>
+                            }
+
+                            @if (skillInfo.LastDocumentedYear is int year)
+                            {
+                                <div class="skill-last-used">
+                                    Last documented: @year
+                                </div>
+                            }
 
                             @if (!string.IsNullOrWhiteSpace(skillInfo.Comment))
                             {
@@ -210,6 +241,15 @@ else
                 @SkillLevelToString(level)
             </span>
         }
+    </div>
+
+    <div class="mt-3">
+        <small class="text-muted">
+            Professional experience is estimated from
+            documented employment and assignments.
+            Independent projects are not included
+            in professional experience estimates.
+        </small>
     </div>
 }
                </div>
@@ -261,20 +301,34 @@ else
         ShowMore = !ShowMore;
     }
 
-    class SkillInfo 
+    class SkillInfo
     {
         public int Level { get; set; }
 
+        public int? ProfessionalYears { get; set; }
+
+        public int? LastDocumentedYear { get; set; }
+
+        public SkillContext[]? Contexts { get; set; }
+        
         public string? Comment { get; set; }
 
         public LinkInfo? Link { get; set; }
     }
 
-    class LinkInfo 
+    class LinkInfo
     {
-        public string Title { get; set; }
+        public string Title { get; set; } = string.Empty;
 
-        public string Href { get; set; }
+        public string Href { get; set; } = string.Empty;
+    }
+
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    enum SkillContext
+    {
+        Professional,
+        Independent,
+        Education
     }
 
     string SkillLevelToString(int skillLevel)
@@ -286,6 +340,17 @@ else
             4 => "Proficient",
             5 => "Expert",
             _ => "Invalid"
+        };
+    }
+
+    string SkillContextToString(SkillContext context)
+    {
+        return context switch
+        {
+            SkillContext.Professional => "Professional",
+            SkillContext.Independent => "Independent projects",
+            SkillContext.Education => "Education",
+            _ => context.ToString()
         };
     }
 

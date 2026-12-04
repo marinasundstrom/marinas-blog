@@ -124,11 +124,31 @@ dl.skills dd {
     outline-offset: 2px;
 }
 
+/* Skill heading */
+
+.skill-heading {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 2px;
+}
+
 .skill-name {
     font-size: .9rem;
     font-weight: 500;
     min-width: 0;
+    overflow-wrap: anywhere;
 }
+
+.skill-experience {
+    font-size: .75rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--bs-secondary-color);
+}
+
+/* Proficiency indicator */
 
 .skill-level {
     display: flex;
@@ -147,6 +167,8 @@ dl.skills dd {
 .skill-segment.filled {
     background-color: var(--brand-color);
 }
+
+/* Expanded skill */
 
 .skill-item[open] {
     background-color: var(--bs-tertiary-bg);
@@ -168,6 +190,34 @@ dl.skills dd {
     font-weight: 600;
     color: var(--bs-secondary-color);
 }
+
+/* Experience contexts */
+
+.skill-contexts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    margin: .5rem 0;
+}
+
+.skill-context {
+    display: inline-block;
+    padding: .15rem .5rem;
+    border-radius: 4px;
+    background-color: var(--bs-secondary-bg);
+    color: var(--bs-secondary-color);
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.skill-last-used {
+    font-size: .75rem;
+    color: var(--bs-secondary-color);
+    margin-bottom: .5rem;
+}
+
+/* Legend */
 
 .skill-legend {
     display: flex;

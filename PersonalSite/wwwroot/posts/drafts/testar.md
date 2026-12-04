@@ -34,7 +34,7 @@ The pressure came to find a new assignment. You believe that I was not very keen
 
 Me and some other consultants where introduced to a man who had approached the consultancy company about doing some work for him. We had our individual interviews with the man and he was impressed with me. He excitingly told me that I was an underused resource. The other consultants had declined because they did not believe in what he wanted them to get done. Apparently, they had got another impression of him. It was not even entirely clear what the scope was at the time, but he had a plan.
 
-My manager insisted that I should take the assignment to get some experience to put on my CV/Resumé. I felt obligated and did not refuse.
+My manager insisted that I should take the assignment to get some experience to put on my CV/CV. I felt obligated and did not refuse.
 
 I remember my first day coming to the man's room in an office hotel. I was 15 minutes late and he got very angry because of that. He was being very strict, telling me to carefully write down his instructions on paper. The day after he presumably went on a business trip.
 

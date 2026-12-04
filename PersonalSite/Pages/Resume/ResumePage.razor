@@ -1,4 +1,5 @@
 @page "/resume"
+@page "/cv"
 @using System.IO
 @using System.Linq
 @using System.Text.Json
@@ -7,12 +8,12 @@
 @inject HttpClient Http
 @inject IJSRuntime JSRuntime
 
-<PageTitle>Resumé - Marina Sundström</PageTitle>
+<PageTitle>CV - Marina Sundström</PageTitle>
 
 <div class="row">
     <article class="sections">
 
-        <h1>Resumé</h1>
+        <h1>CV</h1>
 
         @if(!loaded) 
         {
@@ -25,11 +26,11 @@
         </section>
 
         <div class="my-3">
-                <b>Links: </b> <a href="/resume#experience">Experience</a>
+                <b>Jump to: </b> <a href="/cv#experience">Experience</a>
                 <text>&bull;</text>
 
-                <a href="/resume#education">Education</a>
-                <text>&bull;</text> <a href="/resume#skills">Skills</a>
+                <a href="/cv#education">Education</a>
+                <text>&bull;</text> <a href="/cv#skills">Skills</a>
         </div>
 
             <div style="font-family: unset; font-family: var(--font1) !important;">
@@ -206,12 +207,20 @@ else
                                 </div>
                             }
 
-                            @if (skillInfo.LastDocumentedYear is int year)
-                            {
-                                <div class="skill-last-used">
-                                    Last documented: @year
-                                </div>
-                            }
+                            <div class="skill-last-used">
+                                @if (skillInfo.FirstDocumentedYear is int year)
+                                {
+                                    <text>First documented: @year</text>
+
+                                    <text> &bull; </text>
+                                }
+
+                                @if (skillInfo.LastDocumentedYear is int year2)
+                                {
+                                    <text>Last documented: @year2</text>
+                                }
+                            </div>
+
 
                             @if (!string.IsNullOrWhiteSpace(skillInfo.Comment))
                             {
@@ -305,9 +314,11 @@ else
     {
         public int Level { get; set; }
 
-        public int? ProfessionalYears { get; set; }
+        public int? FirstDocumentedYear { get; set; }
 
         public int? LastDocumentedYear { get; set; }
+
+        public int? ProfessionalYears { get; set; }
 
         public SkillContext[]? Contexts { get; set; }
         

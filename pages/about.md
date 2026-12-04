@@ -33,6 +33,6 @@ philosophizing over a good cup of coffee, and making tasty cocktails.
 
 You can explore my [portfolio](/portfolio), read my
 [articles](/articles), or learn more about my professional
-experience in my [resumé](/resume).
+experience in my [CV](/cv).
 
 Here is a more extensive [presentation](/presentation) of myself.

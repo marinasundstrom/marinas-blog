@@ -13,7 +13,7 @@ My career began with a project [developing software for emergency response servi
 
 My primary expertise is in C# and .NET, with experience spanning application development, system integration, and distributed systems.
 
-You can find more information about my professional experience and technical competencies in my [resumé](/resume).
+You can find more information about my professional experience and technical competencies in my [CV](/cv).
 
 ### Software development
 

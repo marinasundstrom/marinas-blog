@@ -141,75 +141,74 @@ h2[b-7589bh6t3o] {
     color: var(--bs-secondary-color, #64748b);
     margin-top: .15rem;
 }
+/* /Pages/Resume/EducationView.razor.rz.scp.css */
+
+.experience-metadata[b-f7k62buazh] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .15rem .65rem;
+    color: var(--bs-secondary-color, #64748b);
+    font-size: .875rem;
+    line-height: 1.5;
+}
+.metadata-location[b-f7k62buazh] {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .65rem;
+}
+.metadata-location[b-f7k62buazh]::before {
+    content: "•";
+    color: var(--bs-secondary-color, #64748b);
+}
+
+.education-title[b-f7k62buazh] { margin: 0 0 .25rem; }
+.education-field[b-f7k62buazh] { margin: 0 0 .2rem; }
+.education-metadata[b-f7k62buazh] { margin-bottom: 1rem; }
 /* /Pages/Resume/ExperienceList.razor.rz.scp.css */
 .consultant-tag[b-gzzl0v4m7v] {
     display: inline;
     margin: 0;
-    color: gray;
-    padding-left: 10px;
+    color: var(--bs-secondary-color);
+    padding-inline-start: .5rem;
 }
+
+/* Experience hierarchy */
 
 ol.timeline[b-gzzl0v4m7v] {
-    list-style-type: none;
-    position: relative;
-    margin-left: -85px;
-    padding-left: 65px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-inline-start: 2px solid #94a3b8;
 }
 
-ol.timeline[b-gzzl0v4m7v]:before {
-    content: ' ';
-    background: #8188e6;
-    display: inline-block;
-    position: absolute;
-    left: 25px;
-    width: 2px;
-    height: 100%;
-    z-index: 400;
+ol.timeline>li[b-gzzl0v4m7v] {
+    margin: 0;
+    padding-inline-start: 1rem;
+    min-width: 0;
 }
 
-ol.timeline > li[b-gzzl0v4m7v] {
-    margin: 20px 0;
-    padding-left: 20px;
+ol.timeline>li+li[b-gzzl0v4m7v] {
+    margin-top: 1.5rem;
 }
 
-ol.timeline > li h3[b-gzzl0v4m7v] {
-    margin-block-start: -3px;
+ol.timeline>li:first-child>div[b-gzzl0v4m7v] {
+    margin-top: 0 !important;
 }
 
-ol.timeline > li[b-gzzl0v4m7v]:before {
-    content: ' ';
-    background: #8188e6;
-    display: inline-block;
-    position: absolute;
-    border-radius: 50%;
-    border: 3px solid #8188e6;
-    top: -3px;
-    left: 16.1px;
-    width: 20px;
-    height: 20px;
-    z-index: 400;
+ol.timeline>li:last-child>div[b-gzzl0v4m7v] {
+    margin-bottom: 0 !important;
 }
 
-@media(max-width: 602px) 
-{
-    ol.timeline[b-gzzl0v4m7v] {
-        margin-left: -65px;
+/* Mobile */
+
+@media (max-width: 602px) {
+    ol.timeline>li[b-gzzl0v4m7v] {
+        padding-inline-start: .65rem;
     }
 
-    ol.timeline > li[b-gzzl0v4m7v] {
-        margin: 20px 0;
-        padding-left: 0;
-    }
-}
-
-@media (prefers-color-scheme: dark) {
-
-    ol.timeline[b-gzzl0v4m7v]:before {
-        background: #696969;
-    }
-
-    ol.timeline > li[b-gzzl0v4m7v]:before {
-        border: 3px solid #6f42c1;
+    ol.timeline>li+li[b-gzzl0v4m7v] {
+        margin-top: 1.25rem;
     }
 }
 /* /Pages/Resume/ExperienceProjectList.razor.rz.scp.css */
@@ -225,7 +224,7 @@ ol.timeline > li[b-gzzl0v4m7v]:before {
     padding-inline-start: .9rem;
     min-width: 0;
 }
-.project-title[b-uxfruvwc3t] { font-size: .95rem; font-weight: 600; line-height: 1.5; }
+.project-title[b-uxfruvwc3t] { font-size: .9rem; font-weight: 600; line-height: 1.5; }
 .project-description[b-uxfruvwc3t] {
     font-size: .875rem;
     line-height: 1.6;
@@ -238,12 +237,43 @@ ol.timeline > li[b-gzzl0v4m7v]:before {
     margin: 0 0 1.5rem;
 }
 .detail-heading[b-tsvu0eooe1] {
-    font-size: .78rem;
+    font-size: .95rem;
     font-weight: 600;
-    letter-spacing: .045em;
-    text-transform: uppercase;
+    line-height: 1.5;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--bs-body-color);
+    margin: 0 0 .75rem;
+}
+
+.experience-header[b-tsvu0eooe1] {
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+.employment-line[b-tsvu0eooe1] {
+    margin-bottom: .2rem;
+}
+.experience-description[b-tsvu0eooe1] {
+    margin-bottom: 1.25rem;
+}
+
+.experience-metadata[b-tsvu0eooe1] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .15rem .65rem;
     color: var(--bs-secondary-color, #64748b);
-    margin: 0 0 .85rem;
+    font-size: .875rem;
+    line-height: 1.5;
+}
+.metadata-location[b-tsvu0eooe1] {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .65rem;
+}
+.metadata-location[b-tsvu0eooe1]::before {
+    content: "•";
+    color: var(--bs-secondary-color, #64748b);
 }
 /* /Pages/Resume/ResumePage.razor.rz.scp.css */
 .card[b-duje4fbsg8] {

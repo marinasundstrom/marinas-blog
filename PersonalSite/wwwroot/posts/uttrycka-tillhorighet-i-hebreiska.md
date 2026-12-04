@@ -1,5 +1,6 @@
 ---
 title: Uttrycka tillhörighet, innehav, och befintlighet i hebreiska
+summary: "En genomgång av hur man i hebreiskan uttrycker tillhörighet, ägande och existens, med fokus på språkets grammatiska konstruktioner."
 published: 2025-04-21
 tags: [Languages, Hebrew, på svenska, hebreiska] 
 ---

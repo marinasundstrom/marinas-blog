@@ -1,5 +1,11 @@
 ---
 title: Exploring dependency injection in .NET
+summary: >
+  A practical exploration of dependency injection and inversion of control
+  in .NET, covering service registration, resolution, lifetimes, scopes
+  and keyed services introduced in .NET 8. The article also demonstrates
+  integration with ASP.NET Core and alternative service containers
+  such as Autofac.
 published: 2023-11-09
 tags: [C#, .NET]
 ---

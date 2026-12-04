@@ -1,5 +1,11 @@
 ---
 title: Blazor Web Apps in ASP.NET Core 8
+summary: >
+  An exploration of the unified Blazor Web App architecture introduced
+  in ASP.NET Core 8, combining server-side rendering with optional
+  interactivity. The article covers render modes, enhanced navigation,
+  stream rendering, form binding and pre-rendering, demonstrating
+  how Blazor enables flexible web application architectures.
 published: 2023-09-02
 tags: [Blazor, .NET, ASP.NET Core, Web development]
 ---

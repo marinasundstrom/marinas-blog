@@ -1,5 +1,10 @@
 ---
 title: The truth about my first employment
+summary: >
+  A personal reflection on my first employment as a software developer,
+  the friendships and experiences that shaped my early career, and how
+  a change in management transformed a supportive work environment,
+  leaving a lasting impact on my professional confidence.
 published: 2023-01-17
 tags: [Work experience] 
 ---

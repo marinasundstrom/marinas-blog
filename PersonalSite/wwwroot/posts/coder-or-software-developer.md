@@ -1,6 +1,12 @@
 ---
 title: Coder or Software Developer?
 subtitle: What is the difference really?
+summary: >
+  A personal reflection on the distinctions between coders, software
+  developers and software engineers, exploring how professional titles,
+  workplace expectations and team autonomy shape our identity.
+  The article discusses why developing software is about more than
+  simply writing code.
 published: 2023-01-19
 tags: [Software development, Programming] 
 ---

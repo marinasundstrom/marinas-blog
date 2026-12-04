@@ -1,5 +1,11 @@
 ---
 title: The anatomy of an ASP.NET Core app
+summary: >
+  An introduction to the fundamental concepts of ASP.NET Core,
+  covering the application model, dependency injection, HTTP request
+  processing, routing, middleware and Razor components. Practical code
+  examples demonstrate how these concepts fit together when building
+  web applications with .NET 8.
 subtitle: Understanding the basic concepts
 published: 2023-09-07
 tags: [.NET, ASP.NET Core, Web development, Blazor, Razor]

@@ -1,6 +1,12 @@
 ---
 title: Docker and Kubernetes
 subtitle: An Introduction
+summary: >
+  An introduction to Docker and Kubernetes, explaining containerization,
+  layered images, networking and container orchestration. The article
+  explores how these technologies relate to microservices and distributed
+  applications, and how Kubernetes enables scalable and resilient
+  deployments in production environments.
 published: 2021-09-01
 image: /assets/container-ship.jpeg
 tags: [Docker, Kubernetes, DevOps, Distributed applications]

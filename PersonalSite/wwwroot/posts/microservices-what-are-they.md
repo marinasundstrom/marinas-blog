@@ -1,5 +1,11 @@
 ---
 title: Microservices - What are they?
+summary: >
+  An introduction to microservices and the architectural principles behind
+  them, covering service autonomy, bounded contexts, scalability and
+  independent deployment. The article explores both the technical and
+  organizational implications of adopting microservices, emphasizing
+  the mindset rather than the tools or size of individual services.
 published: 2021-09-01
 tags: [Microservices, Distributed applications] 
 ---

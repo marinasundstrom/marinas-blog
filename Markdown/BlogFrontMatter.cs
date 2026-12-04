@@ -11,6 +11,9 @@ public class BlogFrontMatter
     [YamlMember(Alias = "subtitle")]
     public string? Subtitle { get; set; }
 
+    [YamlMember(Alias = "summary")]
+    public string? Summary { get; set; }
+
     [YamlMember(Alias = "author")]
     public string Author { get; set; }
 

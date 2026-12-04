@@ -1,5 +1,10 @@
 ---
 title: "Introduction to .NET"
+summary: >
+  An introduction to the .NET platform, its runtime, programming languages,
+  development tools and application frameworks. The article explores the
+  evolution from the Windows-specific .NET Framework to cross-platform
+  .NET, and the ongoing unification of the ecosystem from a 2021 perspective.
 published: 2021-04-25
 author: "Marina Sundström"
 tags: [.NET, C#]

@@ -16,14 +16,18 @@
         }
         else
         {
-            @foreach (var post in posts)
+            @foreach (PostInfo post in posts)
             {
                 <article class="pt-2 mb-4 mb-md-5">
 
                     <PostHeader Title="@post.Title" Slug="@post.Slug" Subtitle="@post.Subtitle" Author="@post.Author" Published="@post.Published"
                         Tags="@post.Tags" EstimatedTime="@post.EstimatedReadTime" ShowEstimatedTime="true"
                         ShowCommentCount="false" Smaller="true" />
-                        
+
+                    <div class="pt-3">
+                        @(post.Summary is not null ? (MarkupString)post.Summary : string.Empty)
+                    </div>
+
                 </article>             
             }
 
@@ -98,6 +102,6 @@
 
     record IndexPage(IEnumerable<PostInfo> Posts, int Page, int TotalPages);
 
-    record PostInfo(string Title, string? Subtitle, string Slug, string Author, string? Image, DateTime Published, TimeSpan?
+    record PostInfo(string Title, string? Subtitle, string? Summary, string Slug, string Author, string? Image, DateTime Published, TimeSpan?
     EstimatedReadTime, string Excerpt, string[] Tags);
 }

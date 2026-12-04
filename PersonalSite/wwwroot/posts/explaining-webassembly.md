@@ -1,5 +1,11 @@
 ---
 title: "Explaining WebAssembly"
+summary: >
+  An introduction to WebAssembly from a 2019 perspective, exploring
+  its origins, execution model and role as a portable compilation target.
+  The article discusses JavaScript interoperability, supported programming
+  languages, practical use cases and the potential of WebAssembly
+  beyond the browser.
 published: 2019-05-25
 tags: [WebAssembly, Web]
 ---

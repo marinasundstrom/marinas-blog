@@ -57,7 +57,7 @@ foreach (var file in Directory.GetFiles(postsDir, "*.md"))
     var estimatedTime = TimeSpan.FromMinutes(
         markdownEstimator.ReadTimeInMinutes(text));
 
-    var post = new PostInfo(frontMatter.Title, frontMatter.Subtitle, fileName, frontMatter.Author, frontMatter.Image, frontMatter.Published, estimatedTime, excerpt, frontMatter.Tags);
+    var post = new PostInfo(frontMatter.Title, frontMatter.Subtitle, frontMatter.Summary, fileName, frontMatter.Author, frontMatter.Image, frontMatter.Published, estimatedTime, excerpt, frontMatter.Tags);
 
     posts.Add(post);
 
@@ -116,4 +116,4 @@ foreach (var tag in tags)
 
 record IndexPage(string? Name, IEnumerable<PostInfo> Posts, int Page, int TotalPages);
 
-record PostInfo(string Title, string? Subtitle, string Slug, string Author, string? Image, DateTime? Published, TimeSpan? EstimatedReadTime, string Excerpt, string[] Tags);
+record PostInfo(string Title, string? Subtitle, string? Summary, string Slug, string Author, string? Image, DateTime? Published, TimeSpan? EstimatedReadTime, string Excerpt, string[] Tags);

@@ -1,5 +1,11 @@
 ---
 title: "Introduction to Blazor"
+summary: >
+  An introduction to Blazor from its early days in 2019, exploring
+  its origins, component model, Razor syntax and rendering architecture.
+  The article compares client-side WebAssembly and server-side hosting
+  models, demonstrating how developers can build interactive web
+  applications using C# and .NET.
 published: 2019-05-30
 tags: [Blazor, .NET, Web, WebAssembly]
 ---

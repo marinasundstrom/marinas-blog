@@ -1,5 +1,10 @@
 ---
 title: C# features that Java doesn't have
+summary: >
+  An overview of distinctive features in C# and .NET that have no direct
+  equivalent in Java, including value types, delegates, extension methods,
+  LINQ, async/await, generics and expression trees. Illustrated with code
+  examples and comparisons between the two languages.
 published: 2023-04-14
 tags: [.NET, C#]
 ---

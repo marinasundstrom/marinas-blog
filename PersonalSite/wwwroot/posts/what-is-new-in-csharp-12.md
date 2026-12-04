@@ -1,5 +1,11 @@
 ---
 title: What is new in C# 12
+summary: >
+  A look at selected features introduced in C# 12 with .NET 8,
+  including primary constructors, collection expressions, expanded
+  type aliases and default parameters for lambda expressions.
+  Illustrated with practical code examples and personal reflections
+  on the evolution of the language.
 published: 2023-11-13
 tags: [C#, .NET, Programming languages]
 ---

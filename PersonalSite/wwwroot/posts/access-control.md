@@ -1,5 +1,11 @@
 ---
 title: "Project Highlight: Access Control"
+summary: >
+  A highlight of my personal Access Control project, an IoT-based
+  security system built with Raspberry Pi, C#, .NET and Azure.
+  The article explores its origins, hardware integration, distributed
+  architecture, web and mobile interfaces, and its evolution
+  into an open-source learning project.
 published: 2021-11-16
 image: /assets/accesscontrol.jpg
 tags: [Projects, .NET, Web, Distributed applications]

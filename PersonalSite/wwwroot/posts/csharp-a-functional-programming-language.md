@@ -1,5 +1,11 @@
 ---
 title: C# - a functional programming language?
+summary: >
+  An exploration of functional programming principles and how they apply
+  to C#, covering immutability, pure functions, type inference, generics,
+  pattern matching and declarative programming. The article examines how
+  C# combines multiple programming paradigms and how functional concepts
+  can help developers write more expressive and predictable code.
 published: 2025-04-21
 tags: [C#, .NET, Programming languages, Functional programming]
 draft: true

@@ -1,5 +1,6 @@
 ---
-title: What is Antisemitism?  
+title: What is Antisemitism?
+summary: "An exploration of historical and contemporary antisemitism, its recurring stereotypes and prejudices, and the relationship between antisemitism and anti-Zionism."
 published: 2025-04-25  
 tags: [Social issues, Jewish]  
 ---

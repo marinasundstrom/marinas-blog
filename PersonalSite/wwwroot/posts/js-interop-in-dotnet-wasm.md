@@ -1,5 +1,11 @@
 ---
 title: "JavaScript interop in .NET on WebAssembly"
+summary: >
+  An exploration of JavaScript interoperability in .NET on WebAssembly
+  using Blazor, covering bidirectional method invocation, object references
+  and DOM manipulation. The article also examines early developments in
+  the Mono WebAssembly SDK and the potential for .NET bindings to browser APIs
+  as envisioned in 2019.
 published: 2019-10-20
 tags: [.NET, WebAssembly, WASM, JavaScript, Blazor]
 ---

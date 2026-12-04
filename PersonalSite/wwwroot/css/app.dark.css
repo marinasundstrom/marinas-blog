@@ -1,19 +1,22 @@
-/*
-[data-bs-theme='dark'] .bg-brand {
-    background-color: #282634 !important;
-    border-bottom: 1px solid #323232;
+[data-bs-theme='dark'] {
+    --bs-body-color: #c9cdd2;
+    --bs-body-color-rgb: 201, 205, 210;
+    --bs-heading-color: #e9ecef;
+    --bs-secondary-color: #9ca3af;
 }
-*/
 
+/* Cards */
+[data-bs-theme='dark'] .card {
+    background-color: #2b3137 !important;
+    box-shadow: none;
+}
+
+/* Buttons */
 [data-bs-theme='dark'] .btn.btn-outline-secondary {
     color: #f3f3f3;
 }
 
-[data-bs-theme='dark'] .card {
-    background-color: #2b3137 !important;
-    /* #2b2e32; */
-}
-
+/* Pagination */
 [data-bs-theme='dark'] .page-item .page-link {
     background-color: inherit;
     color: white;
@@ -24,51 +27,41 @@
 }
 
 [data-bs-theme='dark'] .page-item.disabled .page-link {
-    color: gray;
-    background-color: rgb(35, 35, 35) !important;
+    color: var(--bs-secondary-color);
+    background-color: #232323 !important;
 }
 
+/* Badges */
 [data-bs-theme='dark'] .badge,
 [data-bs-theme='dark'] .badge.tag {
-    background-color: rgb(80 75 75) !important;
-    color: white !important;
+    background-color: #3d444d !important;
+    color: #dce1e7 !important;
 }
 
-.badge.mini {
-    font-size: font-size: var(--bs-body-font-size);
+[data-bs-theme='dark'] .badge.tag {
+    font-weight: 500;
 }
 
 [data-bs-theme='dark'] a.badge:hover {
-    color: lightgray;
-}
-
-[data-bs-theme='dark'] .text-muted {
-    color: #898d91 !important;
-}
-
-[data-bs-theme='dark'].badge.tag {
-    background-color: #596883 !important;
-    color: #ffffffab !important;
-    font-weight: 460;
+    background-color: #4b535e !important;
+    color: #fff !important;
 }
 
 [data-bs-theme='dark'] .badge.comment-badge {
-    background-color: rgb(190, 190, 190) !important;
-    color: #46464D !important;
+    background-color: #bebebe !important;
+    color: #46464d !important;
 }
 
-[data-bs-theme='dark'] section a:not(.btn) {
+/* Typography */
+[data-bs-theme='dark'] .text-muted {
+    color: var(--bs-secondary-color) !important;
+}
+
+/* Links */
+[data-bs-theme='dark'] section a:not(.btn):not(.badge) {
     color: #7fc1ee;
 }
 
-[data-bs-theme='dark'] section a:hover:not(.btn) {
-    color: #4786af;
-}
-
-[data-bs-theme='dark'] section a.nav-link {
-    color: #7fc1ee;
-}
-
-[data-bs-theme='dark'] section a.nav-link:hover {
-    color: #4786af;
+[data-bs-theme='dark'] section a:hover:not(.btn):not(.badge) {
+    color: #a4d5f5;
 }

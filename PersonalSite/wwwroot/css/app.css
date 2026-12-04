@@ -2,16 +2,40 @@
 @import url('app.dark.css');
 @import url('syntax.css');
 @import url('syntax.dark.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
   --brand-color: #9e4172;
-  /*#1170c6;*/
   --brand-color-dark: #58173a;
-  /* #194e7e */
+
+  --font-body: 'Inter', sans-serif;
+  --font-heading: 'Manrope', sans-serif;
+
+  --bs-font-sans-serif: var(--font-body);
+  --bs-body-font-family: var(--font-body);
+  --bs-body-font-size: 1rem;
+  --bs-body-font-weight: 400;
+  --bs-body-line-height: 1.65;
 }
 
 .bg-brand {
   background-color: var(--brand-color) !important;
+}
+
+.navbar-brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.nav-item,
+.nav-link {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+.nav-link {
+  font-size: 0.95rem;
 }
 
 [data-bs-theme='dark'] .bg-brand {
@@ -20,7 +44,15 @@
 }
 
 [data-bs-theme='light'] .bg-body-tertiary {
-  background-color: rgb(247 247 247) !important;
+  background-color: #ffffff !important;
+}
+
+[data-bs-theme='light'] .card {
+  background-color: #fff !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    0 6px 20px rgba(0, 0, 0, 0.06) !important;
 }
 
 [data-bs-theme='dark'] .btn.btn-primary {
@@ -30,17 +62,10 @@
 
 html,
 body {
-  font-family: 'Roboto', sans-serif;
-
+  font-family: var(--font-body);
   scroll-padding-top: 80px;
-  /* adjust to match your fixed header */
   scroll-behavior: smooth;
-
   overflow-x: hidden;
-}
-
-html,
-body {
   overflow-y: auto;
 }
 
@@ -49,12 +74,14 @@ dl dt,
 dl dd,
 ul,
 ol {
-  margin-top: 0.6 em;
-  margin-bottom: 0.6 em !important;
+  margin-top: 0.6em;
+  margin-bottom: 0.6em !important;
 }
 
-.navbar ul {
-  margin-top: 0;
+.navbar ul,
+.navbar ol {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
 }
 
 dl dt {
@@ -92,9 +119,39 @@ h1,
 h2,
 h3,
 h4,
-h5 {
-  font-weight: normal;
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
   margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+h5 {
+  font-size: 1.125rem;
+}
+
+h6 {
+  font-size: 1rem;
 }
 
 h2+h3 {
@@ -308,7 +365,11 @@ hr {
 .badge.tag {
   background-color: rgb(231 231 231);
   color: #4b4b4b;
-  font-weight: 400;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  padding: 0.4em 0.75em;
 }
 
 .badge.comment-badge {
@@ -319,9 +380,9 @@ hr {
 }
 
 p {
-  line-height: 1.5em;
   font-size: 1rem;
-  letter-spacing: .00938em;
+  line-height: 1.65;
+  letter-spacing: 0;
 }
 
 /*
@@ -389,10 +450,6 @@ ul li, ol li {
   }
 }
 
-.nav-item {
-  font-weight: 400;
-}
-
 
 .my-special {
   margin-top: .134rem !important;
@@ -420,16 +477,15 @@ header h2.post-subtitle {
   padding: 0 !important;
 }
 
-.inner,
 .inner {
   max-width: 48rem !important;
   margin-right: auto;
   margin-left: auto;
 }
 
-@media only screen and (max-width: 768px) {}
-
 .btn {
+  font-family: var(--font-body);
+  font-weight: 500;
   padding-left: 15px;
   padding-right: 15px;
   border-radius: 25px;
@@ -490,4 +546,79 @@ header h2.post-subtitle {
 table.table td[colspan],
 table.table th[colspan] {
   text-align: center;
+}
+
+/* Long-form article typography: apply article-body to the article content wrapper. */
+.article-body {
+  max-width: 85ch;
+  min-width: 0;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+.article-body p {
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+/* Apply table-of-contents to the existing navigation wrapper. */
+.table-of-contents a.active {
+  color: var(--brand-color);
+  border-left-color: var(--brand-color);
+}
+
+[data-bs-theme='dark'] .table-of-contents a.active {
+  color: #e5a5c8;
+  border-left-color: #e5a5c8;
+}
+
+/* Navbar alignment */
+@media (min-width: 992px) {
+
+  .navbar .navbar-collapse,
+  .navbar .navbar-nav {
+    align-items: center;
+  }
+
+  .navbar .nav-item {
+    display: flex;
+    align-items: center;
+    margin-block: 0 !important;
+    padding-block: 0 !important;
+  }
+
+  .navbar .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  /* Social media buttons */
+  .navbar .nav-link:has(.icon-responsive) {
+    justify-content: center;
+    width: 36px;
+    height: 40px;
+    padding: 0 !important;
+  }
+
+  /* Social media icons */
+  .navbar .icon-responsive {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    line-height: 1;
+    margin: 0;
+  }
+
+  /* Theme selector */
+  .navbar .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    gap: 0.3rem;
+  }
 }

@@ -7,33 +7,53 @@ on:
   pull_request:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    steps:
-      # Checkout the code
-      - uses: actions/checkout@v3
 
-      # Install .NET Core SDK
-      - name: Setup .NET Core
-        uses: actions/setup-dotnet@v3
+    permissions:
+      contents: ${{ github.event_name == 'pull_request' && 'read' || 'write' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 9.0.x
-          
-      # Install dotnet wasm buildtools workload
+          dotnet-version: '11.0.x'
+
       - name: Install .NET WASM Build Tools
         run: dotnet workload install wasm-tools
 
-      - name: Process .NET Core Project
-        run: dotnet run --project Processor/Processor.csproj
+      - name: Process content
+        run: dotnet run --project Processor/Processor.csproj -c Release
 
-      # Publishes Blazor project to the release-folder
-      - name: Publish .NET Core Project
-        run: env PRERENDER=true dotnet publish PersonalSite/PersonalSite.csproj -c:Release -o dist/PersonalSite
+      - name: Publish Blazor application
+        env:
+          PRERENDER: 'true'
+        run: >
+          dotnet publish PersonalSite/PersonalSite.csproj
+          -c Release
+          -o dist/PersonalSite
 
-      - name: Commit wwwroot to GitHub Pages
+      - name: Prepare GitHub Pages
+        run: touch dist/PersonalSite/wwwroot/.nojekyll
+
+      - name: Deploy to GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BRANCH: gh-pages
-          FOLDER: dist/PersonalSite/wwwroot
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: gh-pages
+          folder: dist/PersonalSite/wwwroot
+          clean: true

@@ -5,8 +5,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --brand-color: #9e4172;
-  --brand-color-dark: #58173a;
+  --brand-color: #52708d;
+  --brand-color-dark: #344b63;
 
   --font-body: 'Inter', sans-serif;
   --font-heading: 'Manrope', sans-serif;
@@ -41,10 +41,6 @@
 [data-bs-theme='dark'] .bg-brand {
   background-color: var(--brand-color-dark) !important;
   /* #194e7e !important;*/
-}
-
-[data-bs-theme='light'] .bg-body-tertiary {
-  background-color: #ffffff !important;
 }
 
 [data-bs-theme='light'] .card {

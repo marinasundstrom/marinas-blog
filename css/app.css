@@ -327,13 +327,14 @@ hr {
 /* CUSTOM */
 
 .badge.tag {
-  background-color: rgb(231 231 231);
-  color: #4b4b4b;
+  background-color: var(--bs-secondary-bg);
+  color: var(--bs-secondary-color);
   font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: -0.01em;
-  padding: 0.4em 0.75em;
+  padding: .15rem .5rem;
+  border-radius: 4px;
 }
 
 .badge.comment-badge {

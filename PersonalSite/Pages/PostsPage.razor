@@ -5,40 +5,72 @@
 @inject HttpClient Http
 @inject NavigationManager NavigationManager
 
-<div class="row container">
-    <div class="col-sm-12 col-md-8">
-        <PageTitle>Marina Sundström</PageTitle>
+<PageTitle>Marina Sundström</PageTitle>
 
-        <h1>Articles</h1>
+<div class="container">
+    <div class="articles-layout">
 
-        @if (posts is null)
-        {
-            <text>Loading articles</text>
-        }
-        else
-        {
-            @foreach (PostInfo post in posts)
+        <section class="author-bio">
+
+            <a href="/images/profile.jpeg" class="author-avatar">
+                <img src="/images/profile.jpeg" alt="Marina Sundström" class="rounded-circle" />
+            </a>
+
+            <h2>Marina Sundström</h2>
+
+            <p>
+                I'm a software engineer with a background in .NET,
+                system integration and product development. I'm
+                curious about how software systems fit together,
+                from programming languages and developer tooling
+                to distributed applications.
+            </p>
+
+            <p>
+                Here I share my projects, technical explorations
+                and reflections on software development.
+            </p>
+
+            <a href="/about-me">More about me</a>
+
+        </section>
+
+        <section class="article-list">
+            <h1>Articles</h1>
+
+            @if (posts is null)
             {
-                <article class="pt-2 mb-4 mb-md-5">
-
-                    <PostHeader Title="@post.Title" Slug="@post.Slug" Subtitle="@post.Subtitle" Author="@post.Author" Published="@post.Published"
-                        Tags="@post.Tags" EstimatedTime="@post.EstimatedReadTime" ShowEstimatedTime="true"
-                        ShowCommentCount="false" Smaller="true" />
-
-                    <div class="pt-3">
-                        @(post.Summary is not null ? (MarkupString)post.Summary : string.Empty)
-                    </div>
-
-                </article>             
+                <text>Loading articles...</text>
             }
+            else
+            {
+                @foreach (PostInfo post in posts)
+                {
+                    <article class="pt-2 mb-4 mb-md-5">
 
-            <Pagination Page="@Page.GetValueOrDefault()" PageCount="@totalPages" PageChanged="OnPageChanged" Href="/articles" />
-        }
-    </div>
+                        <PostHeader Title="@post.Title" Slug="@post.Slug" Subtitle="@post.Subtitle" Author="@post.Author"
+                                    Published="@post.Published" Tags="@post.Tags" EstimatedTime="@post.EstimatedReadTime"
+                                    ShowEstimatedTime="true" ShowCommentCount="false" Smaller="true" />
 
-    <div class="col-md-4">
-        <h3>Tags</h3>
-        <Tags />
+                        <div class="pt-3">
+                            @(post.Summary is not null
+                                ? (MarkupString)post.Summary
+                                : string.Empty)
+                        </div>
+
+                    </article>
+                }
+
+                <Pagination Page="@Page.GetValueOrDefault()" PageCount="@totalPages" PageChanged="OnPageChanged"
+                            Href="/articles" />
+            }
+        </section>
+
+        <aside class="article-tags">
+            <h3>Tags</h3>
+            <Tags />
+        </aside>
+
     </div>
 </div>
 

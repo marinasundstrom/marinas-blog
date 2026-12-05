@@ -139,6 +139,18 @@ Flera av mina projekt har jag utvecklat parallellt under flera år, och många f
 
 För mig handlar mjukvaruutveckling om hela produktens livscykel – från idé och tekniskt utforskande till implementation, publicering och fortsatt utveckling. AI har gett mig bättre förutsättningar att arbeta med den helheten som enskild utvecklare.
 
+## Att hitta en balans
+
+En av mina stora utmaningar har varit att hantera situationer där jag förbrukat min veckokvot för Codex och behövt vänta på att den återställs. När man vant sig vid en viss utvecklingstakt kan det vara frustrerande.
+
+Det har samtidigt fått mig att reflektera över mitt arbetssätt. Jag kan fortfarande skriva kod själv och återfinna glädjen i det. Jag kan också fortsätta använda ChatGPT som bollplank för att utforska idéer, fördjupa min förståelse och planera kommande förändringar.
+
+Jag tror att det är viktigt att hitta en balans mellan att själv programmera, resonera tillsammans med AI och låta agenter arbeta självständigt.
+
+Det är en balans som även branschen behöver hitta. Om vi ensidigt fokuserar på att maximera produktionstakten med hjälp av agenter riskerar vi att förvandla utvecklingsarbetet till en kodfabrik.
+
+Vi behöver fortfarande ägna tid åt att diskutera, förstå och planera det vi bygger. Den tid vi sparar på implementationen behöver inte nödvändigtvis användas till att producera ännu mer kod.
+
 ## Från egna projekt till utveckling i team
 
 Trots mina erfarenheter av kodande agenter är jag mer försiktig med att låta dem göra omfattande förändringar i en befintlig kodbas som YourBrand, där många tidigare designbeslut och samband behöver beaktas.

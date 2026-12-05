@@ -102,12 +102,10 @@ h2[b-7589bh6t3o] {
 
 @media (min-width: 992px) {
     .toc[b-vvt2r16sun] {
-        position: -webkit-sticky;
         position: sticky;
-        top: 5rem;
-        right: 0;
-        z-index: 2;
-        height: calc(100vh - 7rem);
+        top: 90px;
+        align-self: start;
+        max-height: calc(100dvh - 110px);
         overflow-y: auto;
     }
 }
@@ -662,6 +660,16 @@ nav[b-91g1tr0sf9] {
 @media (max-width: 992px) {
     [b-91g1tr0sf9] .on-sm {
         display: block;
+    }
+}
+
+nav[b-91g1tr0sf9] {
+    font-size: .875rem;
+}
+
+@media (min-width: 992px) {
+    nav[b-91g1tr0sf9] {
+        scrollbar-width: thin;
     }
 }
 /* /Shared/Tags.razor.rz.scp.css */

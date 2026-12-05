@@ -5,7 +5,7 @@ export function init() {
     dispose();
 
     const toc = document.getElementById("TableOfContents");
-    const content = document.querySelector(".main > .content");
+    const content = document.querySelector(".main > .page-content");
 
     if (!toc || !content) return;
 

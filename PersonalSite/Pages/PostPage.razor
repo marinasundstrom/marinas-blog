@@ -60,12 +60,14 @@ else
             <TableOfContents />
         </div>
 
-        <div class="content">
-            <MarkdownView Content="@post.Content" />
+        <div class="page-content">
+            <div class="prose">
+                <MarkdownView Content="@post.Content" />
+            </div>
 
             @if (isBlog)
             {
-                <div style="margin-top: 42px;">
+                <div class="post-comments">
                     <DisqusThread />
                 </div>
             }

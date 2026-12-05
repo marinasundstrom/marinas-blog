@@ -133,28 +133,29 @@ h6 {
   line-height: 1.25;
   letter-spacing: -0.015em;
   margin-bottom: 1rem;
+  overflow-wrap: break-word;
 }
 
 h1 {
-  font-size: 2.5rem;
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.025em;
 }
 
 h2 {
-  font-size: 2rem;
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
 }
 
 h3 {
-  font-size: 1.5rem;
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.5rem);
 }
 
 h4 {
-  font-size: 1.25rem;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.25rem);
 }
 
 h5 {
-  font-size: 1.125rem;
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
 }
 
 h6 {

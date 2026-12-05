@@ -131,9 +131,13 @@ Det är ett typiskt exempel på hur mina projekt kommer till. Jag börjar med at
 
 ## Mitt arbetssätt idag
 
+En av de stora vinsterna med AI för mig som utvecklar på egen hand är att jag har fått en partner att resonera med. Mitt arbetssätt påminner i många avseenden om parprogrammering, där jag kan diskutera problem, bolla idéer och utvärdera olika lösningar tillsammans med AI.
+
+Även när jag låter en agent arbeta självständigt med implementationen är det jag som håller ihop helheten, styr riktningen och följer upp resultatet. Jag kan ifrågasätta lösningar, bidra med egna idéer och ompröva tidigare beslut under arbetets gång.
+
 Under det senaste året har jag i allt större utsträckning gått över till att köra agenter lokalt på min dator och styra arbetet genom ChatGPT-appen på telefonen. Jag följer fortfarande ofta agentens arbete medan jag är ute och promenerar.
 
-Jag har också börjat arbeta mer målorienterat. Istället för att alltid formulera enskilda uppgifter kan jag sätta upp ett övergripande mål och låta agenten arbeta sig igenom de uppgifter som krävs, samtidigt som jag ger återkoppling och justerar riktningen.
+Jag har också börjat arbeta mer målorienterat. Istället för att alltid formulera enskilda uppgifter kan jag sätta upp ett övergripande mål och låta agenten arbeta sig igenom de uppgifter som krävs, samtidigt som jag ger återkoppling och vid behov justerar riktningen.
 
 Det har även blivit lättare att arbeta parallellt genom att koordinera uppgifter som berör samma kodbas eller isolera arbetet i separata Git worktrees.
 

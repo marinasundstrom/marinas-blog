@@ -40,3 +40,16 @@
     content: "•";
     color: var(--bs-secondary-color, #64748b);
 }
+
+.resume-page ::deep .employment-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .5rem;
+}
+
+.resume-page ::deep .employment-type {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+}

@@ -2,74 +2,36 @@
 
 @foreach (var group in Groups)
 {
-    var (company, experiences) = group;
-
-    if (experiences.Count() == 1)
+    var experiences = group.OrderByDescending(x => x.StartDate).ToArray();
+    var latest = experiences.First();
+    if (experiences.Length == 1)
     {
-        var experience = experiences.First();
-
-        <div style="page-break-inside: avoid;">
-            <div class="d-flex">
-                <div class="col-logo">
-                    <Logo Src="@experience.CompanyLogo" Alt="@($"{experience.Company} logo")" Class="ms-md-3 me-md-4"
-                        Href="@experience.Link" />
-                </div>
-
-                <div class="flex-grow-1">
-                    <div class="mb-4 pb-md-1 me-md-4" style="margin-top: 30px !important;">
-                        <h4 class="mt-3">@experience.Title</h4>
-
-                        <ExperienceView Model="@Foo(experience, false)" />
-                    </div>
-                </div>
-            </div>
-        </div>
+        <ExperienceView Model="@(new Obj(latest, false))" />
     }
     else
     {
-        var lastExperience = experiences.First();
-        var firstExperience = experiences.Last();
-
-        <div style="break-inside: avoid-page;">
-    <div class="d-flex">
-        <div class="col-logo">
-            <Logo Src="@firstExperience.CompanyLogo" Alt="@($"{firstExperience.Company} logo")" Class="ms-md-3 me-md-4"
-                Href="@firstExperience.Link" />
-        </div>
-
-        <div class="flex-grow-1 me-md-4 pb-md-1">
-            <h4 style="margin-top: 32px !important;">@firstExperience.Company</h4>
-
-            <p class="text-muted mb-5">
-                @firstExperience.GetStartDate().Humanize2(lastExperience.GetEndDate())</p>
-
-            <ol class="timeline mt-5">
-                @foreach (var experience in experiences
-                       .OrderByDescending(x => x.StartDate)
-                       .ThenByDescending(x => x.EndDate))
-                        {
-                            <li>
-                                <div class="mb-5 pt-1">
-                                    <h5 style="margin-top: -6px !important;">@experience.Title</h5>
-
-                                    <ExperienceView Model="@Foo(experience, true)" />
-                                </div>
-                            </li>
-                        }
-                    </ol>
-                </div>
+        <section class="resume-group">
+            <div class="resume-group-heading">
+                @if (!string.IsNullOrWhiteSpace(latest.CompanyLogo))
+                {
+                    <img class="resume-logo" src="@latest.CompanyLogo" alt="" />
+                }
+                <span class="resume-heading">
+                    <span class="resume-name">@group.Key</span>
+                    <span class="resume-meta">@experiences.Length roles</span>
+                </span>
             </div>
-        </div>
+            <div class="resume-group-roles">
+                @foreach (var experience in experiences)
+                {
+                    <ExperienceView Model="@(new Obj(experience, true))" />
+                }
+            </div>
+        </section>
     }
 }
 
 @code {
-    [Parameter]
-    [EditorRequired]
+    [Parameter, EditorRequired]
     public IEnumerable<IGrouping<string, Experience>> Groups { get; set; } = null!;
-
-    public Obj Foo(Experience experience, bool isSub)
-    {
-        return new Obj(experience, isSub);
-    }
 }

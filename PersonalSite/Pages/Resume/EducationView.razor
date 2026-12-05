@@ -3,81 +3,48 @@
 
 @{
     var education = Model;
-
-    var now = EducationExtensions.GetNowDate();
-
     var startDate = education.GetStartDate();
     DateTime? endDate = education.GetEndDate();
 }
-
-<section class="mb-4" style="page-break-inside: avoid;">
-        <h4 class="education-title">@education.School</h4>
-
-        <p class="education-field">@education.FieldOfStudy</p>
-
-        <div class="experience-metadata education-metadata">
-            <span>@startDate.Humanize(endDate) • @startDate.Humanize2(endDate)</span>
-            @if (!string.IsNullOrWhiteSpace(education.Location))
-            {
-                <span class="metadata-location">@education.Location</span>
-            }
-        </div>
-
-        @if(ShowMore) 
+<details class="resume-item" open="@ShowMore">
+    <summary class="resume-row">
+        @if (!string.IsNullOrWhiteSpace(education.Logo))
         {
-            <div class="mb-2">
-                <MarkdownView Content="@education.Description" />
-            </div>
-            
-            if(education.Activities?.Any() ?? false)
-            {
-                <dl class="mt-4">
-                    <dt>Activities</dt>
-                    <dd><small>@string.Join(" · ", education.Activities)</small></dd>
-                </dl>
-            }
-
-            @if(education.Courses?.Any() ?? false)
-            {
-                <dl class="mt-4">
-                    <dt>Courses</dt>
-                    <dd><small>@string.Join(" · ", education.Courses)</small></dd>
-                </dl>
-            }
-
-            <div class="mt-2">
-                <small><a href="#" @onclick="ToggleShowMore" @onclick:preventDefault><i class="fa fa-chevron-up me-1"></i> Show less</a></small>
+            <img class="resume-logo" src="@education.Logo" alt="" />
+        }
+        <span class="resume-heading">
+            <span class="resume-name">@education.School</span>
+            <span class="resume-meta">@education.FieldOfStudy</span>
+            <span class="resume-meta">@startDate.Humanize(endDate) · @startDate.Humanize2(endDate) @if (!string.IsNullOrWhiteSpace(education.Location)) { <text> · @education.Location</text> }</span>
+        </span>
+        <span class="resume-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="resume-detail">
+        <MarkdownView Content="@education.Description" />
+        @if (education.Activities?.Any() ?? false)
+        {
+            <h6 class="detail-heading">Activities</h6>
+            <div class="resume-tags">
+                @foreach (var activity in education.Activities) { <span class="resume-tag">@activity</span> }
             </div>
         }
-        else 
+        @if (education.Courses?.Any() ?? false)
         {
-            var breakIndex = education.Description.IndexOf(".");
-            if(breakIndex == -1)
-            {
-                breakIndex = education.Description.IndexOf("\n");
-            }
-            var content = breakIndex == -1 ? education.Description : education.Description.Substring(0, breakIndex + 1);
-
-            <div class="mb-2">
-                <MarkdownView Content="@content" />
+            <h6 class="detail-heading">Courses</h6>
+            <div class="resume-tags">
+                @foreach (var course in education.Courses) { <span class="resume-tag">@course</span> }
             </div>
-            
-            <div class="mt-2">
-                <small><a href="#" @onclick="ToggleShowMore" @onclick:preventDefault><i class="fa fa-chevron-down me-1"></i> Show more</a></small>  
-            </div> 
         }
-    </section>
+        @if (!string.IsNullOrWhiteSpace(education.Link))
+        {
+            <a href="@education.Link" target="_blank" rel="noopener noreferrer">School website</a>
+        }
+    </div>
+</details>
 
 @code {
-    [Parameter]
-    [EditorRequired]
-    public Education Model { get; set;} = null!;
-
+    [Parameter, EditorRequired]
+    public Education Model { get; set; } = null!;
     [Parameter]
     public bool ShowMore { get; set; }
-
-    void ToggleShowMore() 
-    {
-        ShowMore = !ShowMore;
-    }
 }

@@ -10,27 +10,28 @@
     DateTime? endDate = experience.GetEndDate();
 }
 
-<div class="experience-header">
-    <div class="employment-line">
+<details class="resume-item">
+    <summary class="resume-row">
         @if (!Model.isSub)
         {
-            <strong>@experience.Company</strong><span> • </span>
+            <img class="resume-logo" src="@experience.CompanyLogo" alt="" />
         }
-        @experience.EmploymentType
-        @if (experience.Consultant && experience.For is not null)
+        <span class="resume-heading">
+            <span class="resume-name">@experience.Title</span>
+            <span class="resume-meta">
+                @if (!Model.isSub) { <text>@experience.Company · </text> }
+                @experience.EmploymentType
+                @if (experience.Consultant && experience.For is not null) { <text> · via @experience.For</text> }
+            </span>
+            <span class="resume-meta">@startDate.Humanize(endDate) · @startDate.Humanize2(endDate) @if (!string.IsNullOrWhiteSpace(experience.Location)) { <text> · @experience.Location</text> }</span>
+        </span>
+        <span class="resume-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="resume-detail">
+        @if (!string.IsNullOrWhiteSpace(experience.Link))
         {
-            <span> with @experience.For</span>
+            <a class="resume-org-link" href="@experience.Link" target="_blank" rel="noopener noreferrer">@experience.Company website</a>
         }
-    </div>
-    <div class="experience-metadata">
-        <span>@startDate.Humanize(endDate) • @startDate.Humanize2(endDate)</span>
-        @if (!string.IsNullOrWhiteSpace(experience.Location))
-        {
-            <span class="metadata-location">@experience.Location</span>
-        }
-    </div>
-</div>
-
     <div class="experience-description">
         <MarkdownView Content="@experience.Description" />
     </div>
@@ -58,13 +59,16 @@
             <div class="experience-skills">
                 @foreach (var skillName in experience.Skills)
                 {
-                    <div class="badge mini rounded-pill tag me-2 mb-2 text-decoration-none">
+                    <div class="resume-tag">
                         @skillName
                     </div>
                 }
             </div>
         </section>
     }
+
+    </div>
+</details>
 
 @code {
     [Parameter]

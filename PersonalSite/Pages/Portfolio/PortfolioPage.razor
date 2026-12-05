@@ -4,6 +4,8 @@
 
 <PageTitle>Portfolio - Marina Sundström</PageTitle>
 
+<div class="container">
+
 @if (projects is null)
 {
     <text>Loading portfolio...</text>
@@ -27,6 +29,8 @@ else
         </div>
     </section>
 }
+
+</div>
 
 @code {
     IEnumerable<Models.Project>? projects;

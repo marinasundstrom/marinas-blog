@@ -4,9 +4,11 @@
 @inject HttpClient Http
 @inject NavigationManager NavigationManager
 
-<div class=" col-xxl-10">
     <PageTitle>Marina Sundström</PageTitle>
 
+<div class="container">
+
+    <div class= col-xxl-10">
     @if(posts is null) 
     {
         <text>Loading tag</text>
@@ -34,6 +36,7 @@
 
         <Pagination Page="@Page.GetValueOrDefault()" PageCount="@totalPages" PageChanged="OnPageChanged" Href="@($"/articles/tags/{Uri.EscapeDataString(Tag).Replace(".", "%2E").Replace("#", "%23")}")" />
     }
+</div>
 </div>
 
 @code {

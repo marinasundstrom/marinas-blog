@@ -1,115 +1,137 @@
+
+let cleanup = null;
+
 export function init() {
-    createTable();
+    dispose();
 
-    // simple function to use for callback in the intersection observer
-    const changeNav = (entries, observer) => {
-        // if(!entries[0].isIntersecting) return;
+    const toc = document.getElementById("TableOfContents");
+    const content = document.querySelector(".main > .content");
 
-        entries.map(entry => {
-            if (entry.isIntersecting) {
-                // remove old active class
-                document.querySelectorAll('.active').forEach(el => el.classList.remove('active'));
+    if (!toc || !content) return;
 
-                // get id of the intersecting section
-                var id = entry.target.getAttribute('id');
+    const items = createTable(toc, content);
 
-                // find matching link & add appropriate class
+    if (items.length === 0) return;
 
-                let menuLink = document.querySelector(`[href$="${window.location.pathname}#${id}"]`);
-                if (menuLink) {
-                    menuLink.classList.add("active");
-                }
+    let activeItem = null;
+    let frame = null;
+
+    function update() {
+        const offset =
+            parseFloat(
+                getComputedStyle(document.documentElement)
+                    .scrollPaddingTop
+            ) || 0;
+
+        let current = items[0];
+
+        for (const item of items) {
+            if (item.heading.getBoundingClientRect().top <= offset + 2) {
+                current = item;
+            } else {
+                break;
             }
-        })
-    }
-
-    // init the observer
-    const options = {
-        rootMargin: '0px',
-        threshold: 1.0
-    }
-
-    const observer = new IntersectionObserver(changeNav, options);
-
-    // target the elements to be observed
-    const sections = document.querySelectorAll('div.content section');
-    sections.forEach((section) => {
-        observer.observe(section);
-    });
-}
-
-function createTable() {
-    const tocContainer = document.getElementById("TableOfContents");
-    if (!tocContainer) return;
-
-    const headings = document.querySelectorAll("section:has(h2), section:has(h3)"); //, div.content h4, div.content h5, div.content h6");
-    const tocList = document.createElement("ul");
-    let lastLevels = [tocList];
-
-    headings.forEach((section, i) => {
-        let heading = section.children[0];
-
-        if (!heading.id) {
-            heading.id = heading.textContent.trim().toLowerCase().replace(/\s+/g, '-');
         }
 
-        const level = parseInt(heading.tagName.substring(1), 10);
-        const text = heading.textContent;
+        if (current === activeItem) return;
 
-        const id = sanitizeId(section.id);
+        if (activeItem) {
+            activeItem.link.classList.remove("active");
+            activeItem.link.removeAttribute("aria-current");
+        }
 
-        const href = `#${id.replace('"', "")}`;
+        activeItem = current;
+
+        activeItem.link.classList.add("active");
+        activeItem.link.setAttribute("aria-current", "location");
+    }
+
+    function scheduleUpdate() {
+        if (frame !== null) return;
+
+        frame = requestAnimationFrame(() => {
+            frame = null;
+            update();
+        });
+    }
+
+    window.addEventListener("scroll", scheduleUpdate, {
+        passive: true
+    });
+
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("hashchange", scheduleUpdate);
+
+    cleanup = () => {
+        window.removeEventListener("scroll", scheduleUpdate);
+        window.removeEventListener("resize", scheduleUpdate);
+        window.removeEventListener("hashchange", scheduleUpdate);
+
+        if (frame !== null) {
+            cancelAnimationFrame(frame);
+        }
+    };
+
+    update();
+}
+
+export function dispose() {
+    cleanup?.();
+    cleanup = null;
+}
+
+function createTable(toc, content) {
+    toc.replaceChildren();
+
+    const headings = content.querySelectorAll(
+        "section[id] > h2, section[id] > h3"
+    );
+
+    const rootList = document.createElement("ul");
+    const lists = [rootList];
+    const items = [];
+
+    for (const heading of headings) {
+        const section = heading.parentElement;
+        const level = Number(heading.tagName.substring(1)) - 2;
+
+        while (lists.length > level + 1) {
+            lists.pop();
+        }
+
+        while (lists.length < level + 1) {
+            const parentList = lists[lists.length - 1];
+            const parentItem = parentList.lastElementChild;
+
+            if (!parentItem) break;
+
+            const nestedList = document.createElement("ul");
+
+            parentItem.appendChild(nestedList);
+            lists.push(nestedList);
+        }
 
         const li = document.createElement("li");
-        const a = document.createElement("a");
-        a.href = window.location.pathname + href;
-        a.textContent = text;
-        li.appendChild(a);
+        const link = document.createElement("a");
 
-        // Ensure the list is deep enough
-        while (lastLevels.length < level) {
-            const ul = document.createElement("ul");
-            const lastLi = lastLevels[lastLevels.length - 1].lastElementChild;
-            if (lastLi) {
-                lastLi.appendChild(ul);
-                lastLevels.push(ul);
-            } else {
-                // Create dummy li if needed (shouldn't normally happen)
-                const dummyLi = document.createElement("li");
-                lastLevels[lastLevels.length - 1].appendChild(dummyLi);
-                dummyLi.appendChild(ul);
-                lastLevels.push(ul);
-            }
-        }
+        link.href =
+            window.location.pathname +
+            window.location.search +
+            "#" + encodeURIComponent(section.id);
 
-        // Trim deeper levels if we're going back up
-        lastLevels = lastLevels.slice(0, level);
-        lastLevels[level - 1].appendChild(li);
-    });
+        link.textContent = heading.textContent.trim();
 
-    tocContainer.appendChild(tocList);
-}
+        li.appendChild(link);
+        lists[lists.length - 1].appendChild(li);
 
-function sanitizeId(id) {
-    if (!id || id.trim() === "") {
-        return "";
+        items.push({
+            heading,
+            section,
+            link
+        });
     }
 
-    return id
-        .replace(/"/g, "")
-        .replace(/'/g, "")
-        .replace(/`/g, "")
-        .replace(/”/g, "")
-        .replace(/“/g, "")
-        .replace(/’/g, "")
-        .replace(/‘/g, "")
-        .replace(/</g, "")
-        .replace(/>/g, "")
-        .replace(/\(/g, "")
-        .replace(/\)/g, "")
-        .replace(/-&-/g, "-")
-        .replace(/&/g, "")
-        .replace(/!/g, "")
-        .replace(/\?/g, "")
-        .trim();
+    toc.appendChild(rootList);
+
+    return items;
 }

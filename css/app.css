@@ -464,8 +464,17 @@ ul li, ol li {
   margin-bottom: .25rem !important;
 }
 
-.post-subtitle {
+header .post-subtitle {
   margin-top: 0;
+  font-size: clamp(1.125rem, 0.95rem + 0.8vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--bs-secondary-color);
+}
+
+.post-title,
+.post-subtitle {
+  text-wrap: balance;
 }
 
 header h2.post-subtitle {
@@ -628,5 +637,24 @@ table.table th[colspan] {
     justify-content: center;
     min-height: 40px;
     gap: 0.3rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-bottom: .75rem;
+  }
+
+  *+h2,
+  *+h3,
+  *+h4,
+  *+h5 {
+    margin-top: 1em;
   }
 }

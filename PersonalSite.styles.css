@@ -124,6 +124,114 @@ h2[b-7589bh6t3o] {
   .post-title h1:hover[b-j2zbuj81jx] {
     text-decoration: underline;
   }
+
+    .articles-layout[b-j2zbuj81jx] {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "articles bio"
+        "articles tags";
+  
+      column-gap: 2rem;
+      row-gap: 1.5rem;
+      align-items: start;
+    }
+  
+    .author-bio[b-j2zbuj81jx] {
+      grid-area: bio;
+      min-width: 0;
+    }
+  
+    .author-bio h2[b-j2zbuj81jx] {
+      margin-bottom: .75rem;
+    }
+  
+    .author-bio p[b-j2zbuj81jx] {
+      line-height: 1.65;
+      margin-bottom: .75rem;
+    }
+  
+    .article-list[b-j2zbuj81jx] {
+      grid-area: articles;
+      min-width: 0;
+    }
+  
+    .article-tags[b-j2zbuj81jx] {
+      grid-area: tags;
+      min-width: 0;
+    }
+  
+    .article-tags h3[b-j2zbuj81jx] {
+      margin-bottom: .75rem;
+    }
+  
+    /* Mobile */
+  
+    @media (max-width: 767.98px) {
+      .articles-layout[b-j2zbuj81jx] {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas:
+          "bio"
+          "articles"
+          "tags";
+  
+        gap: 1.5rem;
+      }
+  
+      .author-bio[b-j2zbuj81jx] {
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--bs-border-color);
+      }
+  
+      .author-bio h2[b-j2zbuj81jx] {
+        font-size: 1.35rem;
+        font-weight: 600;
+      }
+  
+      .author-bio p[b-j2zbuj81jx] {
+        font-size: .9rem;
+        line-height: 1.65;
+      }
+  
+      .author-bio a[b-j2zbuj81jx] {
+        font-size: .9rem;
+      }
+  
+      .article-tags[b-j2zbuj81jx] {
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--bs-border-color);
+      }
+    }
+
+        .author-bio[b-j2zbuj81jx] {
+          display: flow-root;
+        }
+    
+        .author-avatar[b-j2zbuj81jx] {
+          display: block;
+          float: right;
+          margin: 0 0 .75rem 1rem;
+        }
+    
+        .author-avatar img[b-j2zbuj81jx] {
+          display: block;
+          width: 120px;
+          height: 120px;
+          object-fit: cover;
+        }
+    
+        @media (max-width: 767.98px) {
+          .author-avatar img[b-j2zbuj81jx] {
+            width: 88px;
+            height: 88px;
+          }
+    
+          .author-avatar[b-j2zbuj81jx] {
+            margin-left: .75rem;
+          }
+        }
 /* /Pages/Resume/AchievementList.razor.rz.scp.css */
 .achievement-list[b-fo1auna1jw] {
     margin: 0;

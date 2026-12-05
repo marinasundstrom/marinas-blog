@@ -1,44 +1,45 @@
 nav {
     font-size: .875rem;
+    line-height: 1.5;
 }
 
 ::deep a {
     display: block;
-    padding: .125rem 0 .125rem .75rem;
+    padding: .25rem 0 .25rem .75rem;
     text-decoration: none;
     color: inherit;
-    font-size: .875rem;
     border-left: .125rem solid transparent;
 }
 
 ::deep a:hover {
     text-decoration: none;
-    color: #6f42c1;
+    color: var(--toc-accent-color);
 }
 
 ::deep a.active {
-    color: #6f42c1;
-    border-left-color: #6f42c1;
+    color: var(--toc-accent-color);
+    border-left-color: var(--toc-accent-color);
     font-weight: 500;
 }
 
 ::deep a:focus-visible {
-    outline: 2px solid #6f42c1;
+    outline: 2px solid var(--toc-accent-color);
     outline-offset: -2px;
 }
 
 ::deep ul {
-    padding-left: 0;
-    margin-top: .25rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
 }
 
 ::deep ul ul {
-    padding-left: 1rem;
+    padding-inline-start: 1rem;
 }
 
-::deep ul li {
-    padding-left: 0;
-    list-style: none;
+::deep li {
+    padding: 0;
+    margin: 0;
 }
 
 ::deep .on-sm {
@@ -48,11 +49,5 @@ nav {
 @media (max-width: 991.98px) {
     ::deep .on-sm {
         display: block;
-    }
-}
-
-@media (min-width: 992px) {
-    nav {
-        scrollbar-width: thin;
     }
 }

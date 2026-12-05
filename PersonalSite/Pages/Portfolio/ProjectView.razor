@@ -1,7 +1,7 @@
 @using PersonalSite.Markdown
 
 <div class="col card-group">
-    <div class="card pt-sm-4 p-md-4 shadow-sm rounded-4 bg-body-tertiary">
+    <div class="card pt-sm-4 p-md-4 shadow-sm bg-body-tertiary">
         <a href="@Project.Image" target="_blank">
             <img class="bd-placeholder-img card-img-top mt-4"
                 style="height: 200px; max-width: 100%; margin: auto; object-fit: contain;" src="@Project.Image" />
@@ -43,7 +43,7 @@
 
                         @foreach (var skill in skills)
                         {
-                            <span class="badge rounded-pill tag me-1 mb-1 text-decoration-none">@skill</span>
+                            <span class="badge tag me-1 mb-1 text-decoration-none">@skill</span>
                         }
                     }
                 </div>

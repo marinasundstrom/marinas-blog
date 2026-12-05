@@ -35,8 +35,8 @@
 /* Badges */
 [data-bs-theme='dark'] .badge,
 [data-bs-theme='dark'] .badge.tag {
-    background-color: #3d444d !important;
-    color: #dce1e7 !important;
+    background-color: var(--bs-secondary-bg);
+    color: var(--bs-secondary-color);
 }
 
 [data-bs-theme='dark'] .badge.tag {

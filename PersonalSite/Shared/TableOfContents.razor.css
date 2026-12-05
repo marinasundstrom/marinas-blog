@@ -48,3 +48,13 @@ nav {
         display: block;
     }
 }
+
+nav {
+    font-size: .875rem;
+}
+
+@media (min-width: 992px) {
+    nav {
+        scrollbar-width: thin;
+    }
+}

@@ -69,8 +69,11 @@ body {
   font-family: var(--font-body);
   scroll-padding-top: 80px;
   scroll-behavior: smooth;
-  overflow-x: hidden;
-  overflow-y: auto;
+
+  /* Prevent horizontal overflow without creating
+     a scroll container that interferes with sticky positioning. */
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 /* p, */

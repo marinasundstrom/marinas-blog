@@ -50,12 +50,10 @@
 
 @media (min-width: 992px) {
     .toc {
-        position: -webkit-sticky;
         position: sticky;
-        top: 5rem;
-        right: 0;
-        z-index: 2;
-        height: calc(100vh - 7rem);
+        top: 90px;
+        align-self: start;
+        max-height: calc(100dvh - 110px);
         overflow-y: auto;
     }
 }

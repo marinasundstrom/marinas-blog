@@ -11,18 +11,20 @@ nav {
     border-left: .125rem solid transparent;
 }
 
-::deep a:active,
+::deep a:hover {
+    text-decoration: none;
+    color: #6f42c1;
+}
+
 ::deep a.active {
+    color: #6f42c1;
+    border-left-color: #6f42c1;
     font-weight: 500;
 }
 
-::deep a:focus,
-::deep a:hover,
-::deep a:active,
-::deep a.active {
-    text-decoration: none;
-    color: #6f42c1;
-    border-left-color: #6f42c1;
+::deep a:focus-visible {
+    outline: 2px solid #6f42c1;
+    outline-offset: -2px;
 }
 
 ::deep ul {
@@ -43,14 +45,10 @@ nav {
     display: none;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 991.98px) {
     ::deep .on-sm {
         display: block;
     }
-}
-
-nav {
-    font-size: .875rem;
 }
 
 @media (min-width: 992px) {

@@ -70,7 +70,7 @@ h2[b-7589bh6t3o] {
         grid-template-areas:
             "intro"
             "toc"
-            "page-content";
+            "content";
 
         grid-template-rows: auto auto 1fr
     }

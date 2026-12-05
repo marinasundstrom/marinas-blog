@@ -87,13 +87,13 @@ Jag insåg att värdet av AI inte enbart låg i kodgenereringen, utan också i a
 
 ## MyServiceBus – ett ramverk för asynkron kommunikation
 
-Parallellt med Raven har jag arbetat med MyServiceBus, ett ramverk för asynkron meddelandebaserad kommunikation. Redan på Telavox hade jag försökt bygga en liknande abstraktion i Java, då helt utan AI.
+Parallellt med Raven har jag arbetat med MyServiceBus, ett ramverk för asynkron meddelandebaserad kommunikation mellan tjänster i distribuerade system. Ramverket bygger på koncepten *producer* och *consumer*, där producenter skickar meddelanden och konsumenter tar emot och behandlar dem. Redan under min tid på Telavox hade jag försökt bygga en liknande abstraktion i Java, då helt utan AI.
 
-MyServiceBus blev en omstart av den idén, med inspiration från MassTransit, som hade gått över till en kommersiell licensmodell. Jag valde att utveckla både en Java- och en C#-version med ambitionen att i viss mån vara kompatibel med MassTransit.
+MyServiceBus blev en omstart av den idén, med inspiration från MassTransit, som hade gått över till en kommersiell licensmodell. Jag valde att utveckla både en Java- och en C#-version med ambitionen att i viss mån vara kompatibel med MassTransit. Med tiden har även experimentellt stöd för Kotlin tillkommit. Tanken är att kunna använda ramverket som ersättning för MassTransit i mina egna projekt, exempelvis YourBrand.
 
-Till en början använde jag Checked Exceptions för att åstadkomma ett liknande sätt att hantera undantag i båda språken. När jag senare omprövade det beslutet tog jag hjälp av en agent för att avlägsna lösningen.
+Till en början använde jag Checked Exceptions för att åstadkomma ett liknande sätt att hantera undantag i C# och Java. När jag senare omprövade det designbeslutet tog jag hjälp av en agent för att avlägsna lösningen.
 
-I det här projektet började jag också använda agenter med tillgång till kommandoradsverktyg för att etablera testmiljöer i molnet och verifiera stödet för Azure Service Bus och Amazon SQS. Min användning av AI omfattade nu även infrastrukturen runt omkring kodbasen.
+I det här projektet började jag också använda agenter med tillgång till kommandoradsverktyg för att sätta upp testmiljöer i molnet och verifiera stödet för Azure Service Bus och Amazon SQS. Min användning av AI omfattade därmed inte längre bara själva kodbasen, utan även infrastrukturen runt omkring den.
 
 ## CloudShell – från en enkel runner till en hostingplattform
 
@@ -104,6 +104,8 @@ Under utvecklingens gång växte ambitionerna. Jag började föreställa mig Clo
 Arkitekturen växte fram med en tydlig separation mellan användargränssnittet och tjänsten som ansvarar för orkestreringen. Möjligheten att utöka plattformen med egna resurstyper och tillhörande vyer blev en viktig del av designen.
 
 I CloudShell har jag lagt särskilt stor vikt vid användarupplevelsen. Genom att låta agenter omsätta mina idéer i praktiken har jag kunnat prova olika lösningar, själv använda dem och förfina dem utifrån nya insikter.
+
+Mina projekt har också kommit att bidra till varandras utveckling. Bland exempelprogrammen för CloudShell finns applikationer skrivna i Raven. Genom att kombinera projekten får jag konkreta användningsfall som ger upphov till nya idéer och förbättringar. En ny språkfunktion i Raven kan exempelvis öppna upp för förbättringar i CloudShell eller MyServiceBus, samtidigt som behoven i dessa projekt kan påverka utvecklingen av Raven.
 
 Jag hade förmodligen inte kunnat utveckla en produkt av den här omfattningen på egen hand under så kort tid utan AI.
 

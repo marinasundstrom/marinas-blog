@@ -8,7 +8,7 @@ summary: >
   handling, and macros.
 published: 2026-12-07
 author: "Marina Sundström"
-tags: [Software development, Programming languages, Projects, .NET]
+tags: [Software development, Programming languages, Projects, .NET, Raven]
 ---
 
 In this article, I'm going to introduce you to Raven, a modern, general-purpose programming language for .NET.
@@ -19,13 +19,17 @@ Raven is a personal project that I have been working on for the past two years. 
 
 This is not my first attempt at building a compiler, but it is by far the most advanced one I have worked on.
 
+I also want to acknowledge the significant role that AI has played throughout the development of Raven. I would not have come this far without it. It has helped me acquire knowledge, explore ideas, and tackle the complexity involved in building a compiler of this scale.
+
 The Raven compiler is architecturally inspired by Roslyn, the .NET compiler platform behind the C# and Visual Basic compilers. Rather than treating the compiler as a black box that takes source code and produces an executable, Raven exposes its compiler as a service, providing programmatic access to the syntax and semantics of a program.
 
 This architecture provides a common foundation for tooling and language extensibility, including code analysers, macros, and a language server that enables editor integration.
 
 The ambition is therefore not just to build a programming language and a compiler, but to establish a foundation upon which an ecosystem of developer tools can be built.
 
-There is also a personal aspect to this project. Building Raven has been, and continues to be, a fun and rewarding experience that gives me a sense of purpose through working towards a long-term goal. I intend to write a separate article about the process of designing and implementing the language, the architectural decisions I have made, and what I have learned along the way.
+There is also a personal aspect to this project. Building Raven has been, and continues to be, a fun and rewarding experience that gives me a sense of purpose through working towards a long-term goal.
+
+I intend to write a separate article about the process of designing and implementing the language, the architectural decisions I have made, how I have used AI, and what I have learned along the way.
 
 Our focus here, however, is the language itself.
 

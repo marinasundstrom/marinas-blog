@@ -1,0 +1,803 @@
+{
+    "experience": [
+        {
+            "title": "Software Developer",
+            "employmentType": "Contract",
+            "consultant": true,
+            "for": "Itm8",
+            "company": "Solid Försäkring",
+            "companyLogo": "/assets/logos/solid-forsakringar.jpg",
+            "link": "https://www.solidab.se/",
+            "location": "Remote",
+            "current": false,
+            "startDate": "2025-01-20",
+            "endDate": "2025-05-05",
+            "description": "Joined a small team building Solid Försäkring's customer self-service product. Established the initial Blazor application structure, implemented the supplied UI design using Bootstrap and component CSS isolation, and helped other developers adopt Blazor. Worked across frontend, ASP.NET Core APIs and service integrations, including implementing secure BankID authentication.",
+            "skills": [
+                ".NET",
+                "C#",
+                "ASP.NET Core",
+                "Blazor",
+                "REST APIs",
+                "BankID",
+                "Microsoft Azure",
+                "Azure DevOps",
+                "Software architecture",
+                "Bootstrap"
+            ],
+            "projects": [
+                {
+                    "title": "My Pages",
+                    "description": "Contributed to the customer self-service application, including Blazor development and BankID authentication.",
+                    "achievements": [
+                        {
+                            "title": "Blazor application foundation",
+                            "description": "Established the initial application structure and helped colleagues adopt Blazor."
+                        },
+                        {
+                            "title": "BankID authentication",
+                            "description": "Implemented secure customer authentication."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Software Developer",
+            "employmentType": "Full-time",
+            "highlight": true,
+            "company": "Itm8",
+            "companyLogo": "/assets/logos/itm8.jpg",
+            "link": "https://www.itm8.se/",
+            "location": "Malmö, Sweden",
+            "current": false,
+            "startDate": "2025-01-01",
+            "endDate": "2025-05-05",
+            "description": "Worked as a software consultant with itm8 in Malmö, with my main assignment at Solid Försäkring.",
+            "skills": [
+                "Software development",
+                ".NET",
+                "C#",
+                "Web",
+                "ASP.NET Core",
+                "Microsoft Azure"
+            ]
+        },
+        {
+            "title": "Software Developer",
+            "employmentType": "Full-time",
+            "highlight": false,
+            "company": "Telavox",
+            "companyLogo": "/assets/logos/telavox.jpg",
+            "link": "https://www.telavox.com/",
+            "location": "Malmö, Sweden",
+            "current": false,
+            "startDate": "2023-03-27",
+            "endDate": "2023-12-27",
+            "description": "Contributed to the development and modernization of Telavox's central Java-based telecommunications platform, working with customer, account and provisioning data. Mapped the monolith's architecture and published diagrams in Confluence. Investigated GDPR-related customer-data cleanup and RabbitMQ-based communication between systems. Independently containerized the main application and ran it in Kubernetes as a proof of concept.",
+            "skills": [
+                "Java",
+                "MySQL",
+                "RabbitMQ",
+                "Docker",
+                "Kubernetes",
+                "GitHub",
+                "Distributed systems",
+                "JSP",
+                "JavaScript",
+                "System architecture"
+            ],
+            "projects": [
+                {
+                    "title": "Telecommunications platform",
+                    "description": "Backend development and modernization of customer, account and provisioning functionality."
+                },
+                {
+                    "title": "GDPR data retention service",
+                    "description": "Development of a service for coordinating the removal of outdated user data across multiple business systems.",
+                    "achievements": [
+                        {
+                            "title": "Event-driven data cleanup",
+                            "description": "Designed a messaging-based approach using RabbitMQ to notify downstream systems of user data requiring deletion, allowing each system to manage its own cleanup."
+                        }
+                    ],
+                    "skills": [
+                        "Java",
+                        "RabbitMQ",
+                        "System integration",
+                        "Distributed systems",
+                        "Message-driven architecture"
+                    ]
+                }
+            ],
+            "achievements": [
+                {
+                    "title": "Architecture documentation",
+                    "description": "Mapped the application architecture and shared system diagrams with colleagues."
+                }
+            ]
+        },
+        {
+            "title": "Senior Developer",
+            "employmentType": "Full-time",
+            "highlight": false,
+            "company": "CDON",
+            "companyLogo": "/assets/logos/cdon.jpg",
+            "link": "https://www.cdon.com/",
+            "location": "Malmö, Sweden",
+            "current": false,
+            "startDate": "2022-11-14",
+            "endDate": "2023-01-15",
+            "description": "Developed the product-page experience for CDON's Nordic e-commerce marketplace across frontend and backend. Worked within a modular web architecture with independently deployed site components. Extended the Azure Functions-based data-refiner pipeline to propagate new product information to the product page, using Azure DevOps and CI/CD.",
+            "skills": [
+                ".NET",
+                "C#",
+                "ASP.NET Core",
+                "Razor Pages",
+                "Azure Functions",
+                "Microsoft Azure",
+                "Azure DevOps",
+                "CI/CD"
+            ],
+            "projects": [
+                {
+                    "title": "CDON Marketplace – Product pages",
+                    "description": "Contributed to the product-page experience and supporting product-data processing.",
+                    "achievements": [
+                        {
+                            "title": "Product-data integration",
+                            "description": "Extended the Azure Functions processing pipeline to make new product information available on product pages."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Software Developer",
+            "employmentType": "Full-time",
+            "company": "Nexer Group",
+            "companyLogo": "/assets/logos/nexer.jpg",
+            "link": "https://www.nexergroup.com/",
+            "location": "Malmö, Sweden",
+            "current": false,
+            "startDate": "2022-04-04",
+            "endDate": "2022-09-30",
+            "description": "Worked as a software consultant with Nexer Group in Malmö, primarily on the HSB modernization programme.",
+            "skills": [
+                "Software development",
+                ".NET",
+                "C#"
+            ]
+        },
+        {
+            "title": "Software Developer",
+            "employmentType": "Contract",
+            "consultant": true,
+            "for": "Nexer Group",
+            "company": "HSB",
+            "companyLogo": "/assets/logos/hsb.jpeg",
+            "link": "https://www.hsb.se/",
+            "location": "Malmö, Sweden",
+            "current": false,
+            "startDate": "2022-04-20",
+            "endDate": "2022-09-12",
+            "description": "Contributed to backend services for a new apartment ownership-transfer process within HSB's modernization programme. Worked with ASP.NET Core, legacy database imports and service integrations, and helped colleagues debug local services interacting with shared Azure Service Bus infrastructure. Participated in the programme's architecture forum.",
+            "skills": [
+                ".NET",
+                "C#",
+                "ASP.NET Core",
+                "Angular",
+                "Microsoft Azure",
+                "System integration",
+                "SQL Server",
+                "Azure Service Bus",
+                "MassTransit"
+            ],
+            "projects": [
+                {
+                    "title": "Apartment ownership transfer",
+                    "description": "Contributed to backend services and integration with existing systems.",
+                    "achievements": [
+                        {
+                            "title": "Legacy data integration",
+                            "description": "Worked on importing information from existing databases into the new service."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Software Engineer",
+            "employmentType": "Full-time",
+            "company": "Skymill",
+            "companyLogo": "/assets/logos/skymill.jpg",
+            "link": "https://www.skymill.io/",
+            "location": "Malmö, Sweden",
+            "current": false,
+            "startDate": "2021-12-16",
+            "endDate": "2022-04-04",
+            "description": "Worked as a software engineering consultant with Skymill, with an assignment at Trygg-Hansa.",
+            "skills": [
+                "Software development",
+                ".NET",
+                "C#"
+            ]
+        },
+        {
+            "title": ".NET Developer",
+            "employmentType": "Contract",
+            "consultant": true,
+            "for": "Skymill",
+            "company": "Trygg Hansa",
+            "companyLogo": "/assets/logos/trygghansa.jpg",
+            "link": "https://www.trygghansa.se/",
+            "location": "Malmö, Sweden",
+            "current": false,
+            "startDate": "2022-01-11",
+            "endDate": "2022-03-20",
+            "description": "Worked on integrating pet-insurance functionality into an established claims-management system. Investigated the questionnaire-driven claims workflow and business logic across a layered WPF and WCF application, including the implications of changes for databases and batch processing.",
+            "skills": [
+                ".NET",
+                "C#",
+                "Windows Presentation Foundation (WPF)",
+                "SQL",
+                "Batch processing",
+                "Testing",
+                "WCF"
+            ],
+            "projects": [
+                {
+                    "title": "Claims management",
+                    "description": "Investigated integration of pet-insurance functionality into the existing claims workflow."
+                }
+            ]
+        },
+        {
+            "title": "Senior Software Developer",
+            "employmentType": "Full-time",
+            "company": "Nordengren AI",
+            "companyLogo": null,
+            "link": null,
+            "location": "Malmö, Sweden",
+            "current": false,
+            "startDate": "2020-05-01",
+            "endDate": "2021-09-20",
+            "description": "Designed and built a commerce and business platform as the sole software developer, working directly with the business owner. Translated evolving business needs into software across architecture, domain modelling, databases, APIs, integrations and customer-facing applications. Implemented functionality for customers, orders, subscriptions, payments, invoicing and BankID, including Razor-based PDF invoice generation.",
+            "skills": [
+                ".NET",
+                "C#",
+                "ASP.NET Core",
+                "Blazor",
+                "SQL Server",
+                "REST APIs",
+                "BankID",
+                "Software architecture",
+                "Domain modelling",
+                "Product engineering",
+                "Entity Framework Core",
+                "TypeScript",
+                "Bootstrap"
+            ],
+            "projects": [
+                {
+                    "title": "Commerce and business platform",
+                    "description": "Designed and developed the platform as the sole software developer, working with the business owner.",
+                    "achievements": [
+                        {
+                            "title": "Customer and address management",
+                            "description": "Developed customer and address models and address lookup for customer-facing forms."
+                        },
+                        {
+                            "title": "Storefront APIs",
+                            "description": "Built APIs supporting customer-facing commerce applications."
+                        },
+                        {
+                            "title": "Orders and subscriptions",
+                            "description": "Designed order and subscription models and implemented recurrence and delivery generation."
+                        },
+                        {
+                            "title": "Payments and invoicing",
+                            "description": "Developed functionality for representing payments and invoices."
+                        },
+                        {
+                            "title": "PDF invoice generation",
+                            "description": "Built Razor-based invoice templates rendered to PDF for customer invoicing."
+                        },
+                        {
+                            "title": "Accounting and tax-related functionality",
+                            "description": "Worked on accounting-data presentation and ROT/RUT reporting flows."
+                        },
+                        {
+                            "title": "WordPress integration",
+                            "description": "Built customer websites using WordPress and developed booking and commerce integration functionality."
+                        }
+                    ]
+                }
+            ],
+            "achievements": [
+                {
+                    "title": "Platform architecture",
+                    "description": "Designed and implemented the overall technical solution as the sole developer."
+                },
+                {
+                    "title": "Source control",
+                    "description": "Introduced Git into the development workflow."
+                }
+            ]
+        },
+        {
+            "title": "Software Developer",
+            "employmentType": "Contract",
+            "consultant": true,
+            "for": "ESSIQ AB",
+            "company": "Nordengren AI",
+            "companyLogo": null,
+            "link": null,
+            "location": "Malmö, Sweden",
+            "current": false,
+            "startDate": "2020-02-01",
+            "endDate": "2020-05-01",
+            "description": "Developed a customer-facing insurance commerce solution during an initial consulting assignment, working across frontend and backend with ASP.NET Core and Blazor. Implemented BankID-based customer onboarding and authentication. Continued developing the platform in a subsequent full-time role.",
+            "skills": [
+                ".NET",
+                "C#",
+                "ASP.NET Core",
+                "Blazor",
+                "BankID"
+            ],
+            "projects": [
+                {
+                    "title": "Insurance commerce website",
+                    "description": "Developed the customer-facing website and BankID onboarding.",
+                    "achievements": [
+                        {
+                            "title": "BankID onboarding",
+                            "description": "Implemented customer onboarding and authentication using BankID."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Software Engineer",
+            "employmentType": "Full-time",
+            "company": "ESSIQ AB",
+            "companyLogo": "/assets/logos/essiq.jpg",
+            "link": "https://www.essiq.se/",
+            "location": "Malmö, Sweden",
+            "current": false,
+            "startDate": "2018-04-01",
+            "endDate": "2020-05-01",
+            "description": "Worked as a senior .NET consultant with ESSIQ Syd, primarily in product and R&D environments at Axis Communications and Tetra Pak.",
+            "skills": [
+                "Software development",
+                ".NET",
+                "C#"
+            ]
+        },
+        {
+            "title": ".NET Senior Expert",
+            "employmentType": "Contract",
+            "consultant": true,
+            "for": "ESSIQ AB",
+            "company": "Tetra Pak",
+            "companyLogo": "/assets/logos/tetrapak.jpg",
+            "link": "https://www.tetrapak.com/",
+            "location": "Lund, Sweden",
+            "current": false,
+            "startDate": "2019-01-01",
+            "endDate": "2019-12-30",
+            "description": "Contributed to a new release of an industrial software platform supporting processing and packaging systems. Worked across C# services, ASP.NET APIs, React, WPF tooling, SQL and reporting. Played a central role in consolidating two diverged repositories into a shared solution, removing duplicated projects and restructuring the codebase. Contributed to installer verification and database migration tooling.",
+            "skills": [
+                ".NET",
+                "C#",
+                "ASP.NET",
+                "Windows Presentation Foundation (WPF)",
+                "React",
+                "SQL",
+                "Refactoring",
+                "Software architecture",
+                "REST APIs"
+            ],
+            "projects": [
+                {
+                    "title": "PlantMaster",
+                    "description": "Contributed to a new release of the manufacturing execution system, including application development and codebase consolidation.",
+                    "achievements": [
+                        {
+                            "title": "Codebase consolidation",
+                            "description": "Played a central role in merging two repositories into a shared solution and restructuring duplicated projects."
+                        },
+                        {
+                            "title": "Database migration tooling",
+                            "description": "Assisted in developing a WPF migration tool."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Software Engineer",
+            "employmentType": "Contract",
+            "consultant": true,
+            "for": "ESSIQ AB",
+            "company": "AXIS Communications",
+            "companyLogo": "/assets/logos/axis.jpg",
+            "link": "https://www.axis.com/",
+            "location": "Lund, Sweden",
+            "current": false,
+            "startDate": "2018-04-01",
+            "endDate": "2018-11-30",
+            "description": "Developed functionality for a WPF-based Windows application for managing Axis camera systems. Contributed during restructuring for maintainability, automated testing and future cloud services. Investigated Pact for contract testing and assisted with evaluating cross-platform desktop UI approaches.",
+            "skills": [
+                ".NET",
+                "C#",
+                "Windows Presentation Foundation (WPF)",
+                "Automated testing",
+                "Contract testing",
+                "Pact"
+            ],
+            "projects": [
+                {
+                    "title": "Camera management software",
+                    "description": "Contributed to the Windows application for managing camera systems.",
+                    "achievements": [
+                        {
+                            "title": "Contract testing evaluation",
+                            "description": "Investigated Pact for testing service integrations."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Web Developer",
+            "employmentType": "Contract",
+            "consultant": true,
+            "for": "Tedsys AB",
+            "company": "AXIS Communications",
+            "companyLogo": "/assets/logos/axis.jpg",
+            "link": "https://www.axis.com/",
+            "location": "Lund, Sweden",
+            "current": false,
+            "startDate": "2017-05-01",
+            "endDate": "2018-04-01",
+            "description": "Worked in a cross-functional R&D team building embedded web interfaces for Axis physical access-control products. Added support for door-lock configurations and authentication methods, implemented UI integration for SimonsVoss smart locks, and helped build a React-based installer experience for the Door Station product. Collaborated with platform developers on device API design and with product specialists and hardware testers.",
+            "skills": [
+                "JavaScript",
+                "TypeScript",
+                "Ractive.js",
+                "React",
+                "Web APIs",
+                "Product engineering",
+                "Hardware integration"
+            ],
+            "projects": [
+                {
+                    "title": "Physical access control",
+                    "description": "Developed embedded web interfaces, including support for smart locks.",
+                    "achievements": [
+                        {
+                            "title": "Smart-lock integration",
+                            "description": "Implemented the user-interface integration for SimonsVoss smart locks."
+                        },
+                        {
+                            "title": "Access-control configuration",
+                            "description": "Added support for additional door-lock configurations and authentication methods."
+                        }
+                    ]
+                },
+                {
+                    "title": "Door Station",
+                    "description": "Contributed to the React-based installer interface."
+                }
+            ]
+        },
+        {
+            "title": "Software Developer",
+            "employmentType": "Full-time",
+            "company": "Tedsys AB",
+            "companyLogo": "/assets/logos/tedsys.jpg",
+            "link": "https://www.tedsys.se/",
+            "location": "Malmö, Sweden",
+            "current": false,
+            "startDate": "2016-05-01",
+            "endDate": "2018-04-01",
+            "description": "Worked as a software engineering consultant across product development, industrial software, enterprise systems, and web applications, with assignments including Axis Communications, CellaVision, Skanska, and BRA.",
+            "skills": [
+                "Software development",
+                "Web development",
+                ".NET",
+                "C#"
+            ]
+        },
+        {
+            "title": "Software Developer",
+            "employmentType": "Contract",
+            "consultant": true,
+            "for": "Tedsys AB",
+            "company": "Skanska AB",
+            "companyLogo": "/assets/logos/skanska.jpg",
+            "link": "https://www.skanska.com/",
+            "location": "Malmö, Sweden",
+            "current": false,
+            "startDate": "2017-02-01",
+            "endDate": "2017-05-01",
+            "description": "Built an authenticated enterprise-search integration for Skanska's new Episerver intranet, replacing SharePoint. Connected the intranet to an external search platform through ASP.NET Web API and implemented the browser-side search experience, including presentation of classified search results.",
+            "skills": [
+                ".NET",
+                "C#",
+                "JavaScript",
+                "Web development",
+                "ASP.NET",
+                "ASP.NET Web API",
+                "Episerver",
+                "System integration"
+            ],
+            "projects": [
+                {
+                    "title": "Enterprise search integration",
+                    "description": "Developed the search integration and user interface for the intranet.",
+                    "achievements": [
+                        {
+                            "title": "Authenticated enterprise search",
+                            "description": "Implemented the API integration and browser-side search experience, including authenticated access to protected content."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Software Engineer",
+            "employmentType": "Contract",
+            "consultant": true,
+            "for": "Tedsys AB",
+            "company": "CellaVision",
+            "companyLogo": "/assets/logos/cellavision.jpg",
+            "link": "https://www.cellavision.com/",
+            "location": "Lund, Sweden",
+            "current": false,
+            "startDate": "2016-08-01",
+            "endDate": "2017-02-01",
+            "description": "Worked on software for CellaVision's automated blood-cell analysis products in a regulated medical-device environment. The system combined native C++ and MFC with C#, WCF, Silverlight, and SQL Server, and required working carefully within an established product architecture. I also contributed to a training application used for blood-cell classification while the organization was preparing software for regulatory certification.",
+            "skills": [
+                ".NET",
+                "C#",
+                "C++",
+                "MFC",
+                "WCF",
+                "Silverlight",
+                "SQL Server",
+                "Medical devices"
+            ],
+            "projects": [
+                {
+                    "title": "Automated blood-cell analysis software",
+                    "description": "Contributed to software development for laboratory analysis products."
+                },
+                {
+                    "title": "Blood-cell classification training application",
+                    "description": "Contributed to the browser-based training tool."
+                }
+            ]
+        },
+        {
+            "title": "Software Engineer",
+            "employmentType": "Contract",
+            "consultant": true,
+            "for": "Tedsys AB",
+            "company": "BRA - Braathens Regional Airlines",
+            "companyLogo": "/assets/logos/bra.jpg",
+            "link": "https://www.braflyg.se/",
+            "location": "Malmö, Sweden",
+            "current": false,
+            "startDate": "2016-05-01",
+            "endDate": "2016-07-01",
+            "description": "Maintained an internal charter-flight quotation and booking system built on ASP.NET Web Forms and SQL Server. Explored modernizing the user interface while retaining the existing database and business logic, including integration of a modern ASP.NET frontend with the legacy backend.",
+            "skills": [
+                ".NET",
+                "C#",
+                "ASP.NET",
+                "Knockout.js",
+                "SQL Server",
+                "ASP.NET Web Forms"
+            ],
+            "projects": [
+                {
+                    "title": "Charter flight quotation and booking",
+                    "description": "Maintained and extended the existing application.",
+                    "achievements": [
+                        {
+                            "title": "Incremental modernization prototype",
+                            "description": "Built a prototype ASP.NET and Knockout.js interface using the existing database and stored procedures."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "System Developer",
+            "employmentType": "Full-time",
+            "company": "Teleservice Skåne AB",
+            "companyLogo": "/assets/logos/teleservice.jpg",
+            "link": "https://www.teleservice.net/",
+            "location": "Sjöbo, Sweden",
+            "current": false,
+            "startDate": "2014-08-01",
+            "endDate": "2016-03-01",
+            "description": "Continued at Teleservice after the BLIS work and broadened into systems supporting the company's broadband, fibre, IT, and communications businesses. I worked across desktop applications, hardware communication, provisioning, customer management, incident handling, web applications, and integrations with external systems. It was an environment where I could move between product software and operational systems and where I developed much of my early understanding of MVVM, dependency injection, async programming, testing, and software design.",
+            "skills": [
+                ".NET",
+                "C#",
+                "Windows Presentation Foundation (WPF)",
+                "MVVM",
+                "Serial communication",
+                "PHP",
+                "JavaScript",
+                "Node.js",
+                "MySQL",
+                "ASP.NET MVC",
+                "System integration"
+            ],
+            "projects": [
+                {
+                    "title": "TBR – Broadband and fibre provisioning",
+                    "description": "Developed and maintained software supporting provisioning and customer information.",
+                    "achievements": [
+                        {
+                            "title": "Provisioning and incident workflows",
+                            "description": "Developed and maintained TBR for broadband and fibre provisioning, customer information and incident-related workflows."
+                        }
+                    ]
+                },
+                {
+                    "title": "FDT item-register tool",
+                    "description": "Developed a specialized item-register application for a customer."
+                }
+            ],
+            "achievements": [
+                {
+                    "title": "Productization",
+                    "description": "Continued developing BLIS Messenger after the internship and contributed to preparing it for commercial release."
+                }
+            ]
+        },
+        {
+            "title": "Software Developer",
+            "employmentType": "Internship",
+            "company": "Teleservice Skåne AB",
+            "companyLogo": "/assets/logos/teleservice.jpg",
+            "link": "https://www.teleservice.net/",
+            "location": "Sjöbo, Sweden",
+            "current": false,
+            "startDate": "2014-01-01",
+            "endDate": "2014-08-01",
+            "description": "Started at Teleservice by working on BLIS, an emergency-alarm and automation platform used by rescue services and industrial facilities. I built BLIS Messenger, a Windows application for sending messages to handheld devices and pagers and triggering automation such as relays, doors, and voice announcements, and rebuilt BLIS Programmer for configuring BLIS equipment. The work used C#, .NET Framework, WPF, XAML, and MVVM and involved developing and testing continuously against real hardware and communication infrastructure together with the product's technical specialist.",
+            "skills": [
+                ".NET",
+                "C#",
+                "Windows Presentation Foundation (WPF)",
+                "MVVM",
+                "Serial communication",
+                "Hardware integration"
+            ],
+            "projects": [
+                {
+                    "title": "BLIS Messenger",
+                    "description": "Developed a Windows application for emergency messaging and automation.",
+                    "achievements": [
+                        {
+                            "title": "Hardware-integrated application development",
+                            "description": "Implemented emergency messaging and automation functionality and tested it with the product specialist against real equipment."
+                        }
+                    ]
+                },
+                {
+                    "title": "BLIS Programmer",
+                    "description": "Rebuilt the configuration application for BLIS equipment."
+                }
+            ]
+        },
+        {
+            "title": "Software Developer",
+            "employmentType": "Temporary",
+            "company": "Ericsson",
+            "companyLogo": "/assets/logos/ericsson.jpg",
+            "link": "https://www.ericsson.com/",
+            "location": "Karlskrona, Sweden",
+            "current": false,
+            "startDate": "2012-06-01",
+            "endDate": "2012-08-01",
+            "description": "Continued work from a university software-engineering project on an internal electric-vehicle charging concept. I developed mobile applications using JavaScript and Apache Cordova and contributed to the supporting web portal, giving me early experience working on a product concept across mobile and web.",
+            "skills": [
+                "Software development",
+                "Mobile development",
+                "Apache Cordova",
+                "JavaScript"
+            ]
+        },
+        {
+            "title": "Software Developer",
+            "employmentType": "Internship",
+            "company": "Ericsson",
+            "companyLogo": "/assets/logos/ericsson.jpg",
+            "link": "https://www.ericsson.net/",
+            "location": "Karlskrona, Sweden",
+            "current": false,
+            "startDate": "2012-01-01",
+            "endDate": "2012-06-01",
+            "description": "Worked with Ericsson as part of a university software-engineering project exploring an electric-vehicle charging concept. My part focused on a Windows Phone application and evaluating approaches for building the mobile client, including HTML, JavaScript, and Apache Cordova.",
+            "skills": [
+                "Software development",
+                "Mobile development",
+                "JavaScript",
+                "Apache Cordova",
+                "Windows Phone"
+            ]
+        },
+        {
+            "title": "Student Web Developer",
+            "employmentType": "Part-time",
+            "company": "BTH Innovation",
+            "companyLogo": "/assets/logos/bth.jpg",
+            "link": "https://www.bth.se/",
+            "location": "Ronneby, Sweden",
+            "current": false,
+            "startDate": "2011-06-01",
+            "endDate": "2012-01-01",
+            "description": "Worked part-time on an interdisciplinary healthcare proof of concept exploring how software and game mechanics could support cardiac care. I developed the web component and collaborated with people from both software and healthcare backgrounds while another part of the team worked on the accompanying mobile application.",
+            "skills": [
+                "Web development",
+                "JavaScript",
+                "HTML"
+            ]
+        }
+    ],
+    "education": [
+        {
+            "school": "Blekinge Institute of Technology",
+            "logo": "/assets/logos/bth.jpg",
+            "location": "Karlskrona, Sweden",
+            "fieldOfStudy": "Software Engineering",
+            "startDate": "2009-09-01",
+            "endDate": "2012-05-01",
+            "description": "Industry-oriented Software Engineering studies covering programming, operating systems, computer networks, compiler construction, software design, and team projects; internship at Ericsson.",
+            "courses": [
+                "Programming",
+                "Operating Systems",
+                "Computer Networking",
+                "Compiler Construction",
+                "Software Design",
+                "Project courses"
+            ],
+            "link": "https://www.bth.se/"
+        },
+        {
+            "school": "John Bauergymnasiet",
+            "logo": "/assets/logos/jb-gymnasiet.jpg",
+            "location": "Ystad, Sweden",
+            "degree": null,
+            "fieldOfStudy": "IT programme",
+            "startDate": "2006-08-01",
+            "endDate": "2009-05-01",
+            "activities": [
+                "European Rural Youth Forum",
+                "JB Abroad"
+            ],
+            "description": "Upper-secondary IT studies focused on programming, web development, computer networks, Windows Server, Linux, and project entrepreneurship. Final project: a compiler implemented in C#.",
+            "courses": [
+                "Computer Management",
+                "Computer Networking",
+                "Programming",
+                "Project and Entrepreneurship",
+                "Web Design",
+                "Windows Server",
+                "Linux",
+                "English",
+                "German",
+                "Spanish"
+            ],
+            "link": null
+        }
+    ]
+}

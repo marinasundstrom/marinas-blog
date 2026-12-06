@@ -1,0 +1,983 @@
+{
+    "Fields": {
+        "Software development": {
+            "Level": 4,
+            "Comment": "Programming since 2007; professional software development since 2014, across product development, consultancy and independent projects.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2007,
+            "LastDocumentedYear": 2026
+        }
+    },
+    "Programming languages": {
+        "C#": {
+            "Level": 5,
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/C_Sharp_(programming_language)"
+            },
+            "Comment": "My primary language for professional software development, business applications, distributed systems and compiler tooling.",
+            "Contexts": [
+                "Professional",
+                "Independent",
+                "Education"
+            ],
+            "ProfessionalYears": 7,
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2009
+        },
+        "Java": {
+            "Level": 3,
+            "Comment": "Used professionally at Telavox for telecommunications backend development and independently in MyServiceBus.",
+            "Contexts": [
+                "Professional",
+                "Independent",
+                "Education"
+            ],
+            "ProfessionalYears": 1,
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2012
+        },
+        "JavaScript": {
+            "Level": 3,
+            "Comment": "Used for browser interfaces, embedded-device applications and earlier mobile and web projects.",
+            "Contexts": [
+                "Professional",
+                "Independent",
+                "Education"
+            ],
+            "ProfessionalYears": 4,
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2011
+        },
+        "TypeScript": {
+            "Level": 3,
+            "Comment": "Used in product-facing web applications at Axis and in independent projects such as YourBrand and CloudShell.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "ProfessionalYears": 2,
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2016
+        },
+        "SQL": {
+            "Level": 4,
+            "Comment": "Used throughout my career for relational data modelling, queries, integrations and business application development.",
+            "Contexts": [
+                "Professional"
+            ],
+            "LastDocumentedYear": 2022,
+            "FirstDocumentedYear": 2019
+        },
+        "PHP": {
+            "Level": 2,
+            "Comment": "Earlier professional experience developing web applications and operational systems at Teleservice.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2024,
+            "FirstDocumentedYear": 2014
+        },
+        "C++": {
+            "Level": 2,
+            "Comment": "Experience working within a mixed native and managed medical-device software environment at CellaVision.",
+            "Contexts": [
+                "Professional"
+            ],
+            "LastDocumentedYear": 2017,
+            "FirstDocumentedYear": 2016
+        }
+    },
+    "Platforms and frameworks": {
+        ".NET": {
+            "Level": 5,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://dot.net/"
+            },
+            "Comment": "My primary development platform, spanning desktop, web, distributed applications and language tooling.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "ProfessionalYears": 4,
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2014
+        },
+        ".NET Framework": {
+            "Level": 4,
+            "Comment": "Extensive earlier experience building and maintaining Windows applications and enterprise systems.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "ProfessionalYears": 1,
+            "LastDocumentedYear": 2016,
+            "FirstDocumentedYear": 2014
+        },
+        "ASP.NET Core": {
+            "Level": 4,
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/ASP.NET_Core"
+            },
+            "Comment": "Used professionally and independently for backend services, APIs and web applications.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "ProfessionalYears": 2,
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2017
+        },
+        "ASP.NET Web API": {
+            "Level": 4,
+            "Comment": "Experience building HTTP integrations and backend endpoints, including enterprise search at Skanska.",
+            "Contexts": [
+                "Professional"
+            ],
+            "ProfessionalYears": 1,
+            "LastDocumentedYear": 2019,
+            "FirstDocumentedYear": 2017
+        },
+        "ASP.NET MVC": {
+            "Level": 3,
+            "Comment": "Earlier experience building server-rendered web applications and business systems.",
+            "Contexts": [
+                "Professional"
+            ],
+            "ProfessionalYears": 1,
+            "LastDocumentedYear": 2016,
+            "FirstDocumentedYear": 2014
+        },
+        "Blazor": {
+            "Level": 4,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor"
+            },
+            "Comment": "Used since its early development in personal projects and professionally for commerce and insurance applications.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "ProfessionalYears": 1,
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2017
+        },
+        "WPF": {
+            "Level": 4,
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Windows_Presentation_Foundation"
+            },
+            "Comment": "Extensive desktop application experience, including emergency response, camera management and insurance systems.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "ProfessionalYears": 3,
+            "LastDocumentedYear": 2022,
+            "FirstDocumentedYear": 2014
+        },
+        "XAML": {
+            "Level": 4,
+            "Comment": "Used to build desktop and mobile interfaces, particularly with WPF and Xamarin.Forms.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2018,
+            "FirstDocumentedYear": 2014
+        },
+        "React": {
+            "Level": 2,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://react.dev/"
+            },
+            "Comment": "Professional experience with web interfaces at Axis and Tetra Pak.",
+            "Contexts": [
+                "Professional"
+            ],
+            "ProfessionalYears": 2,
+            "LastDocumentedYear": 2019,
+            "FirstDocumentedYear": 2017
+        },
+        "Angular": {
+            "Level": 2,
+            "Comment": "Experience working in an Angular and ASP.NET Core environment during the HSB modernization programme.",
+            "Contexts": [
+                "Professional"
+            ],
+            "LastDocumentedYear": 2022,
+            "FirstDocumentedYear": 2022
+        },
+        "Node.js": {
+            "Level": 2,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://nodejs.org/"
+            },
+            "Comment": "Earlier experience with JavaScript-based services and operational applications at Teleservice.",
+            "Contexts": [
+                "Professional"
+            ],
+            "ProfessionalYears": 1,
+            "LastDocumentedYear": 2016,
+            "FirstDocumentedYear": 2014
+        },
+        "Razor Pages": {
+            "Level": 3,
+            "Comment": "Used in ASP.NET Core web development, including the product-page experience at CDON.",
+            "Contexts": [
+                "Professional"
+            ],
+            "LastDocumentedYear": 2023,
+            "FirstDocumentedYear": 2022
+        },
+        "Xamarin.Forms": {
+            "Level": 3,
+            "Comment": "Built cross-platform mobile applications in independent projects including Commuter and Access Control.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2021,
+            "FirstDocumentedYear": 2017
+        },
+        "WCF": {
+            "Level": 2,
+            "Comment": "Experience working with established service integrations in medical-device software.",
+            "Contexts": [
+                "Professional"
+            ],
+            "LastDocumentedYear": 2022,
+            "FirstDocumentedYear": 2016
+        },
+        "ASP.NET Web Forms": {
+            "Level": 3,
+            "Comment": "Experience maintaining older ASP.NET business applications, including airline booking software.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "ProfessionalYears": 1,
+            "LastDocumentedYear": 2019,
+            "FirstDocumentedYear": 2016
+        }
+    },
+    "System integration and messaging": {
+        "System Integration": {
+            "Level": 4,
+            "Comment": "Connected business applications, external APIs, hardware and legacy systems across several professional domains.",
+            "Contexts": [
+                "Professional"
+            ],
+            "LastDocumentedYear": 2025,
+            "FirstDocumentedYear": 2014
+        },
+        "API Design": {
+            "Level": 4,
+            "Comment": "Designed and implemented service interfaces in professional applications and independent developer tooling.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2016
+        },
+        "REST APIs": {
+            "Level": 4,
+            "Comment": "Extensive experience implementing and consuming HTTP APIs across backend services and user-facing applications.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2017
+        },
+        "Authentication": {
+            "Level": 3,
+            "Comment": "Implemented authentication flows in business applications and explored identity management in independent projects.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2025,
+            "FirstDocumentedYear": 2017
+        },
+        "BankID": {
+            "Level": 3,
+            "Comment": "Implemented BankID authentication in insurance and commerce applications.",
+            "Contexts": [
+                "Professional"
+            ],
+            "LastDocumentedYear": 2025,
+            "FirstDocumentedYear": 2020
+        },
+        "Serial Communication": {
+            "Level": 3,
+            "Comment": "Used serial communication in hardware-facing Windows applications and independent tooling.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2016,
+            "FirstDocumentedYear": 2014
+        },
+        "Hardware Integration": {
+            "Level": 3,
+            "Comment": "Built software interacting with automation equipment, radio communication systems and IoT devices.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2018,
+            "FirstDocumentedYear": 2014
+        },
+        "RabbitMQ": {
+            "Level": 3,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.rabbitmq.com/"
+            },
+            "Comment": "Explored messaging at Telavox and used RabbitMQ extensively in independent distributed application projects.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2017
+        },
+        "MassTransit": {
+            "Level": 3,
+            "Comment": "Used in independent distributed systems such as YourBrand, exploring messaging and coordination patterns.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2021
+        },
+        "Azure Service Bus": {
+            "Level": 2,
+            "Comment": "Experience with Azure messaging in integration work and independent distributed application projects.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2021
+        }
+    },
+    "Architecture and design": {
+        "Software Architecture": {
+            "Level": 4,
+            "Comment": "Designed and evolved application structures across business systems, developer tools and independent products.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2017
+        },
+        "System Design": {
+            "Level": 4,
+            "Comment": "Experience connecting application components, data, integrations and infrastructure into working systems."
+        },
+        "Distributed Systems": {
+            "Level": 4,
+            "Comment": "Designed independent distributed applications and worked with service-based professional systems.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2016
+        },
+        "Microservices": {
+            "Level": 3,
+            "Comment": "Explored service boundaries, independent deployment and messaging through projects such as YourBrand.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2017
+        },
+        "Event-Driven Architecture": {
+            "Level": 3,
+            "Comment": "Used event-based communication in independent business systems and explored its consistency trade-offs.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2017
+        },
+        "Message-Driven Architecture": {
+            "Level": 4,
+            "Comment": "Designed asynchronous service communication in YourBrand and messaging abstractions in MyServiceBus.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2017
+        },
+        "Distributed Monolith": {
+            "Level": 4,
+            "Comment": "Explored architectural trade-offs between distributed deployment and shared application boundaries in independent projects.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2017
+        },
+        "Monolithic Architecture": {
+            "Level": 4,
+            "Comment": "Worked with established monolithic applications and explored modularity and scaling within a shared codebase.",
+            "Contexts": [
+                "Professional"
+            ],
+            "LastDocumentedYear": 2022,
+            "FirstDocumentedYear": 2022
+        },
+        "Layered Architecture": {
+            "Level": 4,
+            "Comment": "Applied separation of responsibilities across application, domain and infrastructure code.",
+            "Contexts": [
+                "Professional"
+            ],
+            "LastDocumentedYear": 2022,
+            "FirstDocumentedYear": 2022
+        },
+        "Domain Modelling": {
+            "Level": 4,
+            "Comment": "Modelled business concepts and workflows in commerce, insurance and independent enterprise software.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2017
+        },
+        "SOLID Design": {
+            "Level": 4,
+            "Comment": "Applied object-oriented design principles to maintainable application code and reusable components.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2018,
+            "FirstDocumentedYear": 2016
+        },
+        "MVVM": {
+            "Level": 4,
+            "Comment": "Used extensively in WPF applications and explored reusable MVVM tooling in independent projects.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2020,
+            "FirstDocumentedYear": 2014
+        }
+    },
+    "Cloud and containers": {
+        "Microsoft Azure": {
+            "Level": 3,
+            "Comment": "Used Azure services in professional development and independent cloud application projects.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2017
+        },
+        "Azure Functions": {
+            "Level": 3,
+            "Comment": "Worked with independently deployed data-processing functions in CDON's product-data pipeline.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2023,
+            "FirstDocumentedYear": 2022
+        },
+        "Azure Container Apps": {
+            "Level": 2,
+            "Comment": "Explored container-based cloud deployment in the YourBrand project.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2021
+        },
+        "Azure Entra": {
+            "Level": 2,
+            "Comment": "Practical exposure to cloud identity configuration in independent application development.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2021
+        },
+        "Azure Blob Storage": {
+            "Level": 2,
+            "Comment": "Used cloud object storage in independent business application development.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2021
+        },
+        "Azure Event Hub": {
+            "Level": 2,
+            "Comment": "Used event-based cloud communication in the independent Access Control project.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2018,
+            "FirstDocumentedYear": 2017
+        },
+        "Docker": {
+            "Level": 4,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.docker.com/"
+            },
+            "Comment": "Used containers for application development, legacy modernization and independent hosting infrastructure.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2021
+        },
+        "Docker Compose": {
+            "Level": 4,
+            "Comment": "Used declarative multi-container environments for local development and integration testing.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2021
+        },
+        "Kubernetes": {
+            "Level": 2,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://kubernetes.io/"
+            },
+            "Comment": "Containerized a legacy application at Telavox as a proof of concept and explored orchestration independently.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2023
+        },
+        "Microsoft Aspire": {
+            "Level": 2,
+            "Comment": "Used Aspire to compose and run distributed .NET applications in independent projects.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2021
+        },
+        "Cloud-native Development": {
+            "Level": 3,
+            "Comment": "Explored containerized services, messaging, observability and deployment through independent projects.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2017
+        }
+    },
+    "Databases": {
+        "SQL Server": {
+            "Level": 4,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.microsoft.com/en-us/sql-server"
+            },
+            "Comment": "Extensive experience with relational persistence in professional business applications and independent projects.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "ProfessionalYears": 2,
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2016
+        },
+        "MySQL": {
+            "Level": 2,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.mysql.com/"
+            },
+            "Comment": "Used in telecommunications backend development and earlier operational systems.",
+            "Contexts": [
+                "Professional"
+            ],
+            "ProfessionalYears": 2,
+            "LastDocumentedYear": 2023,
+            "FirstDocumentedYear": 2014
+        },
+        "Stored Procedures": {
+            "Level": 3,
+            "Comment": "Worked with database-side business logic in established enterprise applications.",
+            "Contexts": [
+                "Professional"
+            ],
+            "LastDocumentedYear": 2021,
+            "FirstDocumentedYear": 2016
+        }
+    },
+    "DevOps and observability": {
+        "CI/CD": {
+            "Level": 3,
+            "Comment": "Experience with automated builds and deployment in professional and independent software projects.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2021
+        },
+        "GitHub Actions": {
+            "Level": 3,
+            "Comment": "Used automated workflows for independent projects, including website publishing and application builds.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2021
+        },
+        "Azure DevOps": {
+            "Level": 3,
+            "Comment": "Used in professional .NET development environments for source control and delivery workflows.",
+            "Contexts": [
+                "Professional"
+            ],
+            "LastDocumentedYear": 2025,
+            "FirstDocumentedYear": 2022
+        },
+        "OpenTelemetry": {
+            "Level": 2,
+            "Comment": "Practical experience instrumenting independent distributed applications for observability.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2021
+        },
+        "Distributed Tracing": {
+            "Level": 2,
+            "Comment": "Explored tracing service interactions and diagnosing distributed application behaviour in independent projects.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2021
+        },
+        "Structured Logging": {
+            "Level": 3,
+            "Comment": "Used structured application logging to improve diagnostics in distributed software.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2021
+        },
+        "Serilog": {
+            "Level": 2,
+            "Comment": "Used structured logging in independent .NET applications, including YourBrand.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2021
+        },
+        "Grafana": {
+            "Level": 2,
+            "Comment": "Explored visualization of application telemetry in independent cloud-native projects.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2021
+        }
+    },
+    "Engineering practices": {
+        "Software Quality": {
+            "Level": 4,
+            "Comment": "Focused on maintainability, correctness and feedback through testing, refactoring and practical design decisions.",
+            "Contexts": [
+                "Professional"
+            ],
+            "LastDocumentedYear": 2017,
+            "FirstDocumentedYear": 2016
+        },
+        "Software Testing": {
+            "Level": 3,
+            "Comment": "Experience with unit, integration and contract testing across professional and independent projects.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2014
+        },
+        "Test-Driven Development": {
+            "Level": 2,
+            "Comment": "Familiar with test-first development and its application to software design."
+        },
+        "Refactoring": {
+            "Level": 4,
+            "Comment": "Improved existing code structures, including consolidation of diverged repositories at Tetra Pak.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2019,
+            "FirstDocumentedYear": 2016
+        },
+        "Legacy Modernization": {
+            "Level": 4,
+            "Comment": "Worked with mature systems and explored incremental modernization without wholesale replacement.",
+            "Contexts": [
+                "Professional"
+            ],
+            "LastDocumentedYear": 2016,
+            "FirstDocumentedYear": 2016
+        },
+        "AI-assisted Software Engineering": {
+            "Level": 4,
+            "Comment": "Use conversational AI and coding agents for research, implementation, refactoring and testing while directing technical decisions.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2024,
+            "LastDocumentedYear": 2024
+        }
+    },
+    "Specialized engineering": {
+        "Developer Experience": {
+            "Level": 4,
+            "Comment": "Designed tooling and workflows that simplify application development, particularly in Raven and CloudShell.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2019
+        },
+        "Developer Platforms": {
+            "Level": 4,
+            "Comment": "Designed CloudShell as an independent platform for resource modelling and application orchestration.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2024
+        },
+        "Programming language design": {
+            "Level": 4,
+            "Comment": "Designed Raven, exploring syntax, type systems, pattern matching and language semantics.",
+            "Contexts": [
+                "Independent",
+                "Education"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2009
+        },
+        "Compiler Architecture": {
+            "Level": 4,
+            "Comment": "Built Raven's compiler and tooling around a compiler-as-a-service architecture.",
+            "Contexts": [
+                "Independent",
+                "Education"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2009
+        },
+        "Batch Processing": {
+            "Level": 3,
+            "Comment": "Experience with scheduled and batch-oriented processing in established business systems.",
+            "Contexts": [
+                "Professional"
+            ],
+            "LastDocumentedYear": 2022,
+            "FirstDocumentedYear": 2020
+        }
+    },
+    "Competence areas": {
+        "Full-Stack Development": {
+            "Level": 4,
+            "Comment": "Worked across user interfaces, backend services, databases and integrations in professional and independent products.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2025,
+            "FirstDocumentedYear": 2014
+        },
+        "Product Engineering": {
+            "Level": 4,
+            "Comment": "Experience translating business needs into working software and evolving products through feedback.",
+            "Contexts": [
+                "Professional",
+                "Independent",
+                "Education"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2011
+        },
+        "User Experience": {
+            "Level": 3,
+            "Comment": "Designed user-facing workflows for desktop, web and mobile applications with attention to practical usability.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2011
+        },
+        "Frontend development": {
+            "Level": 4,
+            "Comment": "Built web and desktop interfaces using Blazor, WPF, JavaScript and other UI frameworks."
+        },
+        "Backend development": {
+            "Level": 4,
+            "Comment": "Developed business logic, APIs, persistence and integrations across professional and independent systems.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ]
+        },
+        "Mobile development": {
+            "Level": 3,
+            "Comment": "Built mobile applications using Xamarin.Forms, Cordova and earlier Windows Phone technologies.",
+            "FirstDocumentedYear": 2012,
+            "LastDocumentedYear": 2012,
+            "Contexts": [
+                "Professional"
+            ]
+        },
+        "Internet of things (IoT)": {
+            "Level": 3,
+            "Comment": "Explored connected devices, sensors and cloud communication through Access Control and related projects."
+        }
+    },
+    "Tools": {
+        "Visual Studio": {
+            "Level": 4,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://visualstudio.microsoft.com/"
+            },
+            "Comment": "Long-standing development environment for C#, .NET and Windows applications.",
+            "FirstDocumentedYear": 2016,
+            "LastDocumentedYear": 2017,
+            "Contexts": [
+                "Professional"
+            ]
+        },
+        "VS Code": {
+            "Level": 4,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://code.visualstudio.com/"
+            },
+            "Comment": "Used for application development and programming language tooling, including Raven.",
+            "Contexts": [
+                "Independent"
+            ]
+        },
+        "Git": {
+            "Level": 4,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://git-scm.com/"
+            },
+            "Comment": "Used version control throughout professional and independent software development.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2016,
+            "LastDocumentedYear": 2016
+        }
+    },
+    "Operating systems": {
+        "macOS": {
+            "Level": 4,
+            "Comment": "Daily development environment for cross-platform software projects."
+        },
+        "Windows": {
+            "Level": 4,
+            "Comment": "Extensive experience developing and running Windows-based software and development tools."
+        },
+        "Linux": {
+            "Level": 3,
+            "Comment": "Used Linux environments for development, containers and hosting experiments.",
+            "FirstDocumentedYear": 2017,
+            "LastDocumentedYear": 2018,
+            "Contexts": [
+                "Independent"
+            ]
+        }
+    },
+    "Business domains": {
+        "Enterprise Resource Planning (ERP)": {
+            "Level": 3,
+            "Comment": "Explored business workflows including orders, invoicing and related modules through YourBrand.",
+            "Contexts": [
+                "Independent"
+            ]
+        },
+        "Video Management (VMS)": {
+            "Level": 3,
+            "Comment": "Gained domain experience working on Axis camera-system management software.",
+            "FirstDocumentedYear": 2018,
+            "LastDocumentedYear": 2018,
+            "Contexts": [
+                "Professional"
+            ]
+        },
+        "Physical Access Control": {
+            "Level": 3,
+            "Comment": "Worked on Axis access-control products and built an independent connected access-control system.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2017,
+            "LastDocumentedYear": 2018
+        },
+        "Insurance": {
+            "Level": 1,
+            "Comment": "Gained domain familiarity through customer self-service and claims-management assignments.",
+            "Contexts": [
+                "Professional"
+            ],
+            "FirstDocumentedYear": 2020,
+            "LastDocumentedYear": 2025
+        },
+        "Housing cooperative": {
+            "Level": 1,
+            "Comment": "Gained domain familiarity through apartment ownership-transfer workflows at HSB.",
+            "Contexts": [
+                "Professional"
+            ],
+            "FirstDocumentedYear": 2022,
+            "LastDocumentedYear": 2022
+        }
+    }
+}

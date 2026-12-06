@@ -1,3 +1,4 @@
+
 name: Deploy to GitHub Pages
 
 on:
@@ -9,9 +10,20 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: github-pages-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
+    env:
+      PRERENDER: 'true'
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -21,25 +33,114 @@ jobs:
         with:
           dotnet-version: '11.0.x'
 
+      - name: Get SDK version
+        id: sdk
+        run: echo "version=$(dotnet --version)" >> "$GITHUB_OUTPUT"
+
+      # Restore the compiled application independently of content.
+      - name: Restore application cache
+        id: app-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            dist/Application
+            PersonalSite/bin
+            PersonalSite/obj
+            Markdown/bin
+            Markdown/obj
+          key: >-
+            blazor-v5-${{ runner.os }}-${{ steps.sdk.outputs.version }}-${{
+              hashFiles(
+                'PersonalSite/**',
+                'Markdown/**',
+                '**/*.props',
+                '**/*.targets',
+                '**/NuGet.Config',
+                '**/nuget.config',
+                'global.json',
+                '.github/workflows/**',
+                '!PersonalSite/wwwroot/pages/**',
+                '!PersonalSite/wwwroot/posts/**',
+                '!PersonalSite/wwwroot/tags/**',
+                '!**/bin/**',
+                '!**/obj/**'
+              )
+            }}
+
+      # Only install WASM tools when compilation is required.
       - name: Install .NET WASM Build Tools
+        if: steps.app-cache.outputs.cache-hit != 'true'
         run: dotnet workload install wasm-tools
 
-      - name: Process content
-        working-directory: Processor
-        run: dotnet run -c Release
-        
+      # Publish the application without prerendering.
       - name: Publish Blazor application
-        env:
-          PRERENDER: 'true'
+        if: steps.app-cache.outputs.cache-hit != 'true'
         run: >
           dotnet publish PersonalSite/PersonalSite.csproj
           -c Release
-          -o dist/PersonalSite
+          -p:BlazorWasmPrerendering=disable
+          -o "${{ github.workspace }}/dist/Application"
+
+      # Save the clean application before integrating content.
+      - name: Save application cache
+        if: steps.app-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            dist/Application
+            PersonalSite/bin
+            PersonalSite/obj
+            Markdown/bin
+            Markdown/obj
+          key: ${{ steps.app-cache.outputs.cache-primary-key }}
+
+      # Always process the latest source content.
+      - name: Process content
+        working-directory: Processor
+        env:
+          PRERENDER: ''
+        run: dotnet run -c Release
+
+      # Create a separate deployment directory.
+      - name: Prepare deployment directory
+        run: |
+          mkdir -p dist/PersonalSite
+
+          rsync -a --delete \
+            dist/Application/ \
+            dist/PersonalSite/
+
+      # Integrate the generated content.
+      - name: Synchronize content
+        run: |
+          for directory in pages posts tags; do
+            mkdir -p "dist/PersonalSite/wwwroot/$directory"
+
+            rsync -a --delete --delete-excluded \
+              --exclude='/drafts/' \
+              "PersonalSite/wwwroot/$directory/" \
+              "dist/PersonalSite/wwwroot/$directory/"
+          done
+
+      # Restore dependencies required by the prerendering target.
+      - name: Restore prerendering dependencies
+        if: steps.app-cache.outputs.cache-hit == 'true'
+        run: dotnet restore PersonalSite/PersonalSite.csproj
+
+      # Prerender the assembled website without publishing again.
+      - name: Prerender application
+        run: >
+          dotnet msbuild PersonalSite/PersonalSite.csproj
+          -t:BlazorWasmPrerendering
+          -p:Configuration=Release
+          -p:BlazorWasmPrerenderingPublishDir="${{ github.workspace }}/dist/PersonalSite"
+          -p:BlazorWasmPrerenderingTargetDir="${{ github.workspace }}/PersonalSite/bin/Release/net11.0"
 
       - name: Prepare GitHub Pages
         run: touch dist/PersonalSite/wwwroot/.nojekyll
 
       - name: Deploy to GitHub Pages
+        if: github.ref == 'refs/heads/main'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

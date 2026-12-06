@@ -119,7 +119,7 @@
         <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg></button></li></ul></li></ul></li></ul></div></nav></header>
 
     <main class="container flex-grow px-md-0" b-1vlcskuc8v><article class="content" b-1vlcskuc8v><div class="main order-1 pb-5 container" b-vvt2r16sun><div class="intro" b-vvt2r16sun><header b-76by154q0w><div b-76by154q0w><h1 class="post-title mb-2" b-76by154q0w>Introducing Raven</h1><h3 class="post-subtitle mb-3" b-76by154q0w>A modern programming language for .NET</h3><div class="d-flex justify-content-between" b-76by154q0w><span b-76by154q0w><small class="mb-2 text-muted" b-76by154q0w>Marina Sundstr&#xF6;m • <time datetime="2026-12-07" b-76by154q0w>7 Dec 2026</time> • 
-                        22 minutes read
+                        23 minutes read
 
 </small><small class="text-muted" b-76by154q0w> • </small><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Software%20development" b-76by154q0w>Software development</a><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Programming%20languages" b-76by154q0w>Programming languages</a><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Projects" b-76by154q0w>Projects</a><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/.NET" b-76by154q0w>.NET</a><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Raven" b-76by154q0w>Raven</a></span><div b-76by154q0w><h4 class="badge bg-secondary comment-badge m-0"><span class="disqus-comment-count" data-disqus-url="http://127.0.0.1:5050/articles/introducing-raven-programming-language">#</span></h4></div></div></div></header></div>
 
@@ -164,7 +164,7 @@ func Main() {
 <ul>
 <li>We import static members from <code>Console</code>.</li>
 <li>Functions can be declared at top-level and reside in namespaces. This means there is no need for utility classes.</li>
-<li>Newline is the default statement delimiter. But semicolon can be used when writing one or more statement on the same line.</li>
+<li>Newlines delimit statements by default, but semicolons can be used to separate multiple statements on the same line.</li>
 <li>Return type is omitted and interpreted as writing <code>-&gt; ()</code> meaning <code>unit</code> (using Raven's stand-in for <code>void</code>).</li>
 </ul>
 </section>
@@ -389,6 +389,38 @@ if let text: string = input {
 <p>Raven does not aim to eliminate <code>null</code> from the .NET ecosystem. Instead, it encourages developers to be explicit about where a value may be absent and how that absence is handled.</p>
 <p>Both mechanisms coexist, allowing developers to take advantage of Raven's approach to optionality while maintaining interoperability with existing .NET code.</p>
 </section>
+</section>
+<section id="adapting-existing.net-apis">
+<h2>Adapting existing .NET APIs</h2>
+<p>Raven also provides compatibility features that adapt certain existing .NET APIs to its programming model.</p>
+<p>For selected types, familiar methods such as <code>Parse</code>, <code>TryParse</code> and <code>TryGet</code> are remapped to methods that return <code>Result&lt;T, E&gt;</code> or <code>Optional&lt;T&gt;</code>.</p>
+<p>This allows us to work with these APIs without relying on thrown exceptions, boolean return values and output parameters to represent their expected outcomes.</p>
+<pre><code class="language-raven">let Ok(number) = int.Parse("42") else {
+    return
+}
+
+WriteLine(number)
+</code></pre>
+<p>Where an operation can fail with different types of exceptions, Raven uses ad hoc unions to represent the possible errors.</p>
+<p>For instance, the adapted <code>int.Parse</code> method returns a value of the following type:</p>
+<pre><code class="language-raven">Result&lt;int, FormatException | OverflowException&gt;
+</code></pre>
+<blockquote>
+<p>Where an operation can fail with different types of exceptions, Raven uses ad hoc unions (<code>T1 | T2</code>) to represent the possible errors. We will explore these unions in more detail later in the article.</p>
+</blockquote>
+<p>We can then use pattern matching to distinguish between the different kinds of failure:</p>
+<pre><code class="language-raven">match int.Parse("abc") {
+    Ok(let number) =&gt; WriteLine(number)
+    Failure(let error) =&gt; {
+        match error {
+            FormatException =&gt; WriteLine("Invalid number format")
+            OverflowException =&gt; WriteLine("Number is out of range")
+        }
+    }
+}
+</code></pre>
+<p>The exceptions remain ordinary .NET exception objects, but instead of being thrown, they are returned as values. Since the possible errors are represented by a union, the compiler can also perform exhaustiveness checking.</p>
+<p>These adaptations make existing .NET APIs fit naturally into the result-oriented programming style we have explored throughout this article.</p>
 </section>
 <section id="modelling-with-unions">
 <h2>Modelling with unions</h2>

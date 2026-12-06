@@ -65,7 +65,7 @@ There are some observations to make:
 
 * We import static members from `Console`.
 * Functions can be declared at top-level and reside in namespaces. This means there is no need for utility classes.
-* Newline is the default statement delimiter. But semicolon can be used when writing one or more statement on the same line.
+* Newlines delimit statements by default, but semicolons can be used to separate multiple statements on the same line.
 * Return type is omitted and interpreted as writing `-> ()` meaning `unit` (using Raven's stand-in for `void`).
 
 ## Declaring variables
@@ -364,6 +364,50 @@ Raven does not aim to eliminate `null` from the .NET ecosystem. Instead, it enco
 
 Both mechanisms coexist, allowing developers to take advantage of Raven's approach to optionality while maintaining interoperability with existing .NET code.
 
+## Adapting existing .NET APIs
+
+Raven also provides compatibility features that adapt certain existing .NET APIs to its programming model.
+
+For selected types, familiar methods such as `Parse`, `TryParse` and `TryGet` are remapped to methods that return `Result<T, E>` or `Optional<T>`.
+
+This allows us to work with these APIs without relying on thrown exceptions, boolean return values and output parameters to represent their expected outcomes.
+
+```raven
+let Ok(number) = int.Parse("42") else {
+    return
+}
+
+WriteLine(number)
+```
+
+Where an operation can fail with different types of exceptions, Raven uses ad hoc unions to represent the possible errors.
+
+For instance, the adapted `int.Parse` method returns a value of the following type:
+
+```raven
+Result<int, FormatException | OverflowException>
+```
+
+> Where an operation can fail with different types of exceptions, Raven uses ad hoc unions (`T1 | T2`) to represent the possible errors. We will explore these unions in more detail later in the article.
+
+We can then use pattern matching to distinguish between the different kinds of failure:
+
+```raven
+match int.Parse("abc") {
+    Ok(let number) => WriteLine(number)
+    Failure(let error) => {
+        match error {
+            FormatException => WriteLine("Invalid number format")
+            OverflowException => WriteLine("Number is out of range")
+        }
+    }
+}
+```
+
+The exceptions remain ordinary .NET exception objects, but instead of being thrown, they are returned as values. Since the possible errors are represented by a union, the compiler can also perform exhaustiveness checking.
+
+These adaptations make existing .NET APIs fit naturally into the result-oriented programming style we have explored throughout this article.
+
 ## Modelling with unions
 
 You have already seen the `Result<T, E>` and `Optional<T>` union types, but you can also define your own unions.
@@ -462,8 +506,8 @@ Raven allows us to express such unions directly using the `|` syntax:
 ```raven
 func Describe(value: int | string) -> string {
     match value {
-        int(let number) => "Number: $number"
-        string(let text) => "Text: $text"
+        int number => "Number: $number"
+        string text => "Text: $text"
     }
 }
 

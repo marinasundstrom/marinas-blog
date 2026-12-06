@@ -327,8 +327,8 @@ hr {
 /* CUSTOM */
 
 .badge.tag {
-  background-color: var(--bs-secondary-bg);
-  color: var(--bs-secondary-color);
+  background-color: var(--bs-secondary-bg) !important;
+  color: var(--bs-secondary-color) !important;
   font-family: var(--font-body);
   font-size: .75rem;
   font-weight: 500;
@@ -336,6 +336,17 @@ hr {
   letter-spacing: -0.01em;
   padding: .15rem .5rem;
   border-radius: 4px;
+  transition:
+      background-color .15s ease,
+      color .15s ease;
+}
+
+a.badge.tag:hover {
+  background-color: color-mix(in srgb,
+      var(--bs-secondary-bg),
+      var(--bs-body-color) 15%) !important;
+
+  color: var(--bs-emphasis-color) !important;
 }
 
 .badge.comment-badge {

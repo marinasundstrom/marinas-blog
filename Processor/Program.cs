@@ -1,9 +1,10 @@
 ﻿using System.Text.Json;
+using System.Threading.Channels;
 
 using ReadTimeEstimator.Implementations.Estimators;
 
-string contentDir = "../content";
-string wwwrootDir = "../PersonalSite/wwwroot";
+string contentDir = Path.GetFullPath("../content");
+string wwwrootDir = Path.GetFullPath("../PersonalSite/wwwroot");
 
 string sourcePagesDir = Path.Combine(contentDir, "pages");
 string sourcePostsDir = Path.Combine(contentDir, "posts");
@@ -13,146 +14,247 @@ string postsDir = Path.Combine(wwwrootDir, "posts");
 string tagsDir = Path.Combine(wwwrootDir, "tags");
 
 const int pageSize = 5;
-
-List<PostInfo> posts = new();
-Dictionary<string, List<PostInfo>> tags = new();
+const int debounceMilliseconds = 300;
 
 var markdownEstimator = new MarkdownEstimator();
 
-// Discover source content recursively.
-
-var pageFiles = GetMarkdownFiles(sourcePagesDir);
-var postFiles = GetMarkdownFiles(sourcePostsDir);
-
-// Prepare output directories.
-
-Directory.CreateDirectory(pagesDir);
-Directory.CreateDirectory(postsDir);
-Directory.CreateDirectory(tagsDir);
-
-// Remove previously generated content.
-
-CleanDirectory(pagesDir, "*.md");
-CleanDirectory(postsDir, "*.md", "*.json");
-CleanDirectory(tagsDir, "*.json");
-
-// Copy pages into a flat directory structure.
-
-foreach (var file in pageFiles)
+if (args.Contains("--watch"))
 {
-    var destination = Path.Combine(
-        pagesDir,
-        Path.GetFileName(file));
-
-    Console.WriteLine($"Copying page: {file}");
-
-    File.Copy(file, destination, overwrite: true);
+    await WatchAsync();
+}
+else
+{
+    await ProcessContentAsync();
 }
 
-// Process and copy published posts.
-
-foreach (var file in postFiles)
+async Task ProcessContentAsync()
 {
-    Console.WriteLine($"Processing post: {file}");
+    Console.WriteLine("Processing content...");
 
-    var fileName = Path.GetFileNameWithoutExtension(file);
-    var text = await File.ReadAllTextAsync(file);
+    List<PostInfo> posts = new();
+    Dictionary<string, List<PostInfo>> tags = new();
 
-    var frontMatter =
-        MarkdownExtensions.GetFrontMatter<BlogFrontMatter>(text);
+    // Discover source content recursively.
+    var pageFiles = GetMarkdownFiles(sourcePagesDir);
+    var postFiles = GetMarkdownFiles(sourcePostsDir);
 
-    if (frontMatter is null)
-        continue;
+    // Prepare output directories.
+    Directory.CreateDirectory(pagesDir);
+    Directory.CreateDirectory(postsDir);
+    Directory.CreateDirectory(tagsDir);
 
-    if (frontMatter.IsDraft.GetValueOrDefault())
-        continue;
+    // Remove previously generated content.
+    CleanDirectory(pagesDir, "*.md");
+    CleanDirectory(postsDir, "*.md", "*.json");
+    CleanDirectory(tagsDir, "*.json");
 
-    var content = MarkdownExtensions.ToHtml(text);
-
-    var excerpt = content.TruncateHtml(500);
-
-    var estimatedTime = TimeSpan.FromMinutes(
-        markdownEstimator.ReadTimeInMinutes(text));
-
-    var post = new PostInfo(
-        frontMatter.Title,
-        frontMatter.Subtitle,
-        frontMatter.Summary,
-        fileName,
-        frontMatter.Author,
-        frontMatter.Image,
-        frontMatter.Published,
-        estimatedTime,
-        excerpt,
-        frontMatter.Tags);
-
-    posts.Add(post);
-
-    // Copy Markdown without preserving the year directory.
-
-    var destination = Path.Combine(
-        postsDir,
-        Path.GetFileName(file));
-
-    File.Copy(file, destination, overwrite: true);
-
-    // Build tag index.
-
-    if (frontMatter.Tags is not null)
+    // Copy pages into a flat directory structure.
+    foreach (var file in pageFiles)
     {
-        foreach (var tag in frontMatter.Tags)
-        {
-            if (!tags.TryGetValue(tag, out var tagPosts))
-            {
-                tagPosts = new List<PostInfo>();
-                tags[tag] = tagPosts;
-            }
+        var destination = Path.Combine(pagesDir, Path.GetFileName(file));
 
-            tagPosts.Add(post);
+        Console.WriteLine($"Copying page: {file}");
+        File.Copy(file, destination, overwrite: true);
+    }
+
+    // Process and copy published posts.
+    foreach (var file in postFiles)
+    {
+        Console.WriteLine($"Processing post: {file}");
+
+        var fileName = Path.GetFileNameWithoutExtension(file);
+        var text = await File.ReadAllTextAsync(file);
+
+        var frontMatter =
+            MarkdownExtensions.GetFrontMatter<BlogFrontMatter>(text);
+
+        if (frontMatter is null)
+            continue;
+
+        if (frontMatter.IsDraft.GetValueOrDefault())
+            continue;
+
+        var content = MarkdownExtensions.ToHtml(text);
+        var excerpt = content.TruncateHtml(500);
+
+        var estimatedTime = TimeSpan.FromMinutes(
+            markdownEstimator.ReadTimeInMinutes(text));
+
+        var post = new PostInfo(
+            frontMatter.Title,
+            frontMatter.Subtitle,
+            frontMatter.Summary,
+            fileName,
+            frontMatter.Author,
+            frontMatter.Image,
+            frontMatter.Published,
+            estimatedTime,
+            excerpt,
+            frontMatter.Tags);
+
+        posts.Add(post);
+
+        // Copy Markdown without preserving the year directory.
+        var destination = Path.Combine(postsDir, Path.GetFileName(file));
+        File.Copy(file, destination, overwrite: true);
+
+        // Build tag index.
+        if (frontMatter.Tags is not null)
+        {
+            foreach (var tag in frontMatter.Tags)
+            {
+                if (!tags.TryGetValue(tag, out var tagPosts))
+                {
+                    tagPosts = new List<PostInfo>();
+                    tags[tag] = tagPosts;
+                }
+
+                tagPosts.Add(post);
+            }
         }
     }
+
+    // Generate paginated post index.
+    await WriteIndexAsync(postsDir, "_index", null, posts);
+
+    // Generate paginated tag indexes.
+    foreach (var tag in tags)
+    {
+        await WriteIndexAsync(tagsDir, tag.Key, tag.Key, tag.Value);
+    }
+
+    // Generate tag summary.
+    var tagsJson = JsonSerializer.Serialize(
+        tags.ToDictionary(x => x.Key, x => x.Value.Count));
+
+    await File.WriteAllTextAsync(
+        Path.Combine(tagsDir, "index.json"), tagsJson);
+
+    Console.WriteLine($"Processed {posts.Count} posts and {tags.Count} tags.");
 }
 
-// Generate paginated post index.
-
-await WriteIndexAsync(
-    postsDir,
-    "_index",
-    null,
-    posts);
-
-// Generate paginated tag indexes.
-
-foreach (var tag in tags)
+async Task WatchAsync()
 {
-    await WriteIndexAsync(
-        tagsDir,
-        tag.Key,
-        tag.Key,
-        tag.Value);
+    using var cts = new CancellationTokenSource();
+
+    var changes = Channel.CreateBounded<bool>(
+        new BoundedChannelOptions(1)
+        {
+            FullMode = BoundedChannelFullMode.DropWrite,
+            SingleReader = true,
+            SingleWriter = false
+        });
+
+    using var watcher = new FileSystemWatcher(contentDir)
+    {
+        IncludeSubdirectories = true,
+        NotifyFilter = NotifyFilters.FileName |
+                       NotifyFilters.DirectoryName |
+                       NotifyFilters.LastWrite |
+                       NotifyFilters.Size
+    };
+
+    void OnChanged(object sender, FileSystemEventArgs e)
+    {
+        Console.WriteLine(
+      $"[Watch] {e.ChangeType}: {e.FullPath}");
+
+        changes.Writer.TryWrite(true);
+    }
+
+    void OnRenamed(object sender, RenamedEventArgs e)
+    {
+        Console.WriteLine(
+    $"[Watch] Renamed: {e.OldFullPath} -> {e.FullPath}");
+
+        changes.Writer.TryWrite(true);
+    }
+
+    void OnError(object sender, ErrorEventArgs e)
+    {
+        Console.Error.WriteLine($"Watcher error: {e.GetException().Message}");
+        changes.Writer.TryWrite(true);
+    }
+
+    void OnCancel(object? sender, ConsoleCancelEventArgs e)
+    {
+        e.Cancel = true;
+        cts.Cancel();
+    }
+
+    watcher.Changed += OnChanged;
+    watcher.Created += OnChanged;
+    watcher.Deleted += OnChanged;
+    watcher.Renamed += OnRenamed;
+    watcher.Error += OnError;
+
+    Console.CancelKeyPress += OnCancel;
+
+    try
+    {
+        watcher.EnableRaisingEvents = true;
+
+        Console.WriteLine($"Watching {contentDir}");
+        Console.WriteLine("Press Ctrl+C to stop.");
+
+        // Trigger initial processing.
+        changes.Writer.TryWrite(true);
+
+        while (await changes.Reader.WaitToReadAsync(cts.Token))
+        {
+            // Consume pending notifications.
+            while (changes.Reader.TryRead(out _))
+            {
+            }
+
+            // Debounce until filesystem activity settles.
+            bool hasChanges;
+
+            do
+            {
+                await Task.Delay(debounceMilliseconds, cts.Token);
+                hasChanges = false;
+
+                while (changes.Reader.TryRead(out _))
+                {
+                    hasChanges = true;
+                }
+            }
+            while (hasChanges);
+
+            cts.Token.ThrowIfCancellationRequested();
+
+            try
+            {
+                await ProcessContentAsync();
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Content processing failed: {ex.Message}");
+            }
+        }
+    }
+    catch (OperationCanceledException) when (cts.IsCancellationRequested)
+    {
+        // Normal shutdown.
+    }
+    finally
+    {
+        watcher.EnableRaisingEvents = false;
+        Console.CancelKeyPress -= OnCancel;
+    }
+
+    Console.WriteLine("Stopped watching content.");
 }
-
-// Generate tag summary.
-
-var tagsJson = JsonSerializer.Serialize(
-    tags.ToDictionary(x => x.Key, x => x.Value.Count));
-
-await File.WriteAllTextAsync(
-    Path.Combine(tagsDir, "index.json"),
-    tagsJson);
-
 
 // Helpers
 
 string[] GetMarkdownFiles(string directory)
 {
     var files = Directory.GetFiles(
-        directory,
-        "*.md",
-        SearchOption.AllDirectories);
+        directory, "*.md", SearchOption.AllDirectories);
 
     // Ensure that flattening does not cause filename collisions.
-
     var duplicates = files
         .GroupBy(
             x => Path.GetFileNameWithoutExtension(x),
@@ -168,8 +270,7 @@ string[] GetMarkdownFiles(string directory)
 
         throw new InvalidOperationException(
             $"Duplicate content slugs in {directory}:" +
-            Environment.NewLine +
-            conflictingFiles);
+            Environment.NewLine + conflictingFiles);
     }
 
     return files;
@@ -180,9 +281,7 @@ void CleanDirectory(string directory, params string[] patterns)
     foreach (var pattern in patterns)
     {
         foreach (var file in Directory.GetFiles(
-            directory,
-            pattern,
-            SearchOption.AllDirectories))
+            directory, pattern, SearchOption.AllDirectories))
         {
             File.Delete(file);
         }
@@ -202,20 +301,13 @@ async Task WriteIndexAsync(
 
     for (int i = 0; i < chunks.Length; i++)
     {
-        var page = new IndexPage(
-            name,
-            chunks[i],
-            i + 1,
-            chunks.Length);
-
+        var page = new IndexPage(name, chunks[i], i + 1, chunks.Length);
         var json = JsonSerializer.Serialize(page);
 
         await File.WriteAllTextAsync(
-            Path.Combine(directory, $"{filePrefix}-{i + 1}.json"),
-            json);
+            Path.Combine(directory, $"{filePrefix}-{i + 1}.json"), json);
     }
 }
-
 
 record IndexPage(
     string? Name,

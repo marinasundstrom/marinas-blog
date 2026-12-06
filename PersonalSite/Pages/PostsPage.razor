@@ -32,7 +32,18 @@
         </section>
 
         <section class="article-list">
-            <h1>Articles</h1>
+            @if(Page is null or 1) 
+            {
+                <h1 class="post-title mb-3">Articles</h1>
+            } 
+            else 
+            {
+                <h1 class="post-title mb-0">Articles</h1>
+
+                <div class="mb-3">
+                    <small class="text-muted">Page @Page of @totalPages</small>
+                </div>
+            }
 
             @if (posts is null)
             {

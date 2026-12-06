@@ -8,7 +8,7 @@ summary: >
   handling, and macros.
 published: 2026-12-07
 author: "Marina Sundström"
-tags: [Software development, Programming languages, Projects, .NET]
+tags: [Software development, Programming languages, Projects, .NET, Raven]
 ---
 
 In this article, I'm going to introduce you to Raven, a modern, general-purpose programming language for .NET.
@@ -19,13 +19,17 @@ Raven is a personal project that I have been working on for the past two years. 
 
 This is not my first attempt at building a compiler, but it is by far the most advanced one I have worked on.
 
+I also want to acknowledge the significant role that AI has played throughout the development of Raven. I would not have come this far without it. It has helped me acquire knowledge, explore ideas, and tackle the complexity involved in building a compiler of this scale.
+
 The Raven compiler is architecturally inspired by Roslyn, the .NET compiler platform behind the C# and Visual Basic compilers. Rather than treating the compiler as a black box that takes source code and produces an executable, Raven exposes its compiler as a service, providing programmatic access to the syntax and semantics of a program.
 
 This architecture provides a common foundation for tooling and language extensibility, including code analysers, macros, and a language server that enables editor integration.
 
 The ambition is therefore not just to build a programming language and a compiler, but to establish a foundation upon which an ecosystem of developer tools can be built.
 
-There is also a personal aspect to this project. Building Raven has been, and continues to be, a fun and rewarding experience that gives me a sense of purpose through working towards a long-term goal. I intend to write a separate article about the process of designing and implementing the language, the architectural decisions I have made, and what I have learned along the way.
+There is also a personal aspect to this project. Building Raven has been, and continues to be, a fun and rewarding experience that gives me a sense of purpose through working towards a long-term goal.
+
+I intend to write a separate article about the process of designing and implementing the language, the architectural decisions I have made, how I have used AI, and what I have learned along the way.
 
 Our focus here, however, is the language itself.
 
@@ -66,7 +70,7 @@ There are some observations to make:
 
 ## Declaring variables
 
-`let` introduces an immutable binding that means that the variable can't be re-assigned after initialized.
+`let` introduces an immutable binding, meaning that the variable cannot be reassigned after initialisation.
 
 ```raven
  // Immutable variable with inferred type String
@@ -296,7 +300,7 @@ This allows us to express a sequence of potentially failing operations without i
 
 Unlike throwing an exception, the possibility of failure remains visible in the function's return type. The caller can then decide whether to handle the failure explicitly or propagate it further.
 
-## Modeling optionality
+## Modelling optionality
 
 Not every operation that fails to produce a value should be considered an error. Sometimes the absence of a value is simply a valid outcome.
 
@@ -327,7 +331,7 @@ match maybeCapital {
 We can also use the familiar `let ... else` construct when we only want to continue execution if a value is present.
 
 ```raven
-let Some(value) = result else {
+let Some(value) = maybeCapital else {
     return
 }
 
@@ -393,8 +397,6 @@ If we add another case to the union, the compiler can detect where it has not be
 Exhaustiveness checking is not exclusive to unions. Raven also performs this analysis when matching against enum types.
 
 Each case can carry its own data, or simply represent a particular state, as in the case of `Cash`.
-
-Since the union defines a fixed set of cases, the compiler can determine whether a match expression is exhaustive.
 
 You can also define a union using existing types:
 
@@ -634,6 +636,10 @@ One of the more ambitious features of Raven is its support for macros.
 
 Macros are programs that execute at compile time and produce syntax that becomes part of the program being compiled. Unlike ordinary functions, macros can operate on the syntax of a program rather than just its values.
 
+The `Raven.Macros` library provides a collection of macros written in Raven itself. These include macros for compile-time computations, embedding file contents, generating code, modelling errors, and expressing JSON and XML literals.
+
+Developers can also define their own macros and distribute them as libraries.
+
 ### Freestanding macros
 
 A freestanding macro is invoked using the `!` syntax.
@@ -657,13 +663,13 @@ Macros can also be attached to declarations using an attribute-like syntax:
 public var Name: string
 ```
 
-An attached macro can transform the declaration it is applied to and introduce additional members. An observable property macro could, for instance, generate the infrastructure necessary for property change notifications.
+An attached macro can transform the declaration it is applied to and introduce additional members. An observable property macro can, for instance, generate the infrastructure necessary for property change notifications.
 
 ### Domain-specific syntax
 
-Perhaps the most interesting aspect of macros is the ability to introduce domain-specific constructs.
+Perhaps the most interesting aspect of macros is the ability to introduce domain-specific languages (DSLs).
 
-Consider a macro for declaring UI components:
+One working example of this in Raven is an experimental implementation for declaring Blazor components using macros:
 
 ```raven
 public component! Greeting(Name: string = "") {
@@ -673,13 +679,22 @@ public component! Greeting(Name: string = "") {
 }
 ```
 
-Neither `component` nor `markup` needs to be a built-in keyword of the Raven language. These constructs can be provided by a macro library.
+The `component!` macro generates a Blazor component class, while the `markup!` macro translates the HTML-like syntax into a Blazor render fragment.
+
+Neither `component` nor `markup` is a built-in keyword of the Raven language. These constructs are provided by a macro library.
 
 Macros can interpret their own syntax within the boundaries of an invocation and expand it into ordinary Raven code, which is subsequently analysed and type-checked by the compiler.
 
 The compiler architecture also allows macros to integrate with language services, providing features such as syntax highlighting, diagnostics, completion and navigation within domain-specific constructs.
 
+You can explore the implementation in the [HTML component macro showcase](https://marinasundstrom.github.io/raven/showcases/html-components.html) or see the generated components running in the [live Blazor WebAssembly demonstration](https://marinasundstrom.github.io/raven/experiments/html-macro/).
+
 Macros are currently an experimental feature of Raven, but they open up interesting possibilities for extending the language without modifying the compiler itself.
+
+### Further reading
+
+* [Raven.Macros library reference](https://marinasundstrom.github.io/raven/libraries/raven-macros/Raven/Macros/index.html)
+* [Macro language specification](https://marinasundstrom.github.io/raven/lang/spec/macros.html)
 
 ## Beyond what we've covered
 
@@ -694,6 +709,7 @@ Being a general-purpose language for .NET, Raven also supports many of the famil
 * Extension members
 * Lambda expressions and closures
 * Tuples, arrays and collections
+* LINQ and expression trees
 * Asynchronous programming with `async` and `await`
 * Exception handling
 * Attributes
@@ -702,6 +718,22 @@ Being a general-purpose language for .NET, Raven also supports many of the famil
 Although Raven introduces its own ways of expressing certain concepts, much of the knowledge that developers already have about .NET remains applicable.
 
 The intention is not to reinvent the entire programming model of .NET, but to build upon it while providing alternative ways of expressing programs.
+
+### Working with the .NET ecosystem
+
+As part of the development of Raven, we maintain a collection of samples that are used to exercise the compiler and its interoperability with existing .NET frameworks and libraries.
+
+These range from small examples targeting individual language features to more substantial applications.
+
+Some examples include:
+
+* [ASP.NET Core Minimal API](https://github.com/marinasundstrom/raven/tree/main/samples/projects/aspnet-minimal-api) – A pet-shelter API demonstrating unions as request and response types, JSON serialization, OpenAPI and asynchronous streaming.
+* [Entity Framework Core](https://github.com/marinasundstrom/raven/tree/main/samples/projects/efcore-expression-trees) – Exercising expression trees and LINQ queries.
+* [Vehicle Costs API](https://github.com/marinasundstrom/raven/tree/main/samples/projects/efcore-vehicle-costs) – An application combining ASP.NET Core, Entity Framework Core, PostgreSQL and domain modelling with unions.
+
+These projects help us identify shortcomings in the compiler that might not become apparent when testing individual language features in isolation.
+
+The complete collection is available in the [samples directory on GitHub](https://github.com/marinasundstrom/raven/tree/main/samples).
 
 ## Where Raven is today
 
@@ -736,5 +768,6 @@ You can also experiment with Raven directly in your browser using the interactiv
 * [Raven – Official website](https://marinasundstrom.github.io/raven/index.html)
 * [Raven Playground](https://marinasundstrom.github.io/raven/playground/)
 * [Raven on GitHub](https://github.com/marinasundstrom/raven)
+* [Sample projects](https://github.com/marinasundstrom/raven/tree/main/samples)
 
 Keep in mind that Raven is still in preview and that the language, compiler and tooling continue to evolve.

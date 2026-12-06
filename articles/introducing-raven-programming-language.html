@@ -1,0 +1,732 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+
+  <!-- %%-PRERENDERING-DEFAULT-TITLE-%% Marina%20Sundstr%C3%B6m -->
+
+  <meta name="description" content="Personal blog of Marina Sundström."/>
+  <meta name="keywords" content="Blog, Personal, Software Development"/>
+
+  <base href="/"/>
+  <link href="css/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+  <link href="css/app.css" rel="stylesheet"/>
+  <link href="PersonalSite.styles.css" rel="stylesheet"/>
+
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="shortcut icon" href="/favicon.ico"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-title" content="Marina Sundström"/>
+  <link rel="manifest" href="/site.webmanifest"/>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/vs.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>
+  <script type="text/javascript" src="https://unpkg.com/highlightjs-cshtml-razor/dist/cshtml-razor.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlightjs-line-numbers.js/2.7.0/highlightjs-line-numbers.min.js"></script>
+
+  <link rel="stylesheet" href="css/bootstrap/color-modes.css"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&amp;display=swap" rel="stylesheet"/>
+
+  <script src="/js/scripts.js"></script>
+
+  <style>
+    .bd-placeholder-img {
+      font-size: 1.125rem;
+      text-anchor: middle;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+
+    @media (min-width: 768px) {
+      .bd-placeholder-img-lg {
+        font-size: 3.5rem;
+      }
+    }
+  </style>
+
+
+<!-- %%-PRERENDERING-HEADOUTLET-BEGIN-%% -->
+<title>Introducing Raven - Marina Sundström</title>
+<!-- %%-PRERENDERING-HEADOUTLET-END-%% -->
+</head>
+
+<body class="bg-body-tertiary">
+  <div id="app" class="h-100">
+<!-- %%-PRERENDERING-LOADER-BEGIN-%% -->
+    <div b-prerendering-loader style="position: fixed; inset: 0; z-index: 1; background: var(--bp-loader-background, Canvas);">
+<!-- %%-PRERENDERING-LOADER-END-%% -->
+
+    <svg class="loading-progress">
+      <circle r="40%" cx="50%" cy="50%"></circle>
+      <circle r="40%" cx="50%" cy="50%"></circle>
+    </svg>
+    <div class="loading-progress-text"></div>
+  
+<!-- %%-PRERENDERING-LOADER-BEGIN-%% -->
+</div>
+<div b-prerendering-container inert style="position: fixed; inset: 0; overflow: auto;">
+<!-- %%-PRERENDERING-LOADER-END-%% -->
+<!-- %%-PRERENDERING-BEGIN-%% -->
+<div class="app-container bg-body" b-1vlcskuc8v><header class="navbar navbar-expand-lg fixed-top navbar-dark bg-brand shadow-sm" b-kujckncdpz><nav class=" container px-4 px-md-2 flex-wrap flex-md-nowrap" aria-label="Main navigation" b-kujckncdpz><a href="" class="navbar-brand mr-auto mr-lg-0">            Marina Sundström
+        </a>
+        <button class="navbar-toggler p-0 border-0" type="button" id="navbarSideCollapse" aria-label="Toggle navigation" b-kujckncdpz><span class="navbar-toggler-icon" b-kujckncdpz></span></button>
+
+        <div class="navbar-collapse offcanvas-collapse bg-brand" id="navbarsExampleDefault" b-kujckncdpz><hr class="d-lg-none text-white-50 pt-0 mt-0 mb-3" b-kujckncdpz>
+
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0" b-kujckncdpz><li class="nav-item active" b-kujckncdpz><a href="" class="nav-link"><span b-kujckncdpz>Articles</span></a></li>
+                <li class="nav-item active" b-kujckncdpz><a href="about-me" class="nav-link"><span b-kujckncdpz>About me</span></a></li>
+                <li class="nav-item" b-kujckncdpz><a href="resume" class="nav-link"><span b-kujckncdpz>CV</span></a></li>
+                <li class="nav-item" b-kujckncdpz><a href="portfolio" class="nav-link"><span b-kujckncdpz>Portfolio</span></a></li></ul>
+            <ul class="navbar-nav" b-kujckncdpz><li class="nav-item py-2 py-lg-1 col-12 col-lg-auto  d-lg-none"><div class="vr d-none d-lg-flex h-100 mx-lg-2 text-white"></div>
+    <hr class="d-lg-none my-2 text-white-50"></li>
+
+                <li class="nav-item py-2 py-lg-1 col-12 col-lg-auto d-lg-none" b-kujckncdpz><b b-kujckncdpz><a class="nav-link" b-kujckncdpz>Social</a></b></li>
+
+                <li b-kujckncdpz><ul class="navbar-nav flex-row flex-wrap ms-md-auto" b-kujckncdpz><li class="nav-item me-4 me-md-0" b-kujckncdpz><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://github.com/marinasundstrom" title="GitHub" target="_blank" b-kujckncdpz><i class="fab fa-github icon-responsive" b-kujckncdpz></i></a></li>
+
+                        <li class="nav-item me-4 me-md-0" b-kujckncdpz><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://www.youtube.com/@marna_li" title="YouTube" target="_blank" b-kujckncdpz><i class="fab fa-youtube icon-responsive" b-kujckncdpz></i></a></li>
+
+                        <li class="nav-item me-4 me-md-0" b-kujckncdpz><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://www.linkedin.com/in/marinasundstrom" title="LinkedIn" target="_blank" b-kujckncdpz><i class="fab fa-linkedin icon-responsive" b-kujckncdpz></i></a></li>
+
+                        <li class="nav-item me-4 me-md-0" b-kujckncdpz><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://www.instagram.com/marna.li.s/" title="Instagram" target="_blank" b-kujckncdpz><i class="fab fa-instagram icon-responsive" b-kujckncdpz></i></a></li>
+
+                        <li class="nav-item me-4 me-md-0" b-kujckncdpz><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://twitter.com/marna_li" title="X" target="_blank" b-kujckncdpz><i class="fab fa-x-twitter icon-responsive" b-kujckncdpz></i></a></li>
+
+                        <li class="nav-item py-2 py-lg-1 col-12 col-lg-auto mt-4 mt-md-0 "><div class="vr d-none d-lg-flex h-100 mx-lg-2 text-white"></div>
+    <hr class="d-lg-none my-2 text-white-50"></li>
+
+                        <svg xmlns="http://www.w3.org/2000/svg" style="display: none;"><symbol id="check2" viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"></path></symbol>
+  <symbol id="circle-half" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path></symbol>
+  <symbol id="moon-stars-fill" viewBox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"></path>
+    <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path></symbol>
+  <symbol id="sun-fill" viewBox="0 0 16 16"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path></symbol></svg>
+
+<li class="nav-item dropdown bd-mode-toggle theme-selector me-4 me-md-0" style="padding-top: 0.05rem !important;"><a href="#" class="nav-link btn-bd-primary py-2 dropdown-toggle d-flex align-items-center opacity-50" id="bd-theme" aria-expanded="false" data-bs-toggle="dropdown" aria-label="Toggle theme (auto)"><svg class="bi my-special theme-icon-active" width="1em" height="1em"><use href="#circle-half"></use></svg>
+    <span class="d-lg-none ms-2" id="bd-theme-text">Toggle theme</span></a>
+  <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text"><li><button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false"><svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#sun-fill"></use></svg>
+        Light
+        <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg></button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false"><svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#moon-stars-fill"></use></svg>
+        Dark
+        <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg></button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true"><svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#circle-half"></use></svg>
+        Auto
+        <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg></button></li></ul></li></ul></li></ul></div></nav></header>
+
+    <main class="container flex-grow px-md-0" b-1vlcskuc8v><article class="content" b-1vlcskuc8v><div class="main order-1 pb-5 container" b-vvt2r16sun><div class="intro" b-vvt2r16sun><header b-76by154q0w><div b-76by154q0w><h1 class="post-title mb-2" b-76by154q0w>Introducing Raven</h1><h3 class="post-subtitle mb-3" b-76by154q0w>A modern programming language for .NET</h3><div class="d-flex justify-content-between" b-76by154q0w><span b-76by154q0w><small class="mb-2 text-muted" b-76by154q0w>Marina Sundstr&#xF6;m • <time datetime="2026-12-07" b-76by154q0w>7 Dec 2026</time> • 
+                        20 minutes read
+
+</small><small class="text-muted" b-76by154q0w> • </small><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Software%20development" b-76by154q0w>Software development</a><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Programming%20languages" b-76by154q0w>Programming languages</a><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Projects" b-76by154q0w>Projects</a><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/.NET" b-76by154q0w>.NET</a></span><div b-76by154q0w><h4 class="badge bg-secondary comment-badge m-0"><span class="disqus-comment-count" data-disqus-url="http://127.0.0.1:5050/articles/introducing-raven-programming-language">#</span></h4></div></div></div></header></div>
+
+        <div class="toc mt-4 mb-4 my-md-0 ps-xl-3 mb-lg-5 text-muted" b-vvt2r16sun><strong class="h6 my-2 ms-3" b-91g1tr0sf9>On this page</strong>
+<hr class="my-2 ms-3" b-91g1tr0sf9>
+<nav id="TableOfContents" b-91g1tr0sf9></nav>
+<hr class="my-2 ms-3 on-sm" b-91g1tr0sf9></div>
+
+        <div class="page-content" b-vvt2r16sun><div class="prose" b-vvt2r16sun><p>In this article, I'm going to introduce you to Raven, a modern, general-purpose programming language for .NET.</p>
+<p><a href="https://marinasundstrom.github.io/raven/">Raven</a> is a multi-paradigm, function-oriented language that combines ideas from functional and object-oriented programming. It aims to make expressing behaviour, modelling data, and handling different outcomes feel natural, while remaining part of the .NET ecosystem.</p>
+<p>Raven is a personal project that I have been working on for the past two years. During this time, I have invested considerable effort into researching and understanding compiler design, programming language theory, and the challenges involved in building a modern programming language.</p>
+<p>This is not my first attempt at building a compiler, but it is by far the most advanced one I have worked on.</p>
+<p>The Raven compiler is architecturally inspired by Roslyn, the .NET compiler platform behind the C# and Visual Basic compilers. Rather than treating the compiler as a black box that takes source code and produces an executable, Raven exposes its compiler as a service, providing programmatic access to the syntax and semantics of a program.</p>
+<p>This architecture provides a common foundation for tooling and language extensibility, including code analysers, macros, and a language server that enables editor integration.</p>
+<p>The ambition is therefore not just to build a programming language and a compiler, but to establish a foundation upon which an ecosystem of developer tools can be built.</p>
+<p>There is also a personal aspect to this project. Building Raven has been, and continues to be, a fun and rewarding experience that gives me a sense of purpose through working towards a long-term goal. I intend to write a separate article about the process of designing and implementing the language, the architectural decisions I have made, and what I have learned along the way.</p>
+<p>Our focus here, however, is the language itself.</p>
+<blockquote>
+<p>This article assumes some familiarity with programming, particularly with C# and .NET. Rather than covering every feature of Raven, we will explore the concepts that characterise its style of programming.</p>
+</blockquote>
+<section id="why-raven">
+<h2>Why Raven?</h2>
+<p>A reasonable question to ask is why we need another programming language for .NET when we already have C# and F#.</p>
+<p>While Raven shares many capabilities with C#, it encourages a different style of programming. Drawing inspiration from functional programming languages, Raven provides alternative ways of expressing behaviour, modelling data, and structuring control flow, while retaining the flexibility of object-oriented and imperative programming.</p>
+<p>Some of the concepts found in Raven have also been explored as potential additions to C#. Others, such as macros, offer possibilities for extending the language itself.</p>
+<p>Rather than introducing an entirely unfamiliar programming model, Raven builds upon the existing .NET ecosystem and explores how we can express programs differently within it.</p>
+<p>The following examples should give you a sense of what that looks like in practice.</p>
+<p>Without further ado, let's dive into Raven.</p>
+</section>
+<section id="hello-world">
+<h2>Hello, World!</h2>
+<p>Here's the canonical <em>Hello World</em> in Raven:</p>
+<pre><code class="language-raven">import System.Console.*
+
+func Main() {
+    WriteLine("Hello, World!")
+}
+</code></pre>
+<p>There are some observations to make:</p>
+<ul>
+<li>We import static members from <code>Console</code>.</li>
+<li>Functions can be declared at top-level and reside in namespaces. This means there is no need for utility classes.</li>
+<li>Newline is the default statement delimiter. But semicolon can be used when writing one or more statement on the same line.</li>
+<li>Return type is omitted and interpreted as writing <code>-&gt; ()</code> meaning <code>unit</code> (using Raven's stand-in for <code>void</code>).</li>
+</ul>
+</section>
+<section id="declaring-variables">
+<h2>Declaring variables</h2>
+<p><code>let</code> introduces an immutable binding that means that the variable can't be re-assigned after initialized.</p>
+<pre><code class="language-raven"> // Immutable variable with inferred type String
+let item = "Foo"
+
+// Explicitly typed immutable variable
+let item2: byte = 42
+
+item = "Bar" // Not allowed since binding is immutable
+</code></pre>
+<p>Use <code>var</code> when you want a variable to be re-assignable:</p>
+<pre><code class="language-raven">var item = "foo"
+var item2: double = 42
+
+item = "bar" // Allowed because binding is mutable
+</code></pre>
+</section>
+<section id="function-oriented-programming">
+<h2>Function-oriented programming</h2>
+<p>Raven is a function-oriented language. While it supports object-oriented programming, functions are first-class building blocks of a program and do not have to belong to a type.</p>
+<p>Functions can be declared as members of a namespace, alongside classes and other types.</p>
+<pre><code class="language-raven">namespace Greeter
+
+func Greet(name: string) -&gt; string {
+    "Hello, $name!"
+}
+</code></pre>
+<p>The function can then be brought into scope by importing the members of its namespace:</p>
+<pre><code class="language-raven">import System.Console.*
+import Greeter.*
+
+func Main() {
+    WriteLine(Greet("World"))
+}
+</code></pre>
+<p>The wildcard (<code>.*</code>) imports the members of a namespace or the static members of a type into the current scope.</p>
+<p>This means that we don't need to introduce classes simply to group related functions. Namespaces already provide a mechanism for organising them.</p>
+<section id="expressions-and-return-values">
+<h3>Expressions and return values</h3>
+<p>You may have noticed that the <code>Greet</code> function does not contain a <code>return</code> statement.</p>
+<p>Raven is an expression-oriented language. The final expression in a function body can serve as its return value, without requiring an explicit <code>return</code> statement.</p>
+<pre><code class="language-raven">func Double(value: int) -&gt; int {
+    value * 2
+}
+</code></pre>
+<p>An explicit <code>return</code> statement can still be used, particularly when we want to return early from a function.</p>
+<p>This allows us to express simple operations concisely while retaining the flexibility of traditional imperative control flow.</p>
+</section>
+<section id="functions-as-values">
+<h3>Functions as values</h3>
+<p>Functions are also values in Raven. They can be assigned to variables, passed as arguments to other functions, and returned from functions.</p>
+<p>This allows us to express behaviour independently of the types that represent our data, and to compose more complex operations from smaller functions.</p>
+<p>Rather than requiring everything to be modelled as an object, Raven lets us choose the abstraction that best represents the problem we are solving.</p>
+<pre><code class="language-raven">import System.Console.*
+
+func Apply(value: int, transform: (int) -&gt; int) -&gt; int {
+    transform(value)
+}
+
+func Double(value: int) -&gt; int {
+    value * 2
+}
+
+func Main() {
+    let result = Apply(21, Double)
+    WriteLine(result)
+}
+</code></pre>
+</section>
+</section>
+<section id="results-and-error-handling">
+<h2>Results and error handling</h2>
+<p>Raven encourages the use of the <code>Result&lt;T, E&gt;</code> union type to represent the outcome of an operation that can either succeed or fail. <code>T</code> represents the type of the successful value, while <code>E</code> represents the type of the error.</p>
+<p>By representing failure as a value, we make the possibility of failure an explicit part of a function's signature.</p>
+<p>We can then use pattern matching to handle both outcomes:</p>
+<pre><code class="language-raven">import System.Console.*
+
+let result = Test(2)
+
+match result {
+    Ok(let value) =&gt; WriteLine(value)
+    Failure(let error) =&gt; {
+        WriteLine(error)
+    }
+}
+
+func Test(x: int) -&gt; Result&lt;int, string&gt; {
+    if x &gt; 2 {
+        return Ok(42)
+    }
+    Failure("Failed")
+}
+</code></pre>
+<section id="success-without-a-meaningful-value">
+<h3>Success without a meaningful value</h3>
+<p>Sometimes an operation can succeed or fail without producing a meaningful value on success.</p>
+<p>In these situations, we can use <code>()</code> (the <code>unit</code> type) as the successful value type in a <code>Result</code>.</p>
+<pre><code class="language-raven">func ValidateAge(age: int) -&gt; Result&lt;(), string&gt; {
+    if age &lt; 18 {
+        return Failure("Must be at least 18 years old")
+    }
+
+    Ok(())
+}
+</code></pre>
+<p>Unlike <code>void</code>, <code>unit</code> is an actual type with a single value, represented by <code>()</code>. This allows it to be used as a generic type argument.</p>
+<p>Since there is only one possible value of <code>unit</code>, we can omit it and simply write <code>Ok</code>:</p>
+<pre><code class="language-raven">func ValidateAge(age: int) -&gt; Result&lt;(), string&gt; {
+    if age &lt; 18 {
+        return Failure("Must be at least 18 years old")
+    }
+
+    Ok
+}
+</code></pre>
+<p>When handling the result, we are only interested in whether the operation succeeded or failed:</p>
+<pre><code class="language-raven">match ValidateAge(21) {
+    Ok =&gt; WriteLine("Validation succeeded")
+    Failure(let error) =&gt; WriteLine(error)
+}
+</code></pre>
+<p>This allows us to represent the outcome of an operation independently of whether it produces any meaningful data.</p>
+</section>
+<section id="continuing-on-success">
+<h3>Continuing on success</h3>
+<p>Sometimes we are only interested in continuing execution if an operation produces a particular outcome.</p>
+<p>Using the <code>let ... else</code> construct, we can attempt to match a value against a pattern and bind the values extracted from it. If the pattern does not match, execution is directed to the <code>else</code> block.</p>
+<pre><code class="language-raven">import System.Console.*
+
+func Main() {
+    let Ok(value) = Test(3) else {
+        return
+    }
+
+    WriteLine(value)
+}
+</code></pre>
+<p>The important rule is that the <code>else</code> block must not allow execution to continue past the declaration. It must, for instance, return from the enclosing function, throw an exception, or terminate the program.</p>
+<p>This guarantees that the variables introduced by the pattern are available whenever execution continues beyond the declaration.</p>
+<p>It also allows us to handle unwanted outcomes early, perform any necessary cleanup, and keep the successful execution path free from unnecessary nesting.</p>
+<p>Although Raven encourages representing expected failures through result types, it remains a .NET language and supports throwing and catching exceptions. The two approaches coexist, allowing us to choose the error-handling mechanism appropriate to the situation.</p>
+</section>
+<section id="propagating-errors">
+<h3>Propagating errors</h3>
+<p>Sometimes we don't want to handle a failure at the point where it occurs. Instead, we want to propagate it to the caller of the enclosing function.</p>
+<p>Raven provides the <code>?</code> operator for this purpose. When applied to a result, it extracts the successful value or causes the enclosing function to return early with the failure.</p>
+<pre><code class="language-raven">func Calculate(x: int) -&gt; Result&lt;int, string&gt; {
+    let value = Test(x)?
+    Ok(value * 2)
+}
+</code></pre>
+<p>If <code>Test</code> returns <code>Ok</code>, the successful value is extracted and assigned to <code>value</code>, and execution continues. If it returns <code>Failure</code>, the failure is propagated to the caller of <code>Calculate</code>.</p>
+<p>Conceptually, this is equivalent to writing:</p>
+<pre><code class="language-raven">func Calculate(x: int) -&gt; Result&lt;int, string&gt; {
+    match Test(x) {
+        Ok(let value) =&gt; Ok(value * 2)
+        Failure(let error) =&gt; Failure(error)
+    }
+}
+</code></pre>
+<p>The propagation operator becomes particularly useful when composing multiple operations that can fail.</p>
+<pre><code class="language-raven">func ProcessOrder(request: OrderRequest) -&gt; Result&lt;Order, OrderError&gt; {
+    let customer = FindCustomer(request.CustomerId)?
+    let order = CreateOrder(customer, request)?
+    let savedOrder = SaveOrder(order)?
+
+    Ok(savedOrder)
+}
+</code></pre>
+<p>Each operation must succeed for execution to continue to the next. If any of the operations fails, the function returns early with the corresponding failure.</p>
+<p>This allows us to express a sequence of potentially failing operations without introducing nested control flow or repeatedly writing code to handle and propagate errors.</p>
+<p>Unlike throwing an exception, the possibility of failure remains visible in the function's return type. The caller can then decide whether to handle the failure explicitly or propagate it further.</p>
+</section>
+</section>
+<section id="modeling-optionality">
+<h2>Modeling optionality</h2>
+<p>Not every operation that fails to produce a value should be considered an error. Sometimes the absence of a value is simply a valid outcome.</p>
+<p>While <code>Result&lt;T, E&gt;</code> represents the outcome of an operation that can succeed or fail, <code>Optional&lt;T&gt;</code> represents a value that may or may not be present.</p>
+<pre><code class="language-raven">func FindCapital(country: string) -&gt; Optional&lt;string&gt; {
+    match country {
+        "Sweden" =&gt; Some("Stockholm")
+        "Denmark" =&gt; Some("Copenhagen")
+        "Norway" =&gt; Some("Oslo")
+        _ =&gt; None
+    }
+}
+</code></pre>
+<p>An optional value can be inspected using pattern matching, just as we did with results.</p>
+<pre><code class="language-raven">let maybeCapital = FindCapital("Norway")
+
+match maybeCapital {
+    Some(let capital) =&gt; WriteLine(capital)
+    None =&gt; WriteLine("No value")
+}
+</code></pre>
+<p>We can also use the familiar <code>let ... else</code> construct when we only want to continue execution if a value is present.</p>
+<pre><code class="language-raven">let Some(value) = result else {
+    return
+}
+
+WriteLine(value)
+</code></pre>
+<p>Notice that we are not introducing a new control-flow mechanism specifically for optional values. We are reusing the same pattern-matching capabilities that we previously used for error handling.</p>
+<p>This is an important aspect of Raven's design: language features are intended to work together rather than introduce separate mechanisms for every situation.</p>
+<section id="nullability-and.net-interoperability">
+<h3>Nullability and .NET interoperability</h3>
+<p>Being a .NET language, Raven also supports nullable types. However, Raven takes a more explicit approach to nullability, making the potential absence of a value part of the type system.</p>
+<pre><code class="language-raven">import System.Console.*
+
+let input: string? = ReadLine()
+
+if let text: string = input {
+    WriteLine("Length: ${text.Length}")
+}
+</code></pre>
+<p>This is particularly important when interoperating with existing .NET libraries, where <code>null</code> is commonly used to represent the absence of a value.</p>
+<p>While <code>Optional&lt;T&gt;</code> provides an explicit representation of optionality through the <code>Some</code> and <code>None</code> cases, nullable types provide a way to represent and work with <code>null</code> directly.</p>
+<p>Raven does not aim to eliminate <code>null</code> from the .NET ecosystem. Instead, it encourages developers to be explicit about where a value may be absent and how that absence is handled.</p>
+<p>Both mechanisms coexist, allowing developers to take advantage of Raven's approach to optionality while maintaining interoperability with existing .NET code.</p>
+</section>
+</section>
+<section id="modelling-with-unions">
+<h2>Modelling with unions</h2>
+<p>You have already seen the <code>Result&lt;T, E&gt;</code> and <code>Optional&lt;T&gt;</code> union types, but you can also define your own unions.</p>
+<p>Discriminated unions are a form of algebraic data type (ADT), more specifically known as sum types. They allow us to model a value as one of several alternatives, each potentially carrying its own data.</p>
+<p>Unions are useful when inheritance is either unavailable or not the appropriate way to model something.</p>
+<p>Raven provides a convenient way to declare a union along with its cases:</p>
+<pre><code class="language-raven">union PaymentMethod {
+    case Card(lastFourDigits: string)
+    case Invoice(reference: string)
+    case Cash
+}
+
+func Describe(method: PaymentMethod) -&gt; string {
+    match method {
+        Card(let digits) =&gt; "Card ending in $digits"
+        Invoice(let reference) =&gt; "Invoice $reference"
+        Cash =&gt; "Cash payment"
+    }
+}
+</code></pre>
+<p>Since the union defines a fixed set of cases, the compiler can determine whether a match expression is exhaustive — that is, whether all possible cases are covered by its patterns.</p>
+<p>If we add another case to the union, the compiler can detect where it has not been accounted for.</p>
+<p>Exhaustiveness checking is not exclusive to unions. Raven also performs this analysis when matching against enum types.</p>
+<p>Each case can carry its own data, or simply represent a particular state, as in the case of <code>Cash</code>.</p>
+<p>Since the union defines a fixed set of cases, the compiler can determine whether a match expression is exhaustive.</p>
+<p>You can also define a union using existing types:</p>
+<pre><code class="language-raven">union Animal(Dog | Cat | Bird)
+
+// The case types as separate types
+record Dog(name: string)
+record Cat(name: string)
+record Bird(name: string, canFly: bool)
+
+func Describe(animal: Animal) -&gt; string {
+    match animal {
+        Dog(let name) =&gt; "$name is a dog"
+        Cat(let name) =&gt; "$name is a cat"
+        Bird(let name, true) =&gt; "$name is a flying bird"
+        Bird(let name, false) =&gt; "$name is a flightless bird"
+    }
+}
+</code></pre>
+<p>In this form, the union is composed of types that have been defined independently.</p>
+<p>While a sum type represents a choice between alternatives, a product type represents a combination of values. Records are an example of product types.</p>
+<p>By combining sum types and product types, we can model more complex data structures and domain concepts.</p>
+<section id="members-of-unions">
+<h3>Members of unions</h3>
+<p>Both forms of union declarations support defining members, just like other types in Raven.</p>
+<p>Instead of defining <code>Describe</code> as a separate function, we can make it an instance member of the union itself:</p>
+<pre><code class="language-raven">union Animal(Dog | Cat | Bird) {
+    func Describe() -&gt; string {
+        match self {
+            Dog(let name) =&gt; "$name is a dog"
+            Cat(let name) =&gt; "$name is a cat"
+            Bird(let name, true) =&gt; "$name is a flying bird"
+            Bird(let name, false) =&gt; "$name is a flightless bird"
+        }
+    }
+}
+
+record Dog(name: string)
+record Cat(name: string)
+record Bird(name: string, canFly: bool)
+
+let animal: Animal = Dog("Max")
+
+WriteLine(animal.Describe())
+</code></pre>
+<p>This allows us to associate common behaviour with a union without introducing a class hierarchy.</p>
+</section>
+<section id="ad-hoc-unions">
+<h3>Ad hoc unions</h3>
+<p>Sometimes we want to express that a value can be of several different types without having to declare a named union.</p>
+<p>Raven allows us to express such unions directly using the <code>|</code> syntax:</p>
+<pre><code class="language-raven">func Describe(value: int | string) -&gt; string {
+    match value {
+        int(let number) =&gt; "Number: $number"
+        string(let text) =&gt; "Text: $text"
+    }
+}
+
+WriteLine(Describe(42))
+WriteLine(Describe("Hello"))
+</code></pre>
+<p>These are referred to as ad hoc unions.</p>
+<p>Under the hood, ad hoc unions map to the generic union types provided by <code>Raven.Core</code>, such as <code>Union&lt;T1, T2&gt;</code> and <code>Union&lt;T1, T2, T3&gt;</code>. In the example above, <code>int | string</code> maps to <code>Union&lt;int, string&gt;</code>.</p>
+<p>Just like with named unions, the compiler performs exhaustiveness checking when matching against an ad hoc union.</p>
+</section>
+</section>
+<section id="modelling-with-records">
+<h2>Modelling with records</h2>
+<p>We have already seen records being used to define the constituent types of a union.</p>
+<p>Records are particularly useful when modelling data where the represented values determine equality.</p>
+<pre><code class="language-raven">record Person(Name: string, Age: int)
+
+let alice = Person("Alice", 32)
+let anotherAlice = Person("Alice", 32)
+
+WriteLine(alice == anotherAlice) // true
+</code></pre>
+<p>Raven supports both <code>record class</code> and <code>record struct</code>, allowing us to choose between reference-type and value-type semantics while retaining structural equality.</p>
+<section id="classes-and-object-oriented-programming">
+<h3>Classes and object-oriented programming</h3>
+<p>Classes are still a valid way of modelling concepts in Raven, particularly when we want to represent objects with identity, state and behaviour.</p>
+<pre><code class="language-raven">class Counter(var Count: int) {
+    func Increment() {
+        Count = Count + 1
+    }
+}
+
+let counter = Counter(0)
+
+counter.Increment()
+counter.Increment()
+
+WriteLine(counter.Count) // 2
+</code></pre>
+<p>Notice that although <code>counter</code> is an immutable binding, the object itself can still be mutated.</p>
+<p>Raven supports traditional object-oriented concepts such as inheritance, interfaces and polymorphism. Being function-oriented does not mean that we have to abandon object-oriented programming.</p>
+</section>
+</section>
+<section id="patterns-and-deconstruction">
+<h2>Patterns and deconstruction</h2>
+<p>Throughout this article, we have been using patterns to inspect values and extract data from them.</p>
+<p>Patterns are not exclusive to unions or <code>match</code> expressions. They are a general-purpose mechanism for working with structured data in Raven.</p>
+<section id="deconstruction">
+<h3>Deconstruction</h3>
+<p>Records can be deconstructed into their constituent values:</p>
+<pre><code class="language-raven">record Person(Name: string, Age: int)
+
+let person = Person("Alice", 32)
+
+let (name, age) = person
+
+WriteLine("$name is $age years old")
+</code></pre>
+<p>The same syntax can be used to deconstruct tuples:</p>
+<pre><code class="language-raven">let coordinates = (10, 20)
+
+let (x, y) = coordinates
+</code></pre>
+<p>Deconstruction in Raven builds upon the existing .NET convention of providing a <code>Deconstruct</code> method.</p>
+<p>Records and union cases automatically implement this contract, but any type can participate by providing a compatible <code>Deconstruct</code> method.</p>
+<p>This also means that existing .NET types that follow this convention can be used in deconstruction and positional patterns in Raven.</p>
+</section>
+<section id="matching-against-patterns">
+<h3>Matching against patterns</h3>
+<p>Patterns can both test values and introduce new bindings.</p>
+<pre><code class="language-raven">func Describe(person: Person) -&gt; string {
+    match person {
+        Person("Alice", let age) =&gt; "Alice is $age years old"
+        Person(let name, 0) =&gt; "$name is a newborn"
+        Person(let name, let age) =&gt; "$name is $age years old"
+    }
+}
+</code></pre>
+<p>Here we combine constant patterns with binding patterns within a positional pattern.</p>
+<p>Patterns can also be used in conditional bindings:</p>
+<pre><code class="language-raven">if let Person("Alice", age) = person {
+    WriteLine("Alice is $age years old")
+}
+</code></pre>
+<p>Unlike <code>let ... else</code>, which requires the alternative branch to terminate, a conditional binding introduces variables that are available within the successful branch.</p>
+<p>Raven also supports the <code>is</code> expression for testing whether a value matches a pattern. However, conditional bindings are the preferred form when the intention is to match and extract values.</p>
+</section>
+</section>
+<section id="working-with-collections">
+<h2>Working with collections</h2>
+<p>Being a .NET language, Raven supports LINQ for querying and transforming collections.</p>
+<pre><code class="language-raven">import System.Console.*
+import System.Linq.*
+
+let numbers = [1, 2, 3, 4, 5, 6]
+
+let doubledEvenNumbers = numbers
+    .Where(x =&gt; x % 2 == 0)
+    .Select(x =&gt; x * 2)
+
+for number in doubledEvenNumbers {
+    WriteLine(number)
+}
+</code></pre>
+<p>Here we use lambda expressions to pass functions directly to the LINQ methods. The parameter and return types of the lambdas are inferred from the context.</p>
+<section id="optionality-and-results-in-linq">
+<h3>Optionality and results in LINQ</h3>
+<p>Raven extends the existing LINQ API with operations that return <code>Optional&lt;T&gt;</code> and <code>Result&lt;T, E&gt;</code>.</p>
+<p>For instance, instead of using <code>FirstOrDefault</code>, we can use <code>FirstOrNone</code> to explicitly represent whether an element was found.</p>
+<pre><code class="language-raven">let numbers = [1, 2, 3, 4, 5, 6]
+
+let result = numbers.FirstOrNone(x =&gt; x &gt; 3)
+
+match result {
+    Some(let number) =&gt; WriteLine(number)
+    None =&gt; WriteLine("No matching number")
+}
+</code></pre>
+<p>If the absence of a matching element should instead be considered a failure, we can use <code>FirstOrError</code> and provide a function that produces the error value.</p>
+<pre><code class="language-raven">func FindNumber(numbers: int[]) -&gt; Result&lt;int, string&gt; {
+    numbers.FirstOrError(
+        x =&gt; x &gt; 3,
+        () =&gt; "No matching number"
+    )
+}
+</code></pre>
+<p>Since these operations return the same union types we have already encountered, we can use pattern matching, conditional bindings and propagation to handle their outcomes.</p>
+</section>
+</section>
+<section id="extending-the-language-with-macros">
+<h2>Extending the language with macros</h2>
+<p>One of the more ambitious features of Raven is its support for macros.</p>
+<p>Macros are programs that execute at compile time and produce syntax that becomes part of the program being compiled. Unlike ordinary functions, macros can operate on the syntax of a program rather than just its values.</p>
+<section id="freestanding-macros">
+<h3>Freestanding macros</h3>
+<p>A freestanding macro is invoked using the <code>!</code> syntax.</p>
+<p>For instance, the <code>Raven.Macros</code> library provides a macro for embedding the contents of a file into a program at compile time:</p>
+<pre><code class="language-raven">import Raven.Macros.*
+
+let content = embedFileContent!("message.txt")
+</code></pre>
+<p>The file is read during compilation rather than when the program is executed.</p>
+</section>
+<section id="attached-macros">
+<h3>Attached macros</h3>
+<p>Macros can also be attached to declarations using an attribute-like syntax:</p>
+<pre><code class="language-raven">#[Observable]
+public var Name: string
+</code></pre>
+<p>An attached macro can transform the declaration it is applied to and introduce additional members. An observable property macro could, for instance, generate the infrastructure necessary for property change notifications.</p>
+</section>
+<section id="domain-specific-syntax">
+<h3>Domain-specific syntax</h3>
+<p>Perhaps the most interesting aspect of macros is the ability to introduce domain-specific constructs.</p>
+<p>Consider a macro for declaring UI components:</p>
+<pre><code class="language-raven">public component! Greeting(Name: string = "") {
+    markup! {
+        &lt;h1&gt;Hello {Name}&lt;/h1&gt;
+    }
+}
+</code></pre>
+<p>Neither <code>component</code> nor <code>markup</code> needs to be a built-in keyword of the Raven language. These constructs can be provided by a macro library.</p>
+<p>Macros can interpret their own syntax within the boundaries of an invocation and expand it into ordinary Raven code, which is subsequently analysed and type-checked by the compiler.</p>
+<p>The compiler architecture also allows macros to integrate with language services, providing features such as syntax highlighting, diagnostics, completion and navigation within domain-specific constructs.</p>
+<p>Macros are currently an experimental feature of Raven, but they open up interesting possibilities for extending the language without modifying the compiler itself.</p>
+</section>
+</section>
+<section id="beyond-what-weve-covered">
+<h2>Beyond what we've covered</h2>
+<p>The purpose of this article has been to introduce Raven's style of programming rather than provide a comprehensive overview of the language.</p>
+<p>Being a general-purpose language for .NET, Raven also supports many of the familiar concepts and capabilities found in C#, including:</p>
+<ul>
+<li>Classes, structs, interfaces and inheritance</li>
+<li>Generics and generic constraints</li>
+<li>Properties, indexers and events</li>
+<li>Operator overloading</li>
+<li>Extension members</li>
+<li>Lambda expressions and closures</li>
+<li>Tuples, arrays and collections</li>
+<li>Asynchronous programming with <code>async</code> and <code>await</code></li>
+<li>Exception handling</li>
+<li>Attributes</li>
+<li>Interoperability with existing .NET libraries</li>
+</ul>
+<p>Although Raven introduces its own ways of expressing certain concepts, much of the knowledge that developers already have about .NET remains applicable.</p>
+<p>The intention is not to reinvent the entire programming model of .NET, but to build upon it while providing alternative ways of expressing programs.</p>
+</section>
+<section id="where-raven-is-today">
+<h2>Where Raven is today</h2>
+<p>Raven is currently in its bootstrapping phase. We are using AI-assisted development to rewrite the compiler, which was originally written in C#, in Raven itself.</p>
+<p>This is not simply a matter of translating the compiler from one programming language to another. It is also an opportunity to put Raven to the test by using it to develop a substantial piece of software.</p>
+<p>Although the language is already functional, there are aspects of the compiler that received less attention during its initial development. Throughout the bootstrapping process, we are identifying and addressing these shortcomings.</p>
+<p>Part of this work involves ensuring that Raven's behaviour aligns with that of C# and the wider .NET ecosystem in areas where such compatibility is intended. Where we encounter discrepancies, we investigate them and make the necessary adjustments to the compiler.</p>
+<p>The goal is not necessarily to replicate C# semantics in every respect. Raven is its own language, with its own design decisions. However, where we intend to share semantics with C#, we want that behaviour to be consistent.</p>
+<p>Bootstrapping is therefore both a milestone in the development of Raven and a means of improving the language and its compiler.</p>
+<section id="a-note-on-the-name">
+<h3>A note on the name</h3>
+<p>Some people have pointed out that the name Raven is already associated with other software projects, most notably RavenDB. There are also other programming languages and frameworks that share the name.</p>
+<p>I am aware of these overlaps. While these projects serve different purposes, I recognise that sharing a name can sometimes cause confusion.</p>
+<p>Raven is the name I have chosen for this project, but I am not fundamentally attached to it. If a more suitable and distinctive name emerges in the future, I am open to changing it.</p>
+<p>For now, however, Raven is the name of the language.</p>
+</section>
+</section>
+<section id="explore-raven">
+<h2>Explore Raven</h2>
+<p>If you are interested in learning more about Raven, the official website provides documentation, a language reference, API documentation, and instructions for getting started.</p>
+<p>You can also experiment with Raven directly in your browser using the interactive playground, without having to install the SDK.</p>
+<ul>
+<li><a href="https://marinasundstrom.github.io/raven/index.html">Raven – Official website</a></li>
+<li><a href="https://marinasundstrom.github.io/raven/playground/">Raven Playground</a></li>
+<li><a href="https://github.com/marinasundstrom/raven">Raven on GitHub</a></li>
+</ul>
+<p>Keep in mind that Raven is still in preview and that the language, compiler and tooling continue to evolve.</p>
+</section>
+</div><div class="post-comments" b-vvt2r16sun><div id="disqus_thread"></div></div></div></div></article></main>
+
+    <footer class="footer py-4 bg-body-tertiary shadow-sm"><div class="container py-4 py-md-5 px-4 px-md-3 text-body-secondary"><div class="row"><div class="col-lg-3 mb-3"><h4>Marina Sundström</h4>
+                <ul class="list-unstyled small text-muted"><li class="mb-2">
+                        A personal website and blog about life and software development
+                    </li>
+                    <li class="mb-2">
+                        Code is provided with no warranty.
+                    </li></ul></div>
+            <div class="col-6 col-lg-2 offset-lg-1 mb-3"><h5>This site</h5>
+                <ul class="list-unstyled menu"><li class="mb-2"><a href="/about-me">About me</a></li>
+                    <li class="mb-2"><a href="/articles">Articles</a></li>
+                    <li class="mb-2"><a href="/cv">CV</a></li>
+                    <li class="mb-2"><a href="/portfolio">Portfolio</a></li></ul></div>
+            <div class="col-6 mb-3"><h5>Social</h5>
+                <ul class="list-unstyled"><li class="nav-item list-inline-item"><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://github.com/marinasundstrom" title="GitHub" target="_blank"><i class="fab fa-2x fa-github"></i></a></li>
+
+                    <li class="nav-item list-inline-item"><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://www.youtube.com/@marna_li" title="YouTube" target="_blank"><i class="fab fa-2x fa-youtube"></i></a></li>
+
+                    <li class="nav-item list-inline-item"><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://www.linkedin.com/in/marinasundstrom" title="LinkedIn" target="_blank"><i class="fab fa-2x fa-linkedin"></i></a></li>
+
+                    <li class="nav-item list-inline-item"><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://www.instagram.com/marna.li.s/" title="Instagram" target="_blank"><i class="fab fa-2x fa-instagram"></i></a></li>
+
+                    <li class="nav-item list-inline-item"><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://twitter.com/marna_li" title="X" target="_blank"><i class="fab fa-2x fa-x-twitter"></i></a></li></ul></div></div>
+        <div class="mt-4"><p class="float-end mb-1"><a id="scrollToTop" href="#" __internal_preventDefault_onclick><i class="fa-solid fa-arrow-up me-2"></i> Back to top</a></p>
+            <p class="muted small mb-1">© 2026 Marina Sundström &bullet; Built with .NET & Blazor - Hosted
+                by GitHub Pages</p></div></div></footer></div>
+        <blazor-focus-on-navigate selector="h1"></blazor-focus-on-navigate>
+
+<!-- %%-PRERENDERING-END-%% -->
+<!-- %%-PRERENDERING-LOADER-BEGIN-%% -->
+</div>
+<!-- %%-PRERENDERING-LOADER-END-%% -->
+</div>
+
+  <div id="blazor-error-ui">
+    An unhandled error has occurred.
+    <a href="" class="reload">Reload</a>
+    <a class="dismiss">🗙</a>
+  </div>
+
+  <script src="js/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/bootstrap/color-modes.js"></script>
+  <script src="_framework/blazor.webassembly.js"></script>
+  <script src="js/app.js"></script>
+  <script src="_content/Blazor-Analytics/blazor-analytics.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+
+
+</body></html>

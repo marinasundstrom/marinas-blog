@@ -4,21 +4,27 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.JSInterop;
 
-namespace PersonalSite.Markdown
+using Microsoft.JSInterop;
+
+namespace PersonalSite.Markdown;
+
+public sealed class Highlight(IJSRuntime jsRuntime) : IAsyncDisposable
 {
-    public sealed class Highlight
+    private IJSObjectReference? module;
+
+    public async Task InitAsync()
     {
-        private readonly IJSRuntime jSRuntime;
+        module ??= await jsRuntime.InvokeAsync<IJSObjectReference>(
+            "import", "./js/highlight.js");
 
-        public Highlight(IJSRuntime jSRuntime)
+        await module.InvokeVoidAsync("initHighlight");
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (module is not null)
         {
-            this.jSRuntime = jSRuntime;
-        }
-
-        public async Task InitAsync()
-        {
-
-            await jSRuntime.InvokeAsync<object>("initHighlight");
+            await module.DisposeAsync();
         }
     }
 }

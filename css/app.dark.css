@@ -43,11 +43,6 @@
     font-weight: 500;
 }
 
-[data-bs-theme='dark'] a.badge:hover {
-    background-color: #4b535e !important;
-    color: #fff !important;
-}
-
 [data-bs-theme='dark'] .badge.comment-badge {
     background-color: #bebebe !important;
     color: #46464d !important;

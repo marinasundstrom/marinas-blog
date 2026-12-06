@@ -8,6 +8,7 @@ string wwwrootDir = Path.GetFullPath("../PersonalSite/wwwroot");
 
 string sourcePagesDir = Path.Combine(contentDir, "pages");
 string sourcePostsDir = Path.Combine(contentDir, "posts");
+string sourceDraftsDir = Path.Combine(sourcePostsDir, "drafts");
 
 string pagesDir = Path.Combine(wwwrootDir, "pages");
 string postsDir = Path.Combine(wwwrootDir, "posts");
@@ -35,8 +36,8 @@ async Task ProcessContentAsync()
     Dictionary<string, List<PostInfo>> tags = new();
 
     // Discover source content recursively.
-    var pageFiles = GetMarkdownFiles(sourcePagesDir);
-    var postFiles = GetMarkdownFiles(sourcePostsDir);
+    var pageFiles = GetContentFiles(sourcePagesDir, "*.md", "*.json");
+    var postFiles = GetContentFiles(sourcePostsDir, "*.md");
 
     // Prepare output directories.
     Directory.CreateDirectory(pagesDir);
@@ -44,7 +45,7 @@ async Task ProcessContentAsync()
     Directory.CreateDirectory(tagsDir);
 
     // Remove previously generated content.
-    CleanDirectory(pagesDir, "*.md");
+    CleanDirectory(pagesDir, "*.md", "*.json");
     CleanDirectory(postsDir, "*.md", "*.json");
     CleanDirectory(tagsDir, "*.json");
 
@@ -133,6 +134,19 @@ async Task ProcessContentAsync()
     Console.WriteLine($"Processed {posts.Count} posts and {tags.Count} tags.");
 }
 
+bool IsIgnoredPath(string path)
+{
+    var relativePath = Path.GetRelativePath(
+        sourceDraftsDir, Path.GetFullPath(path));
+
+    return relativePath == "." ||
+        (!Path.IsPathRooted(relativePath) &&
+         relativePath != ".." &&
+         !relativePath.StartsWith(
+             ".." + Path.DirectorySeparatorChar,
+             StringComparison.Ordinal));
+}
+
 async Task WatchAsync()
 {
     using var cts = new CancellationTokenSource();
@@ -156,17 +170,19 @@ async Task WatchAsync()
 
     void OnChanged(object sender, FileSystemEventArgs e)
     {
-        Console.WriteLine(
-      $"[Watch] {e.ChangeType}: {e.FullPath}");
+        if (IsIgnoredPath(e.FullPath))
+            return;
 
+        Console.WriteLine($"[Watch] {e.ChangeType}: {e.FullPath}");
         changes.Writer.TryWrite(true);
     }
 
     void OnRenamed(object sender, RenamedEventArgs e)
     {
-        Console.WriteLine(
-    $"[Watch] Renamed: {e.OldFullPath} -> {e.FullPath}");
+        if (IsIgnoredPath(e.OldFullPath) && IsIgnoredPath(e.FullPath))
+            return;
 
+        Console.WriteLine($"[Watch] Renamed: {e.OldFullPath} -> {e.FullPath}");
         changes.Writer.TryWrite(true);
     }
 
@@ -249,15 +265,14 @@ async Task WatchAsync()
 
 // Helpers
 
-string[] GetMarkdownFiles(string directory)
+string[] GetContentFiles(string directory, params string[] patterns)
 {
-    var files = Directory.GetFiles(
-        directory, "*.md", SearchOption.AllDirectories);
+    var files = EnumerateContentFiles(directory, patterns).ToArray();
 
     // Ensure that flattening does not cause filename collisions.
     var duplicates = files
         .GroupBy(
-            x => Path.GetFileNameWithoutExtension(x),
+            x => Path.GetFileName(x),
             StringComparer.OrdinalIgnoreCase)
         .Where(x => x.Count() > 1)
         .ToArray();
@@ -269,11 +284,30 @@ string[] GetMarkdownFiles(string directory)
             duplicates.SelectMany(x => x));
 
         throw new InvalidOperationException(
-            $"Duplicate content slugs in {directory}:" +
+            $"Duplicate content filenames in {directory}:" +
             Environment.NewLine + conflictingFiles);
     }
 
     return files;
+}
+
+// Prune the drafts subtree before enumerating its files.
+IEnumerable<string> EnumerateContentFiles(string directory, string[] patterns)
+{
+    if (IsIgnoredPath(directory))
+        yield break;
+
+    foreach (var pattern in patterns)
+    {
+        foreach (var file in Directory.EnumerateFiles(directory, pattern))
+            yield return file;
+    }
+
+    foreach (var child in Directory.EnumerateDirectories(directory))
+    {
+        foreach (var file in EnumerateContentFiles(child, patterns))
+            yield return file;
+    }
 }
 
 void CleanDirectory(string directory, params string[] patterns)

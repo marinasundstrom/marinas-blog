@@ -119,7 +119,7 @@
         <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg></button></li></ul></li></ul></li></ul></div></nav></header>
 
     <main class="container flex-grow px-md-0" b-1vlcskuc8v><article class="content" b-1vlcskuc8v><div class="main order-1 pb-5 container" b-vvt2r16sun><div class="intro" b-vvt2r16sun><header b-76by154q0w><div b-76by154q0w><h1 class="post-title mb-2" b-76by154q0w>Introducing Raven</h1><h3 class="post-subtitle mb-3" b-76by154q0w>A modern programming language for .NET</h3><div class="d-flex justify-content-between" b-76by154q0w><span b-76by154q0w><small class="mb-2 text-muted" b-76by154q0w>Marina Sundstr&#xF6;m • <time datetime="2026-12-07" b-76by154q0w>7 Dec 2026</time> • 
-                        20 minutes read
+                        22 minutes read
 
 </small><small class="text-muted" b-76by154q0w> • </small><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Software%20development" b-76by154q0w>Software development</a><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Programming%20languages" b-76by154q0w>Programming languages</a><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Projects" b-76by154q0w>Projects</a><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/.NET" b-76by154q0w>.NET</a><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Raven" b-76by154q0w>Raven</a></span><div b-76by154q0w><h4 class="badge bg-secondary comment-badge m-0"><span class="disqus-comment-count" data-disqus-url="http://127.0.0.1:5050/articles/introducing-raven-programming-language">#</span></h4></div></div></div></header></div>
 
@@ -170,7 +170,7 @@ func Main() {
 </section>
 <section id="declaring-variables">
 <h2>Declaring variables</h2>
-<p><code>let</code> introduces an immutable binding that means that the variable can't be re-assigned after initialized.</p>
+<p><code>let</code> introduces an immutable binding, meaning that the variable cannot be reassigned after initialisation.</p>
 <pre><code class="language-raven"> // Immutable variable with inferred type String
 let item = "Foo"
 
@@ -343,8 +343,8 @@ func Main() {
 <p>Unlike throwing an exception, the possibility of failure remains visible in the function's return type. The caller can then decide whether to handle the failure explicitly or propagate it further.</p>
 </section>
 </section>
-<section id="modeling-optionality">
-<h2>Modeling optionality</h2>
+<section id="modelling-optionality">
+<h2>Modelling optionality</h2>
 <p>Not every operation that fails to produce a value should be considered an error. Sometimes the absence of a value is simply a valid outcome.</p>
 <p>While <code>Result&lt;T, E&gt;</code> represents the outcome of an operation that can succeed or fail, <code>Optional&lt;T&gt;</code> represents a value that may or may not be present.</p>
 <pre><code class="language-raven">func FindCapital(country: string) -&gt; Optional&lt;string&gt; {
@@ -365,7 +365,7 @@ match maybeCapital {
 }
 </code></pre>
 <p>We can also use the familiar <code>let ... else</code> construct when we only want to continue execution if a value is present.</p>
-<pre><code class="language-raven">let Some(value) = result else {
+<pre><code class="language-raven">let Some(value) = maybeCapital else {
     return
 }
 
@@ -414,7 +414,6 @@ func Describe(method: PaymentMethod) -&gt; string {
 <p>If we add another case to the union, the compiler can detect where it has not been accounted for.</p>
 <p>Exhaustiveness checking is not exclusive to unions. Raven also performs this analysis when matching against enum types.</p>
 <p>Each case can carry its own data, or simply represent a particular state, as in the case of <code>Cash</code>.</p>
-<p>Since the union defines a fixed set of cases, the compiler can determine whether a match expression is exhaustive.</p>
 <p>You can also define a union using existing types:</p>
 <pre><code class="language-raven">union Animal(Dog | Cat | Bird)
 
@@ -601,6 +600,8 @@ match result {
 <h2>Extending the language with macros</h2>
 <p>One of the more ambitious features of Raven is its support for macros.</p>
 <p>Macros are programs that execute at compile time and produce syntax that becomes part of the program being compiled. Unlike ordinary functions, macros can operate on the syntax of a program rather than just its values.</p>
+<p>The <code>Raven.Macros</code> library provides a collection of macros written in Raven itself. These include macros for compile-time computations, embedding file contents, generating code, modelling errors, and expressing JSON and XML literals.</p>
+<p>Developers can also define their own macros and distribute them as libraries.</p>
 <section id="freestanding-macros">
 <h3>Freestanding macros</h3>
 <p>A freestanding macro is invoked using the <code>!</code> syntax.</p>
@@ -617,22 +618,31 @@ let content = embedFileContent!("message.txt")
 <pre><code class="language-raven">#[Observable]
 public var Name: string
 </code></pre>
-<p>An attached macro can transform the declaration it is applied to and introduce additional members. An observable property macro could, for instance, generate the infrastructure necessary for property change notifications.</p>
+<p>An attached macro can transform the declaration it is applied to and introduce additional members. An observable property macro can, for instance, generate the infrastructure necessary for property change notifications.</p>
 </section>
 <section id="domain-specific-syntax">
 <h3>Domain-specific syntax</h3>
-<p>Perhaps the most interesting aspect of macros is the ability to introduce domain-specific constructs.</p>
-<p>Consider a macro for declaring UI components:</p>
+<p>Perhaps the most interesting aspect of macros is the ability to introduce domain-specific languages (DSLs).</p>
+<p>One working example of this in Raven is an experimental implementation for declaring Blazor components using macros:</p>
 <pre><code class="language-raven">public component! Greeting(Name: string = "") {
     markup! {
         &lt;h1&gt;Hello {Name}&lt;/h1&gt;
     }
 }
 </code></pre>
-<p>Neither <code>component</code> nor <code>markup</code> needs to be a built-in keyword of the Raven language. These constructs can be provided by a macro library.</p>
+<p>The <code>component!</code> macro generates a Blazor component class, while the <code>markup!</code> macro translates the HTML-like syntax into a Blazor render fragment.</p>
+<p>Neither <code>component</code> nor <code>markup</code> is a built-in keyword of the Raven language. These constructs are provided by a macro library.</p>
 <p>Macros can interpret their own syntax within the boundaries of an invocation and expand it into ordinary Raven code, which is subsequently analysed and type-checked by the compiler.</p>
 <p>The compiler architecture also allows macros to integrate with language services, providing features such as syntax highlighting, diagnostics, completion and navigation within domain-specific constructs.</p>
+<p>You can explore the implementation in the <a href="https://marinasundstrom.github.io/raven/showcases/html-components.html">HTML component macro showcase</a> or see the generated components running in the <a href="https://marinasundstrom.github.io/raven/experiments/html-macro/">live Blazor WebAssembly demonstration</a>.</p>
 <p>Macros are currently an experimental feature of Raven, but they open up interesting possibilities for extending the language without modifying the compiler itself.</p>
+</section>
+<section id="further-reading">
+<h3>Further reading</h3>
+<ul>
+<li><a href="https://marinasundstrom.github.io/raven/libraries/raven-macros/Raven/Macros/index.html">Raven.Macros library reference</a></li>
+<li><a href="https://marinasundstrom.github.io/raven/lang/spec/macros.html">Macro language specification</a></li>
+</ul>
 </section>
 </section>
 <section id="beyond-what-weve-covered">
@@ -647,6 +657,7 @@ public var Name: string
 <li>Extension members</li>
 <li>Lambda expressions and closures</li>
 <li>Tuples, arrays and collections</li>
+<li>LINQ and expression trees</li>
 <li>Asynchronous programming with <code>async</code> and <code>await</code></li>
 <li>Exception handling</li>
 <li>Attributes</li>
@@ -654,6 +665,19 @@ public var Name: string
 </ul>
 <p>Although Raven introduces its own ways of expressing certain concepts, much of the knowledge that developers already have about .NET remains applicable.</p>
 <p>The intention is not to reinvent the entire programming model of .NET, but to build upon it while providing alternative ways of expressing programs.</p>
+<section id="working-with-the.net-ecosystem">
+<h3>Working with the .NET ecosystem</h3>
+<p>As part of the development of Raven, we maintain a collection of samples that are used to exercise the compiler and its interoperability with existing .NET frameworks and libraries.</p>
+<p>These range from small examples targeting individual language features to more substantial applications.</p>
+<p>Some examples include:</p>
+<ul>
+<li><a href="https://github.com/marinasundstrom/raven/tree/main/samples/projects/aspnet-minimal-api">ASP.NET Core Minimal API</a> – A pet-shelter API demonstrating unions as request and response types, JSON serialization, OpenAPI and asynchronous streaming.</li>
+<li><a href="https://github.com/marinasundstrom/raven/tree/main/samples/projects/efcore-expression-trees">Entity Framework Core</a> – Exercising expression trees and LINQ queries.</li>
+<li><a href="https://github.com/marinasundstrom/raven/tree/main/samples/projects/efcore-vehicle-costs">Vehicle Costs API</a> – An application combining ASP.NET Core, Entity Framework Core, PostgreSQL and domain modelling with unions.</li>
+</ul>
+<p>These projects help us identify shortcomings in the compiler that might not become apparent when testing individual language features in isolation.</p>
+<p>The complete collection is available in the <a href="https://github.com/marinasundstrom/raven/tree/main/samples">samples directory on GitHub</a>.</p>
+</section>
 </section>
 <section id="where-raven-is-today">
 <h2>Where Raven is today</h2>
@@ -679,6 +703,7 @@ public var Name: string
 <li><a href="https://marinasundstrom.github.io/raven/index.html">Raven – Official website</a></li>
 <li><a href="https://marinasundstrom.github.io/raven/playground/">Raven Playground</a></li>
 <li><a href="https://github.com/marinasundstrom/raven">Raven on GitHub</a></li>
+<li><a href="https://github.com/marinasundstrom/raven/tree/main/samples">Sample projects</a></li>
 </ul>
 <p>Keep in mind that Raven is still in preview and that the language, compiler and tooling continue to evolve.</p>
 </section>

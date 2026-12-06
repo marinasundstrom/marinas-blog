@@ -39,11 +39,7 @@ function insert(item, user, request) {
 
 Mobile Services erbjöd en abstraktion för att hantera data i tabeller utan att man behövde arbeta direkt mot den underliggande SQL-databasen. Jag minns dock att det var ganska klöddigt att arbeta med deras JavaScript-API.
 
----
-
-*Man ska komma ihåg att detta var precis när den moderna webbutvecklingen började ta form. Node.js var fortfarande en relativt ung teknik och TypeScript hade introducerats så sent som hösten 2012.*
-
----
+> Man ska komma ihåg att detta var precis när den moderna webbutvecklingen började ta form. Node.js var fortfarande en relativt ung teknik och TypeScript hade introducerats så sent som hösten 2012.*
 
 Jag tyckte framför allt om att utforska programvarudesign och bygga appar med Metro-gränssnittet. Modern webbutveckling, särskilt interaktivitet på klientsidan, var däremot relativt nytt för mig, även om jag tidigare arbetat med ASP.NET Web Forms.
 

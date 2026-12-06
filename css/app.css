@@ -685,46 +685,29 @@ a.post-title:hover {
 }
 
 .pagination {
-  --bs-pagination-color: var(--bs-secondary-color);
-  --bs-pagination-bg: transparent;
-  --bs-pagination-border-width: 0;
-
-  --bs-pagination-hover-color: var(--bs-emphasis-color);
-  --bs-pagination-hover-bg: var(--bs-secondary-bg);
-
-  --bs-pagination-active-color: #fff;
-  --bs-pagination-active-bg: var(--brand-color);
-
-  --bs-pagination-disabled-color: var(--bs-tertiary-color);
-  --bs-pagination-disabled-bg: transparent;
-
-  --bs-pagination-focus-color: var(--bs-emphasis-color);
-  --bs-pagination-focus-bg: var(--bs-secondary-bg);
-  --bs-pagination-focus-box-shadow: none;
-
   gap: .25rem;
 }
 
-.pagination .page-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  min-width: 36px;
-  height: 36px;
-  padding: .4rem .65rem;
-  margin: 0;
-
+.pagination .page-item .page-link {
+  color: var(--bs-secondary-color);
+  background-color: transparent;
+  border: none;
   border-radius: 4px;
-  font-size: .9rem;
-  font-weight: 500;
-
-  transition:
-    background-color .15s ease,
-    color .15s ease;
+  margin: 0;
 }
 
-.pagination .page-link:focus-visible {
-  outline: 2px solid var(--brand-color);
-  outline-offset: 2px;
+.pagination .page-item:not(.disabled):not(.active) .page-link:hover {
+  color: var(--bs-emphasis-color);
+  background-color: var(--bs-secondary-bg);
+}
+
+.pagination .page-item.active .page-link {
+  background-color: var(--brand-color);
+  color: #fff;
+}
+
+.pagination .page-item.disabled .page-link {
+  background-color: transparent;
+  color: var(--bs-tertiary-color);
+  opacity: .6;
 }

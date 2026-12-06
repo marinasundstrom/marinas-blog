@@ -506,8 +506,8 @@ Raven allows us to express such unions directly using the `|` syntax:
 ```raven
 func Describe(value: int | string) -> string {
     match value {
-        int(let number) => "Number: $number"
-        string(let text) => "Text: $text"
+        int number => "Number: $number"
+        string text => "Text: $text"
     }
 }
 

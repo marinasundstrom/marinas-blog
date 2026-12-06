@@ -497,8 +497,8 @@ WriteLine(animal.Describe())
 <p>Raven allows us to express such unions directly using the <code>|</code> syntax:</p>
 <pre><code class="language-raven">func Describe(value: int | string) -&gt; string {
     match value {
-        int(let number) =&gt; "Number: $number"
-        string(let text) =&gt; "Text: $text"
+        int number =&gt; "Number: $number"
+        string text =&gt; "Text: $text"
     }
 }
 

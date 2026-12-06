@@ -452,3 +452,7 @@ $RECYCLE.BIN/
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+
+/PersonalSite/wwwroot/pages/
+/PersonalSite/wwwroot/posts/
+/PersonalSite/wwwroot/tags/

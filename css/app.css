@@ -538,11 +538,6 @@ table.table th[colspan] {
   overflow-wrap: break-word;
 }
 
-/* A single start margin controls spacing; sections act as flow containers. */
-:is(.prose, .article-body) :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dt, dd, pre, blockquote, figure, table, hr, section) {
-  margin-block: 0;
-}
-
 :is(.prose, .article-body)>*+*,
 :is(.prose, .article-body) :is(section, blockquote, li)>*+* {
   margin-block-start: var(--prose-gap);

@@ -69,6 +69,10 @@
                         {
                             icon = "fas fa-link";
                         }
+                        else if (link.Type.Contains("Website"))
+                        {
+                            icon = "fas fa-globe";
+                        }
                         <a class="btn btn-sm btn-outline-secondary border-0 ms-2" title="@link.Name" href="@link.Url"
                             target="_blank"><i class="@icon fa-lg"></i></a>
                     }

@@ -10,6 +10,11 @@
             "image": "/assets/raven.png",
             "links": [
                 {
+                    "name": "Project Website",
+                    "type": "Website",
+                    "url": "https://marinasundstrom.github.io/raven/"
+                },
+                {
                     "name": "Source Code",
                     "type": "GitHub",
                     "url": "https://github.com/marinasundstrom/raven"
@@ -44,6 +49,11 @@
             "image": null,
             "links": [
                 {
+                    "name": "Project Website",
+                    "type": "Website",
+                    "url": "https://marinasundstrom.github.io/neoCLR/"
+                },
+                {
                     "name": "Source Code",
                     "type": "GitHub",
                     "url": "https://github.com/marinasundstrom/neoCLR"
@@ -52,7 +62,8 @@
             "skills": {
                 "platforms": [],
                 "programmingLanguages": [
-                    "Rust"
+                    "Rust",
+                    "Raven"
                 ],
                 "frameworks": [],
                 "applications": [],
@@ -60,7 +71,8 @@
                     "Virtual machines",
                     "Garbage collection",
                     "Type systems",
-                    "Native interoperability"
+                    "Native interoperability",
+                    "AI-assisted development"
                 ]
             }
         },
@@ -72,7 +84,18 @@
             "ongoing": true,
             "description": "A resource-oriented developer platform for self-hosted environments, inspired by modern cloud platforms. It explores declarative resource modelling, application orchestration and developer workflows across multiple programming languages and infrastructure services.",
             "image": null,
-            "links": [],
+            "links": [
+                {
+                    "name": "Project Website",
+                    "type": "Website",
+                    "url": "https://marinasundstrom.github.io/CloudShell/"
+                },
+                {
+                    "name": "Source Code",
+                    "type": "GitHub",
+                    "url": "https://github.com/marinasundstrom/CloudShell"
+                }
+            ],
             "skills": {
                 "platforms": [
                     ".NET"
@@ -95,7 +118,8 @@
                     "Developer platforms",
                     "Resource modelling",
                     "Cloud-native development",
-                    "Orchestration"
+                    "Orchestration",
+                    "AI-assisted development"
                 ]
             }
         },
@@ -152,6 +176,11 @@
             "image": "/assets/myservicebus.png",
             "links": [
                 {
+                    "name": "Project Website",
+                    "type": "Website",
+                    "url": "https://marinasundstrom.github.io/MyServiceBus/"
+                },      
+                {
                     "name": "Source Code",
                     "type": "GitHub",
                     "url": "https://github.com/marinasundstrom/MyServiceBus"
@@ -176,7 +205,8 @@
                     "Asynchronous messaging",
                     "Distributed systems",
                     "OpenTelemetry",
-                    "Integration testing"
+                    "Integration testing",
+                    "AI-assisted development"
                 ]
             }
         },

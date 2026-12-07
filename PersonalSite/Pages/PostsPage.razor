@@ -5,13 +5,20 @@
 @inject HttpClient Http
 @inject NavigationManager NavigationManager
 
-<PageTitle>Marina Sundström</PageTitle>
+<PageTitle>@Title</PageTitle>
 
 <HeadContent>
     <link rel="canonical" href="@CanonicalUrl" />
 
-    <meta name="description"
-          content="Articles by Marina Sundström about software engineering, .NET, programming languages, system integration and distributed applications." />
+    <meta name="description" content="@Description" />
+
+    <meta property="og:title" content="@Title" />
+
+    <meta property="og:description" content="@Description" />
+    <meta property="og:url" content="@CanonicalUrl" />
+    <meta property="og:type" content="website" />
+
+    <meta property="og:image" content="@NavigationManager.ToAbsoluteUri("/assets/sundstrom-social.png")" />
 </HeadContent>
 
 <div class="container" itemscope itemtype="https://schema.org/CollectionPage" itemid="@CanonicalUrl">
@@ -121,6 +128,12 @@
     public int? Page { get; set; } = 1;
 
     private const string SiteUrl = "https://www.sundstrom.dev";
+
+    private const string Title = "	Marina Sundström – Reflections on technology, people and software development";
+
+    private const string Description =
+        "Articles and personal reflections by Marina Sundström on software development, " +
+        "technology, AI, and the people and practices shaping the software industry.";
 
     private string CanonicalUrl => Page is null or 1
         ? $"{SiteUrl}/"

@@ -1,19 +1,23 @@
 @page "/portfolio"
 @inject HttpClient Http
+@inject NavigationManager NavigationManager
+
 @using PersonalSite.Markdown
 
-<PageTitle>Portfolio - Marina Sundström</PageTitle>
+<PageTitle>Portfolio | Marina Sundström</PageTitle>
 
 <HeadContent>
     <link rel="canonical" href="@CanonicalUrl" />
 
     <meta name="description" content="@Description" />
 
-    <meta property="og:title" content="Portfolio - Marina Sundström" />
+    <meta property="og:title" content="Portfolio | Marina Sundström" />
 
     <meta property="og:description" content="@Description" />
     <meta property="og:url" content="@CanonicalUrl" />
     <meta property="og:type" content="website" />
+
+    <meta property="og:image" content="@NavigationManager.ToAbsoluteUri("/assets/sundstrom-social.png")" />
 </HeadContent>
 
 <div class="container" itemscope itemtype="https://schema.org/CollectionPage" itemid="@CanonicalUrl">

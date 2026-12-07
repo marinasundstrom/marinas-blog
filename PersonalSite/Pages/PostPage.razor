@@ -31,7 +31,7 @@ else
 
     @if (post is not null)
     {
-        <PageTitle>@post.Title - Marina Sundström</PageTitle>
+        <PageTitle>@post.Title | Marina Sundström</PageTitle>
 
         <HeadContent>
             <link rel="canonical" href="@CanonicalUrl" />
@@ -51,7 +51,7 @@ else
 
             @if (post.Image is not null)
             {
-                <meta property="og:image" content="@NavigationManager.ToAbsoluteUri(post.SocialImage ?? post.Image ?? "/assets/default-og.png")" />
+                <meta property="og:image" content="@NavigationManager.ToAbsoluteUri(post.SocialImage ?? post.Image ?? "/assets/sundstrom-social.png")" />
             }
 
             @if (post.SocialImageAlt is not null)

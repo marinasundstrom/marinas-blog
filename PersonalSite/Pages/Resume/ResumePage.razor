@@ -7,8 +7,23 @@
 @using PersonalSite.Models
 @inject HttpClient Http
 @inject IJSRuntime JSRuntime
+@inject NavigationManager NavigationManager
 
-<PageTitle>CV - Marina Sundström</PageTitle>
+<PageTitle>CV | Marina Sundström</PageTitle>
+
+<HeadContent>
+    <link rel="canonical" href="@CanonicalUrl" />
+
+    <meta name="description" content="@Description" />
+
+    <meta property="og:title" content="Portfolio | Marina Sundström" />
+
+    <meta property="og:description" content="@Description" />
+    <meta property="og:url" content="@CanonicalUrl" />
+    <meta property="og:type" content="website" />
+
+    <meta property="og:image" content="@NavigationManager.ToAbsoluteUri("/assets/sundstrom-social.png")" />
+</HeadContent>
 
 <div class="container">
     <article class="sections resume-page">
@@ -324,6 +339,15 @@ else
 </div>
 
 @code {
+    private const string SiteUrl = "https://www.sundstrom.dev";
+
+    private const string CanonicalUrl = $"{SiteUrl}/cv";
+
+    private const string Description =
+        "The CV of Marina Sundström, a software engineer with experience in " +
+        ".NET, system integration and product development, covering her " +
+        "professional background, technical competencies and education.";
+
     bool loaded = false;
     Resume? resume;
     IDictionary<string, Dictionary<string, SkillInfo>>? skillAreas;

@@ -119,7 +119,7 @@
         <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg></button></li></ul></li></ul></li></ul></div></nav></header>
 
     <main class="container flex-grow px-md-0" b-1vlcskuc8v><article class="content" b-1vlcskuc8v><div class="main order-1 pb-5 container" b-vvt2r16sun><div class="intro" b-vvt2r16sun><header b-76by154q0w><div b-76by154q0w><h1 class="post-title mb-2" b-76by154q0w>Mina erfarenheter av Azure</h1><div class="d-flex justify-content-between" b-76by154q0w><span b-76by154q0w><small class="mb-2 text-muted" b-76by154q0w>Marina Sundstr&#xF6;m • <time datetime="2026-12-06" b-76by154q0w>6 Dec 2026</time> • 
-                        8 minutes read
+                        9 minutes read
 
 </small><small class="text-muted" b-76by154q0w> • </small><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Software%20development" b-76by154q0w>Software development</a><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Azure" b-76by154q0w>Azure</a><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Cloud" b-76by154q0w>Cloud</a><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Software%20architecture" b-76by154q0w>Software architecture</a><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/p%C3%A5%20svenska" b-76by154q0w>p&#xE5; svenska</a></span><div b-76by154q0w><h4 class="badge bg-secondary comment-badge m-0"><span class="disqus-comment-count" data-disqus-url="http://127.0.0.1:5050/articles/my-experiences-with-azure">#</span></h4></div></div></div></header></div>
 
@@ -148,7 +148,7 @@
 </code></pre>
 <p>Mobile Services erbjöd en abstraktion för att hantera data i tabeller utan att man behövde arbeta direkt mot den underliggande SQL-databasen. Jag minns dock att det var ganska klöddigt att arbeta med deras JavaScript-API.</p>
 <blockquote>
-<p>Man ska komma ihåg att detta var precis när den moderna webbutvecklingen började ta form. Node.js var fortfarande en relativt ung teknik och TypeScript hade introducerats så sent som hösten 2012.*</p>
+<p>Man ska komma ihåg att detta var precis när den moderna webbutvecklingen började ta form. Node.js var fortfarande en relativt ung teknik och TypeScript hade introducerats så sent som hösten 2012.</p>
 </blockquote>
 <p>Jag tyckte framför allt om att utforska programvarudesign och bygga appar med Metro-gränssnittet. Modern webbutveckling, särskilt interaktivitet på klientsidan, var däremot relativt nytt för mig, även om jag tidigare arbetat med ASP.NET Web Forms.</p>
 <p>Kort därefter började jag utforska Windows Azure Web Sites, en föregångare till dagens Azure App Service.</p>
@@ -167,26 +167,32 @@
 <h2>Tidig exponering i yrkeslivet (2016)</h2>
 <p>Min första kontakt med Azure i yrkeslivet var 2016, då jag fick se hur en Silverlight-applikation publicerades på Azure. Byggsystemet producerade ett paket som laddades upp via Azure-portalen. Det var inget mer avancerat än så.</p>
 </section>
-<section id="egna-experiment-med-iot-2018">
-<h2>Egna experiment med IoT (2018)</h2>
-<p>Under 2018, då hemautomation var ett populärt område att experimentera inom, hade jag ett sidoprojekt där jag utforskade IoT (Internet of Things).</p>
-<p>Jag satte ihop egen hårdvara kring en Raspberry Pi, med bland annat en magnetsensor och en knapp för att simulera en dörrvakt.</p>
-<p>Till detta utvecklade jag mjukvaran för Raspberry Pi, ett webbgränssnitt i Blazor, en separat webbtjänst i ASP.NET Core och en mobilapp i Xamarin.Forms.</p>
-<p>Händelser från dörrvakten sparades i en databas och presenterades i en händelselogg i webbgränssnittet, som uppdaterades i realtid genom SignalR. Webbtjänsten skickade även pushnotiser till mobilappen om dörren öppnades utan att först ha avlarmats. Genom mobilappen kunde man också larma på och av.</p>
-<p>Jag satte själv upp och konfigurerade resurserna i Azure. Vad jag minns använde jag åtminstone följande tjänster:</p>
+<section id="egna-experiment-med-iot-20172018">
+<h2>Egna experiment med IoT (2017–2018)</h2>
+<p>Under min tid som konsult på Axis 2017 kom jag i kontakt med IoT (Internet of Things) genom arbetet med deras system för passerkontroll. Det inspirerade mig att påbörja ett eget projekt, Access Control, där jag ville utforska utvecklingen av distribuerade system och lära mig mer om Azure.</p>
+<p>Jag satte ihop egen hårdvara kring en Raspberry Pi, med bland annat en magnetsensor och en RFID-läsare, för att simulera en dörrvakt. Med erfarenheterna från Axis som utgångspunkt modellerade jag domänen och utvecklade mjukvaran i C# och .NET.</p>
+<p>Till detta utvecklade jag ett webbgränssnitt i Blazor, en separat webbtjänst i ASP.NET Core och en mobilapp i Xamarin.Forms.</p>
+<p>Händelser från dörrvakten sparades i en databas och presenterades i en händelselogg som uppdaterades i realtid genom SignalR. Via webbgränssnittet och mobilappen kunde man administrera systemet samt larma på och av. Webbtjänsten skickade även pushnotiser till mobilappen om dörren öppnades utan att först ha avlarmats.</p>
+<p>Jag satte själv upp och konfigurerade resurserna i Azure:</p>
 <ul>
 <li><strong>Azure Web Apps</strong> – för att hosta webbgränssnittet och webbtjänsten.</li>
+<li><strong>Azure IoT Hub</strong> – för att ansluta och kommunicera med Raspberry Pi.</li>
 <li><strong>Azure Event Hubs</strong> – för att förmedla händelser från Raspberry Pi till webbtjänsten.</li>
 <li><strong>Azure Notification Hubs</strong> – för att skicka pushnotiser till mobilappen.</li>
 </ul>
 <p>Till skillnad från mina tidigare experiment använde jag här flera Azure-tjänster som samverkande delar av ett distribuerat system.</p>
-<p>I efterhand har jag insett att Azure Service Bus hade varit ett bättre val för meddelandehanteringen i just detta system. Event Hubs är främst avsett för insamling och strömning av stora mängder händelsedata, medan Service Bus lämpar sig bättre för tillförlitlig meddelandekommunikation mellan tjänster. Den distinktionen hade jag inte riktigt förstått vid den här tiden.</p>
+<p>I efterhand har jag insett att Azure Service Bus hade kunnat vara ett bättre val för delar av meddelandehanteringen. Event Hubs är främst avsett för insamling och strömning av stora mängder händelsedata, medan Service Bus lämpar sig bättre för tillförlitlig meddelandekommunikation mellan tjänster. Den distinktionen hade jag inte riktigt förstått vid den här tiden.</p>
+<p>Under 2019 publicerade jag projektet som öppen källkod på GitHub och dokumenterade hur hårdvaran och molntjänsterna skulle konfigureras.</p>
+<p>Jag återvände till projektet 2021, då jag uppgraderade det till .NET 5, omstrukturerade koden enligt principerna för Clean Architecture och introducerade Microsoft Tye för lokal orkestrering av tjänsterna. Det var ett tidigt steg i mitt utforskande av hur man kan förbättra utvecklarupplevelsen i distribuerade system.</p>
+<p>Jag har tidigare skrivit om projektet i artikeln <a href="https://www.sundstrom.dev/articles/access-control">Project Highlight: Access Control</a>.</p>
 </section>
 <section id="yourbrand-2021">
 <h2>YourBrand (2021)</h2>
-<p>Mitt sidoprojekt YourBrand, som jag påbörjade 2021, har haft stor betydelse för min utveckling som systemutvecklare. Det bestod ursprungligen av flera separata projekt som successivt vuxit samman till en produkt som huvudsakligen modellerar en e-handelsverksamhet, med en tillhörande säljsida.</p>
-<p>Genom YourBrand har jag under flera år utforskat programvaruarkitektur, design, domänmodellering och användarupplevelse. Tanken har varit att utgå från konkreta verksamhetsscenarier och tackla de utmaningar som uppstår när dessa ska omsättas i fungerande programvara. Att modellera en verksamhet har också varit ett sätt för mig att förstå hur den fungerar.</p>
+<p>Mitt sidoprojekt YourBrand, som började ta form under 2021, har haft stor betydelse för min utveckling som systemutvecklare. Det bestod ursprungligen av flera separata projekt för bland annat produktkatalog, försäljning, ekonomi och projekthantering, som successivt växte samman till en större verksamhetsplattform med tillhörande e-handel.</p>
+<p>Genom YourBrand har jag utforskat programvaruarkitektur, design, domänmodellering och användarupplevelse utifrån konkreta verksamhetsscenarier. Att modellera en verksamhet har också varit ett sätt för mig att förstå hur den fungerar.</p>
 <p>Det var genom detta projekt som jag lärde mig att bygga distribuerade, meddelandedrivna system, med särskilt fokus på händelsedriven arkitektur (Event-Driven Architecture). Jag lärde mig även att arbeta med Docker och RabbitMQ, och började använda MassTransit för kommunikationen mellan tjänster.</p>
+<p>Under 2022 bröt jag ut e-handelsdelarna i ett separat projekt, <a href="https://github.com/marinasundstrom/eshop">eShop</a>, där jag vidareutvecklade bland annat produktkatalog, orderhantering, kundrelationer och lagerhantering.</p>
+<p>Den <a href="https://github.com/marinasundstrom/yourbrand">aktuella kodbasen för YourBrand</a> innehåller återigen de olika verksamhetsmodulerna, tillsammans med många av de förbättringar jag gjort genom åren.</p>
 </section>
 <section id="ett-hackathon-med-azure-2022">
 <h2>Ett hackathon med Azure (2022)</h2>
@@ -210,7 +216,7 @@
 </section>
 <section id="cdon-2022">
 <h2>CDON (2022)</h2>
-<p>Under anställningsprocessen på CDON fick jag möjlighet att visa upp eShop, en specialiserad version av YourBrand med fokus på e-handel.</p>
+<p>Under anställningsprocessen på CDON fick jag möjlighet att visa upp mitt sidoprojekt <a href="https://github.com/marinasundstrom/eshop">eShop</a>, en specialiserad version av YourBrand med fokus på e-handel. Projektet byggde på en tjänsteorienterad arkitektur med bland annat produktkatalog, orderhantering, kundrelationer och lagerhantering, samt ett administrationsgränssnitt i Blazor.</p>
 <p>Jag började på CDON i slutet av november 2022 och blev kort därefter uppsagd i samband med ett varsel. Under den korta tid jag var där hann jag dock få en hel del erfarenhet av hur de använde Azure.</p>
 <p>Deras system byggde på en arkitektur med så kallade <em>refiners</em>, implementerade med <strong>Azure Functions</strong>. Tanken var att bearbetningen av produktdata skedde genom en pipeline där varje funktion hade ett specifikt ansvar, exempelvis att berika en produkt med ytterligare information.</p>
 <p>Jag fick göra ändringar i några av dessa funktioner för att tillgängliggöra ny information från datateamet på produktsidan.</p>
@@ -221,19 +227,26 @@
 <section id="yourbrand-skrivs-om-for-azure-2023">
 <h2>YourBrand skrivs om för Azure (2023)</h2>
 <p>Under min tid på Telavox upptäckte jag hur man med GitHub Actions kunde automatisera publiceringen till Azure Container Apps och köra applikationer i stort sett kostnadsfritt vid låg belastning. Efter att ha experimenterat med detta ägnade jag sommarledigheten åt att skriva om e-handelsscenariot i YourBrand med Azure som målplattform.</p>
-<p>Systemet bestod huvudsakligen av en försäljningssite, ett administrationsgränssnitt, en produktkatalog och en försäljningstjänst. Dessa kördes som <strong>Azure Container Apps</strong> med tillhörande resurser:</p>
+<p>Jag utgick från mitt tidigare eShop-projekt, men valde att bygga upp en ny lösning med modernare teknik och bättre förutsättningar för molndrift.</p>
+<p>Systemet bestod av en försäljningssite, ett administrationsgränssnitt och separata tjänster för bland annat produktkatalog, kundvagnar och försäljning. Dessa kördes som <strong>Azure Container Apps</strong> med tillhörande resurser:</p>
 <ul>
 <li><strong>Azure SQL Database</strong> – för datalagring.</li>
 <li><strong>Azure Service Bus</strong> – för asynkron kommunikation mellan tjänsterna.</li>
 <li><strong>Azure Blob Storage</strong> – för objektlagring.</li>
-<li><strong>Azure Active Directory (numera Microsoft Entra ID)</strong> – för autentisering.</li>
+<li><strong>Microsoft Entra ID</strong> – för identitetshantering och autentisering.</li>
+<li><strong>Azure Container Registry</strong> – för lagring av Docker-images.</li>
+<li><strong>Azure App Configuration</strong> – för centraliserad konfiguration.</li>
+<li><strong>Azure Key Vault</strong> – för hantering av hemligheter.</li>
 </ul>
 <p>En viktig aspekt var att behålla en fungerande lokal utvecklingsmiljö som var oberoende av Azure. MassTransit gjorde det exempelvis möjligt att använda RabbitMQ lokalt och Azure Service Bus i molnet.</p>
-<p>Jag satte upp CI/CD med GitHub Actions för att bygga Docker-images och publicera dem till Azure Container Apps. Jag konfigurerade även automatisk skalning så att instanser bara kördes när de behövdes. Genom detta fick jag en bättre förståelse för identitetshantering, behörigheter och hur olika resurser samverkar i Azure.</p>
-<p>När jag behövde sätta upp resurserna på nytt fick jag anledning att dokumentera konfigurationen. Jag tittade även på <strong>Bicep</strong> för att definiera infrastrukturen som kod (Infrastructure as Code), men kände mig inte riktigt mogen att ta det steget. Den manuella konfigurationen gav mig samtidigt en bättre förståelse för resursernas beroenden.</p>
+<p>Jag satte upp CI/CD med GitHub Actions för att bygga Docker-images och publicera dem till Azure Container Apps. Varje tjänst hade ett eget workflow, som kunde köras när filer i dess katalog ändrades.</p>
+<p>En stor del av arbetet handlade om att konfigurera identiteter och behörigheter mellan resurserna. Jag använde systemtilldelade Managed Identities och tilldelade roller för åtkomst till bland annat Container Registry, Service Bus, Key Vault och databaserna. Det gav mig en betydligt bättre förståelse för hur identitetshantering och åtkomstkontroll fungerar i Azure.</p>
+<p>Jag konfigurerade även automatisk skalning så att instanser bara kördes när de behövdes, inklusive skalningsregler baserade på meddelanden i Azure Service Bus.</p>
+<p>När jag behövde sätta upp resurserna på nytt fick jag anledning att dokumentera konfigurationen. Jag började också utforska <strong>Bicep</strong> för att definiera infrastrukturen som kod (Infrastructure as Code), och experimenterade med mallar för att skapa resurser. Mycket av konfigurationen skedde dock fortfarande manuellt, vilket samtidigt gav mig en bättre förståelse för resursernas beroenden.</p>
 <p>Jag fick också återigen uppleva hur programvarudesign kan påverka ett systems beteende och därmed dess driftskostnader. En funktion som jag hade implementerat för att regelbundet polla en databas ledde till oväntat höga kostnader. Microsoft var tillmötesgående och skrev av merparten av kostnaden, som annars hade blivit betydande för ett sidoprojekt. Det är en erfarenhet som gjort mig mer uppmärksam på kostnadskonsekvenserna av olika designval i molnet.</p>
-<p>Parallellt arbetade jag med ett mindre sidouppdrag där jag utvecklade och hostade en webbapplikation på motsvarande sätt. Projektet blev dock aldrig slutfört eftersom kunden drog sig ur av andra skäl.</p>
-<p>På Telavox experimenterade jag även med att containerisera den webbapplikation som vi arbetade med och sätta upp en miljö för att köra den i Kubernetes. Det blev min första praktiska erfarenhet av Kubernetes.</p>
+<p>Projektet blev ett omfattande experiment, men jag insåg efter hand att det skulle kräva mycket arbete att återskapa all funktionalitet från eShop. Kostnaderna för att köra hela systemet i Azure var också svåra att motivera för ett sidoprojekt.</p>
+<p>Under 2024 valde jag därför att återgå till den ursprungliga YourBrand-kodbasen och successivt föra tillbaka funktionalitet från de andra projekten.</p>
+<p>Den <a href="https://github.com/marinasundstrom/yourbrand_new_old">Azure-anpassade versionen av YourBrand</a> finns fortfarande tillgänglig på GitHub, tillsammans med dokumentation för hur miljön konfigurerades och driftsattes.</p>
 </section>
 <section id="insikter-kring-developer-experience">
 <h2>Insikter kring Developer Experience</h2>

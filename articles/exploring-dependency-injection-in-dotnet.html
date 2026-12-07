@@ -436,7 +436,7 @@ app.Run();
 <section id="using-autofac-as-service-container">
 <h2>Using Autofac as service container</h2>
 <p>With the introduction of keyed services, there is not as much of need to choose another service container - except for preferences. But the option to use, for instance, Autofac is there:</p>
-<pre><code class="language-c#">var builder = WebApplication.CreateBuilder(args);
+<pre><code class="language-csharp">var builder = WebApplication.CreateBuilder(args);
 
 builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());
 

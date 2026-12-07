@@ -392,7 +392,7 @@ There is also a generic app builder, without ASP.NET Core. It has a similar inte
 
 With the introduction of keyed services, there is not as much of need to choose another service container - except for preferences. But the option to use, for instance, Autofac is there:
 
-```c#
+```csharp
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());

@@ -154,7 +154,7 @@
 <h3>Samples: Style comparison</h3>
 <p>Here is a style comparison of equivalent code in C# and Java:</p>
 <p>C#:</p>
-<pre><code class="language-c#">namespace Starfleet;
+<pre><code class="language-csharp">namespace Starfleet;
 
 public class EnterpriseD : IStarship
 {
@@ -178,7 +178,7 @@ public class EnterpriseD implements Starship {
 </code></pre>
 <h2 id="section-1">Entrypoint (Main method)</h2>
 <p>Starting writing a program in C# is easy. Just create a .cs file and write some statements, like this:</p>
-<pre><code class="language-c#">using System.IO;
+<pre><code class="language-csharp">using System.IO;
 
 var fileContent = File.ReadAllText("test.txt");
 
@@ -192,7 +192,7 @@ Console.WriteLine(fileContent);
 <section id="the-traditional-way">
 <h3>The traditional way</h3>
 <p>The traditional Main in a <code>Program.cs</code> would look like this:</p>
-<pre><code class="language-c#">using System;
+<pre><code class="language-csharp">using System;
 
 namespace AwesomeApp;
 
@@ -221,7 +221,7 @@ class Program {
 <h2 id="section-2">Global <code>using</code> and implicit "usings"</h2>
 <p>C# has a feature called <code>global using</code> which allows for using declaration (namespace imports) to be applied globally, to avoid having to add certain usings to every .cs file. Eliminating repetition.</p>
 <p>By convention you might have your own <code>Usings.cs</code> that looks like this:</p>
-<pre><code class="language-c#">global using SuperThingy;
+<pre><code class="language-csharp">global using SuperThingy;
 global using Foo.Bar;
 </code></pre>
 <p>The contents of the namespaces <code>SuperThingy</code>and <code>Foo.Bar</code> are now in scope in every file in the project.</p>
@@ -243,7 +243,7 @@ global using Foo.Bar;
 <p>Reference types are types that when instantiated result in an object being allocated on the managed heap. Objects are implicitly referred to by object reference, similar to the concept of a pointer but managed by the garbage collector.</p>
 <p>The value of the reference type variable is the reference. When assigning from one variable to another the reference to the object gets copied - not the object itself.</p>
 <p>A variable with a reference type is nullable - meaning that it can be set to <code>null</code> and thus not refer or point to any object instance. This is a potential source of error in many languages.</p>
-<pre><code class="language-c#">StringBuilder sb = new ();
+<pre><code class="language-csharp">StringBuilder sb = new ();
 sb.AppendLine("Hello, ")
 
 var sb2 = sb; // Copy object reference.
@@ -261,28 +261,28 @@ Console.WriteLine(sb2); // Prints "Hello, World!"
 <h3>Value types</h3>
 <p>Value types are types that when instantiated IS the actual data. The variable holds the data as its value. This means that the value is copied when assigning a variable from another.</p>
 <p>When declared as a variable it only exists as long as its enclosing scope or method. Unless the value is declared as a field of an object on the managed heap.</p>
-<pre><code class="language-c#">int x = 42;
+<pre><code class="language-csharp">int x = 42;
 int y = x; // Copy value of "x" to "y".
 
 Console.WriteLine(y);
 </code></pre>
 <p>Value types derive from the class <code>System.ValueType</code> which inherits <code>System.Object</code>. That makes them appear like any other object, with methods and properties, but treated as values by the runtime. This makes .NET and C# truly object-oriented.</p>
-<pre><code class="language-c#">var maxValue = int.MaxValue; // Static property on System.Int32
+<pre><code class="language-csharp">var maxValue = int.MaxValue; // Static property on System.Int32
 </code></pre>
 <p>C# has no significant distinction between primitive types and a class representation like in Java (no Integer, Boolean classes etc). So in C# the keyword <code>int</code> simply is an alias for the <code>System.Int32</code> struct.</p>
-<pre><code class="language-c#">// Same thing
+<pre><code class="language-csharp">// Same thing
 
 int x = 42; 
 System.Int32 y = 42;
 </code></pre>
 <p>Since primitive types are recognized as Structs, you can use them as generic type parameters:</p>
-<pre><code class="language-c#">List&lt;int&gt; list = new (); // The same as List&lt;System.Int32&gt;
+<pre><code class="language-csharp">List&lt;int&gt; list = new (); // The same as List&lt;System.Int32&gt;
 </code></pre>
 </section>
 <section id="structs-user-defined-value-types">
 <h3>Structs - User-defined value types</h3>
 <p>User-defined value types can be defined as <code>struct</code> (keyword). They are similar to classes but with value semantics due to implicitly inheriting from <code>System.ValueType</code>. So structs are passed by value rather than by reference. And of course, they cannot inherit from other types due to its base class. Though structs can implement interfaces.</p>
-<pre><code class="language-c#">public struct Test 
+<pre><code class="language-csharp">public struct Test 
 {
     public int X { get; set; };
 }
@@ -300,11 +300,11 @@ Test test = new Test();
 <h2 id="section-4">Properties</h2>
 <p>Properties are constructs that guard access to a type's fields and that may have logic tied to its accessors.</p>
 <p>C# has properties that syntactically appear as they were fields:</p>
-<pre><code class="language-c#">string str = "Test";
+<pre><code class="language-csharp">string str = "Test";
 int len = str.Length;
 </code></pre>
 <p>A C# property consists of one or two accessors: one for getting the property, and another for setting the property.</p>
-<pre><code class="language-c#">public class Foo 
+<pre><code class="language-csharp">public class Foo 
 {
     string _name;
 
@@ -333,7 +333,7 @@ int len = str.Length;
     }
 }
 </code></pre>
-<pre><code class="language-c#">Foo foo = new ("Bar");
+<pre><code class="language-csharp">Foo foo = new ("Bar");
 foo.ChangeName("Joe");
 
 Console.WriteLine(foo.Name);
@@ -347,7 +347,7 @@ foo.Name = "Bob"; // You don't have access to the setter.
 <section id="auto-implemented-properties">
 <h3>Auto-implemented properties</h3>
 <p>Auto-implemented properties allows you to define data properties with implicit backing fields without having to implement the accessors yourself.</p>
-<pre><code class="language-c#">public class Foo 
+<pre><code class="language-csharp">public class Foo 
 {
     public Foo(string name) 
     {
@@ -364,7 +364,7 @@ foo.Name = "Bob"; // You don't have access to the setter.
 <section id="overloading-binary-operators">
 <h3>Overloading binary operators</h3>
 <p>Binary operators require you to overload pairs (+ and -, == and != etc). When overloading equality and comparison operators it is recommended that you overload the <code>Equals</code> method inherited from <code>Object</code>.</p>
-<pre><code class="language-c#">public sealed class Foo
+<pre><code class="language-csharp">public sealed class Foo
 {
     public Foo(int value) 
     {
@@ -395,7 +395,7 @@ var result = foo1 + foo2; // result.Value == 5
 <p>Casting operators allow you to define static methods that cast objects either implicitly by assigning or explicitly with the cast operator syntax.</p>
 <section id="implicit-cast-by-assigning-to-variable-of-target-type">
 <h4>Implicit cast by assigning to variable of target type</h4>
-<pre><code class="language-c#">public class Foo1 
+<pre><code class="language-csharp">public class Foo1 
 {
     public static implicit operator Foo2(Foo1 foo) =&gt; new Foo2(foo.Value);
 }
@@ -406,7 +406,7 @@ Foo2 foo2 = foo1;
 </section>
 <section id="explicit-cast-operator">
 <h4>Explicit cast operator</h4>
-<pre><code class="language-c#">public class Foo2
+<pre><code class="language-csharp">public class Foo2
 {
     public static explicit operator Foo1(Foo2 foo) =&gt; new Foo1(foo.Value);
 }
@@ -421,16 +421,16 @@ Foo1 foo1 = (Foo1)foo2;
 <p>Delegates allow you to pass method references as arguments to functions, enabling functional programming patterns.</p>
 <p>A delegate has a signature and is type-safe. Meaning that you can not cast between other delegates even if they have a similar signature. Of course, they can take generic type parameters as well.</p>
 <p>.NET delegates are runtime concepts.</p>
-<pre><code class="language-c#">delegate int ArithmeticOperation(int lhs, int rhs);
+<pre><code class="language-csharp">delegate int ArithmeticOperation(int lhs, int rhs);
 </code></pre>
-<pre><code class="language-c#">int DoOperation(ArithmeticOperation operation, int lhs, int rhs) 
+<pre><code class="language-csharp">int DoOperation(ArithmeticOperation operation, int lhs, int rhs) 
 {
     // Invoking delegate with parameters
 
     return operation(lhs, rhs);
 }
 </code></pre>
-<pre><code class="language-c#">// Assigning lambda to delegate. Also works with methods.
+<pre><code class="language-csharp">// Assigning lambda to delegate. Also works with methods.
 ArithmeticOperation op = (lhs, rhs) =&gt; lhs + rhs;
 
 var result = DoOperation(op, 2, 3);
@@ -439,7 +439,7 @@ Console.WriteLine(result); //5
 </code></pre>
 <p>There are common pre-defined delegate types in .NET that suit most purposes.
 The common ones are: <code>Action&lt;T&gt;</code> and <code>Func&lt;T, R&gt;</code> with various overloads taking different number of arguments.</p>
-<pre><code class="language-c#">void Test(Func&lt;int, bool&gt; f) 
+<pre><code class="language-csharp">void Test(Func&lt;int, bool&gt; f) 
 {
     Console.WriteLine(f(5));
 }
@@ -483,7 +483,7 @@ public class Main {
 <h3>Events</h3>
 <p>Delegates are used for Events in .NET - which are to delegates what properties are to fields. They restrict access to a delegate instance. Events are commonly used by UI frameworks like Windows Forms and WPF.</p>
 <p>This sample shows an auto-implemented event. Though you could implement the <code>add</code> and <code>remove</code> accessors yourself.</p>
-<pre><code class="language-c#">public class Car 
+<pre><code class="language-csharp">public class Car 
 {
     public event EventHandler Started;
 
@@ -516,7 +516,7 @@ car.Start();
 <h3>Did you know?</h3>
 <p>Delegates have been part of .NET since version 1.0.</p>
 <p>Delegates can represent both static methods and instance methods. And you can retrieve information about both the method and the target object.</p>
-<pre><code class="language-c#">Action action = () =&gt; Console.WriteLine("Foo");
+<pre><code class="language-csharp">Action action = () =&gt; Console.WriteLine("Foo");
 
 MethodInfo methodInfo = action.Method;
 </code></pre>
@@ -525,7 +525,7 @@ MethodInfo methodInfo = action.Method;
 <p>Methods that get attached to existing types (classes, structs, interface, enums etc) as they were instance methods - hence extension methods.</p>
 <p>They are in fact static methods that just appear differently to us and the compiler. So they don't have access to any private or protected members of the types that they extend.</p>
 <p>LINQ is built on extension methods for extending <code>IEnumerable&lt;T&gt;</code> with query operators.</p>
-<pre><code class="language-c#">public class Foo 
+<pre><code class="language-csharp">public class Foo 
 {
     public int X { get; set; }
 }
@@ -535,7 +535,7 @@ public static class SomeExtensions
     public static void Add(this Foo source, int value) =&gt; source.Value += value;
 }
 </code></pre>
-<pre><code class="language-c#">Foo foo = new () { X = 40 };
+<pre><code class="language-csharp">Foo foo = new () { X = 40 };
 foo.Add(2); // Appears like it were a member of Foo or a parent class.
 
 Console.WriteLine(foo.X); // 42
@@ -544,7 +544,7 @@ Console.WriteLine(foo.X); // 42
 <h2 id="section-8">LINQ - Language Integrated Query</h2>
 <p>The ability to perform queries on all collection types across the framework. Query any collection with any object type.</p>
 <p>LINQ extension methods to add query operators on collection types that implement <code>IEnumerable&lt;T&gt;</code>. Operators may take delegates as predicates for filtering (Where) or for projecting into new form (Select).</p>
-<pre><code class="language-c#">int[] array = new [] { 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+<pre><code class="language-csharp">int[] array = new [] { 1, 2, 3, 4, 5, 6, 7, 8, 9 };
 
 var evenNumbers = array.Where(x =&gt; x % 2 == 0);
 
@@ -555,7 +555,7 @@ foreach(var no in evenNumbers)
 </code></pre>
 <p>Most operators are chainable and resulting in a object representing the query that implements <code>IEnumerable&lt;T&gt;</code>. This is how they chain together.</p>
 <p>Conceptually, <code>Where</code> looks like this when reimplemented:</p>
-<pre><code class="language-c#">public static class Enumerable 
+<pre><code class="language-csharp">public static class Enumerable 
 {
     public static IEnumerable&lt;T&gt; Where(this IEnumerable&lt;T&gt; source, Func&lt;T, bool&gt; predicate) 
     {
@@ -571,7 +571,7 @@ foreach(var no in evenNumbers)
 </code></pre>
 <p>This method extends <code>IEnumerable&lt;T&gt;</code> regardless of parameter type, which will be inferred by the compiler based on parameter <code>source</code>. The <code>yield return</code> in a method returning <code>IEnumerable&lt;T&gt;</code> means that it is a generator.</p>
 <p>An enumerable utilizes deferred execution. The resulting the Enumerator object represents a query that is evaluated only when iterated over by a <code>foreach</code> or when <code>ToArray()</code> or <code>ToList()</code> or equivalent is being called.</p>
-<pre><code class="language-c#">var persons = new Person[] {
+<pre><code class="language-csharp">var persons = new Person[] {
     new ("John", "Smith", 35),
     new ("Jane", "Doe", 23)
 };
@@ -611,7 +611,7 @@ record Person(string FirstName, string LastName, int Age)
 <h3><code>await</code> statement</h3>
 <p>C# provides provides syntax that simplifies the consumption of Tasks. The <code>await</code> statement lets you await tasks and in that way deal with asynchronous code as it were synchronous.</p>
 <p>Await statements can only occur within methods marked with the <code>async</code> modifier, unless it is at top-level.</p>
-<pre><code class="language-c#">async Task DownloadPage() 
+<pre><code class="language-csharp">async Task DownloadPage() 
 {
     HttpClient httpClient = new ();
 
@@ -651,7 +651,7 @@ var result = await DownloadPage();
 <p>The F# functional language (another .NET language) had tasks before they were standardized in .NET and introduced in C#</p>
 <h2 id="section-10">Nullable types</h2>
 <p>C# has syntax for declaring types as explicitly "nullable" - that they can be assigned the value <code>null</code>. (<code>int?</code>, <code>string?</code>, <code>Foo?</code>). And the compiler is quite smart in telling you whether some variable in a code path is unexpectedly null.</p>
-<pre><code class="language-c#">int? x = null;
+<pre><code class="language-csharp">int? x = null;
 Foo? foo = null;
 </code></pre>
 <p>Although the syntax is universal, nullable types behave differently for value types and reference types respectively.</p>
@@ -659,11 +659,11 @@ Foo? foo = null;
 <section id="nullable-value-types">
 <h3>Nullable value types</h3>
 <p>Value types that are declared as nullable get implicitly "wrapped" by a <code>Nullable&lt;T&gt;</code> value type. But they will not behave like reference types, of course.</p>
-<pre><code class="language-c#">int x = null; // Not allowed: int x = null;
+<pre><code class="language-csharp">int x = null; // Not allowed: int x = null;
 int? x = null; // System.Nullable&lt;int&gt; x = null;
 </code></pre>
 <p>And <code>Nullable&lt;T&gt;</code> has a very useful method:</p>
-<pre><code class="language-c#">bool? x = true;
+<pre><code class="language-csharp">bool? x = true;
 var v = x.GetValueOrDefault(); // Returns true
 
 bool? y = null;
@@ -674,11 +674,11 @@ var v2 = y.GetValueOrDefault(); // Returns false
 <section id="nullable-reference-types">
 <h3>Nullable reference types</h3>
 <p>Reference types have always been nullable by default. The added syntax and nullability checks are pure compile-time analysis so that it preserves compatibility with older versions of the runtime and code. It is also opt-in via csproj.</p>
-<pre><code class="language-c#">Foo foo = null; // Warns
+<pre><code class="language-csharp">Foo foo = null; // Warns
 Foo? foo = null; // Allowed
 </code></pre>
 <p>You can override the nullability checks by putting ! after an expression that might be null but assigned to a variable with a non-nullable reference type.</p>
-<pre><code class="language-c#">Foo foo = null!; // Allowed - since you told the compiler to ignore the warning with !
+<pre><code class="language-csharp">Foo foo = null!; // Allowed - since you told the compiler to ignore the warning with !
 </code></pre>
 <p>Java has no nullability syntax. Though they have an <code>Option</code> type. Kotlin has similar syntax to that of C# and other languages.</p>
 <p>Java has a <code>java.utils.Optional&lt;T&gt;</code> type, which is similar to what <code>Nullable&lt;T&gt;</code> is for C#. It wraps any Java class type. But there is not special syntax with it.</p>
@@ -693,7 +693,7 @@ Foo? foo = null; // Allowed
 <h2 id="section-11">Generics</h2>
 <p>.NET has runtime support for generics - also known as Reified generics. That means that the Common Language Runtime (CLR) is aware of an instantiated "closed generic type" and its type parameters. So it can make runtime optimizations depending on whether the parameterized types are value types or reference types.</p>
 <p>The program can also query the types at runtime using Reflection to see what generic arguments an object has been instantiated with.</p>
-<pre><code class="language-c#">var list = new List&lt;string&gt;();
+<pre><code class="language-csharp">var list = new List&lt;string&gt;();
 var genericArg = list.GetType().GetGenericArguments()[0];
 
 Console.WriteLine(genericArg.Name); // Int32
@@ -703,7 +703,7 @@ Console.WriteLine(genericArg.Name); // Int32
 <p>In C#, you don't have to wrap a primitive type in a class in order to pass it as a generic type parameter. Primitive types are fully integrated into the language and runtime with corresponding value types (<code>int</code> for <code>System.Int32</code>, <code>bool</code>for <code>System.Boolean</code> etc).</p>
 <p>The .NET way of generics allow for more expressiveness and flexibility. You don't have to pass around a Type object and there are no semi-implicit casts like in Java. It is predictable and powerful.</p>
 <p>We can get the runtime type parameter from inside the method or type that takes that parameter, like so:</p>
-<pre><code class="language-c#">static void WhatsTheType&lt;T&gt;() 
+<pre><code class="language-csharp">static void WhatsTheType&lt;T&gt;() 
 {
     var paramType = typeof(T); // System.Type
 
@@ -742,14 +742,14 @@ var car = serviceProvider.GetService&lt;ICar&gt;();
 <p>This feature is baked into .NET and supported at compiler-level in C#. There is no equivalent in Java.</p>
 <p>You can either construct an expression yourself in code, or write normal C# in a lambda that the compiler turns it into an expression tree that can traversed by code.</p>
 <p>Dynamically building an expression tree in code:</p>
-<pre><code class="language-c#">// The expression tree to execute.
+<pre><code class="language-csharp">// The expression tree to execute.
 BinaryExpression be = Expression.Power(Expression.Constant(2d), Expression.Constant(3d));
 
 // Create a lambda expression.
 Expression&lt;Func&lt;double&gt;&gt; le = Expression.Lambda&lt;Func&lt;double&gt;&gt;(be);
 </code></pre>
 <p>The expression tree can be modified, compiled into bytecode and executed at runtime. Here is an example of a lambda that the compiler turns into an expression tree to then be dynamically compiled and invoked:</p>
-<pre><code class="language-c#">using System.Linq.Expressions;
+<pre><code class="language-csharp">using System.Linq.Expressions;
 
 Expression&lt;Func&lt;int, bool&gt;&gt; expr = (arg) =&gt; arg == 2;
 
@@ -770,7 +770,7 @@ bool result = compiledExpression(3);
 <p>IQueryable is what enables using the LINQ query syntax in Entity Framework.</p>
 <p>The execution of an IQueryable is dependant on a provider - for instance, the SQL provider in Entity Framework Core (EF Core). EF Core traverses the query (IQueryable), traverses their expression trees, and generates a command to be sent to the database. It then gets a result that it materializes as .NET objects.</p>
 <p>This is what consuming an IQueryable from Entity Framework Core would look like:</p>
-<pre><code class="language-c#">using var todoContext = new TodoContext();
+<pre><code class="language-csharp">using var todoContext = new TodoContext();
 
 var completedTodos = await todoContext.Todos
     .Where(todo =&gt; todo.Status == TodoStatus.Completed) //IQueryable&lt;Todo&gt;
@@ -781,7 +781,7 @@ var completedTodos = await todoContext.Todos
 <h2 id="section-14">Unsafe code &amp; Pointers</h2>
 <p>C# has C/C++-like pointer support within unsafe context. It allows for managing memory and doing low-level interop with native unmanaged code.</p>
 <p>"Managed code" is code that is managed by the CLR - C# code that has been turned into bytecode and JIT:ed. "Unmanaged code" is what runs outside the CLR, in the operating system - a.k.a. native code.</p>
-<pre><code class="language-C#">unsafe
+<pre><code class="language-csharp">unsafe
 {
     int length = 3;
     int* numbers = stackalloc int[length];
@@ -792,7 +792,7 @@ var completedTodos = await todoContext.Todos
 }
 </code></pre>
 <p>There is a class called <code>NativeMemory</code> which allows you to allocate native memory:</p>
-<pre><code class="language-c#">using System.Runtime.InteropServices;
+<pre><code class="language-csharp">using System.Runtime.InteropServices;
 
 unsafe
 {

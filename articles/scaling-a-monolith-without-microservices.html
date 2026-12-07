@@ -51,7 +51,13 @@
 
 
 <!-- %%-PRERENDERING-HEADOUTLET-BEGIN-%% -->
-<title>Scaling a Monolith - without Microservices - Marina Sundström</title>
+<title>Scaling a Monolith - without Microservices - Marina Sundström</title><link rel="canonical" href="https://www.sundstrom.dev/articles/scaling-a-monolith-without-microservices" b-vvt2r16sun />
+
+            <meta property="og:title" content="Scaling a Monolith - without Microservices" b-vvt2r16sun />
+            <meta property="og:url" content="https://www.sundstrom.dev/articles/scaling-a-monolith-without-microservices" b-vvt2r16sun />
+            <meta property="og:site_name" content="Marina Sundström" b-vvt2r16sun>
+            <meta property="og:type" content="article" b-vvt2r16sun /><meta name="description" content="An exploration of how monolithic applications can be scaled horizontally without adopting a microservices architecture. The article discusses bounded contexts, modular design, asynchronous messaging and database boundaries as ways to achieve scalability, fault tolerance and maintainability within a single codebase.&#xA;" b-vvt2r16sun />
+                <meta property="og:description" content="An exploration of how monolithic applications can be scaled horizontally without adopting a microservices architecture. The article discusses bounded contexts, modular design, asynchronous messaging and database boundaries as ways to achieve scalability, fault tolerance and maintainability within a single codebase.&#xA;" b-vvt2r16sun /><meta property="article:published_time" content="2021-09-06" b-vvt2r16sun /><meta property="article:tag" content="Software engineering" b-vvt2r16sun /><meta property="article:tag" content="Distributed applications" b-vvt2r16sun /><meta name="twitter:card" content="summary" b-vvt2r16sun />
 <!-- %%-PRERENDERING-HEADOUTLET-END-%% -->
 </head>
 
@@ -118,17 +124,17 @@
         Auto
         <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg></button></li></ul></li></ul></li></ul></div></nav></header>
 
-    <main class="container flex-grow px-md-0" b-1vlcskuc8v><article class="content" b-1vlcskuc8v><div class="main order-1 pb-5 container" b-vvt2r16sun><div class="intro" b-vvt2r16sun><header b-76by154q0w><div b-76by154q0w><h1 class="post-title mb-2" b-76by154q0w>Scaling a Monolith - without Microservices</h1><div class="d-flex justify-content-between" b-76by154q0w><span b-76by154q0w><small class="mb-2 text-muted" b-76by154q0w><time datetime="2021-09-06" b-76by154q0w>6 Sep 2021</time> • 
+    <main class="container flex-grow px-md-0" b-1vlcskuc8v><article class="content" b-1vlcskuc8v><div class="main order-1 pb-5 container" itemscope itemtype="https://schema.org/BlogPosting" itemid="https://www.sundstrom.dev/articles/scaling-a-monolith-without-microservices" b-vvt2r16sun><link itemprop="url" href="https://www.sundstrom.dev/articles/scaling-a-monolith-without-microservices" b-vvt2r16sun /><link itemprop="mainEntityOfPage" href="https://www.sundstrom.dev/articles/scaling-a-monolith-without-microservices" b-vvt2r16sun /><meta itemprop="description" content="An exploration of how monolithic applications can be scaled horizontally without adopting a microservices architecture. The article discusses bounded contexts, modular design, asynchronous messaging and database boundaries as ways to achieve scalability, fault tolerance and maintainability within a single codebase.&#xA;" b-vvt2r16sun /><div class="intro" b-vvt2r16sun><header b-76by154q0w><div b-76by154q0w><h1 class="post-title mb-2" itemprop="headline" b-76by154q0w>Scaling a Monolith - without Microservices</h1><div class="d-flex justify-content-between" b-76by154q0w><span b-76by154q0w><small class="mb-2 text-muted" b-76by154q0w><time itemprop="datePublished" datetime="2021-09-06" b-76by154q0w>6 Sep 2021</time> • 
                         3 minutes read
 
-</small><small class="text-muted" b-76by154q0w> • </small><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Software%20engineering" b-76by154q0w>Software engineering</a><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Distributed%20applications" b-76by154q0w>Distributed applications</a></span><div b-76by154q0w><h4 class="badge bg-secondary comment-badge m-0"><span class="disqus-comment-count" data-disqus-url="http://127.0.0.1:5050/articles/scaling-a-monolith-without-microservices">#</span></h4></div></div></div></header></div>
+</small><small class="text-muted" b-76by154q0w> • </small><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/Software%20engineering" b-76by154q0w><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Software%20engineering" rel="tag" itemprop="url" b-76by154q0w><span itemprop="name" b-76by154q0w>Software engineering</span></a></span><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/Distributed%20applications" b-76by154q0w><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Distributed%20applications" rel="tag" itemprop="url" b-76by154q0w><span itemprop="name" b-76by154q0w>Distributed applications</span></a></span></span><div b-76by154q0w><h4 class="badge bg-secondary comment-badge m-0"><span class="disqus-comment-count" data-disqus-url="http://127.0.0.1:5050/articles/scaling-a-monolith-without-microservices">#</span></h4></div></div></div></header></div>
 
-        <div class="toc mt-4 mb-4 my-md-0 ps-xl-3 mb-lg-5 text-muted" b-vvt2r16sun><strong class="h6 my-2 ms-3" b-91g1tr0sf9>On this page</strong>
+            <div class="toc mt-4 mb-4 my-md-0 ps-xl-3 mb-lg-5 text-muted" b-vvt2r16sun><strong class="h6 my-2 ms-3" b-91g1tr0sf9>On this page</strong>
 <hr class="my-2 ms-3" b-91g1tr0sf9>
 <nav id="TableOfContents" b-91g1tr0sf9></nav>
 <hr class="my-2 ms-3 on-sm" b-91g1tr0sf9></div>
 
-        <div class="page-content" b-vvt2r16sun><div class="prose" b-vvt2r16sun><p>One myth is that you need to "do" microservices in order to scale your service applications horizontally. This has prompted a lot of people to rewrite their existing monoliths into microservices.</p>
+            <div class="page-content" b-vvt2r16sun><div class="prose" itemprop="articleBody" b-vvt2r16sun><p>One myth is that you need to "do" microservices in order to scale your service applications horizontally. This has prompted a lot of people to rewrite their existing monoliths into microservices.</p>
 <p>Don't get me wrong. There are benefits in microservices, but you need to understand the problems that the tools address before you start to use them - especially in an existing project. The cost of changing existing code might outrun the potential benefits in terms of the technical challenges and development time.</p>
 <p>A monolith implies that there is a single codebase.</p>
 <p>As a first step, when you want to scale an existing monolith, you should start by thinking about decoupling your functionality. It is totally possible to scale a monolith horizontally without dividing it into microservices.</p>

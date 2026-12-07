@@ -7,41 +7,65 @@
 
 <PageTitle>Marina Sundström</PageTitle>
 
-<div class="container">
+<HeadContent>
+    <link rel="canonical" href="@CanonicalUrl" />
+
+    <meta name="description"
+          content="Articles by Marina Sundström about software engineering, .NET, programming languages, system integration and distributed applications." />
+</HeadContent>
+
+<div class="container" itemscope itemtype="https://schema.org/CollectionPage" itemid="@CanonicalUrl">
+
+    <link itemprop="url" href="@CanonicalUrl" />
+
     <div class="articles-layout">
 
-        <section class="author-bio">
+        <section class="author-bio" itemprop="author" itemscope itemtype="https://schema.org/Person"
+                 itemid="https://www.sundstrom.dev/#person">
+
+            <meta itemprop="name" content="Marina Sundström" />
 
             <a href="/images/profile.jpeg" class="author-avatar">
-                <img src="/images/profile.jpeg" alt="Marina Sundström" class="rounded-circle" />
+                <img src="/images/profile.jpeg" alt="Marina Sundström" class="rounded-circle" itemprop="image" />
             </a>
 
             <h2>This is me</h2>
 
-            <p>
-                I'm a software engineer with a background in .NET, system integration and product development.
-            </p>
+            <div itemprop="description">
+                <p>
+                    I'm a software engineer with a background in .NET,
+                    system integration and product development.
+                </p>
 
-            <p>
-                I'm curious about how software systems fit together, from programming languages and developer tooling to
-                distributed applications.
-            </p>
+                <p>
+                    I'm curious about how software systems fit together,
+                    from programming languages and developer tooling to
+                    distributed applications.
+                </p>
+            </div>
 
-            <a href="/about-me">More about me</a>
+            <a href="/about-me" itemprop="url">More about me</a>
 
         </section>
 
-        <section class="article-list">
-            @if(Page is null or 1) 
+        <section class="article-list" itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList">
+
+            @if (Page is null or 1)
             {
-                <h1 class="post-title mb-3">Articles</h1>
-            } 
-            else 
+                <h1 class="post-title mb-3" itemprop="name">
+                    Articles
+                </h1>
+            }
+            else
             {
-                <h1 class="post-title mb-0">Articles</h1>
+                <h1 class="post-title mb-0" itemprop="name">
+                    Articles
+                </h1>
 
                 <div class="mb-3">
-                    <small class="text-muted">Page @Page of @totalPages</small>
+                    <small class="text-muted">
+                        Page @Page of @totalPages
+                    </small>
                 </div>
             }
 
@@ -53,13 +77,21 @@
             {
                 @foreach (PostInfo post in posts)
                 {
-                    <article class="pt-2 mb-4 mb-md-5">
+                    <article class="pt-2 mb-4 mb-md-5" itemprop="itemListElement" itemscope
+                             itemtype="https://schema.org/BlogPosting" itemid="@GetArticleUrl(post.Slug)">
+
+                        <link itemprop="mainEntityOfPage" href="@GetArticleUrl(post.Slug)" />
 
                         <PostHeader Title="@post.Title" Slug="@post.Slug" Subtitle="@post.Subtitle" Author="@post.Author"
                                     Published="@post.Published" Tags="@post.Tags" EstimatedTime="@post.EstimatedReadTime"
                                     ShowEstimatedTime="true" ShowCommentCount="false" Smaller="true" />
 
-                        <div class="pt-3">
+                        @if (post.Image is not null)
+                        {
+                            <link itemprop="image" href="@GetAbsoluteUrl(post.Image)" />
+                        }
+
+                        <div class="pt-3" itemprop="description">
                             @(post.Summary is not null
                                 ? (MarkupString)post.Summary
                                 : string.Empty)
@@ -88,6 +120,18 @@
     [Parameter]
     [SupplyParameterFromQuery]
     public int? Page { get; set; } = 1;
+
+    private const string SiteUrl = "https://www.sundstrom.dev";
+
+    private string CanonicalUrl => Page is null or 1
+        ? $"{SiteUrl}/"
+        : $"{SiteUrl}/articles?page={Page}";
+
+    private static string GetArticleUrl(string slug)
+        => $"{SiteUrl}/articles/{slug}";
+
+    private static string GetAbsoluteUrl(string path)
+        => new Uri(new Uri(SiteUrl), path).AbsoluteUri;
 
     protected override async Task OnInitializedAsync()
     {

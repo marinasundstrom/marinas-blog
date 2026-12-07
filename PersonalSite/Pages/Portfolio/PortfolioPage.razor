@@ -4,35 +4,75 @@
 
 <PageTitle>Portfolio - Marina Sundström</PageTitle>
 
-<div class="container">
+<HeadContent>
+    <link rel="canonical" href="@CanonicalUrl" />
 
-@if (projects is null)
-{
-    <text>Loading portfolio...</text>
-}
-else
-{
-    <section>
-        <h1>Portfolio</h1>
+    <meta name="description" content="@Description" />
 
-        <div class="mt-4">
-            <p>Here are some of my projects - most of them are open source. You can find more of my projects on my <a
-                    href="https://github.com/marinasundstrom">GitHub page</a>, and more videos in this <a
-                    href="https://youtube.com/playlist?list=PLLBU--06ftFqPiAwkg3VKa2fIEhNu7J4L">playlist</a> on YouTube.</p>
-        </div>
+    <meta property="og:title" content="Portfolio - Marina Sundström" />
 
-        <div class="mt-1 row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-2 g-5">
-            @foreach (var project in projects.ToList())
-            {
-                <ProjectView Project="project" />
-            }
-        </div>
-    </section>
-}
+    <meta property="og:description" content="@Description" />
+    <meta property="og:url" content="@CanonicalUrl" />
+    <meta property="og:type" content="website" />
+</HeadContent>
 
+<div class="container" itemscope itemtype="https://schema.org/CollectionPage" itemid="@CanonicalUrl">
+
+    <link itemprop="url" href="@CanonicalUrl" />
+
+    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="@($"{SiteUrl}/#person")">
+
+        <meta itemprop="name" content="Marina Sundström" />
+        <link itemprop="url" href="@($"{SiteUrl}/about-me")" />
+
+    </span>
+
+    @if (projects is null)
+    {
+        <text>Loading portfolio...</text>
+    }
+    else
+    {
+        <section>
+            <h1 itemprop="name">Portfolio</h1>
+
+            <div class="mt-4" itemprop="description">
+                <p>
+                    Here are some of my projects - most of them are open
+                    source. You can find more of my projects on my
+                    <a href="https://github.com/marinasundstrom">GitHub page</a>,
+                    and more videos in this
+                    <a href="https://youtube.com/playlist?list=PLLBU--06ftFqPiAwkg3VKa2fIEhNu7J4L">
+                        playlist
+                    </a>
+                    on YouTube.
+                </p>
+            </div>
+
+            <div class="mt-1 row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-2 g-5" itemprop="mainEntity" itemscope
+                 itemtype="https://schema.org/ItemList">
+
+                <meta itemprop="name" content="Software projects" />
+
+                @foreach (var project in projects)
+                {
+                    <ProjectView Project="project" />
+                }
+            </div>
+        </section>
+    }
 </div>
 
 @code {
+    private const string SiteUrl = "https://www.sundstrom.dev";
+
+    private const string CanonicalUrl = $"{SiteUrl}/portfolio";
+
+    private const string Description =
+        "A portfolio of software projects by Marina Sundström, " +
+        "including open-source software, programming languages, " +
+        "developer tooling and distributed systems.";
+
     IEnumerable<Models.Project>? projects;
 
     protected override async Task OnInitializedAsync()
@@ -41,8 +81,7 @@ else
         var portfolio = Models.Portfolio2.FromJson(json);
 
         projects = portfolio.Projects
-        .OrderByDescending(p => p.Ongoing)
-        .ThenByDescending(p => p.EndDate);
-        //.ThenByDescending(p => p.StartDate);
+            .OrderByDescending(p => p.Ongoing)
+            .ThenByDescending(p => p.EndDate);
     }
 }

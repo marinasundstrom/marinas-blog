@@ -5,10 +5,10 @@
     <div>
         @if (Smaller)
         {
-            <h2 class="post-title mb-2">
+            <h2 class="post-title mb-2" itemprop="headline">
                 @if (Slug is not null)
                 {
-                    <a href="/articles/@Slug">@Title</a>
+                    <a href="/articles/@Slug" itemprop="url">@Title</a>
                 }
                 else
                 {
@@ -18,10 +18,10 @@
         }
         else
         {
-            <h1 class="post-title mb-2">
+            <h1 class="post-title mb-2" itemprop="headline">
                 @if (Slug is not null)
                 {
-                    <a href="/articles/@Slug">@Title</a>
+                    <a href="/articles/@Slug" itemprop="url">@Title</a>
                 }
                 else
                 {
@@ -30,16 +30,15 @@
             </h1>
         }
 
-
         @if (Subtitle is not null)
         {
             @if (Smaller)
             {
-                <h4 class="post-subtitle mb-3">@Subtitle</h4>
+                <h4 class="post-subtitle mb-3" itemprop="alternativeHeadline">@Subtitle</h4>
             }
             else
             {
-                <h3 class="post-subtitle mb-3">@Subtitle</h3>
+                <h3 class="post-subtitle mb-3" itemprop="alternativeHeadline">@Subtitle</h3>
             }
         }
 
@@ -48,14 +47,20 @@
                 <small class="mb-2 text-muted">
                     @if (Author is not null)
                     {
-                        @Author
-                    
+                        <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+                            <span itemprop="name">@Author</span>
+                        </span>
+
                         <text> • </text>
                     }
+
                     @if (Published is not null)
                     {
-                        <time datetime="@Published?.ToString("yyyy-MM-dd")">@Published?.ToString("d MMM yyyy")</time>
+                        <time itemprop="datePublished" datetime="@Published?.ToString("yyyy-MM-dd")">
+                            @Published?.ToString("d MMM yyyy")
+                        </time>
                     }
+
                     @if (ShowEstimatedTime && EstimatedTime is not null)
                     {
                         <text> • </text>
@@ -66,12 +71,22 @@
                 @if (Tags is not null)
                 {
                     <small class="text-muted"> • </small>
+
                     @foreach (var tag in Tags)
                     {
-                        <a class="badge tag me-1 mb-1 text-decoration-none"
-                            href="/articles/tags/@Uri.EscapeDataString(tag)">
-                            @tag
-                        </a>
+                        var tagUrl = $"/articles/tags/{Uri.EscapeDataString(tag)
+                            .Replace(".", "%2E")
+                            .Replace("#", "%23")}";
+
+                        <span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm"
+                              itemid="@($"https://www.sundstrom.dev{tagUrl}")">
+
+                            <a class="badge tag me-1 mb-1 text-decoration-none" href="@tagUrl" rel="tag" itemprop="url">
+
+                                <span itemprop="name">@tag</span>
+
+                            </a>
+                        </span>
                     }
                 }
             </span>

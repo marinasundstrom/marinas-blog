@@ -1,37 +1,59 @@
 @inject HttpClient Http
 
-    @if(tags is null) 
-    {
-        <text>Loading tags</text>
-    }
-    else 
-    {
-        <div>
-            @foreach (var tag in tags.OrderByDescending(x => x.Value))
-            {
- <a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/@Uri.EscapeDataString(tag.Key).Replace(".", "%2E").Replace("#", "%23")">
-                                    @tag.Key
-                                </a>
-            }
-        </div>
-    }
+@if (tags is null)
+{
+    <text>Loading tags</text>
+}
+else
+{
+    <div itemscope itemtype="https://schema.org/DefinedTermSet" itemid="https://www.sundstrom.dev/#tags">
+
+        <meta itemprop="name" content="Article tags" />
+
+        @foreach (var tag in tags.OrderByDescending(x => x.Value))
+        {
+            var tagPath = GetTagPath(tag.Key);
+
+            <span itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"
+                  itemid="@($"{SiteUrl}{tagPath}")">
+
+                <a class="badge tag me-1 mb-1 text-decoration-none" href="@tagPath" rel="tag" itemprop="url">
+
+                    <span itemprop="name">@tag.Key</span>
+
+                </a>
+
+                <link itemprop="inDefinedTermSet" href="@($"{SiteUrl}/#tags")" />
+
+            </span>
+        }
+    </div>
+}
 
 @code {
+    private const string SiteUrl = "https://www.sundstrom.dev";
+
     IDictionary<string, int>? tags;
+
+    private static string GetTagPath(string tag)
+        => $"/articles/tags/{Uri.EscapeDataString(tag)
+            .Replace(".", "%2E")
+            .Replace("#", "%23")}";
 
     protected override async Task OnInitializedAsync()
     {
         await LoadData();
     }
 
-    private async Task LoadData() 
-    {        
-        var response = await Http.GetAsync($"/tags/index.json");
+    private async Task LoadData()
+    {
+        var response = await Http.GetAsync("/tags/index.json");
 
         response.EnsureSuccessStatusCode();
 
         var str = await response.Content.ReadAsStringAsync();
-        
-        tags = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, int>>(str);
+
+        tags = System.Text.Json.JsonSerializer
+            .Deserialize<Dictionary<string, int>>(str);
     }
 }

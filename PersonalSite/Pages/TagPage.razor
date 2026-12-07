@@ -4,50 +4,91 @@
 @inject HttpClient Http
 @inject NavigationManager NavigationManager
 
-    <PageTitle>Marina Sundström</PageTitle>
+<PageTitle>Marina Sundström</PageTitle>
 
-<div class="container">
+<div class="container" itemscope itemtype="https://schema.org/CollectionPage" itemid="@CanonicalUrl">
 
-    <div class= col-xxl-10">
-    @if(posts is null) 
-    {
-        <text>Loading tag</text>
-    }
-    else 
-    {
-        <PageTitle># @Tag - Marina Sundström</PageTitle>
+    <div class="col-xxl-10">
+        @if (posts is null)
+        {
+            <text>Loading tag</text>
+        }
+        else
+        {
+            <PageTitle># @title - Marina Sundström</PageTitle>
 
-            @if (Page is null or 1)
-            {
-                <h1 class="post-title mb-3"># @title</h1>
-            }
-            else
-            {
-                <h1 class="post-title mb-0"># @title</h1>
+            <HeadContent>
+                <link rel="canonical" href="@CanonicalUrl" />
 
-                <div class="mb-3">
-                    <small class="text-muted">Page @Page of @totalPages</small>
-                </div>
-            }
+                <meta name="description" content="@($"Articles about {title} by Marina Sundström.")" />
+            </HeadContent>
 
-            @foreach (var post in posts)
-            {
-               <article class="pt-2 mb-4 mb-md-5">
+            <link itemprop="url" href="@CanonicalUrl" />
 
-                    <PostHeader Title="@post.Title" Slug="@post.Slug" Subtitle="@post.Subtitle" Author="@post.Author" Published="@post.Published"
-                        Tags="@post.Tags" EstimatedTime="@post.EstimatedReadTime" ShowEstimatedTime="true"
-                        ShowCommentCount="false" Smaller="true" />
-                        
-                    <div class="pt-3">
-                        @(post.Summary is not null ? (MarkupString)post.Summary : string.Empty)
+            <meta itemprop="name" content="@($"Articles about {title}")" />
+
+            <meta itemprop="description" content="@($"Articles about {title} by Marina Sundström.")" />
+
+            <div itemprop="about" itemscope itemtype="https://schema.org/DefinedTerm" itemid="@TagUrl">
+
+                <meta itemprop="name" content="@title" />
+                <link itemprop="url" href="@TagUrl" />
+
+            </div>
+
+            <section itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList">
+
+                @if (Page is null or 1)
+                {
+                    <h1 class="post-title mb-3" itemprop="name">
+                        # @title
+                    </h1>
+                }
+                else
+                {
+                    <h1 class="post-title mb-0" itemprop="name">
+                        # @title
+                    </h1>
+
+                    <div class="mb-3">
+                        <small class="text-muted">
+                            Page @Page of @totalPages
+                        </small>
                     </div>
+                }
 
-                </article>        
-            }
+                @foreach (var post in posts)
+                {
+                    <article class="pt-2 mb-4 mb-md-5" itemprop="itemListElement" itemscope
+                             itemtype="https://schema.org/BlogPosting" itemid="@GetArticleUrl(post.Slug)">
 
-        <Pagination Page="@Page.GetValueOrDefault()" PageCount="@totalPages" PageChanged="OnPageChanged" Href="@($"/articles/tags/{Uri.EscapeDataString(Tag).Replace(".", "%2E").Replace("#", "%23")}")" />
-    }
-</div>
+                        <link itemprop="mainEntityOfPage" href="@GetArticleUrl(post.Slug)" />
+
+                        <PostHeader Title="@post.Title" Slug="@post.Slug" Subtitle="@post.Subtitle" Author="@post.Author"
+                                    Published="@post.Published" Tags="@post.Tags" EstimatedTime="@post.EstimatedReadTime"
+                                    ShowEstimatedTime="true" ShowCommentCount="false" Smaller="true" />
+
+                        @if (post.Image is not null)
+                        {
+                            <link itemprop="image" href="@GetAbsoluteUrl(post.Image)" />
+                        }
+
+                        @if (post.Summary is not null)
+                        {
+                            <div class="pt-3" itemprop="description">
+                                @((MarkupString)post.Summary)
+                            </div>
+                        }
+
+                    </article>
+                }
+
+                <Pagination Page="@Page.GetValueOrDefault()" PageCount="@totalPages" PageChanged="OnPageChanged"
+                            Href="@TagPath" />
+
+            </section>
+        }
+    </div>
 </div>
 
 @code {
@@ -63,6 +104,26 @@
     [Parameter]
     [SupplyParameterFromQuery] 
     public int? Page { get; set; }
+
+    private const string SiteUrl = "https://www.sundstrom.dev";
+
+    private string EncodedTag => Uri.EscapeDataString(Tag)
+        .Replace(".", "%2E")
+        .Replace("#", "%23");
+
+    private string TagPath => $"/articles/tags/{EncodedTag}";
+
+    private string TagUrl => $"{SiteUrl}{TagPath}";
+
+    private string CanonicalUrl => Page is null or 1
+        ? TagUrl
+        : $"{TagUrl}?page={Page}";
+
+    private static string GetArticleUrl(string slug)
+        => $"{SiteUrl}/articles/{slug}";
+
+    private static string GetAbsoluteUrl(string path)
+        => new Uri(new Uri(SiteUrl), path).AbsoluteUri;
 
     protected override async Task OnInitializedAsync()
     {

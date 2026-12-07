@@ -22,7 +22,7 @@ Let us assume that we have a model of a product catalog, like this one:
 In C# code, it would look like this:
 
 
-```c#
+```csharp
 public class Product 
 {
     public Guid Id { get; private set; }
@@ -68,7 +68,7 @@ In each case, the model should have defined behavior that just allows certain ch
 
 Given our model above it is possible to do something like this:
 
-```c#
+```csharp
 Product product = GetProduct();
 product.ProductGroup.AddProduct(product);
 ```
@@ -82,7 +82,7 @@ Remember that we in some cases regard the Product as the Product Aggregate Root.
 In the improved code we have split the Product into two types: the Product that is an aggregate root, and the one that is just taking part in an aggregate. They represent the same thing, but might expose different data and behavior. If you load ProductGroup as part of the ProductAggRoot then you should not be able to modify its properties or add a product. That behavior doesn't exist here. 
 
 
-```c#
+```csharp
 public class ProductAggRoot 
 {
     public Guid Id { get; private set; }

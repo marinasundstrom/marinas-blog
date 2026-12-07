@@ -314,7 +314,7 @@ This is perhaps the most important one, since it binds many of the other things 
 
 C# is an imperative programming language. You tell the computer what to do. Declare a variable, if this condition is true, then do this, else call this method. This is pretty standard for computers, giving it instructions:
 
-```c#
+```csharp
 int x = 42;
 
 if(x == 42) 
@@ -336,7 +336,7 @@ Declarative programming can be achieved either by language constructs, or APIs, 
 
  Consider this Fluent API with a Builder pattern:
 
-```c#
+```csharp
 var program = new Builder()
     .OpenDoor()
     .SoundAlarm(duration: 10000)
@@ -350,7 +350,7 @@ You may hide the implementation details behind this declarative API, in another 
 
 The LINQ API, built into .NET, is a great example of declarative APIs in how you declare what to do to a collection, using the query operator methods, rather than focusing on how to implement the same yourself using declarative ``for`` loops and ``if`` statements for filtering.
 
-```c#
+```csharp
 int[] numbers = [7, 2, 3, 6, 0, 4, 5, 1];
 
 var firstEvenNoOver2 = numbers

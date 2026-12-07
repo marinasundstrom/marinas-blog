@@ -36,19 +36,19 @@ MediatR is a library that consists of an implementation of the Mediator pattern 
 
 A "notification" is an object of a class that is implementing the ```INotification``` interface, having one or more handlers that are implementing ```INotificationHandler<T>``` where ```T``` is the type of notification implementing ```INotification```. The handler has a ```Handle``` method in which the logic lives.
 
-```c#
+```csharp
 public class MyNotification : INotification { }
 ```
 
 Publishing an event is as simple as invoking Publish and handing it an instance a the notification type (which may hold some data):
 
-```c#
+```csharp
 await mediator.Publish(new MyNotification());
 ```
 
 This will invoke the Handle method in a handler like this one:
 
-```c#
+```csharp
 class MyNotificationHandler : INotificationHandler<MyNotification> 
 {
     public Task Handle(MyNotification notification, CancellationToken cancellationToken) 
@@ -67,7 +67,7 @@ Enough with this quick introduction, and on to the some scenarios!
 The process of emitting an event is referred to as "publishing” or sometimes "dispatching". Although it might be simple, publishing events can be a hassle depending on the scenario and requirements::
 Here is a typical example of using Mediator. (This is mostly valid code in C# as part of a file with Top-level statements)
 
-```c#
+```csharp
 var services = new ServiceCollection();
 services.AddScoped<ApplicationContext>(); // ApplicationContext is omitted
 services.AddScoped<IEmailService, EmailService>(); //IEmailService is omitted

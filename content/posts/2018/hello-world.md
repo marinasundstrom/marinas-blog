@@ -10,7 +10,7 @@ Welcome to my blog!
 
 ## Code sample
 
-```c#
+```csharp
 public class MovieRepository
 {
     public IReadOnlyList<Movie> Find(

@@ -15,7 +15,7 @@ public sealed class Highlight(IJSRuntime jsRuntime) : IAsyncDisposable
     public async Task InitAsync()
     {
         module ??= await jsRuntime.InvokeAsync<IJSObjectReference>(
-            "import", "./js/highlight.js");
+            "import", "./js/highlight-init.js");
 
         await module.InvokeVoidAsync("initHighlight");
     }

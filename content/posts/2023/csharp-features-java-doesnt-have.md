@@ -55,7 +55,7 @@ Here is a style comparison of equivalent code in C# and Java:
 
 C#:
 
-```c#
+```csharp
 namespace Starfleet;
 
 public class EnterpriseD : IStarship
@@ -85,7 +85,7 @@ public class EnterpriseD implements Starship {
 
 Starting writing a program in C# is easy. Just create a .cs file and write some statements, like this:
 
-```c#
+```csharp
 using System.IO;
 
 var fileContent = File.ReadAllText("test.txt");
@@ -105,7 +105,7 @@ Top-level statements makes a big difference in ASP.NET Core where all the setup 
 
 The traditional Main in a ``Program.cs`` would look like this:
 
-```c#
+```csharp
 using System;
 
 namespace AwesomeApp;
@@ -143,7 +143,7 @@ C# has a feature called ``global using`` which allows for using declaration (nam
 
 By convention you might have your own ```Usings.cs``` that looks like this:
 
-```c#
+```csharp
 global using SuperThingy;
 global using Foo.Bar;
 ```
@@ -179,7 +179,7 @@ The value of the reference type variable is the reference. When assigning from o
 
 A variable with a reference type is nullable - meaning that it can be set to ``null`` and thus not refer or point to any object instance. This is a potential source of error in many languages.
 
-```c#
+```csharp
 StringBuilder sb = new ();
 sb.AppendLine("Hello, ")
 
@@ -201,7 +201,7 @@ Value types are types that when instantiated IS the actual data. The variable ho
 
 When declared as a variable it only exists as long as its enclosing scope or method. Unless the value is declared as a field of an object on the managed heap.
 
-```c#
+```csharp
 int x = 42;
 int y = x; // Copy value of "x" to "y".
 
@@ -210,13 +210,13 @@ Console.WriteLine(y);
 
 Value types derive from the class ``System.ValueType`` which inherits ``System.Object``. That makes them appear like any other object, with methods and properties, but treated as values by the runtime. This makes .NET and C# truly object-oriented.
 
-```c#
+```csharp
 var maxValue = int.MaxValue; // Static property on System.Int32
 ```
 
 C# has no significant distinction between primitive types and a class representation like in Java (no Integer, Boolean classes etc). So in C# the keyword ``int`` simply is an alias for the ``System.Int32`` struct.
 
-```c#
+```csharp
 // Same thing
 
 int x = 42; 
@@ -225,7 +225,7 @@ System.Int32 y = 42;
 
 Since primitive types are recognized as Structs, you can use them as generic type parameters:
 
-```c#
+```csharp
 List<int> list = new (); // The same as List<System.Int32>
 ```
 
@@ -233,7 +233,7 @@ List<int> list = new (); // The same as List<System.Int32>
 
 User-defined value types can be defined as ```struct``` (keyword). They are similar to classes but with value semantics due to implicitly inheriting from ```System.ValueType```. So structs are passed by value rather than by reference. And of course, they cannot inherit from other types due to its base class. Though structs can implement interfaces.
 
-```c#
+```csharp
 public struct Test 
 {
     public int X { get; set; };
@@ -259,14 +259,14 @@ Properties are constructs that guard access to a type's fields and that may have
 
 C# has properties that syntactically appear as they were fields:
 
-```c#
+```csharp
 string str = "Test";
 int len = str.Length;
 ```
 
 A C# property consists of one or two accessors: one for getting the property, and another for setting the property.
 
-```c#
+```csharp
 public class Foo 
 {
     string _name;
@@ -297,7 +297,7 @@ public class Foo
 }
 ```
 
-```c#
+```csharp
 Foo foo = new ("Bar");
 foo.ChangeName("Joe");
 
@@ -316,7 +316,7 @@ Under the hood, .NET properties are methods, just that they are represented in a
 
 Auto-implemented properties allows you to define data properties with implicit backing fields without having to implement the accessors yourself.
 
-```c#
+```csharp
 public class Foo 
 {
     public Foo(string name) 
@@ -338,7 +338,7 @@ Operator overloads come in two variants implicit and explicit (eg. ``(int)x``) c
 
 Binary operators require you to overload pairs (+ and -, == and != etc). When overloading equality and comparison operators it is recommended that you overload the ``Equals`` method inherited from ``Object``.
 
-```c#
+```csharp
 public sealed class Foo
 {
     public Foo(int value) 
@@ -371,7 +371,7 @@ Casting operators allow you to define static methods that cast objects either im
 
 #### Implicit cast by assigning to variable of target type
 
-```c#
+```csharp
 public class Foo1 
 {
     public static implicit operator Foo2(Foo1 foo) => new Foo2(foo.Value);
@@ -383,7 +383,7 @@ Foo2 foo2 = foo1;
 
 #### Explicit cast operator
 
-```c#
+```csharp
 public class Foo2
 {
     public static explicit operator Foo1(Foo2 foo) => new Foo1(foo.Value);
@@ -408,11 +408,11 @@ A delegate has a signature and is type-safe. Meaning that you can not cast betwe
 .NET delegates are runtime concepts.
 
 
-```c#
+```csharp
 delegate int ArithmeticOperation(int lhs, int rhs);
 ```
 
-```c#
+```csharp
 int DoOperation(ArithmeticOperation operation, int lhs, int rhs) 
 {
     // Invoking delegate with parameters
@@ -421,7 +421,7 @@ int DoOperation(ArithmeticOperation operation, int lhs, int rhs)
 }
 ```
 
-```c#
+```csharp
 // Assigning lambda to delegate. Also works with methods.
 ArithmeticOperation op = (lhs, rhs) => lhs + rhs;
 
@@ -433,7 +433,7 @@ Console.WriteLine(result); //5
 There are common pre-defined delegate types in .NET that suit most purposes.
 The common ones are: ``Action<T>`` and ``Func<T, R>`` with various overloads taking different number of arguments.
 
-```c#
+```csharp
 void Test(Func<int, bool> f) 
 {
     Console.WriteLine(f(5));
@@ -489,7 +489,7 @@ Delegates are used for Events in .NET - which are to delegates what properties a
 
 This sample shows an auto-implemented event. Though you could implement the ``add`` and ``remove`` accessors yourself.
 
-```c#
+```csharp
 public class Car 
 {
     public event EventHandler Started;
@@ -531,7 +531,7 @@ Delegates have been part of .NET since version 1.0.
 
 Delegates can represent both static methods and instance methods. And you can retrieve information about both the method and the target object.
 
-```c#
+```csharp
 Action action = () => Console.WriteLine("Foo");
 
 MethodInfo methodInfo = action.Method;
@@ -547,7 +547,7 @@ They are in fact static methods that just appear differently to us and the compi
 
 LINQ is built on extension methods for extending ``IEnumerable<T>`` with query operators.
 
-```c#
+```csharp
 public class Foo 
 {
     public int X { get; set; }
@@ -559,7 +559,7 @@ public static class SomeExtensions
 }
 ```
 
-```c#
+```csharp
 Foo foo = new () { X = 40 };
 foo.Add(2); // Appears like it were a member of Foo or a parent class.
 
@@ -574,7 +574,7 @@ The ability to perform queries on all collection types across the framework. Que
 
 LINQ extension methods to add query operators on collection types that implement ``IEnumerable<T>``. Operators may take delegates as predicates for filtering (Where) or for projecting into new form (Select).
 
-```c#
+```csharp
 int[] array = new [] { 1, 2, 3, 4, 5, 6, 7, 8, 9 };
 
 var evenNumbers = array.Where(x => x % 2 == 0);
@@ -589,7 +589,7 @@ Most operators are chainable and resulting in a object representing the query th
 
 Conceptually, ``Where`` looks like this when reimplemented:
 
-```c#
+```csharp
 public static class Enumerable 
 {
     public static IEnumerable<T> Where(this IEnumerable<T> source, Func<T, bool> predicate) 
@@ -609,7 +609,7 @@ This method extends ``IEnumerable<T>`` regardless of parameter type, which will 
 
 An enumerable utilizes deferred execution. The resulting the Enumerator object represents a query that is evaluated only when iterated over by a ``foreach`` or when ``ToArray()`` or ``ToList()`` or equivalent is being called. 
 
-```c#
+```csharp
 var persons = new Person[] {
     new ("John", "Smith", 35),
     new ("Jane", "Doe", 23)
@@ -657,7 +657,7 @@ C# provides provides syntax that simplifies the consumption of Tasks. The ``awai
 
 Await statements can only occur within methods marked with the ``async`` modifier, unless it is at top-level.
 
-```c#
+```csharp
 async Task DownloadPage() 
 {
     HttpClient httpClient = new ();
@@ -707,7 +707,7 @@ The F# functional language (another .NET language) had tasks before they were st
 
 C# has syntax for declaring types as explicitly "nullable" - that they can be assigned the value ``null``. (``int?``, ``string?``, ``Foo?``). And the compiler is quite smart in telling you whether some variable in a code path is unexpectedly null.
 
-```c#
+```csharp
 int? x = null;
 Foo? foo = null;
 ```
@@ -718,14 +718,14 @@ Although the syntax is universal, nullable types behave differently for value ty
 
 Value types that are declared as nullable get implicitly "wrapped" by a ``Nullable<T>`` value type. But they will not behave like reference types, of course.
 
-```c#
+```csharp
 int x = null; // Not allowed: int x = null;
 int? x = null; // System.Nullable<int> x = null;
 ```
 
 And ``Nullable<T>`` has a very useful method:
 
-```c#
+```csharp
 bool? x = true;
 var v = x.GetValueOrDefault(); // Returns true
 
@@ -739,14 +739,14 @@ That is a pretty useful three-state switch. Some UI Dialog APIs return a value o
 
 Reference types have always been nullable by default. The added syntax and nullability checks are pure compile-time analysis so that it preserves compatibility with older versions of the runtime and code. It is also opt-in via csproj.
 
-```c#
+```csharp
 Foo foo = null; // Warns
 Foo? foo = null; // Allowed
 ```
 
 You can override the nullability checks by putting ! after an expression that might be null but assigned to a variable with a non-nullable reference type.
 
-```c#
+```csharp
 Foo foo = null!; // Allowed - since you told the compiler to ignore the warning with !
 ```
 
@@ -772,7 +772,7 @@ How C# deals with nullable reference types has been greatly influenced by TypeSc
 
 The program can also query the types at runtime using Reflection to see what generic arguments an object has been instantiated with.
 
-```c#
+```csharp
 var list = new List<string>();
 var genericArg = list.GetType().GetGenericArguments()[0];
 
@@ -789,7 +789,7 @@ The .NET way of generics allow for more expressiveness and flexibility. You don'
 
 We can get the runtime type parameter from inside the method or type that takes that parameter, like so:
 
-```c#
+```csharp
 static void WhatsTheType<T>() 
 {
     var paramType = typeof(T); // System.Type
@@ -845,7 +845,7 @@ You can either construct an expression yourself in code, or write normal C# in a
 
 Dynamically building an expression tree in code:
 
-```c#
+```csharp
 // The expression tree to execute.
 BinaryExpression be = Expression.Power(Expression.Constant(2d), Expression.Constant(3d));
 
@@ -855,7 +855,7 @@ Expression<Func<double>> le = Expression.Lambda<Func<double>>(be);
 
 The expression tree can be modified, compiled into bytecode and executed at runtime. Here is an example of a lambda that the compiler turns into an expression tree to then be dynamically compiled and invoked:
 
-```c#
+```csharp
 using System.Linq.Expressions;
 
 Expression<Func<int, bool>> expr = (arg) => arg == 2;
@@ -885,7 +885,7 @@ The execution of an IQueryable is dependant on a provider - for instance, the SQ
 
 This is what consuming an IQueryable from Entity Framework Core would look like:
 
-```c#
+```csharp
 using var todoContext = new TodoContext();
 
 var completedTodos = await todoContext.Todos
@@ -903,7 +903,7 @@ C# has C/C++-like pointer support within unsafe context. It allows for managing 
 
 "Managed code" is code that is managed by the CLR - C# code that has been turned into bytecode and JIT:ed. "Unmanaged code" is what runs outside the CLR, in the operating system - a.k.a. native code.
 
-```C#
+```csharp
 unsafe
 {
     int length = 3;
@@ -917,7 +917,7 @@ unsafe
 
 There is a class called ``NativeMemory`` which allows you to allocate native memory:
 
-```c#
+```csharp
 using System.Runtime.InteropServices;
 
 unsafe

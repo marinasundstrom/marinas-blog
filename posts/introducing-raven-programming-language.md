@@ -8,6 +8,7 @@ summary: >
   handling, and macros.
 published: 2026-12-07
 author: "Marina Sundström"
+image: /assets/raven2.png
 tags: [Software development, Programming languages, Projects, .NET, Raven]
 ---
 

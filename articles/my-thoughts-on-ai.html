@@ -1,0 +1,420 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+
+  <!-- %%-PRERENDERING-DEFAULT-TITLE-%% Marina%20Sundstr%C3%B6m -->
+
+  <meta name="description" content="Personal blog of Marina Sundström."/>
+  <meta name="keywords" content="Blog, Personal, Software Development"/>
+
+  <base href="/"/>
+  <link href="css/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+  <link href="css/app.css" rel="stylesheet"/>
+  <link href="PersonalSite.styles.css" rel="stylesheet"/>
+
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="shortcut icon" href="/favicon.ico"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-title" content="Marina Sundström"/>
+  <link rel="manifest" href="/site.webmanifest"/>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/vs.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>
+  <script type="text/javascript" src="https://unpkg.com/highlightjs-cshtml-razor/dist/cshtml-razor.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlightjs-line-numbers.js/2.7.0/highlightjs-line-numbers.min.js"></script>
+
+  <link rel="stylesheet" href="css/bootstrap/color-modes.css"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&amp;display=swap" rel="stylesheet"/>
+
+  <script src="/js/scripts.js"></script>
+
+  <style>
+    .bd-placeholder-img {
+      font-size: 1.125rem;
+      text-anchor: middle;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+
+    @media (min-width: 768px) {
+      .bd-placeholder-img-lg {
+        font-size: 3.5rem;
+      }
+    }
+  </style>
+
+
+<!-- %%-PRERENDERING-HEADOUTLET-BEGIN-%% -->
+<title>N&#xE4;r AI m&#xF6;ter etablerade utvecklingsorganisationer - Marina Sundström</title><link rel="canonical" href="https://www.sundstrom.dev/articles/my-thoughts-on-ai" b-vvt2r16sun />
+
+            <meta property="og:title" content="N&#xE4;r AI m&#xF6;ter etablerade utvecklingsorganisationer" b-vvt2r16sun />
+            <meta property="og:url" content="https://www.sundstrom.dev/articles/my-thoughts-on-ai" b-vvt2r16sun />
+            <meta property="og:site_name" content="Marina Sundström" b-vvt2r16sun>
+            <meta property="og:type" content="article" b-vvt2r16sun /><meta name="description" content="Utifr&#xE5;n mina erfarenheter av programvaruutveckling och mitt eget utforskande av AI reflekterar jag kring vad tekniken skulle kunna bidra med i etablerade utvecklingsteam och befintliga programvarusystem. Jag utforskar m&#xF6;jligheterna till f&#xF6;r&#xE4;ndrade arbetss&#xE4;tt, &#xF6;kad verksamhetsf&#xF6;rst&#xE5;else och tydligare ansvarsomr&#xE5;den, samt de tekniska, organisatoriska och m&#xE4;nskliga utmaningar som en s&#xE5;dan omst&#xE4;llning kan inneb&#xE4;ra.&#xA;" b-vvt2r16sun />
+                <meta property="og:description" content="Utifr&#xE5;n mina erfarenheter av programvaruutveckling och mitt eget utforskande av AI reflekterar jag kring vad tekniken skulle kunna bidra med i etablerade utvecklingsteam och befintliga programvarusystem. Jag utforskar m&#xF6;jligheterna till f&#xF6;r&#xE4;ndrade arbetss&#xE4;tt, &#xF6;kad verksamhetsf&#xF6;rst&#xE5;else och tydligare ansvarsomr&#xE5;den, samt de tekniska, organisatoriska och m&#xE4;nskliga utmaningar som en s&#xE5;dan omst&#xE4;llning kan inneb&#xE4;ra.&#xA;" b-vvt2r16sun /><meta property="article:published_time" content="2026-12-07" b-vvt2r16sun /><meta property="article:tag" content="Software development" b-vvt2r16sun /><meta property="article:tag" content="AI" b-vvt2r16sun /><meta property="article:tag" content="AI assisted development" b-vvt2r16sun /><meta property="article:tag" content="Agile" b-vvt2r16sun /><meta property="article:tag" content="Organization" b-vvt2r16sun /><meta property="article:tag" content="p&#xE5; svenska" b-vvt2r16sun /><meta name="twitter:card" content="summary" b-vvt2r16sun />
+<!-- %%-PRERENDERING-HEADOUTLET-END-%% -->
+</head>
+
+<body class="bg-body-tertiary">
+  <div id="app" class="h-100">
+<!-- %%-PRERENDERING-LOADER-BEGIN-%% -->
+    <div b-prerendering-loader style="position: fixed; inset: 0; z-index: 1; background: var(--bp-loader-background, Canvas);">
+<!-- %%-PRERENDERING-LOADER-END-%% -->
+
+    <svg class="loading-progress">
+      <circle r="40%" cx="50%" cy="50%"></circle>
+      <circle r="40%" cx="50%" cy="50%"></circle>
+    </svg>
+    <div class="loading-progress-text"></div>
+  
+<!-- %%-PRERENDERING-LOADER-BEGIN-%% -->
+</div>
+<div b-prerendering-container inert style="position: fixed; inset: 0; overflow: auto;">
+<!-- %%-PRERENDERING-LOADER-END-%% -->
+<!-- %%-PRERENDERING-BEGIN-%% -->
+<div class="app-container bg-body" b-1vlcskuc8v><header class="navbar navbar-expand-lg fixed-top navbar-dark bg-brand shadow-sm" b-kujckncdpz><nav class="container px-4 px-md-2 flex-wrap flex-md-nowrap" aria-label="Main navigation" b-kujckncdpz><a href="" class="navbar-brand mr-auto mr-lg-0">
+            Marina Sundström
+        </a>
+
+        <button class="navbar-toggler p-0 border-0" type="button" id="navbarSideCollapse" aria-label="Toggle navigation" aria-controls="navbarsExampleDefault" b-kujckncdpz><span class="navbar-toggler-icon" b-kujckncdpz></span></button>
+
+        <div class="navbar-collapse offcanvas-collapse bg-brand" id="navbarsExampleDefault" b-kujckncdpz><hr class="d-lg-none text-white-50 pt-0 mt-0 mb-3" b-kujckncdpz>
+
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0" itemscope itemtype="https://schema.org/SiteNavigationElement" itemid="https://www.sundstrom.dev/#navigation" b-kujckncdpz><li class="nav-item active" b-kujckncdpz><a href="" itemprop="url" class="nav-link"><span b-kujckncdpz>Articles</span></a></li>
+
+                <li class="nav-item active" b-kujckncdpz><a href="about-me" itemprop="url" class="nav-link"><span b-kujckncdpz>About me</span></a></li>
+
+                <li class="nav-item" b-kujckncdpz><a href="cv" itemprop="url" class="nav-link"><span b-kujckncdpz>CV</span></a></li>
+
+                <li class="nav-item" b-kujckncdpz><a href="portfolio" itemprop="url" class="nav-link"><span b-kujckncdpz>Portfolio</span></a></li></ul>
+
+            <ul class="navbar-nav" b-kujckncdpz><li class="nav-item py-2 py-lg-1 col-12 col-lg-auto  d-lg-none"><div class="vr d-none d-lg-flex h-100 mx-lg-2 text-white"></div>
+    <hr class="d-lg-none my-2 text-white-50"></li>
+
+                <li class="nav-item py-2 py-lg-1 col-12 col-lg-auto d-lg-none" b-kujckncdpz><b b-kujckncdpz><span class="nav-link" b-kujckncdpz>Social</span></b></li>
+
+                <li itemscope itemtype="https://schema.org/Person" itemid="https://www.sundstrom.dev/#person" b-kujckncdpz><meta itemprop="name" content="Marina Sundström" b-kujckncdpz>
+
+                    <link itemprop="url" href="https://www.sundstrom.dev/about-me" b-kujckncdpz>
+
+                    <ul class="navbar-nav flex-row flex-wrap ms-md-auto" b-kujckncdpz><li class="nav-item me-4 me-md-0" b-kujckncdpz><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://github.com/marinasundstrom" title="GitHub" aria-label="GitHub" target="_blank" rel="me noopener" itemprop="sameAs" b-kujckncdpz><i class="fab fa-github icon-responsive" aria-hidden="true" b-kujckncdpz></i></a></li>
+
+                        <li class="nav-item me-4 me-md-0" b-kujckncdpz><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://www.youtube.com/@marna_li" title="YouTube" aria-label="YouTube" target="_blank" rel="me noopener" itemprop="sameAs" b-kujckncdpz><i class="fab fa-youtube icon-responsive" aria-hidden="true" b-kujckncdpz></i></a></li>
+
+                        <li class="nav-item me-4 me-md-0" b-kujckncdpz><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://www.linkedin.com/in/marinasundstrom" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="me noopener" itemprop="sameAs" b-kujckncdpz><i class="fab fa-linkedin icon-responsive" aria-hidden="true" b-kujckncdpz></i></a></li>
+
+                        <li class="nav-item me-4 me-md-0" b-kujckncdpz><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://www.instagram.com/marna.li.s/" title="Instagram" aria-label="Instagram" target="_blank" rel="me noopener" itemprop="sameAs" b-kujckncdpz><i class="fab fa-instagram icon-responsive" aria-hidden="true" b-kujckncdpz></i></a></li>
+
+                        <li class="nav-item me-4 me-md-0" b-kujckncdpz><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://twitter.com/marna_li" title="X" aria-label="X" target="_blank" rel="me noopener" itemprop="sameAs" b-kujckncdpz><i class="fab fa-x-twitter icon-responsive" aria-hidden="true" b-kujckncdpz></i></a></li>
+
+                        <li class="nav-item py-2 py-lg-1 col-12 col-lg-auto mt-4 mt-md-0 "><div class="vr d-none d-lg-flex h-100 mx-lg-2 text-white"></div>
+    <hr class="d-lg-none my-2 text-white-50"></li>
+
+                        <svg xmlns="http://www.w3.org/2000/svg" style="display: none;"><symbol id="check2" viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"></path></symbol>
+  <symbol id="circle-half" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path></symbol>
+  <symbol id="moon-stars-fill" viewBox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"></path>
+    <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path></symbol>
+  <symbol id="sun-fill" viewBox="0 0 16 16"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path></symbol></svg>
+
+<li class="nav-item dropdown bd-mode-toggle theme-selector me-4 me-md-0" style="padding-top: 0.05rem !important;"><a href="#" class="nav-link btn-bd-primary py-2 dropdown-toggle d-flex align-items-center opacity-50" id="bd-theme" aria-expanded="false" data-bs-toggle="dropdown" aria-label="Toggle theme (auto)"><svg class="bi my-special theme-icon-active" width="1em" height="1em"><use href="#circle-half"></use></svg>
+    <span class="d-lg-none ms-2" id="bd-theme-text">Toggle theme</span></a>
+  <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text"><li><button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false"><svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#sun-fill"></use></svg>
+        Light
+        <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg></button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false"><svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#moon-stars-fill"></use></svg>
+        Dark
+        <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg></button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true"><svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#circle-half"></use></svg>
+        Auto
+        <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg></button></li></ul></li></ul></li></ul></div></nav></header>
+
+    <main class="container flex-grow px-md-0" b-1vlcskuc8v><article class="content" b-1vlcskuc8v><div class="main order-1 pb-5 container" itemscope itemtype="https://schema.org/BlogPosting" itemid="https://www.sundstrom.dev/articles/my-thoughts-on-ai" b-vvt2r16sun><link itemprop="url" href="https://www.sundstrom.dev/articles/my-thoughts-on-ai" b-vvt2r16sun /><link itemprop="mainEntityOfPage" href="https://www.sundstrom.dev/articles/my-thoughts-on-ai" b-vvt2r16sun /><meta itemprop="description" content="Utifr&#xE5;n mina erfarenheter av programvaruutveckling och mitt eget utforskande av AI reflekterar jag kring vad tekniken skulle kunna bidra med i etablerade utvecklingsteam och befintliga programvarusystem. Jag utforskar m&#xF6;jligheterna till f&#xF6;r&#xE4;ndrade arbetss&#xE4;tt, &#xF6;kad verksamhetsf&#xF6;rst&#xE5;else och tydligare ansvarsomr&#xE5;den, samt de tekniska, organisatoriska och m&#xE4;nskliga utmaningar som en s&#xE5;dan omst&#xE4;llning kan inneb&#xE4;ra.&#xA;" b-vvt2r16sun /><div class="intro" b-vvt2r16sun><header b-76by154q0w><div b-76by154q0w><h1 class="post-title mb-2" itemprop="headline" b-76by154q0w>N&#xE4;r AI m&#xF6;ter etablerade utvecklingsorganisationer</h1><h3 class="post-subtitle mb-3" itemprop="alternativeHeadline" b-76by154q0w>Mot en mer verksamhetscentrerad programvaruutveckling</h3><div class="d-flex justify-content-between" b-76by154q0w><span b-76by154q0w><small class="mb-2 text-muted" b-76by154q0w><span itemprop="author" itemscope itemtype="https://schema.org/Person" b-76by154q0w><span itemprop="name" b-76by154q0w>Marina Sundstr&#xF6;m</span></span> • <time itemprop="datePublished" datetime="2026-12-07" b-76by154q0w>7 Dec 2026</time> • 
+                        16 minutes read
+
+</small><small class="text-muted" b-76by154q0w> • </small><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/Software%20development" b-76by154q0w><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Software%20development" rel="tag" itemprop="url" b-76by154q0w><span itemprop="name" b-76by154q0w>Software development</span></a></span><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/AI" b-76by154q0w><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/AI" rel="tag" itemprop="url" b-76by154q0w><span itemprop="name" b-76by154q0w>AI</span></a></span><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/AI%20assisted%20development" b-76by154q0w><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/AI%20assisted%20development" rel="tag" itemprop="url" b-76by154q0w><span itemprop="name" b-76by154q0w>AI assisted development</span></a></span><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/Agile" b-76by154q0w><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Agile" rel="tag" itemprop="url" b-76by154q0w><span itemprop="name" b-76by154q0w>Agile</span></a></span><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/Organization" b-76by154q0w><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Organization" rel="tag" itemprop="url" b-76by154q0w><span itemprop="name" b-76by154q0w>Organization</span></a></span><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/p%C3%A5%20svenska" b-76by154q0w><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/p%C3%A5%20svenska" rel="tag" itemprop="url" b-76by154q0w><span itemprop="name" b-76by154q0w>p&#xE5; svenska</span></a></span></span><div b-76by154q0w><h4 class="badge bg-secondary comment-badge m-0"><span class="disqus-comment-count" data-disqus-url="http://127.0.0.1:5050/articles/my-thoughts-on-ai">#</span></h4></div></div></div></header></div>
+
+            <div class="toc mt-4 mb-4 my-md-0 ps-xl-3 mb-lg-5 text-muted" b-vvt2r16sun><strong id="TableOfContentsTitle" class="h6 my-2 ms-3" b-91g1tr0sf9>
+    On this page
+</strong>
+
+<hr class="my-2 ms-3" b-91g1tr0sf9>
+
+<nav id="TableOfContents" aria-labelledby="TableOfContentsTitle" itemscope itemtype="https://schema.org/SiteNavigationElement" b-91g1tr0sf9></nav>
+
+<hr class="my-2 ms-3 on-sm" b-91g1tr0sf9></div>
+
+            <div class="page-content" b-vvt2r16sun><div class="prose" itemprop="articleBody" b-vvt2r16sun><section id="introduktion">
+<h2>Introduktion</h2>
+<p>Den här artikeln är resultatet av en tids reflektion kring mina erfarenheter inom programvaruutvecklingsbranschen och de insikter jag har fått genom att utforska och använda AI i mina egna projekt.</p>
+<p>I takt med att AI har förändrat mitt eget sätt att utveckla programvara har jag också börjat reflektera över mina tidigare yrkeserfarenheter i ett nytt ljus. Det har väckt tankar kring hur vi bedriver och organiserar utvecklingsarbetet, hur utvecklarrollen skulle kunna förändras och vilka möjligheter och utmaningar vi står inför som bransch.</p>
+<p>Jag har ännu inte haft möjlighet att utforska dessa nya arbetssätt i en etablerad utvecklingsorganisation. Artikeln är därför ett försök att utifrån mina samlade erfarenheter resonera kring hur AI skulle kunna påverka programvaruutvecklingen framöver, men också kring vilken utveckling jag själv skulle vilja se.</p>
+</section>
+<section id="jag-som-utvecklare">
+<h2>Jag som utvecklare</h2>
+<p>Som utvecklare har jag alltid uppskattat att arbeta nära verksamheten, tillsammans med kollegor och produktspecialister mot gemensamma mål. Det som motiverar mig är inte enbart programmeringen i sig, utan att förstå helheten och vad vi tillsammans försöker åstadkomma.</p>
+<p>Jag har med tiden också blivit något av en generalist i mitt sätt att närma mig programvaruutveckling. Det har sin grund både i den breda roll som systemutvecklare som formade mig tidigt i karriären och i mitt långvariga intresse för att på egen hand utforska och utveckla programvara, för att lära mig nya saker och av ren nyfikenhet. I takt med att jag har breddat min tekniska kompetens har jag också blivit tryggare i min förmåga att självständigt utforska problem, utforma lösningar och omsätta idéer i praktiken.</p>
+<p>Mitt intresse för programvaruutveckling sträcker sig också bortom själva utvecklandet av programvara. Jag har länge intresserat mig för hur vi bedriver och organiserar utvecklingsarbetet, hur våra verktyg formar våra arbetssätt och hur den tekniska utvecklingen öppnar för nya sätt att arbeta.</p>
+<p>De senaste åren har jag dock ofta befunnit mig i vad jag skulle beskriva som kodcentrerade utvecklingsteam. Man får en user story som ska omsättas i kod, men verksamhetsfokuset och de konkreta, gemensamma målen har ofta hamnat i skymundan.</p>
+<p>Samtidigt har förståelsen för verksamheten i stor utsträckning förväntats växa fram genom informella relationer. I tider av organisatorisk osäkerhet och förändring har förutsättningarna för att etablera dessa relationer inte alltid funnits.</p>
+<p>Genom mitt eget utforskande av AI har jag börjat fundera över hur tekniken skulle kunna skapa förutsättningar för en mer verksamhetscentrerad programvaruutveckling. Ett arbetssätt som ligger nära det jag själv uppskattar och som jag tror att även andra utvecklare skulle kunna finna meningsfullt.</p>
+</section>
+<section id="vad-ar-ai">
+<h2>Vad är AI?</h2>
+<p>AI, eller artificiell intelligens, är vetenskapligt sett ett brett begrepp. När många tänker på AI går tankarna kanske till science fiction och föreställningar om maskiner med eget medvetande och förmåga att fatta självständiga beslut. Mardrömsscenariot med Skynet i Terminator är ett sådant exempel. Dessa föreställningar förknippas ofta med det som kallas <em>Artificial General Intelligence</em> (AGI), även om generell intelligens inte nödvändigtvis förutsätter medvetande.</p>
+<p>Inom teknikbranschen används AI också som ett brett marknadsföringsbegrepp för tekniker som innefattar algoritmer som löser problem på ett, ur användarens perspektiv, smart eller intelligent sätt.</p>
+<p>När vi idag i vardagen pratar om AI syftar vi ofta på <em>generativ AI</em>, och i synnerhet stora språkmodeller (<em>Large Language Models</em>, LLM). Dessa modeller kan ta emot instruktioner i naturligt språk och generera svar som människor kan tolka och använda. Vi kan exempelvis be AI att skriva en berättelse, sammanställa information från olika källor eller generera programkod. Andra generativa modeller kan skapa bilder, ljud och video utifrån våra instruktioner.</p>
+<p>Genom sin förmåga att bearbeta och tolka språk kan AI nyttjas inom en rad olika tillämpningar som marknaden just nu håller på att utforska. AI kan möjliggöra nya former av mänsklig interaktion i användargränssnitt, användas för att bearbeta information i bakomliggande system och hjälpa oss att utveckla och felsöka programvarulösningar.</p>
+<p>Genom att kombinera språkmodeller med olika verktyg kan vi dessutom ge AI möjlighet att inhämta information, interagera med system och utföra uppgifter.</p>
+</section>
+<section id="satt-att-anvanda-ai-inom-programvaruutveckling">
+<h2>Sätt att använda AI inom programvaruutveckling</h2>
+<p>När det kommer till programvaruutveckling finns det olika sätt att använda AI, beroende på hur vi interagerar med tekniken och i vilken utsträckning vi delegerar arbetet till den.</p>
+<p>Jag vill här göra en distinktion mellan två övergripande arbetssätt: AI-assisterad utveckling och agentdriven utveckling.</p>
+<section id="ai-assisterad-utveckling">
+<h3>AI-assisterad utveckling</h3>
+<p>Vid AI-assisterad utveckling använder utvecklaren AI som ett stöd i sitt arbete. Det kan handla om att inhämta kunskap, resonera kring problem, utforska alternativa lösningar, generera kod eller få hjälp med felsökning.</p>
+<p>Utvecklaren driver själv det praktiska arbetet och avgör hur det som AI genererar ska användas. Interaktionen kan exempelvis ske genom en konversation med en språkmodell eller genom AI-funktionalitet som är integrerad i utvecklingsmiljön.</p>
+</section>
+<section id="agentdriven-utveckling">
+<h3>Agentdriven utveckling</h3>
+<p>Vid agentdriven utveckling delegerar utvecklaren i större utsträckning själva utförandet till AI-agenter.</p>
+<p>En agent kan ges tillgång till en kodbas och olika verktyg för att självständigt inhämta information, analysera befintlig kod, modifiera filer, bygga programvara och utföra tester. Den kan arbeta iterativt med en uppgift och anpassa sitt arbete utifrån de resultat den får tillbaka.</p>
+<p>Utvecklarens arbete handlar då i större utsträckning om att formulera problem, tillhandahålla kontext, vägleda arbetet och verifiera resultatet.</p>
+<p>Det finns ingen skarp gräns mellan dessa arbetssätt. Agentdriven utveckling kan i en bredare bemärkelse också betraktas som AI-assisterad utveckling. I praktiken kan vi växla mellan olika sätt att använda AI beroende på uppgiftens karaktär och vilken grad av kontroll vi vill ha över utförandet.</p>
+</section>
+</section>
+<section id="arbetsfloden-med-ai">
+<h2>Arbetsflöden med AI</h2>
+<p>Det arbetsflöde som de flesta förmodligen förknippar med AI är att man skriver en fråga eller instruktion i en <strong>chatt</strong> och får ett svar tillbaka. Genom en konversation kan man successivt förtydliga sina tankar, ställa följdfrågor och bearbeta det som AI genererar.</p>
+<p>När man <strong>arbetar med agenter</strong> sker interaktionen på ett liknande sätt, men istället för att enbart generera ett svar kan agenten också utföra arbete. Den rapporterar löpande vad den gör och man kan ge återkoppling, förtydliga instruktioner och styra processen medan arbetet pågår.</p>
+<p>Man kan likna det vid en form av parprogrammering där man som utvecklare styr arbetets riktning, medan agenten i större utsträckning står för det praktiska utförandet.</p>
+<p>En agent kan arbeta lokalt på din dator, med tillgång till kodbasen, utvecklingsmiljön och de verktyg som finns installerade där. Den kan också arbeta i en isolerad miljö i molnet, där den har tillgång till en egen uppsättning verktyg och resurser. Beroende på vilka verktyg och behörigheter agenten har kan den exempelvis modifiera filer, exekvera kommandon, bygga programvara och utföra tester.</p>
+<p>AI behöver inte nödvändigtvis få detaljerade instruktioner om hur varje enskilt moment ska utföras. När något inte uttryckligen har specificerats kan AI göra egna antaganden utifrån den kontext som finns tillgänglig. Det innebär också att man som utvecklare behöver vara uppmärksam på vilka antaganden som görs och vilka beslut som delegeras till agenten.</p>
+<p>Genom att formulera mål, snarare än detaljerade instruktioner, kan man låta agenten arbeta mer självständigt. Med tillgång till relevanta verktyg och återkoppling, exempelvis från kompilatorer och automatiserade tester, kan agenten iterativt arbeta mot ett önskat resultat.</p>
+<p>Graden av självständighet kan därmed anpassas efter uppgiftens karaktär och hur mycket kontroll man som utvecklare vill ha över processen.</p>
+</section>
+<section id="vad-kan-ai-hjalpa-till-med">
+<h2>Vad kan AI hjälpa till med?</h2>
+<p>Genom mitt eget utforskande av AI har jag successivt upptäckt hur tekniken kan användas i olika delar av utvecklingsprocessen. Det handlar inte enbart om att generera kod, utan om allt från kunskapsinhämtning och problemförståelse till implementation, kvalitetssäkring och vidareutveckling av befintliga lösningar.</p>
+<p>I min tidigare artikel <a href="/articles/min-resa-med-ai">Min resa med AI</a> beskriver jag hur mitt sätt att använda AI har utvecklats genom arbetet med mina egna projekt.</p>
+<section id="kunskapsinhamtning-och-larande">
+<h3>Kunskapsinhämtning och lärande</h3>
+<p>AI kan fungera som ett stöd när man behöver sätta sig in i ett nytt tekniskt område, en ny teknik eller ett befintligt programvarusystem.</p>
+<p>Genom dialog med AI kan man successivt bygga upp sin förståelse, ställa följdfrågor och relatera ny kunskap till sådant man redan känner till. Man kan också använda AI för att analysera befintlig kod och dokumentation, identifiera samband och förstå hur olika delar av ett system samverkar.</p>
+<p>Detta är något jag själv har haft stor nytta av när jag har utforskat tekniska områden som jag tidigare haft begränsad erfarenhet av, exempelvis kompilatorteknik och utveckling av exekveringsmiljöer.</p>
+<p>Det förutsätter dock ett aktivt förhållningssätt till kunskapsinhämtningen. Att AI kan ge oss ett svar innebär inte nödvändigtvis att vi har tillägnat oss kunskapen eller att svaret är korrekt.</p>
+</section>
+<section id="problemforstaelse-och-utforskande-av-losningar">
+<h3>Problemförståelse och utforskande av lösningar</h3>
+<p>AI kan fungera som ett bollplank när man försöker förstå ett problem och resonera kring hur det skulle kunna lösas.</p>
+<p>Man kan diskutera olika designalternativ, identifiera potentiella problem och resonera kring vilka konsekvenser olika tekniska beslut kan få. Med hjälp av agenter kan man dessutom omsätta idéer i prototyper och praktiskt utvärdera olika lösningar.</p>
+<p>När det praktiska arbetet med att ta fram en implementation blir mindre tidskrävande förändras också förutsättningarna för ett utforskande arbetssätt. Man kan i större utsträckning prova sig fram, utvärdera resultatet och ompröva tidigare beslut.</p>
+<p>Detta har varit en central del av mitt eget arbetssätt, inte minst i utvecklingen av programmeringsspråket Raven.</p>
+</section>
+<section id="implementation-och-vidareutveckling">
+<h3>Implementation och vidareutveckling</h3>
+<p>Med hjälp av AI-agenter kan man delegera stora delar av det praktiska implementationsarbetet.</p>
+<p>Det kan handla om allt från mindre, avgränsade förändringar till implementation av funktionalitet som berör flera delar av ett programvarusystem.</p>
+<p>AI kan också hjälpa utvecklaren att arbeta inom tekniska områden där den egna erfarenheten är mer begränsad. Det innebär inte att behovet av teknisk kunskap försvinner, men det kan sänka tröskeln för att arbeta över traditionella tekniska gränser.</p>
+<p>I mina egna projekt har detta gett mig möjlighet att utveckla relativt omfattande programvarusystem på egen hand och lägga mer fokus på lösningarnas funktionalitet, utformning och helhet.</p>
+</section>
+<section id="felsokning-testning-och-kvalitetssakring">
+<h3>Felsökning, testning och kvalitetssäkring</h3>
+<p>AI kan användas för att identifiera potentiella buggar, analysera felmeddelanden och undersöka orsakerna till problem i befintliga lösningar.</p>
+<p>En agent kan också ges i uppgift att skriva och utföra tester, analysera resultaten och iterativt åtgärda de problem som identifieras.</p>
+<p>Genom att formulera tydliga mål och ge agenten tillgång till verktyg som kan verifiera resultatet kan delar av detta arbete utföras relativt självständigt.</p>
+<p>Jag har själv använt detta arbetssätt för att successivt stabilisera mina lösningar, förbättra testtäckningen och identifiera problem som annars hade kunnat vara tidskrävande att undersöka manuellt.</p>
+</section>
+<section id="underhall-och-kontinuerliga-forbattringar">
+<h3>Underhåll och kontinuerliga förbättringar</h3>
+<p>I ett befintligt programvarusystem finns det ofta behov av förbättringar som inte är direkt kopplade till utvecklingen av ny funktionalitet.</p>
+<p>Det kan exempelvis handla om att refaktorera kod, åtgärda teknisk skuld, uppdatera beroenden, förbättra prestanda eller underhålla dokumentation.</p>
+<p>Detta är arbete som i många organisationer behöver konkurrera om tid och resurser med utvecklingen av ny funktionalitet.</p>
+<p>Med hjälp av AI skulle delar av detta arbete kunna bedrivas mer kontinuerligt, förutsatt att förändringarna kan verifieras och att det finns ett tydligt ansvar för lösningens långsiktiga kvalitet.</p>
+</section>
+</section>
+<section id="hur-ai-skulle-kunna-forandra-utvecklingsprocessen">
+<h2>Hur AI skulle kunna förändra utvecklingsprocessen</h2>
+<p>Om vi utgår från att AI kan bidra till en betydande produktivitetsökning inom programvaruutveckling blir nästa fråga hur vi som organisationer kan ta vara på den.</p>
+<p>De arbetssätt och organisatoriska strukturer vi har idag har till stor del vuxit fram under andra tekniska förutsättningar. Hur vi planerar, bryter ned och fördelar arbetet har bland annat formats av den tid och arbetsinsats som krävs för att utveckla programvara.</p>
+<p>När AI förändrar dessa förutsättningar tror jag att vi också behöver fundera över hur vi organiserar utvecklingsarbetet.</p>
+<p>I mitt eget arbete med AI har jag kunnat arbeta i allt kortare cykler mellan problemformulering, utforskande, implementation och utvärdering. Utvecklingsprocessen formas i stor utsträckning av den kunskap jag tillägnar mig och de insikter som uppstår under arbetets gång.</p>
+<p>Det har fått mig att fundera över hur ett motsvarande arbetssätt skulle kunna fungera i ett utvecklingsteam.</p>
+<p>Istället för att i förväg bryta ned utvecklingsarbetet i enskilda implementationsuppgifter skulle man i större utsträckning kunna utgå från gemensamma mål och tydliga ansvarsområden. Utvecklarna skulle sedan, med hjälp av AI och i samarbete med varandra, kunna utforska hur dessa mål bäst kan uppnås.</p>
+<p>Det skulle kunna innebära en förskjutning från att organisera själva utförandet av arbetet till att skapa förutsättningar för utvecklarna att bedriva det.</p>
+<p>En sådan förändring skulle också kunna ge utvecklarna större utrymme att fokusera på verksamheten och programvarans helhet, snarare än på produktionen av kod som sådan.</p>
+</section>
+<section id="ar-teknisk-kompetens-fortfarande-relevant">
+<h2>Är teknisk kompetens fortfarande relevant?</h2>
+<p>En fråga som ofta uppstår i diskussionen kring AI är huruvida teknisk kompetens fortfarande är relevant. Idag kan människor med begränsade eller inga tidigare kunskaper inom programmering utveckla fungerande programvara med hjälp av AI.</p>
+<p>Det är i sig en fantastisk möjlighet. Men att generera en till synes fungerande programvara är inte detsamma som att utveckla en mogen och långsiktigt förvaltningsbar lösning. En etablerad programvara representerar ofta många års ackumulerad kunskap, användaråterkoppling och tekniska avvägningar. AI förändrar inte behovet av långsiktigt mänskligt engagemang och ägarskap.</p>
+<p>Om man har en seriös ambition med det man bygger tror jag att man också behöver investera sig själv i det. Man behöver bygga upp en förståelse för lösningen, dess egenskaper och de beslut som ligger till grund för dess utformning. Det är inte något man helt och hållet kan delegera till AI.</p>
+<p>Man behöver förstå den domän man arbetar inom, men också ha en förståelse för programvaruarkitektur, designprinciper och den teknik som används.</p>
+<p>Det innebär inte nödvändigtvis att man behöver behärska varje programmeringsspråk eller varje teknisk detalj i implementationen. Med hjälp av AI kan man arbeta med tekniker och programmeringsspråk som man själv har begränsad praktisk erfarenhet av, samtidigt som man utifrån sin bredare tekniska kompetens kan resonera kring lösningens utformning och egenskaper.</p>
+<p>Jag tror därför inte att teknisk kompetens blir mindre relevant, men att dess betydelse och karaktär kan förändras. Förmågan att förstå system, tillägna sig ny kunskap, göra tekniska avvägningar och bedöma det som AI producerar kan komma att spela en allt större roll.</p>
+<p>AI kan också vara ett verktyg för att successivt förvärva den kompetens man saknar. Det förutsätter dock att man själv har ett intresse av att förstå det man utvecklar, snarare än att enbart förlita sig på att AI kan producera ett fungerande resultat.</p>
+</section>
+<section id="vem-organiserar-utvecklingsarbetet">
+<h2>Vem organiserar utvecklingsarbetet?</h2>
+<p>En farhåga jag har är att organisationer som introducerar AI inom programvaruutveckling kommer att uppleva ett ökat behov av att styra och strukturera utvecklingsarbetet. När det blir möjligt att åstadkomma betydligt mer på kortare tid uppstår också frågor kring vad verksamheten faktiskt behöver och hur den ökade utvecklingskapaciteten bäst kan utnyttjas.</p>
+<p>I flera av de utvecklingsmiljöer jag har arbetat i har projektledaren, ibland även i rollen som scrum master, i praktiken haft ett ansvar för att se till att utvecklarna har arbetsuppgifter och att deras tid används på ett så effektivt sätt som möjligt.</p>
+<p>Jag tror att detta delvis är en naturlig konsekvens av hur utvecklarrollen har formats. Om utvecklarna inte är särskilt integrerade i verksamheten och huvudsakligen arbetar utifrån tilldelade uppgifter är det inte självklart att de själva har förutsättningar att identifiera vad som behöver göras härnäst.</p>
+<p>En centraliserad backlog, där prioriteringen i praktiken huvudsakligen hanteras av projektledaren, kan också bidra till att förstärka detta beroende. Även om teamet formellt har möjlighet att påverka prioriteringen innebär det inte nödvändigtvis att utvecklarna aktivt deltar i den.</p>
+<p>När man däremot har en god förståelse för verksamheten, dess behov och de gemensamma målen blir det lättare att orientera sig i utvecklingsarbetet och identifiera var man själv kan bidra bäst.</p>
+<section id="forutsattningarna-for-sjalvstandighet">
+<h3>Förutsättningarna för självständighet</h3>
+<p>Redan idag efterfrågar många arbetsgivare utvecklare som är självständiga och självgående. Det finns en förväntan på att man som utvecklare ska kunna orientera sig i organisationen, förstå sin roll och identifiera var man bäst kan bidra, även när de organisatoriska strukturerna inte är helt tydliga.</p>
+<p>Min erfarenhet är att detta i stor utsträckning förutsätter en fungerande informell organisation. Genom relationer med kollegor och andra personer inom verksamheten förvärvar man successivt den kunskap och förståelse som krävs för att kunna agera självständigt.</p>
+<p>De senaste årens uppsägningar, omorganisationer och organisatoriska osäkerhet har dock förändrat dessa förutsättningar. I avsaknad av en stabil formell organisation har de informella strukturerna inte alltid kunnat fylla sin funktion när det gäller att introducera och integrera nya medarbetare.</p>
+<p>Det har därmed kunnat uppstå en situation där utvecklare förväntas vara självgående utan att ha fått möjlighet att förvärva den verksamhetskunskap och förståelse för det organisatoriska sammanhang som självständigheten förutsätter.</p>
+<p>Jag tror att detta är viktigt att ha i åtanke när vi diskuterar hur utvecklare skulle kunna ta ett större ansvar för organiseringen av sitt arbete med hjälp av AI. Det räcker inte att ge människor nya verktyg och ett större mandat om de samtidigt saknar det sammanhang inom vilket de förväntas agera.</p>
+</section>
+<section id="forandrade-forutsattningar-for-planering-och-prioritering">
+<h3>Förändrade förutsättningar för planering och prioritering</h3>
+<p>En annan aspekt av att arbeta med AI är att utvecklingskapaciteten inte nödvändigtvis är konstant. I mitt eget arbete har exempelvis användningskvoter påverkat hur mycket jag har kunnat använda AI-agenter under en given tidsperiod.</p>
+<p>Det innebär att man behöver vara selektiv i hur man använder de resurser som finns tillgängliga och kunna anpassa sitt arbete efter rådande förutsättningar. När tillgången till agenter är begränsad kan man istället ägna tid åt exempelvis kunskapsinhämtning, verksamhetsdialog, granskning eller manuell utveckling.</p>
+<p>Om ansvaret för att optimera utvecklarnas tid huvudsakligen ligger hos projektledaren tror jag att detta skulle kunna göra dennes uppgift ännu mer komplex.</p>
+<p>Samtidigt uppstår kontinuerligt nya insikter och möjligheter när utvecklare arbetar med AI. Det kan handla om förbättringar av befintlig funktionalitet, tekniska problem som behöver åtgärdas eller alternativa sätt att tillgodose verksamhetens behov.</p>
+<p>Jag tror därför att det finns anledning att ompröva hur vi organiserar och prioriterar utvecklingsarbetet.</p>
+</section>
+<section id="mot-en-okad-sjalvorganisering">
+<h3>Mot en ökad självorganisering</h3>
+<p>Genom en djupare integration med verksamheten, tydliga gemensamma mål, definierade ansvarsområden och mandat tror jag att utvecklarna i större utsträckning själva skulle kunna identifiera, prioritera och koordinera sitt arbete.</p>
+<p>Det förutsätter dock att utvecklarna ges möjlighet att förvärva den verksamhetskunskap som krävs. Som jag tidigare varit inne på har de senaste årens organisatoriska osäkerhet och förändringar inte alltid gett förutsättningar för detta, särskilt i organisationer där kunskapsöverföringen i stor utsträckning bygger på informella relationer.</p>
+<p>Projektledningens fokus skulle i större utsträckning kunna ligga på att skapa förutsättningar för samarbete, koordinera arbetet med verksamheten och undanröja organisatoriska hinder, snarare än att kontinuerligt strukturera och fördela utvecklarnas arbetsuppgifter.</p>
+<p>Det handlar inte om att frikoppla utvecklarna från verksamhetens mål och prioriteringar, utan om att i mindre utsträckning göra utvecklingsarbetet beroende av verksamhetens och projektledningens förmåga att kontinuerligt definiera nya arbetsuppgifter.</p>
+<p>Det är också här jag ser en möjlighet för AI att bidra till en ökad agilitet i utvecklingsteamen. Inte genom att effektivisera efterlevnaden av en befintlig process, utan genom att ge utvecklarna bättre förutsättningar att själva anpassa arbetet efter rådande förutsättningar och de insikter som uppstår under utvecklingens gång.</p>
+</section>
+</section>
+<section id="skapa-gemensam-forstaelse-bortom-koden">
+<h2>Skapa gemensam förståelse bortom koden</h2>
+<p>Om vi ska kunna ta tillvara de möjligheter som AI erbjuder tror jag att vi också behöver ompröva vår syn på vad som utgör produktivt utvecklingsarbete.</p>
+<p>Vi behöver acceptera att en betydande del av utvecklarens arbetstid inte nödvändigtvis går åt till att skriva eller generera kod. Istället skulle mer tid kunna ägnas åt att tillsammans med kollegor och produktspecialister skapa en gemensam förståelse för verksamheten, produkten och de mål och syften som driver utvecklingsarbetet.</p>
+<p>Det kan handla om att diskutera verksamhetens behov, resonera kring systemdesign och tillsammans utforska alternativa lösningar.</p>
+<p>Resultatet av detta arbete behöver inte alltid vara kod. Det kan lika gärna vara en domänmodell, ett diagram, en skiss av ett användargränssnitt, en beskrivning av ett arbetsflöde eller någon annan form av prototyp som hjälper oss att konkretisera våra tankar och skapa en gemensam förståelse för vad vi vill åstadkomma.</p>
+<p>Med hjälp av AI kan vi sedan relativt snabbt omsätta dessa idéer i fungerande implementationer när det finns anledning att göra det. Vi kan utvärdera resultatet tillsammans och låta de insikter vi får forma det fortsatta arbetet.</p>
+<p>När AI gör det möjligt för enskilda utvecklare att arbeta snabbare tror jag att det blir allt viktigare att investera tid i den gemensamma förståelsen. Annars riskerar den individuella produktiviteten att öka snabbare än teamets förmåga att samordna sitt arbete.</p>
+<p>Jag ser här en möjlighet att göra programvaruutvecklingen till en mer gemensam och utforskande process, där utvecklarna tillsammans med verksamheten formar lösningen, snarare än att var och en sitter isolerad och implementerar tilldelade arbetsuppgifter.</p>
+<p>Det förutsätter dock att organisationen också värdesätter detta arbete och inte enbart betraktar mängden producerad kod eller antalet slutförda arbetsuppgifter som ett mått på produktivitet.</p>
+</section>
+<section id="ett-utvecklardrivet-inforande-av-ai">
+<h2>Ett utvecklardrivet införande av AI</h2>
+<p>Jag tror att införandet av AI i utvecklingsarbetet i stor utsträckning behöver drivas av utvecklarna själva.</p>
+<p>Snarare än att organisationen på förhand definierar hur AI ska användas skulle utvecklarna kunna ges förutsättningar att utforska tekniken, utvärdera olika arbetssätt och tillsammans identifiera hur den kan bidra till deras gemensamma arbete.</p>
+<p>Alla utvecklare behöver inte använda AI på samma sätt eller i samma utsträckning. Vi har olika kompetenser, erfarenheter, drivkrafter och förhållningssätt till programvaruutveckling. Det som fungerar väl för en person behöver inte nödvändigtvis fungera lika väl för en annan.</p>
+<p>Genom att dela erfarenheter och diskutera vad som fungerar skulle teamet successivt kunna utveckla gemensamma arbetssätt. Organisationens roll blir då att skapa förutsättningar för detta utforskande och etablera de ramar som behövs för att säkerställa kvalitet, säkerhet och ansvar.</p>
+<p>Det ligger nära det jag tidigare resonerat kring när det gäller organiseringen av utvecklingsarbetet. Om vi vill skapa mer självorganiserande och agila utvecklingsteam behöver vi också ge dem inflytande över hur de använder sina verktyg och utvecklar sina arbetsprocesser.</p>
+<p>Jag tror därför att även införandet av AI behöver vara en iterativ och utforskande process, där arbetssättet växer fram genom praktiska erfarenheter snarare än genom en på förhand definierad metodik.</p>
+</section>
+<section id="fran-teknisk-specialisering-till-verksamhetsorientering">
+<h2>Från teknisk specialisering till verksamhetsorientering</h2>
+<p>Programvaruutvecklingsbranschen är idag i stor utsträckning organiserad kring teknisk specialisering. Utvecklare kategoriseras utifrån programmeringsspråk, ramverk och tekniska plattformar. Detta är särskilt påtagligt inom konsultbranschen, där kompetens behöver matchas mot specifika behov.</p>
+<p>Min upplevelse är att arbetsgivare under de senaste åren har blivit mer specifika i sina kompetenskrav. I en stabil organisation med goda förutsättningar för att integrera nya medarbetare tror jag att det finns större utrymme för generalister att successivt forma sin roll utifrån verksamhetens behov.</p>
+<p>Vi har tidigare sett hur tekniska abstraktioner har förändrat vårt sätt att utveckla programvara. Verktyg som React och Angular har exempelvis gjort det möjligt att lägga mindre fokus på de bakomliggande mekanismerna för interaktivitet och istället fokusera på användargränssnittets beteende.</p>
+<p>Jag ser en liknande, men betydligt mer omfattande, möjlighet med AI. Min upplevelse är att utvecklare ofta tenderar att betrakta verksamheten genom koden, delvis som en konsekvens av den kognitiva belastning som implementationsarbetet innebär. Genom att delegera delar av detta arbete till AI kan vi i större utsträckning resonera kring problemen på en högre abstraktionsnivå och ägna mer uppmärksamhet åt att förstå dem.</p>
+<p>Samtidigt sänker AI trösklarna mellan olika tekniska kompetensområden. Genom att följa och granska det arbete som AI utför kan man successivt tillägna sig ny kunskap och utveckla en bredare teknisk kompetens.</p>
+<p>Det innebär inte att behovet av tekniska specialister försvinner. Däremot skulle specialiseringen i större utsträckning kunna handla om kunskap och ansvar, snarare än om vem som praktiskt kan utföra en viss typ av implementation.</p>
+<p>Jag tror att detta också skulle kunna göra programvaruutvecklingen till ett mer socialt arbete, där en större del av utvecklarens uppmärksamhet riktas mot verksamheten och dialogen med de människor vars behov programvaran ska tillgodose.</p>
+</section>
+<section id="yrkesidentitet-och-olika-drivkrafter">
+<h2>Yrkesidentitet och olika drivkrafter</h2>
+<p>Vi behöver också ta hänsyn till att utvecklare har olika drivkrafter och förhållningssätt till sitt yrke.</p>
+<p>För många är själva programmeringen en central del av yrkesidentiteten. Det är i det praktiska hantverket som man finner glädje, mening och yrkesstolthet. Alla delar inte nödvändigtvis min ambition att förflytta fokus från programmeringen till verksamheten och lösningen som helhet.</p>
+<p>Min upplevelse av svenska arbetsmiljöer är också att människors känsla av tillhörighet ofta är nära förknippad med den funktion de fyller i organisationen. När AI förändrar denna funktion kan det därför också påverka människors känsla av betydelse, tillhörighet och värdighet.</p>
+<p>Vi behöver ha förståelse för att det kan finnas ett motstånd mot en sådan förändring. Det som för vissa upplevs som en möjlighet kan för andra upplevas som en förlust.</p>
+<p>Samtidigt innebär inte all användning av AI att man överlåter implementationen till agenter. Som jag tidigare beskrivit finns det olika sätt att använda tekniken och olika grader av delegering.</p>
+<p>Jag tror därför att det är viktigt att utvecklarna själva får möjlighet att utforska tekniken och hitta meningsfulla sätt att använda den, både individuellt och tillsammans med sina kollegor.</p>
+</section>
+<section id="en-parallell-till-inforandet-av-agila-arbetssatt">
+<h2>En parallell till införandet av agila arbetssätt</h2>
+<p>Jag ser vissa paralleller mellan införandet av AI och införandet av agila arbetssätt inom programvaruutveckling.</p>
+<p>För mig är agilitet inte i första hand en fråga om att följa en viss metodik eller ett visst ramverk. Jag ser det snarare som en kvalitativ egenskap hos ett team och dess sätt att arbeta – dess förmåga att anpassa sig till förändrade förutsättningar, ny kunskap och de insikter som uppstår under utvecklingsarbetets gång.</p>
+<p>Min erfarenhet är att organisationer kan anamma agila metoder och begrepp utan att för den skull förändra de underliggande strukturer som styr hur arbetet organiseras och hur beslut fattas.</p>
+<p>Jag tror att vi riskerar att möta en liknande utmaning vid införandet av AI. Vi kan introducera tekniken och effektivisera det befintliga arbetssättet utan att egentligen ta tillvara möjligheten att förändra det.</p>
+<p>Samtidigt ser jag en möjlighet för AI att skapa bättre förutsättningar för just den anpassningsförmåga som agil programvaruutveckling eftersträvar. När det blir enklare att utforska lösningar, utvärdera resultat och ompröva tidigare beslut skulle utvecklingsarbetet i större utsträckning kunna formas av den kunskap som uppstår under arbetets gång.</p>
+<p>Det förutsätter dock att utvecklingsteamen också har ett organisatoriskt handlingsutrymme att göra det.</p>
+</section>
+<section id="avslutande-reflektioner">
+<h2>Avslutande reflektioner</h2>
+<p>Genom mitt eget utforskande av AI har jag fått möjlighet att utveckla ett arbetssätt som ligger nära det sätt jag länge har velat arbeta på som utvecklare.</p>
+<p>För mig ligger den stora potentialen med AI inte enbart i att vi kan utveckla programvara snabbare, utan i att vi kan förändra vad vi ägnar vår tid och uppmärksamhet åt. Vi skulle kunna komma närmare verksamheten, fördjupa vår kunskap och tillsammans utforska och utveckla lösningar utifrån gemensamma mål.</p>
+<p>Min förhoppning är att AI ska bidra till en mer verksamhetscentrerad programvaruutveckling, där teknisk kompetens, mänskligt samarbete och förståelse för helheten får en allt större betydelse.</p>
+<p>Det är dock inte ett självklart utfall. AI kan lika gärna komma att förstärka befintliga arbetssätt och organisatoriska strukturer som att skapa förutsättningar för nya.</p>
+<p>Jag tror därför att vi behöver närma oss införandet av AI med ett utforskande förhållningssätt. Vi behöver ge utvecklarna utrymme att tillsammans upptäcka teknikens möjligheter och successivt forma sina arbetssätt utifrån de erfarenheter de gör.</p>
+<p>Kanske är den mest intressanta frågan inte hur mycket mer kod vi kan producera med hjälp av AI, utan vad vi tillsammans kan åstadkomma när produktionen av kod inte längre behöver stå i centrum för utvecklingsarbetet.</p>
+</section>
+</div><div class="post-comments" b-vvt2r16sun><div id="disqus_thread"></div></div></div></div></article></main>
+
+    <footer class="footer py-4 bg-body-tertiary shadow-sm" itemscope itemtype="https://schema.org/WPFooter"><div class="container py-4 py-md-5 px-4 px-md-3 text-body-secondary"><div class="row"><div class="col-lg-3 mb-3"><h4>Marina Sundström</h4>
+
+                <ul class="list-unstyled small text-muted"><li class="mb-2">
+                        A personal website and blog about life and software development
+                    </li>
+                    <li class="mb-2">
+                        Code is provided with no warranty.
+                    </li></ul></div>
+
+            <nav class="col-6 col-lg-2 offset-lg-1 mb-3" aria-label="Footer navigation"><h5>This site</h5>
+
+                <ul class="list-unstyled menu"><li class="mb-2"><a href="/about-me">About me</a></li>
+                    <li class="mb-2"><a href="/articles">Articles</a></li>
+                    <li class="mb-2"><a href="/cv">CV</a></li>
+                    <li class="mb-2"><a href="/portfolio">Portfolio</a></li></ul></nav>
+
+            <div class="col-6 mb-3" itemscope itemtype="https://schema.org/Person" itemid="https://www.sundstrom.dev/#person"><meta itemprop="name" content="Marina Sundström">
+
+                <link itemprop="url" href="https://www.sundstrom.dev/about-me">
+
+                <h5>Social</h5>
+
+                <ul class="list-unstyled"><li class="nav-item list-inline-item"><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://github.com/marinasundstrom" title="GitHub" aria-label="GitHub" target="_blank" rel="me noopener" itemprop="sameAs"><i class="fab fa-2x fa-github" aria-hidden="true"></i></a></li>
+
+                    <li class="nav-item list-inline-item"><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://www.youtube.com/@marna_li" title="YouTube" aria-label="YouTube" target="_blank" rel="me noopener" itemprop="sameAs"><i class="fab fa-2x fa-youtube" aria-hidden="true"></i></a></li>
+
+                    <li class="nav-item list-inline-item"><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://www.linkedin.com/in/marinasundstrom" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="me noopener" itemprop="sameAs"><i class="fab fa-2x fa-linkedin" aria-hidden="true"></i></a></li>
+
+                    <li class="nav-item list-inline-item"><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://www.instagram.com/marna.li.s/" title="Instagram" aria-label="Instagram" target="_blank" rel="me noopener" itemprop="sameAs"><i class="fab fa-2x fa-instagram" aria-hidden="true"></i></a></li>
+
+                    <li class="nav-item list-inline-item"><a class="nav-link menu-link me-0 py-2 text-decoration-none text-uppercase" href="https://twitter.com/marna_li" title="X" aria-label="X" target="_blank" rel="me noopener" itemprop="sameAs"><i class="fab fa-2x fa-x-twitter" aria-hidden="true"></i></a></li></ul></div></div>
+
+        <div class="mt-4"><p class="float-end mb-1"><a id="scrollToTop" href="#" __internal_preventDefault_onclick><i class="fa-solid fa-arrow-up me-2" aria-hidden="true"></i>
+
+                    Back to top
+                </a></p>
+
+            <p class="muted small mb-1">
+                © <span itemprop="copyrightYear">2026</span>
+
+                <span itemprop="copyrightHolder" itemscope itemtype="https://schema.org/Person" itemid="https://www.sundstrom.dev/#person"><span itemprop="name">Marina Sundström</span></span>
+
+                &bullet; Built with .NET &amp; Blazor - Hosted by GitHub Pages
+            </p></div></div></footer></div>
+        <blazor-focus-on-navigate selector="h1"></blazor-focus-on-navigate>
+
+<!-- %%-PRERENDERING-END-%% -->
+<!-- %%-PRERENDERING-LOADER-BEGIN-%% -->
+</div>
+<!-- %%-PRERENDERING-LOADER-END-%% -->
+</div>
+
+  <div id="blazor-error-ui">
+    An unhandled error has occurred.
+    <a href="" class="reload">Reload</a>
+    <a class="dismiss">🗙</a>
+  </div>
+
+  <script src="js/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/bootstrap/color-modes.js"></script>
+  <script src="_framework/blazor.webassembly.js"></script>
+  <script src="js/app.js"></script>
+  <script src="_content/Blazor-Analytics/blazor-analytics.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+
+
+</body></html>

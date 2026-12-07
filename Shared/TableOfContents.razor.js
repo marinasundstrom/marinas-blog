@@ -87,6 +87,16 @@ function createTable(toc, content) {
         "section[id] > h2, section[id] > h3"
     );
 
+    if (headings.length === 0) return [];
+
+    const name = document.createElement("meta");
+    name.setAttribute("itemprop", "name");
+    name.content =
+        document.getElementById("TableOfContentsTitle")
+            ?.textContent.trim() || "Table of contents";
+
+    toc.appendChild(name);
+
     const rootList = document.createElement("ul");
     const lists = [rootList];
     const items = [];
@@ -120,6 +130,7 @@ function createTable(toc, content) {
             "#" + encodeURIComponent(section.id);
 
         link.textContent = heading.textContent.trim();
+        link.setAttribute("itemprop", "url");
 
         li.appendChild(link);
         lists[lists.length - 1].appendChild(li);

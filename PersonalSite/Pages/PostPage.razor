@@ -51,12 +51,12 @@ else
 
             @if (post.Image is not null)
             {
-                <meta property="og:image" content="@NavigationManager.ToAbsoluteUri(post.Image)" />
+                <meta property="og:image" content="@NavigationManager.ToAbsoluteUri(post.SocialImage ?? post.Image)" />
             }
 
-            @if (post.ImageAlt is not null)
+            @if (post.SocialImageAlt is not null)
             {
-                <meta property="og:image:alt" content="@post.ImageAlt" />
+                <meta property="og:image:alt" content="@post.SocialImageAlt" />
             }
 
             @if (isBlog && post.Published is not null)
@@ -221,6 +221,8 @@ else
                 Slug = "hello-word",
                 Author = frontmatter.Author,
                 Published = frontmatter.Published,
+                SocialImage = frontmatter.SocialImage,
+                SocialImageAlt = frontmatter.SocialImageAlt,
                 Image = frontmatter.Image,
                 ImageAlt = frontmatter.ImageAlt,
                 ImageCredit = frontmatter.ImageCreditName,

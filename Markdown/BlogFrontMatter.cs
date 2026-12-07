@@ -20,17 +20,23 @@ public class BlogFrontMatter
     [YamlMember(Alias = "published")]
     public DateTime? Published { get; set; }
 
+    [YamlMember(Alias = "social_image")]
+    public string? SocialImage { get; set; }
+
+    [YamlMember(Alias = "social_image_alt")]
+    public string? SocialImageAlt { get; set; }
+
     [YamlMember(Alias = "image")]
-    public string Image { get; set; }
+    public string? Image { get; set; }
 
     [YamlMember(Alias = "image_credit_name")]
-    public string ImageCreditName { get; set; }
+    public string? ImageCreditName { get; set; }
 
     [YamlMember(Alias = "image_credit_url")]
-    public string ImageCreditUrl { get; set; }
+    public string? ImageCreditUrl { get; set; }
 
     [YamlMember(Alias = "image_alt")]
-    public string ImageAlt { get; set; }
+    public string? ImageAlt { get; set; }
 
     [YamlMember(Alias = "redirect_from")]
     public string[] RedirectFrom { get; set; }

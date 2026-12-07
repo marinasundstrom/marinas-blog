@@ -43,6 +43,7 @@ namespace PersonalSite.Markdown
                         .UseGenericAttributes()
                         .UseAutoIdentifiers(AutoIdentifierOptions.GitHub)
                         .UseMediaLinks()
+                        .UseDiagrams()
                         .Build();
 
                 var markdownDocument = Markdig.Markdown.Parse(value, pipeline);

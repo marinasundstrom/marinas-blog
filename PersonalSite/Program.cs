@@ -27,6 +27,7 @@ static void ConfigureServices(IServiceCollection services, string baseAddress)
 
     services.AddMarkdownServices();
     services.AddScoped<Highlight>();
+    services.AddScoped<Mermaid>();
 
     services.AddScoped<DisqusService>();
 

@@ -25,6 +25,7 @@ namespace PersonalSite.Markdown
             });
 
             services.AddSingleton<Highlight>();
+            services.AddScoped<Mermaid>();
         }
     }
 }

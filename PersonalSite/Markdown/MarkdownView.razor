@@ -1,5 +1,6 @@
 ﻿@inherits MarkdownModel
 @inject Highlight Highlight
+@inject Mermaid Mermaid
 
 @HtmlContent
 
@@ -9,5 +10,6 @@
     {
         await base.OnAfterRenderAsync(firstRender);
         await Highlight.InitAsync();
+        await Mermaid.InitAsync();
     }
 }

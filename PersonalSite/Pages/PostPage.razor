@@ -98,7 +98,13 @@ else
                 @if (post.Image is not null)
                 {
                     <img src="@post.Image" alt="@post.ImageAlt" itemprop="image" class="cover my-2 mt-3"
-                         style="max-height: 280px;width: 100%;object-fit: cover;" />
+                         style="
+                    width: 100%;
+                    height: auto;
+                    max-height: 400px;
+                    object-fit: cover;
+                    object-position: center;
+                    display: block;" />
 
                     @if (post.ImageAlt is not null)
                     {

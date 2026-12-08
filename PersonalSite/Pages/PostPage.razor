@@ -49,15 +49,9 @@ else
                 <meta property="og:description" content="@post.Summary" />
             }
 
-            @if (post.Image is not null)
-            {
-                <meta property="og:image" content="@NavigationManager.ToAbsoluteUri(post.SocialImage ?? post.Image ?? "/assets/sundstrom-social.png")" />
-            }
+            <meta property="og:image" content="@NavigationManager.ToAbsoluteUri(post.SocialImage ?? post.Image ?? "/assets/sundstrom-social.png")" />
 
-            @if (post.SocialImageAlt is not null)
-            {
-                <meta property="og:image:alt" content="@post.SocialImageAlt" />
-            }
+            <meta property="og:image:alt" content="@(post.SocialImageAlt ?? post.ImageAlt ?? "")" />
 
             @if (isBlog && post.Published is not null)
             {

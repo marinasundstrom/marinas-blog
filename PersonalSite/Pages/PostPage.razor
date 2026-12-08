@@ -49,7 +49,7 @@ else
                 <meta property="og:description" content="@post.Summary" />
             }
 
-            <meta property="og:image" content="@NavigationManager.ToAbsoluteUri(post.SocialImage ?? post.Image ?? "/assets/sundstrom-social.png")" />
+            <meta name="image" property="og:image" content="@NavigationManager.ToAbsoluteUri(post.SocialImage ?? post.Image ?? "/assets/sundstrom-social.png")" />
 
             <meta property="og:image:alt" content="@(post.SocialImageAlt ?? post.ImageAlt ?? "")" />
 

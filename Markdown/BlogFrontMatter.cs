@@ -20,6 +20,9 @@ public class BlogFrontMatter
     [YamlMember(Alias = "published")]
     public DateTime? Published { get; set; }
 
+    [YamlMember(Alias = "social_title")]
+    public string? SocialTitle { get; set; }
+
     [YamlMember(Alias = "social_image")]
     public string? SocialImage { get; set; }
 

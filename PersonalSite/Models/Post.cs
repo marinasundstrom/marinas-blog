@@ -20,6 +20,8 @@ public class Post
 
     public string? Image { get; set; }
 
+    public string? SocialTitle { get; set; }
+
     public string? SocialImage { get; set; }
 
     public string? SocialImageAlt { get; set; }

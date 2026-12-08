@@ -11,6 +11,7 @@
 @inject IJSRuntime JSRuntime
 
 <PageMetadata Title="@(notFound ? "Not found" : post?.Title)"
+              SocialTitle="@post?.SocialTitle"
               Description="@post?.Summary"
               Canonical="@(notFound || loadingError || post is null ? null : CanonicalUrl)"
               Author="@post?.Author"
@@ -180,6 +181,7 @@ else
             post = new Post()
             {
                 Title = frontmatter.Title,
+                SocialTitle = frontmatter.SocialTitle,
                 Subtitle = frontmatter.Subtitle,
                 Summary = frontmatter.Summary,
                 Slug = "hello-word",

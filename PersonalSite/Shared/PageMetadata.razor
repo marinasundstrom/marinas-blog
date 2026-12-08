@@ -1,0 +1,68 @@
+<PageTitle>@FullTitle</PageTitle>
+
+<HeadContent>
+    @if (Canonical is not null)
+    {
+        <link rel="canonical" href="@CanonicalUrl" />
+        <meta property="og:url" content="@CanonicalUrl" />
+    }
+    <meta name="description" content="@EffectiveDescription" />
+    <meta name="author" content="@(Author ?? SiteMetadata.Name)" />
+    <meta property="og:site_name" content="@SiteMetadata.Name" />
+    <meta property="og:title" content="@FullTitle" />
+    <meta property="og:description" content="@EffectiveDescription" />
+    <meta property="og:type" content="@Type" />
+    <meta name="image" property="og:image" content="@ImageUrl" />
+    @if (!string.IsNullOrWhiteSpace(ImageAlt))
+    {
+        <meta property="og:image:alt" content="@ImageAlt" />
+        <meta name="twitter:image:alt" content="@ImageAlt" />
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@FullTitle" />
+    <meta name="twitter:description" content="@EffectiveDescription" />
+    <meta name="twitter:image" content="@ImageUrl" />
+    @if (Type == "article")
+    {
+        @if (Published is not null)
+        {
+            <meta property="article:published_time" content="@Published.Value.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)" />
+        }
+        @if (Tags is not null)
+        {
+            @foreach (var tag in Tags)
+            {
+                <meta property="article:tag" content="@tag" />
+            }
+        }
+    }
+    @if (NoIndex)
+    {
+        <meta name="robots" content="noindex" />
+    }
+</HeadContent>
+
+@code {
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public bool IncludeSiteName { get; set; } = true;
+    [Parameter] public string? Description { get; set; }
+    [Parameter] public string? Canonical { get; set; }
+    [Parameter] public string? Image { get; set; }
+    [Parameter] public string? ImageAlt { get; set; }
+    [Parameter] public string? Author { get; set; }
+    [Parameter] public string Type { get; set; } = "website";
+    [Parameter] public DateTime? Published { get; set; }
+    [Parameter] public IEnumerable<string>? Tags { get; set; }
+    [Parameter] public bool NoIndex { get; set; }
+
+    private string FullTitle => string.IsNullOrWhiteSpace(Title)
+        ? SiteMetadata.Name
+        : IncludeSiteName ? $"{Title} | {SiteMetadata.Name}" : Title;
+
+    private string EffectiveDescription => string.IsNullOrWhiteSpace(Description)
+        ? SiteMetadata.DefaultDescription : Description;
+
+    private string? CanonicalUrl => Canonical is null ? null : SiteMetadata.AbsoluteUrl(Canonical);
+    private string ImageUrl => SiteMetadata.AbsoluteUrl(string.IsNullOrWhiteSpace(Image)
+        ? SiteMetadata.DefaultImage : Image);
+}

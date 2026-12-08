@@ -5,21 +5,7 @@
 @inject HttpClient Http
 @inject NavigationManager NavigationManager
 
-<PageTitle>@Title</PageTitle>
-
-<HeadContent>
-    <link rel="canonical" href="@CanonicalUrl" />
-
-    <meta name="description" content="@Description" />
-
-    <meta property="og:title" content="@Title" />
-
-    <meta property="og:description" content="@Description" />
-    <meta property="og:url" content="@CanonicalUrl" />
-    <meta property="og:type" content="website" />
-
-    <meta name="image" property="og:image" content="@NavigationManager.ToAbsoluteUri("/assets/sundstrom-social.png")" />
-</HeadContent>
+<PageMetadata Title="@Title" IncludeSiteName="false" Description="@Description" Canonical="@CanonicalUrl" />
 
 <div class="container" itemscope itemtype="https://schema.org/CollectionPage" itemid="@CanonicalUrl">
 
@@ -127,9 +113,9 @@
     [SupplyParameterFromQuery]
     public int? Page { get; set; } = 1;
 
-    private const string SiteUrl = "https://www.sundstrom.dev";
+    private const string SiteUrl = SiteMetadata.SiteUrl;
 
-    private const string Title = "	Marina Sundström – Reflections on technology, people and software development";
+    private const string Title = "Marina Sundström – Reflections on technology, people and software development";
 
     private const string Description =
         "Articles and personal reflections by Marina Sundström on software development, " +
@@ -140,10 +126,10 @@
         : $"{SiteUrl}/articles?page={Page}";
 
     private static string GetArticleUrl(string slug)
-        => $"{SiteUrl}/articles/{slug}";
+        => SiteMetadata.ArticleUrl(slug);
 
     private static string GetAbsoluteUrl(string path)
-        => new Uri(new Uri(SiteUrl), path).AbsoluteUri;
+        => SiteMetadata.AbsoluteUrl(path);
 
     protected override async Task OnInitializedAsync()
     {

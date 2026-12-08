@@ -10,7 +10,16 @@
 @inject HttpClient Http
 @inject IJSRuntime JSRuntime
 
-<PageTitle>Marina Sundström</PageTitle>
+<PageMetadata Title="@(notFound ? "Not found" : post?.Title)"
+              Description="@post?.Summary"
+              Canonical="@(notFound || loadingError || post is null ? null : CanonicalUrl)"
+              Author="@post?.Author"
+              Image="@(post?.SocialImage ?? post?.Image)"
+              ImageAlt="@(post?.SocialImage is not null ? post.SocialImageAlt : post?.ImageAlt)"
+              Type="@(isBlog && post is not null ? "article" : "website")"
+              Published="@post?.Published"
+              Tags="@post?.Tags"
+              NoIndex="@(notFound || loadingError)" />
 
 @if (notFound)
 {
@@ -31,46 +40,6 @@ else
 
     @if (post is not null)
     {
-        <PageTitle>@post.Title | Marina Sundström</PageTitle>
-
-        <HeadContent>
-            <link rel="canonical" href="@CanonicalUrl" />
-
-            <meta property="og:title" content="@post.Title | Marina Sundström" />
-            <meta property="og:url" content="@CanonicalUrl" />
-            <meta property="og:site_name" content="Marina Sundström" />
-            <meta property="og:type" content="@(isBlog ? "article" : "website")" />
-
-            <meta name="author" content="@(post.Author ?? "Marina Sundström")">
-
-            @if (post.Summary is not null)
-            {
-                <meta name="description" content="@post.Summary" />
-                <meta property="og:description" content="@post.Summary" />
-            }
-
-            <meta name="image" property="og:image" content="@NavigationManager.ToAbsoluteUri(post.SocialImage ?? post.Image ?? "/assets/sundstrom-social.png")" />
-
-            <meta property="og:image:alt" content="@(post.SocialImageAlt ?? post.ImageAlt ?? "")" />
-
-            @if (isBlog && post.Published is not null)
-            {
-                <meta property="article:published_time" content="@post.Published?.ToString("yyyy-MM-dd")" />
-            }
-
-            @if (isBlog && post.Tags is not null)
-            {
-                @foreach (var tag in post.Tags)
-                {
-                    <meta property="article:tag" content="@tag" />
-                }
-            }
-
-            <meta name="twitter:card" content="@(post.Image is not null
-                      ? "summary_large_image"
-                      : "summary")" />
-        </HeadContent>
-
         <div class="main order-1 pb-5 container" itemscope itemtype="@(isBlog
                  ? "https://schema.org/BlogPosting"
                  : "https://schema.org/WebPage")" itemid="@CanonicalUrl">
@@ -150,8 +119,8 @@ else
     public TimeSpan EstimatedTime { get; set; }
 
     private string CanonicalUrl => isBlog
-    ? $"https://www.sundstrom.dev/articles/{Slug}"
-    : $"https://www.sundstrom.dev/{Slug}";
+    ? SiteMetadata.ArticleUrl(Slug)
+    : SiteMetadata.AbsoluteUrl($"/{Slug}");
 
     protected override async Task OnInitializedAsync()
     {
@@ -183,6 +152,7 @@ else
     {
         notFound = false;
         loadingError = false;
+        post = null;
 
         try
         {

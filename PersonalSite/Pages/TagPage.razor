@@ -4,17 +4,9 @@
 @inject HttpClient Http
 @inject NavigationManager NavigationManager
 
-<PageTitle>Marina Sundström</PageTitle>
-
-<HeadContent>
-    <link rel="canonical" href="@CanonicalUrl" />
-
-    <meta name="description"
-          content="Articles by Marina Sundström about software engineering, .NET, programming languages, system integration and distributed applications." />
-
-    <meta name="image" property="og:image" content="@NavigationManager.ToAbsoluteUri("/assets/sundstrom-social.png")" />
-
-</HeadContent>
+<PageMetadata Title="@($"# {title ?? Tag}")"
+              Description="@($"Articles about {title ?? Tag} by Marina Sundström.")"
+              Canonical="@CanonicalUrl" />
 
 <div class="container" itemscope itemtype="https://schema.org/CollectionPage" itemid="@CanonicalUrl">
 
@@ -25,16 +17,6 @@
         }
         else
         {
-            <PageTitle># @title | Marina Sundström</PageTitle>
-
-            <HeadContent>
-                <link rel="canonical" href="@CanonicalUrl" />
-
-                <meta property="og:title" content="# @title | Marina Sundström" />
-
-                <meta name="description" content="@($"Articles about {title} by Marina Sundström.")" />
-            </HeadContent>
-
             <link itemprop="url" href="@CanonicalUrl" />
 
             <meta itemprop="name" content="@($"Articles about {title}")" />
@@ -117,7 +99,7 @@
     [SupplyParameterFromQuery] 
     public int? Page { get; set; }
 
-    private const string SiteUrl = "https://www.sundstrom.dev";
+    private const string SiteUrl = SiteMetadata.SiteUrl;
 
     private string EncodedTag => Uri.EscapeDataString(Tag)
         .Replace(".", "%2E")
@@ -132,10 +114,10 @@
         : $"{TagUrl}?page={Page}";
 
     private static string GetArticleUrl(string slug)
-        => $"{SiteUrl}/articles/{slug}";
+        => SiteMetadata.ArticleUrl(slug);
 
     private static string GetAbsoluteUrl(string path)
-        => new Uri(new Uri(SiteUrl), path).AbsoluteUri;
+        => SiteMetadata.AbsoluteUrl(path);
 
     protected override async Task OnInitializedAsync()
     {

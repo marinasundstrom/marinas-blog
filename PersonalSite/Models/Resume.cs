@@ -71,6 +71,11 @@ namespace PersonalSite.Models
     {
         [JsonPropertyName("description")]
         public string? Description { get; set; }
+
+
+        [JsonPropertyName("keySkill")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public bool KeySkill { get; set; }
     }
 
     public partial class ExperienceProject

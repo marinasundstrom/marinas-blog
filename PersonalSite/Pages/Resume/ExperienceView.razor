@@ -4,8 +4,6 @@
 @{
     var experience = Model.experience;
 
-    var now = ExperienceExtensions.GetNowDate();
-
     var startDate = experience.GetStartDate();
     DateTime? endDate = experience.GetEndDate();
 }
@@ -16,69 +14,116 @@
         {
             <img class="resume-logo" src="@experience.CompanyLogo" alt="" />
         }
+
         <span class="resume-heading">
-            <span class="resume-name">@experience.Title</span>
-            <span class="resume-meta">
-                @if (!Model.isSub) { <text>@experience.Company · </text> }
-                @experience.EmploymentType
-                @if (experience.Consultant && experience.For is not null) { <text> · via @experience.For</text> }
+            <span class="resume-name">
+                @experience.Title
             </span>
-            <span class="resume-meta">@startDate.Humanize(endDate) · @startDate.Humanize2(endDate) @if (!string.IsNullOrWhiteSpace(experience.Location)) { <text> · @experience.Location</text> }</span>
+
+            <span class="resume-meta">
+                @if (!Model.isSub)
+                {
+                    <text>@experience.Company · </text>
+                }
+
+                @experience.EmploymentType
+
+                @if (experience.Consultant && experience.For is not null)
+                {
+                    <text> · via @experience.For</text>
+                }
+            </span>
+
+            <span class="resume-meta">
+                @startDate.Humanize(endDate) · @startDate.Humanize2(endDate)
+
+                @if (!string.IsNullOrWhiteSpace(experience.Location))
+                {
+                    <text> · @experience.Location</text>
+                }
+            </span>
         </span>
+
         <span class="resume-chevron" aria-hidden="true"></span>
     </summary>
+
     <div class="resume-detail">
         @if (!string.IsNullOrWhiteSpace(experience.Link))
         {
-            <a class="resume-org-link" href="@experience.Link" target="_blank" rel="noopener noreferrer">@experience.Company website</a>
+            <a class="resume-org-link" href="@experience.Link" target="_blank" rel="noopener noreferrer">
+                @experience.Company website
+            </a>
         }
-    <div class="experience-description">
-        <MarkdownView Content="@experience.Description" />
-    </div>
 
-    @if (experience.Achievements?.Any() ?? false)
-    {
-        <section class="experience-detail-section">
-            <h6 class="detail-heading">Key contributions</h6>
-            <AchievementList Items="@experience.Achievements" />
-        </section>
-    }
+        <div class="experience-description">
+            <MarkdownView Content="@experience.Description" />
+        </div>
 
-    @if (experience.Projects?.Any() ?? false)
-    {
-        <section class="experience-detail-section">
-            <h6 class="detail-heading">Products &amp; projects</h6>
-            <ExperienceProjectList Items="@experience.Projects" />
-        </section>
-    }
+        @if (experience.Achievements?.Any() ?? false)
+        {
+            <section class="experience-detail-section">
+                <h6 class="detail-heading">Key contributions</h6>
+
+                <AchievementList Items="@experience.Achievements" />
+            </section>
+        }
+
+        @if (experience.Projects?.Any() ?? false)
+        {
+            <section class="experience-detail-section">
+                <h6 class="detail-heading">Products &amp; projects</h6>
+
+                <ExperienceProjectList Items="@experience.Projects" />
+            </section>
+        }
 
         @if (experience.Skills?.Any() ?? false)
         {
-            <section class="experience-detail-section">
-                <h6 class="detail-heading">Key skills</h6>
+            var keySkills = experience.Skills
+                .Where(x => x.Value.KeySkill)
+                .ToList();
 
-                <div class="experience-skills">
-                    @foreach (var (skillName, skillInfo) in experience.Skills)
-                    {
-                        @if (!string.IsNullOrWhiteSpace(skillInfo.Description))
+            var additionalSkills = experience.Skills
+                .Where(x => !x.Value.KeySkill)
+                .ToList();
+
+            <section class="experience-detail-section">
+                @if (keySkills.Count > 0)
+                {
+                    <h6 class="detail-heading">Key skills</h6>
+
+                    <div class="experience-skills">
+                        @foreach (var skill in keySkills)
                         {
-                            <span class="resume-tag resume-tag-interactive" tabindex="0" data-bs-toggle="popover"
-                                  data-bs-trigger="hover focus" data-bs-placement="auto" data-bs-title="@skillName"
-                                  data-bs-content="@skillInfo.Description">
-                                @skillName
-                            </span>
+                            @RenderSkillTag(skill.Key, skill.Value)
                         }
-                        else
-                        {
-                            <span class="resume-tag">
-                                @skillName
+                    </div>
+                }
+
+                @if (additionalSkills.Count > 0)
+                {
+                    <details class="additional-skills" open="@(keySkills.Count == 0)">
+                        <summary class="additional-skills-toggle">
+                            <span>
+                                @(keySkills.Count > 0
+                                    ? $"Additional skills ({additionalSkills.Count})"
+                                    : $"Skills ({additionalSkills.Count})")
                             </span>
-                        }
-                    }
-                </div>
+
+                            <span class="additional-skills-chevron" aria-hidden="true"></span>
+                        </summary>
+
+                        <div class="experience-skills">
+                            @foreach (var skill in additionalSkills)
+                            {
+                                @RenderSkillTag(skill.Key, skill.Value)
+                            }
+                        </div>
+                    </details>
+                }
 
                 @if (experience.Skills.Values.Any(
-    s => !string.IsNullOrWhiteSpace(s.Description)))
+                    s => !string.IsNullOrWhiteSpace(s.Description)))
                 {
                     <small class="text-muted">
                         Highlighted skills include details about how they
@@ -87,7 +132,6 @@
                 }
             </section>
         }
-
     </div>
 </details>
 
@@ -99,10 +143,27 @@
     [EditorRequired]
     public Obj Model { get; set; }
 
-    void ToggleShowMore() 
+    void ToggleShowMore()
     {
         ShowMore = !ShowMore;
-
         StateHasChanged();
     }
+
+    RenderFragment RenderSkillTag(
+        string skillName,
+        ExperienceSkill skillInfo) => @<text>
+            @if (!string.IsNullOrWhiteSpace(skillInfo.Description))
+            {
+                <span class="resume-tag resume-tag-interactive" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus"
+                      data-bs-placement="auto" data-bs-title="@skillName" data-bs-content="@skillInfo.Description">
+                    @skillName
+                </span>
+            }
+            else
+            {
+                <span class="resume-tag">
+                    @skillName
+                </span>
+            }
+        </text>;
 }

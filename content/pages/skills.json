@@ -8,12 +8,21 @@
                 "Independent"
             ],
             "FirstDocumentedYear": 2007,
-            "LastDocumentedYear": 2026
+            "LastDocumentedYear": 2026,
+            "ExperienceSummary": "Programming since 2007; professional software development since 2014",
+            "RelatedSkills": [
+                "C++",
+                "Product Engineering",
+                "Software Quality",
+                "Backend development",
+                "Frontend development"
+            ]
         }
     },
     "Programming languages": {
         "C#": {
             "Level": 5,
+            "ExperienceSummary": "10+ years of professional experience",
             "Link": {
                 "Title": "Wikipedia",
                 "Href": "https://en.wikipedia.org/wiki/C_Sharp_(programming_language)"
@@ -24,9 +33,15 @@
                 "Independent",
                 "Education"
             ],
-            "ProfessionalYears": 7,
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2009
+            "FirstDocumentedYear": 2009,
+            "RelatedSkills": [
+                ".NET",
+                ".NET Framework",
+                "ASP.NET Core",
+                "Compiler Architecture",
+                "Visual Studio"
+            ]
         },
         "Java": {
             "Level": 3,
@@ -36,21 +51,33 @@
                 "Independent",
                 "Education"
             ],
-            "ProfessionalYears": 1,
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2012
+            "FirstDocumentedYear": 2012,
+            "RelatedSkills": [
+                "Backend development",
+                "RabbitMQ",
+                "MySQL"
+            ]
         },
         "JavaScript": {
             "Level": 3,
+            "ExperienceSummary": "Experience across web, mobile and embedded applications",
             "Comment": "Used for browser interfaces, embedded-device applications and earlier mobile and web projects.",
             "Contexts": [
                 "Professional",
                 "Independent",
                 "Education"
             ],
-            "ProfessionalYears": 4,
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2011
+            "FirstDocumentedYear": 2011,
+            "RelatedSkills": [
+                "TypeScript",
+                "React",
+                "Angular",
+                "Node.js",
+                "Frontend development",
+                "Mobile development"
+            ]
         },
         "TypeScript": {
             "Level": 3,
@@ -59,9 +86,14 @@
                 "Professional",
                 "Independent"
             ],
-            "ProfessionalYears": 2,
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2016
+            "FirstDocumentedYear": 2016,
+            "RelatedSkills": [
+                "JavaScript",
+                "React",
+                "Angular",
+                "Frontend development"
+            ]
         },
         "SQL": {
             "Level": 4,
@@ -70,7 +102,14 @@
                 "Professional"
             ],
             "LastDocumentedYear": 2022,
-            "FirstDocumentedYear": 2019
+            "FirstDocumentedYear": 2019,
+            "ExperienceSummary": "Experience with relational data across business applications",
+            "RelatedSkills": [
+                "SQL Server",
+                "MySQL",
+                "Stored Procedures",
+                "Backend development"
+            ]
         },
         "PHP": {
             "Level": 2,
@@ -80,7 +119,11 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2024,
-            "FirstDocumentedYear": 2014
+            "FirstDocumentedYear": 2014,
+            "RelatedSkills": [
+                "Frontend development",
+                "Backend development"
+            ]
         },
         "C++": {
             "Level": 2,
@@ -89,12 +132,17 @@
                 "Professional"
             ],
             "LastDocumentedYear": 2017,
-            "FirstDocumentedYear": 2016
+            "FirstDocumentedYear": 2016,
+            "RelatedSkills": [
+                "Software development",
+                "Compiler Architecture"
+            ]
         }
     },
     "Platforms and frameworks": {
         ".NET": {
             "Level": 5,
+            "ExperienceSummary": "Nearly 20 years of experience, including extensive professional use",
             "Link": {
                 "Title": "Website",
                 "Href": "https://dot.net/"
@@ -104,9 +152,18 @@
                 "Professional",
                 "Independent"
             ],
-            "ProfessionalYears": 4,
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2014
+            "FirstDocumentedYear": 2014,
+            "RelatedSkills": [
+                "C#",
+                ".NET Framework",
+                "ASP.NET Core",
+                "Blazor",
+                "WPF",
+                "Microsoft Aspire",
+                "Xamarin.Forms",
+                "Visual Studio"
+            ]
         },
         ".NET Framework": {
             "Level": 4,
@@ -115,9 +172,17 @@
                 "Professional",
                 "Independent"
             ],
-            "ProfessionalYears": 1,
             "LastDocumentedYear": 2016,
-            "FirstDocumentedYear": 2014
+            "FirstDocumentedYear": 2014,
+            "RelatedSkills": [
+                "C#",
+                ".NET",
+                "WPF",
+                "WCF",
+                "ASP.NET Web Forms",
+                "ASP.NET MVC",
+                "ASP.NET Web API"
+            ]
         },
         "ASP.NET Core": {
             "Level": 4,
@@ -130,9 +195,19 @@
                 "Professional",
                 "Independent"
             ],
-            "ProfessionalYears": 2,
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2017
+            "FirstDocumentedYear": 2017,
+            "ExperienceSummary": "Experience building commercial applications and backend services",
+            "RelatedSkills": [
+                "C#",
+                ".NET",
+                "REST APIs",
+                "API Design",
+                "Razor Pages",
+                "Blazor",
+                "Backend development",
+                "Authentication"
+            ]
         },
         "ASP.NET Web API": {
             "Level": 4,
@@ -140,9 +215,14 @@
             "Contexts": [
                 "Professional"
             ],
-            "ProfessionalYears": 1,
             "LastDocumentedYear": 2019,
-            "FirstDocumentedYear": 2017
+            "FirstDocumentedYear": 2017,
+            "RelatedSkills": [
+                ".NET Framework",
+                "REST APIs",
+                "API Design",
+                "System Integration"
+            ]
         },
         "ASP.NET MVC": {
             "Level": 3,
@@ -150,9 +230,13 @@
             "Contexts": [
                 "Professional"
             ],
-            "ProfessionalYears": 1,
             "LastDocumentedYear": 2016,
-            "FirstDocumentedYear": 2014
+            "FirstDocumentedYear": 2014,
+            "RelatedSkills": [
+                ".NET Framework",
+                "ASP.NET Web Forms",
+                "Frontend development"
+            ]
         },
         "Blazor": {
             "Level": 4,
@@ -165,9 +249,15 @@
                 "Professional",
                 "Independent"
             ],
-            "ProfessionalYears": 1,
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2017
+            "FirstDocumentedYear": 2017,
+            "ExperienceSummary": "Experience across commerce, insurance and independent applications",
+            "RelatedSkills": [
+                ".NET",
+                "ASP.NET Core",
+                "Frontend development",
+                "Full-Stack Development"
+            ]
         },
         "WPF": {
             "Level": 4,
@@ -180,9 +270,18 @@
                 "Professional",
                 "Independent"
             ],
-            "ProfessionalYears": 3,
             "LastDocumentedYear": 2022,
-            "FirstDocumentedYear": 2014
+            "FirstDocumentedYear": 2014,
+            "ExperienceSummary": "Experience across industrial and commercial desktop applications",
+            "RelatedSkills": [
+                ".NET",
+                ".NET Framework",
+                "XAML",
+                "MVVM",
+                "Windows",
+                "Frontend development",
+                "Video Management (VMS)"
+            ]
         },
         "XAML": {
             "Level": 4,
@@ -192,7 +291,12 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2018,
-            "FirstDocumentedYear": 2014
+            "FirstDocumentedYear": 2014,
+            "RelatedSkills": [
+                "WPF",
+                "Xamarin.Forms",
+                "MVVM"
+            ]
         },
         "React": {
             "Level": 2,
@@ -204,9 +308,13 @@
             "Contexts": [
                 "Professional"
             ],
-            "ProfessionalYears": 2,
             "LastDocumentedYear": 2019,
-            "FirstDocumentedYear": 2017
+            "FirstDocumentedYear": 2017,
+            "RelatedSkills": [
+                "JavaScript",
+                "TypeScript",
+                "Frontend development"
+            ]
         },
         "Angular": {
             "Level": 2,
@@ -215,7 +323,12 @@
                 "Professional"
             ],
             "LastDocumentedYear": 2022,
-            "FirstDocumentedYear": 2022
+            "FirstDocumentedYear": 2022,
+            "RelatedSkills": [
+                "JavaScript",
+                "TypeScript",
+                "Frontend development"
+            ]
         },
         "Node.js": {
             "Level": 2,
@@ -227,9 +340,12 @@
             "Contexts": [
                 "Professional"
             ],
-            "ProfessionalYears": 1,
             "LastDocumentedYear": 2016,
-            "FirstDocumentedYear": 2014
+            "FirstDocumentedYear": 2014,
+            "RelatedSkills": [
+                "JavaScript",
+                "Backend development"
+            ]
         },
         "Razor Pages": {
             "Level": 3,
@@ -238,7 +354,11 @@
                 "Professional"
             ],
             "LastDocumentedYear": 2023,
-            "FirstDocumentedYear": 2022
+            "FirstDocumentedYear": 2022,
+            "RelatedSkills": [
+                "ASP.NET Core",
+                "Frontend development"
+            ]
         },
         "Xamarin.Forms": {
             "Level": 3,
@@ -248,7 +368,13 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2021,
-            "FirstDocumentedYear": 2017
+            "FirstDocumentedYear": 2017,
+            "RelatedSkills": [
+                ".NET",
+                "XAML",
+                "Mobile development",
+                "MVVM"
+            ]
         },
         "WCF": {
             "Level": 2,
@@ -257,7 +383,11 @@
                 "Professional"
             ],
             "LastDocumentedYear": 2022,
-            "FirstDocumentedYear": 2016
+            "FirstDocumentedYear": 2016,
+            "RelatedSkills": [
+                ".NET Framework",
+                "System Integration"
+            ]
         },
         "ASP.NET Web Forms": {
             "Level": 3,
@@ -266,9 +396,12 @@
                 "Professional",
                 "Independent"
             ],
-            "ProfessionalYears": 1,
             "LastDocumentedYear": 2019,
-            "FirstDocumentedYear": 2016
+            "FirstDocumentedYear": 2016,
+            "RelatedSkills": [
+                ".NET Framework",
+                "ASP.NET MVC"
+            ]
         }
     },
     "System integration and messaging": {
@@ -279,7 +412,22 @@
                 "Professional"
             ],
             "LastDocumentedYear": 2025,
-            "FirstDocumentedYear": 2014
+            "FirstDocumentedYear": 2014,
+            "ExperienceSummary": "Experience across multiple industries and system environments",
+            "RelatedSkills": [
+                "ASP.NET Web API",
+                "WCF",
+                "API Design",
+                "REST APIs",
+                "RabbitMQ",
+                "Azure Service Bus",
+                "Message-Driven Architecture",
+                "Hardware Integration",
+                "Batch Processing",
+                "System Design",
+                "Azure Functions",
+                "Housing cooperative"
+            ]
         },
         "API Design": {
             "Level": 4,
@@ -289,7 +437,15 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2016
+            "FirstDocumentedYear": 2016,
+            "RelatedSkills": [
+                "ASP.NET Core",
+                "ASP.NET Web API",
+                "System Integration",
+                "REST APIs",
+                "Backend development",
+                "Software Architecture"
+            ]
         },
         "REST APIs": {
             "Level": 4,
@@ -299,7 +455,15 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2017
+            "FirstDocumentedYear": 2017,
+            "RelatedSkills": [
+                "ASP.NET Core",
+                "ASP.NET Web API",
+                "System Integration",
+                "API Design",
+                "Authentication",
+                "Backend development"
+            ]
         },
         "Authentication": {
             "Level": 3,
@@ -309,7 +473,13 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2025,
-            "FirstDocumentedYear": 2017
+            "FirstDocumentedYear": 2017,
+            "RelatedSkills": [
+                "ASP.NET Core",
+                "REST APIs",
+                "BankID",
+                "Azure Entra"
+            ]
         },
         "BankID": {
             "Level": 3,
@@ -318,7 +488,11 @@
                 "Professional"
             ],
             "LastDocumentedYear": 2025,
-            "FirstDocumentedYear": 2020
+            "FirstDocumentedYear": 2020,
+            "RelatedSkills": [
+                "Authentication",
+                "Insurance"
+            ]
         },
         "Serial Communication": {
             "Level": 3,
@@ -328,7 +502,10 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2016,
-            "FirstDocumentedYear": 2014
+            "FirstDocumentedYear": 2014,
+            "RelatedSkills": [
+                "Hardware Integration"
+            ]
         },
         "Hardware Integration": {
             "Level": 3,
@@ -338,7 +515,13 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2018,
-            "FirstDocumentedYear": 2014
+            "FirstDocumentedYear": 2014,
+            "RelatedSkills": [
+                "System Integration",
+                "Serial Communication",
+                "Internet of things (IoT)",
+                "Physical Access Control"
+            ]
         },
         "RabbitMQ": {
             "Level": 3,
@@ -352,7 +535,14 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2017
+            "FirstDocumentedYear": 2017,
+            "RelatedSkills": [
+                "Java",
+                "System Integration",
+                "MassTransit",
+                "Message-Driven Architecture",
+                "Distributed Systems"
+            ]
         },
         "MassTransit": {
             "Level": 3,
@@ -362,7 +552,12 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2021
+            "FirstDocumentedYear": 2021,
+            "RelatedSkills": [
+                "RabbitMQ",
+                "Azure Service Bus",
+                "Message-Driven Architecture"
+            ]
         },
         "Azure Service Bus": {
             "Level": 2,
@@ -372,7 +567,13 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2021
+            "FirstDocumentedYear": 2021,
+            "RelatedSkills": [
+                "System Integration",
+                "MassTransit",
+                "Microsoft Azure",
+                "Message-Driven Architecture"
+            ]
         }
     },
     "Architecture and design": {
@@ -384,11 +585,26 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2017
+            "FirstDocumentedYear": 2017,
+            "RelatedSkills": [
+                "API Design",
+                "System Design",
+                "Domain Modelling",
+                "Layered Architecture",
+                "SOLID Design",
+                "Refactoring",
+                "Compiler Architecture"
+            ]
         },
         "System Design": {
             "Level": 4,
-            "Comment": "Experience connecting application components, data, integrations and infrastructure into working systems."
+            "Comment": "Experience connecting application components, data, integrations and infrastructure into working systems.",
+            "RelatedSkills": [
+                "Software Architecture",
+                "Distributed Systems",
+                "System Integration",
+                "Developer Platforms"
+            ]
         },
         "Distributed Systems": {
             "Level": 4,
@@ -398,7 +614,16 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2016
+            "FirstDocumentedYear": 2016,
+            "RelatedSkills": [
+                "RabbitMQ",
+                "System Design",
+                "Microservices",
+                "Distributed Monolith",
+                "Event-Driven Architecture",
+                "Message-Driven Architecture",
+                "Distributed Tracing"
+            ]
         },
         "Microservices": {
             "Level": 3,
@@ -407,7 +632,13 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2017
+            "FirstDocumentedYear": 2017,
+            "RelatedSkills": [
+                "Distributed Systems",
+                "Cloud-native Development",
+                "Docker",
+                "Kubernetes"
+            ]
         },
         "Event-Driven Architecture": {
             "Level": 3,
@@ -416,7 +647,12 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2017
+            "FirstDocumentedYear": 2017,
+            "RelatedSkills": [
+                "Distributed Systems",
+                "Message-Driven Architecture",
+                "Azure Event Hub"
+            ]
         },
         "Message-Driven Architecture": {
             "Level": 4,
@@ -426,7 +662,15 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2017
+            "FirstDocumentedYear": 2017,
+            "RelatedSkills": [
+                "System Integration",
+                "RabbitMQ",
+                "MassTransit",
+                "Azure Service Bus",
+                "Distributed Systems",
+                "Event-Driven Architecture"
+            ]
         },
         "Distributed Monolith": {
             "Level": 4,
@@ -436,7 +680,11 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2017
+            "FirstDocumentedYear": 2017,
+            "RelatedSkills": [
+                "Distributed Systems",
+                "Monolithic Architecture"
+            ]
         },
         "Monolithic Architecture": {
             "Level": 4,
@@ -445,7 +693,12 @@
                 "Professional"
             ],
             "LastDocumentedYear": 2022,
-            "FirstDocumentedYear": 2022
+            "FirstDocumentedYear": 2022,
+            "RelatedSkills": [
+                "Distributed Monolith",
+                "Legacy Modernization",
+                "Layered Architecture"
+            ]
         },
         "Layered Architecture": {
             "Level": 4,
@@ -454,7 +707,13 @@
                 "Professional"
             ],
             "LastDocumentedYear": 2022,
-            "FirstDocumentedYear": 2022
+            "FirstDocumentedYear": 2022,
+            "RelatedSkills": [
+                "Software Architecture",
+                "Monolithic Architecture",
+                "SOLID Design",
+                "Domain Modelling"
+            ]
         },
         "Domain Modelling": {
             "Level": 4,
@@ -464,7 +723,13 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2017
+            "FirstDocumentedYear": 2017,
+            "RelatedSkills": [
+                "Software Architecture",
+                "Layered Architecture",
+                "Product Engineering",
+                "Enterprise Resource Planning (ERP)"
+            ]
         },
         "SOLID Design": {
             "Level": 4,
@@ -474,7 +739,14 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2018,
-            "FirstDocumentedYear": 2016
+            "FirstDocumentedYear": 2016,
+            "RelatedSkills": [
+                "Software Architecture",
+                "Layered Architecture",
+                "Refactoring",
+                "Software Quality",
+                "Test-Driven Development"
+            ]
         },
         "MVVM": {
             "Level": 4,
@@ -484,7 +756,12 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2020,
-            "FirstDocumentedYear": 2014
+            "FirstDocumentedYear": 2014,
+            "RelatedSkills": [
+                "WPF",
+                "XAML",
+                "Xamarin.Forms"
+            ]
         }
     },
     "Cloud and containers": {
@@ -496,7 +773,17 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2017
+            "FirstDocumentedYear": 2017,
+            "ExperienceSummary": "Experience with cloud-based applications and service integration",
+            "RelatedSkills": [
+                "Azure Service Bus",
+                "Azure Functions",
+                "Azure Container Apps",
+                "Azure Entra",
+                "Azure Blob Storage",
+                "Azure Event Hub",
+                "Azure DevOps"
+            ]
         },
         "Azure Functions": {
             "Level": 3,
@@ -506,7 +793,12 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2023,
-            "FirstDocumentedYear": 2022
+            "FirstDocumentedYear": 2022,
+            "RelatedSkills": [
+                "Microsoft Azure",
+                "Batch Processing",
+                "System Integration"
+            ]
         },
         "Azure Container Apps": {
             "Level": 2,
@@ -515,7 +807,12 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2021
+            "FirstDocumentedYear": 2021,
+            "RelatedSkills": [
+                "Microsoft Azure",
+                "Docker",
+                "Cloud-native Development"
+            ]
         },
         "Azure Entra": {
             "Level": 2,
@@ -524,7 +821,11 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2021
+            "FirstDocumentedYear": 2021,
+            "RelatedSkills": [
+                "Authentication",
+                "Microsoft Azure"
+            ]
         },
         "Azure Blob Storage": {
             "Level": 2,
@@ -533,7 +834,11 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2021
+            "FirstDocumentedYear": 2021,
+            "RelatedSkills": [
+                "Microsoft Azure",
+                "Backend development"
+            ]
         },
         "Azure Event Hub": {
             "Level": 2,
@@ -542,7 +847,12 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2018,
-            "FirstDocumentedYear": 2017
+            "FirstDocumentedYear": 2017,
+            "RelatedSkills": [
+                "Event-Driven Architecture",
+                "Microsoft Azure",
+                "Internet of things (IoT)"
+            ]
         },
         "Docker": {
             "Level": 4,
@@ -556,7 +866,16 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2021
+            "FirstDocumentedYear": 2021,
+            "ExperienceSummary": "Extensive use in development and application deployment",
+            "RelatedSkills": [
+                "Microservices",
+                "Azure Container Apps",
+                "Docker Compose",
+                "Kubernetes",
+                "Linux",
+                "Cloud-native Development"
+            ]
         },
         "Docker Compose": {
             "Level": 4,
@@ -565,7 +884,12 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2021
+            "FirstDocumentedYear": 2021,
+            "RelatedSkills": [
+                "Docker",
+                "Microsoft Aspire",
+                "Software Testing"
+            ]
         },
         "Kubernetes": {
             "Level": 2,
@@ -579,7 +903,13 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2023
+            "FirstDocumentedYear": 2023,
+            "RelatedSkills": [
+                "Microservices",
+                "Docker",
+                "Cloud-native Development",
+                "Developer Platforms"
+            ]
         },
         "Microsoft Aspire": {
             "Level": 2,
@@ -588,7 +918,14 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2021
+            "FirstDocumentedYear": 2021,
+            "RelatedSkills": [
+                ".NET",
+                "Docker Compose",
+                "Developer Experience",
+                "OpenTelemetry",
+                "Cloud-native Development"
+            ]
         },
         "Cloud-native Development": {
             "Level": 3,
@@ -597,7 +934,17 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2017
+            "FirstDocumentedYear": 2017,
+            "RelatedSkills": [
+                "Microservices",
+                "Azure Container Apps",
+                "Docker",
+                "Kubernetes",
+                "Microsoft Aspire",
+                "OpenTelemetry",
+                "CI/CD",
+                "Developer Platforms"
+            ]
         }
     },
     "Databases": {
@@ -612,9 +959,12 @@
                 "Professional",
                 "Independent"
             ],
-            "ProfessionalYears": 2,
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2016
+            "FirstDocumentedYear": 2016,
+            "ExperienceSummary": "Experience with relational persistence across commercial and independent projects",
+            "RelatedSkills": [
+                "SQL"
+            ]
         },
         "MySQL": {
             "Level": 2,
@@ -626,9 +976,12 @@
             "Contexts": [
                 "Professional"
             ],
-            "ProfessionalYears": 2,
             "LastDocumentedYear": 2023,
-            "FirstDocumentedYear": 2014
+            "FirstDocumentedYear": 2014,
+            "RelatedSkills": [
+                "Java",
+                "SQL"
+            ]
         },
         "Stored Procedures": {
             "Level": 3,
@@ -637,7 +990,11 @@
                 "Professional"
             ],
             "LastDocumentedYear": 2021,
-            "FirstDocumentedYear": 2016
+            "FirstDocumentedYear": 2016,
+            "RelatedSkills": [
+                "SQL",
+                "Batch Processing"
+            ]
         }
     },
     "DevOps and observability": {
@@ -649,7 +1006,14 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2021
+            "FirstDocumentedYear": 2021,
+            "RelatedSkills": [
+                "Cloud-native Development",
+                "GitHub Actions",
+                "Azure DevOps",
+                "Git",
+                "Software Testing"
+            ]
         },
         "GitHub Actions": {
             "Level": 3,
@@ -658,7 +1022,10 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2021
+            "FirstDocumentedYear": 2021,
+            "RelatedSkills": [
+                "CI/CD"
+            ]
         },
         "Azure DevOps": {
             "Level": 3,
@@ -667,7 +1034,11 @@
                 "Professional"
             ],
             "LastDocumentedYear": 2025,
-            "FirstDocumentedYear": 2022
+            "FirstDocumentedYear": 2022,
+            "RelatedSkills": [
+                "Microsoft Azure",
+                "CI/CD"
+            ]
         },
         "OpenTelemetry": {
             "Level": 2,
@@ -676,7 +1047,14 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2021
+            "FirstDocumentedYear": 2021,
+            "RelatedSkills": [
+                "Microsoft Aspire",
+                "Cloud-native Development",
+                "Distributed Tracing",
+                "Structured Logging",
+                "Grafana"
+            ]
         },
         "Distributed Tracing": {
             "Level": 2,
@@ -685,7 +1063,11 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2021
+            "FirstDocumentedYear": 2021,
+            "RelatedSkills": [
+                "Distributed Systems",
+                "OpenTelemetry"
+            ]
         },
         "Structured Logging": {
             "Level": 3,
@@ -694,7 +1076,11 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2021
+            "FirstDocumentedYear": 2021,
+            "RelatedSkills": [
+                "OpenTelemetry",
+                "Serilog"
+            ]
         },
         "Serilog": {
             "Level": 2,
@@ -703,7 +1089,10 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2021
+            "FirstDocumentedYear": 2021,
+            "RelatedSkills": [
+                "Structured Logging"
+            ]
         },
         "Grafana": {
             "Level": 2,
@@ -712,7 +1101,10 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2021
+            "FirstDocumentedYear": 2021,
+            "RelatedSkills": [
+                "OpenTelemetry"
+            ]
         }
     },
     "Engineering practices": {
@@ -723,7 +1115,14 @@
                 "Professional"
             ],
             "LastDocumentedYear": 2017,
-            "FirstDocumentedYear": 2016
+            "FirstDocumentedYear": 2016,
+            "RelatedSkills": [
+                "SOLID Design",
+                "Software Testing",
+                "Refactoring",
+                "Legacy Modernization",
+                "Software development"
+            ]
         },
         "Software Testing": {
             "Level": 3,
@@ -733,11 +1132,22 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2014
+            "FirstDocumentedYear": 2014,
+            "RelatedSkills": [
+                "Docker Compose",
+                "Software Quality",
+                "Test-Driven Development",
+                "CI/CD",
+                "AI-assisted Software Engineering"
+            ]
         },
         "Test-Driven Development": {
             "Level": 2,
-            "Comment": "Familiar with test-first development and its application to software design."
+            "Comment": "Familiar with test-first development and its application to software design.",
+            "RelatedSkills": [
+                "Software Testing",
+                "SOLID Design"
+            ]
         },
         "Refactoring": {
             "Level": 4,
@@ -747,7 +1157,14 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2019,
-            "FirstDocumentedYear": 2016
+            "FirstDocumentedYear": 2016,
+            "RelatedSkills": [
+                "Software Architecture",
+                "SOLID Design",
+                "Software Quality",
+                "Legacy Modernization",
+                "AI-assisted Software Engineering"
+            ]
         },
         "Legacy Modernization": {
             "Level": 4,
@@ -756,7 +1173,12 @@
                 "Professional"
             ],
             "LastDocumentedYear": 2016,
-            "FirstDocumentedYear": 2016
+            "FirstDocumentedYear": 2016,
+            "RelatedSkills": [
+                "Monolithic Architecture",
+                "Software Quality",
+                "Refactoring"
+            ]
         },
         "AI-assisted Software Engineering": {
             "Level": 4,
@@ -765,7 +1187,12 @@
                 "Independent"
             ],
             "FirstDocumentedYear": 2024,
-            "LastDocumentedYear": 2024
+            "LastDocumentedYear": 2026,
+            "RelatedSkills": [
+                "Developer Experience",
+                "Software Testing",
+                "Refactoring"
+            ]
         }
     },
     "Specialized engineering": {
@@ -776,7 +1203,14 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2019
+            "FirstDocumentedYear": 2019,
+            "RelatedSkills": [
+                "Microsoft Aspire",
+                "AI-assisted Software Engineering",
+                "Developer Platforms",
+                "Compiler Architecture",
+                "VS Code"
+            ]
         },
         "Developer Platforms": {
             "Level": 4,
@@ -785,7 +1219,14 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2024
+            "FirstDocumentedYear": 2024,
+            "RelatedSkills": [
+                "System Design",
+                "Kubernetes",
+                "Developer Experience",
+                "Cloud-native Development",
+                "Linux"
+            ]
         },
         "Programming language design": {
             "Level": 4,
@@ -795,7 +1236,11 @@
                 "Education"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2009
+            "FirstDocumentedYear": 2009,
+            "RelatedSkills": [
+                "Compiler Architecture",
+                "VS Code"
+            ]
         },
         "Compiler Architecture": {
             "Level": 4,
@@ -805,7 +1250,14 @@
                 "Education"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2009
+            "FirstDocumentedYear": 2009,
+            "RelatedSkills": [
+                "C#",
+                "C++",
+                "Developer Experience",
+                "Programming language design",
+                "Software Architecture"
+            ]
         },
         "Batch Processing": {
             "Level": 3,
@@ -814,7 +1266,12 @@
                 "Professional"
             ],
             "LastDocumentedYear": 2022,
-            "FirstDocumentedYear": 2020
+            "FirstDocumentedYear": 2020,
+            "RelatedSkills": [
+                "System Integration",
+                "Azure Functions",
+                "Stored Procedures"
+            ]
         }
     },
     "Competence areas": {
@@ -826,7 +1283,13 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2025,
-            "FirstDocumentedYear": 2014
+            "FirstDocumentedYear": 2014,
+            "RelatedSkills": [
+                "Blazor",
+                "Frontend development",
+                "Backend development",
+                "Product Engineering"
+            ]
         },
         "Product Engineering": {
             "Level": 4,
@@ -837,7 +1300,13 @@
                 "Education"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2011
+            "FirstDocumentedYear": 2011,
+            "RelatedSkills": [
+                "Domain Modelling",
+                "Full-Stack Development",
+                "User Experience",
+                "Software development"
+            ]
         },
         "User Experience": {
             "Level": 3,
@@ -847,11 +1316,30 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2011
+            "FirstDocumentedYear": 2011,
+            "RelatedSkills": [
+                "Product Engineering",
+                "Frontend development",
+                "Mobile development"
+            ]
         },
         "Frontend development": {
             "Level": 4,
-            "Comment": "Built web and desktop interfaces using Blazor, WPF, JavaScript and other UI frameworks."
+            "Comment": "Built web and desktop interfaces using Blazor, WPF, JavaScript and other UI frameworks.",
+            "RelatedSkills": [
+                "JavaScript",
+                "TypeScript",
+                "PHP",
+                "ASP.NET MVC",
+                "Blazor",
+                "WPF",
+                "React",
+                "Angular",
+                "Razor Pages",
+                "Full-Stack Development",
+                "User Experience",
+                "Software development"
+            ]
         },
         "Backend development": {
             "Level": 4,
@@ -859,6 +1347,19 @@
             "Contexts": [
                 "Professional",
                 "Independent"
+            ],
+            "ExperienceSummary": "Experience across business logic, APIs, persistence and integrations",
+            "RelatedSkills": [
+                "Java",
+                "SQL",
+                "PHP",
+                "ASP.NET Core",
+                "Node.js",
+                "API Design",
+                "REST APIs",
+                "Azure Blob Storage",
+                "Full-Stack Development",
+                "Software development"
             ]
         },
         "Mobile development": {
@@ -868,11 +1369,20 @@
             "LastDocumentedYear": 2012,
             "Contexts": [
                 "Professional"
+            ],
+            "RelatedSkills": [
+                "JavaScript",
+                "Xamarin.Forms",
+                "User Experience"
             ]
         },
         "Internet of things (IoT)": {
             "Level": 3,
-            "Comment": "Explored connected devices, sensors and cloud communication through Access Control and related projects."
+            "Comment": "Explored connected devices, sensors and cloud communication through Access Control and related projects.",
+            "RelatedSkills": [
+                "Hardware Integration",
+                "Azure Event Hub"
+            ]
         }
     },
     "Tools": {
@@ -887,6 +1397,11 @@
             "LastDocumentedYear": 2017,
             "Contexts": [
                 "Professional"
+            ],
+            "RelatedSkills": [
+                "C#",
+                ".NET",
+                "Windows"
             ]
         },
         "VS Code": {
@@ -898,6 +1413,12 @@
             "Comment": "Used for application development and programming language tooling, including Raven.",
             "Contexts": [
                 "Independent"
+            ],
+            "RelatedSkills": [
+                "Developer Experience",
+                "Git",
+                "Programming language design",
+                "macOS"
             ]
         },
         "Git": {
@@ -912,17 +1433,28 @@
                 "Independent"
             ],
             "FirstDocumentedYear": 2016,
-            "LastDocumentedYear": 2016
+            "LastDocumentedYear": 2016,
+            "RelatedSkills": [
+                "CI/CD",
+                "VS Code"
+            ]
         }
     },
     "Operating systems": {
         "macOS": {
             "Level": 4,
-            "Comment": "Daily development environment for cross-platform software projects."
+            "Comment": "Daily development environment for cross-platform software projects.",
+            "RelatedSkills": [
+                "VS Code"
+            ]
         },
         "Windows": {
             "Level": 4,
-            "Comment": "Extensive experience developing and running Windows-based software and development tools."
+            "Comment": "Extensive experience developing and running Windows-based software and development tools.",
+            "RelatedSkills": [
+                "WPF",
+                "Visual Studio"
+            ]
         },
         "Linux": {
             "Level": 3,
@@ -931,6 +1463,10 @@
             "LastDocumentedYear": 2018,
             "Contexts": [
                 "Independent"
+            ],
+            "RelatedSkills": [
+                "Docker",
+                "Developer Platforms"
             ]
         }
     },
@@ -940,6 +1476,9 @@
             "Comment": "Explored business workflows including orders, invoicing and related modules through YourBrand.",
             "Contexts": [
                 "Independent"
+            ],
+            "RelatedSkills": [
+                "Domain Modelling"
             ]
         },
         "Video Management (VMS)": {
@@ -949,6 +1488,9 @@
             "LastDocumentedYear": 2018,
             "Contexts": [
                 "Professional"
+            ],
+            "RelatedSkills": [
+                "WPF"
             ]
         },
         "Physical Access Control": {
@@ -959,7 +1501,10 @@
                 "Independent"
             ],
             "FirstDocumentedYear": 2017,
-            "LastDocumentedYear": 2018
+            "LastDocumentedYear": 2018,
+            "RelatedSkills": [
+                "Hardware Integration"
+            ]
         },
         "Insurance": {
             "Level": 1,
@@ -968,7 +1513,10 @@
                 "Professional"
             ],
             "FirstDocumentedYear": 2020,
-            "LastDocumentedYear": 2025
+            "LastDocumentedYear": 2025,
+            "RelatedSkills": [
+                "BankID"
+            ]
         },
         "Housing cooperative": {
             "Level": 1,
@@ -977,7 +1525,10 @@
                 "Professional"
             ],
             "FirstDocumentedYear": 2022,
-            "LastDocumentedYear": 2022
+            "LastDocumentedYear": 2022,
+            "RelatedSkills": [
+                "System Integration"
+            ]
         }
     }
 }

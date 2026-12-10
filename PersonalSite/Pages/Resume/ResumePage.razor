@@ -194,7 +194,7 @@
                 </div>
             </div>
 
-         @if (skillAreas is null)
+@if (skillAreas is null)
 {
     <text>Loading skills...</text>
 }
@@ -202,8 +202,9 @@ else
 {
     <div class="mb-4">
         <small class="text-muted">
-            Click on a skill to learn more about my experience.
-            Proficiency levels are self-assessed.
+            Technical expertise and experience across
+            professional work, independent projects and education.
+            Select a skill to learn more.
         </small>
     </div>
 
@@ -213,108 +214,88 @@ else
             <section class="skill-category">
                 <h5>@skillArea</h5>
 
-                @foreach (var (skillName, skillInfo) in skills)
-                {
-                    <details class="skill-item">
-                        <summary class="skill-row">
-                            <span class="skill-heading">
-                                <span class="skill-name">
-                                    @skillName
-                                </span>
+                                            @foreach (var (skillName, skillInfo) in skills)
+                                            {
+                                                var hasDetails =
+                                                    !string.IsNullOrWhiteSpace(skillInfo.Comment)
+                                                    || skillInfo.Link is not null;
 
-                                @if (skillInfo.ProfessionalYears is int years && years > 0)
-                                {
-                                    <span class="skill-experience">
-                                        @years @(years == 1 ? "year" : "years")
-                                        professional experience
-                                    </span>
-                                }
-                            </span>
+                                                RenderFragment heading = @<text>
+                                                    <span class="skill-heading">
+                                                        <span class="skill-name">
+                                                            @skillName
+                                                        </span>
 
-                            <span class="skill-level"
-                                  role="img"
-                                  aria-label="@SkillLevelToString(skillInfo.Level)"
-                                  title="@SkillLevelToString(skillInfo.Level)">
+                                                        @if (!string.IsNullOrWhiteSpace(skillInfo.ExperienceSummary))
+                                                        {
+                                                            <span class="skill-experience-summary">
+                                                                @skillInfo.ExperienceSummary
+                                                            </span>
+                                                        }
 
-                                @for (var i = 1; i <= 5; i++)
-                                {
-                                    <span class="skill-segment @(i <= skillInfo.Level ? "filled" : "")">
-                                    </span>
-                                }
-                            </span>
-                        </summary>
+                                                        @if (skillInfo.Contexts is { Length: > 0 })
+                                                        {
+                                                            <span class="skill-experience">
+                                                                @string.Join(" · ",
+                                                                    skillInfo.Contexts.Select(
+                                                                        SkillContextToString))
+                                                            </span>
+                                                        }
+                                                    </span>
 
-                        <div class="skill-description">
-                            <div class="skill-level-label">
-                                @SkillLevelToString(skillInfo.Level)
-                            </div>
+                                                    <span class="skill-expertise">
+                                                        @SkillLevelToString(skillInfo.Level)
+                                                    </span>
+                                                </text>;
 
-                            @if (skillInfo.Contexts is { Length: > 0 })
-                            {
-                                <div class="skill-contexts">
-                                    @foreach (var context in skillInfo.Contexts)
-                                    {
-                                        <span class="skill-context">
-                                            @SkillContextToString(context)
-                                        </span>
-                                    }
-                                </div>
-                            }
+                                                @if (hasDetails)
+                                                {
+                                                    <details class="skill-item">
+                                                        <summary class="skill-row">
+                                                            @heading
 
-                            <div class="skill-last-used">
-                                @if (skillInfo.FirstDocumentedYear is int year)
-                                {
-                                    <text>First documented: @year</text>
+                                                            <span class="skill-chevron" aria-hidden="true"></span>
+                                                        </summary>
 
-                                    <text> &bull; </text>
-                                }
+                                                        <div class="skill-description">
+                                                            @if (!string.IsNullOrWhiteSpace(skillInfo.Comment))
+                                                            {
+                                                                <p>@skillInfo.Comment</p>
+                                                            }
 
-                                @if (skillInfo.LastDocumentedYear is int year2)
-                                {
-                                    <text>Last documented: @year2</text>
-                                }
-                            </div>
+                                                            @if (skillInfo.Link is not null)
+                                                            {
+                                                                <a href="@skillInfo.Link.Href" target="_blank" rel="noopener noreferrer">
+                                                                    @skillInfo.Link.Title
+                                                                </a>
+                                                            }
+                                                        </div>
+                                                    </details>
+                                                }
+                                                else
+                                                {
+                                                    <div class="skill-item">
+                                                        <div class="skill-row skill-row-static">
+                                                            @heading
 
-
-                            @if (!string.IsNullOrWhiteSpace(skillInfo.Comment))
-                            {
-                                <p>@skillInfo.Comment</p>
-                            }
-
-                            @if (skillInfo.Link is not null)
-                            {
-                                <a href="@skillInfo.Link.Href"
-                                   target="_blank"
-                                   rel="noopener noreferrer">
-                                    @skillInfo.Link.Title
-                                </a>
-                            }
-                        </div>
-                    </details>
-                }
+                                                            <span class="skill-chevron" style="visibility: hidden"
+                                                                  aria-hidden="true"></span>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            }
             </section>
         }
     </div>
 
-    <div class="skill-legend mt-4">
-        @for (var level = 1; level <= 5; level++)
-        {
-            <span>
-                <strong>@level</strong>
-                @SkillLevelToString(level)
-            </span>
-        }
-    </div>
-
-    <div class="mt-3">
+    <div class="mt-4">
         <small class="text-muted">
-            Professional experience is estimated from
-            documented employment and assignments.
-            Independent projects are not included
-            in professional experience estimates.
+            Expertise classifications are self-assessed
+            and reflect both knowledge and practical application.
         </small>
     </div>
 }
+
                </div>
                     </div>
         </section>
@@ -383,8 +364,10 @@ else
 
         public int? ProfessionalYears { get; set; }
 
+        public string? ExperienceSummary { get; set; }
+
         public SkillContext[]? Contexts { get; set; }
-        
+
         public string? Comment { get; set; }
 
         public LinkInfo? Link { get; set; }
@@ -404,16 +387,17 @@ else
         Independent,
         Education
     }
-
+    
     string SkillLevelToString(int skillLevel)
     {
-        return skillLevel switch {
-            1 => "Novice",
-            2 => "Advanced Beginner",
-            3 => "Competent",
-            4 => "Proficient",
-            5 => "Expert",
-            _ => "Invalid"
+        return skillLevel switch
+        {
+            1 => "Familiarity",
+            2 => "Working Knowledge",
+            3 => "Applied Experience",
+            4 => "Advanced Experience",
+            5 => "Core Expertise",
+            _ => "Unspecified"
         };
     }
 
@@ -422,7 +406,7 @@ else
         return context switch
         {
             SkillContext.Professional => "Professional",
-            SkillContext.Independent => "Independent projects",
+            SkillContext.Independent => "Independent",
             SkillContext.Education => "Education",
             _ => context.ToString()
         };

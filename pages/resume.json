@@ -15,14 +15,22 @@
             "description": "Joined a small team building Solid Försäkring's customer self-service product. Established the initial Blazor application structure, implemented the supplied UI design using Bootstrap and component CSS isolation, and helped other developers adopt Blazor. Worked across frontend, ASP.NET Core APIs and service integrations, including implementing secure BankID authentication.",
             "skills": {
                 ".NET": {},
-                "C#": {},
-                "ASP.NET Core": {},
-                "Blazor": {
-                    "description": "Established the initial application structure and helped colleagues adopt Blazor."
+                "C#": {
+                    "keySkill": true
                 },
-                "REST APIs": {},
+                "ASP.NET Core": {
+                    "keySkill": true
+                },
+                "Blazor": {
+                    "description": "Established the initial application structure and helped colleagues adopt Blazor.",
+                    "keySkill": true
+                },
+                "REST APIs": {
+                    "keySkill": true
+                },
                 "BankID": {
-                    "description": "Implemented secure customer authentication."
+                    "description": "Implemented secure customer authentication.",
+                    "keySkill": true
                 },
                 "Microsoft Azure": {},
                 "Azure DevOps": {},
@@ -62,10 +70,16 @@
             "description": "Worked as a software consultant with itm8 in Malmö, with my main assignment at Solid Försäkring.",
             "skills": {
                 "Software development": {},
-                ".NET": {},
-                "C#": {},
+                ".NET": {
+                    "keySkill": true
+                },
+                "C#": {
+                    "keySkill": true
+                },
                 "Web": {},
-                "ASP.NET Core": {},
+                "ASP.NET Core": {
+                    "keySkill": true
+                },
                 "Microsoft Azure": {}
             }
         },
@@ -82,9 +96,15 @@
             "endDate": "2023-12-27",
             "description": "Contributed to the development and modernization of Telavox's central Java-based telecommunications platform, working with customer, account and provisioning data. Mapped the monolith's architecture and published diagrams in Confluence. Investigated GDPR-related customer-data cleanup and RabbitMQ-based communication between systems. Independently containerized the main application and ran it in Kubernetes as a proof of concept.",
             "skills": {
-                "Java": {},
-                "MySQL": {},
-                "RabbitMQ": {},
+                "Java": {
+                    "keySkill": true
+                },
+                "MySQL": {
+                    "keySkill": true
+                },
+                "RabbitMQ": {
+                    "keySkill": true
+                },
                 "Docker": {
                     "description": "Containerized the main telecommunications application as a proof of concept."
                 },
@@ -95,8 +115,11 @@
                 "Distributed Systems": {},
                 "JSP": {},
                 "JavaScript": {},
+                "Jira": {},
+                "Confluence": {},
                 "Software Architecture": {
-                    "description": "Mapped the monolith architecture and published diagrams in Confluence."
+                    "description": "Mapped the monolith architecture and published diagrams in Confluence.",
+                    "keySkill": true
                 }
             },
             "projects": [
@@ -116,13 +139,17 @@
                     "skills": {
                         "Java": {},
                         "RabbitMQ": {
-                            "description": "Designed a messaging-based approach to notify downstream systems of user data requiring deletion."
+                            "description": "Designed a messaging-based approach to notify downstream systems of user data requiring deletion.",
+                            "keySkill": true
                         },
                         "System Integration": {
-                            "description": "Coordinated customer-data cleanup across multiple business systems."
+                            "description": "Coordinated customer-data cleanup across multiple business systems.",
+                            "keySkill": true
                         },
                         "Distributed Systems": {},
-                        "Message-Driven Architecture": {}
+                        "Message-Driven Architecture": {
+                            "keySkill": true
+                        }
                     }
                 }
             ],
@@ -147,11 +174,18 @@
             "description": "Developed the product-page experience for CDON's Nordic e-commerce marketplace across frontend and backend. Worked within a modular web architecture with independently deployed site components. Extended the Azure Functions-based data-refiner pipeline to propagate new product information to the product page, using Azure DevOps and CI/CD.",
             "skills": {
                 ".NET": {},
-                "C#": {},
-                "ASP.NET Core": {},
-                "Razor Pages": {},
+                "C#": {
+                    "keySkill": true
+                },
+                "ASP.NET Core": {
+                    "keySkill": true
+                },
+                "Razor Pages": {
+                    "keySkill": true
+                },
                 "Azure Functions": {
-                    "description": "Extended the product-data processing pipeline to propagate new product information to product pages."
+                    "description": "Extended the product-data processing pipeline to propagate new product information to product pages.",
+                    "keySkill": true
                 },
                 "Microsoft Azure": {},
                 "Azure DevOps": {},
@@ -183,8 +217,12 @@
             "description": "Worked as a software consultant with Nexer Group in Malmö, primarily on the HSB modernization programme.",
             "skills": {
                 "Software development": {},
-                ".NET": {},
-                "C#": {}
+                ".NET": {
+                    "keySkill": true
+                },
+                "C#": {
+                    "keySkill": true
+                }
             }
         },
         {
@@ -202,17 +240,26 @@
             "description": "Contributed to backend services for a new apartment ownership-transfer process within HSB's modernization programme. Worked with ASP.NET Core, legacy database imports and service integrations, and helped colleagues debug local services interacting with shared Azure Service Bus infrastructure. Participated in the programme's architecture forum.",
             "skills": {
                 ".NET": {},
-                "C#": {},
-                "ASP.NET Core": {},
+                "C#": {
+                    "keySkill": true
+                },
+                "ASP.NET Core": {
+                    "keySkill": true
+                },
                 "Angular": {},
                 "Microsoft Azure": {},
                 "System Integration": {
-                    "description": "Worked on legacy database imports and service integrations for apartment ownership transfer."
+                    "description": "Worked on legacy database imports and service integrations for apartment ownership transfer.",
+                    "keySkill": true
                 },
-                "SQL Server": {},
+                "SQL Server": {
+                    "keySkill": true
+                },
                 "Azure Service Bus": {
-                    "description": "Helped colleagues debug local services interacting with shared messaging infrastructure."
+                    "description": "Helped colleagues debug local services interacting with shared messaging infrastructure.",
+                    "keySkill": true
                 },
+                "Azure DevOps": {},
                 "MassTransit": {}
             },
             "projects": [
@@ -241,8 +288,12 @@
             "description": "Worked as a software engineering consultant with Skymill, with an assignment at Trygg-Hansa.",
             "skills": {
                 "Software development": {},
-                ".NET": {},
-                "C#": {}
+                ".NET": {
+                    "keySkill": true
+                },
+                "C#": {
+                    "keySkill": true
+                }
             }
         },
         {
@@ -260,16 +311,24 @@
             "description": "Worked on integrating pet-insurance functionality into an established claims-management system. Investigated the questionnaire-driven claims workflow and business logic across a layered WPF and WCF application, including the implications of changes for databases and batch processing.",
             "skills": {
                 ".NET": {},
-                "C#": {},
-                "WPF": {
-                    "description": "Investigated the questionnaire-driven claims workflow in an established WPF and WCF application."
+                "C#": {
+                    "keySkill": true
                 },
-                "SQL": {},
+                "WPF": {
+                    "description": "Investigated the questionnaire-driven claims workflow in an established WPF and WCF application.",
+                    "keySkill": true
+                },
+                "SQL": {
+                    "keySkill": true
+                },
                 "Batch Processing": {
-                    "description": "Investigated the implications of claims workflow changes for batch processing."
+                    "description": "Investigated the implications of claims workflow changes for batch processing.",
+                    "keySkill": true
                 },
                 "Software Testing": {},
-                "WCF": {}
+                "WCF": {
+                    "keySkill": true
+                }
             },
             "projects": [
                 {
@@ -291,20 +350,31 @@
             "description": "Designed and built a commerce and business platform as the sole software developer, working directly with the business owner. Translated evolving business needs into software across architecture, domain modelling, databases, APIs, integrations and customer-facing applications. Implemented functionality for customers, orders, subscriptions, payments, invoicing and BankID, including Razor-based PDF invoice generation.",
             "skills": {
                 ".NET": {},
-                "C#": {},
-                "ASP.NET Core": {},
-                "Blazor": {},
-                "SQL Server": {},
+                "C#": {
+                    "keySkill": true
+                },
+                "ASP.NET Core": {
+                    "keySkill": true
+                },
+                "Blazor": {
+                    "keySkill": true
+                },
+                "SQL Server": {
+                    "keySkill": true
+                },
                 "REST APIs": {},
                 "BankID": {},
                 "Software Architecture": {
-                    "description": "Designed the overall commerce and business platform as the sole developer."
+                    "description": "Designed the overall commerce and business platform as the sole developer.",
+                    "keySkill": true
                 },
                 "Domain Modelling": {
-                    "description": "Designed customer, order and subscription models, including recurrence and delivery generation."
+                    "description": "Designed customer, order and subscription models, including recurrence and delivery generation.",
+                    "keySkill": true
                 },
                 "Product Engineering": {
-                    "description": "Translated evolving business needs into software while working directly with the business owner."
+                    "description": "Translated evolving business needs into software while working directly with the business owner.",
+                    "keySkill": true
                 },
                 "Entity Framework Core": {},
                 "TypeScript": {},
@@ -372,11 +442,18 @@
             "description": "Developed a customer-facing insurance commerce solution during an initial consulting assignment, working across frontend and backend with ASP.NET Core and Blazor. Implemented BankID-based customer onboarding and authentication. Continued developing the platform in a subsequent full-time role.",
             "skills": {
                 ".NET": {},
-                "C#": {},
-                "ASP.NET Core": {},
-                "Blazor": {},
+                "C#": {
+                    "keySkill": true
+                },
+                "ASP.NET Core": {
+                    "keySkill": true
+                },
+                "Blazor": {
+                    "keySkill": true
+                },
                 "BankID": {
-                    "description": "Implemented customer onboarding and authentication using BankID."
+                    "description": "Implemented customer onboarding and authentication using BankID.",
+                    "keySkill": true
                 }
             },
             "projects": [
@@ -405,8 +482,12 @@
             "description": "Worked as a senior .NET consultant with ESSIQ Syd, primarily in product and R&D environments at Axis Communications and Tetra Pak.",
             "skills": {
                 "Software development": {},
-                ".NET": {},
-                "C#": {}
+                ".NET": {
+                    "keySkill": true
+                },
+                "C#": {
+                    "keySkill": true
+                }
             }
         },
         {
@@ -424,18 +505,29 @@
             "description": "Contributed to a new release of an industrial software platform supporting processing and packaging systems. Worked across C# services, ASP.NET APIs, React, WPF tooling, SQL and reporting. Played a central role in consolidating two diverged repositories into a shared solution, removing duplicated projects and restructuring the codebase. Contributed to installer verification and database migration tooling.",
             "skills": {
                 ".NET": {},
-                "C#": {},
-                "ASP.NET": {},
+                "C#": {
+                    "keySkill": true
+                },
+                "ASP.NET": {
+                    "keySkill": true
+                },
                 "WPF": {
-                    "description": "Assisted in developing a database migration tool."
+                    "description": "Assisted in developing a database migration tool.",
+                    "keySkill": true
                 },
                 "React": {},
-                "SQL": {},
-                "Refactoring": {
-                    "description": "Played a central role in consolidating two diverged repositories and restructuring duplicated projects."
+                "SQL": {
+                    "keySkill": true
                 },
+                "Refactoring": {
+                    "description": "Played a central role in consolidating two diverged repositories and restructuring duplicated projects.",
+                    "keySkill": true
+                },
+                "Azure DevOps": {},
                 "Software Architecture": {},
-                "REST APIs": {}
+                "REST APIs": {
+                    "keySkill": true
+                }
             },
             "projects": [
                 {
@@ -469,10 +561,18 @@
             "description": "Developed functionality for a WPF-based Windows application for managing Axis camera systems. Contributed during restructuring for maintainability, automated testing and future cloud services. Investigated Pact for contract testing and assisted with evaluating cross-platform desktop UI approaches.",
             "skills": {
                 ".NET": {},
-                "C#": {},
-                "WPF": {},
-                "Automated testing": {},
-                "Contract testing": {},
+                "C#": {
+                    "keySkill": true
+                },
+                "WPF": {
+                    "keySkill": true
+                },
+                "Automated testing": {
+                    "keySkill": true
+                },
+                "Contract testing": {
+                    "keySkill": true
+                },
                 "Pact": {
                     "description": "Investigated Pact for contract testing of service integrations."
                 }
@@ -504,16 +604,22 @@
             "endDate": "2018-04-01",
             "description": "Worked in a cross-functional R&D team building embedded web interfaces for Axis physical access-control products. Added support for door-lock configurations and authentication methods, implemented UI integration for SimonsVoss smart locks, and helped build a React-based installer experience for the Door Station product. Collaborated with platform developers on device API design and with product specialists and hardware testers.",
             "skills": {
-                "JavaScript": {},
+                "JavaScript": {
+                    "keySkill": true
+                },
                 "TypeScript": {},
                 "Ractive.js": {},
                 "React": {
-                    "description": "Contributed to the Door Station installer interface."
+                    "description": "Contributed to the Door Station installer interface.",
+                    "keySkill": true
                 },
-                "Web APIs": {},
+                "Web APIs": {
+                    "keySkill": true
+                },
                 "Product Engineering": {},
                 "Hardware Integration": {
-                    "description": "Implemented the user-interface integration for SimonsVoss smart locks."
+                    "description": "Implemented the user-interface integration for SimonsVoss smart locks.",
+                    "keySkill": true
                 }
             },
             "projects": [
@@ -550,9 +656,15 @@
             "description": "Worked as a software engineering consultant across product development, industrial software, enterprise systems, and web applications, with assignments including Axis Communications, CellaVision, Skanska, and BRA.",
             "skills": {
                 "Software development": {},
-                "Web development": {},
-                ".NET": {},
-                "C#": {}
+                "Web development": {
+                    "keySkill": true
+                },
+                ".NET": {
+                    "keySkill": true
+                },
+                "C#": {
+                    "keySkill": true
+                }
             }
         },
         {
@@ -570,14 +682,21 @@
             "description": "Built an authenticated enterprise-search integration for Skanska's new Episerver intranet, replacing SharePoint. Connected the intranet to an external search platform through ASP.NET Web API and implemented the browser-side search experience, including presentation of classified search results.",
             "skills": {
                 ".NET": {},
-                "C#": {},
-                "JavaScript": {},
+                "C#": {
+                    "keySkill": true
+                },
+                "JavaScript": {
+                    "keySkill": true
+                },
                 "Web development": {},
                 "ASP.NET": {},
-                "ASP.NET Web API": {},
+                "ASP.NET Web API": {
+                    "keySkill": true
+                },
                 "Episerver": {},
                 "System Integration": {
-                    "description": "Connected the intranet to an external search platform through authenticated APIs."
+                    "description": "Connected the intranet to an external search platform through authenticated APIs.",
+                    "keySkill": true
                 }
             },
             "projects": [
@@ -608,11 +727,19 @@
             "description": "Worked on software for CellaVision's automated blood-cell analysis products in a regulated medical-device environment. The system combined native C++ and MFC with C#, WCF, Silverlight, and SQL Server, and required working carefully within an established product architecture. I also contributed to a training application used for blood-cell classification while the organization was preparing software for regulatory certification.",
             "skills": {
                 ".NET": {},
-                "C#": {},
-                "C++": {},
+                "C#": {
+                    "keySkill": true
+                },
+                "C++": {
+                    "keySkill": true
+                },
                 "MFC": {},
-                "WCF": {},
-                "Silverlight": {},
+                "WCF": {
+                    "keySkill": true
+                },
+                "Silverlight": {
+                    "keySkill": true
+                },
                 "SQL Server": {},
                 "Medical devices": {}
             },
@@ -642,12 +769,17 @@
             "description": "Maintained an internal charter-flight quotation and booking system built on ASP.NET Web Forms and SQL Server. Explored modernizing the user interface while retaining the existing database and business logic, including integration of a modern ASP.NET frontend with the legacy backend.",
             "skills": {
                 ".NET": {},
-                "C#": {},
+                "C#": {
+                    "keySkill": true
+                },
                 "ASP.NET": {},
                 "Knockout.js": {},
-                "SQL Server": {},
+                "SQL Server": {
+                    "keySkill": true
+                },
                 "ASP.NET Web Forms": {
-                    "description": "Maintained an existing charter-flight quotation and booking application."
+                    "description": "Maintained an existing charter-flight quotation and booking application.",
+                    "keySkill": true
                 }
             },
             "projects": [
@@ -676,17 +808,26 @@
             "description": "Continued at Teleservice after the BLIS work and broadened into systems supporting the company's broadband, fibre, IT, and communications businesses. I worked across desktop applications, hardware communication, provisioning, customer management, incident handling, web applications, and integrations with external systems. It was an environment where I could move between product software and operational systems and where I developed much of my early understanding of MVVM, dependency injection, async programming, testing, and software design.",
             "skills": {
                 ".NET": {},
-                "C#": {},
-                "WPF": {},
-                "MVVM": {},
-                "Serial Communication": {},
+                "C#": {
+                    "keySkill": true
+                },
+                "WPF": {
+                    "keySkill": true
+                },
+                "MVVM": {
+                    "keySkill": true
+                },
+                "Serial Communication": {
+                    "keySkill": true
+                },
                 "PHP": {},
                 "JavaScript": {},
                 "Node.js": {},
                 "MySQL": {},
                 "ASP.NET MVC": {},
                 "System Integration": {
-                    "description": "Worked with external systems supporting broadband and fibre provisioning and operational workflows."
+                    "description": "Worked with external systems supporting broadband and fibre provisioning and operational workflows.",
+                    "keySkill": true
                 }
             },
             "projects": [
@@ -725,14 +866,22 @@
             "description": "Started at Teleservice by working on BLIS, an emergency-alarm and automation platform used by rescue services and industrial facilities. I built BLIS Messenger, a Windows application for sending messages to handheld devices and pagers and triggering automation such as relays, doors, and voice announcements, and rebuilt BLIS Programmer for configuring BLIS equipment. The work used C#, .NET Framework, WPF, XAML, and MVVM and involved developing and testing continuously against real hardware and communication infrastructure together with the product's technical specialist.",
             "skills": {
                 ".NET": {},
-                "C#": {},
-                "WPF": {
-                    "description": "Built BLIS Messenger and rebuilt BLIS Programmer."
+                "C#": {
+                    "keySkill": true
                 },
-                "MVVM": {},
-                "Serial Communication": {},
+                "WPF": {
+                    "description": "Built BLIS Messenger and rebuilt BLIS Programmer.",
+                    "keySkill": true
+                },
+                "MVVM": {
+                    "keySkill": true
+                },
+                "Serial Communication": {
+                    "keySkill": true
+                },
                 "Hardware Integration": {
-                    "description": "Developed and tested emergency messaging and automation functionality against real equipment."
+                    "description": "Developed and tested emergency messaging and automation functionality against real equipment.",
+                    "keySkill": true
                 }
             },
             "projects": [
@@ -765,9 +914,15 @@
             "description": "Continued work from a university software-engineering project on an internal electric-vehicle charging concept. I developed mobile applications using JavaScript and Apache Cordova and contributed to the supporting web portal, giving me early experience working on a product concept across mobile and web.",
             "skills": {
                 "Software development": {},
-                "Mobile development": {},
-                "Apache Cordova": {},
-                "JavaScript": {}
+                "Mobile development": {
+                    "keySkill": true
+                },
+                "Apache Cordova": {
+                    "keySkill": true
+                },
+                "JavaScript": {
+                    "keySkill": true
+                }
             }
         },
         {
@@ -783,10 +938,18 @@
             "description": "Worked with Ericsson as part of a university software-engineering project exploring an electric-vehicle charging concept. My part focused on a Windows Phone application and evaluating approaches for building the mobile client, including HTML, JavaScript, and Apache Cordova.",
             "skills": {
                 "Software development": {},
-                "Mobile development": {},
-                "JavaScript": {},
-                "Apache Cordova": {},
-                "Windows Phone": {}
+                "Mobile development": {
+                    "keySkill": true
+                },
+                "JavaScript": {
+                    "keySkill": true
+                },
+                "Apache Cordova": {
+                    "keySkill": true
+                },
+                "Windows Phone": {
+                    "keySkill": true
+                }
             }
         },
         {
@@ -801,9 +964,15 @@
             "endDate": "2012-01-01",
             "description": "Worked part-time on an interdisciplinary healthcare proof of concept exploring how software and game mechanics could support cardiac care. I developed the web component and collaborated with people from both software and healthcare backgrounds while another part of the team worked on the accompanying mobile application.",
             "skills": {
-                "Web development": {},
-                "JavaScript": {},
-                "HTML": {}
+                "Web development": {
+                    "keySkill": true
+                },
+                "JavaScript": {
+                    "keySkill": true
+                },
+                "HTML": {
+                    "keySkill": true
+                }
             }
         }
     ],

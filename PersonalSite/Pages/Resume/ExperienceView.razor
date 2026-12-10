@@ -52,20 +52,41 @@
         </section>
     }
 
-    @if(experience.Skills?.Any() ?? false)
-    {
-        <section class="experience-detail-section">
-            <h6 class="detail-heading">Key skills</h6>
-            <div class="experience-skills">
-                @foreach (var skillName in experience.Skills)
+        @if (experience.Skills?.Any() ?? false)
+        {
+            <section class="experience-detail-section">
+                <h6 class="detail-heading">Key skills</h6>
+
+                <div class="experience-skills">
+                    @foreach (var (skillName, skillInfo) in experience.Skills)
+                    {
+                        @if (!string.IsNullOrWhiteSpace(skillInfo.Description))
+                        {
+                            <span class="resume-tag resume-tag-interactive" tabindex="0" data-bs-toggle="popover"
+                                  data-bs-trigger="hover focus" data-bs-placement="auto" data-bs-title="@skillName"
+                                  data-bs-content="@skillInfo.Description">
+                                @skillName
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="resume-tag">
+                                @skillName
+                            </span>
+                        }
+                    }
+                </div>
+
+                @if (experience.Skills.Values.Any(
+    s => !string.IsNullOrWhiteSpace(s.Description)))
                 {
-                    <div class="resume-tag">
-                        @skillName
-                    </div>
+                    <small class="text-muted">
+                        Highlighted skills include details about how they
+                        were applied in this role.
+                    </small>
                 }
-            </div>
-        </section>
-    }
+            </section>
+        }
 
     </div>
 </details>

@@ -216,9 +216,12 @@ else
 
                                             @foreach (var (skillName, skillInfo) in skills)
                                             {
+                                                var relatedExperiences = GetSkillExperiences(skillName).ToList();
                                                 var hasDetails =
                                                     !string.IsNullOrWhiteSpace(skillInfo.Comment)
-                                                    || skillInfo.Link is not null;
+                                                    || skillInfo.Link is not null
+                                                    || skillInfo.RelatedSkills is { Length: > 0 }
+                                                    || relatedExperiences.Count > 0;
 
                                                 RenderFragment heading = @<text>
                                                     <span class="skill-heading">
@@ -268,6 +271,74 @@ else
                                                                 <a href="@skillInfo.Link.Href" target="_blank" rel="noopener noreferrer">
                                                                     @skillInfo.Link.Title
                                                                 </a>
+                                                            }
+
+                                                            @if (skillInfo.RelatedSkills is { Length: > 0 })
+                                                            {
+                                                                <div class="skill-related mt-3 pt-2 border-top">
+                                                                    <h6 class="skill-applications-heading">
+                                                                        Related skills
+                                                                    </h6>
+
+                                                                    <div class="resume-tags">
+                                                                        @foreach (var relatedSkill in skillInfo.RelatedSkills)
+                                                                        {
+                                                                            <span class="resume-tag">
+                                                                                @relatedSkill
+                                                                            </span>
+                                                                        }
+                                                                    </div>
+                                                                </div>
+                                                            }
+
+                                                            @if (relatedExperiences.Count > 0)
+                                                            {
+                                                                <details class="skill-applications mt-3 pt-2 border-top">
+                                                                    <summary class="skill-applications-toggle">
+                                                                        <span class="skill-applications-heading">
+                                                                            Applied in (@relatedExperiences.Count)
+                                                                        </span>
+
+                                                                        <span class="skill-chevron" aria-hidden="true"></span>
+                                                                    </summary>
+
+                                                                    <div class="skill-applications-list">
+                                                                        @foreach (var application in relatedExperiences)
+                                                                        {
+                                                                            <div class="skill-application py-2">
+                                                                                <div
+                                                                                    class="skill-application-header d-flex justify-content-between gap-2">
+                                                                                    <strong class="skill-application-company">
+                                                                                        @application.Experience.Company
+                                                                                    </strong>
+
+                                                                                    <span class="skill-application-date">
+                                                                                        @FormatExperienceYear(application.Experience.StartDate)
+                                                                                    </span>
+                                                                                </div>
+
+                                                                                <div class="skill-application-role">
+                                                                                    @application.Experience.Title
+                                                                                </div>
+
+                                                                                @if (!string.IsNullOrWhiteSpace(application.ProjectTitle))
+                                                                                {
+                                                                                    <div class="skill-application-project">
+                                                                                        @application.ProjectTitle
+                                                                                    </div>
+                                                                                }
+
+                                                                                @if
+                                                                                                                (!string.IsNullOrWhiteSpace(application.Application.Description))
+                                                                                {
+                                                                                    <p class="skill-application-description">
+                                                                                        @application.Application.Description
+                                                                                    </p>
+                                                                                }
+                                                                            </div>
+                                                                        }
+                                                                    </div>
+                                                                </details>
                                                             }
                                                         </div>
                                                     </details>
@@ -336,6 +407,7 @@ else
                 skillAreas = JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, SkillInfo>>>(json)!;
             }));
 
+        BuildSkillExperienceIndex();
         loaded = true;
     }
 
@@ -354,6 +426,53 @@ else
         ShowMore = !ShowMore;
     }
 
+    record SkillExperience(Experience Experience, ExperienceSkill Application, string? ProjectTitle = null);
+
+    readonly Dictionary<string, List<SkillExperience>> skillExperienceIndex =
+        new(StringComparer.OrdinalIgnoreCase);
+
+    void BuildSkillExperienceIndex()
+    {
+        skillExperienceIndex.Clear();
+        if (resume is null)
+            return;
+
+        foreach (var experience in resume.Experience)
+        {
+            if (experience.Skills is not null)
+                foreach (var (skillName, application) in experience.Skills)
+                    AddSkillExperience(skillName, new SkillExperience(experience, application));
+
+            if (experience.Projects is not null)
+                foreach (var project in experience.Projects)
+                {
+                    if (project.Skills is null)
+                        continue;
+                    foreach (var (skillName, application) in project.Skills)
+                        AddSkillExperience(skillName, new SkillExperience(experience, application, project.Title));
+                }
+        }
+    }
+
+    void AddSkillExperience(string skillName, SkillExperience application)
+    {
+        if (!skillExperienceIndex.TryGetValue(skillName, out var applications))
+        {
+            applications = new();
+            skillExperienceIndex.Add(skillName, applications);
+        }
+        applications.Add(application);
+    }
+
+    IEnumerable<SkillExperience> GetSkillExperiences(string skillName)
+    {
+        return skillExperienceIndex.TryGetValue(skillName, out var applications)
+            ? applications.OrderByDescending(x => Default(x.Experience.EndDate))
+            : Enumerable.Empty<SkillExperience>();
+    }
+
+    string FormatExperienceYear(DateTime? date) => date?.Year.ToString() ?? "";
+
     class SkillInfo
     {
         public int Level { get; set; }
@@ -367,6 +486,8 @@ else
         public string? ExperienceSummary { get; set; }
 
         public SkillContext[]? Contexts { get; set; }
+
+        public string[]? RelatedSkills { get; set; }
 
         public string? Comment { get; set; }
 

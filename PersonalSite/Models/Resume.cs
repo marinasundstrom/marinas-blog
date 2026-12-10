@@ -58,13 +58,19 @@ namespace PersonalSite.Models
         public string Description { get; set; } = null!;
 
         [JsonPropertyName("skills")]
-        public string[] Skills { get; set; } = [];
+        public Dictionary<string, ExperienceSkill> Skills { get; set; } = new();
 
         [JsonPropertyName("projects")]
         public ExperienceProject[] Projects { get; set; } = [];
 
         [JsonPropertyName("achievements")]
         public Achievement[] Achievements { get; set; } = [];
+    }
+
+    public partial class ExperienceSkill
+    {
+        [JsonPropertyName("description")]
+        public string? Description { get; set; }
     }
 
     public partial class ExperienceProject
@@ -76,7 +82,7 @@ namespace PersonalSite.Models
         public string? Description { get; set; }
 
         [JsonPropertyName("skills")]
-        public string[] Skills { get; set; } = [];
+        public Dictionary<string, ExperienceSkill> Skills { get; set; } = new();
 
         [JsonPropertyName("achievements")]
         public Achievement[] Achievements { get; set; } = [];

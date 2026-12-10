@@ -105,8 +105,15 @@ dl.skills dd {
 }
 
 .skill-item {
-    margin: 0;
-    border-radius: 4px;
+    margin: 0 0 .4rem;
+    border-radius: 6px;
+    border: 1px solid var(--skill-border);
+    background-color: var(--skill-bg);
+    break-inside: avoid;
+
+    transition:
+        background-color .15s ease,
+        border-color .15s ease;
 }
 
 .skill-row {
@@ -114,10 +121,10 @@ dl.skills dd {
     align-items: flex-start;
     justify-content: space-between;
     gap: .75rem;
-    padding: .65rem .35rem;
+    padding: .65rem .75rem;
     cursor: pointer;
     list-style: none;
-    border-radius: 4px;
+    border-radius: 5px;
     transition: background-color .15s ease;
 }
 
@@ -130,7 +137,11 @@ dl.skills dd {
 }
 
 .skill-row:hover {
-    background-color: var(--bs-tertiary-bg);
+    background-color: var(--skill-hover-bg);
+}
+
+.skill-row-static:hover {
+    background-color: transparent;
 }
 
 .skill-row:focus-visible {
@@ -152,6 +163,7 @@ dl.skills dd {
 .skill-name {
     font-size: .9rem;
     font-weight: 600;
+    color: var(--bs-heading-color, var(--bs-body-color));
     min-width: 0;
     overflow-wrap: anywhere;
 }
@@ -208,7 +220,8 @@ dl.skills dd {
 /* Expanded skill */
 
 .skill-item[open] {
-    background-color: var(--bs-tertiary-bg);
+    background-color: var(--skill-open-bg);
+    border-color: var(--skill-open-border);
 }
 
 .skill-description {
@@ -559,4 +572,84 @@ dl.skills dd {
     .resume-navigation {
         display: none;
     }
+}
+
+.resume-tags,
+.resume-page ::deep .resume-tags,
+.resume-page ::deep .experience-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    margin: .5rem 0;
+}
+
+.resume-tag,
+.resume-page ::deep .resume-tag {
+    display: inline-block;
+    padding: .15rem .5rem;
+    border-radius: 4px;
+    background: var(--bs-secondary-bg);
+    color: var(--bs-secondary-color);
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.skill-applications-heading {
+    font-size: .8rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--bs-body-color);
+    margin: 0 0 .5rem;
+}
+
+.skill-related .resume-tag {
+    background-color: color-mix(in srgb,
+            var(--bs-body-color) 9%,
+            transparent);
+    color: var(--bs-body-color);
+}
+
+.skill-applications-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    cursor: pointer;
+    list-style: none;
+    padding: .25rem 0;
+}
+
+.skill-applications-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.skill-applications-toggle::marker {
+    content: "";
+}
+
+.skill-applications-toggle .skill-applications-heading {
+    margin: 0;
+}
+
+.skill-applications-toggle .skill-chevron {
+    margin: 0 .25rem 0 0;
+}
+
+.skill-applications[open]>.skill-applications-toggle .skill-chevron {
+    transform: rotate(225deg);
+}
+
+.skill-applications-toggle:hover {
+    color: var(--bs-body-color);
+}
+
+.skill-applications-toggle:focus-visible {
+    outline: 2px solid var(--brand-color);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.skill-applications-list {
+    padding-top: .5rem;
 }

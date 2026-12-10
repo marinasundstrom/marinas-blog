@@ -59,6 +59,19 @@
                 "MySQL"
             ]
         },
+        "Kotlin": {
+            "Level": 2,
+            "Comment": "Evaluated Kotlin for use in professional project. Independent project is supporting Kotlin as a first-class consumer.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "FirstDocumentedYear": 2023,
+            "RelatedSkills": [
+                "Java"
+            ]
+        },
         "JavaScript": {
             "Level": 3,
             "ExperienceSummary": "Experience across web, mobile and embedded applications",
@@ -1141,6 +1154,12 @@
                 "AI-assisted Software Engineering"
             ]
         },
+        "Automated UI Testing": {
+            "Level": 2,
+            "RelatedSkills": [
+                "Software Testing"
+            ]
+        },
         "Test-Driven Development": {
             "Level": 2,
             "Comment": "Familiar with test-first development and its application to software design.",
@@ -1321,6 +1340,23 @@
                 "Product Engineering",
                 "Frontend development",
                 "Mobile development"
+            ]
+        },
+        "Desktop application development": {
+            "Level": 4,
+            "Comment": "Designed, developed and maintained desktop applications, primarily for Windows using C# and WPF. Experience includes industrial software, device configuration tools, emergency messaging systems and enterprise applications, with an emphasis on maintainable application architecture, user interfaces and system integration.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "RelatedSkills": [
+                "C#",
+                ".NET",
+                ".NET Framework",
+                "WPF",
+                "XAML",
+                "MVVM",
+                "Software development"
             ]
         },
         "Frontend development": {

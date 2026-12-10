@@ -14,6 +14,9 @@ namespace PersonalSite.Models
 
         [JsonPropertyName("education")]
         public Education[] Education { get; set; } = null!;
+
+        [JsonPropertyName("projects")]
+        public ExperienceProject[] Projects { get; set; } = [];
     }
 
     public partial class Experience
@@ -101,6 +104,33 @@ namespace PersonalSite.Models
 
         [JsonPropertyName("portfolioId")]
         public string? PortfolioId { get; set; }
+
+        [JsonPropertyName("id")]
+        public string? Id { get; set; }
+
+        [JsonPropertyName("subtitle")]
+        public string? Subtitle { get; set; }
+
+        [JsonPropertyName("startDate")]
+        public string? StartDate { get; set; }
+
+        [JsonPropertyName("endDate")]
+        public string? EndDate { get; set; }
+
+        [JsonPropertyName("current")]
+        public bool Current { get; set; }
+
+        [JsonPropertyName("highlight")]
+        public bool Highlight { get; set; }
+
+        [JsonPropertyName("link")]
+        public string? Link { get; set; }
+
+        [JsonPropertyName("repository")]
+        public string? Repository { get; set; }
+
+        [JsonPropertyName("logo")]
+        public string? Logo { get; set; }
     }
 
     public partial class Achievement

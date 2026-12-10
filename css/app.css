@@ -37,6 +37,26 @@
   --space-7: 2.5rem;
   --space-8: 3rem;
   --toc-accent-color: #6f42c1;
+
+  --skill-bg: #f4f6f8;
+  --skill-border: #e1e6eb;
+  --skill-hover-bg: #eaf0f5;
+  --skill-open-bg: #e8eef4;
+  --skill-open-border: #c5d3df;
+}
+
+[data-bs-theme='dark'] {
+  --bs-body-color: #c9cdd2;
+  --bs-body-color-rgb: 201, 205, 210;
+  --bs-heading-color: #e9ecef;
+  --bs-secondary-color: #9ca3af;
+  --toc-accent-color: #b69af2;
+
+  --skill-bg: #303740;
+  --skill-border: #3d4650;
+  --skill-hover-bg: #39434e;
+  --skill-open-bg: #344351;
+  --skill-open-border: #506577;
 }
 
 .bg-brand {

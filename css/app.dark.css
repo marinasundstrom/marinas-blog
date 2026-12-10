@@ -1,11 +1,3 @@
-[data-bs-theme='dark'] {
-    --bs-body-color: #c9cdd2;
-    --bs-body-color-rgb: 201, 205, 210;
-    --bs-heading-color: #e9ecef;
-    --bs-secondary-color: #9ca3af;
-    --toc-accent-color: #b69af2;
-}
-
 /* Cards */
 [data-bs-theme='dark'] .card {
     background-color: #2b3137 !important;

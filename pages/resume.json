@@ -13,18 +13,24 @@
             "startDate": "2025-01-20",
             "endDate": "2025-05-05",
             "description": "Joined a small team building Solid Försäkring's customer self-service product. Established the initial Blazor application structure, implemented the supplied UI design using Bootstrap and component CSS isolation, and helped other developers adopt Blazor. Worked across frontend, ASP.NET Core APIs and service integrations, including implementing secure BankID authentication.",
-            "skills": [
-                ".NET",
-                "C#",
-                "ASP.NET Core",
-                "Blazor",
-                "REST APIs",
-                "BankID",
-                "Microsoft Azure",
-                "Azure DevOps",
-                "Software architecture",
-                "Bootstrap"
-            ],
+            "skills": {
+                ".NET": {},
+                "C#": {},
+                "ASP.NET Core": {},
+                "Blazor": {
+                    "description": "Established the initial application structure and helped colleagues adopt Blazor."
+                },
+                "REST APIs": {},
+                "BankID": {
+                    "description": "Implemented secure customer authentication."
+                },
+                "Microsoft Azure": {},
+                "Azure DevOps": {},
+                "Software Architecture": {},
+                "Bootstrap": {
+                    "description": "Implemented the supplied UI design using Bootstrap and component CSS isolation."
+                }
+            },
             "projects": [
                 {
                     "title": "My Pages",
@@ -54,14 +60,14 @@
             "startDate": "2025-01-01",
             "endDate": "2025-05-05",
             "description": "Worked as a software consultant with itm8 in Malmö, with my main assignment at Solid Försäkring.",
-            "skills": [
-                "Software development",
-                ".NET",
-                "C#",
-                "Web",
-                "ASP.NET Core",
-                "Microsoft Azure"
-            ]
+            "skills": {
+                "Software development": {},
+                ".NET": {},
+                "C#": {},
+                "Web": {},
+                "ASP.NET Core": {},
+                "Microsoft Azure": {}
+            }
         },
         {
             "title": "Software Developer",
@@ -75,18 +81,24 @@
             "startDate": "2023-03-27",
             "endDate": "2023-12-27",
             "description": "Contributed to the development and modernization of Telavox's central Java-based telecommunications platform, working with customer, account and provisioning data. Mapped the monolith's architecture and published diagrams in Confluence. Investigated GDPR-related customer-data cleanup and RabbitMQ-based communication between systems. Independently containerized the main application and ran it in Kubernetes as a proof of concept.",
-            "skills": [
-                "Java",
-                "MySQL",
-                "RabbitMQ",
-                "Docker",
-                "Kubernetes",
-                "GitHub",
-                "Distributed systems",
-                "JSP",
-                "JavaScript",
-                "System architecture"
-            ],
+            "skills": {
+                "Java": {},
+                "MySQL": {},
+                "RabbitMQ": {},
+                "Docker": {
+                    "description": "Containerized the main telecommunications application as a proof of concept."
+                },
+                "Kubernetes": {
+                    "description": "Ran the containerized application in Kubernetes as a proof of concept."
+                },
+                "GitHub": {},
+                "Distributed Systems": {},
+                "JSP": {},
+                "JavaScript": {},
+                "Software Architecture": {
+                    "description": "Mapped the monolith architecture and published diagrams in Confluence."
+                }
+            },
             "projects": [
                 {
                     "title": "Telecommunications platform",
@@ -101,13 +113,17 @@
                             "description": "Designed a messaging-based approach using RabbitMQ to notify downstream systems of user data requiring deletion, allowing each system to manage its own cleanup."
                         }
                     ],
-                    "skills": [
-                        "Java",
-                        "RabbitMQ",
-                        "System integration",
-                        "Distributed systems",
-                        "Message-driven architecture"
-                    ]
+                    "skills": {
+                        "Java": {},
+                        "RabbitMQ": {
+                            "description": "Designed a messaging-based approach to notify downstream systems of user data requiring deletion."
+                        },
+                        "System Integration": {
+                            "description": "Coordinated customer-data cleanup across multiple business systems."
+                        },
+                        "Distributed Systems": {},
+                        "Message-Driven Architecture": {}
+                    }
                 }
             ],
             "achievements": [
@@ -129,16 +145,18 @@
             "startDate": "2022-11-14",
             "endDate": "2023-01-15",
             "description": "Developed the product-page experience for CDON's Nordic e-commerce marketplace across frontend and backend. Worked within a modular web architecture with independently deployed site components. Extended the Azure Functions-based data-refiner pipeline to propagate new product information to the product page, using Azure DevOps and CI/CD.",
-            "skills": [
-                ".NET",
-                "C#",
-                "ASP.NET Core",
-                "Razor Pages",
-                "Azure Functions",
-                "Microsoft Azure",
-                "Azure DevOps",
-                "CI/CD"
-            ],
+            "skills": {
+                ".NET": {},
+                "C#": {},
+                "ASP.NET Core": {},
+                "Razor Pages": {},
+                "Azure Functions": {
+                    "description": "Extended the product-data processing pipeline to propagate new product information to product pages."
+                },
+                "Microsoft Azure": {},
+                "Azure DevOps": {},
+                "CI/CD": {}
+            },
             "projects": [
                 {
                     "title": "CDON Marketplace – Product pages",
@@ -163,11 +181,11 @@
             "startDate": "2022-04-04",
             "endDate": "2022-09-30",
             "description": "Worked as a software consultant with Nexer Group in Malmö, primarily on the HSB modernization programme.",
-            "skills": [
-                "Software development",
-                ".NET",
-                "C#"
-            ]
+            "skills": {
+                "Software development": {},
+                ".NET": {},
+                "C#": {}
+            }
         },
         {
             "title": "Software Developer",
@@ -182,17 +200,21 @@
             "startDate": "2022-04-20",
             "endDate": "2022-09-12",
             "description": "Contributed to backend services for a new apartment ownership-transfer process within HSB's modernization programme. Worked with ASP.NET Core, legacy database imports and service integrations, and helped colleagues debug local services interacting with shared Azure Service Bus infrastructure. Participated in the programme's architecture forum.",
-            "skills": [
-                ".NET",
-                "C#",
-                "ASP.NET Core",
-                "Angular",
-                "Microsoft Azure",
-                "System integration",
-                "SQL Server",
-                "Azure Service Bus",
-                "MassTransit"
-            ],
+            "skills": {
+                ".NET": {},
+                "C#": {},
+                "ASP.NET Core": {},
+                "Angular": {},
+                "Microsoft Azure": {},
+                "System Integration": {
+                    "description": "Worked on legacy database imports and service integrations for apartment ownership transfer."
+                },
+                "SQL Server": {},
+                "Azure Service Bus": {
+                    "description": "Helped colleagues debug local services interacting with shared messaging infrastructure."
+                },
+                "MassTransit": {}
+            },
             "projects": [
                 {
                     "title": "Apartment ownership transfer",
@@ -217,11 +239,11 @@
             "startDate": "2021-12-16",
             "endDate": "2022-04-04",
             "description": "Worked as a software engineering consultant with Skymill, with an assignment at Trygg-Hansa.",
-            "skills": [
-                "Software development",
-                ".NET",
-                "C#"
-            ]
+            "skills": {
+                "Software development": {},
+                ".NET": {},
+                "C#": {}
+            }
         },
         {
             "title": ".NET Developer",
@@ -236,15 +258,19 @@
             "startDate": "2022-01-11",
             "endDate": "2022-03-20",
             "description": "Worked on integrating pet-insurance functionality into an established claims-management system. Investigated the questionnaire-driven claims workflow and business logic across a layered WPF and WCF application, including the implications of changes for databases and batch processing.",
-            "skills": [
-                ".NET",
-                "C#",
-                "Windows Presentation Foundation (WPF)",
-                "SQL",
-                "Batch processing",
-                "Testing",
-                "WCF"
-            ],
+            "skills": {
+                ".NET": {},
+                "C#": {},
+                "WPF": {
+                    "description": "Investigated the questionnaire-driven claims workflow in an established WPF and WCF application."
+                },
+                "SQL": {},
+                "Batch Processing": {
+                    "description": "Investigated the implications of claims workflow changes for batch processing."
+                },
+                "Software Testing": {},
+                "WCF": {}
+            },
             "projects": [
                 {
                     "title": "Claims management",
@@ -263,21 +289,27 @@
             "startDate": "2020-05-01",
             "endDate": "2021-09-20",
             "description": "Designed and built a commerce and business platform as the sole software developer, working directly with the business owner. Translated evolving business needs into software across architecture, domain modelling, databases, APIs, integrations and customer-facing applications. Implemented functionality for customers, orders, subscriptions, payments, invoicing and BankID, including Razor-based PDF invoice generation.",
-            "skills": [
-                ".NET",
-                "C#",
-                "ASP.NET Core",
-                "Blazor",
-                "SQL Server",
-                "REST APIs",
-                "BankID",
-                "Software architecture",
-                "Domain modelling",
-                "Product engineering",
-                "Entity Framework Core",
-                "TypeScript",
-                "Bootstrap"
-            ],
+            "skills": {
+                ".NET": {},
+                "C#": {},
+                "ASP.NET Core": {},
+                "Blazor": {},
+                "SQL Server": {},
+                "REST APIs": {},
+                "BankID": {},
+                "Software Architecture": {
+                    "description": "Designed the overall commerce and business platform as the sole developer."
+                },
+                "Domain Modelling": {
+                    "description": "Designed customer, order and subscription models, including recurrence and delivery generation."
+                },
+                "Product Engineering": {
+                    "description": "Translated evolving business needs into software while working directly with the business owner."
+                },
+                "Entity Framework Core": {},
+                "TypeScript": {},
+                "Bootstrap": {}
+            },
             "projects": [
                 {
                     "title": "Commerce and business platform",
@@ -338,13 +370,15 @@
             "startDate": "2020-02-01",
             "endDate": "2020-05-01",
             "description": "Developed a customer-facing insurance commerce solution during an initial consulting assignment, working across frontend and backend with ASP.NET Core and Blazor. Implemented BankID-based customer onboarding and authentication. Continued developing the platform in a subsequent full-time role.",
-            "skills": [
-                ".NET",
-                "C#",
-                "ASP.NET Core",
-                "Blazor",
-                "BankID"
-            ],
+            "skills": {
+                ".NET": {},
+                "C#": {},
+                "ASP.NET Core": {},
+                "Blazor": {},
+                "BankID": {
+                    "description": "Implemented customer onboarding and authentication using BankID."
+                }
+            },
             "projects": [
                 {
                     "title": "Insurance commerce website",
@@ -369,11 +403,11 @@
             "startDate": "2018-04-01",
             "endDate": "2020-05-01",
             "description": "Worked as a senior .NET consultant with ESSIQ Syd, primarily in product and R&D environments at Axis Communications and Tetra Pak.",
-            "skills": [
-                "Software development",
-                ".NET",
-                "C#"
-            ]
+            "skills": {
+                "Software development": {},
+                ".NET": {},
+                "C#": {}
+            }
         },
         {
             "title": ".NET Senior Expert",
@@ -388,17 +422,21 @@
             "startDate": "2019-01-01",
             "endDate": "2019-12-30",
             "description": "Contributed to a new release of an industrial software platform supporting processing and packaging systems. Worked across C# services, ASP.NET APIs, React, WPF tooling, SQL and reporting. Played a central role in consolidating two diverged repositories into a shared solution, removing duplicated projects and restructuring the codebase. Contributed to installer verification and database migration tooling.",
-            "skills": [
-                ".NET",
-                "C#",
-                "ASP.NET",
-                "Windows Presentation Foundation (WPF)",
-                "React",
-                "SQL",
-                "Refactoring",
-                "Software architecture",
-                "REST APIs"
-            ],
+            "skills": {
+                ".NET": {},
+                "C#": {},
+                "ASP.NET": {},
+                "WPF": {
+                    "description": "Assisted in developing a database migration tool."
+                },
+                "React": {},
+                "SQL": {},
+                "Refactoring": {
+                    "description": "Played a central role in consolidating two diverged repositories and restructuring duplicated projects."
+                },
+                "Software Architecture": {},
+                "REST APIs": {}
+            },
             "projects": [
                 {
                     "title": "PlantMaster",
@@ -429,14 +467,16 @@
             "startDate": "2018-04-01",
             "endDate": "2018-11-30",
             "description": "Developed functionality for a WPF-based Windows application for managing Axis camera systems. Contributed during restructuring for maintainability, automated testing and future cloud services. Investigated Pact for contract testing and assisted with evaluating cross-platform desktop UI approaches.",
-            "skills": [
-                ".NET",
-                "C#",
-                "Windows Presentation Foundation (WPF)",
-                "Automated testing",
-                "Contract testing",
-                "Pact"
-            ],
+            "skills": {
+                ".NET": {},
+                "C#": {},
+                "WPF": {},
+                "Automated testing": {},
+                "Contract testing": {},
+                "Pact": {
+                    "description": "Investigated Pact for contract testing of service integrations."
+                }
+            },
             "projects": [
                 {
                     "title": "Camera management software",
@@ -463,15 +503,19 @@
             "startDate": "2017-05-01",
             "endDate": "2018-04-01",
             "description": "Worked in a cross-functional R&D team building embedded web interfaces for Axis physical access-control products. Added support for door-lock configurations and authentication methods, implemented UI integration for SimonsVoss smart locks, and helped build a React-based installer experience for the Door Station product. Collaborated with platform developers on device API design and with product specialists and hardware testers.",
-            "skills": [
-                "JavaScript",
-                "TypeScript",
-                "Ractive.js",
-                "React",
-                "Web APIs",
-                "Product engineering",
-                "Hardware integration"
-            ],
+            "skills": {
+                "JavaScript": {},
+                "TypeScript": {},
+                "Ractive.js": {},
+                "React": {
+                    "description": "Contributed to the Door Station installer interface."
+                },
+                "Web APIs": {},
+                "Product Engineering": {},
+                "Hardware Integration": {
+                    "description": "Implemented the user-interface integration for SimonsVoss smart locks."
+                }
+            },
             "projects": [
                 {
                     "title": "Physical access control",
@@ -504,12 +548,12 @@
             "startDate": "2016-05-01",
             "endDate": "2018-04-01",
             "description": "Worked as a software engineering consultant across product development, industrial software, enterprise systems, and web applications, with assignments including Axis Communications, CellaVision, Skanska, and BRA.",
-            "skills": [
-                "Software development",
-                "Web development",
-                ".NET",
-                "C#"
-            ]
+            "skills": {
+                "Software development": {},
+                "Web development": {},
+                ".NET": {},
+                "C#": {}
+            }
         },
         {
             "title": "Software Developer",
@@ -524,16 +568,18 @@
             "startDate": "2017-02-01",
             "endDate": "2017-05-01",
             "description": "Built an authenticated enterprise-search integration for Skanska's new Episerver intranet, replacing SharePoint. Connected the intranet to an external search platform through ASP.NET Web API and implemented the browser-side search experience, including presentation of classified search results.",
-            "skills": [
-                ".NET",
-                "C#",
-                "JavaScript",
-                "Web development",
-                "ASP.NET",
-                "ASP.NET Web API",
-                "Episerver",
-                "System integration"
-            ],
+            "skills": {
+                ".NET": {},
+                "C#": {},
+                "JavaScript": {},
+                "Web development": {},
+                "ASP.NET": {},
+                "ASP.NET Web API": {},
+                "Episerver": {},
+                "System Integration": {
+                    "description": "Connected the intranet to an external search platform through authenticated APIs."
+                }
+            },
             "projects": [
                 {
                     "title": "Enterprise search integration",
@@ -560,16 +606,16 @@
             "startDate": "2016-08-01",
             "endDate": "2017-02-01",
             "description": "Worked on software for CellaVision's automated blood-cell analysis products in a regulated medical-device environment. The system combined native C++ and MFC with C#, WCF, Silverlight, and SQL Server, and required working carefully within an established product architecture. I also contributed to a training application used for blood-cell classification while the organization was preparing software for regulatory certification.",
-            "skills": [
-                ".NET",
-                "C#",
-                "C++",
-                "MFC",
-                "WCF",
-                "Silverlight",
-                "SQL Server",
-                "Medical devices"
-            ],
+            "skills": {
+                ".NET": {},
+                "C#": {},
+                "C++": {},
+                "MFC": {},
+                "WCF": {},
+                "Silverlight": {},
+                "SQL Server": {},
+                "Medical devices": {}
+            },
             "projects": [
                 {
                     "title": "Automated blood-cell analysis software",
@@ -594,14 +640,16 @@
             "startDate": "2016-05-01",
             "endDate": "2016-07-01",
             "description": "Maintained an internal charter-flight quotation and booking system built on ASP.NET Web Forms and SQL Server. Explored modernizing the user interface while retaining the existing database and business logic, including integration of a modern ASP.NET frontend with the legacy backend.",
-            "skills": [
-                ".NET",
-                "C#",
-                "ASP.NET",
-                "Knockout.js",
-                "SQL Server",
-                "ASP.NET Web Forms"
-            ],
+            "skills": {
+                ".NET": {},
+                "C#": {},
+                "ASP.NET": {},
+                "Knockout.js": {},
+                "SQL Server": {},
+                "ASP.NET Web Forms": {
+                    "description": "Maintained an existing charter-flight quotation and booking application."
+                }
+            },
             "projects": [
                 {
                     "title": "Charter flight quotation and booking",
@@ -626,19 +674,21 @@
             "startDate": "2014-08-01",
             "endDate": "2016-03-01",
             "description": "Continued at Teleservice after the BLIS work and broadened into systems supporting the company's broadband, fibre, IT, and communications businesses. I worked across desktop applications, hardware communication, provisioning, customer management, incident handling, web applications, and integrations with external systems. It was an environment where I could move between product software and operational systems and where I developed much of my early understanding of MVVM, dependency injection, async programming, testing, and software design.",
-            "skills": [
-                ".NET",
-                "C#",
-                "Windows Presentation Foundation (WPF)",
-                "MVVM",
-                "Serial communication",
-                "PHP",
-                "JavaScript",
-                "Node.js",
-                "MySQL",
-                "ASP.NET MVC",
-                "System integration"
-            ],
+            "skills": {
+                ".NET": {},
+                "C#": {},
+                "WPF": {},
+                "MVVM": {},
+                "Serial Communication": {},
+                "PHP": {},
+                "JavaScript": {},
+                "Node.js": {},
+                "MySQL": {},
+                "ASP.NET MVC": {},
+                "System Integration": {
+                    "description": "Worked with external systems supporting broadband and fibre provisioning and operational workflows."
+                }
+            },
             "projects": [
                 {
                     "title": "TBR – Broadband and fibre provisioning",
@@ -673,14 +723,18 @@
             "startDate": "2014-01-01",
             "endDate": "2014-08-01",
             "description": "Started at Teleservice by working on BLIS, an emergency-alarm and automation platform used by rescue services and industrial facilities. I built BLIS Messenger, a Windows application for sending messages to handheld devices and pagers and triggering automation such as relays, doors, and voice announcements, and rebuilt BLIS Programmer for configuring BLIS equipment. The work used C#, .NET Framework, WPF, XAML, and MVVM and involved developing and testing continuously against real hardware and communication infrastructure together with the product's technical specialist.",
-            "skills": [
-                ".NET",
-                "C#",
-                "Windows Presentation Foundation (WPF)",
-                "MVVM",
-                "Serial communication",
-                "Hardware integration"
-            ],
+            "skills": {
+                ".NET": {},
+                "C#": {},
+                "WPF": {
+                    "description": "Built BLIS Messenger and rebuilt BLIS Programmer."
+                },
+                "MVVM": {},
+                "Serial Communication": {},
+                "Hardware Integration": {
+                    "description": "Developed and tested emergency messaging and automation functionality against real equipment."
+                }
+            },
             "projects": [
                 {
                     "title": "BLIS Messenger",
@@ -709,12 +763,12 @@
             "startDate": "2012-06-01",
             "endDate": "2012-08-01",
             "description": "Continued work from a university software-engineering project on an internal electric-vehicle charging concept. I developed mobile applications using JavaScript and Apache Cordova and contributed to the supporting web portal, giving me early experience working on a product concept across mobile and web.",
-            "skills": [
-                "Software development",
-                "Mobile development",
-                "Apache Cordova",
-                "JavaScript"
-            ]
+            "skills": {
+                "Software development": {},
+                "Mobile development": {},
+                "Apache Cordova": {},
+                "JavaScript": {}
+            }
         },
         {
             "title": "Software Developer",
@@ -727,13 +781,13 @@
             "startDate": "2012-01-01",
             "endDate": "2012-06-01",
             "description": "Worked with Ericsson as part of a university software-engineering project exploring an electric-vehicle charging concept. My part focused on a Windows Phone application and evaluating approaches for building the mobile client, including HTML, JavaScript, and Apache Cordova.",
-            "skills": [
-                "Software development",
-                "Mobile development",
-                "JavaScript",
-                "Apache Cordova",
-                "Windows Phone"
-            ]
+            "skills": {
+                "Software development": {},
+                "Mobile development": {},
+                "JavaScript": {},
+                "Apache Cordova": {},
+                "Windows Phone": {}
+            }
         },
         {
             "title": "Student Web Developer",
@@ -746,11 +800,11 @@
             "startDate": "2011-06-01",
             "endDate": "2012-01-01",
             "description": "Worked part-time on an interdisciplinary healthcare proof of concept exploring how software and game mechanics could support cardiac care. I developed the web component and collaborated with people from both software and healthcare backgrounds while another part of the team worked on the accompanying mobile application.",
-            "skills": [
-                "Web development",
-                "JavaScript",
-                "HTML"
-            ]
+            "skills": {
+                "Web development": {},
+                "JavaScript": {},
+                "HTML": {}
+            }
         }
     ],
     "education": [

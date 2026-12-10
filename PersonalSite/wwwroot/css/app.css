@@ -59,6 +59,17 @@
   --skill-open-border: #506577;
 }
 
+:root,
+[data-bs-theme='light'] {
+  --industry-tag-bg: #eee8f5;
+  --industry-tag-color: #695283;
+}
+
+[data-bs-theme='dark'] {
+  --industry-tag-bg: #3d354c;
+  --industry-tag-color: #cbb8e8;
+}
+
 .bg-brand {
   background-color: var(--brand-color) !important;
 }

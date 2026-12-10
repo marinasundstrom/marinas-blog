@@ -54,6 +54,9 @@
                         }
                     ]
                 }
+            ],
+            "industries": [
+                "Insurance"
             ]
         },
         {
@@ -81,7 +84,10 @@
                     "keySkill": true
                 },
                 "Microsoft Azure": {}
-            }
+            },
+            "industries": [
+                "IT Consulting"
+            ]
         },
         {
             "title": "Software Developer",
@@ -158,6 +164,9 @@
                     "title": "Architecture documentation",
                     "description": "Mapped the application architecture and shared system diagrams with colleagues."
                 }
+            ],
+            "industries": [
+                "Telecommunications"
             ]
         },
         {
@@ -202,6 +211,9 @@
                         }
                     ]
                 }
+            ],
+            "industries": [
+                "E-commerce"
             ]
         },
         {
@@ -223,7 +235,10 @@
                 "C#": {
                     "keySkill": true
                 }
-            }
+            },
+            "industries": [
+                "IT Consulting"
+            ]
         },
         {
             "title": "Software Developer",
@@ -273,6 +288,9 @@
                         }
                     ]
                 }
+            ],
+            "industries": [
+                "Real Estate"
             ]
         },
         {
@@ -294,7 +312,10 @@
                 "C#": {
                     "keySkill": true
                 }
-            }
+            },
+            "industries": [
+                "IT Consulting"
+            ]
         },
         {
             "title": ".NET Developer",
@@ -335,6 +356,9 @@
                     "title": "Claims management",
                     "description": "Investigated integration of pet-insurance functionality into the existing claims workflow."
                 }
+            ],
+            "industries": [
+                "Insurance"
             ]
         },
         {
@@ -425,6 +449,9 @@
                     "title": "Source control",
                     "description": "Introduced Git into the development workflow."
                 }
+            ],
+            "industries": [
+                "Commerce"
             ]
         },
         {
@@ -467,6 +494,10 @@
                         }
                     ]
                 }
+            ],
+            "industries": [
+                "Commerce",
+                "Insurance"
             ]
         },
         {
@@ -488,7 +519,10 @@
                 "C#": {
                     "keySkill": true
                 }
-            }
+            },
+            "industries": [
+                "IT Consulting"
+            ]
         },
         {
             "title": ".NET Senior Expert",
@@ -544,6 +578,10 @@
                         }
                     ]
                 }
+            ],
+            "industries": [
+                "Industrial Automation",
+                "Manufacturing"
             ]
         },
         {
@@ -588,6 +626,9 @@
                         }
                     ]
                 }
+            ],
+            "industries": [
+                "Physical Security"
             ]
         },
         {
@@ -641,6 +682,9 @@
                     "title": "Door Station",
                     "description": "Contributed to the React-based installer interface."
                 }
+            ],
+            "industries": [
+                "Physical Security"
             ]
         },
         {
@@ -665,7 +709,10 @@
                 "C#": {
                     "keySkill": true
                 }
-            }
+            },
+            "industries": [
+                "IT Consulting"
+            ]
         },
         {
             "title": "Software Developer",
@@ -710,6 +757,9 @@
                         }
                     ]
                 }
+            ],
+            "industries": [
+                "Construction"
             ]
         },
         {
@@ -752,6 +802,10 @@
                     "title": "Blood-cell classification training application",
                     "description": "Contributed to the browser-based training tool."
                 }
+            ],
+            "industries": [
+                "Healthcare",
+                "Medical Devices"
             ]
         },
         {
@@ -793,6 +847,9 @@
                         }
                     ]
                 }
+            ],
+            "industries": [
+                "Aviation"
             ]
         },
         {
@@ -851,6 +908,9 @@
                     "title": "Productization",
                     "description": "Continued developing BLIS Messenger after the internship and contributed to preparing it for commercial release."
                 }
+            ],
+            "industries": [
+                "Telecommunications"
             ]
         },
         {
@@ -899,6 +959,9 @@
                     "title": "BLIS Programmer",
                     "description": "Rebuilt the configuration application for BLIS equipment."
                 }
+            ],
+            "industries": [
+                "Telecommunications"
             ]
         },
         {
@@ -923,7 +986,10 @@
                 "JavaScript": {
                     "keySkill": true
                 }
-            }
+            },
+            "industries": [
+                "Telecommunications"
+            ]
         },
         {
             "title": "Software Developer",
@@ -950,7 +1016,10 @@
                 "Windows Phone": {
                     "keySkill": true
                 }
-            }
+            },
+            "industries": [
+                "Telecommunications"
+            ]
         },
         {
             "title": "Student Web Developer",
@@ -973,7 +1042,10 @@
                 "HTML": {
                     "keySkill": true
                 }
-            }
+            },
+            "industries": [
+                "Healthcare"
+            ]
         }
     ],
     "education": [

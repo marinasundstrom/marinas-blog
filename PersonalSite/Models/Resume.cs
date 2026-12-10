@@ -39,6 +39,13 @@ namespace PersonalSite.Models
         [JsonPropertyName("companyLogo")]
         public string? CompanyLogo { get; set; }
 
+        /// Industries in which the individual gained experience
+        /// through the work performed in this role or assignment.
+        /// Does not necessarily represent the employer's industry.
+        /// </summary>
+        [JsonPropertyName("industries")]
+        public string[] Industries { get; set; } = [];
+
         [JsonPropertyName("link")]
         public string? Link { get; set; }
 

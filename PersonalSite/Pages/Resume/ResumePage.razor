@@ -2,9 +2,8 @@
 @page "/cv"
 @using System.IO
 @using System.Linq
-@using System.Text.Json
-@using System.Text.Json.Serialization
 @using PersonalSite.Models
+@using System.Text.Json
 @inject HttpClient Http
 @inject IJSRuntime JSRuntime
 
@@ -370,6 +369,32 @@ else
                </div>
                     </div>
         </section>
+
+
+@if (resume is not null && skillAreas is not null)
+{
+    <section class="mt-4 mb-4">
+        <div class="card bg-body-tertiary shadow-sm">
+            <div class="card-body m-md-4">
+
+                <h2 id="competency-graph" class="pt-0 mt-0">
+                    Competency Graph
+                </h2>
+
+                <p class="resume-hint">
+                    Explore the relationships between my technical
+                    skills, professional experience, projects
+                    and industry experience.
+                </p>
+
+                <SkillGraph Resume="@resume"
+                            SkillAreas="@skillAreas" />
+
+            </div>
+        </div>
+    </section>
+}
+
                                 </div>
         }
     </article>
@@ -473,41 +498,6 @@ else
 
     string FormatExperienceYear(DateTime? date) => date?.Year.ToString() ?? "";
 
-    class SkillInfo
-    {
-        public int Level { get; set; }
-
-        public int? FirstDocumentedYear { get; set; }
-
-        public int? LastDocumentedYear { get; set; }
-
-        public int? ProfessionalYears { get; set; }
-
-        public string? ExperienceSummary { get; set; }
-
-        public SkillContext[]? Contexts { get; set; }
-
-        public string[]? RelatedSkills { get; set; }
-
-        public string? Comment { get; set; }
-
-        public LinkInfo? Link { get; set; }
-    }
-
-    class LinkInfo
-    {
-        public string Title { get; set; } = string.Empty;
-
-        public string Href { get; set; } = string.Empty;
-    }
-
-    [JsonConverter(typeof(JsonStringEnumConverter))]
-    enum SkillContext
-    {
-        Professional,
-        Independent,
-        Education
-    }
     
     string SkillLevelToString(int skillLevel)
     {

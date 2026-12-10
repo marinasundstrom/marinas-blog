@@ -1,0 +1,64 @@
+@using PersonalSite.Models
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime JSRuntime
+
+<div class="skill-graph">
+    <div @ref="container" class="skill-graph-container"></div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public Resume Resume { get; set; } = null!;
+
+    [Parameter, EditorRequired]
+    public IDictionary<string, Dictionary<string, SkillInfo>>
+        SkillAreas
+    { get; set; } = null!;
+
+    private ElementReference container;
+    private IJSObjectReference? module;
+    private IJSObjectReference? graph;
+
+    private bool dirty = true;
+
+    protected override void OnParametersSet()
+    {
+        dirty = true;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!dirty)
+            return;
+
+        dirty = false;
+
+        module ??= await JSRuntime.InvokeAsync<IJSObjectReference>(
+            "import", "./js/skillGraph.js");
+
+        if (graph is not null)
+        {
+            await graph.InvokeVoidAsync("dispose");
+            await graph.DisposeAsync();
+        }
+
+        var data = CompetencyGraphBuilder.Build(
+            Resume, SkillAreas);
+
+        graph = await module.InvokeAsync<IJSObjectReference>(
+            "createGraph", container, data);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (graph is not null)
+        {
+            await graph.InvokeVoidAsync("dispose");
+            await graph.DisposeAsync();
+        }
+
+        if (module is not null)
+            await module.DisposeAsync();
+    }
+}

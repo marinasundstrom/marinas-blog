@@ -1,0 +1,204 @@
+namespace PersonalSite.Models;
+
+public static class CompetencyGraphBuilder
+{
+    public static CompetencyGraph Build(
+        Resume resume,
+        IDictionary<string, Dictionary<string, SkillInfo>> skillAreas)
+    {
+        var nodes = new Dictionary<string, GraphNode>(
+            StringComparer.OrdinalIgnoreCase);
+
+        var edges = new List<GraphEdge>();
+
+        var edgeKeys = new HashSet<string>(
+            StringComparer.OrdinalIgnoreCase);
+
+        var skillIds = new Dictionary<string, string>(
+            StringComparer.OrdinalIgnoreCase);
+
+        void AddNode(GraphNode node)
+        {
+            nodes.TryAdd(node.Id, node);
+        }
+
+        void AddEdge(
+            string source,
+            string target,
+            string type,
+            bool keySkill = false,
+            string? description = null)
+        {
+            if (!nodes.ContainsKey(source) ||
+                !nodes.ContainsKey(target))
+                return;
+
+            if (string.Equals(source, target,
+                StringComparison.OrdinalIgnoreCase))
+                return;
+
+            var key = type == "related"
+                ? string.Join("|", new[] { source, target }
+                    .OrderBy(x => x, StringComparer.OrdinalIgnoreCase))
+                    + "|" + type
+                : $"{source}|{target}|{type}";
+
+            if (!edgeKeys.Add(key))
+                return;
+
+            edges.Add(new GraphEdge(
+                source, target, type, keySkill, description));
+        }
+
+        // Create all canonical skill nodes first.
+
+        foreach (var (category, skills) in skillAreas)
+        {
+            foreach (var (name, skill) in skills)
+            {
+                var id = $"skill:{name}";
+
+                skillIds.Add(name, id);
+
+                AddNode(new GraphNode(
+                    Id: id,
+                    Label: name,
+                    Type: "skill",
+                    Category: category,
+                    Description: skill.Comment,
+                    Level: skill.Level
+                ));
+            }
+        }
+
+        // Create semantic skill relationships.
+
+        foreach (var skills in skillAreas.Values)
+        {
+            foreach (var (name, skill) in skills)
+            {
+                foreach (var related in skill.RelatedSkills ?? [])
+                {
+                    if (skillIds.TryGetValue(related, out var target))
+                    {
+                        AddEdge(skillIds[name], target, "related");
+                    }
+                }
+            }
+        }
+
+        void AddSkillApplications(
+            string source,
+            Dictionary<string, ExperienceSkill> applications)
+        {
+            foreach (var (name, application) in applications)
+            {
+                if (!skillIds.TryGetValue(name, out var target))
+                    continue;
+
+                AddEdge(
+                    source,
+                    target,
+                    "applied",
+                    application.KeySkill,
+                    application.Description
+                );
+            }
+        }
+
+        void AddProject(
+            ExperienceProject project,
+            string id,
+            string? parentId = null)
+        {
+            AddNode(new GraphNode(
+                Id: id,
+                Label: project.Title,
+                Type: parentId is null
+                    ? "independent-project"
+                    : "project",
+                Category: project.Subtitle,
+                Description: project.Description,
+                Period: FormatProjectPeriod(project)
+            ));
+
+            if (parentId is not null)
+                AddEdge(parentId, id, "contains");
+
+            AddSkillApplications(id, project.Skills);
+        }
+
+        // Professional experience and associated projects.
+
+        foreach (var experience in resume.Experience)
+        {
+            var id =
+                $"experience:{experience.Company}:" +
+                $"{experience.StartDate:yyyy-MM-dd}:" +
+                $"{experience.Title}";
+
+            AddNode(new GraphNode(
+                Id: id,
+                Label: experience.Company,
+                Type: "experience",
+                Category: experience.Title,
+                Description: experience.Description,
+                Period: $"{experience.StartDate:yyyy-MM} – " +
+                    (experience.Current
+                        ? "Present"
+                        : experience.EndDate?.ToString("yyyy-MM") ?? "")
+            ));
+
+            AddSkillApplications(id, experience.Skills);
+
+            for (var i = 0; i < experience.Projects.Length; i++)
+            {
+                var project = experience.Projects[i];
+
+                AddProject(
+                    project,
+                    $"{id}:project:{project.Id ?? $"{i}:{project.Title}"}",
+                    id
+                );
+            }
+
+            foreach (var industry in experience.Industries)
+            {
+                var industryId = $"industry:{industry}";
+
+                AddNode(new GraphNode(
+                    Id: industryId,
+                    Label: industry,
+                    Type: "industry"
+                ));
+
+                AddEdge(id, industryId, "industry");
+            }
+        }
+
+        // Independent projects.
+
+        foreach (var project in resume.Projects)
+        {
+            AddProject(
+                project,
+                $"independent:{project.Id ?? project.Title}"
+            );
+        }
+
+        return new CompetencyGraph(
+            nodes.Values.ToArray(),
+            edges
+        );
+    }
+
+    private static string? FormatProjectPeriod(
+        ExperienceProject project)
+    {
+        if (project.StartDate is null)
+            return null;
+
+        return $"{project.StartDate} – " +
+            (project.Current ? "Present" : project.EndDate ?? "");
+    }
+}

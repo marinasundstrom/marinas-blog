@@ -34,10 +34,27 @@
                 },
                 "Microsoft Azure": {},
                 "Azure DevOps": {},
-                "Software Architecture": {},
-                "Bootstrap": {
-                    "description": "Implemented the supplied UI design using Bootstrap and component CSS isolation."
-                }
+                "Software Architecture": {
+                    "description": "Established the initial Blazor application structure, including component organization and CSS isolation."
+                },
+                "Frontend development": {
+                    "description": "Established the Blazor frontend and translated the supplied UI design into reusable components."
+                },
+                "Backend development": {
+                    "description": "Developed and integrated ASP.NET Core APIs supporting customer self-service functionality."
+                },
+                "Full-Stack Development": {
+                    "description": "Worked across the customer-facing application, backend APIs and service integrations.",
+                    "keySkill": true
+                },
+                "System Integration": {
+                    "description": "Integrated the customer self-service application with the client's existing BankID service.",
+                    "keySkill": true
+                },
+                "Authentication": {
+                    "description": "Implemented secure customer authentication using BankID."
+                },
+                "JavaScript": {}
             },
             "projects": [
                 {
@@ -79,7 +96,7 @@
                 "C#": {
                     "keySkill": true
                 },
-                "Web": {},
+                "Web development": {},
                 "ASP.NET Core": {
                     "keySkill": true
                 },
@@ -108,6 +125,7 @@
                 "MySQL": {
                     "keySkill": true
                 },
+                "SQL": {},
                 "RabbitMQ": {
                     "keySkill": true
                 },
@@ -121,11 +139,22 @@
                 "Distributed Systems": {},
                 "JSP": {},
                 "JavaScript": {},
-                "Jira": {},
-                "Confluence": {},
                 "Software Architecture": {
                     "description": "Mapped the monolith architecture and published diagrams in Confluence.",
                     "keySkill": true
+                },
+                "Backend development": {
+                    "description": "Worked on customer, account and provisioning functionality."
+                },
+                "Monolithic Architecture": {
+                    "description": "Mapped the central Java monolith."
+                },
+                "Jira": {},
+                "Confluent": {},
+                "Serilog": {},
+                "Grafana": {},
+                "Kotlin": {
+                    "description": "Evaluated Kotlin for use in data retention service."
                 }
             },
             "projects": [
@@ -198,7 +227,17 @@
                 },
                 "Microsoft Azure": {},
                 "Azure DevOps": {},
-                "CI/CD": {}
+                "CI/CD": {},
+                "Full-Stack Development": {
+                    "description": "Developed product pages and supporting data processing."
+                },
+                "Frontend development": {
+                    "description": "Developed the product-page experience."
+                },
+                "Backend development": {
+                    "description": "Extended the product-data pipeline."
+                },
+                "Software Testing": {}
             },
             "projects": [
                 {
@@ -261,6 +300,7 @@
                 "ASP.NET Core": {
                     "keySkill": true
                 },
+                "Entity Framework Core": {},
                 "Angular": {},
                 "Microsoft Azure": {},
                 "System Integration": {
@@ -275,7 +315,10 @@
                     "keySkill": true
                 },
                 "Azure DevOps": {},
-                "MassTransit": {}
+                "MassTransit": {},
+                "Backend development": {
+                    "description": "Contributed to backend services for apartment ownership transfer."
+                }
             },
             "projects": [
                 {
@@ -346,9 +389,14 @@
                     "description": "Investigated the implications of claims workflow changes for batch processing.",
                     "keySkill": true
                 },
-                "Software Testing": {},
                 "WCF": {
                     "keySkill": true
+                },
+                "Desktop application development": {
+                    "description": "Investigated an established WPF claims-management application."
+                },
+                "Layered Architecture": {
+                    "description": "Investigated business logic across a layered WPF and WCF application."
                 }
             },
             "projects": [
@@ -386,12 +434,14 @@
                 "SQL Server": {
                     "keySkill": true
                 },
+                "SQL": {},
                 "REST APIs": {},
                 "BankID": {},
                 "Software Architecture": {
                     "description": "Designed the overall commerce and business platform as the sole developer.",
                     "keySkill": true
                 },
+                "Distributed Monolith": {},
                 "Domain Modelling": {
                     "description": "Designed customer, order and subscription models, including recurrence and delivery generation.",
                     "keySkill": true
@@ -402,7 +452,21 @@
                 },
                 "Entity Framework Core": {},
                 "TypeScript": {},
-                "Bootstrap": {}
+                "Bootstrap": {},
+                "Full-Stack Development": {
+                    "description": "Built the commerce platform across UI, APIs and persistence."
+                },
+                "Backend development": {
+                    "description": "Implemented business logic, persistence and APIs."
+                },
+                "Frontend development": {
+                    "description": "Developed customer-facing applications."
+                },
+                "Git": {
+                    "description": "Introduced Git into the development workflow."
+                },
+                "PHP": {},
+                "MySql": {}
             },
             "projects": [
                 {
@@ -481,6 +545,12 @@
                 "BankID": {
                     "description": "Implemented customer onboarding and authentication using BankID.",
                     "keySkill": true
+                },
+                "Full-Stack Development": {
+                    "description": "Developed the insurance commerce solution across frontend and backend."
+                },
+                "Authentication": {
+                    "description": "Implemented BankID onboarding."
                 }
             },
             "projects": [
@@ -549,6 +619,7 @@
                     "description": "Assisted in developing a database migration tool.",
                     "keySkill": true
                 },
+                "XAML": {},
                 "React": {},
                 "SQL": {
                     "keySkill": true
@@ -561,6 +632,19 @@
                 "Software Architecture": {},
                 "REST APIs": {
                     "keySkill": true
+                },
+                "MVVM": {},
+                "Full-Stack Development": {},
+                "Frontend development": {},
+                "Backend development": {},
+                "Desktop application development": {
+                    "description": "Assisted with a WPF database migration tool."
+                },
+                "ASP.NET Web API": {},
+                "Software Testing": {},
+                "Automated UI Testing": {
+                    "title": "Automated UI testing evaluation",
+                    "description": "Explored automated UI testing approaches for WPF-based tools."
                 }
             },
             "projects": [
@@ -575,6 +659,10 @@
                         {
                             "title": "Database migration tooling",
                             "description": "Assisted in developing a WPF migration tool."
+                        },
+                        {
+                            "title": "Automated UI testing",
+                            "description": "Explore UI testing for WPF tools."
                         }
                     ]
                 }
@@ -605,6 +693,7 @@
                 "WPF": {
                     "keySkill": true
                 },
+                "XAML": {},
                 "Automated testing": {
                     "keySkill": true
                 },
@@ -613,6 +702,13 @@
                 },
                 "Pact": {
                     "description": "Investigated Pact for contract testing of service integrations."
+                },
+                "Frontend development": {},
+                "Desktop application development": {
+                    "description": "Developed functionality for the Windows camera management application."
+                },
+                "Software Testing": {
+                    "description": "Contributed in an environment restructuring for automated testing and investigated contract testing."
                 }
             },
             "projects": [
@@ -648,20 +744,20 @@
                 "JavaScript": {
                     "keySkill": true
                 },
-                "TypeScript": {},
                 "Ractive.js": {},
                 "React": {
                     "description": "Contributed to the Door Station installer interface.",
                     "keySkill": true
                 },
-                "Web APIs": {
+                "REST APIs": {
                     "keySkill": true
                 },
                 "Product Engineering": {},
                 "Hardware Integration": {
                     "description": "Implemented the user-interface integration for SimonsVoss smart locks.",
                     "keySkill": true
-                }
+                },
+                "Frontend development": {}
             },
             "projects": [
                 {
@@ -744,6 +840,10 @@
                 "System Integration": {
                     "description": "Connected the intranet to an external search platform through authenticated APIs.",
                     "keySkill": true
+                },
+                "Frontend development": {},
+                "Authentication": {
+                    "description": "Implemented authenticated access to protected search content."
                 }
             },
             "projects": [
@@ -790,8 +890,13 @@
                 "Silverlight": {
                     "keySkill": true
                 },
+                "XAML": {},
                 "SQL Server": {},
-                "Medical devices": {}
+                "Desktop application development": {
+                    "description": "Worked within a mixed native and managed medical-device application."
+                },
+                "Full-Stack Development": {},
+                "TypeScript": {}
             },
             "projects": [
                 {
@@ -834,6 +939,12 @@
                 "ASP.NET Web Forms": {
                     "description": "Maintained an existing charter-flight quotation and booking application.",
                     "keySkill": true
+                },
+                "Legacy Modernization": {
+                    "description": "Explored incremental modernization of the charter booking application."
+                },
+                "Stored Procedures": {
+                    "description": "Used existing stored procedures in a modernization prototype."
                 }
             },
             "projects": [
@@ -881,11 +992,30 @@
                 "JavaScript": {},
                 "Node.js": {},
                 "MySQL": {},
+                "SQL": {},
                 "ASP.NET MVC": {},
                 "System Integration": {
                     "description": "Worked with external systems supporting broadband and fibre provisioning and operational workflows.",
                     "keySkill": true
-                }
+                },
+                "Desktop application development": {
+                    "description": "Developed desktop applications and hardware-facing tools."
+                },
+                "Web development": {
+                    "description": "Worked on operational web applications."
+                },
+                "Dependency Injection": {
+                    "description": "Developed practical understanding of dependency injection."
+                },
+                "Asynchronous Programming": {
+                    "description": "Developed practical understanding of async programming."
+                },
+                "Software Testing": {
+                    "description": "Developed early practical understanding of testing."
+                },
+                "C++": {},
+                "Knockout.js": {},
+                "Git": {}
             },
             "projects": [
                 {
@@ -942,7 +1072,19 @@
                 "Hardware Integration": {
                     "description": "Developed and tested emergency messaging and automation functionality against real equipment.",
                     "keySkill": true
-                }
+                },
+                "Desktop application development": {
+                    "description": "Built BLIS Messenger and rebuilt BLIS Programmer."
+                },
+                ".NET Framework": {
+                    "description": "Used .NET Framework for BLIS applications."
+                },
+                "XAML": {
+                    "description": "Developed WPF interfaces using XAML."
+                },
+                "ASP.NET MVC": {},
+                "Knockout.js": {},
+                "Git": {}
             },
             "projects": [
                 {
@@ -985,6 +1127,9 @@
                 },
                 "JavaScript": {
                     "keySkill": true
+                },
+                "Web development": {
+                    "description": "Contributed to the supporting web portal."
                 }
             },
             "industries": [
@@ -1015,6 +1160,9 @@
                 },
                 "Windows Phone": {
                     "keySkill": true
+                },
+                "HTML": {
+                    "description": "Evaluated HTML-based mobile client approaches."
                 }
             },
             "industries": [
@@ -1093,6 +1241,188 @@
                 "Spanish"
             ],
             "link": null
+        }
+    ],
+    "projects": [
+        {
+            "id": "raven",
+            "title": "Raven",
+            "subtitle": "Programming language and SDK for .NET",
+            "startDate": "2024-01",
+            "endDate": null,
+            "current": true,
+            "highlight": true,
+            "description": "A general-purpose programming language and SDK for .NET, exploring compiler architecture, language design and developer tooling.",
+            "skills": {
+                "C#": {
+                    "keySkill": true
+                },
+                ".NET": {
+                    "keySkill": true
+                },
+                "Programming language design": {
+                    "keySkill": true,
+                    "description": "Designed unions, pattern matching and explicit handling of absence and expected failure."
+                },
+                "Compiler Architecture": {
+                    "keySkill": true,
+                    "description": "Designed a Roslyn-inspired compiler-as-a-service architecture supporting semantic analysis, tooling and macros."
+                },
+                "Developer Experience": {
+                    "keySkill": true,
+                    "description": "Developed SDK integration, language server, editor extension and a browser-based playground."
+                },
+                "Software Architecture": {},
+                "Software Testing": {}
+            }
+        },
+        {
+            "id": "yourbrand",
+            "title": "YourBrand",
+            "subtitle": "Modular business software platform",
+            "startDate": "2021-01",
+            "endDate": null,
+            "current": true,
+            "highlight": true,
+            "description": "A modular business software prototype combining commerce, finance, inventory and operational workflows through a shared portal and customer-facing store.",
+            "skills": {
+                ".NET": {
+                    "keySkill": true
+                },
+                "ASP.NET Core": {
+                    "keySkill": true
+                },
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "Integrated domain-specific user interfaces into a shared portal."
+                },
+                "Product Engineering": {
+                    "keySkill": true
+                },
+                "Domain Modelling": {
+                    "keySkill": true,
+                    "description": "Modelled business functionality across commerce, orders, finance and inventory."
+                },
+                "Software Architecture": {
+                    "keySkill": true,
+                    "description": "Evolved service organization from Clean Architecture towards vertical slices and composed domain-specific UI modules in a shared portal."
+                },
+                "Distributed Systems": {
+                    "keySkill": true,
+                    "description": "Developed largely independent domain services with shared infrastructure."
+                },
+                "Cloud-native Development": {
+                    "keySkill": true
+                },
+                "TypeScript": {},
+                "SQL Server": {},
+                "Docker": {},
+                "Docker Compose": {},
+                "RabbitMQ": {},
+                "GitHub Actions": {},
+                "Microsoft Azure": {},
+                "Azure Container Apps": {},
+                "Azure Entra": {},
+                "Azure Blob Storage": {},
+                "Azure Service Bus": {},
+                "CI/CD": {},
+                "MassTransit": {},
+                "REST APIs": {},
+                "Serilog": {},
+                "OpenTelemetry": {},
+                "Grafana": {},
+                "Event-Driven Architecture": {},
+                "Message-Driven Architecture": {},
+                "Distributed Tracing": {},
+                "Structured Logging": {},
+                "Microsoft Aspire": {},
+                "User Experience": {},
+                "Distributed Monolith": {},
+                "Microservices": {},
+                "C#": {}
+            }
+        },
+        {
+            "id": "cloudshell",
+            "title": "CloudShell",
+            "subtitle": "Self-hosted developer platform",
+            "startDate": "2026-01",
+            "endDate": null,
+            "current": true,
+            "highlight": true,
+            "description": "A resource-oriented developer platform exploring cloud-native application development for self-hosted environments.",
+            "skills": {
+                "Developer Platforms": {
+                    "keySkill": true,
+                    "description": "Explored resource-oriented application hosting and infrastructure management."
+                },
+                "Developer Experience": {
+                    "keySkill": true
+                },
+                "Cloud-native Development": {
+                    "keySkill": true,
+                    "description": "Explored cloud-style application development in self-hosted environments."
+                },
+                "Distributed Systems": {
+                    "keySkill": true
+                },
+                ".NET": {
+                    "keySkill": true
+                },
+                "Docker": {
+                    "keySkill": true
+                },
+                "ASP.NET Core": {},
+                "Kubernetes": {},
+                "SQL Server": {},
+                "RabbitMQ": {},
+                "Java": {},
+                "JavaScript": {},
+                "TypeScript": {}
+            }
+        },
+        {
+            "id": "myservicebus",
+            "title": "MyServiceBus",
+            "subtitle": "Cross-platform messaging framework",
+            "startDate": "2025",
+            "endDate": null,
+            "current": true,
+            "highlight": true,
+            "description": "A messaging framework exploring a MassTransit-inspired programming model for Java and .NET.",
+            "skills": {
+                "Java": {
+                    "keySkill": true
+                },
+                "C#": {
+                    "keySkill": true
+                },
+                ".NET": {
+                    "keySkill": true
+                },
+                "RabbitMQ": {
+                    "keySkill": true
+                },
+                "Distributed Systems": {
+                    "keySkill": true
+                },
+                "API Design": {
+                    "keySkill": true,
+                    "description": "Explored a common messaging programming model across Java and .NET."
+                },
+                "OpenTelemetry": {},
+                "Azure Service Bus": {
+                    "description": "Tested complete messaging flows against real Azure Service Bus infrastructure."
+                },
+                "Microsoft Azure": {},
+                "Software Testing": {
+                    "description": "Validated messaging integrations against real cloud services, including Amazon SQS."
+                },
+                "Message-Driven Architecture": {
+                    "keySkill": true,
+                    "description": "Designed a messaging framework for Java and .NET."
+                }
+            }
         }
     ]
 }

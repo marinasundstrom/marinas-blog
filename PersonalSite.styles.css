@@ -437,6 +437,39 @@ ol.timeline>li:last-child>div[b-gzzl0v4m7v] {
         transition: none;
     }
 }
+
+/* Industry context */
+
+.experience-industries[b-tsvu0eooe1] {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .4rem .65rem;
+    margin: .25rem 0 .85rem;
+}
+
+.experience-industries-label[b-tsvu0eooe1] {
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--bs-secondary-color);
+}
+
+.experience-industry-tags[b-tsvu0eooe1] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+}
+
+.experience-industry-tag[b-tsvu0eooe1] {
+    display: inline-block;
+    padding: .15rem .5rem;
+    border-radius: 4px;
+    background-color: var(--industry-tag-bg);
+    color: var(--industry-tag-color);
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
 /* /Pages/Resume/ResumePage.razor.rz.scp.css */
 .card[b-duje4fbsg8] {
     border: 0;

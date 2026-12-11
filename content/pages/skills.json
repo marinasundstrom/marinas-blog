@@ -306,7 +306,7 @@
                 "Title": "Website",
                 "Href": "https://react.dev/"
             },
-            "Comment": "Professional experience with web interfaces at Axis and Tetra Pak.",
+            "Comment": "Professional experience developing component-based web interfaces at Axis and Tetra Pak.",
             "Contexts": [
                 "Professional"
             ],
@@ -314,7 +314,24 @@
             "FirstDocumentedYear": 2017,
             "RelatedSkills": [
                 "Frontend development",
-                "JavaScript"
+                "JavaScript",
+                "Redux"
+            ]
+        },
+        "Redux": {
+            "Level": 2,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://redux.js.org/"
+            },
+            "Comment": "Experience with predictable application state management, centralized state stores, actions and reducers in React applications.",
+            "Contexts": [
+                "Professional"
+            ],
+            "LastDocumentedYear": 2019,
+            "FirstDocumentedYear": 2017,
+            "RelatedSkills": [
+                "React"
             ]
         },
         "Angular": {

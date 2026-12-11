@@ -694,6 +694,7 @@
                     "keySkill": true
                 },
                 "XAML": {},
+                "SOLID Design": {},
                 "Automated testing": {
                     "keySkill": true
                 },
@@ -749,6 +750,7 @@
                     "description": "Contributed to the Door Station installer interface.",
                     "keySkill": true
                 },
+                "Redux": {},
                 "REST APIs": {
                     "keySkill": true
                 },

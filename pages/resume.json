@@ -1092,6 +1092,27 @@
                 {
                     "title": "BLIS Messenger",
                     "description": "Developed a Windows application for emergency messaging and automation.",
+                    "skills": {
+                        "C#": {
+                            "keySkill": true
+                        },
+                        ".NET Framework": {},
+                        "WPF": {
+                            "keySkill": true,
+                            "description": "Developed the Windows application for emergency messaging and automation."
+                        },
+                        "XAML": {},
+                        "MVVM": {
+                            "keySkill": true
+                        },
+                        "Desktop application development": {
+                            "keySkill": true
+                        },
+                        "Hardware Integration": {
+                            "keySkill": true,
+                            "description": "Implemented and tested emergency messaging and automation functionality against real equipment."
+                        }
+                    },
                     "achievements": [
                         {
                             "title": "Hardware-integrated application development",
@@ -1101,7 +1122,24 @@
                 },
                 {
                     "title": "BLIS Programmer",
-                    "description": "Rebuilt the configuration application for BLIS equipment."
+                    "description": "Rebuilt the configuration application for BLIS equipment.",
+                    "skills": {
+                        "C#": {
+                            "keySkill": true
+                        },
+                        ".NET Framework": {},
+                        "WPF": {
+                            "keySkill": true,
+                            "description": "Rebuilt the Windows-based configuration application for BLIS equipment."
+                        },
+                        "XAML": {},
+                        "MVVM": {
+                            "keySkill": true
+                        },
+                        "Desktop application development": {
+                            "keySkill": true
+                        }
+                    }
                 }
             ],
             "industries": [
@@ -1251,6 +1289,9 @@
             "title": "CheckedExceptions",
             "subtitle": "Checked exception analysis for C#",
             "description": "A Roslyn-based static analysis tool introducing checked exception semantics to C#. Analyzes exception propagation and handling, providing compiler diagnostics for exceptions that are neither handled nor explicitly declared.",
+            "startDate": "2024-09",
+            "endDate": null,
+            "current": false,
             "highlight": true,
             "skills": {
                 "C#": {
@@ -1283,7 +1324,7 @@
             "id": "raven",
             "title": "Raven",
             "subtitle": "Programming language and SDK for .NET",
-            "startDate": "2024-01",
+            "startDate": "2024-11",
             "endDate": null,
             "current": true,
             "highlight": true,
@@ -1361,13 +1402,30 @@
                 "Docker": {},
                 "Docker Compose": {},
                 "RabbitMQ": {},
-                "GitHub Actions": {},
-                "Microsoft Azure": {},
-                "Azure Container Apps": {},
-                "Azure Entra": {},
+                "Microsoft Azure": {
+                    "keySkill": true,
+                    "description": "Adapted the distributed business platform for Azure hosting, including cloud resource configuration, container deployment, service identities and scaling."
+                },
+                "Azure Container Apps": {
+                    "keySkill": true,
+                    "description": "Configured container-based hosting for independently deployed application services."
+                },
+                "Azure Entra": {
+                    "description": "Worked with application identities and access configuration for cloud-hosted services."
+                },
                 "Azure Blob Storage": {},
-                "Azure Service Bus": {},
-                "CI/CD": {},
+                "Azure Service Bus": {
+                    "description": "Worked with cloud-based messaging and explored queue-based scaling of application services."
+                },
+                "Bicep": {
+                    "description": "Evaluated infrastructure-as-code templates for provisioning Azure resources."
+                },
+                "GitHub Actions": {
+                    "description": "Configured separate deployment workflows for application services targeting Azure."
+                },
+                "CI/CD": {
+                    "description": "Established automated build and deployment workflows for independently deployed services."
+                },
                 "MassTransit": {},
                 "REST APIs": {},
                 "Serilog": {},
@@ -1474,7 +1532,77 @@
                 },
                 "AI-integrated Software Engineering": {
                     "description": "Used coding agents to implement and verify integration tests against real cloud messaging infrastructure, including Azure Service Bus and Amazon SQS."
+                },
+                "MassTransit": {
+                    "description": "Modeled MyServiceBus after MassTransit."
                 }
+            }
+        },
+        {
+            "id": "access-control",
+            "title": "Access Control",
+            "subtitle": "Cloud-connected physical access control system",
+            "startDate": "2017",
+            "highlight": true,
+            "description": "An independent IoT and physical access control project connecting Raspberry Pi-based access points with cloud-hosted services, a web application and a mobile client. Explored hardware integration, event-driven communication, real-time monitoring and remote access management.",
+            "skills": {
+                "C#": {
+                    "keySkill": true
+                },
+                ".NET": {
+                    "keySkill": true
+                },
+                "ASP.NET Core": {
+                    "keySkill": true,
+                    "description": "Developed backend services for access management, device communication and event logging."
+                },
+                "Microsoft Azure": {
+                    "keySkill": true,
+                    "description": "Designed and implemented a cloud-connected IoT system using Azure hosting, device connectivity, event streaming and mobile notifications."
+                },
+                "Azure IoT Hub": {
+                    "keySkill": true,
+                    "description": "Connected Raspberry Pi-based access points to cloud services."
+                },
+                "Azure App Service": {
+                    "description": "Hosted backend application services supporting access management."
+                },
+                "Azure Event Hubs": {
+                    "keySkill": true,
+                    "description": "Used event streaming to communicate access-related events between devices and backend services."
+                },
+                "Azure Notification Hubs": {
+                    "description": "Delivered mobile notifications for access-related events."
+                },
+                "Hardware Integration": {
+                    "keySkill": true,
+                    "description": "Integrated Raspberry Pi devices with magnetic sensors, RFID readers and access-control hardware."
+                },
+                "Distributed Systems": {
+                    "keySkill": true,
+                    "description": "Designed communication between physical devices, cloud services, web applications and mobile clients."
+                },
+                "System Integration": {
+                    "keySkill": true
+                },
+                "Event-Driven Architecture": {
+                    "description": "Designed event-based communication for access events and notifications."
+                },
+                "Blazor": {
+                    "description": "Developed a web application for access management and real-time access logs."
+                },
+                "SignalR": {
+                    "description": "Delivered real-time access-log updates to the web application."
+                },
+                "Xamarin.Forms": {
+                    "description": "Developed a mobile application for monitoring and remotely controlling the access system."
+                },
+                "Mobile development": {},
+                "Software Architecture": {
+                    "description": "Later restructured the application using Clean Architecture and a distributed service architecture."
+                },
+                "Docker": {},
+                "MassTransit": {}
             }
         }
     ]

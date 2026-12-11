@@ -27,7 +27,8 @@ public static class CompetencyGraphBuilder
             string target,
             string type,
             bool keySkill = false,
-            string? description = null)
+            string? description = null,
+            SkillRelationshipType? relationshipType = null)
         {
             if (!nodes.ContainsKey(source) ||
                 !nodes.ContainsKey(target))
@@ -37,17 +38,22 @@ public static class CompetencyGraphBuilder
                 StringComparison.OrdinalIgnoreCase))
                 return;
 
-            var key = type == "related"
+            var symmetric = type == "related" &&
+                relationshipType is null or SkillRelationshipType.Related
+                    or SkillRelationshipType.AlternativeTo;
+
+            var endpoints = symmetric
                 ? string.Join("|", new[] { source, target }
                     .OrderBy(x => x, StringComparer.OrdinalIgnoreCase))
-                    + "|" + type
-                : $"{source}|{target}|{type}";
+                : $"{source}|{target}";
+
+            var key = $"{endpoints}|{type}|{relationshipType}";
 
             if (!edgeKeys.Add(key))
                 return;
 
             edges.Add(new GraphEdge(
-                source, target, type, keySkill, description));
+                source, target, type, keySkill, description, relationshipType));
         }
 
         // Create all canonical skill nodes first.
@@ -77,11 +83,14 @@ public static class CompetencyGraphBuilder
         {
             foreach (var (name, skill) in skills)
             {
-                foreach (var related in skill.RelatedSkills ?? [])
+                foreach (var (related, relationship) in skill.RelatedSkills ?? [])
                 {
                     if (skillIds.TryGetValue(related, out var target))
                     {
-                        AddEdge(skillIds[name], target, "related");
+                        AddEdge(
+                            skillIds[name], target, "related",
+                            description: relationship.Description,
+                            relationshipType: relationship.Type);
                     }
                 }
             }

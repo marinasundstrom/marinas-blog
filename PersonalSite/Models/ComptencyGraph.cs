@@ -22,5 +22,6 @@ public record GraphEdge(
     string Target,
     string Type,
     bool KeySkill = false,
-    string? Description = null
+    string? Description = null,
+    SkillRelationshipType? RelationshipType = null
 );

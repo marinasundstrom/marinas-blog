@@ -21,10 +21,18 @@
     private IJSObjectReference? graph;
 
     private bool dirty = true;
+    private Resume? previousResume;
+    private IDictionary<string, Dictionary<string, SkillInfo>>? previousSkillAreas;
 
     protected override void OnParametersSet()
     {
-        dirty = true;
+        if (!ReferenceEquals(previousResume, Resume) ||
+            !ReferenceEquals(previousSkillAreas, SkillAreas))
+        {
+            previousResume = Resume;
+            previousSkillAreas = SkillAreas;
+            dirty = true;
+        }
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

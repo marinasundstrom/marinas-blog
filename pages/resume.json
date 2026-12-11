@@ -2210,6 +2210,123 @@
                     "description": "Added tests covering API endpoints and failure scenarios."
                 }
             ]
+        },
+        {
+            "id": "commuter",
+            "title": "Commuter",
+            "type": "Independent",
+            "openSource": true,
+            "subtitle": "Location-aware public transport application",
+            "startDate": "2019-11",
+            "endDate": "2021-02",
+            "current": false,
+            "highlight": false,
+            "repository": "https://github.com/marinasundstrom/commuter",
+            "description": "A cross-platform mobile application for daily commuters in the Skåne region of Sweden. Uses the user's location to identify nearby public transport stops and display upcoming departures through integration with Skånetrafiken's public API. Designed around the everyday needs of commuters, with automatically refreshed departure information and an interface inspired by physical departure boards.",
+            "skills": {
+                "C#": {
+                    "keySkill": true
+                },
+                ".NET": {},
+                "Xamarin.Forms": {
+                    "keySkill": true,
+                    "description": "Developed a cross-platform mobile application for iOS and Android."
+                },
+                "MVVM": {},
+                "Mobile development": {
+                    "keySkill": true
+                },
+                "System Integration": {
+                    "keySkill": true,
+                    "description": "Integrated the application with Skånetrafiken's public transport API."
+                },
+                "User Experience": {
+                    "keySkill": true,
+                    "description": "Designed a location-aware departure interface inspired by public transport departure boards."
+                },
+                "Product Engineering": {
+                    "description": "Defined user stories and acceptance criteria based on the everyday needs of commuters."
+                },
+                "Asynchronous Programming": {
+                    "description": "Implemented automatically refreshed departure information and manual refresh functionality."
+                }
+            }
+        },
+        {
+            "id": "audio-player",
+            "title": "Audio Player",
+            "type": "Independent",
+            "subtitle": "Cross-platform network audio control application",
+            "startDate": "2017",
+            "endDate": "2018",
+            "current": false,
+            "highlight": false,
+            "repository": "https://github.com/marinasundstrom/AudioPlayer-18",
+            "description": "An independent cross-platform mobile application for controlling Axis network speakers, developed to explore mobile application development and software design in .NET. Supports audio playback control, browsing on-device music libraries, automatic speaker discovery and management of speaker zones. Built using Xamarin.Forms, a custom MVVM library and Reactive Extensions. The project is not affiliated with Axis Communications.",
+            "skills": {
+                "C#": {
+                    "keySkill": true
+                },
+                ".NET": {},
+                "Xamarin.Forms": {
+                    "keySkill": true
+                },
+                "Mobile development": {
+                    "keySkill": true
+                },
+                "MVVM": {
+                    "keySkill": true,
+                    "description": "Designed and implemented a custom MVVM library for structuring the application."
+                },
+                "Reactive Extensions": {
+                    "keySkill": true,
+                    "description": "Applied Reactive Extensions within the mobile application."
+                },
+                "System Integration": {
+                    "keySkill": true,
+                    "description": "Integrated the mobile application with network speaker APIs for playback, media libraries and zone management."
+                },
+                "Hardware Integration": {
+                    "description": "Developed application functionality for discovering and controlling physical network speakers."
+                },
+                "Network Programming": {
+                    "description": "Implemented automatic discovery of network speakers using ZeroConf."
+                },
+                "Software Architecture": {
+                    "description": "Structured the application around MVVM, reactive programming and device API integrations."
+                }
+            }
+        },
+        {
+            "id": "vb-lite",
+            "title": "VB Lite",
+            "type": "Educational",
+            "openSource": true,
+            "subtitle": "Visual Basic compiler for .NET",
+            "startDate": "2011",
+            "endDate": "2011",
+            "current": false,
+            "highlight": false,
+            "repository": "https://github.com/marinasundstrom/vb-lite-compiler",
+            "description": "A partial Visual Basic compiler developed during a compiler construction course at Blekinge Institute of Technology in 2011. Written in C# and targeting .NET Framework 4.0, the compiler supports executable modules and functions, expression parsing, selected object-oriented language constructs and source-level error diagnostics.",
+            "skills": {
+                "C#": {
+                    "keySkill": true
+                },
+                ".NET Framework": {
+                    "keySkill": true
+                },
+                "Compiler Architecture": {
+                    "keySkill": true,
+                    "description": "Designed and implemented a compiler inspired by the Mono C# and Small Basic compilers."
+                },
+                "Programming language design": {
+                    "description": "Explored language semantics through a partial implementation of Visual Basic."
+                },
+                "Software Architecture": {
+                    "description": "Structured the compiler around language processing, code generation and diagnostics."
+                }
+            }
         }
     ]
 }

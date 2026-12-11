@@ -51,12 +51,46 @@ export function createGraph(container, data) {
     const markerId = `skill-graph-arrow-${++graphSequence}`;
     let selectedId = null;
     let simulation;
+    let restoring = true;
+    let pendingCenter = false;
+    const typeKeys = Object.keys(colors);
+    const relationKeys = [...Object.keys(structural), ...Object.keys(semantics)];
+    const typeInputs = new Map();
+    function readState() {
+        const p = new URL(location.href).searchParams;
+        selectedId = allNodes.find(n => n.id === p.get("node"))?.id ?? null;
+        displayMode = ["simple", "selected", "all"].includes(p.get("mode")) ? p.get("mode") : "selected";
+        keySkillsOnly = p.get("key") === "1";
+        for (const [set, keys, param] of [[enabledTypes, typeKeys, "types"], [enabledRelations, relationKeys, "relations"]]) {
+            set.clear();
+            const values = p.has(param) ? p.get(param).split(",") : keys;
+            for (const key of keys) if (values.includes(key)) set.add(key);
+        }
+        if (selectedId) enabledTypes.add(allNodes.find(n => n.id === selectedId).type);
+        return p.get("q") ?? "";
+    }
+    function stateUrl() {
+        const url = new URL(location.href);
+        const p = url.searchParams;
+        for (const key of ["node", "mode", "key", "types", "relations", "q"]) p.delete(key);
+        if (selectedId) p.set("node", selectedId);
+        if (displayMode !== "selected") p.set("mode", displayMode);
+        if (keySkillsOnly) p.set("key", "1");
+        if (enabledTypes.size !== typeKeys.length) p.set("types", typeKeys.filter(k => enabledTypes.has(k)).join(","));
+        if (enabledRelations.size !== relationKeys.length) p.set("relations", relationKeys.filter(k => enabledRelations.has(k)).join(","));
+        if (search.property("value")) p.set("q", search.property("value"));
+        return url.href;
+    }
+    function syncUrl() {
+        if (!restoring) history.replaceState(history.state, "", stateUrl());
+    }
+    const initialQuery = readState();
 
     const toolbar = controls.append("div").attr("class", "graph-toolbar");
     const search = toolbar.append("input").attr("aria-label", "Find a skill or experience")
         .attr("type", "search")
         .attr("class", "form-control form-control-sm")
-        .attr("placeholder", "Find a skill or experience...");
+        .attr("placeholder", "Find a skill or experience...").property("value", initialQuery);
 
     const mode = toolbar.append("select")
         .attr("class", "form-select form-select-sm graph-mode")
@@ -79,9 +113,9 @@ export function createGraph(container, data) {
     for (const [type, color] of Object.entries(colors)) {
         const label = filters.append("label");
 
-        label.append("input")
+        const input = label.append("input")
             .attr("type", "checkbox")
-            .property("checked", true)
+            .property("checked", enabledTypes.has(type))
             .on("change", function () {
                 if (this.checked)
                     enabledTypes.add(type);
@@ -91,6 +125,7 @@ export function createGraph(container, data) {
                 render();
             });
 
+        typeInputs.set(type, input);
         label.append("span")
             .attr("class", "graph-legend-dot")
             .style("background", color);
@@ -100,8 +135,8 @@ export function createGraph(container, data) {
 
     const keyFilter = filters.append("label");
 
-    keyFilter.append("input")
-        .attr("type", "checkbox")
+    const keyInput = keyFilter.append("input")
+        .attr("type", "checkbox").property("checked", keySkillsOnly)
         .on("change", function () {
             keySkillsOnly = this.checked;
             render();
@@ -115,7 +150,7 @@ export function createGraph(container, data) {
     const relationInputs = relationFilters.selectAll("label")
         .data([...Object.keys(structural), ...Object.keys(semantics)])
         .join("label");
-    relationInputs.append("input").attr("type", "checkbox").property("checked", true)
+    relationInputs.append("input").attr("type", "checkbox").property("checked", d => enabledRelations.has(d))
         .on("change", function (_, type) {
             this.checked ? enabledRelations.add(type) : enabledRelations.delete(type);
             render();
@@ -143,6 +178,7 @@ export function createGraph(container, data) {
     const zoom = d3.zoom()
         .scaleExtent([0.1, 5])
         .on("zoom", event => {
+            if (event.sourceEvent) pendingCenter = false;
             viewport.attr("transform", event.transform);
         });
 
@@ -156,11 +192,40 @@ export function createGraph(container, data) {
                 .duration(350)
                 .call(zoom.transform, d3.zoomIdentity);
 
+            pendingCenter = false;
             selectedId = null;
             search.property("value", "");
             highlight();
         });
 
+    const share = toolbar.append("button").attr("type", "button")
+        .attr("class", "btn btn-sm btn-outline-secondary").text("Share view")
+        .on("click", async () => {
+            const url = stateUrl();
+            try {
+                await navigator.clipboard.writeText(url);
+                shareStatus.text("Link copied.");
+            } catch {
+                shareStatus.text("Copy the link below:");
+                shareLink.property("value", url).style("display", null).node().select();
+            }
+        });
+    const shareStatus = controls.append("small").attr("role", "status").attr("class", "graph-hint");
+    const shareLink = controls.append("input").attr("class", "form-control form-control-sm")
+        .attr("aria-label", "Shareable graph link").attr("readonly", true).style("display", "none");
+    function centerSelected() {
+        const node = nodes?.find(n => n.id === selectedId);
+        if (!node || !Number.isFinite(node.x) || !Number.isFinite(node.y)) return;
+        const k = 1.5;
+        svg.interrupt().call(zoom.transform, d3.zoomIdentity.translate(width / 2, height / 2).scale(k).translate(-node.x, -node.y));
+    }
+    function selectNode(id) {
+        selectedId = id;
+        search.property("value", "");
+        pendingCenter = !!id && simulation?.alpha() > simulation?.alphaMin();
+        centerSelected();
+        highlight();
+    }
     const edgeLayer = viewport.append("g");
     const labelLayer = viewport.append("g").attr("class", "graph-edge-labels");
     const nodeLayer = viewport.append("g");
@@ -287,7 +352,8 @@ export function createGraph(container, data) {
 
                 nodeSelection.attr("transform", d =>
                     `translate(${d.x},${d.y})`);
-            });
+                if (pendingCenter) centerSelected();
+            }).on("end", () => { pendingCenter = false; });
 
         nodeSelection.call(d3.drag()
             .on("start", (event, d) => {
@@ -312,17 +378,13 @@ export function createGraph(container, data) {
         nodeSelection.on("click", (event, d) => {
             event.stopPropagation();
 
-            selectedId = selectedId === d.id
-                ? null : d.id;
-
-            highlight();
+            selectNode(selectedId === d.id ? null : d.id);
         });
 
         nodeSelection.on("keydown", (event, d) => {
             if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
-                selectedId = selectedId === d.id ? null : d.id;
-                highlight();
+                selectNode(selectedId === d.id ? null : d.id);
             }
         });
         highlight();
@@ -332,6 +394,9 @@ export function createGraph(container, data) {
         if (!nodeSelection || !linkSelection)
             return;
 
+        syncUrl();
+        shareStatus.text("");
+        shareLink.style("display", "none");
         const query = search.property("value")
             .trim().toLowerCase();
 
@@ -406,7 +471,7 @@ export function createGraph(container, data) {
                     .attr("data-node-type", other.type)
                     .attr("title", [other.period, edge.description].filter(Boolean).join(" — ") || null)
                     .text(other.label)
-                    .on("click", () => { selectedId = other.id; highlight(); });
+                    .on("click", () => { selectNode(other.id); });
             }
             function cards(parent, entries) {
                 const grid = parent.append("div").attr("class", "graph-evidence-grid");
@@ -452,10 +517,28 @@ export function createGraph(container, data) {
         highlight();
     });
 
+    function restore() {
+        restoring = true;
+        search.property("value", readState());
+        mode.property("value", displayMode);
+        keyInput.property("checked", keySkillsOnly);
+        for (const [type, input] of typeInputs) input.property("checked", enabledTypes.has(type));
+        relationInputs.select("input").property("checked", d => enabledRelations.has(d));
+        pendingCenter = !!selectedId;
+        render();
+        if (selectedId) centerSelected();
+        else svg.interrupt().call(zoom.transform, d3.zoomIdentity);
+        restoring = false;
+    }
+    window.addEventListener("popstate", restore);
+    pendingCenter = !!selectedId;
     render();
+    centerSelected();
+    restoring = false;
 
     return {
         dispose() {
+            window.removeEventListener("popstate", restore);
             simulation?.stop();
             svg.interrupt();
             svg.on(".zoom", null);

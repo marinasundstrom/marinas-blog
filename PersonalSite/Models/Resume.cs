@@ -103,6 +103,10 @@ namespace PersonalSite.Models
         [JsonPropertyName("description")]
         public string? Description { get; set; }
 
+        [JsonPropertyName("businessArea")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? BusinessArea { get; set; }
+
         [JsonPropertyName("skills")]
         public Dictionary<string, ExperienceSkill> Skills { get; set; } = new();
 

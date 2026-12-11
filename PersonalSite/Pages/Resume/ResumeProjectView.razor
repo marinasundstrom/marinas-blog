@@ -13,6 +13,10 @@
             {
                 <span class="resume-meta">@Model.Subtitle</span>
             }
+            @if (!string.IsNullOrWhiteSpace(Model.BusinessArea))
+            {
+                <span class="project-business-area">@Model.BusinessArea</span>
+            }
             @if (!string.IsNullOrWhiteSpace(Period))
             {
                 <span class="resume-meta">@Period</span>

@@ -100,3 +100,11 @@
 
 .resume-project-item { min-width: 0; overflow-wrap: anywhere; }
 .project-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+
+.project-business-area {
+    display: block;
+    font-size: .75rem;
+    font-weight: 500;
+    color: var(--bs-secondary-color);
+    line-height: 1.5;
+}

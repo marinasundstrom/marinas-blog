@@ -69,7 +69,47 @@
                             "title": "BankID authentication",
                             "description": "Implemented secure customer authentication."
                         }
-                    ]
+                    ],
+                    "skills": {
+                        ".NET": {},
+                        "C#": {
+                            "keySkill": true
+                        },
+                        "ASP.NET Core": {
+                            "keySkill": true
+                        },
+                        "Blazor": {
+                            "description": "Established the initial application structure and helped colleagues adopt Blazor.",
+                            "keySkill": true
+                        },
+                        "REST APIs": {
+                            "keySkill": true
+                        },
+                        "BankID": {
+                            "description": "Implemented secure customer authentication.",
+                            "keySkill": true
+                        },
+                        "Software Architecture": {
+                            "description": "Established the initial Blazor application structure, including component organization and CSS isolation."
+                        },
+                        "Frontend development": {
+                            "description": "Established the Blazor frontend and translated the supplied UI design into reusable components."
+                        },
+                        "Backend development": {
+                            "description": "Developed and integrated ASP.NET Core APIs supporting customer self-service functionality."
+                        },
+                        "Full-Stack Development": {
+                            "description": "Worked across the customer-facing application, backend APIs and service integrations.",
+                            "keySkill": true
+                        },
+                        "System Integration": {
+                            "description": "Integrated the customer self-service application with the client's existing BankID service.",
+                            "keySkill": true
+                        },
+                        "Authentication": {
+                            "description": "Implemented secure customer authentication using BankID."
+                        }
+                    }
                 }
             ],
             "industries": [
@@ -160,7 +200,32 @@
             "projects": [
                 {
                     "title": "Telecommunications platform",
-                    "description": "Backend development and modernization of customer, account and provisioning functionality."
+                    "description": "Backend development and modernization of customer, account and provisioning functionality.",
+                    "skills": {
+                        "Java": {
+                            "keySkill": true
+                        },
+                        "MySQL": {
+                            "keySkill": true
+                        },
+                        "SQL": {},
+                        "Docker": {
+                            "description": "Containerized the main telecommunications application as a proof of concept."
+                        },
+                        "Kubernetes": {
+                            "description": "Ran the containerized application in Kubernetes as a proof of concept."
+                        },
+                        "Software Architecture": {
+                            "description": "Mapped the monolith architecture and published diagrams in Confluence.",
+                            "keySkill": true
+                        },
+                        "Backend development": {
+                            "description": "Worked on customer, account and provisioning functionality."
+                        },
+                        "Monolithic Architecture": {
+                            "description": "Mapped the central Java monolith."
+                        }
+                    }
                 },
                 {
                     "title": "GDPR data retention service",
@@ -248,7 +313,35 @@
                             "title": "Product-data integration",
                             "description": "Extended the Azure Functions processing pipeline to make new product information available on product pages."
                         }
-                    ]
+                    ],
+                    "skills": {
+                        ".NET": {},
+                        "C#": {
+                            "keySkill": true
+                        },
+                        "ASP.NET Core": {
+                            "keySkill": true
+                        },
+                        "Razor Pages": {
+                            "keySkill": true
+                        },
+                        "Azure Functions": {
+                            "description": "Extended the product-data processing pipeline to propagate new product information to product pages.",
+                            "keySkill": true
+                        },
+                        "Microsoft Azure": {},
+                        "Azure DevOps": {},
+                        "CI/CD": {},
+                        "Full-Stack Development": {
+                            "description": "Developed product pages and supporting data processing."
+                        },
+                        "Frontend development": {
+                            "description": "Developed the product-page experience."
+                        },
+                        "Backend development": {
+                            "description": "Extended the product-data pipeline."
+                        }
+                    }
                 }
             ],
             "industries": [
@@ -329,7 +422,26 @@
                             "title": "Legacy data integration",
                             "description": "Worked on importing information from existing databases into the new service."
                         }
-                    ]
+                    ],
+                    "skills": {
+                        ".NET": {},
+                        "C#": {
+                            "keySkill": true
+                        },
+                        "ASP.NET Core": {
+                            "keySkill": true
+                        },
+                        "System Integration": {
+                            "description": "Worked on legacy database imports and service integrations for apartment ownership transfer.",
+                            "keySkill": true
+                        },
+                        "SQL Server": {
+                            "keySkill": true
+                        },
+                        "Backend development": {
+                            "description": "Contributed to backend services for apartment ownership transfer."
+                        }
+                    }
                 }
             ],
             "industries": [
@@ -402,7 +514,33 @@
             "projects": [
                 {
                     "title": "Claims management",
-                    "description": "Investigated integration of pet-insurance functionality into the existing claims workflow."
+                    "description": "Investigated integration of pet-insurance functionality into the existing claims workflow.",
+                    "skills": {
+                        ".NET": {},
+                        "C#": {
+                            "keySkill": true
+                        },
+                        "WPF": {
+                            "description": "Investigated the questionnaire-driven claims workflow in an established WPF and WCF application.",
+                            "keySkill": true
+                        },
+                        "SQL": {
+                            "keySkill": true
+                        },
+                        "Batch Processing": {
+                            "description": "Investigated the implications of claims workflow changes for batch processing.",
+                            "keySkill": true
+                        },
+                        "WCF": {
+                            "keySkill": true
+                        },
+                        "Desktop application development": {
+                            "description": "Investigated an established WPF claims-management application."
+                        },
+                        "Layered Architecture": {
+                            "description": "Investigated business logic across a layered WPF and WCF application."
+                        }
+                    }
                 }
             ],
             "industries": [
@@ -501,7 +639,49 @@
                             "title": "WordPress integration",
                             "description": "Built customer websites using WordPress and developed booking and commerce integration functionality."
                         }
-                    ]
+                    ],
+                    "skills": {
+                        ".NET": {},
+                        "C#": {
+                            "keySkill": true
+                        },
+                        "ASP.NET Core": {
+                            "keySkill": true
+                        },
+                        "Blazor": {
+                            "keySkill": true
+                        },
+                        "SQL Server": {
+                            "keySkill": true
+                        },
+                        "SQL": {},
+                        "REST APIs": {},
+                        "BankID": {},
+                        "Software Architecture": {
+                            "description": "Designed the overall commerce and business platform as the sole developer.",
+                            "keySkill": true
+                        },
+                        "Distributed Monolith": {},
+                        "Domain Modelling": {
+                            "description": "Designed customer, order and subscription models, including recurrence and delivery generation.",
+                            "keySkill": true
+                        },
+                        "Product Engineering": {
+                            "description": "Translated evolving business needs into software while working directly with the business owner.",
+                            "keySkill": true
+                        },
+                        "Entity Framework Core": {},
+                        "Full-Stack Development": {
+                            "description": "Built the commerce platform across UI, APIs and persistence."
+                        },
+                        "Backend development": {
+                            "description": "Implemented business logic, persistence and APIs."
+                        },
+                        "Frontend development": {
+                            "description": "Developed customer-facing applications."
+                        }
+                    },
+                    "businessArea": "Commerce & Business Operations"
                 }
             ],
             "achievements": [
@@ -562,7 +742,30 @@
                             "title": "BankID onboarding",
                             "description": "Implemented customer onboarding and authentication using BankID."
                         }
-                    ]
+                    ],
+                    "skills": {
+                        ".NET": {},
+                        "C#": {
+                            "keySkill": true
+                        },
+                        "ASP.NET Core": {
+                            "keySkill": true
+                        },
+                        "Blazor": {
+                            "keySkill": true
+                        },
+                        "BankID": {
+                            "description": "Implemented customer onboarding and authentication using BankID.",
+                            "keySkill": true
+                        },
+                        "Full-Stack Development": {
+                            "description": "Developed the insurance commerce solution across frontend and backend."
+                        },
+                        "Authentication": {
+                            "description": "Implemented BankID onboarding."
+                        }
+                    },
+                    "businessArea": "Insurance Distribution"
                 }
             ],
             "industries": [
@@ -664,7 +867,46 @@
                             "title": "Automated UI testing",
                             "description": "Explore UI testing for WPF tools."
                         }
-                    ]
+                    ],
+                    "skills": {
+                        ".NET": {},
+                        "C#": {
+                            "keySkill": true
+                        },
+                        "ASP.NET": {
+                            "keySkill": true
+                        },
+                        "WPF": {
+                            "description": "Assisted in developing a database migration tool.",
+                            "keySkill": true
+                        },
+                        "XAML": {},
+                        "React": {},
+                        "SQL": {
+                            "keySkill": true
+                        },
+                        "Refactoring": {
+                            "description": "Played a central role in consolidating two diverged repositories and restructuring duplicated projects.",
+                            "keySkill": true
+                        },
+                        "Software Architecture": {},
+                        "REST APIs": {
+                            "keySkill": true
+                        },
+                        "MVVM": {},
+                        "Full-Stack Development": {},
+                        "Frontend development": {},
+                        "Backend development": {},
+                        "Desktop application development": {
+                            "description": "Assisted with a WPF database migration tool."
+                        },
+                        "ASP.NET Web API": {},
+                        "Software Testing": {},
+                        "Automated UI Testing": {
+                            "title": "Automated UI testing evaluation",
+                            "description": "Explored automated UI testing approaches for WPF-based tools."
+                        }
+                    }
                 }
             ],
             "industries": [
@@ -721,7 +963,34 @@
                             "title": "Contract testing evaluation",
                             "description": "Investigated Pact for testing service integrations."
                         }
-                    ]
+                    ],
+                    "skills": {
+                        ".NET": {},
+                        "C#": {
+                            "keySkill": true
+                        },
+                        "WPF": {
+                            "keySkill": true
+                        },
+                        "MVVM": {},
+                        "XAML": {},
+                        "Automated testing": {
+                            "keySkill": true
+                        },
+                        "Contract testing": {
+                            "keySkill": true
+                        },
+                        "Pact": {
+                            "description": "Investigated Pact for contract testing of service integrations."
+                        },
+                        "Desktop application development": {
+                            "description": "Developed functionality for the Windows camera management application."
+                        },
+                        "Software Testing": {
+                            "description": "Contributed in an environment restructuring for automated testing and investigated contract testing."
+                        }
+                    },
+                    "businessArea": "Video Surveillance"
                 }
             ],
             "industries": [
@@ -774,11 +1043,41 @@
                             "title": "Access-control configuration",
                             "description": "Added support for additional door-lock configurations and authentication methods."
                         }
-                    ]
+                    ],
+                    "skills": {
+                        "JavaScript": {
+                            "keySkill": true
+                        },
+                        "Hardware Integration": {
+                            "description": "Implemented the user-interface integration for SimonsVoss smart locks.",
+                            "keySkill": true
+                        },
+                        "Frontend development": {},
+                        "Ractive.js": {
+                            "keySkill": true
+                        },
+                        "Backbone": {},
+                        "REST APIs": {}
+                    },
+                    "businessArea": "Access Control"
                 },
                 {
                     "title": "Door Station",
-                    "description": "Contributed to the React-based installer interface."
+                    "description": "Contributed to the React-based installer interface.",
+                    "skills": {
+                        "JavaScript": {
+                            "keySkill": true
+                        },
+                        "React": {
+                            "description": "Contributed to the Door Station installer interface.",
+                            "keySkill": true
+                        },
+                        "Frontend development": {},
+                        "Redux": {},
+                        "REST APIs": {},
+                        "Hardware Integration": {}
+                    },
+                    "businessArea": "Network Intercoms"
                 }
             ],
             "industries": [
@@ -857,7 +1156,30 @@
                             "title": "Authenticated enterprise search",
                             "description": "Implemented the API integration and browser-side search experience, including authenticated access to protected content."
                         }
-                    ]
+                    ],
+                    "skills": {
+                        ".NET": {},
+                        "C#": {
+                            "keySkill": true
+                        },
+                        "JavaScript": {
+                            "keySkill": true
+                        },
+                        "Web development": {},
+                        "ASP.NET": {},
+                        "ASP.NET Web API": {
+                            "keySkill": true
+                        },
+                        "Episerver": {},
+                        "System Integration": {
+                            "description": "Connected the intranet to an external search platform through authenticated APIs.",
+                            "keySkill": true
+                        },
+                        "Frontend development": {},
+                        "Authentication": {
+                            "description": "Implemented authenticated access to protected search content."
+                        }
+                    }
                 }
             ],
             "industries": [
@@ -889,25 +1211,50 @@
                 "WCF": {
                     "keySkill": true
                 },
-                "Silverlight": {
-                    "keySkill": true
-                },
-                "XAML": {},
                 "SQL Server": {},
                 "Desktop application development": {
                     "description": "Worked within a mixed native and managed medical-device application."
                 },
-                "Full-Stack Development": {},
-                "TypeScript": {}
+                "Full-Stack Development": {}
             },
             "projects": [
                 {
                     "title": "Automated blood-cell analysis software",
-                    "description": "Contributed to software development for laboratory analysis products."
+                    "description": "Contributed to software development for laboratory analysis products.",
+                    "skills": {
+                        ".NET": {},
+                        "C#": {
+                            "keySkill": true
+                        },
+                        "C++": {
+                            "keySkill": true
+                        },
+                        "MFC": {},
+                        "WCF": {
+                            "keySkill": true
+                        },
+                        "Silverlight": {
+                            "keySkill": true
+                        },
+                        "MVVM": {},
+                        "SQL Server": {},
+                        "Desktop application development": {
+                            "description": "Worked within a mixed native and managed medical-device application."
+                        }
+                    }
                 },
                 {
                     "title": "Blood-cell classification training application",
-                    "description": "Contributed to the browser-based training tool."
+                    "description": "Contributed to the browser-based training tool.",
+                    "skills": {
+                        "Silverlight": {
+                            "keySkill": true
+                        },
+                        "C#": {
+                            "keySkill": true
+                        },
+                        "XAML": {}
+                    }
                 }
             ],
             "industries": [
@@ -958,7 +1305,28 @@
                             "title": "Incremental modernization prototype",
                             "description": "Built a prototype ASP.NET and Knockout.js interface using the existing database and stored procedures."
                         }
-                    ]
+                    ],
+                    "skills": {
+                        ".NET": {},
+                        "C#": {
+                            "keySkill": true
+                        },
+                        "ASP.NET": {},
+                        "Knockout.js": {},
+                        "SQL Server": {
+                            "keySkill": true
+                        },
+                        "ASP.NET Web Forms": {
+                            "description": "Maintained an existing charter-flight quotation and booking application.",
+                            "keySkill": true
+                        },
+                        "Legacy Modernization": {
+                            "description": "Explored incremental modernization of the charter booking application."
+                        },
+                        "Stored Procedures": {
+                            "description": "Used existing stored procedures in a modernization prototype."
+                        }
+                    }
                 }
             ],
             "industries": [
@@ -1028,11 +1396,33 @@
                             "title": "Provisioning and incident workflows",
                             "description": "Developed and maintained TBR for broadband and fibre provisioning, customer information and incident-related workflows."
                         }
-                    ]
+                    ],
+                    "skills": {
+                        "System Integration": {
+                            "description": "Worked with external systems supporting broadband and fibre provisioning and operational workflows.",
+                            "keySkill": true
+                        },
+                        "PHP": {},
+                        "MySQL": {},
+                        "JavaScript": {},
+                        "Node.js": {}
+                    },
+                    "businessArea": "Broadband & Fibre"
                 },
                 {
                     "title": "FDT item-register tool",
-                    "description": "Developed a specialized item-register application for a customer."
+                    "description": "Developed a specialized item-register application for a customer.",
+                    "skills": {
+                        "C#": {
+                            "keySkill": true
+                        },
+                        "WPF": {
+                            "keySkill": true
+                        },
+                        "SQL": {
+                            "description": "Used T-SQL for the item-register application."
+                        }
+                    }
                 }
             ],
             "achievements": [
@@ -1042,6 +1432,7 @@
                 }
             ],
             "industries": [
+                "IT Services",
                 "Telecommunications"
             ]
         },
@@ -1055,7 +1446,7 @@
             "current": false,
             "startDate": "2014-01-01",
             "endDate": "2014-08-01",
-            "description": "Started at Teleservice by working on BLIS, an emergency-alarm and automation platform used by rescue services and industrial facilities. I built BLIS Messenger, a Windows application for sending messages to handheld devices and pagers and triggering automation such as relays, doors, and voice announcements, and rebuilt BLIS Programmer for configuring BLIS equipment. The work used C#, .NET Framework, WPF, XAML, and MVVM and involved developing and testing continuously against real hardware and communication infrastructure together with the product's technical specialist.",
+            "description": "Started at Teleservice by working on BLIS, an emergency-alarm and automation system used by rescue services and industrial facilities. BLIS BOSS was the hardware controller within the system. I built BLIS Messenger, a Windows application integrating with the controller to send messages to handheld devices and pagers and trigger automation such as relays, doors and voice announcements. I also rebuilt BLIS Programmer, a Windows application for configuring the controller. The work used C#, .NET Framework, WPF, XAML and MVVM and involved continuous development and testing against real hardware and communication infrastructure together with the product’s technical specialist.",
             "skills": {
                 ".NET": {},
                 "C#": {
@@ -1072,7 +1463,7 @@
                     "keySkill": true
                 },
                 "Hardware Integration": {
-                    "description": "Developed and tested emergency messaging and automation functionality against real equipment.",
+                    "description": "Integrated Windows applications with the BLIS BOSS hardware controller and tested functionality against real hardware.",
                     "keySkill": true
                 },
                 "Desktop application development": {
@@ -1091,7 +1482,8 @@
             "projects": [
                 {
                     "title": "BLIS Messenger",
-                    "description": "Developed a Windows application for emergency messaging and automation.",
+                    "businessArea": "Radiocommunications",
+                    "description": "Developed a Windows application integrating with the BLIS BOSS controller for emergency messaging and automation.",
                     "skills": {
                         "C#": {
                             "keySkill": true
@@ -1110,19 +1502,20 @@
                         },
                         "Hardware Integration": {
                             "keySkill": true,
-                            "description": "Implemented and tested emergency messaging and automation functionality against real equipment."
+                            "description": "Integrated BLIS Messenger with the BLIS BOSS controller to support emergency messaging and automation, and tested functionality against real hardware."
                         }
                     },
                     "achievements": [
                         {
                             "title": "Hardware-integrated application development",
-                            "description": "Implemented emergency messaging and automation functionality and tested it with the product specialist against real equipment."
+                            "description": "Implemented emergency messaging and automation functionality through integration with the BLIS BOSS controller and tested it against real hardware together with the product specialist."
                         }
                     ]
                 },
                 {
                     "title": "BLIS Programmer",
-                    "description": "Rebuilt the configuration application for BLIS equipment.",
+                    "businessArea": "Radiocommunications",
+                    "description": "Rebuilt the Windows application for configuring the BLIS BOSS hardware controller.",
                     "skills": {
                         "C#": {
                             "keySkill": true
@@ -1130,11 +1523,15 @@
                         ".NET Framework": {},
                         "WPF": {
                             "keySkill": true,
-                            "description": "Rebuilt the Windows-based configuration application for BLIS equipment."
+                            "description": "Rebuilt the Windows-based configuration application for the BLIS BOSS controller."
                         },
                         "XAML": {},
                         "MVVM": {
                             "keySkill": true
+                        },
+                        "Hardware Integration": {
+                            "keySkill": true,
+                            "description": "Integrated BLIS Programmer with the BLIS BOSS controller to support device configuration."
                         },
                         "Desktop application development": {
                             "keySkill": true

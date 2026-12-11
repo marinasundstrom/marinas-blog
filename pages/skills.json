@@ -767,23 +767,31 @@
             ]
         },
         "SignalR": {
-            "Level": 2,
-            "Comment": "Delivered real-time access-log updates to the web application in Access Control.",
+            "Level": 3,
+            "Comment": "Used SignalR to implement real-time communication and live updates in independent distributed applications, including YourBrand and Access Control.",
             "Contexts": [
                 "Independent"
             ],
             "FirstDocumentedYear": 2017,
-            "LastDocumentedYear": 2018,
+            "LastDocumentedYear": 2026,
             "RelatedSkills": {
                 "ASP.NET Core": {
                     "Type": "Related"
                 },
                 "Blazor": {
                     "Type": "Related"
+                },
+                "Distributed Systems": {
+                    "Type": "UsedFor"
+                },
+                "System Integration": {
+                    "Type": "Related"
                 }
             },
             "stacks": [
                 "dotnet-fullstack",
+                "dotnet-backend",
+                "system-integration",
                 "iot"
             ]
         },

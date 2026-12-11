@@ -54,3 +54,7 @@
 }
 
 .skill-graph ::deep .graph-project-links { display: flex; flex-wrap: wrap; gap: .35rem .75rem; margin: .4rem 0 .65rem; font-size: .75rem; }
+
+.skill-graph ::deep .graph-tag[data-node-type="company"] { border-left: 3px solid #64748b; }
+
+.skill-graph ::deep .graph-edge-label { user-select: none; }

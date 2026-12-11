@@ -142,6 +142,14 @@ public static class CompetencyGraphBuilder
             AddSkillApplications(id, project.Skills);
         }
 
+        // Canonical company nodes, shared by employment and client assignments.
+        string AddCompany(string name)
+        {
+            var companyId = $"company:{name.Trim().ToUpperInvariant()}";
+            AddNode(new GraphNode(companyId, name.Trim(), "company"));
+            return companyId;
+        }
+
         // Professional experience and associated projects.
 
         foreach (var experience in resume.Experience)
@@ -151,17 +159,27 @@ public static class CompetencyGraphBuilder
                 $"{experience.StartDate:yyyy-MM-dd}:" +
                 $"{experience.Title}";
 
+            var companyId = AddCompany(experience.Company);
+            var employer = experience.Consultant ? experience.For : null;
+
             AddNode(new GraphNode(
                 Id: id,
-                Label: experience.Company,
+                Label: experience.Title,
                 Type: "experience",
-                Category: experience.Title,
+                Category: experience.EmploymentType,
                 Description: experience.Description,
                 Period: $"{experience.StartDate:yyyy-MM} – " +
                     (experience.Current
                         ? "Present"
-                        : experience.EndDate?.ToString("yyyy-MM") ?? "")
+                        : experience.EndDate?.ToString("yyyy-MM") ?? ""),
+                Company: experience.Company,
+                CompanyId: companyId,
+                Employer: employer
             ));
+
+            AddEdge(companyId, id, experience.Consultant ? "assignment" : "employment");
+            if (!string.IsNullOrWhiteSpace(employer))
+                AddEdge(AddCompany(employer), id, "consultancy");
 
             AddSkillApplications(id, experience.Skills);
 

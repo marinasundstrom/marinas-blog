@@ -19,7 +19,10 @@ public record GraphNode(
     string? BusinessArea = null,
     bool OpenSource = false,
     string? Link = null,
-    string? Repository = null
+    string? Repository = null,
+    string? Company = null,
+    string? CompanyId = null,
+    string? Employer = null
 );
 
 public record GraphEdge(

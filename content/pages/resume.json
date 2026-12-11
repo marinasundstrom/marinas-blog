@@ -1717,7 +1717,8 @@
                     "keySkill": true,
                     "description": "Used conversational AI to research Roslyn APIs, explore analysis algorithms and debug implementation issues. Later introduced coding agents for selected solution-wide changes, including configuration presets."
                 }
-            }
+            },
+            "repository": "https://github.com/marinasundstrom/CheckedExceptions"
         },
         {
             "id": "raven",
@@ -1758,7 +1759,8 @@
                     "keySkill": true,
                     "description": "Evolved towards an integrated agent-based workflow for compiler implementation, refactoring, testing and verification, while retaining responsibility for language design and technical decisions."
                 }
-            }
+            },
+            "repository": "https://github.com/marinasundstrom/raven"
         },
         {
             "id": "yourbrand",
@@ -1850,7 +1852,8 @@
                     "keySkill": true,
                     "description": "Directed coding agents in cross-cutting changes across the business platform, including database-per-tenant support, with review and verification of the resulting implementation."
                 }
-            }
+            },
+            "repository": "https://github.com/marinasundstrom/YourBrand"
         },
         {
             "id": "cloudshell",
@@ -1936,7 +1939,8 @@
                     "keySkill": true,
                     "description": "Integrated AI agents into the platform's design and development process, including collaborative UX exploration, architectural reasoning, iterative implementation, structured task delegation and verification of UI behaviour. Guided design decisions through continuous dialogue, feedback and evaluation of implemented solutions."
                 }
-            }
+            },
+            "repository": "https://github.com/marinasundstrom/CloudShell"
         },
         {
             "id": "myservicebus",
@@ -2012,7 +2016,8 @@
                 "Kotlin": {
                     "description": "Developed an idiomatic Kotlin API on top of the Java messaging framework."
                 }
-            }
+            },
+            "repository": "https://github.com/marinasundstrom/MyServiceBus"
         },
         {
             "id": "access-control",
@@ -2081,7 +2086,8 @@
                 },
                 "Docker": {},
                 "MassTransit": {}
-            }
+            },
+            "repository": "https://github.com/marinasundstrom/AccessControl"
         },
         {
             "id": "agent-recruiter",

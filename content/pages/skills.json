@@ -1401,7 +1401,7 @@
         },
         "AI-assisted Software Engineering": {
             "Level": 4,
-            "Comment": "Use conversational AI and coding agents for research, implementation, refactoring and testing while directing technical decisions.",
+            "Comment": "Use conversational AI and coding assistants to support technical research, problem-solving, implementation, debugging, refactoring and testing.",
             "Contexts": [
                 "Independent"
             ],
@@ -1410,6 +1410,26 @@
             "RelatedSkills": {
                 "Refactoring": {
                     "Type": "UsedFor"
+                },
+                "Software Testing": {
+                    "Type": "UsedFor"
+                }
+            }
+        },
+        "AI-integrated Software Engineering": {
+            "Level": 4,
+            "Comment": "Integrate conversational AI and autonomous coding agents into the software engineering lifecycle through iterative dialogue, context management, task delegation, architectural reasoning, implementation and verification. Establish structured workflows in which AI participates continuously while human judgement guides technical decisions and validates outcomes.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2024,
+            "LastDocumentedYear": 2026,
+            "RelatedSkills": {
+                "AI-assisted Software Engineering": {
+                    "Type": "Related"
+                },
+                "Software development": {
+                    "Type": "SpecializationOf"
                 }
             }
         },

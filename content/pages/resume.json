@@ -1247,6 +1247,39 @@
     ],
     "projects": [
         {
+            "id": "checkedexceptions",
+            "title": "CheckedExceptions",
+            "subtitle": "Checked exception analysis for C#",
+            "description": "A Roslyn-based static analysis tool introducing checked exception semantics to C#. Analyzes exception propagation and handling, providing compiler diagnostics for exceptions that are neither handled nor explicitly declared.",
+            "highlight": true,
+            "skills": {
+                "C#": {
+                    "keySkill": true
+                },
+                ".NET": {
+                    "keySkill": true
+                },
+                "Roslyn": {
+                    "keySkill": true,
+                    "description": "Developed diagnostic analyzers using Roslyn's syntax and semantic analysis APIs."
+                },
+                "Static Analysis": {
+                    "keySkill": true,
+                    "description": "Implemented analysis of exception propagation, declarations and exception handling."
+                },
+                "Developer Experience": {
+                    "description": "Designed compiler diagnostics and configurable analysis settings to support developers within their existing development environment."
+                },
+                "Software Testing": {
+                    "description": "Validated analyzer behaviour across different C# language constructs and exception-handling scenarios."
+                },
+                "AI-assisted Software Engineering": {
+                    "keySkill": true,
+                    "description": "Used conversational AI to research Roslyn APIs, explore analysis algorithms and debug implementation issues. Later introduced coding agents for selected solution-wide changes, including configuration presets."
+                }
+            }
+        },
+        {
             "id": "raven",
             "title": "Raven",
             "subtitle": "Programming language and SDK for .NET",
@@ -1275,7 +1308,14 @@
                     "description": "Developed SDK integration, language server, editor extension and a browser-based playground."
                 },
                 "Software Architecture": {},
-                "Software Testing": {}
+                "Software Testing": {},
+                "AI-assisted Software Engineering": {
+                    "description": "Initially used conversational AI for technical research, algorithm exploration and development support."
+                },
+                "AI-integrated Software Engineering": {
+                    "keySkill": true,
+                    "description": "Evolved towards an integrated agent-based workflow for compiler implementation, refactoring, testing and verification, while retaining responsibility for language design and technical decisions."
+                }
             }
         },
         {
@@ -1341,7 +1381,11 @@
                 "User Experience": {},
                 "Distributed Monolith": {},
                 "Microservices": {},
-                "C#": {}
+                "C#": {},
+                "AI-integrated Software Engineering": {
+                    "keySkill": true,
+                    "description": "Directed coding agents in cross-cutting changes across the business platform, including database-per-tenant support, with review and verification of the resulting implementation."
+                }
             }
         },
         {
@@ -1380,7 +1424,11 @@
                 "RabbitMQ": {},
                 "Java": {},
                 "JavaScript": {},
-                "TypeScript": {}
+                "TypeScript": {},
+                "AI-integrated Software Engineering": {
+                    "keySkill": true,
+                    "description": "Used coding agents in iterative development of the platform and its user interface, with structured instructions and verification of UI behaviour."
+                }
             }
         },
         {
@@ -1423,6 +1471,9 @@
                 "Message-Driven Architecture": {
                     "keySkill": true,
                     "description": "Designed a messaging framework for Java and .NET."
+                },
+                "AI-integrated Software Engineering": {
+                    "description": "Used coding agents to implement and verify integration tests against real cloud messaging infrastructure, including Azure Service Bus and Amazon SQS."
                 }
             }
         }

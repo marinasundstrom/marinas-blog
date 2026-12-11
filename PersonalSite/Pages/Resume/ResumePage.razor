@@ -219,12 +219,14 @@ else
                                             @foreach (var (skillName, skillInfo) in skills)
                                             {
                                                 var relatedExperiences = GetSkillExperiences(skillName).ToList();
+                                                var independentProjects = GetSkillProjects(skillName).ToList();
                                                 var relatedSkills = GetRelatedSkills(skillName);
                                                 var hasDetails =
                                                     !string.IsNullOrWhiteSpace(skillInfo.Comment)
                                                     || skillInfo.Link is not null
                                                     || relatedSkills.Count > 0
-                                                    || relatedExperiences.Count > 0;
+                                                    || relatedExperiences.Count > 0
+                                                    || independentProjects.Count > 0;
 
                                                 RenderFragment heading = @<text>
                                                     <span class="skill-heading">
@@ -294,18 +296,22 @@ else
                                                                 </div>
                                                             }
 
-                                                            @if (relatedExperiences.Count > 0)
+                                                            @if (relatedExperiences.Count > 0 || independentProjects.Count > 0)
                                                             {
                                                                 <details class="skill-applications mt-3 pt-2 border-top">
                                                                     <summary class="skill-applications-toggle">
                                                                         <span class="skill-applications-heading">
-                                                                            Applied in (@relatedExperiences.Count)
+                                                                            Applied in (@(relatedExperiences.Count + independentProjects.Count))
                                                                         </span>
 
                                                                         <span class="skill-chevron" aria-hidden="true"></span>
                                                                     </summary>
 
                                                                     <div class="skill-applications-list">
+                                                                        @if (relatedExperiences.Count > 0)
+                                                                        {
+                                                                            <h6 class="skill-applications-heading mt-2">Professional experience</h6>
+                                                                        }
                                                                         @foreach (var application in relatedExperiences)
                                                                         {
                                                                             <div class="skill-application py-2">
@@ -339,6 +345,31 @@ else
                                                                                     </p>
                                                                                 }
                                                                             </div>
+                                                                        }
+                                                                        @if (independentProjects.Count > 0)
+                                                                        {
+                                                                            <h6 class="skill-applications-heading mt-3">Independent projects</h6>
+                                                                            @foreach (var application in independentProjects)
+                                                                            {
+                                                                                <div class="skill-application py-2">
+                                                                                    <div class="skill-application-header d-flex flex-wrap justify-content-between gap-2">
+                                                                                        <strong class="skill-application-company">@application.Project.Title</strong>
+                                                                                        <span class="skill-application-date">@FormatProjectPeriod(application.Project)</span>
+                                                                                    </div>
+                                                                                    @if (!string.IsNullOrWhiteSpace(application.Project.Subtitle))
+                                                                                    {
+                                                                                        <div class="skill-application-role">@application.Project.Subtitle</div>
+                                                                                    }
+                                                                                    @if (application.Application.KeySkill)
+                                                                                    {
+                                                                                        <small class="text-muted">Key skill</small>
+                                                                                    }
+                                                                                    @if (!string.IsNullOrWhiteSpace(application.Application.Description))
+                                                                                    {
+                                                                                        <p class="skill-application-description">@application.Application.Description</p>
+                                                                                    }
+                                                                                </div>
+                                                                            }
                                                                         }
                                                                     </div>
                                                                 </details>
@@ -415,6 +446,7 @@ else
 
         BuildSkillRelationshipIndex();
         BuildSkillExperienceIndex();
+        BuildSkillProjectIndex();
         loaded = true;
     }
 
@@ -536,6 +568,50 @@ else
         return skillExperienceIndex.TryGetValue(skillName, out var applications)
             ? applications.OrderByDescending(x => Default(x.Experience.EndDate))
             : Enumerable.Empty<SkillExperience>();
+    }
+
+    record SkillProject(ExperienceProject Project, ExperienceSkill Application);
+
+    readonly Dictionary<string, List<SkillProject>> skillProjectIndex =
+        new(StringComparer.OrdinalIgnoreCase);
+
+    void BuildSkillProjectIndex()
+    {
+        skillProjectIndex.Clear();
+        if (resume is null)
+            return;
+
+        foreach (var project in resume.Projects ?? [])
+        {
+            if (project.Skills is null)
+                continue;
+
+            foreach (var (skillName, application) in project.Skills)
+            {
+                if (!skillProjectIndex.TryGetValue(skillName, out var entries))
+                    skillProjectIndex[skillName] = entries = new();
+
+                entries.Add(new SkillProject(project, application));
+            }
+        }
+    }
+
+    IEnumerable<SkillProject> GetSkillProjects(string skillName) =>
+        skillProjectIndex.TryGetValue(skillName, out var entries)
+            ? entries.OrderByDescending(x => x.Project.Current)
+                .ThenByDescending(x => x.Project.EndDate ?? x.Project.StartDate, StringComparer.Ordinal)
+                .ThenByDescending(x => x.Project.StartDate, StringComparer.Ordinal)
+                .ThenBy(x => x.Project.Title, StringComparer.OrdinalIgnoreCase)
+            : Enumerable.Empty<SkillProject>();
+
+    static string FormatProjectPeriod(ExperienceProject project)
+    {
+        var end = project.Current ? "Present" : project.EndDate;
+        if (string.IsNullOrWhiteSpace(project.StartDate))
+            return end ?? "";
+        return string.IsNullOrWhiteSpace(end)
+            ? project.StartDate
+            : $"{project.StartDate} – {end}";
     }
 
     string FormatExperienceYear(DateTime? date) => date?.Year.ToString() ?? "";

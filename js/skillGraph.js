@@ -215,6 +215,7 @@ export function createGraph(container, data) {
         .scaleExtent([0.1, 5])
         .on("zoom", event => {
             if (event.sourceEvent) pendingCenter = false;
+            hidePreview();
             viewport.attr("transform", event.transform);
         });
 
@@ -276,6 +277,69 @@ export function createGraph(container, data) {
     let nodeSelection;
     let edgeLabels;
 
+    // A single Bootstrap-styled preview, shared by all nodes.
+    const preview = root.append("div")
+        .attr("class", "popover graph-node-preview shadow-sm")
+        .attr("id", `${markerId}-preview`)
+        .attr("role", "tooltip").style("display", "none");
+    let previewAnchor = null;
+    let previewTimer;
+    const proficiency = ["Unspecified", "Familiarity", "Working Knowledge",
+        "Applied Experience", "Advanced Experience", "Core Expertise"];
+    function hidePreview() {
+        clearTimeout(previewTimer);
+        previewAnchor?.removeAttribute("aria-describedby");
+        previewAnchor = null;
+        preview.style("display", "none");
+    }
+    function positionPreview() {
+        if (!previewAnchor) return;
+        const a = previewAnchor.querySelector("circle").getBoundingClientRect();
+        const b = preview.node().getBoundingClientRect();
+        const margin = 8;
+        const right = a.right + 12;
+        const left = right + b.width <= window.innerWidth - margin ? right : a.left - b.width - 12;
+        preview.style("left", `${Math.max(margin, Math.min(left, window.innerWidth - b.width - margin))}px`)
+            .style("top", `${Math.max(margin, Math.min(a.top + a.height / 2 - b.height / 2, window.innerHeight - b.height - margin))}px`);
+    }
+    function showPreview(anchor, d) {
+        hidePreview();
+        previewAnchor = anchor;
+        anchor.setAttribute("aria-describedby", preview.attr("id"));
+        preview.selectAll("*").remove();
+        const header = preview.append("div").attr("class", "popover-header");
+        header.append("span").attr("class", "graph-legend-dot d-inline-block me-2").style("background", colors[d.type]);
+        header.append("strong").text(d.label);
+        const kind = d.type === "independent-project" ? projectTypeLabels[d.projectType] || "Standalone project" :
+            ({skill: "Skill", experience: "Professional experience", company: "Company", project: "Work project", industry: "Industry"})[d.type];
+        header.append("div").attr("class", "small text-body-secondary mt-1").text(kind);
+        const body = preview.append("div").attr("class", "popover-body");
+        const rows = [["Company", d.company], ["Via", d.employer],
+            [d.type === "skill" ? "Area" : "Context", d.category], ["Period", d.period],
+            ["Business area", d.businessArea], ["Proficiency", d.type === "skill" ? proficiency[d.level] : null],
+            ["Source", d.openSource ? "Open source" : null]];
+        for (const [label, value] of rows) {
+            if (!value) continue;
+            const row = body.append("div").attr("class", "graph-preview-row");
+            row.append("span").attr("class", "text-body-secondary").text(label);
+            row.append("strong").text(value);
+        }
+        if (d.description) body.append("p").attr("class", "graph-preview-description").text(d.description);
+        const connected = links.filter(e => endpoint(e.source) === d.id || endpoint(e.target) === d.id);
+        const keyCount = connected.filter(e => e.type === "applied" && e.keySkill).length;
+        body.append("div").attr("class", "small text-body-secondary border-top pt-2 mt-2")
+            .text(`${connected.length} visible connections${keyCount ? ` · ${keyCount} key-skill connections` : ""}`);
+        body.append("div").attr("class", "small text-body-secondary mt-1").text("Click or press Enter to explore relationships");
+        preview.style("display", "block");
+        positionPreview();
+    }
+    function queuePreview(anchor, d) {
+        hidePreview();
+        previewTimer = setTimeout(() => showPreview(anchor, d), 300);
+    }
+    window.addEventListener("scroll", hidePreview, true);
+    window.addEventListener("resize", hidePreview);
+
     function experienceLabel(d) {
         if (d.type !== "experience" || !d.company) return d.label;
         return `${d.label} · ${d.company}`;
@@ -326,6 +390,7 @@ export function createGraph(container, data) {
     }
 
     function render() {
+        hidePreview();
         simulation?.stop();
 
         nodes = allNodes.filter(n =>
@@ -375,7 +440,7 @@ export function createGraph(container, data) {
 
                 group.append("circle");
                 group.append("text");
-                group.append("title");
+
 
                 return group;
             });
@@ -392,8 +457,11 @@ export function createGraph(container, data) {
             .attr("font-size", 10)
             .attr("fill", "currentColor");
 
-        nodeSelection.select("title")
-            .text(d => [experienceLabel(d), ...metadata(d), d.description].filter(Boolean).join(" — "));
+        nodeSelection.on("pointerenter.preview", function (event, d) {
+            if (event.pointerType !== "touch" && !event.buttons) queuePreview(this, d);
+        }).on("pointerleave.preview", hidePreview)
+            .on("focus.preview", function (_, d) { queuePreview(this, d); })
+            .on("blur.preview", hidePreview);
 
         simulation = d3.forceSimulation(nodes)
             .force("link", d3.forceLink(links)
@@ -420,10 +488,12 @@ export function createGraph(container, data) {
                 nodeSelection.attr("transform", d =>
                     `translate(${d.x},${d.y})`);
                 if (pendingCenter) centerSelected();
+                else if (previewAnchor) positionPreview();
             }).on("end", () => { pendingCenter = false; });
 
         nodeSelection.call(d3.drag()
             .on("start", (event, d) => {
+                hidePreview();
                 if (!event.active)
                     simulation.alphaTarget(0.3).restart();
 
@@ -449,6 +519,7 @@ export function createGraph(container, data) {
         });
 
         nodeSelection.on("keydown", (event, d) => {
+            if (event.key === "Escape") hidePreview();
             if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
                 selectNode(selectedId === d.id ? null : d.id);
@@ -461,6 +532,7 @@ export function createGraph(container, data) {
         if (!nodeSelection || !linkSelection)
             return;
 
+        hidePreview();
         syncUrl();
         shareStatus.text("");
         shareLink.style("display", "none");
@@ -613,6 +685,9 @@ export function createGraph(container, data) {
 
     return {
         dispose() {
+            hidePreview();
+            window.removeEventListener("scroll", hidePreview, true);
+            window.removeEventListener("resize", hidePreview);
             window.removeEventListener("popstate", restore);
             simulation?.stop();
             svg.interrupt();

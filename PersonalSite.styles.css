@@ -1342,6 +1342,14 @@ h2[id][b-whtovnst06] { scroll-margin-top: 5rem; }
 .skill-graph[b-xod6oihem5]  .graph-tag[data-node-type="company"] { border-left: 3px solid #64748b; }
 
 .skill-graph[b-xod6oihem5]  .graph-edge-label { user-select: none; }
+
+/* Bootstrap-styled node preview, positioned in viewport coordinates. */
+.skill-graph[b-xod6oihem5]  .graph-node-preview { position: fixed; z-index: 1080; width: 320px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow: hidden; pointer-events: none; font-family: var(--font1); }
+.skill-graph[b-xod6oihem5]  .graph-node-preview .popover-header { font-size: .9rem; overflow-wrap: anywhere; }
+.skill-graph[b-xod6oihem5]  .graph-node-preview .popover-body { font-size: .78rem; line-height: 1.45; overflow-wrap: anywhere; }
+.skill-graph[b-xod6oihem5]  .graph-preview-row { display: grid; grid-template-columns: minmax(65px, 30%) 1fr; gap: .5rem; margin-bottom: .3rem; }
+.skill-graph[b-xod6oihem5]  .graph-preview-row strong { font-weight: 500; }
+.skill-graph[b-xod6oihem5]  .graph-preview-description { margin: .65rem 0 0; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 /* /Pages/TagPage.razor.rz.scp.css */
 ol[b-8rzlklmgul], ul[b-8rzlklmgul] {
     padding: 0;

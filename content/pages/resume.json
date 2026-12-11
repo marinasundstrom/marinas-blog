@@ -1843,6 +1843,9 @@
                 "Distributed Monolith": {},
                 "Microservices": {},
                 "C#": {},
+                "SignalR": {
+                    "description": "Delivered real-time data to the web application."
+                },
                 "AI-integrated Software Engineering": {
                     "keySkill": true,
                     "description": "Directed coding agents in cross-cutting changes across the business platform, including database-per-tenant support, with review and verification of the resulting implementation."

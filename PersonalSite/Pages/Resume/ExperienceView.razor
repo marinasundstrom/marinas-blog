@@ -93,7 +93,11 @@
             <section class="experience-detail-section">
                 <h6 class="detail-heading">Products &amp; projects</h6>
 
-                @foreach (var project in experience.Projects)
+                @foreach (var project in experience.Projects
+                    .OrderByDescending(x => x.Current)
+                    .ThenByDescending(x => x.EndDate ?? x.StartDate, StringComparer.Ordinal)
+                    .ThenByDescending(x => x.StartDate, StringComparer.Ordinal)
+                    .ThenBy(x => x.Title, StringComparer.OrdinalIgnoreCase))
                 {
                     <ResumeProjectView Model="@project" />
                 }

@@ -29,6 +29,25 @@ const directional = e => e.type === "related" && !["Related", "AlternativeTo"].i
 const endpoint = n => typeof n === "object" ? n.id : n;
 const edgeKey = e => JSON.stringify([endpoint(e.source), endpoint(e.target), e.type, e.relationshipType]);
 let graphSequence = 0;
+const projectTypeLabels = {
+    Professional: "Professional project", Independent: "Independent project",
+    Educational: "Educational project", Freelance: "Freelance project",
+    HiringAssessment: "Technical assessment"
+};
+const metadata = n => [n.category, projectTypeLabels[n.projectType], n.businessArea,
+    n.openSource ? "Open source" : null, n.period].filter(Boolean);
+function appendProjectLinks(parent, node) {
+    const links = [["Project website", node.link], ["Source repository", node.repository]]
+        .filter(([, url]) => {
+            try { return ["https:", "http:"].includes(new URL(url).protocol); }
+            catch { return false; }
+        });
+    if (!links.length) return;
+    const row = parent.append("div").attr("class", "graph-project-links");
+    for (const [label, url] of links) row.append("a").attr("href", url)
+        .attr("target", "_blank").attr("rel", "noopener noreferrer").text(label);
+}
+
 
 export function createGraph(container, data) {
     const allNodes = data.nodes.map(n => ({ ...n }));
@@ -87,10 +106,10 @@ export function createGraph(container, data) {
     const initialQuery = readState();
 
     const toolbar = controls.append("div").attr("class", "graph-toolbar");
-    const search = toolbar.append("input").attr("aria-label", "Find a skill or experience")
+    const search = toolbar.append("input").attr("aria-label", "Find a skill, experience or project")
         .attr("type", "search")
         .attr("class", "form-control form-control-sm")
-        .attr("placeholder", "Find a skill or experience...").property("value", initialQuery);
+        .attr("placeholder", "Find a skill, experience or project...").property("value", initialQuery);
 
     const mode = toolbar.append("select")
         .attr("class", "form-select form-select-sm graph-mode")
@@ -106,7 +125,7 @@ export function createGraph(container, data) {
         skill: "Skills",
         experience: "Experience",
         project: "Work projects",
-        "independent-project": "Independent projects",
+        "independent-project": "Standalone projects",
         industry: "Industries"
     };
 
@@ -406,7 +425,7 @@ export function createGraph(container, data) {
             focused.add(selectedId);
         } else if (query) {
             for (const node of nodes) {
-                if (node.label.toLowerCase().includes(query))
+                if ([node.label, ...metadata(node)].some(value => value.toLowerCase().includes(query)))
                     focused.add(node.id);
             }
         }
@@ -453,10 +472,11 @@ export function createGraph(container, data) {
         info.node().scrollTop = 0;
         const header = info.append("div").attr("class", "graph-info-header");
         header.append("strong").text(selected.label);
-        const meta = [selected.category, selected.period].filter(Boolean);
+        const meta = metadata(selected);
         if (meta.length) header.append("div").attr("class", "graph-meta").text(meta.join(" · "));
         const body = info.append("div").attr("class", "graph-info-body");
         if (selected.description) body.append("p").text(selected.description);
+        appendProjectLinks(body, selected);
         const connections = links.filter(e => e.source.id === selectedId || e.target.id === selectedId);
         body.append("h6").attr("class", "graph-section-heading").text(`Connections (${connections.length})`);
         const otherNode = e => e.source.id === selectedId ? e.target : e.source;
@@ -469,7 +489,7 @@ export function createGraph(container, data) {
                 const other = otherNode(edge);
                 return parent.append("button").attr("type", "button").attr("class", "graph-tag")
                     .attr("data-node-type", other.type)
-                    .attr("title", [other.period, edge.description].filter(Boolean).join(" — ") || null)
+                    .attr("title", [...metadata(other), edge.description].filter(Boolean).join(" — ") || null)
                     .text(other.label)
                     .on("click", () => { selectNode(other.id); });
             }
@@ -481,8 +501,10 @@ export function createGraph(container, data) {
                     const row = item.append("div").attr("class", "graph-connection-header");
                     tag(row, edge);
                     if (edge.keySkill && heading !== "Demonstrated skill") row.append("small").text("Key skill");
-                    if (other.period) item.append("div").attr("class", "graph-meta").text(other.period);
+                    const meta = metadata(other);
+                    if (meta.length) item.append("div").attr("class", "graph-meta").text(meta.join(" · "));
                     if (edge.description) item.append("div").attr("class", "graph-connection-description").text(edge.description);
+                    appendProjectLinks(item, other);
                 }
             }
             if (heading === "Demonstrated in") {
@@ -498,7 +520,7 @@ export function createGraph(container, data) {
                 const tags = section.append("div").attr("class", "graph-tags");
                 for (const edge of entries) tag(tags, edge);
             }
-            const detailed = group.filter(e => e.description || otherNode(e).period);
+            const detailed = group.filter(e => e.description || metadata(otherNode(e)).length);
             if (detailed.length) {
                 const details = section.append("details").attr("class", "graph-application-details");
                 details.append("summary").text(`Application and relationship details (${detailed.length})`);

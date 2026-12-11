@@ -128,7 +128,12 @@ public static class CompetencyGraphBuilder
                     : "project",
                 Category: project.Subtitle,
                 Description: project.Description,
-                Period: FormatProjectPeriod(project)
+                Period: FormatProjectPeriod(project),
+                ProjectType: project.Type.ToString(),
+                BusinessArea: project.BusinessArea,
+                OpenSource: project.OpenSource,
+                Link: project.Link,
+                Repository: project.Repository
             ));
 
             if (parentId is not null)
@@ -185,7 +190,7 @@ public static class CompetencyGraphBuilder
             }
         }
 
-        // Independent projects.
+        // Standalone projects (retain legacy IDs and node type).
 
         foreach (var project in resume.Projects)
         {
@@ -207,7 +212,8 @@ public static class CompetencyGraphBuilder
         if (project.StartDate is null)
             return null;
 
-        return $"{project.StartDate} – " +
-            (project.Current ? "Present" : project.EndDate ?? "");
+        return string.Join(" – ", new[] { project.StartDate,
+            project.Current ? "Present" : project.EndDate }
+            .Where(x => !string.IsNullOrWhiteSpace(x)));
     }
 }

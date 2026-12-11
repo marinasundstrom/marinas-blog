@@ -8,7 +8,15 @@
             <img class="resume-logo" src="@Model.Logo" alt="" />
         }
         <span class="resume-heading">
-            <span class="resume-name">@Model.Title</span>
+            <span class="resume-name">
+                @Model.Title
+                @if (Model.Highlight)
+                {
+                    <span class="project-highlight" title="Featured project" role="img" aria-label="Featured project">
+                        <i class="oi oi-star" aria-hidden="true"></i>
+                    </span>
+                }
+            </span>
             @if (!string.IsNullOrWhiteSpace(Model.Subtitle))
             {
                 <span class="resume-meta">@Model.Subtitle</span>
@@ -20,6 +28,19 @@
             @if (!string.IsNullOrWhiteSpace(Period))
             {
                 <span class="resume-meta">@Period</span>
+            }
+            @if (ProjectTypeLabel is not null || Model.OpenSource)
+            {
+                <span class="project-classifications">
+                    @if (ProjectTypeLabel is not null)
+                    {
+                        <span class="project-classification">@ProjectTypeLabel</span>
+                    }
+                    @if (Model.OpenSource)
+                    {
+                        <span class="project-classification">Open source</span>
+                    }
+                </span>
             }
         </span>
         <span class="resume-chevron" aria-hidden="true"></span>
@@ -114,6 +135,16 @@
     public ExperienceProject Model { get; set; } = null!;
 
     private string Period => string.Join(" – ", new[] { Model.StartDate, Model.Current ? "Present" : Model.EndDate }.Where(x => !string.IsNullOrWhiteSpace(x)));
+
+    private string? ProjectTypeLabel => Model.Type switch
+    {
+        ExperienceProjectType.Professional => "Professional project",
+        ExperienceProjectType.Independent => "Independent project",
+        ExperienceProjectType.Educational => "Educational project",
+        ExperienceProjectType.Freelance => "Freelance project",
+        ExperienceProjectType.HiringAssessment => "Technical assessment",
+        _ => null
+    };
 
     RenderFragment RenderSkillTag(
         string skillName,

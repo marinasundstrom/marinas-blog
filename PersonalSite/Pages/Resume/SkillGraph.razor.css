@@ -52,3 +52,5 @@
     .skill-graph ::deep .graph-toolbar input, .skill-graph ::deep .graph-mode { flex: 1 1 100%; width: 100%; }
     .skill-graph ::deep .graph-controls, .skill-graph ::deep .graph-info-header, .skill-graph ::deep .graph-info-body { padding: .75rem; }
 }
+
+.skill-graph ::deep .graph-project-links { display: flex; flex-wrap: wrap; gap: .35rem .75rem; margin: .4rem 0 .65rem; font-size: .75rem; }

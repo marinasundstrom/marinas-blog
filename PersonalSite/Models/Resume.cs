@@ -100,6 +100,15 @@ namespace PersonalSite.Models
         [JsonPropertyName("title")]
         public string Title { get; set; } = null!;
 
+        [JsonPropertyName("type")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public ExperienceProjectType Type { get; set; }
+            = ExperienceProjectType.Unspecified;
+
+        [JsonPropertyName("openSource")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public bool OpenSource { get; set; }
+
         [JsonPropertyName("description")]
         public string? Description { get; set; }
 
@@ -142,6 +151,17 @@ namespace PersonalSite.Models
 
         [JsonPropertyName("logo")]
         public string? Logo { get; set; }
+    }
+
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    public enum ExperienceProjectType
+    {
+        Unspecified = 0,
+        Professional,
+        Independent,
+        Educational,
+        Freelance,
+        HiringAssessment
     }
 
     public partial class Achievement

@@ -73,7 +73,7 @@
                         <a href="/cv#projects" class="resume-navigation-link">
                             <i class="oi oi-code" aria-hidden="true"></i>
                             <span class="resume-navigation-heading">
-                                <span class="resume-navigation-title">Independent projects</span>
+                                <span class="resume-navigation-title">Standalone projects</span>
                                 <span class="resume-navigation-description">Applied expertise</span>
                             </span>
                             <i class="oi oi-chevron-bottom navigation-arrow" aria-hidden="true"></i>
@@ -195,9 +195,13 @@
             <section class="mt-4 mb-4" style="max-width: 920px">
                 <div class="card bg-body-tertiary shadow-sm">
                     <div class="card-body m-md-4">
-                        <h2 id="projects" class="pt-0 mt-0">Independent projects</h2>
-                        <p class="resume-hint">Explore independent development projects, contributions and applied skills.</p>
-                        @foreach (var project in resume.Projects.OrderByDescending(x => x.Highlight).ThenByDescending(x => x.Current).ThenByDescending(x => x.StartDate))
+                        <h2 id="projects" class="pt-0 mt-0">Standalone projects</h2>
+                        <p class="resume-hint">Explore standalone development projects, contributions and applied skills.</p>
+                        @foreach (var project in resume.Projects
+                            .OrderByDescending(x => x.Current)
+                            .ThenByDescending(x => x.EndDate ?? x.StartDate, StringComparer.Ordinal)
+                            .ThenByDescending(x => x.StartDate, StringComparer.Ordinal)
+                            .ThenBy(x => x.Title, StringComparer.OrdinalIgnoreCase))
                         {
                             <ResumeProjectView Model="@project" />
                         }
@@ -230,7 +234,7 @@ else
     <div class="mb-4">
         <small class="text-muted">
             Technical expertise and experience across
-            professional work, independent projects and education.
+            professional work, standalone projects and education.
             Select a skill to learn more.
         </small>
     </div>
@@ -244,14 +248,14 @@ else
                                             @foreach (var (skillName, skillInfo) in skills)
                                             {
                                                 var relatedExperiences = GetSkillExperiences(skillName).ToList();
-                                                var independentProjects = GetSkillProjects(skillName).ToList();
+                                                var standaloneProjects = GetSkillProjects(skillName).ToList();
                                                 var relatedSkills = GetRelatedSkills(skillName);
                                                 var hasDetails =
                                                     !string.IsNullOrWhiteSpace(skillInfo.Comment)
                                                     || skillInfo.Link is not null
                                                     || relatedSkills.Count > 0
                                                     || relatedExperiences.Count > 0
-                                                    || independentProjects.Count > 0;
+                                                    || standaloneProjects.Count > 0;
 
                                                 RenderFragment heading = @<text>
                                                     <span class="skill-heading">
@@ -321,12 +325,12 @@ else
                                                                 </div>
                                                             }
 
-                                                            @if (relatedExperiences.Count > 0 || independentProjects.Count > 0)
+                                                            @if (relatedExperiences.Count > 0 || standaloneProjects.Count > 0)
                                                             {
                                                                 <details class="skill-applications mt-3 pt-2 border-top">
                                                                     <summary class="skill-applications-toggle">
                                                                         <span class="skill-applications-heading">
-                                                                            Applied in (@(relatedExperiences.Count + independentProjects.Count))
+                                                                            Applied in (@(relatedExperiences.Count + standaloneProjects.Count))
                                                                         </span>
 
                                                                         <span class="skill-chevron" aria-hidden="true"></span>
@@ -371,10 +375,10 @@ else
                                                                                 }
                                                                             </div>
                                                                         }
-                                                                        @if (independentProjects.Count > 0)
+                                                                        @if (standaloneProjects.Count > 0)
                                                                         {
-                                                                            <h6 class="skill-applications-heading mt-3">Independent projects</h6>
-                                                                            @foreach (var application in independentProjects)
+                                                                            <h6 class="skill-applications-heading mt-3">Standalone projects</h6>
+                                                                            @foreach (var application in standaloneProjects)
                                                                             {
                                                                                 <div class="skill-application py-2">
                                                                                     <div class="skill-application-header d-flex flex-wrap justify-content-between gap-2">

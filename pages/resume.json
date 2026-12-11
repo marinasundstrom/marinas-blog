@@ -2143,7 +2143,7 @@
         },
         {
             "id": "itm8-office-weather",
-            "title": "itm8 Office Weather",
+            "title": "Office Weather",
             "type": "HiringAssessment",
             "openSource": true,
             "subtitle": "Full-stack weather forecast application",

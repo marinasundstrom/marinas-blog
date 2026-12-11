@@ -1047,7 +1047,7 @@
                 }
             }
         },
-        "Azure Event Hub": {
+        "Azure Event Hubs": {
             "Level": 2,
             "Comment": "Used event-based cloud communication in the independent Access Control project.",
             "Contexts": [
@@ -1061,6 +1061,27 @@
                 },
                 "Microsoft Azure": {
                     "Type": "PartOf"
+                }
+            }
+        },
+        "Azure Notification Hubs": {
+            "Level": 2,
+            "Comment": "Used Azure Notification Hubs to deliver push notifications about access-related events to the mobile application in the independent Access Control project.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2017,
+            "LastDocumentedYear": 2018,
+            "RelatedSkills": {
+                "Microsoft Azure": {
+                    "Type": "PartOf"
+                },
+                "Mobile development": {
+                    "Type": "UsedFor"
+                },
+                "Event-Driven Architecture": {
+                    "Type": "Related",
+                    "Description": "Used to deliver push notifications triggered by system events."
                 }
             }
         },

@@ -70,6 +70,15 @@
 
                         </a>
 
+                        <a href="/cv#projects" class="resume-navigation-link">
+                            <i class="oi oi-code" aria-hidden="true"></i>
+                            <span class="resume-navigation-heading">
+                                <span class="resume-navigation-title">Independent projects</span>
+                                <span class="resume-navigation-description">Applied expertise</span>
+                            </span>
+                            <i class="oi oi-chevron-bottom navigation-arrow" aria-hidden="true"></i>
+                        </a>
+
                         <a href="/cv#skills" class="resume-navigation-link">
 
                             <i class="oi oi-layers" aria-hidden="true"></i>
@@ -180,6 +189,22 @@
                </div>
                     </div>
         </section>
+
+        @if (resume?.Projects is { Length: > 0 })
+        {
+            <section class="mt-4 mb-4" style="max-width: 920px">
+                <div class="card bg-body-tertiary shadow-sm">
+                    <div class="card-body m-md-4">
+                        <h2 id="projects" class="pt-0 mt-0">Independent projects</h2>
+                        <p class="resume-hint">Explore independent development projects, contributions and applied skills.</p>
+                        @foreach (var project in resume.Projects.OrderByDescending(x => x.Highlight).ThenByDescending(x => x.Current).ThenByDescending(x => x.StartDate))
+                        {
+                            <ResumeProjectView Model="@project" />
+                        }
+                    </div>
+                </div>
+            </section>
+        }
 
         <section class="mt-4 mb-4" style="page-break-inside: avoid; max-width: 920px">
             <div class="card bg-body-tertiary shadow-sm">

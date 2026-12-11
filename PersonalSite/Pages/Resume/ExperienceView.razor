@@ -93,7 +93,10 @@
             <section class="experience-detail-section">
                 <h6 class="detail-heading">Products &amp; projects</h6>
 
-                <ExperienceProjectList Items="@experience.Projects" />
+                @foreach (var project in experience.Projects)
+                {
+                    <ResumeProjectView Model="@project" />
+                }
             </section>
         }
 
@@ -112,7 +115,7 @@
                 {
                     <hr class="my-1" />
 
-                    <h6 class="detail-heading">Key skills</h6>
+                    <h6 class="detail-heading">Key skills in this role</h6>
 
                     <div class="experience-skills">
                         @foreach (var skill in keySkills)

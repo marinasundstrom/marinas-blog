@@ -1684,6 +1684,8 @@
         {
             "id": "checkedexceptions",
             "title": "CheckedExceptions",
+            "type": "Independent",
+            "openSource": true,
             "subtitle": "Checked exception analysis for C#",
             "description": "A Roslyn-based static analysis tool introducing checked exception semantics to C#. Analyzes exception propagation and handling, providing compiler diagnostics for exceptions that are neither handled nor explicitly declared.",
             "startDate": "2024-09",
@@ -1720,6 +1722,8 @@
         {
             "id": "raven",
             "title": "Raven",
+            "type": "Independent",
+            "openSource": true,
             "subtitle": "Programming language and SDK for .NET",
             "startDate": "2024-11",
             "endDate": null,
@@ -1759,6 +1763,8 @@
         {
             "id": "yourbrand",
             "title": "YourBrand",
+            "type": "Independent",
+            "openSource": true,
             "subtitle": "Modular business software platform",
             "startDate": "2021-01",
             "endDate": null,
@@ -1846,6 +1852,8 @@
         {
             "id": "cloudshell",
             "title": "CloudShell",
+            "type": "Independent",
+            "openSource": true,
             "subtitle": "Self-hosted developer platform",
             "startDate": "2026-01",
             "endDate": null,
@@ -1889,6 +1897,8 @@
         {
             "id": "myservicebus",
             "title": "MyServiceBus",
+            "type": "Independent",
+            "openSource": true,
             "subtitle": "Cross-platform messaging framework",
             "startDate": "2025",
             "endDate": null,
@@ -1938,6 +1948,8 @@
         {
             "id": "access-control",
             "title": "Access Control",
+            "type": "Independent",
+            "openSource": true,
             "subtitle": "Cloud-connected physical access control system",
             "startDate": "2017",
             "highlight": true,
@@ -2001,6 +2013,128 @@
                 "Docker": {},
                 "MassTransit": {}
             }
+        },
+        {
+            "id": "agent-recruiter",
+            "title": "Agent Recruiter",
+            "type": "HiringAssessment",
+            "openSource": true,
+            "subtitle": "Cross-platform recruitment matching application",
+            "description": "A technical recruitment assessment completed in January 2020. Developed a cross-platform mobile application for matching candidates against selected technologies and experience requirements, with a swipe-based interface for accepting or rejecting candidates. The application included locally persisted search criteria and candidate decisions. The published repository also includes later updates and a replacement API with sample data.",
+            "startDate": "2020-01",
+            "endDate": "2020-02",
+            "current": false,
+            "highlight": false,
+            "repository": "https://github.com/marinasundstrom/agent-recruiter",
+            "skills": {
+                "C#": {
+                    "keySkill": true
+                },
+                ".NET": {},
+                "Xamarin.Forms": {
+                    "keySkill": true,
+                    "description": "Built the cross-platform application and its swipe-based candidate matching interface."
+                },
+                "XAML": {},
+                "Mobile development": {
+                    "keySkill": true
+                },
+                "MVVM": {
+                    "description": "Organized application presentation logic using view models."
+                },
+                "REST APIs": {
+                    "description": "Integrated candidate and technology data from a recruitment service API."
+                },
+                "System Integration": {},
+                "Entity Framework Core": {
+                    "description": "Used EF Core with SQLite for local application data."
+                },
+                "Dependency Injection": {}
+            },
+            "achievements": [
+                {
+                    "title": "Candidate matching interface",
+                    "description": "Developed a swipe-based interface for reviewing candidates against selected technology and experience criteria."
+                },
+                {
+                    "title": "Local application state",
+                    "description": "Implemented local persistence for recruitment criteria and candidate decisions."
+                },
+                {
+                    "title": "Recruitment service integration",
+                    "description": "Integrated the mobile client with candidate data from a service API and later added a replacement API using sample data."
+                }
+            ]
+        },
+        {
+            "id": "itm8-office-weather",
+            "title": "itm8 Office Weather",
+            "type": "HiringAssessment",
+            "openSource": true,
+            "subtitle": "Full-stack weather forecast application",
+            "description": "A technical recruitment assessment completed in June 2024. Built a .NET 8 application that retrieves weather forecasts from SMHI for itm8 offices in Sweden and Denmark and presents temperatures in a sortable Blazor interface. Implemented an ASP.NET Core API, documented its contract with OpenAPI, generated a typed client with NSwag, and added automated endpoint tests.",
+            "startDate": "2024-06",
+            "endDate": "2024-06",
+            "current": false,
+            "highlight": false,
+            "repository": "https://github.com/marinasundstrom/RecruitmentTest-June2024",
+            "skills": {
+                "C#": {
+                    "keySkill": true
+                },
+                ".NET": {
+                    "keySkill": true
+                },
+                "ASP.NET Core": {
+                    "keySkill": true,
+                    "description": "Implemented API endpoints for retrieving and processing weather forecasts."
+                },
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "Developed an interactive Blazor WebAssembly interface with sortable weather data."
+                },
+                "REST APIs": {
+                    "keySkill": true,
+                    "description": "Integrated the SMHI weather API and exposed a separate endpoint for the application frontend."
+                },
+                "System Integration": {
+                    "description": "Retrieved and combined external weather data with office locations stored in JSON."
+                },
+                "OpenAPI": {
+                    "description": "Defined the API contract using an OpenAPI specification."
+                },
+                "NSwag": {
+                    "description": "Generated a typed API client from the OpenAPI specification."
+                },
+                "Asynchronous Programming": {
+                    "description": "Used Task.WhenAll to retrieve weather forecasts concurrently for multiple office locations."
+                },
+                "Software Testing": {
+                    "description": "Implemented endpoint tests, including cases involving failures when retrieving office and weather data."
+                },
+                "Full-Stack Development": {
+                    "keySkill": true,
+                    "description": "Implemented the ASP.NET Core backend and Blazor frontend as one hosted application."
+                }
+            },
+            "achievements": [
+                {
+                    "title": "Weather API integration",
+                    "description": "Implemented forecast retrieval from SMHI for itm8 office locations in Sweden and Denmark."
+                },
+                {
+                    "title": "Generated API client",
+                    "description": "Created an OpenAPI specification and generated the client used by the Blazor application with NSwag."
+                },
+                {
+                    "title": "Concurrent forecast retrieval",
+                    "description": "Improved retrieval of multiple office forecasts using Task.WhenAll rather than sequential requests."
+                },
+                {
+                    "title": "Automated endpoint testing",
+                    "description": "Added tests covering API endpoints and failure scenarios."
+                }
+            ]
         }
     ]
 }

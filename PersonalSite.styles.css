@@ -1237,6 +1237,35 @@ dl.skills dd[b-duje4fbsg8] {
     color: var(--bs-secondary-color);
     line-height: 1.5;
 }
+
+.project-classifications[b-575qe1vwz0] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem;
+    margin-top: .35rem;
+}
+
+.project-classification[b-575qe1vwz0] {
+    display: inline-flex;
+    align-items: center;
+    padding: .15rem .5rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: .3rem;
+    background-color: var(--bs-tertiary-bg);
+    color: var(--bs-secondary-color);
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.project-highlight[b-575qe1vwz0] {
+    display: inline-block;
+    margin-left: .35rem;
+    color: var(--bs-warning-text-emphasis, #b8860b);
+    font-size: .8em;
+    vertical-align: baseline;
+}
 /* /Pages/Resume/SkillGraph.razor.rz.scp.css */
 .skill-graph[b-xod6oihem5] { min-width: 0; font-family: var(--font1); }
 .skill-graph-container[b-xod6oihem5] { min-width: 0; border: 1px solid var(--bs-border-color); border-radius: 8px; overflow: hidden; }
@@ -1292,6 +1321,8 @@ dl.skills dd[b-duje4fbsg8] {
     .skill-graph[b-xod6oihem5]  .graph-toolbar input, .skill-graph[b-xod6oihem5]  .graph-mode { flex: 1 1 100%; width: 100%; }
     .skill-graph[b-xod6oihem5]  .graph-controls, .skill-graph[b-xod6oihem5]  .graph-info-header, .skill-graph[b-xod6oihem5]  .graph-info-body { padding: .75rem; }
 }
+
+.skill-graph[b-xod6oihem5]  .graph-project-links { display: flex; flex-wrap: wrap; gap: .35rem .75rem; margin: .4rem 0 .65rem; font-size: .75rem; }
 /* /Pages/TagPage.razor.rz.scp.css */
 ol[b-8rzlklmgul], ul[b-8rzlklmgul] {
     padding: 0;

@@ -244,8 +244,13 @@ h2[id] { scroll-margin-top: 5rem; }
     .skill-row, .skill-chevron { transition: none; }
 }
 
-.skills-view-switch { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.25rem; }
+.skills-view-switch { display: flex; flex-wrap: wrap; gap: .4rem; }
 .stack-description { font-size: .85rem; color: var(--bs-secondary-color); margin: .5rem 0; }
 .stack-evidence { font-size: .8rem; margin: .5rem 0 1rem; padding: .65rem; border: 1px solid var(--bs-border-color); border-radius: 6px; }
 .stack-evidence summary { cursor: pointer; font-weight: 600; }
 .stack-evidence-item { padding: .5rem 0; border-top: 1px solid var(--bs-border-color); margin-top: .5rem; overflow-wrap: anywhere; }
+
+.skills-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1.25rem; }
+.skills-sort { display: flex; align-items: center; gap: .5rem; }
+.skills-sort label { font-size: .8rem; color: var(--bs-secondary-color); white-space: nowrap; }
+.skills-sort select { width: auto; }

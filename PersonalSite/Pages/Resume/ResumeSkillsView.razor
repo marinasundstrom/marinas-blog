@@ -30,11 +30,21 @@ else
         </small>
     </div>
 
+    <div class="skills-toolbar">
     <div class="skills-view-switch" role="group" aria-label="Browse skills by">
         <button type="button" class="btn btn-sm @(showStacks ? "btn-outline-secondary" : "btn-secondary")"
                 aria-pressed="@(!showStacks ? "true" : "false")" @onclick="() => showStacks = false">Competence areas</button>
         <button type="button" class="btn btn-sm @(showStacks ? "btn-secondary" : "btn-outline-secondary")"
                 aria-pressed="@(showStacks ? "true" : "false")" @onclick="() => showStacks = true">Technology stacks</button>
+    </div>
+    <div class="skills-sort">
+        <label for="skill-sort">Sort by</label>
+        <select id="skill-sort" class="form-select form-select-sm" @bind="sortMode">
+            <option value="@SkillSortMode.Proficiency">Proficiency</option>
+            <option value="@SkillSortMode.MostRecent">Most recent</option>
+            <option value="@SkillSortMode.Alphabetical">Alphabetical</option>
+        </select>
+    </div>
     </div>
     @if (showStacks && (Stacks is null || Stacks.Count == 0))
     {
@@ -68,7 +78,7 @@ else
                     }
                 }
 
-                                            @foreach (var (skillName, skillInfo) in skills)
+                                            @foreach (var (skillName, skillInfo) in SortSkills(skills))
                                             {
                                                 var relatedExperiences = GetSkillExperiences(skillName).ToList();
                                                 var standaloneProjects = GetSkillProjects(skillName).ToList();
@@ -110,7 +120,7 @@ else
 
                                                 @if (hasDetails)
                                                 {
-                                                    <details class="skill-item">
+                                                    <details class="skill-item" @key="skillName">
                                                         <summary class="skill-row">
                                                             @heading
 
@@ -231,7 +241,7 @@ else
                                                 }
                                                 else
                                                 {
-                                                    <div class="skill-item">
+                                                    <div class="skill-item" @key="skillName">
                                                         <div class="skill-row skill-row-static">
                                                             @heading
 
@@ -268,6 +278,25 @@ else
     public IDictionary<string, StackInfo>? Stacks { get; set; }
 
     private bool showStacks;
+
+    enum SkillSortMode { Proficiency, MostRecent, Alphabetical }
+
+    private SkillSortMode sortMode = SkillSortMode.Proficiency;
+
+    IEnumerable<KeyValuePair<string, SkillInfo>> SortSkills(
+        IEnumerable<KeyValuePair<string, SkillInfo>> skills) => sortMode switch
+    {
+        SkillSortMode.MostRecent => skills
+            .OrderByDescending(x => x.Value.LastDocumentedYear)
+            .ThenByDescending(x => x.Value.Level)
+            .ThenBy(x => x.Key, StringComparer.OrdinalIgnoreCase),
+        SkillSortMode.Alphabetical => skills
+            .OrderBy(x => x.Key, StringComparer.OrdinalIgnoreCase),
+        _ => skills
+            .OrderByDescending(x => x.Value.Level)
+            .ThenByDescending(x => x.Value.LastDocumentedYear)
+            .ThenBy(x => x.Key, StringComparer.OrdinalIgnoreCase)
+    };
 
     IEnumerable<(string Title, Dictionary<string, SkillInfo> Skills, string? Description)> GetSkillGroups()
     {

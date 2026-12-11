@@ -1859,38 +1859,79 @@
             "endDate": null,
             "current": true,
             "highlight": true,
-            "description": "A resource-oriented developer platform exploring cloud-native application development for self-hosted environments.",
+            "description": "A resource-oriented developer platform for self-hosted environments, exploring cloud-native application development, infrastructure management and application orchestration. Provides idiomatic launcher SDKs for C#/.NET, Java, Go, Python, JavaScript and TypeScript, allowing developers to model application resource graphs using their preferred programming language.",
             "skills": {
                 "Developer Platforms": {
                     "keySkill": true,
-                    "description": "Explored resource-oriented application hosting and infrastructure management."
+                    "description": "Designed a resource-oriented developer platform with an extensible control plane, resource providers and language-specific launcher SDKs."
                 },
                 "Developer Experience": {
-                    "keySkill": true
+                    "keySkill": true,
+                    "description": "Designed developer-facing workflows, abstractions and SDKs that simplify application deployment, infrastructure management and resource modelling across programming languages."
+                },
+                "User Experience": {
+                    "keySkill": true,
+                    "description": "Actively shaped the platform's user experience through iterative design in collaboration with AI agents. Explored alternative layouts, information hierarchies, interaction patterns and resource management workflows, providing feedback and evaluating implemented designs."
                 },
                 "Cloud-native Development": {
                     "keySkill": true,
-                    "description": "Explored cloud-style application development in self-hosted environments."
+                    "description": "Explored cloud-native application development, deployment and resource management in self-hosted environments."
                 },
                 "Distributed Systems": {
-                    "keySkill": true
+                    "keySkill": true,
+                    "description": "Designed a platform for managing interconnected application components, infrastructure resources and distributed services."
+                },
+                "System Design": {
+                    "keySkill": true,
+                    "description": "Designed the platform around a control plane, extensible resource providers and resource graphs defined through language-specific launchers."
+                },
+                "Software Architecture": {
+                    "description": "Designed architectural boundaries between the control plane, resource providers, launcher SDKs and user interface."
+                },
+                "API Design": {
+                    "keySkill": true,
+                    "description": "Designed a consistent resource modelling API across multiple programming languages, adapting launcher SDKs to language-specific conventions."
+                },
+                "C#": {
+                    "keySkill": true,
+                    "description": "Implemented core platform functionality and a .NET launcher SDK for modelling application resource graphs."
                 },
                 ".NET": {
-                    "keySkill": true
+                    "keySkill": true,
+                    "description": "Used as the primary implementation platform and as a supported ecosystem for application launcher development."
                 },
                 "Docker": {
-                    "keySkill": true
+                    "keySkill": true,
+                    "description": "Used container technology as a foundation for self-hosted application deployment and infrastructure provisioning."
                 },
-                "ASP.NET Core": {},
+                "ASP.NET Core": {
+                    "description": "Used for implementing backend services and platform APIs."
+                },
                 "Kubernetes": {},
-                "SQL Server": {},
-                "RabbitMQ": {},
-                "Java": {},
-                "JavaScript": {},
-                "TypeScript": {},
+                "SQL Server": {
+                    "description": "Supported SQL Server as a provisionable infrastructure resource within the platform."
+                },
+                "RabbitMQ": {
+                    "description": "Supported RabbitMQ as a provisionable messaging resource within the platform."
+                },
+                "Java": {
+                    "description": "Developed a Java launcher SDK for programmatically defining application resources and their relationships."
+                },
+                "JavaScript": {
+                    "description": "Supported JavaScript as a target language for application resource modelling through launcher SDKs."
+                },
+                "TypeScript": {
+                    "description": "Developed a typed launcher SDK for defining application resource graphs."
+                },
+                "Go": {
+                    "description": "Developed an idiomatic Go launcher SDK for defining application resource graphs."
+                },
+                "Python": {
+                    "description": "Developed an idiomatic Python launcher SDK for defining application resource graphs."
+                },
                 "AI-integrated Software Engineering": {
                     "keySkill": true,
-                    "description": "Used coding agents in iterative development of the platform and its user interface, with structured instructions and verification of UI behaviour."
+                    "description": "Integrated AI agents into the platform's design and development process, including collaborative UX exploration, architectural reasoning, iterative implementation, structured task delegation and verification of UI behaviour. Guided design decisions through continuous dialogue, feedback and evaluation of implemented solutions."
                 }
             }
         },
@@ -1899,49 +1940,74 @@
             "title": "MyServiceBus",
             "type": "Independent",
             "openSource": true,
-            "subtitle": "Cross-platform messaging framework",
+            "subtitle": "Cross-platform messaging framework for Java and .NET",
             "startDate": "2025",
             "endDate": null,
             "current": true,
             "highlight": true,
-            "description": "A messaging framework exploring a MassTransit-inspired programming model for Java and .NET.",
+            "description": "A cross-platform messaging framework inspired by MassTransit, with separate implementations for C#/.NET and Java, complemented by an idiomatic Kotlin API built on top of the Java implementation. The project focuses on consistent messaging abstractions, transport independence, developer experience and integration with message brokers and cloud messaging services.",
             "skills": {
                 "Java": {
+                    "description": "Designed and implemented the Java version of the messaging framework.",
                     "keySkill": true
                 },
                 "C#": {
+                    "description": "Designed and implemented messaging abstractions and APIs in C#.",
                     "keySkill": true
                 },
                 ".NET": {
+                    "description": "Implemented the .NET version of the framework, adapting the messaging model to the .NET ecosystem.",
                     "keySkill": true
                 },
                 "RabbitMQ": {
+                    "description": "Implemented RabbitMQ as a messaging transport within the framework.",
                     "keySkill": true
                 },
                 "Distributed Systems": {
+                    "description": "Explored asynchronous communication between distributed application components through transport-independent messaging abstractions.",
                     "keySkill": true
                 },
                 "API Design": {
-                    "keySkill": true,
-                    "description": "Explored a common messaging programming model across Java and .NET."
+                    "description": "Designed a consistent messaging programming model across Java and .NET while accommodating language-specific conventions.",
+                    "keySkill": true
                 },
-                "OpenTelemetry": {},
+                "OpenTelemetry": {
+                    "description": "Explored observability and instrumentation within messaging infrastructure."
+                },
                 "Azure Service Bus": {
-                    "description": "Tested complete messaging flows against real Azure Service Bus infrastructure."
+                    "description": "Implemented and validated messaging integration against real Azure Service Bus infrastructure."
                 },
-                "Microsoft Azure": {},
+                "Microsoft Azure": {
+                    "description": "Used Azure messaging infrastructure to verify cloud transport integrations."
+                },
+                "Microsoft Aspire": {
+                    "description": "Used Microsoft Aspire to define and orchestrate application setups for integration testing of the messaging framework."
+                },
                 "Software Testing": {
-                    "description": "Validated messaging integrations against real cloud services, including Amazon SQS."
+                    "description": "Developed integration tests to verify end-to-end messaging flows against real messaging infrastructure, including Azure Service Bus and Amazon SQS."
                 },
                 "Message-Driven Architecture": {
-                    "keySkill": true,
-                    "description": "Designed a messaging framework for Java and .NET."
+                    "description": "Designed framework abstractions for building applications around asynchronous message-based communication.",
+                    "keySkill": true
+                },
+                "System Integration": {
+                    "description": "Integrated a common messaging framework with different message brokers and cloud messaging services."
+                },
+                "Software Architecture": {
+                    "description": "Designed reusable messaging abstractions that separate application-level messaging concerns from transport-specific implementations."
+                },
+                "Developer Experience": {
+                    "description": "Designed developer-facing APIs that simplify the implementation of message-driven applications across different programming languages.",
+                    "keySkill": true
                 },
                 "AI-integrated Software Engineering": {
-                    "description": "Used coding agents to implement and verify integration tests against real cloud messaging infrastructure, including Azure Service Bus and Amazon SQS."
+                    "description": "Integrated coding agents into the implementation and verification workflow, including automated integration testing against real cloud messaging infrastructure."
                 },
                 "MassTransit": {
-                    "description": "Modeled MyServiceBus after MassTransit."
+                    "description": "Used MassTransit as an architectural and API design reference when developing the framework."
+                },
+                "Kotlin": {
+                    "description": "Developed an idiomatic Kotlin API on top of the Java messaging framework."
                 }
             }
         },

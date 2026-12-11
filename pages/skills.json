@@ -29,7 +29,15 @@
             ],
             "LastDocumentedYear": 2026,
             "FirstDocumentedYear": 2009,
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "dotnet-backend",
+                "dotnet-fullstack",
+                "dotnet-desktop",
+                "dotnet-legacy",
+                "dotnet-mobile",
+                "compiler-tooling"
+            ]
         },
         "Java": {
             "Level": 3,
@@ -48,7 +56,10 @@
                 "Kotlin": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "java-backend"
+            ]
         },
         "Kotlin": {
             "Level": 2,
@@ -59,7 +70,10 @@
             ],
             "LastDocumentedYear": 2026,
             "FirstDocumentedYear": 2023,
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "java-backend"
+            ]
         },
         "JavaScript": {
             "Level": 3,
@@ -76,7 +90,11 @@
                 "TypeScript": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-fullstack",
+                "web-frontend"
+            ]
         },
         "TypeScript": {
             "Level": 3,
@@ -87,7 +105,11 @@
             ],
             "LastDocumentedYear": 2026,
             "FirstDocumentedYear": 2016,
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "dotnet-fullstack",
+                "web-frontend"
+            ]
         },
         "SQL": {
             "Level": 4,
@@ -105,7 +127,12 @@
                 "Stored Procedures": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-backend",
+                "dotnet-fullstack",
+                "java-backend"
+            ]
         },
         "PHP": {
             "Level": 2,
@@ -142,7 +169,11 @@
                 "Web development": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-fullstack",
+                "web-frontend"
+            ]
         }
     },
     "Platforms and frameworks": {
@@ -173,7 +204,14 @@
                 "Windows Phone": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-backend",
+                "dotnet-fullstack",
+                "dotnet-desktop",
+                "dotnet-mobile",
+                "compiler-tooling"
+            ]
         },
         ".NET Framework": {
             "Level": 4,
@@ -191,7 +229,11 @@
                 "Windows Phone": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-desktop",
+                "dotnet-legacy"
+            ]
         },
         "ASP.NET Core": {
             "Level": 4,
@@ -214,7 +256,11 @@
                 "Backend development": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-backend",
+                "dotnet-fullstack"
+            ]
         },
         "ASP.NET Web API": {
             "Level": 4,
@@ -231,7 +277,10 @@
                 "REST APIs": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-legacy"
+            ]
         },
         "ASP.NET MVC": {
             "Level": 3,
@@ -245,7 +294,10 @@
                 "ASP.NET": {
                     "Type": "PartOf"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-legacy"
+            ]
         },
         "Blazor": {
             "Level": 4,
@@ -268,7 +320,10 @@
                 "Frontend development": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-fullstack"
+            ]
         },
         "WPF": {
             "Level": 4,
@@ -297,7 +352,10 @@
                 "XAML": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-desktop"
+            ]
         },
         "XAML": {
             "Level": 4,
@@ -312,7 +370,11 @@
                 "Xamarin.Forms": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-desktop",
+                "dotnet-mobile"
+            ]
         },
         "React": {
             "Level": 2,
@@ -336,7 +398,10 @@
                 "Redux": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "web-frontend"
+            ]
         },
         "Redux": {
             "Level": 2,
@@ -350,7 +415,10 @@
             ],
             "LastDocumentedYear": 2019,
             "FirstDocumentedYear": 2017,
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "web-frontend"
+            ]
         },
         "Angular": {
             "Level": 2,
@@ -367,7 +435,10 @@
                 "TypeScript": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "web-frontend"
+            ]
         },
         "Node.js": {
             "Level": 2,
@@ -402,7 +473,10 @@
                 "ASP.NET Core": {
                     "Type": "PartOf"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-fullstack"
+            ]
         },
         "Xamarin.Forms": {
             "Level": 3,
@@ -420,7 +494,10 @@
                 "Mobile development": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-mobile"
+            ]
         },
         "WCF": {
             "Level": 2,
@@ -437,7 +514,11 @@
                 "System Integration": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-legacy",
+                "system-integration"
+            ]
         },
         "ASP.NET Web Forms": {
             "Level": 3,
@@ -452,7 +533,10 @@
                 "ASP.NET": {
                     "Type": "PartOf"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-legacy"
+            ]
         },
         "ASP.NET": {
             "Level": 3,
@@ -464,7 +548,10 @@
                 ".NET Framework": {
                     "Type": "DependsOn"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-legacy"
+            ]
         },
         "Apache Cordova": {
             "Level": 2,
@@ -494,7 +581,11 @@
                 "HTML": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-fullstack",
+                "web-frontend"
+            ]
         },
         "Entity Framework Core": {
             "Level": 3,
@@ -509,7 +600,11 @@
                 "SQL": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-backend",
+                "dotnet-fullstack"
+            ]
         },
         "Episerver": {
             "Level": 2,
@@ -551,7 +646,10 @@
                 "JavaScript": {
                     "Type": "DependsOn"
                 }
-            }
+            },
+            "stacks": [
+                "web-frontend"
+            ]
         },
         "MFC": {
             "Level": 2,
@@ -596,7 +694,10 @@
                 "JavaScript": {
                     "Type": "DependsOn"
                 }
-            }
+            },
+            "stacks": [
+                "web-frontend"
+            ]
         },
         "Windows Phone": {
             "Level": 2,
@@ -621,7 +722,11 @@
             "LastDocumentedYear": 2025,
             "FirstDocumentedYear": 2014,
             "ExperienceSummary": "Experience across multiple industries and system environments",
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "system-integration",
+                "iot"
+            ]
         },
         "API Design": {
             "Level": 4,
@@ -639,7 +744,12 @@
                 "System Integration": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-backend",
+                "system-integration",
+                "developer-platforms"
+            ]
         },
         "REST APIs": {
             "Level": 4,
@@ -654,7 +764,13 @@
                 "System Integration": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-backend",
+                "dotnet-fullstack",
+                "dotnet-mobile",
+                "system-integration"
+            ]
         },
         "Authentication": {
             "Level": 3,
@@ -665,7 +781,12 @@
             ],
             "LastDocumentedYear": 2025,
             "FirstDocumentedYear": 2017,
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "dotnet-backend",
+                "dotnet-fullstack",
+                "system-integration"
+            ]
         },
         "BankID": {
             "Level": 3,
@@ -679,7 +800,11 @@
                 "Authentication": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-fullstack",
+                "system-integration"
+            ]
         },
         "Serial Communication": {
             "Level": 3,
@@ -694,7 +819,10 @@
                 "Hardware Integration": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "iot"
+            ]
         },
         "Hardware Integration": {
             "Level": 3,
@@ -712,7 +840,10 @@
                 "System Integration": {
                     "Type": "SpecializationOf"
                 }
-            }
+            },
+            "stacks": [
+                "iot"
+            ]
         },
         "RabbitMQ": {
             "Level": 3,
@@ -731,7 +862,11 @@
                 "Message-Driven Architecture": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "java-backend",
+                "system-integration"
+            ]
         },
         "MassTransit": {
             "Level": 3,
@@ -746,7 +881,10 @@
                 "RabbitMQ": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "system-integration"
+            ]
         },
         "Azure Service Bus": {
             "Level": 2,
@@ -767,7 +905,11 @@
                 "Microsoft Azure": {
                     "Type": "PartOf"
                 }
-            }
+            },
+            "stacks": [
+                "azure",
+                "system-integration"
+            ]
         }
     },
     "Architecture and design": {
@@ -784,12 +926,19 @@
                 "System Design": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "compiler-tooling",
+                "ai-engineering"
+            ]
         },
         "System Design": {
             "Level": 4,
             "Comment": "Experience connecting application components, data, integrations and infrastructure into working systems.",
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "developer-platforms"
+            ]
         },
         "Distributed Systems": {
             "Level": 4,
@@ -813,7 +962,11 @@
                 "System Design": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "cloud-native",
+                "system-integration"
+            ]
         },
         "Microservices": {
             "Level": 3,
@@ -827,7 +980,10 @@
                 "Distributed Systems": {
                     "Type": "SpecializationOf"
                 }
-            }
+            },
+            "stacks": [
+                "cloud-native"
+            ]
         },
         "Event-Driven Architecture": {
             "Level": 3,
@@ -841,7 +997,11 @@
                 "Message-Driven Architecture": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "system-integration",
+                "iot"
+            ]
         },
         "Message-Driven Architecture": {
             "Level": 4,
@@ -856,7 +1016,10 @@
                 "System Integration": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "system-integration"
+            ]
         },
         "Distributed Monolith": {
             "Level": 4,
@@ -888,7 +1051,10 @@
                 "Software Architecture": {
                     "Type": "SpecializationOf"
                 }
-            }
+            },
+            "stacks": [
+                "java-backend"
+            ]
         },
         "Layered Architecture": {
             "Level": 4,
@@ -920,7 +1086,10 @@
                 "Software Architecture": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-backend"
+            ]
         },
         "SOLID Design": {
             "Level": 4,
@@ -953,7 +1122,11 @@
                 "Xamarin.Forms": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-desktop",
+                "dotnet-mobile"
+            ]
         },
         "Dependency Injection": {
             "Level": 3,
@@ -965,7 +1138,12 @@
                 "SOLID Design": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-backend",
+                "dotnet-desktop",
+                "dotnet-mobile"
+            ]
         }
     },
     "Cloud and containers": {
@@ -979,7 +1157,11 @@
             "LastDocumentedYear": 2026,
             "FirstDocumentedYear": 2017,
             "ExperienceSummary": "Experience with cloud-based applications and service integration",
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "azure",
+                "iot"
+            ]
         },
         "Azure Functions": {
             "Level": 3,
@@ -997,7 +1179,10 @@
                 "Microsoft Azure": {
                     "Type": "PartOf"
                 }
-            }
+            },
+            "stacks": [
+                "azure"
+            ]
         },
         "Azure Container Apps": {
             "Level": 2,
@@ -1014,7 +1199,11 @@
                 "Microsoft Azure": {
                     "Type": "PartOf"
                 }
-            }
+            },
+            "stacks": [
+                "azure",
+                "cloud-native"
+            ]
         },
         "Azure Entra": {
             "Level": 2,
@@ -1031,7 +1220,10 @@
                 "Microsoft Azure": {
                     "Type": "PartOf"
                 }
-            }
+            },
+            "stacks": [
+                "azure"
+            ]
         },
         "Azure Blob Storage": {
             "Level": 2,
@@ -1045,7 +1237,10 @@
                 "Microsoft Azure": {
                     "Type": "PartOf"
                 }
-            }
+            },
+            "stacks": [
+                "azure"
+            ]
         },
         "Azure Event Hubs": {
             "Level": 2,
@@ -1062,7 +1257,12 @@
                 "Microsoft Azure": {
                     "Type": "PartOf"
                 }
-            }
+            },
+            "stacks": [
+                "azure",
+                "system-integration",
+                "iot"
+            ]
         },
         "Azure Notification Hubs": {
             "Level": 2,
@@ -1083,7 +1283,11 @@
                     "Type": "Related",
                     "Description": "Used to deliver push notifications triggered by system events."
                 }
-            }
+            },
+            "stacks": [
+                "azure",
+                "iot"
+            ]
         },
         "Docker": {
             "Level": 4,
@@ -1106,7 +1310,12 @@
                 "Linux": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "java-backend",
+                "cloud-native",
+                "developer-platforms"
+            ]
         },
         "Docker Compose": {
             "Level": 4,
@@ -1120,7 +1329,11 @@
                 "Docker": {
                     "Type": "DependsOn"
                 }
-            }
+            },
+            "stacks": [
+                "cloud-native",
+                "developer-platforms"
+            ]
         },
         "Kubernetes": {
             "Level": 2,
@@ -1139,7 +1352,11 @@
                 "Cloud-native Development": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "cloud-native",
+                "developer-platforms"
+            ]
         },
         "Microsoft Aspire": {
             "Level": 2,
@@ -1159,7 +1376,11 @@
                 "OpenTelemetry": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "cloud-native",
+                "developer-platforms"
+            ]
         },
         "Cloud-native Development": {
             "Level": 3,
@@ -1173,7 +1394,11 @@
                 "Microservices": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "cloud-native",
+                "developer-platforms"
+            ]
         }
     },
     "Databases": {
@@ -1195,7 +1420,12 @@
                 "SQL": {
                     "Type": "Implements"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-backend",
+                "dotnet-fullstack",
+                "dotnet-legacy"
+            ]
         },
         "MySQL": {
             "Level": 2,
@@ -1213,7 +1443,10 @@
                 "SQL": {
                     "Type": "Implements"
                 }
-            }
+            },
+            "stacks": [
+                "java-backend"
+            ]
         },
         "Stored Procedures": {
             "Level": 3,
@@ -1223,7 +1456,10 @@
             ],
             "LastDocumentedYear": 2021,
             "FirstDocumentedYear": 2016,
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "dotnet-legacy"
+            ]
         }
     },
     "DevOps and observability": {
@@ -1236,7 +1472,11 @@
             ],
             "LastDocumentedYear": 2026,
             "FirstDocumentedYear": 2021,
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "cloud-native",
+                "developer-platforms"
+            ]
         },
         "GitHub Actions": {
             "Level": 3,
@@ -1253,7 +1493,10 @@
                 "GitHub": {
                     "Type": "PartOf"
                 }
-            }
+            },
+            "stacks": [
+                "cloud-native"
+            ]
         },
         "Azure DevOps": {
             "Level": 3,
@@ -1267,7 +1510,11 @@
                 "CI/CD": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "azure",
+                "cloud-native"
+            ]
         },
         "OpenTelemetry": {
             "Level": 2,
@@ -1284,7 +1531,10 @@
                 "Structured Logging": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "cloud-native"
+            ]
         },
         "Distributed Tracing": {
             "Level": 2,
@@ -1294,7 +1544,10 @@
             ],
             "LastDocumentedYear": 2026,
             "FirstDocumentedYear": 2021,
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "cloud-native"
+            ]
         },
         "Structured Logging": {
             "Level": 3,
@@ -1304,7 +1557,10 @@
             ],
             "LastDocumentedYear": 2026,
             "FirstDocumentedYear": 2021,
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "cloud-native"
+            ]
         },
         "Serilog": {
             "Level": 2,
@@ -1318,7 +1574,10 @@
                 "Structured Logging": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "cloud-native"
+            ]
         },
         "Grafana": {
             "Level": 2,
@@ -1332,7 +1591,10 @@
                 "OpenTelemetry": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "cloud-native"
+            ]
         }
     },
     "Engineering practices": {
@@ -1363,7 +1625,12 @@
                 "Software Quality": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-backend",
+                "compiler-tooling",
+                "ai-engineering"
+            ]
         },
         "Automated UI Testing": {
             "Level": 2,
@@ -1377,7 +1644,10 @@
                 "Professional"
             ],
             "FirstDocumentedYear": 2019,
-            "LastDocumentedYear": 2019
+            "LastDocumentedYear": 2019,
+            "stacks": [
+                "dotnet-desktop"
+            ]
         },
         "Test-Driven Development": {
             "Level": 2,
@@ -1404,7 +1674,11 @@
                 "Software Quality": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-legacy",
+                "ai-engineering"
+            ]
         },
         "Legacy Modernization": {
             "Level": 4,
@@ -1418,7 +1692,10 @@
                 "Monolithic Architecture": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-legacy"
+            ]
         },
         "AI-assisted Software Engineering": {
             "Level": 4,
@@ -1435,7 +1712,10 @@
                 "Software Testing": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "ai-engineering"
+            ]
         },
         "AI-integrated Software Engineering": {
             "Level": 4,
@@ -1452,7 +1732,10 @@
                 "Software development": {
                     "Type": "SpecializationOf"
                 }
-            }
+            },
+            "stacks": [
+                "ai-engineering"
+            ]
         },
         "Automated testing": {
             "Level": 3,
@@ -1467,7 +1750,10 @@
                 "Software Testing": {
                     "Type": "SpecializationOf"
                 }
-            }
+            },
+            "stacks": [
+                "ai-engineering"
+            ]
         },
         "Contract testing": {
             "Level": 2,
@@ -1475,7 +1761,10 @@
             "Contexts": [
                 "Professional"
             ],
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "system-integration"
+            ]
         },
         "Asynchronous Programming": {
             "Level": 3,
@@ -1490,7 +1779,12 @@
                 "Software development": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-backend",
+                "dotnet-desktop",
+                "system-integration"
+            ]
         }
     },
     "Specialized engineering": {
@@ -1502,7 +1796,11 @@
             ],
             "LastDocumentedYear": 2026,
             "FirstDocumentedYear": 2019,
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "compiler-tooling",
+                "developer-platforms"
+            ]
         },
         "Developer Platforms": {
             "Level": 4,
@@ -1519,7 +1817,10 @@
                 "System Design": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "developer-platforms"
+            ]
         },
         "Programming language design": {
             "Level": 4,
@@ -1530,7 +1831,10 @@
             ],
             "LastDocumentedYear": 2026,
             "FirstDocumentedYear": 2009,
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "compiler-tooling"
+            ]
         },
         "Compiler Architecture": {
             "Level": 4,
@@ -1551,7 +1855,10 @@
                 "Software Architecture": {
                     "Type": "SpecializationOf"
                 }
-            }
+            },
+            "stacks": [
+                "compiler-tooling"
+            ]
         },
         "Batch Processing": {
             "Level": 3,
@@ -1565,7 +1872,10 @@
                 "System Integration": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "system-integration"
+            ]
         }
     },
     "Competence areas": {
@@ -1578,7 +1888,10 @@
             ],
             "LastDocumentedYear": 2025,
             "FirstDocumentedYear": 2014,
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "dotnet-fullstack"
+            ]
         },
         "Product Engineering": {
             "Level": 4,
@@ -1609,7 +1922,10 @@
                 "Product Engineering": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "web-frontend"
+            ]
         },
         "Desktop application development": {
             "Level": 4,
@@ -1622,7 +1938,10 @@
                 "Software development": {
                     "Type": "SpecializationOf"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-desktop"
+            ]
         },
         "Frontend development": {
             "Level": 4,
@@ -1637,7 +1956,11 @@
                 "Web development": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-fullstack",
+                "web-frontend"
+            ]
         },
         "Backend development": {
             "Level": 4,
@@ -1651,7 +1974,12 @@
                 "Full-Stack Development": {
                     "Type": "PartOf"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-backend",
+                "dotnet-fullstack",
+                "java-backend"
+            ]
         },
         "Mobile development": {
             "Level": 3,
@@ -1665,12 +1993,18 @@
                 "Software development": {
                     "Type": "SpecializationOf"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-mobile"
+            ]
         },
         "Internet of things (IoT)": {
             "Level": 3,
             "Comment": "Explored connected devices, sensors and cloud communication through Access Control and related projects.",
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "iot"
+            ]
         },
         "Web development": {
             "Level": 4,
@@ -1678,7 +2012,11 @@
             "Contexts": [
                 "Professional"
             ],
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "dotnet-fullstack",
+                "web-frontend"
+            ]
         }
     },
     "Tools": {
@@ -1698,7 +2036,10 @@
                 "Windows": {
                     "Type": "Related"
                 }
-            }
+            },
+            "stacks": [
+                "dotnet-desktop"
+            ]
         },
         "VS Code": {
             "Level": 4,
@@ -1714,7 +2055,10 @@
                 "Developer Experience": {
                     "Type": "UsedFor"
                 }
-            }
+            },
+            "stacks": [
+                "compiler-tooling"
+            ]
         },
         "Git": {
             "Level": 4,
@@ -1781,7 +2125,10 @@
         "Windows": {
             "Level": 4,
             "Comment": "Extensive experience developing and running Windows-based software and development tools.",
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "dotnet-desktop"
+            ]
         },
         "Linux": {
             "Level": 3,
@@ -1791,7 +2138,10 @@
             "Contexts": [
                 "Independent"
             ],
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "stacks": [
+                "cloud-native"
+            ]
         }
     }
 }

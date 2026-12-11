@@ -544,186 +544,6 @@ dl.skills dd[b-duje4fbsg8] {
 }
 
 
-/* Technical skills */
-
-.skills-grid[b-duje4fbsg8] {
-    column-count: 2;
-    column-gap: 2.5rem;
-}
-
-.skill-category[b-duje4fbsg8] {
-    display: inline-block;
-    width: 100%;
-    min-width: 0;
-    break-inside: avoid;
-    margin-bottom: 2rem;
-}
-
-@media (max-width: 767.98px) {
-    .skills-grid[b-duje4fbsg8] {
-        column-count: 1;
-    }
-
-    .skill-category[b-duje4fbsg8] {
-        margin-bottom: 1.5rem;
-    }
-}
-
-.skill-category h5[b-duje4fbsg8] {
-    font-size: 1.05rem;
-    font-weight: 650;
-    margin: 0 0 .5rem;
-    padding-bottom: .75rem;
-    border-bottom: 1px solid var(--bs-border-color);
-}
-
-.skill-item[b-duje4fbsg8] {
-    margin: 0 0 .4rem;
-    border-radius: 6px;
-    border: 1px solid var(--skill-border);
-    background-color: var(--skill-bg);
-    break-inside: avoid;
-
-    transition:
-        background-color .15s ease,
-        border-color .15s ease;
-}
-
-.skill-row[b-duje4fbsg8] {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: .75rem;
-    padding: .65rem .75rem;
-    cursor: pointer;
-    list-style: none;
-    border-radius: 5px;
-    transition: background-color .15s ease;
-}
-
-.skill-row[b-duje4fbsg8]::-webkit-details-marker {
-    display: none;
-}
-
-.skill-row[b-duje4fbsg8]::marker {
-    content: "";
-}
-
-.skill-row:hover[b-duje4fbsg8] {
-    background-color: var(--skill-hover-bg);
-}
-
-.skill-row-static:hover[b-duje4fbsg8] {
-    background-color: transparent;
-}
-
-.skill-row:focus-visible[b-duje4fbsg8] {
-    outline: 2px solid var(--brand-color);
-    outline-offset: 2px;
-}
-
-
-/* Skill heading */
-
-.skill-heading[b-duje4fbsg8] {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-width: 0;
-    gap: .2rem;
-}
-
-.skill-name[b-duje4fbsg8] {
-    font-size: .9rem;
-    font-weight: 600;
-    color: var(--bs-heading-color, var(--bs-body-color));
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-
-.skill-experience-summary[b-duje4fbsg8] {
-    font-size: .75rem;
-    font-weight: 500;
-    line-height: 1.4;
-    color: var(--bs-body-color);
-}
-
-.skill-experience[b-duje4fbsg8] {
-    font-size: .75rem;
-    font-weight: 400;
-    line-height: 1.4;
-    color: var(--bs-secondary-color);
-}
-
-/* Expertise classification */
-
-/* Expertise classification */
-
-.skill-expertise[b-duje4fbsg8] {
-    font-size: .75rem;
-    font-weight: 400;
-    line-height: 1.4;
-    color: var(--bs-secondary-color);
-    text-align: right;
-    max-width: 40%;
-    padding-top: .1rem;
-    overflow-wrap: anywhere;
-}
-
-
-/* Expand indicator */
-
-.skill-chevron[b-duje4fbsg8] {
-    width: 7px;
-    height: 7px;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: rotate(45deg);
-    margin: .4rem .25rem 0 0;
-    flex-shrink: 0;
-    color: var(--bs-secondary-color);
-    transition: transform .15s ease;
-}
-
-.skill-item[open]>.skill-row .skill-chevron[b-duje4fbsg8] {
-    transform: rotate(225deg);
-}
-
-
-/* Expanded skill */
-
-.skill-item[open][b-duje4fbsg8] {
-    background-color: var(--skill-open-bg);
-    border-color: var(--skill-open-border);
-}
-
-.skill-description[b-duje4fbsg8] {
-    padding: .25rem .75rem .75rem;
-    font-size: .85rem;
-    line-height: 1.6;
-    color: var(--bs-secondary-color);
-    overflow-wrap: anywhere;
-}
-
-.skill-description p[b-duje4fbsg8] {
-    margin: .25rem 0 .5rem;
-}
-
-.skill-description p:last-child[b-duje4fbsg8] {
-    margin-bottom: 0;
-}
-
-
-/* Skills without additional details */
-
-.skill-row-static[b-duje4fbsg8] {
-    cursor: default;
-}
-
-.skill-row-static:hover[b-duje4fbsg8] {
-    background-color: transparent;
-}
-
 /* Professional history — shared with child components through CSS isolation */
 
 .resume-hint[b-duje4fbsg8] {
@@ -1030,8 +850,6 @@ dl.skills dd[b-duje4fbsg8] {
 
 @media (prefers-reduced-motion: reduce) {
 
-    .skill-row[b-duje4fbsg8],
-    .skill-chevron[b-duje4fbsg8],
     .resume-navigation-link[b-duje4fbsg8],
     .resume-page[b-duje4fbsg8]  .resume-row {
         transition: none;
@@ -1047,7 +865,6 @@ dl.skills dd[b-duje4fbsg8] {
     }
 }
 
-.resume-tags[b-duje4fbsg8],
 .resume-page[b-duje4fbsg8]  .resume-tags,
 .resume-page[b-duje4fbsg8]  .experience-skills {
     display: flex;
@@ -1056,7 +873,6 @@ dl.skills dd[b-duje4fbsg8] {
     margin: .5rem 0;
 }
 
-.resume-tag[b-duje4fbsg8],
 .resume-page[b-duje4fbsg8]  .resume-tag {
     display: inline-block;
     padding: .15rem .5rem;
@@ -1068,64 +884,6 @@ dl.skills dd[b-duje4fbsg8] {
     line-height: 1.5;
 }
 
-.skill-applications-heading[b-duje4fbsg8] {
-    font-size: .8rem;
-    font-weight: 600;
-    line-height: 1.5;
-    color: var(--bs-body-color);
-    margin: 0 0 .5rem;
-}
-
-.skill-related .resume-tag[b-duje4fbsg8] {
-    background-color: color-mix(in srgb,
-            var(--bs-body-color) 9%,
-            transparent);
-    color: var(--bs-body-color);
-}
-
-.skill-applications-toggle[b-duje4fbsg8] {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .75rem;
-    cursor: pointer;
-    list-style: none;
-    padding: .25rem 0;
-}
-
-.skill-applications-toggle[b-duje4fbsg8]::-webkit-details-marker {
-    display: none;
-}
-
-.skill-applications-toggle[b-duje4fbsg8]::marker {
-    content: "";
-}
-
-.skill-applications-toggle .skill-applications-heading[b-duje4fbsg8] {
-    margin: 0;
-}
-
-.skill-applications-toggle .skill-chevron[b-duje4fbsg8] {
-    margin: 0 .25rem 0 0;
-}
-
-.skill-applications[open]>.skill-applications-toggle .skill-chevron[b-duje4fbsg8] {
-    transform: rotate(225deg);
-}
-
-.skill-applications-toggle:hover[b-duje4fbsg8] {
-    color: var(--bs-body-color);
-}
-
-.skill-applications-toggle:focus-visible[b-duje4fbsg8] {
-    outline: 2px solid var(--brand-color);
-    outline-offset: 3px;
-    border-radius: 4px;
-}
-
-.skill-applications-list[b-duje4fbsg8] {
-    padding-top: .5rem;
-}
 /* /Pages/Resume/ResumeProjectView.razor.rz.scp.css */
 .experience-detail-section[b-575qe1vwz0] {
     margin: 0 0 1.5rem;
@@ -1266,6 +1024,258 @@ dl.skills dd[b-duje4fbsg8] {
     font-size: .8em;
     vertical-align: baseline;
 }
+/* /Pages/Resume/ResumeSkillsView.razor.rz.scp.css */
+.card[b-whtovnst06] { border: 0; }
+
+h2[id][b-whtovnst06] { scroll-margin-top: 5rem; }
+
+/* Technical skills */
+
+.skills-grid[b-whtovnst06] {
+    column-count: 2;
+    column-gap: 2.5rem;
+}
+
+.skill-category[b-whtovnst06] {
+    display: inline-block;
+    width: 100%;
+    min-width: 0;
+    break-inside: avoid;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 767.98px) {
+    .skills-grid[b-whtovnst06] {
+        column-count: 1;
+    }
+
+    .skill-category[b-whtovnst06] {
+        margin-bottom: 1.5rem;
+    }
+}
+
+.skill-category h5[b-whtovnst06] {
+    font-size: 1.05rem;
+    font-weight: 650;
+    margin: 0 0 .5rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.skill-item[b-whtovnst06] {
+    margin: 0 0 .4rem;
+    border-radius: 6px;
+    border: 1px solid var(--skill-border);
+    background-color: var(--skill-bg);
+    break-inside: avoid;
+
+    transition:
+        background-color .15s ease,
+        border-color .15s ease;
+}
+
+.skill-row[b-whtovnst06] {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .65rem .75rem;
+    cursor: pointer;
+    list-style: none;
+    border-radius: 5px;
+    transition: background-color .15s ease;
+}
+
+.skill-row[b-whtovnst06]::-webkit-details-marker {
+    display: none;
+}
+
+.skill-row[b-whtovnst06]::marker {
+    content: "";
+}
+
+.skill-row:hover[b-whtovnst06] {
+    background-color: var(--skill-hover-bg);
+}
+
+.skill-row-static:hover[b-whtovnst06] {
+    background-color: transparent;
+}
+
+.skill-row:focus-visible[b-whtovnst06] {
+    outline: 2px solid var(--brand-color);
+    outline-offset: 2px;
+}
+
+
+/* Skill heading */
+
+.skill-heading[b-whtovnst06] {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: .2rem;
+}
+
+.skill-name[b-whtovnst06] {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--bs-heading-color, var(--bs-body-color));
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.skill-experience-summary[b-whtovnst06] {
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--bs-body-color);
+}
+
+.skill-experience[b-whtovnst06] {
+    font-size: .75rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--bs-secondary-color);
+}
+
+/* Expertise classification */
+
+/* Expertise classification */
+
+.skill-expertise[b-whtovnst06] {
+    font-size: .75rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--bs-secondary-color);
+    text-align: right;
+    max-width: 40%;
+    padding-top: .1rem;
+    overflow-wrap: anywhere;
+}
+
+
+/* Expand indicator */
+
+.skill-chevron[b-whtovnst06] {
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin: .4rem .25rem 0 0;
+    flex-shrink: 0;
+    color: var(--bs-secondary-color);
+    transition: transform .15s ease;
+}
+
+.skill-item[open]>.skill-row .skill-chevron[b-whtovnst06] {
+    transform: rotate(225deg);
+}
+
+
+/* Expanded skill */
+
+.skill-item[open][b-whtovnst06] {
+    background-color: var(--skill-open-bg);
+    border-color: var(--skill-open-border);
+}
+
+.skill-description[b-whtovnst06] {
+    padding: .25rem .75rem .75rem;
+    font-size: .85rem;
+    line-height: 1.6;
+    color: var(--bs-secondary-color);
+    overflow-wrap: anywhere;
+}
+
+.skill-description p[b-whtovnst06] {
+    margin: .25rem 0 .5rem;
+}
+
+.skill-description p:last-child[b-whtovnst06] {
+    margin-bottom: 0;
+}
+
+
+/* Skills without additional details */
+
+.skill-row-static[b-whtovnst06] {
+    cursor: default;
+}
+
+.skill-row-static:hover[b-whtovnst06] {
+    background-color: transparent;
+}
+
+.skill-applications-heading[b-whtovnst06] {
+    font-size: .8rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--bs-body-color);
+    margin: 0 0 .5rem;
+}
+
+.skill-related .resume-tag[b-whtovnst06] {
+    background-color: color-mix(in srgb,
+            var(--bs-body-color) 9%,
+            transparent);
+    color: var(--bs-body-color);
+}
+
+.skill-applications-toggle[b-whtovnst06] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    cursor: pointer;
+    list-style: none;
+    padding: .25rem 0;
+}
+
+.skill-applications-toggle[b-whtovnst06]::-webkit-details-marker {
+    display: none;
+}
+
+.skill-applications-toggle[b-whtovnst06]::marker {
+    content: "";
+}
+
+.skill-applications-toggle .skill-applications-heading[b-whtovnst06] {
+    margin: 0;
+}
+
+.skill-applications-toggle .skill-chevron[b-whtovnst06] {
+    margin: 0 .25rem 0 0;
+}
+
+.skill-applications[open]>.skill-applications-toggle .skill-chevron[b-whtovnst06] {
+    transform: rotate(225deg);
+}
+
+.skill-applications-toggle:hover[b-whtovnst06] {
+    color: var(--bs-body-color);
+}
+
+.skill-applications-toggle:focus-visible[b-whtovnst06] {
+    outline: 2px solid var(--brand-color);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.skill-applications-list[b-whtovnst06] {
+    padding-top: .5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+    .skill-row[b-whtovnst06], .skill-chevron[b-whtovnst06] { transition: none; }
+}
+
+.skills-view-switch[b-whtovnst06] { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.25rem; }
+.stack-description[b-whtovnst06] { font-size: .85rem; color: var(--bs-secondary-color); margin: .5rem 0; }
+.stack-evidence[b-whtovnst06] { font-size: .8rem; margin: .5rem 0 1rem; padding: .65rem; border: 1px solid var(--bs-border-color); border-radius: 6px; }
+.stack-evidence summary[b-whtovnst06] { cursor: pointer; font-weight: 600; }
+.stack-evidence-item[b-whtovnst06] { padding: .5rem 0; border-top: 1px solid var(--bs-border-color); margin-top: .5rem; overflow-wrap: anywhere; }
 /* /Pages/Resume/SkillGraph.razor.rz.scp.css */
 .skill-graph[b-xod6oihem5] { min-width: 0; font-family: var(--font1); }
 .skill-graph-container[b-xod6oihem5] { min-width: 0; border: 1px solid var(--bs-border-color); border-radius: 8px; overflow: hidden; }

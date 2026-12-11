@@ -57,6 +57,18 @@ export function createGraph(container, data) {
     const allNodes = data.nodes.map(n => ({ ...n }));
     const allEdges = data.edges.map(e => ({ ...e, relationshipType: e.type === "related" ? (typeof e.relationshipType === "number" ? Object.keys(semantics)[e.relationshipType] : e.relationshipType) ?? "Related" : null }));
 
+    // Resolve work-project context from the complete graph, before filtering.
+    const nodesById = new Map(allNodes.map(n => [n.id, n]));
+    for (const edge of allEdges) {
+        if (edge.type !== "contains") continue;
+        const parent = nodesById.get(endpoint(edge.source));
+        const project = nodesById.get(endpoint(edge.target));
+        if (parent?.type !== "experience" || project?.type !== "project") continue;
+        project.company ||= parent.company;
+        project.employer ||= parent.employer;
+        project.period ||= parent.period;
+    }
+
     const width = Math.max(container.clientWidth, 300);
     const height = 650;
 
@@ -113,7 +125,7 @@ export function createGraph(container, data) {
     const search = toolbar.append("input").attr("aria-label", "Find a skill, company, experience or project")
         .attr("type", "search")
         .attr("class", "form-control form-control-sm")
-        .attr("placeholder", "Find a skill, company, experience or project...").property("value", initialQuery);
+        .attr("placeholder", "Search nodes (separate terms with commas)...").property("value", initialQuery);
 
     const mode = toolbar.append("select")
         .attr("class", "form-select form-select-sm graph-mode")
@@ -281,6 +293,12 @@ export function createGraph(container, data) {
             if (d.type === "experience") {
                 if (d.company && (!companyVisible || emphasized)) lines.push(d.company);
                 if (d.period && (emphasized || !companyVisible)) lines.push(d.period);
+            } else if (d.type === "project") {
+                lines.push(d.company || "Work project");
+                if (d.period) lines.push(d.period);
+            } else if (d.type === "independent-project") {
+                lines.push(projectTypeLabels[d.projectType] || "Standalone project");
+                if (d.period) lines.push(d.period);
             }
             label.attr("dy", null).selectAll("tspan").data(lines).join("tspan")
                 .attr("x", x)
@@ -446,21 +464,24 @@ export function createGraph(container, data) {
         syncUrl();
         shareStatus.text("");
         shareLink.style("display", "none");
-        const query = search.property("value")
-            .trim().toLowerCase();
+        const terms = [...new Set(search.property("value")
+            .split(/[,;|]+/)
+            .map(term => term.trim().toLowerCase())
+            .filter(Boolean))];
 
         const focused = new Set();
 
         if (selectedId) {
             focused.add(selectedId);
-        } else if (query) {
+        } else if (terms.length) {
             for (const node of nodes) {
-                if ([node.label, ...metadata(node)].some(value => value.toLowerCase().includes(query)))
+                if ([node.label, ...metadata(node)].some(value =>
+                    terms.some(term => String(value).toLowerCase().includes(term))))
                     focused.add(node.id);
             }
         }
 
-        const active = selectedId !== null || query.length > 0;
+        const active = selectedId !== null || terms.length > 0;
         const neighbors = new Set(focused);
 
         for (const edge of links) {
@@ -495,7 +516,7 @@ export function createGraph(container, data) {
         info.text("");
 
         if (!selected) {
-            info.text(query
+            info.text(terms.length
                 ? `${focused.size} matching nodes`
                 : "Select a node to explore its relationships.");
             return;

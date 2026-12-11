@@ -1,0 +1,58 @@
+{
+    "dotnet-backend": {
+        "title": ".NET Backend",
+        "description": "Backend services, APIs, business logic and data persistence using the .NET ecosystem."
+    },
+    "dotnet-fullstack": {
+        "title": ".NET Full Stack",
+        "description": "End-to-end application development across frontend, backend, APIs and persistence."
+    },
+    "dotnet-desktop": {
+        "title": ".NET Desktop",
+        "description": "Windows desktop application development using managed technologies."
+    },
+    "dotnet-legacy": {
+        "title": ".NET Legacy & Modernization",
+        "description": "Established .NET Framework applications, service integrations and incremental modernization."
+    },
+    "dotnet-mobile": {
+        "title": ".NET Mobile (Xamarin)",
+        "description": "Cross-platform mobile applications using Xamarin.Forms and XAML."
+    },
+    "java-backend": {
+        "title": "Java Backend",
+        "description": "Java-based backend systems, relational persistence and messaging."
+    },
+    "web-frontend": {
+        "title": "Web Frontend",
+        "description": "Browser-based interfaces using JavaScript, TypeScript and web UI frameworks."
+    },
+    "azure": {
+        "title": "Microsoft Azure",
+        "description": "Azure application hosting, messaging, storage, identity and delivery services."
+    },
+    "cloud-native": {
+        "title": "Cloud-native & DevOps",
+        "description": "Containerized applications, orchestration, delivery automation and observability."
+    },
+    "system-integration": {
+        "title": "Distributed Systems & Integration",
+        "description": "Service interfaces, messaging, asynchronous processing and integration patterns."
+    },
+    "iot": {
+        "title": "IoT & Connected Systems",
+        "description": "Hardware-facing applications, connected devices and cloud event communication."
+    },
+    "compiler-tooling": {
+        "title": "Compiler & Language Tooling",
+        "description": "Programming language design, compiler architecture and developer tooling."
+    },
+    "developer-platforms": {
+        "title": "Developer Platforms",
+        "description": "Application orchestration, development environments and developer experience."
+    },
+    "ai-engineering": {
+        "title": "AI-integrated Software Engineering",
+        "description": "AI-assisted and agent-integrated development, architectural reasoning and verification."
+    }
+}

@@ -24,6 +24,10 @@ public class SkillInfo
     /// </summary>
     public SkillContext[]? Contexts { get; set; }
 
+    [JsonPropertyName("stacks")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string[]? Stacks { get; set; }
+
     /// <summary>
     /// Direct technical or conceptual relationships to other competencies.
     /// Relationships are expressed from this competency to the target.

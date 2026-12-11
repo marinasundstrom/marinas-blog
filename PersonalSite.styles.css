@@ -1323,6 +1323,10 @@ dl.skills dd[b-duje4fbsg8] {
 }
 
 .skill-graph[b-xod6oihem5]  .graph-project-links { display: flex; flex-wrap: wrap; gap: .35rem .75rem; margin: .4rem 0 .65rem; font-size: .75rem; }
+
+.skill-graph[b-xod6oihem5]  .graph-tag[data-node-type="company"] { border-left: 3px solid #64748b; }
+
+.skill-graph[b-xod6oihem5]  .graph-edge-label { user-select: none; }
 /* /Pages/TagPage.razor.rz.scp.css */
 ol[b-8rzlklmgul], ul[b-8rzlklmgul] {
     padding: 0;

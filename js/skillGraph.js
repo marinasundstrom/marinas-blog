@@ -4,6 +4,7 @@ import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 const colors = {
     skill: "#5286c1",
     experience: "#389782",
+    company: "#64748b",
     project: "#9575bd",
     "independent-project": "#c276a0",
     industry: "#b48c42"
@@ -21,6 +22,9 @@ const semantics = {
 const structural = {
     applied: ["Demonstrated skill", "Demonstrated in"],
     contains: ["Contains project", "Part of experience"],
+    employment: ["Employment experience", "Employer"],
+    assignment: ["Client assignment", "Client company"],
+    consultancy: ["Consulting assignment", "Consulting employer"],
     industry: ["Industry experience", "Experience in industry"]
 };
 const relation = e => e.type === "related" ? e.relationshipType : e.type;
@@ -34,7 +38,7 @@ const projectTypeLabels = {
     Educational: "Educational project", Freelance: "Freelance project",
     HiringAssessment: "Technical assessment"
 };
-const metadata = n => [n.category, projectTypeLabels[n.projectType], n.businessArea,
+const metadata = n => [n.company, n.employer ? `Via ${n.employer}` : null, n.category, projectTypeLabels[n.projectType], n.businessArea,
     n.openSource ? "Open source" : null, n.period].filter(Boolean);
 function appendProjectLinks(parent, node) {
     const links = [["Project website", node.link], ["Source repository", node.repository]]
@@ -106,10 +110,10 @@ export function createGraph(container, data) {
     const initialQuery = readState();
 
     const toolbar = controls.append("div").attr("class", "graph-toolbar");
-    const search = toolbar.append("input").attr("aria-label", "Find a skill, experience or project")
+    const search = toolbar.append("input").attr("aria-label", "Find a skill, company, experience or project")
         .attr("type", "search")
         .attr("class", "form-control form-control-sm")
-        .attr("placeholder", "Find a skill, experience or project...").property("value", initialQuery);
+        .attr("placeholder", "Find a skill, company, experience or project...").property("value", initialQuery);
 
     const mode = toolbar.append("select")
         .attr("class", "form-select form-select-sm graph-mode")
@@ -124,6 +128,7 @@ export function createGraph(container, data) {
     const labels = {
         skill: "Skills",
         experience: "Experience",
+        company: "Companies",
         project: "Work projects",
         "independent-project": "Standalone projects",
         industry: "Industries"
@@ -259,11 +264,38 @@ export function createGraph(container, data) {
     let nodeSelection;
     let edgeLabels;
 
+    function experienceLabel(d) {
+        if (d.type !== "experience" || !d.company) return d.label;
+        return `${d.label} · ${d.company}`;
+    }
+
+    function updateNodeLabels(focused, neighbors, active) {
+        nodeSelection.select("text").each(function (d) {
+            const label = d3.select(this);
+            const x = radius(d) + 5;
+            const companyVisible = d.companyId && links.some(e =>
+                endpoint(e.source) === d.companyId && endpoint(e.target) === d.id) &&
+                (!active || neighbors.has(d.companyId));
+            const emphasized = active && neighbors.has(d.id);
+            const lines = [d.label];
+            if (d.type === "experience") {
+                if (d.company && (!companyVisible || emphasized)) lines.push(d.company);
+                if (d.period && (emphasized || !companyVisible)) lines.push(d.period);
+            }
+            label.attr("dy", null).selectAll("tspan").data(lines).join("tspan")
+                .attr("x", x)
+                .attr("y", (_, i) => (i - (lines.length - 1) / 2) * 12 + 3)
+                .attr("font-size", (_, i) => i === 0 ? 10 : 9)
+                .attr("fill", (_, i) => i === 0 ? "currentColor" : "var(--bs-secondary-color)")
+                .text(line => line);
+        });
+    }
+
     function radius(d) {
         if (d.type === "skill")
             return 5 + (d.level ?? 1) * 1.8;
 
-        return d.type === "experience" ? 13 : 11;
+        return d.type === "company" ? 15 : d.type === "experience" ? 13 : 11;
     }
 
     function edgePoint(d, target) {
@@ -330,7 +362,7 @@ export function createGraph(container, data) {
                 return group;
             });
 
-        nodeSelection.attr("aria-label", d => `${d.label}, ${labels[d.type]}`);
+        nodeSelection.attr("aria-label", d => `${experienceLabel(d)}, ${labels[d.type]}`);
         nodeSelection.select("circle")
             .attr("r", radius)
             .attr("fill", d => colors[d.type])
@@ -339,13 +371,11 @@ export function createGraph(container, data) {
 
         nodeSelection.select("text")
             .attr("x", d => radius(d) + 5)
-            .attr("dy", "0.35em")
             .attr("font-size", 10)
-            .attr("fill", "currentColor")
-            .text(d => d.label);
+            .attr("fill", "currentColor");
 
         nodeSelection.select("title")
-            .text(d => d.description ?? d.label);
+            .text(d => [experienceLabel(d), ...metadata(d), d.description].filter(Boolean).join(" — "));
 
         simulation = d3.forceSimulation(nodes)
             .force("link", d3.forceLink(links)
@@ -441,6 +471,8 @@ export function createGraph(container, data) {
                 neighbors.add(edge.source.id);
         }
 
+        updateNodeLabels(focused, neighbors, active);
+
         nodeSelection.attr("opacity", d =>
             !active || neighbors.has(d.id) ? 1 : 0.08);
 
@@ -490,7 +522,7 @@ export function createGraph(container, data) {
                 return parent.append("button").attr("type", "button").attr("class", "graph-tag")
                     .attr("data-node-type", other.type)
                     .attr("title", [...metadata(other), edge.description].filter(Boolean).join(" — ") || null)
-                    .text(other.label)
+                    .text(experienceLabel(other))
                     .on("click", () => { selectNode(other.id); });
             }
             function cards(parent, entries) {
@@ -507,7 +539,7 @@ export function createGraph(container, data) {
                     appendProjectLinks(item, other);
                 }
             }
-            if (heading === "Demonstrated in") {
+            if (["Demonstrated in", "Employment experience", "Client assignment", "Consulting assignment"].includes(heading)) {
                 cards(section, [...group].sort((a,b) => (otherNode(b).period ?? "").localeCompare(otherNode(a).period ?? "")));
                 continue;
             }

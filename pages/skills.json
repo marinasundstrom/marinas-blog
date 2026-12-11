@@ -41,7 +41,7 @@
         },
         "Java": {
             "Level": 3,
-            "Comment": "Used professionally at Telavox for telecommunications backend development and independently in MyServiceBus.",
+            "Comment": "Used professionally at Telavox for telecommunications backend development and independently for MyServiceBus and CloudShell launcher SDK development.",
             "Contexts": [
                 "Professional",
                 "Independent",
@@ -63,7 +63,7 @@
         },
         "Kotlin": {
             "Level": 2,
-            "Comment": "Evaluated Kotlin for a professional data-retention project and explored Kotlin as a first-class consumer of an independent messaging framework.",
+            "Comment": "Evaluated Kotlin for a professional data-retention project and developed an idiomatic Kotlin API on top of the Java messaging framework in MyServiceBus.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -78,7 +78,7 @@
         "JavaScript": {
             "Level": 3,
             "ExperienceSummary": "Experience across web, mobile and embedded applications",
-            "Comment": "Used for browser interfaces, embedded-device applications and earlier mobile and web projects.",
+            "Comment": "Used for browser interfaces, embedded-device applications, mobile and web projects, and as a supported resource-modelling language in CloudShell.",
             "Contexts": [
                 "Professional",
                 "Independent",
@@ -98,7 +98,7 @@
         },
         "TypeScript": {
             "Level": 3,
-            "Comment": "Used in product-facing web applications at Axis and in independent projects such as YourBrand and CloudShell.",
+            "Comment": "Used in product-facing web applications and independent projects, including YourBrand and a typed launcher SDK for CloudShell.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -173,6 +173,40 @@
             "stacks": [
                 "dotnet-fullstack",
                 "web-frontend"
+            ]
+        },
+        "Go": {
+            "Level": 1,
+            "Comment": "Limited practical experience through the development of Go launcher bindings for CloudShell, rather than general-purpose application development in the language.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2026,
+            "LastDocumentedYear": 2026,
+            "RelatedSkills": {
+                "SDK Development": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
+                "developer-platforms"
+            ]
+        },
+        "Python": {
+            "Level": 1,
+            "Comment": "Limited practical experience through the development of Python launcher bindings for CloudShell, rather than general-purpose application development in the language.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2026,
+            "LastDocumentedYear": 2026,
+            "RelatedSkills": {
+                "SDK Development": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
+                "developer-platforms"
             ]
         }
     },
@@ -591,7 +625,8 @@
             "Level": 3,
             "Comment": "Used in commerce and business platform development at Nordengren AI.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
             "RelatedSkills": {
                 ".NET": {
@@ -710,6 +745,67 @@
                     "Type": "UsedFor"
                 }
             }
+        },
+        "Roslyn": {
+            "Level": 3,
+            "Comment": "Developed diagnostic analyzers using syntax and semantic analysis APIs in CheckedExceptions.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2024,
+            "LastDocumentedYear": 2024,
+            "RelatedSkills": {
+                ".NET": {
+                    "Type": "DependsOn"
+                },
+                "Static Analysis": {
+                    "Type": "UsedFor"
+                }
+            },
+            "stacks": [
+                "compiler-tooling"
+            ]
+        },
+        "SignalR": {
+            "Level": 2,
+            "Comment": "Delivered real-time access-log updates to the web application in Access Control.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2017,
+            "LastDocumentedYear": 2018,
+            "RelatedSkills": {
+                "ASP.NET Core": {
+                    "Type": "Related"
+                },
+                "Blazor": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
+                "dotnet-fullstack",
+                "iot"
+            ]
+        },
+        "Backbone": {
+            "Level": 2,
+            "Comment": "Worked with Backbone in embedded physical access-control web interfaces at Axis.",
+            "Contexts": [
+                "Professional"
+            ],
+            "FirstDocumentedYear": 2017,
+            "LastDocumentedYear": 2018,
+            "RelatedSkills": {
+                "JavaScript": {
+                    "Type": "DependsOn"
+                },
+                "Frontend development": {
+                    "Type": "UsedFor"
+                }
+            },
+            "stacks": [
+                "web-frontend"
+            ]
         }
     },
     "System integration and messaging": {
@@ -717,9 +813,10 @@
             "Level": 4,
             "Comment": "Connected business applications, external APIs, hardware and legacy systems across several professional domains.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
-            "LastDocumentedYear": 2025,
+            "LastDocumentedYear": 2026,
             "FirstDocumentedYear": 2014,
             "ExperienceSummary": "Experience across multiple industries and system environments",
             "RelatedSkills": {},
@@ -730,7 +827,7 @@
         },
         "API Design": {
             "Level": 4,
-            "Comment": "Designed and implemented service interfaces in professional applications and independent developer tooling.",
+            "Comment": "Designed service interfaces and cross-language developer-facing APIs, including resource-modelling launcher SDKs in CloudShell and messaging abstractions in MyServiceBus.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -908,6 +1005,47 @@
             },
             "stacks": [
                 "azure",
+                "system-integration"
+            ]
+        },
+        "OpenAPI": {
+            "Level": 3,
+            "Comment": "Defined an API contract for the itm8 Office Weather technical assessment and used it for typed client generation.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2024,
+            "LastDocumentedYear": 2024,
+            "RelatedSkills": {
+                "API Design": {
+                    "Type": "UsedFor"
+                },
+                "REST APIs": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
+                "dotnet-backend",
+                "system-integration"
+            ]
+        },
+        "Amazon SQS": {
+            "Level": 2,
+            "Comment": "Validated end-to-end messaging flows against real Amazon SQS infrastructure in MyServiceBus.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2025,
+            "LastDocumentedYear": 2026,
+            "RelatedSkills": {
+                "Message-Driven Architecture": {
+                    "Type": "UsedFor"
+                },
+                "Software Testing": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
                 "system-integration"
             ]
         }
@@ -1399,6 +1537,64 @@
                 "cloud-native",
                 "developer-platforms"
             ]
+        },
+        "Bicep": {
+            "Level": 1,
+            "Comment": "Evaluated infrastructure-as-code templates for provisioning Azure resources in YourBrand.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Microsoft Azure": {
+                    "Type": "UsedFor"
+                }
+            },
+            "stacks": [
+                "azure",
+                "cloud-native"
+            ]
+        },
+        "Azure IoT Hub": {
+            "Level": 2,
+            "Comment": "Connected Raspberry Pi-based access points to cloud services in Access Control.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2017,
+            "LastDocumentedYear": 2018,
+            "RelatedSkills": {
+                "Microsoft Azure": {
+                    "Type": "PartOf"
+                },
+                "Internet of things (IoT)": {
+                    "Type": "UsedFor"
+                }
+            },
+            "stacks": [
+                "azure",
+                "iot"
+            ]
+        },
+        "Azure App Service": {
+            "Level": 2,
+            "Comment": "Hosted backend application services supporting access management in Access Control.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2017,
+            "LastDocumentedYear": 2018,
+            "RelatedSkills": {
+                "Microsoft Azure": {
+                    "Type": "PartOf"
+                },
+                "ASP.NET Core": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
+                "azure",
+                "dotnet-backend"
+            ]
         }
     },
     "Databases": {
@@ -1459,6 +1655,26 @@
             "RelatedSkills": {},
             "stacks": [
                 "dotnet-legacy"
+            ]
+        },
+        "SQLite": {
+            "Level": 2,
+            "Comment": "Used SQLite with Entity Framework Core for local application data in the Agent Recruiter technical assessment.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2020,
+            "LastDocumentedYear": 2020,
+            "RelatedSkills": {
+                "SQL": {
+                    "Type": "Implements"
+                },
+                "Entity Framework Core": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
+                "dotnet-mobile"
             ]
         }
     },
@@ -1770,7 +1986,8 @@
             "Level": 3,
             "Comment": "Developed practical understanding of asynchronous programming at Teleservice.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
             "RelatedSkills": {
                 "Message-Driven Architecture": {
@@ -1790,7 +2007,7 @@
     "Specialized engineering": {
         "Developer Experience": {
             "Level": 4,
-            "Comment": "Designed tooling and workflows that simplify application development, particularly in Raven and CloudShell.",
+            "Comment": "Designed tooling, SDKs and workflows that simplify application development in Raven, CloudShell and MyServiceBus.",
             "Contexts": [
                 "Independent"
             ],
@@ -1876,6 +2093,47 @@
             "stacks": [
                 "system-integration"
             ]
+        },
+        "Static Analysis": {
+            "Level": 3,
+            "Comment": "Implemented analysis of exception propagation, declarations and handling in CheckedExceptions.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2024,
+            "LastDocumentedYear": 2024,
+            "RelatedSkills": {
+                "Compiler Architecture": {
+                    "Type": "Related"
+                },
+                "Software Quality": {
+                    "Type": "UsedFor"
+                }
+            },
+            "stacks": [
+                "compiler-tooling"
+            ]
+        },
+        "SDK Development": {
+            "Level": 3,
+            "Comment": "Developed language-specific launcher SDKs for CloudShell, SDK integration for Raven, and developer-facing messaging APIs for MyServiceBus.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2024,
+            "LastDocumentedYear": 2026,
+            "RelatedSkills": {
+                "API Design": {
+                    "Type": "Related"
+                },
+                "Developer Experience": {
+                    "Type": "UsedFor"
+                }
+            },
+            "stacks": [
+                "developer-platforms",
+                "compiler-tooling"
+            ]
         }
     },
     "Competence areas": {
@@ -1911,7 +2169,7 @@
         },
         "User Experience": {
             "Level": 3,
-            "Comment": "Designed user-facing workflows for desktop, web and mobile applications with attention to practical usability.",
+            "Comment": "Designed user-facing workflows for desktop, web and mobile applications, including iterative UX design with AI agents in CloudShell, evaluating layouts, information hierarchies and interaction patterns.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1985,9 +2243,10 @@
             "Level": 3,
             "Comment": "Built mobile applications using Xamarin.Forms, Cordova and earlier Windows Phone technologies.",
             "FirstDocumentedYear": 2012,
-            "LastDocumentedYear": 2012,
+            "LastDocumentedYear": 2020,
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
             "RelatedSkills": {
                 "Software development": {
@@ -2114,6 +2373,27 @@
                 "Professional"
             ],
             "RelatedSkills": {}
+        },
+        "NSwag": {
+            "Level": 2,
+            "Comment": "Generated a typed API client from an OpenAPI specification in the itm8 Office Weather assessment.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2024,
+            "LastDocumentedYear": 2024,
+            "RelatedSkills": {
+                "OpenAPI": {
+                    "Type": "Related"
+                },
+                ".NET": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
+                "dotnet-backend",
+                "dotnet-fullstack"
+            ]
         }
     },
     "Operating systems": {

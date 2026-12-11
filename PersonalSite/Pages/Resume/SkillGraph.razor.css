@@ -58,3 +58,11 @@
 .skill-graph ::deep .graph-tag[data-node-type="company"] { border-left: 3px solid #64748b; }
 
 .skill-graph ::deep .graph-edge-label { user-select: none; }
+
+/* Bootstrap-styled node preview, positioned in viewport coordinates. */
+.skill-graph ::deep .graph-node-preview { position: fixed; z-index: 1080; width: 320px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow: hidden; pointer-events: none; font-family: var(--font1); }
+.skill-graph ::deep .graph-node-preview .popover-header { font-size: .9rem; overflow-wrap: anywhere; }
+.skill-graph ::deep .graph-node-preview .popover-body { font-size: .78rem; line-height: 1.45; overflow-wrap: anywhere; }
+.skill-graph ::deep .graph-preview-row { display: grid; grid-template-columns: minmax(65px, 30%) 1fr; gap: .5rem; margin-bottom: .3rem; }
+.skill-graph ::deep .graph-preview-row strong { font-weight: 500; }
+.skill-graph ::deep .graph-preview-description { margin: .65rem 0 0; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }

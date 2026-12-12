@@ -5,151 +5,151 @@
 
 <PageMetadata Title="Explore the CV" Canonical="/cv/explore" />
 
-<div class="explore-cv">
-    <div class="d-print-none">
-        <a href="/cv" class="btn btn-sm btn-outline-secondary mb-3">← Full CV</a>
-        <h1>Explore the CV</h1>
-        @if (failed)
-        {
-            <p role="alert">Unable to load the CV.</p>
-            <button class="btn btn-outline-secondary" @onclick="LoadAsync">Retry</button>
-        }
-        else if (search is null)
-        {
-            <p role="status">Loading CV…</p>
-        }
-        else
-        {
-            <div class="chooser">
-                <div role="group" aria-label="Choose a view" class="views">
-                    <button aria-pressed="@Pressed(!tailor)" @onclick="() => tailor = false">Match criteria</button>
-                    <button aria-pressed="@Pressed(tailor)" @onclick="() => tailor = true">Tailor CV</button>
-                </div>
-                <p class="mt-3">@(tailor ? "Choose skills to build a printable CV with relevant roles and projects."
-                    : "Check each requirement against documented skills, industries, employers and project titles.")</p>
-                <form @onsubmit="Run" @onsubmit:preventDefault>
-                    <label class="fw-semibold" for="interests">@(tailor ? "Skills of interest" : "Your criteria")</label>
-                    <div class="search-row">
-                        <input id="interests" class="form-control" placeholder="C#, Azure, Blazor" maxlength="300"
-                               @bind="input" @bind:event="oninput" @bind:after="ClearResults" aria-describedby="hint" />
-                        <button class="btn btn-primary" disabled="@string.IsNullOrWhiteSpace(input)">@(tailor ? "Build CV" : "Check matches")</button>
-                    </div>
-                    <small id="hint" class="text-body-secondary">Separate terms with commas. Searches stay in this browser.</small>
-                </form>
-                <div class="examples">
-                    @foreach (var term in new[] { "C#", ".NET", "Azure", "Blazor", "React", "System integration" })
-                    {
-                        <button @onclick="() => Add(term)" disabled="@CvSearch.Parse(input).Contains(term, StringComparer.OrdinalIgnoreCase)">+ @term</button>
-                    }
-                    @if (input.Length > 0)
-                    {
-                        <button @onclick="Reset">Clear</button>
-                    }
-                </div>
-            </div>
-        }
-    </div>
-
-    @if (terms.Length > 0)
-    {
-        <div class="report">
-            <div class="report-heading">
-                <div>
-                    <h2 tabindex="-1" @ref="reportTitle">@SiteMetadata.Name</h2>
-                    <div>Software engineer · @(tailor ? "Selected experience" : "Criteria report")</div>
-                    <a class="d-none d-print-inline" href="@(SiteMetadata.SiteUrl)/cv">@(SiteMetadata.SiteUrl)/cv</a>
-                </div>
-                @if (matches.Length > 0)
-                {
-                    <button class="btn btn-outline-secondary d-print-none" @onclick="Print">Print / Save PDF</button>
-                }
-            </div>
-            <p role="status" class="mt-3">
-                @if (tailor)
-                {
-                    <span class="d-print-none">Showing @(showAll ? matches.Length : examples.Length) of @matches.Length matching entries.</span>
-                }
-                else
-                {
-                    <span>Criteria with documented matches · @terms.Count(t => matches.Any(m => m.ByTerm.ContainsKey(t))) of @terms.Length</span>
-                    <small class="d-block">Roles and their projects are counted separately. Examples with more matching criteria appear first.</small>
-                }
-            </p>
-            @if (printFailed)
+<ResumeContainer Title="Explore CV" CurrentPath="/cv/explore">
+    <article class="explore-cv">
+        <div class="d-print-none">
+            @if (failed)
             {
-                <p class="d-print-none" role="alert">Use the Print command in your browser menu.</p>
+                <p role="alert">Unable to load the CV.</p>
+                <button class="btn btn-outline-secondary" @onclick="LoadAsync">Retry</button>
             }
-            @if (!tailor)
+            else if (search is null)
             {
-                @foreach (var term in terms)
-                {
-                    var hits = matches.Where(m => m.ByTerm.ContainsKey(term)).ToArray();
-                    var roles = hits.Count(hit => hit.Entry.Node.Type == "experience");
-                    var projects = hits.Length - roles;
-                    <section class="criterion">
-                        <h3>@term</h3>
-                        @if (hits.Length > 0)
-                        {
-                            <div class="counts">@roles @(roles == 1 ? "role" : "roles") · @projects @(projects == 1 ? "project" : "projects")</div>
-                        }
-                        @if (hits.Length == 0)
-                        {
-                            <p>No documented match.<span class="d-print-none"> Try a broader term or another spelling.</span></p>
-                        }
-                        @foreach (var hit in hits.Take(3))
-                        {
-                            @CriterionExample(hit, term)
-                        }
-                        @if (hits.Length > 3)
-                        {
-                            <details>
-                                <summary class="d-print-none">More examples (@(hits.Length - 3))</summary>
-                                @foreach (var hit in hits.Skip(3))
-                                {
-                                    @CriterionExample(hit, term)
-                                }
-                            </details>
-                        }
-                    </section>
-                }
-                @if (matches.Length > 0)
-                {
-                    <button class="btn btn-primary mt-3 d-print-none" @onclick="BuildFromReport">Build CV from these matches</button>
-                }
-            }
-            else if (matches.Length == 0)
-            {
-                <p>Try a broader skill or another spelling.</p>
+                <p role="status">Loading CV…</p>
             }
             else
             {
-                <p class="focus">@(string.Join(" · ", terms.Where(t => (showAll ? matches : examples).Any(m => m.ByTerm.ContainsKey(t)))))</p>
-                @if (matches.Length > Limit)
-                {
-                    <label class="d-print-none"><input type="checkbox" @bind="showAll" /> Include all @matches.Length entries instead of the top @Limit</label>
-                }
-                @foreach (var group in (showAll ? matches : examples)
-                    .GroupBy(m => m.Entry.Node.Type == "experience" ? "Experience" : "Projects").OrderBy(g => g.Key))
-                {
-                    <h3 class="mt-4">@group.Key</h3>
-                    @foreach (var hit in group)
+                <div class="chooser">
+                    <div role="group" aria-label="Choose a view" class="cv-modes">
+                        <button aria-pressed="@Pressed(!tailor)" @onclick="() => tailor = false">Match criteria</button>
+                        <button aria-pressed="@Pressed(tailor)" @onclick="() => tailor = true">Tailor CV</button>
+                    </div>
+                    <p class="mt-3">@(tailor ? "Choose skills to build a printable CV with relevant roles and projects."
+                        : "Check each requirement against documented skills, industries, employers and project titles.")</p>
+                    <form @onsubmit="Run" @onsubmit:preventDefault>
+                        <label class="fw-semibold" for="interests">@(tailor ? "Skills of interest" : "Your criteria")</label>
+                        <div class="search-row">
+                            <input id="interests" class="form-control" placeholder="C#, Azure, Blazor" maxlength="300"
+                                   @bind="input" @bind:event="oninput" @bind:after="ClearResults" aria-describedby="hint" />
+                            <button class="btn btn-primary" disabled="@string.IsNullOrWhiteSpace(input)">@(tailor ? "Build CV" : "Check matches")</button>
+                        </div>
+                        <small id="hint" class="text-body-secondary">Separate terms with commas. Searches stay in this browser.</small>
+                    </form>
+                    <div class="examples">
+                        @foreach (var term in new[] { "C#", ".NET", "Azure", "Blazor", "React", "System integration" })
+                        {
+                            <button @onclick="() => Add(term)" disabled="@CvSearch.Parse(input).Contains(term, StringComparer.OrdinalIgnoreCase)">+ @term</button>
+                        }
+                        @if (input.Length > 0)
+                        {
+                            <button @onclick="Reset">Clear</button>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (terms.Length > 0)
+        {
+            <div class="report card">
+                <div class="report-heading">
+                    <div>
+                        <h2 tabindex="-1" @ref="reportTitle">@SiteMetadata.Name</h2>
+                        <div>Software engineer · @(tailor ? "Selected experience" : "Criteria report")</div>
+                        <a class="d-none d-print-inline" href="@(SiteMetadata.SiteUrl)/cv">@(SiteMetadata.SiteUrl)/cv</a>
+                    </div>
+                    @if (matches.Length > 0)
                     {
-                        var entry = hit.Entry;
-                        <section>
-                            @EntryLink(entry)
-                            <div class="focus">@string.Join(" · ", hit.Evidence.Select(e => e.Label).Distinct())</div>
-                            <p>@entry.Node.Description</p>
-                            @foreach (var item in hit.Evidence.Where(e => !string.IsNullOrWhiteSpace(e.Note)))
+                        <button class="btn btn-outline-secondary d-print-none" @onclick="Print">Print / Save PDF</button>
+                    }
+                </div>
+                <p role="status" class="mt-3">
+                    @if (tailor)
+                    {
+                        <span class="d-print-none">Showing @(showAll ? matches.Length : examples.Length) of @matches.Length matching entries.</span>
+                    }
+                    else
+                    {
+                        <span>Criteria with documented matches · @terms.Count(t => matches.Any(m => m.ByTerm.ContainsKey(t))) of @terms.Length</span>
+                        <small class="d-block">Roles and their projects are counted separately. Examples with more matching criteria appear first.</small>
+                    }
+                </p>
+                @if (printFailed)
+                {
+                    <p class="d-print-none" role="alert">Use the Print command in your browser menu.</p>
+                }
+                @if (!tailor)
+                {
+                    @foreach (var term in terms)
+                    {
+                        var hits = matches.Where(m => m.ByTerm.ContainsKey(term)).ToArray();
+                        var roles = hits.Count(hit => hit.Entry.Node.Type == "experience");
+                        var projects = hits.Length - roles;
+                        <section class="criterion">
+                            <h3>@term</h3>
+                            @if (hits.Length > 0)
                             {
-                                <p><strong>@item.Label</strong> — @item.Note</p>
+                                <div class="counts">@roles @(roles == 1 ? "role" : "roles") · @projects @(projects == 1 ? "project" : "projects")</div>
+                            }
+                            @if (hits.Length == 0)
+                            {
+                                <p>No documented match.<span class="d-print-none"> Try a broader term or another spelling.</span></p>
+                            }
+                            @foreach (var hit in hits.Take(3))
+                            {
+                                @CriterionExample(hit, term)
+                            }
+                            @if (hits.Length > 3)
+                            {
+                                <details>
+                                    <summary class="d-print-none">More examples (@(hits.Length - 3))</summary>
+                                    @foreach (var hit in hits.Skip(3))
+                                    {
+                                        @CriterionExample(hit, term)
+                                    }
+                                </details>
                             }
                         </section>
                     }
+                    @if (matches.Length > 0)
+                    {
+                        <button class="btn btn-primary mt-3 d-print-none" @onclick="BuildFromReport">Build CV from these matches</button>
+                    }
                 }
-            }
-        </div>
-    }
-</div>
+                else if (matches.Length == 0)
+                {
+                    <p>Try a broader skill or another spelling.</p>
+                }
+                else
+                {
+                    <p class="focus">@(string.Join(" · ", terms.Where(t => (showAll ? matches : examples).Any(m => m.ByTerm.ContainsKey(t)))))</p>
+                    @if (matches.Length > Limit)
+                    {
+                        <label class="d-print-none"><input type="checkbox" @bind="showAll" /> Include all @matches.Length entries instead of the top @Limit</label>
+                    }
+                    @foreach (var group in (showAll ? matches : examples)
+                        .GroupBy(m => m.Entry.Node.Type == "experience" ? "Experience" : "Projects").OrderBy(g => g.Key))
+                    {
+                        <h3 class="mt-4">@group.Key</h3>
+                        @foreach (var hit in group)
+                        {
+                            var entry = hit.Entry;
+                            <section>
+                                @EntryLink(entry)
+                                <div class="focus">@string.Join(" · ", hit.Evidence.Select(e => e.Label).Distinct())</div>
+                                <p>@entry.Node.Description</p>
+                                @foreach (var item in hit.Evidence.Where(e => !string.IsNullOrWhiteSpace(e.Note)))
+                                {
+                                    <p><strong>@item.Label</strong> — @item.Note</p>
+                                }
+                            </section>
+                        }
+                    }
+                }
+            </div>
+        }
+    </article>
+</ResumeContainer>
 
 @code {
     private const int Limit = 6;

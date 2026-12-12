@@ -113,6 +113,7 @@ export function createGraph(container, data, canonicalPath) {
     function stateUrl(path = location.pathname) {
         const url = new URL(location.href);
         url.pathname = path;
+        if (!selectedId && url.hash === "#article") url.hash = "";
         const p = url.searchParams;
         for (const key of ["node", "mode", "key", "types", "relations", "q"]) p.delete(key);
         if (selectedId) p.set("node", selectedId);
@@ -333,9 +334,14 @@ export function createGraph(container, data, canonicalPath) {
     const labelLayer = viewport.append("g").attr("class", "graph-edge-labels");
     const nodeLayer = viewport.append("g");
 
-    const article = root.append("article").attr("class", "card graph-info")
+    const article = root.append("article").attr("id", "article").attr("class", "card graph-info")
         .attr("aria-labelledby", markerId + "-title");
     const info = article.append("div").attr("class", "card-body m-md-4");
+
+    function revealLinkedArticle() {
+        if (selectedId && location.hash === "#article")
+            scrollFrame = requestAnimationFrame(() => reveal(article, info.select("h2")));
+    }
 
     function backToGraph(parent) {
         parent.append("button").attr("class", "graph-return").attr("type", "button")
@@ -898,7 +904,7 @@ export function createGraph(container, data, canonicalPath) {
             }
 
             if (group.some(edge => edge.description)) {
-                const modes = groupHeader.append("div").attr("class", "graph-skill-modes")
+                const modes = groupHeader.append("div").attr("class", "cv-modes")
                     .attr("role", "group").attr("aria-label", title + " view");
                 const badges = modes.append("button").attr("type", "button").text("Badges")
                     .on("click", () => setMode(false, true));
@@ -954,6 +960,8 @@ export function createGraph(container, data, canonicalPath) {
         if (view?.scrollY != null) {
             scrollFrame = requestAnimationFrame(() =>
                 window.scrollTo({ top: view.scrollY, behavior: "instant" }));
+        } else {
+            revealLinkedArticle();
         }
     }
     window.addEventListener("popstate", restore);
@@ -961,6 +969,7 @@ export function createGraph(container, data, canonicalPath) {
     render();
     centerSelected();
     restoring = false;
+    revealLinkedArticle();
 
     return {
         dispose() {

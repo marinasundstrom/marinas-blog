@@ -1,3 +1,103 @@
+.resume-container {
+    --cv-reading-width: 57.5rem;
+}
+
+.resume-container:not(.wide) {
+    max-width: calc(var(--cv-reading-width) + var(--bs-gutter-x));
+}
+
+.cv-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.cv-header h1 { margin: 0; }
+
+.cv-header nav {
+    display: flex;
+    gap: .25rem;
+    flex-wrap: wrap;
+}
+
+.cv-header a {
+    padding: .45rem .8rem;
+    border-radius: 2rem;
+    font-size: .875rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--bs-secondary-color);
+}
+
+.cv-header a:hover {
+    background: var(--skill-hover-bg);
+    color: var(--bs-body-color);
+}
+
+.cv-header a[aria-current] {
+    background: var(--skill-tag-bg);
+    color: var(--skill-tag-text);
+    font-weight: 600;
+}
+
+.resume-container ::deep .cv-modes {
+    display: inline-flex;
+    max-width: 100%;
+    flex-wrap: wrap;
+    padding: .15rem;
+    border-radius: .55rem;
+    background: var(--skill-bg);
+    border: 1px solid var(--skill-border);
+}
+
+.resume-container ::deep .cv-modes button {
+    border: 0;
+    border-radius: .4rem;
+    padding: .35rem .85rem;
+    font-size: .825rem;
+    font-weight: 500;
+    background: transparent;
+    color: var(--bs-secondary-color);
+}
+
+.resume-container ::deep .cv-modes button:hover {
+    color: var(--bs-body-color);
+}
+
+.resume-container ::deep .cv-modes button[aria-pressed="true"] {
+    background: var(--bs-body-bg);
+    box-shadow: var(--bs-box-shadow-sm);
+    color: var(--skill-tag-text);
+    font-weight: 600;
+}
+
+.cv-header a:focus-visible,
+.resume-container ::deep .cv-modes button:focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 767.98px), (any-pointer: coarse) {
+    .cv-header a, .resume-container ::deep .cv-modes button {
+        min-height: 44px;
+        align-content: center;
+        padding-inline: .65rem;
+    }
+}
+
+@media (max-width: 575px) {
+    .cv-header { gap: .65rem; }
+    .cv-header nav { width: 100%; }
+    .cv-header a { flex: auto; text-align: center; padding-inline: .35rem; }
+}
+
+@media print {
+    .resume-container:has(.explore-cv) { max-width: none; padding: 0; }
+}
+
 .resume-container ::deep [data-skill-note][data-skill] {
     background-color: var(--skill-tag-bg);
     color: var(--skill-tag-text);

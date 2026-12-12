@@ -1,5 +1,4 @@
 .resume-page {
-    max-width: 920px;
     --entry-accent: color-mix(in srgb, var(--brand-color) 70%, var(--bs-body-color));
     --entry-open: color-mix(in srgb, var(--skill-open-bg) 65%, var(--card-surface));
     --entry-inset: 1rem;

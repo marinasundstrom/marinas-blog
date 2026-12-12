@@ -5,16 +5,8 @@
 
 <PageMetadata Title="Interactive CV" Description="@Description" Canonical="@CanonicalPath" />
 
-<ResumeContainer>
+<ResumeContainer Title="Interactive CV" CurrentPath="@CanonicalPath">
     <article class="sections resume-page">
-        <nav class="mb-3" aria-label="CV navigation">
-            <a class="btn btn-sm btn-outline-secondary" href="/cv#skills">
-                <i class="oi oi-chevron-left" aria-hidden="true"></i> Back to CV
-            </a>
-            <a class="btn btn-sm btn-outline-secondary" href="/cv/explore">Explore CV</a>
-        </nav>
-
-        <h1>Interactive CV</h1>
         <p class="text-muted mb-4">
             Explore how my skills connect to the roles, projects and industries I’ve worked in.
             Search or select a node to see examples.
@@ -32,6 +24,7 @@
         else
         {
             <SkillGraph Resume="@data.Document" SkillAreas="@data.SkillAreas" />
+            <a class="btn btn-sm btn-outline-secondary mt-3" href="/cv#skills">Back to CV skills</a>
         }
     </article>
 </ResumeContainer>

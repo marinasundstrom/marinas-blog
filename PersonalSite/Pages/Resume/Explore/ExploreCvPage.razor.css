@@ -1,12 +1,10 @@
 .explore-cv {
-    max-width: 54rem;
-    margin-inline: auto;
     overflow-wrap: anywhere;
 }
 
 .chooser, .report {
     margin-top: 1.5rem;
-    border-radius: 1rem;
+    border-radius: var(--bs-border-radius);
     padding: clamp(1rem, 4vw, 2rem);
     border: 1px solid var(--bs-border-color);
     background: var(--card-surface);
@@ -16,29 +14,11 @@
     background: var(--skill-bg);
 }
 
-.views, .examples, .search-row, .result, .report-heading {
+.examples, .search-row, .result, .report-heading {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: .5rem;
-}
-
-.views {
-    border-bottom: 1px solid var(--skill-border);
-}
-
-.views button {
-    background: transparent;
-    border: 0;
-    border-bottom: 3px solid transparent;
-    color: var(--bs-secondary-color);
-    padding: .5rem .65rem;
-    font-weight: 600;
-}
-
-.views button[aria-pressed=true] {
-    border-color: var(--skill-tag-text);
-    color: var(--skill-tag-text);
 }
 
 .search-row {
@@ -111,7 +91,6 @@ summary {
 @media (max-width: 575px) {
     .examples button, .result a { min-height: 44px; align-content: center; }
     .search-row .btn { width: 100%; }
-    .views button { font-size: .9rem; }
 }
 
 .counts, .evidence {
@@ -138,6 +117,8 @@ summary {
     .report-heading h2 { font-size: 19pt; }
     .report h3 { font-size: 13pt; }
     .report {
+        display: block;
+        box-shadow: none;
         margin: 0;
         padding: 0;
         border: 0;

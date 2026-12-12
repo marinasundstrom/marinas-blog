@@ -2,7 +2,16 @@
 @inject IJSRuntime JS
 @inject ILogger<ResumeContainer> Logger
 
-<div @ref="container" class="container resume-container">
+<div @ref="container" class="container resume-container @(CurrentPath == Graph.InteractiveCvPage.CanonicalPath ? "wide" : null)">
+    <header class="cv-header d-print-none">
+        <h1>@Title</h1>
+        <nav aria-label="CV navigation">
+            @foreach (var (path, label) in Views)
+            {
+                <a href="@path" aria-current="@(CurrentPath == path ? "page" : null)">@label</a>
+            }
+        </nav>
+    </header>
     @ChildContent
 </div>
 
@@ -10,12 +19,21 @@
     [Parameter, EditorRequired]
     public RenderFragment ChildContent { get; set; } = null!;
 
+    [Parameter, EditorRequired]
+    public string CurrentPath { get; set; } = null!;
+
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = null!;
+
+    private static readonly (string Path, string Label)[] Views =
+        [("/cv", "Full CV"), (Graph.InteractiveCvPage.CanonicalPath, "Interactive"), ("/cv/explore", "Explore CV")];
+
     private ElementReference container;
     private IJSObjectReference? notes;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!firstRender) return;
+        if (!firstRender || CurrentPath == "/cv/explore") return;
 
         try
         {

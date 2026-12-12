@@ -129,7 +129,7 @@
 }
 
 .skill-graph ::deep .graph-info {
-    max-width: 62rem;
+    max-width: var(--cv-reading-width);
     margin: 2rem auto;
     overflow-wrap: anywhere;
 }
@@ -167,6 +167,7 @@
 }
 
 .skill-graph ::deep .graph-info h2 {
+    outline: none;
     margin: 0 0 .45rem;
     font-size: clamp(1.6rem, 4vw, 2.15rem);
     font-weight: 700;
@@ -253,35 +254,6 @@
     margin: 0;
 }
 
-.skill-graph ::deep .graph-skill-modes {
-    display: flex;
-    padding: .15rem;
-    border-radius: .55rem;
-    background: var(--skill-bg);
-    border: 1px solid var(--skill-border);
-}
-
-.skill-graph ::deep .graph-skill-modes button {
-    border: 0;
-    border-radius: .4rem;
-    padding: .35rem .85rem;
-    font-size: .825rem;
-    font-weight: 500;
-    background: transparent;
-    color: var(--bs-secondary-color);
-}
-
-.skill-graph ::deep .graph-skill-modes button:hover {
-    color: var(--bs-body-color);
-}
-
-.skill-graph ::deep .graph-skill-modes button[aria-pressed="true"] {
-    background: var(--bs-body-bg);
-    box-shadow: var(--bs-box-shadow-sm);
-    color: var(--skill-tag-text);
-    font-weight: 600;
-}
-
 .skill-graph ::deep .graph-subheading {
     font-size: .875rem;
     color: var(--bs-secondary-color);
@@ -314,7 +286,7 @@
     background: var(--skill-hover-bg, var(--bs-tertiary-bg));
 }
 
-.skill-graph ::deep :is(.graph-tag, .graph-note, .graph-skill-modes button, summary):focus-visible {
+.skill-graph ::deep :is(.graph-tag, .graph-note, summary):focus-visible {
     outline: 2px solid var(--brand-color, var(--bs-primary));
     outline-offset: 2px;
 }
@@ -462,7 +434,7 @@
         display: none;
     }
 
-    .skill-graph ::deep :is(.graph-tag, .graph-return, .graph-skill-modes button, summary, .btn) {
+    .skill-graph ::deep :is(.graph-tag, .graph-return, summary, .btn) {
         min-height: 44px;
         align-content: center;
     }

@@ -140,8 +140,19 @@ Use the decoded `node` value from an article URL as
 the key. Set `title`, a list of plain-text `paragraphs`, and `next` pointing to
 another node. The article opens with the standard CV description. Use the story below it
 to explain a decision or a challenge without repeating the overview.
-Start with a concrete need, explain your part and include what you could observe or
-verify. Keep the distinction between an employer and a client clear. Run
+Give each story a technical theme. Describe what we were doing, use “I” for the
+part I took on and say what the team could do with the work. A diagram people
+could consult or a prototype we could test is enough. Only claim adoption,
+delivery or measured improvements when there is evidence. Keep solo work in
+the first person and distinguish a consulting team from its client.
+
+Use the full CV for scope and responsibilities, the interactive article for a
+specific example and Working with me for preferences with links to examples.
+Leave a story out if it only restates the summary. Treat the professional profile
+as read-only background. Keep personal circumstances and private assessments
+out of public files.
+
+Run
 `python3 Processor/tests/cv_stories.py` after editing stories or renaming nodes.
 
 ## CV skill notes

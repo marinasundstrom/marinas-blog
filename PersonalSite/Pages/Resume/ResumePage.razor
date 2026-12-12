@@ -21,6 +21,7 @@
         else
         {
             var resume = data.Resume.Document;
+            <CascadingValue Value="@resume.ContextCatalog" IsFixed="true" @key="resume">
             <CascadingValue Value="@catalog" IsFixed="true" @key="catalog">
                 <header class="resume-intro">
 
@@ -169,6 +170,7 @@
                 </div>
 
                 <ResumeSkillsView />
+            </CascadingValue>
             </CascadingValue>
         }
     </article>

@@ -11,11 +11,11 @@
                 }
             </dd>
         }
-        @if (Items.Count > 0)
+        @foreach (var group in Items.GroupBy(item => Catalog[item.Key].Category == "Software domain").OrderByDescending(g => g.Key))
         {
-            <dt>Work context</dt>
+            <dt>@(group.Key ? "Software domain" : "Work context")</dt>
             <dd>
-                @foreach (var (name, use) in Items)
+                @foreach (var (name, use) in group)
                 {
                     var note = string.IsNullOrWhiteSpace(use.Comment) ? null : use.Comment;
                     <span class="context">
@@ -34,6 +34,7 @@
 }
 
 @code {
+    [CascadingParameter] private Dictionary<string, WorkContext> Catalog { get; set; } = null!;
     [Parameter] public string[] Industries { get; set; } = [];
     [Parameter, EditorRequired] public Dictionary<string, ContextUse> Items { get; set; } = null!;
 }

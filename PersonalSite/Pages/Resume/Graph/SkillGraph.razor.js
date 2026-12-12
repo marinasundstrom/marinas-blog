@@ -900,7 +900,11 @@ export function createGraph(container, data, canonicalPath) {
         }
         const body = article.append("div").attr("class", "graph-groups");
         const otherNode = e => e.source.id === selectedId ? e.target : e.source;
-        const groups = d3.group(connections, e => names(e)[e.source.id === selectedId ? 0 : 1]);
+        const groups = d3.group(connections, edge => {
+            if (edge.type === "context" && edge.target.category === "Software domain")
+                return edge.source.id === selectedId ? "Software domain" : "Work in this domain";
+            return names(edge)[edge.source.id === selectedId ? 0 : 1];
+        });
         if (selected.type === "context") {
             const work = new Set(connections.map(edge => otherNode(edge).id));
             const roles = connections.filter(edge => otherNode(edge).type === "experience").length;

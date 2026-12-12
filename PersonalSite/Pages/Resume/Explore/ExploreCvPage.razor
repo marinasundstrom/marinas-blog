@@ -81,8 +81,8 @@
                         </details>
                     }
                     <details class="browse">
-                        <summary>Browse work contexts</summary>
-                        <small>Choose the conditions you’re interested in. Each result must include all selected contexts.</small>
+                        <summary>Browse software domains and work contexts</summary>
+                        <small>Choose what the software does and how the team worked. Each result must include all selected filters.</small>
                         @foreach (var group in search.ContextGroups)
                         {
                             <div class="examples" role="group" aria-label="@group.Key">
@@ -222,7 +222,7 @@
                     @if (filters.Length > 0)
                     {
                         <div class="examples">
-                            <strong>Work context</strong>
+                            <strong>Context filters</strong>
                             @foreach (var filter in filters)
                             {
                                 var context = search!.Context(filter)!;

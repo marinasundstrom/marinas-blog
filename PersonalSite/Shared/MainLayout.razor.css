@@ -1,14 +1,17 @@
-    .app-container {
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-    }
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
 
-    .flex-grow {
-        flex-grow: 1;
-    }
+.flex-grow {
+    flex-grow: 1;
+}
 
-    main {
-        padding-top: 75px;
-        padding-bottom: 55px;
-    }
+main {
+    padding-block: 75px 55px;
+}
+
+.content {
+    padding-top: 1.1rem;
+}

@@ -1,0 +1,20 @@
+@if (string.IsNullOrWhiteSpace(Description))
+{
+    <span class="resume-tag">@Name</span>
+}
+else
+{
+    <span class="resume-tag resume-tag-interactive" tabindex="0"
+          data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-placement="auto"
+          data-bs-title="@Name" data-bs-content="@Description">
+        @Name
+    </span>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public string Name { get; set; } = null!;
+
+    [Parameter]
+    public string? Description { get; set; }
+}

@@ -90,7 +90,7 @@
                     <div class="experience-skills">
                         @foreach (var skill in keySkills)
                         {
-                            @RenderSkillTag(skill.Key, skill.Value)
+                            <ResumeSkillTag Name="@skill.Key" Description="@skill.Value.Description" />
                         }
                     </div>
                 }
@@ -111,7 +111,7 @@
                         <div class="experience-skills">
                             @foreach (var skill in additionalSkills)
                             {
-                                @RenderSkillTag(skill.Key, skill.Value)
+                                <ResumeSkillTag Name="@skill.Key" Description="@skill.Value.Description" />
                             }
                         </div>
                     </details>
@@ -145,22 +145,4 @@
         ExperienceProjectType.HiringAssessment => "Technical assessment",
         _ => null
     };
-
-    RenderFragment RenderSkillTag(
-        string skillName,
-        ExperienceSkill skillInfo) => @<text>
-            @if (!string.IsNullOrWhiteSpace(skillInfo.Description))
-            {
-                <span class="resume-tag resume-tag-interactive" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus"
-                      data-bs-placement="auto" data-bs-title="@skillName" data-bs-content="@skillInfo.Description">
-                    @skillName
-                </span>
-            }
-            else
-            {
-                <span class="resume-tag">
-                    @skillName
-                </span>
-            }
-        </text>;
 }

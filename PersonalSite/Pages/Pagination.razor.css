@@ -1,0 +1,27 @@
+.pagination {
+    gap: .25rem;
+}
+
+.pagination .page-item .page-link {
+    color: var(--bs-secondary-color);
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    margin: 0;
+}
+
+.pagination .page-item:not(.disabled):not(.active) .page-link:hover {
+    color: var(--bs-emphasis-color);
+    background-color: var(--bs-secondary-bg);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--brand-color);
+    color: #fff;
+}
+
+.pagination .page-item.disabled .page-link {
+    background-color: transparent;
+    color: var(--bs-tertiary-color);
+    opacity: .6;
+}

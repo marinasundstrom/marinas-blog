@@ -1,13 +1,4 @@
-::deep section {
-    margin-bottom: 35px;
-}
-
-::deep p+section {
-    margin-top: 35px;
-}
-
 .main {
-    grid-area: main;
     align-items: start;
 }
 
@@ -19,8 +10,7 @@
             "intro"
             "toc"
             "content";
-
-        grid-template-rows: auto auto 1fr
+        grid-template-rows: auto auto 1fr;
     }
 }
 
@@ -29,9 +19,8 @@
         grid-template-areas:
             "intro toc"
             "content toc";
-
         grid-template-columns: 4fr 1fr;
-        grid-template-rows: auto 1fr
+        grid-template-rows: auto 1fr;
     }
 }
 
@@ -41,7 +30,7 @@
 
 .page-content {
     grid-area: content;
-    min-width: 1px;
+    min-width: 0;
 }
 
 .toc {
@@ -51,15 +40,27 @@
 @media (min-width: 992px) {
     .toc {
         position: sticky;
-        top: 90px;
+        top: calc(var(--header-offset) + 10px);
         align-self: start;
-        max-height: calc(100dvh - 110px);
+        max-height: calc(100dvh - var(--header-offset) - 30px);
         overflow-y: auto;
     }
 }
 
-@media (max-width: 992px) {
+@media (max-width: 991.98px) {
     .toc {
         margin-left: -1rem;
     }
+}
+
+.cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: cover;
+}
+
+.post-comments {
+    margin-block-start: var(--space-8);
 }

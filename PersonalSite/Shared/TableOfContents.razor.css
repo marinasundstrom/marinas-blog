@@ -42,12 +42,12 @@ nav {
     margin: 0;
 }
 
-::deep .on-sm {
+.on-sm {
     display: none;
 }
 
 @media (max-width: 991.98px) {
-    ::deep .on-sm {
+    .on-sm {
         display: block;
     }
 }

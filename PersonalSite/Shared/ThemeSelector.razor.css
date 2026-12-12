@@ -1,0 +1,16 @@
+.theme-icon-active {
+    fill: white;
+    margin-block: .134rem .25rem;
+}
+
+.dropdown-menu svg {
+    fill: currentColor;
+}
+
+@media (min-width: 992px) {
+    .dropdown-toggle {
+        justify-content: center;
+        min-height: 40px;
+        gap: .3rem;
+    }
+}

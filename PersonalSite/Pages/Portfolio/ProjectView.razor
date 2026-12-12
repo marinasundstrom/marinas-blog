@@ -2,13 +2,13 @@
 
 <div class="col card-group" itemprop="itemListElement" itemscope itemtype="@SchemaType">
 
-    <div class="card pt-sm-4 p-md-4 shadow-sm bg-body-tertiary">
+    <div class="card pt-sm-4 p-md-4">
 
         @if (Project.Image is not null)
         {
             <a href="@Project.Image" target="_blank" rel="noopener">
-                <img class="bd-placeholder-img card-img-top mt-4"
-                     style="height: 200px; max-width: 100%; margin: auto; object-fit: contain;" src="@Project.Image"
+                <img class="card-img-top mt-4"
+                     src="@Project.Image"
                      alt="@Project.Name" itemprop="image" />
             </a>
         }
@@ -19,7 +19,7 @@
             </h2>
 
             <div class="card-text small">
-                <p class="text-muted mt-1" style="height: auto;">
+                <p class="text-muted mt-1">
                     @if (Project.For is not null)
                     {
                         @Project.For

@@ -1,0 +1,6 @@
+.badge.comment-badge {
+    background-color: rgb(190, 190, 190);
+    color: var(--comment-text);
+    border-radius: 50px;
+    font-size: 15px;
+}

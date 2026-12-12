@@ -1,49 +1,16 @@
-.card {
-    border: 0;
-}
-
 .card-footer {
     border: 0;
     background: none;
 }
 
-.grid-dl dt {
-    padding: 0.5em 0 0.5em 0;
-    font-weight: 600;
+.card-img-top {
+    height: 200px;
+    max-width: 100%;
+    margin: auto;
+    object-fit: contain;
 }
 
-.grid-dl dd {
-    margin: 0;
-    padding: 0 0 0.5em 0;
-
-}
-
-@media (min-width: 550px) {
-    .grid-dl {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto;
-    }
-
-    .grid-dl dt {
-        grid-column-start: 1;
-    }
-
-    .grid-dl dd {
-        grid-column-start: 2;
-    }
-
-    .grid-dl dt+dd {}
-}
-
-h2 {
+.card-title {
     font-weight: 700;
-    margin-top: 0;
-    margin-bottom: 0;
-}
-
-@media only screen and (max-width: 768px) {
-    img {
-        object-fit: contain !important;
-    }
+    margin: 0;
 }

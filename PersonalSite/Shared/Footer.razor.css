@@ -1,0 +1,18 @@
+.footer .menu a {
+    color: var(--bs-body-color);
+    text-decoration: none;
+}
+
+.footer .menu a:hover {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.footer h4,
+.footer h5 {
+    color: var(--footer-heading);
+}
+
+#scrollToTop {
+    color: var(--bs-emphasis-color);
+}

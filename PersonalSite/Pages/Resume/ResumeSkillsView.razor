@@ -1,12 +1,12 @@
 @using System.Linq
 @using PersonalSite.Models
 
-        <section class="mt-4 mb-4" style="page-break-inside: avoid; max-width: 920px">
-            <div class="card bg-body-tertiary shadow-sm">
-                <div class="card-body m-md-4">
-             <div class="d-flex flex-wrap align-items-start gap-2">
+<section class="my-4 skills-section">
+    <div class="card">
+        <div class="card-body m-md-4">
+            <div class="d-flex flex-wrap align-items-start gap-2">
                 <div class="flex-grow-1">
-                    <h2 id="skills" class="pt-0 mt-0">Skills</h2>
+                    <h2 id="skills">Skills</h2>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
                     <a class="btn btn-sm btn-outline-secondary" href="/cv/competency-graph">
@@ -16,256 +16,256 @@
                 </div>
             </div>
 
-@if (SkillAreas is null)
-{
-    <text>Loading skills...</text>
-}
-else
-{
-    <div class="mb-4">
-        <small class="text-muted">
-            Technical expertise and experience across
-            professional work, standalone projects and education.
-            Select a skill to learn more.
-        </small>
-    </div>
+            @if (SkillAreas is null)
+            {
+                <text>Loading skills...</text>
+            }
+            else
+            {
+                <div class="mb-4">
+                    <small class="text-muted">
+                        Technical expertise and experience across
+                        professional work, standalone projects and education.
+                        Select a skill to learn more.
+                    </small>
+                </div>
 
-    <div class="skills-toolbar">
-    <div class="skills-view-switch" role="group" aria-label="Browse skills by">
-        <button type="button" class="btn btn-sm @(showStacks ? "btn-outline-secondary" : "btn-secondary")"
-                aria-pressed="@(!showStacks ? "true" : "false")" @onclick="() => showStacks = false">Competence areas</button>
-        <button type="button" class="btn btn-sm @(showStacks ? "btn-secondary" : "btn-outline-secondary")"
-                aria-pressed="@(showStacks ? "true" : "false")" @onclick="() => showStacks = true">Technology stacks</button>
-    </div>
-    <div class="skills-sort">
-        <label for="skill-sort">Sort by</label>
-        <select id="skill-sort" class="form-select form-select-sm" @bind="sortMode">
-            <option value="@SkillSortMode.Proficiency">Proficiency</option>
-            <option value="@SkillSortMode.MostRecent">Most recent</option>
-            <option value="@SkillSortMode.Alphabetical">Alphabetical</option>
-        </select>
-    </div>
-    </div>
-    @if (showStacks && (Stacks is null || Stacks.Count == 0))
-    {
-        <p class="text-muted">Technology stacks are not available yet.</p>
-    }
-    <div class="skills-grid" @key="showStacks">
-        @foreach (var (skillArea, skills, stackDescription) in GetSkillGroups())
-        {
-            <section class="skill-category">
-                <h5>@skillArea</h5>
-                @if (showStacks)
+                <div class="skills-toolbar">
+                    <div class="skills-view-switch" role="group" aria-label="Browse skills by">
+                        <button type="button" class="btn btn-sm @(showStacks ? "btn-outline-secondary" : "btn-secondary")"
+                                aria-pressed="@(!showStacks ? "true" : "false")" @onclick="() => showStacks = false">Competence areas</button>
+                        <button type="button" class="btn btn-sm @(showStacks ? "btn-secondary" : "btn-outline-secondary")"
+                                aria-pressed="@(showStacks ? "true" : "false")" @onclick="() => showStacks = true">Technology stacks</button>
+                    </div>
+                    <div class="skills-sort">
+                        <label for="skill-sort">Sort by</label>
+                        <select id="skill-sort" class="form-select form-select-sm" @bind="sortMode">
+                            <option value="@SkillSortMode.Proficiency">Proficiency</option>
+                            <option value="@SkillSortMode.MostRecent">Most recent</option>
+                            <option value="@SkillSortMode.Alphabetical">Alphabetical</option>
+                        </select>
+                    </div>
+                </div>
+                @if (showStacks && (Stacks is null || Stacks.Count == 0))
                 {
-                    if (!string.IsNullOrWhiteSpace(stackDescription))
-                    {
-                        <p class="stack-description">@stackDescription</p>
-                    }
-                    var evidence = GetStackEvidence(skills.Keys).ToList();
-                    if (evidence.Count > 0)
-                    {
-                        <details class="stack-evidence">
-                            <summary>Applied together (@evidence.Count)</summary>
-                            @foreach (var entry in evidence)
-                            {
-                                <div class="stack-evidence-item">
-                                    <strong>@entry.Title</strong>
-                                    <div class="text-muted">@entry.Period</div>
-                                    <div>@string.Join(" · ", entry.Skills)</div>
-                                </div>
-                            }
-                        </details>
-                    }
+                    <p class="text-muted">Technology stacks are not available yet.</p>
                 }
+                <div class="skills-grid" @key="showStacks">
+                    @foreach (var (skillArea, skills, stackDescription) in GetSkillGroups())
+                    {
+                        <section class="skill-category">
+                            <h5>@skillArea</h5>
+                            @if (showStacks)
+                            {
+                                if (!string.IsNullOrWhiteSpace(stackDescription))
+                                {
+                                    <p class="stack-description">@stackDescription</p>
+                                }
+                                var evidence = GetStackEvidence(skills.Keys).ToList();
+                                if (evidence.Count > 0)
+                                {
+                                    <details class="stack-evidence">
+                                        <summary>Applied together (@evidence.Count)</summary>
+                                        @foreach (var entry in evidence)
+                                        {
+                                            <div class="stack-evidence-item">
+                                                <strong>@entry.Title</strong>
+                                                <div class="text-muted">@entry.Period</div>
+                                                <div>@string.Join(" · ", entry.Skills)</div>
+                                            </div>
+                                        }
+                                    </details>
+                                }
+                            }
 
-                                            @foreach (var (skillName, skillInfo) in SortSkills(skills))
+                            @foreach (var (skillName, skillInfo) in SortSkills(skills))
+                            {
+                                var relatedExperiences = GetSkillExperiences(skillName).ToList();
+                                var standaloneProjects = GetSkillProjects(skillName).ToList();
+                                var relatedSkills = GetRelatedSkills(skillName);
+                                var hasDetails =
+                                    !string.IsNullOrWhiteSpace(skillInfo.Comment)
+                                    || skillInfo.Link is not null
+                                    || relatedSkills.Count > 0
+                                    || relatedExperiences.Count > 0
+                                    || standaloneProjects.Count > 0;
+
+                                RenderFragment heading = @<text>
+                                    <span class="skill-heading">
+                                        <span class="skill-name">
+                                            @skillName
+                                        </span>
+
+                                        @if (!string.IsNullOrWhiteSpace(skillInfo.ExperienceSummary))
+                                        {
+                                            <span class="skill-experience-summary">
+                                                @skillInfo.ExperienceSummary
+                                            </span>
+                                        }
+
+                                        @if (skillInfo.Contexts is { Length: > 0 })
+                                        {
+                                            <span class="skill-experience">
+                                                @string.Join(" · ",
+                                                    skillInfo.Contexts.Select(
+                                                        SkillContextToString))
+                                            </span>
+                                        }
+                                    </span>
+
+                                    <span class="skill-expertise">
+                                        @SkillLevelToString(skillInfo.Level)
+                                    </span>
+                                </text>;
+
+                                @if (hasDetails)
+                                {
+                                    <details class="skill-item" @key="skillName">
+                                        <summary class="skill-row">
+                                            @heading
+
+                                            <span class="skill-chevron" aria-hidden="true"></span>
+                                        </summary>
+
+                                        <div class="skill-description">
+                                            @if (!string.IsNullOrWhiteSpace(skillInfo.Comment))
                                             {
-                                                var relatedExperiences = GetSkillExperiences(skillName).ToList();
-                                                var standaloneProjects = GetSkillProjects(skillName).ToList();
-                                                var relatedSkills = GetRelatedSkills(skillName);
-                                                var hasDetails =
-                                                    !string.IsNullOrWhiteSpace(skillInfo.Comment)
-                                                    || skillInfo.Link is not null
-                                                    || relatedSkills.Count > 0
-                                                    || relatedExperiences.Count > 0
-                                                    || standaloneProjects.Count > 0;
+                                                <p>@skillInfo.Comment</p>
+                                            }
 
-                                                RenderFragment heading = @<text>
-                                                    <span class="skill-heading">
-                                                        <span class="skill-name">
-                                                            @skillName
+                                            @if (skillInfo.Link is not null)
+                                            {
+                                                <a href="@skillInfo.Link.Href" target="_blank" rel="noopener noreferrer">
+                                                    @skillInfo.Link.Title
+                                                </a>
+                                            }
+
+                                            @if (relatedSkills.Count > 0)
+                                            {
+                                                <div class="skill-related mt-3 pt-2 border-top">
+                                                    <h6 class="skill-applications-heading">
+                                                        Related skills
+                                                    </h6>
+
+                                                    <div class="resume-tags">
+                                                        @foreach (var relatedSkill in relatedSkills)
+                                                        {
+                                                            <span class="resume-tag" title="@relatedSkill.Description">
+                                                                @relatedSkill.Name <small class="text-muted">· @relatedSkill.Label</small>
+                                                            </span>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            }
+
+                                            @if (relatedExperiences.Count > 0 || standaloneProjects.Count > 0)
+                                            {
+                                                <details class="skill-applications mt-3 pt-2 border-top">
+                                                    <summary class="skill-applications-toggle">
+                                                        <span class="skill-applications-heading">
+                                                            Applied in (@(relatedExperiences.Count + standaloneProjects.Count))
                                                         </span>
 
-                                                        @if (!string.IsNullOrWhiteSpace(skillInfo.ExperienceSummary))
+                                                        <span class="skill-chevron" aria-hidden="true"></span>
+                                                    </summary>
+
+                                                    <div class="skill-applications-list">
+                                                        @if (relatedExperiences.Count > 0)
                                                         {
-                                                            <span class="skill-experience-summary">
-                                                                @skillInfo.ExperienceSummary
-                                                            </span>
+                                                            <h6 class="skill-applications-heading mt-2">Professional experience</h6>
                                                         }
-
-                                                        @if (skillInfo.Contexts is { Length: > 0 })
+                                                        @foreach (var application in relatedExperiences)
                                                         {
-                                                            <span class="skill-experience">
-                                                                @string.Join(" · ",
-                                                                    skillInfo.Contexts.Select(
-                                                                        SkillContextToString))
-                                                            </span>
-                                                        }
-                                                    </span>
+                                                            <div class="skill-application py-2">
+                                                                <div
+                                                                    class="skill-application-header d-flex justify-content-between gap-2">
+                                                                    <strong class="skill-application-company">
+                                                                        @application.Experience.Company
+                                                                    </strong>
 
-                                                    <span class="skill-expertise">
-                                                        @SkillLevelToString(skillInfo.Level)
-                                                    </span>
-                                                </text>;
+                                                                    <span class="skill-application-date">
+                                                                        @FormatExperienceYear(application.Experience.StartDate)
+                                                                    </span>
+                                                                </div>
 
-                                                @if (hasDetails)
-                                                {
-                                                    <details class="skill-item" @key="skillName">
-                                                        <summary class="skill-row">
-                                                            @heading
+                                                                <div class="skill-application-role">
+                                                                    @application.Experience.Title
+                                                                </div>
 
-                                                            <span class="skill-chevron" aria-hidden="true"></span>
-                                                        </summary>
-
-                                                        <div class="skill-description">
-                                                            @if (!string.IsNullOrWhiteSpace(skillInfo.Comment))
-                                                            {
-                                                                <p>@skillInfo.Comment</p>
-                                                            }
-
-                                                            @if (skillInfo.Link is not null)
-                                                            {
-                                                                <a href="@skillInfo.Link.Href" target="_blank" rel="noopener noreferrer">
-                                                                    @skillInfo.Link.Title
-                                                                </a>
-                                                            }
-
-                                                            @if (relatedSkills.Count > 0)
-                                                            {
-                                                                <div class="skill-related mt-3 pt-2 border-top">
-                                                                    <h6 class="skill-applications-heading">
-                                                                        Related skills
-                                                                    </h6>
-
-                                                                    <div class="resume-tags">
-                                                                        @foreach (var relatedSkill in relatedSkills)
-                                                                        {
-                                                                            <span class="resume-tag" title="@relatedSkill.Description">
-                                                                                @relatedSkill.Name <small class="text-muted">· @relatedSkill.Label</small>
-                                                                            </span>
-                                                                        }
+                                                                @if (!string.IsNullOrWhiteSpace(application.ProjectTitle))
+                                                                {
+                                                                    <div class="skill-application-project">
+                                                                        @application.ProjectTitle
                                                                     </div>
+                                                                }
+
+                                                                @if
+                                                                                                (!string.IsNullOrWhiteSpace(application.Application.Description))
+                                                                {
+                                                                    <p class="skill-application-description">
+                                                                        @application.Application.Description
+                                                                    </p>
+                                                                }
+                                                            </div>
+                                                        }
+                                                        @if (standaloneProjects.Count > 0)
+                                                        {
+                                                            <h6 class="skill-applications-heading mt-3">Standalone projects</h6>
+                                                            @foreach (var application in standaloneProjects)
+                                                            {
+                                                                <div class="skill-application py-2">
+                                                                    <div class="skill-application-header d-flex flex-wrap justify-content-between gap-2">
+                                                                        <strong class="skill-application-company">@application.Project.Title</strong>
+                                                                        <span class="skill-application-date">@FormatProjectPeriod(application.Project)</span>
+                                                                    </div>
+                                                                    @if (!string.IsNullOrWhiteSpace(application.Project.Subtitle))
+                                                                    {
+                                                                        <div class="skill-application-role">@application.Project.Subtitle</div>
+                                                                    }
+                                                                    @if (application.Application.KeySkill)
+                                                                    {
+                                                                        <small class="text-muted">Key skill</small>
+                                                                    }
+                                                                    @if (!string.IsNullOrWhiteSpace(application.Application.Description))
+                                                                    {
+                                                                        <p class="skill-application-description">@application.Application.Description</p>
+                                                                    }
                                                                 </div>
                                                             }
-
-                                                            @if (relatedExperiences.Count > 0 || standaloneProjects.Count > 0)
-                                                            {
-                                                                <details class="skill-applications mt-3 pt-2 border-top">
-                                                                    <summary class="skill-applications-toggle">
-                                                                        <span class="skill-applications-heading">
-                                                                            Applied in (@(relatedExperiences.Count + standaloneProjects.Count))
-                                                                        </span>
-
-                                                                        <span class="skill-chevron" aria-hidden="true"></span>
-                                                                    </summary>
-
-                                                                    <div class="skill-applications-list">
-                                                                        @if (relatedExperiences.Count > 0)
-                                                                        {
-                                                                            <h6 class="skill-applications-heading mt-2">Professional experience</h6>
-                                                                        }
-                                                                        @foreach (var application in relatedExperiences)
-                                                                        {
-                                                                            <div class="skill-application py-2">
-                                                                                <div
-                                                                                    class="skill-application-header d-flex justify-content-between gap-2">
-                                                                                    <strong class="skill-application-company">
-                                                                                        @application.Experience.Company
-                                                                                    </strong>
-
-                                                                                    <span class="skill-application-date">
-                                                                                        @FormatExperienceYear(application.Experience.StartDate)
-                                                                                    </span>
-                                                                                </div>
-
-                                                                                <div class="skill-application-role">
-                                                                                    @application.Experience.Title
-                                                                                </div>
-
-                                                                                @if (!string.IsNullOrWhiteSpace(application.ProjectTitle))
-                                                                                {
-                                                                                    <div class="skill-application-project">
-                                                                                        @application.ProjectTitle
-                                                                                    </div>
-                                                                                }
-
-                                                                                @if
-                                                                                                                (!string.IsNullOrWhiteSpace(application.Application.Description))
-                                                                                {
-                                                                                    <p class="skill-application-description">
-                                                                                        @application.Application.Description
-                                                                                    </p>
-                                                                                }
-                                                                            </div>
-                                                                        }
-                                                                        @if (standaloneProjects.Count > 0)
-                                                                        {
-                                                                            <h6 class="skill-applications-heading mt-3">Standalone projects</h6>
-                                                                            @foreach (var application in standaloneProjects)
-                                                                            {
-                                                                                <div class="skill-application py-2">
-                                                                                    <div class="skill-application-header d-flex flex-wrap justify-content-between gap-2">
-                                                                                        <strong class="skill-application-company">@application.Project.Title</strong>
-                                                                                        <span class="skill-application-date">@FormatProjectPeriod(application.Project)</span>
-                                                                                    </div>
-                                                                                    @if (!string.IsNullOrWhiteSpace(application.Project.Subtitle))
-                                                                                    {
-                                                                                        <div class="skill-application-role">@application.Project.Subtitle</div>
-                                                                                    }
-                                                                                    @if (application.Application.KeySkill)
-                                                                                    {
-                                                                                        <small class="text-muted">Key skill</small>
-                                                                                    }
-                                                                                    @if (!string.IsNullOrWhiteSpace(application.Application.Description))
-                                                                                    {
-                                                                                        <p class="skill-application-description">@application.Application.Description</p>
-                                                                                    }
-                                                                                </div>
-                                                                            }
-                                                                        }
-                                                                    </div>
-                                                                </details>
-                                                            }
-                                                        </div>
-                                                    </details>
-                                                }
-                                                else
-                                                {
-                                                    <div class="skill-item" @key="skillName">
-                                                        <div class="skill-row skill-row-static">
-                                                            @heading
-
-                                                            <span class="skill-chevron" style="visibility: hidden"
-                                                                  aria-hidden="true"></span>
-                                                        </div>
+                                                        }
                                                     </div>
-                                                }
+                                                </details>
                                             }
-            </section>
-        }
-    </div>
+                                        </div>
+                                    </details>
+                                }
+                                else
+                                {
+                                    <div class="skill-item" @key="skillName">
+                                        <div class="skill-row skill-row-static">
+                                            @heading
 
-    <div class="mt-4">
-        <small class="text-muted">
-            Expertise classifications are self-assessed
-            and reflect both knowledge and practical application.
-        </small>
-    </div>
-}
+                                            <span class="skill-chevron invisible"
+                                                  aria-hidden="true"></span>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </section>
+                    }
+                </div>
 
-               </div>
-                    </div>
-        </section>
+                <div class="mt-4">
+                    <small class="text-muted">
+                        Expertise classifications are self-assessed
+                        and reflect both knowledge and practical application.
+                    </small>
+                </div>
+            }
+
+        </div>
+    </div>
+</section>
 
 @code {
     [Parameter, EditorRequired]

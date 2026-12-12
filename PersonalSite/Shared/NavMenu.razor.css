@@ -1,13 +1,90 @@
-.navbar-nav-svg {
-    width: 1rem;
-    height: 1rem;
+.bg-brand {
+    background-color: var(--nav-surface);
 }
 
-@media (max-width: 576px) {
+.navbar ::deep .navbar-brand {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -.025em;
+}
 
-    /* Bootstrap 'sm' breakpoint */
+.navbar ::deep .nav-link {
+    font-weight: 500;
+    font-size: .95rem;
+}
+
+.navbar ::deep a.nav-link:hover,
+.navbar ::deep a.navbar-brand:hover {
+    text-decoration: none;
+}
+
+.navbar-nav ::deep .nav-link span {
+    position: relative;
+}
+
+.navbar-nav ::deep a.nav-link:is(:hover, .active) span::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: white;
+}
+
+@media (max-width: 991.98px) {
+    .offcanvas-collapse {
+        position: fixed;
+        top: 56px;
+        bottom: 0;
+        left: 100%;
+        width: 100%;
+        padding-right: 1.5rem;
+        padding-left: 1.5rem;
+        overflow-y: auto;
+        visibility: hidden;
+        transition: transform .3s ease-in-out, visibility .3s ease-in-out;
+    }
+
+    .offcanvas-collapse.open {
+        background-color: var(--nav-surface);
+        visibility: visible;
+        transform: translateX(-100%);
+    }
+
+    .navbar:has(.open) {
+        background-color: var(--nav-surface);
+    }
+}
+
+@media (max-width: 575.98px) {
     .icon-responsive {
         font-size: 2rem;
-        /* Adjust size as needed */
+    }
+}
+
+@media (min-width: 992px) {
+    .navbar-collapse,
+    .navbar-nav,
+    .nav-item {
+        align-items: center;
+    }
+
+    .nav-item,
+    .navbar-nav ::deep .nav-link {
+        display: flex;
+    }
+
+    .navbar-nav ::deep .nav-link {
+        align-items: center;
+        min-height: 40px;
+    }
+
+    .menu-link {
+        justify-content: center;
+        width: 36px;
+    }
+
+    .icon-responsive {
+        font-size: 1.2rem;
+        line-height: 1;
     }
 }

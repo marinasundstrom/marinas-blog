@@ -1,78 +1,8 @@
-.card {
-    border: 0;
+.resume-page {
+    max-width: 920px;
 }
 
-.card-footer {
-    border: 0;
-    background: none;
-}
-
-.grid-dl dt {
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
-    padding: 0.5em 0 0.5em 0;
-    font-weight: 600;
-}
-
-.grid-dl dd {
-    margin: 0;
-    padding: 0 0 0.5em 0;
-}
-
-dl.skills dt {
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
-    margin: 0;
-    padding: 0.5em 0 0.5em 0;
-    font-weight: 600;
-}
-
-dl.skills dd {
-    margin: 0;
-    padding: 0.5em 0 0.5em 0;
-}
-
-@media (min-width: 550px) {
-    .grid-dl {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto;
-    }
-
-    .grid-dl dt {
-        grid-column-start: 1;
-    }
-
-    .grid-dl dd {
-        grid-column-start: 2;
-    }
-
-    .grid-dl dt+dd {
-        border-top: 1px solid rgba(0, 0, 0, 0.1);
-    }
-}
-
-.sidenav {
-    font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-}
-
-.mystyle {
-    font-weight: bold;
-}
-
-.mystyle:before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    margin-right: 5px;
-    margin-bottom: 5px;
-    display: inline-block;
-    background-color: #007bff;
-    vertical-align: middle;
-}
-
-
-/* Professional history — shared with child components through CSS isolation */
-
+/* Shared layout for experience, education and standalone project entries. */
 .resume-hint {
     font-size: .875rem;
     color: var(--bs-secondary-color);
@@ -171,16 +101,21 @@ dl.skills dd {
     overflow-wrap: anywhere;
 }
 
-.resume-page ::deep .resume-org-link {
-    display: inline-block;
-    margin-bottom: .5rem;
-}
-
 .resume-page ::deep .resume-detail .detail-heading {
     font-size: .85rem;
     font-weight: 650;
+    line-height: 1.5;
+    letter-spacing: normal;
     color: var(--bs-body-color);
     margin: 1rem 0 .5rem;
+}
+
+.resume-page ::deep .experience-detail-section {
+    margin-bottom: 1.5rem;
+}
+
+.resume-page ::deep .experience-description {
+    margin-bottom: 1.25rem;
 }
 
 .resume-page ::deep .resume-tags,
@@ -202,21 +137,6 @@ dl.skills dd {
     line-height: 1.5;
 }
 
-.resume-page ::deep .resume-group {
-    padding-bottom: .5rem;
-    border-bottom: 1px solid var(--bs-border-color);
-}
-
-.resume-page ::deep .resume-group-roles {
-    margin-left: .9rem;
-    padding-left: .65rem;
-    border-left: 1px solid var(--bs-border-color);
-}
-
-.resume-page ::deep .resume-group-roles .resume-item:last-child {
-    border-bottom: 0;
-}
-
 @media (max-width: 767.98px) {
     .resume-page ::deep .resume-logo {
         width: 26px;
@@ -226,17 +146,10 @@ dl.skills dd {
     .resume-page ::deep .resume-row {
         gap: .5rem;
     }
-
-    .resume-page ::deep .resume-group-roles {
-        margin-left: .35rem;
-    }
 }
 
-
 /* Resume introduction */
-
 .resume-intro {
-    max-width: 920px;
     margin: 1.5rem 0 2rem;
 }
 
@@ -264,14 +177,11 @@ dl.skills dd {
     font-weight: 600;
 }
 
-
 /* Section navigation */
-
 .resume-navigation {
     margin-top: 1.75rem;
     padding-top: 1.25rem;
     border-top: 1px solid var(--bs-border-color);
-    font-family: var(--font1);
 }
 
 .resume-navigation-label {
@@ -293,13 +203,11 @@ dl.skills dd {
     gap: .85rem;
     padding: 1rem;
     min-width: 0;
-
     background: var(--bs-tertiary-bg);
     color: var(--bs-body-color);
     border: 1px solid transparent;
     border-radius: 6px;
     text-decoration: none;
-
     transition:
         background-color .15s ease,
         border-color .15s ease;
@@ -346,16 +254,7 @@ dl.skills dd {
     font-size: .65rem;
 }
 
-
-/* Anchor positioning */
-
-.resume-page h2[id] {
-    scroll-margin-top: 5rem;
-}
-
-
 /* Mobile navigation */
-
 @media (max-width: 767.98px) {
     .resume-navigation-grid {
         grid-template-columns: 1fr;
@@ -372,42 +271,17 @@ dl.skills dd {
     }
 }
 
-
 /* Reduced motion */
-
 @media (prefers-reduced-motion: reduce) {
-
     .resume-navigation-link,
     .resume-page ::deep .resume-row {
         transition: none;
     }
 }
 
-
 /* Print */
-
 @media print {
     .resume-navigation {
         display: none;
     }
 }
-
-.resume-page ::deep .resume-tags,
-.resume-page ::deep .experience-skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .3rem;
-    margin: .5rem 0;
-}
-
-.resume-page ::deep .resume-tag {
-    display: inline-block;
-    padding: .15rem .5rem;
-    border-radius: 4px;
-    background: var(--bs-secondary-bg);
-    color: var(--bs-secondary-color);
-    font-size: .75rem;
-    font-weight: 500;
-    line-height: 1.5;
-}
-

@@ -30,13 +30,25 @@ internal sealed class CvSearch
     private readonly CvEntry[] entries;
     private readonly Dictionary<string, GraphNode> skills;
 
+    private readonly ILookup<string, GraphNode> relatedSkills;
+
+    public IEnumerable<GraphNode> Suggestions(string[] terms) => terms.Select(Skill)
+        .Where(skill => skill?.Category is "Fields" or "Competence areas")
+        .SelectMany(skill => relatedSkills[skill!.Id])
+        .DistinctBy(skill => skill.Id)
+        .Where(skill => !terms.Contains(skill.Label, StringComparer.OrdinalIgnoreCase))
+        .OrderByDescending(skill => skill.Level)
+        .ThenBy(skill => skill.Label, StringComparer.OrdinalIgnoreCase)
+        .Take(6);
+
     public GraphNode? Skill(string term) => skills.GetValueOrDefault(term);
 
-    public IEnumerable<string> Complete(string fragment) => skills.Keys
+    public IEnumerable<GraphNode> Complete(string fragment) => skills.Keys
         .Where(name => name.Contains(fragment, StringComparison.OrdinalIgnoreCase))
         .OrderByDescending(name => name == "Microsoft Azure" && "Azure".StartsWith(fragment, StringComparison.OrdinalIgnoreCase))
         .ThenByDescending(name => name.StartsWith(fragment, StringComparison.OrdinalIgnoreCase))
-        .ThenBy(name => name, StringComparer.OrdinalIgnoreCase);
+        .ThenBy(name => name, StringComparer.OrdinalIgnoreCase)
+        .Select(name => skills[name]);
 
     public CvSearch(ResumeData data)
     {
@@ -74,6 +86,13 @@ internal sealed class CvSearch
 
                 return new CvEntry(node, title, node.Period ?? parent?.Period, fields.ToArray(), parent?.Id ?? node.Id);
             }).ToArray();
+
+        var documented = entries.SelectMany(entry => entry.Fields)
+            .Where(field => field.IsSkill).Select(field => field.Label).ToHashSet();
+        relatedSkills = graph.Edges.Where(edge => edge.Type == "related")
+            .SelectMany(edge => new[] { (edge.Source, edge.Target), (edge.Target, edge.Source) })
+            .Where(pair => documented.Contains(nodes[pair.Item2].Label))
+            .ToLookup(pair => pair.Item1, pair => nodes[pair.Item2]);
     }
 
     public static string[] Parse(string input) => input.Split([',', ';', '\n'],

@@ -1,0 +1,37 @@
+span {
+    --category: var(--site-accent);
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .18rem .55rem;
+    border-radius: .45rem;
+    background: color-mix(in srgb, var(--category) 12%, var(--bs-body-bg));
+    color: var(--bs-body-color);
+    font-size: .78rem;
+    line-height: 1.45;
+    font-weight: 500;
+    text-align: left;
+}
+
+span::before {
+    content: "";
+    width: .5rem;
+    height: .5rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--category);
+}
+
+[data-category="Programming languages"] { --category: #427ac4; }
+[data-category="Platforms and frameworks"] { --category: #8763be; }
+[data-category="System integration and messaging"] { --category: #bd6941; }
+[data-category="Architecture and design"] { --category: #ad5381; }
+[data-category="Cloud and containers"] { --category: #178f86; }
+[data-category="Databases"] { --category: #ad7b1d; }
+[data-category="DevOps and observability"] { --category: #618b3f; }
+[data-category="Engineering practices"] { --category: #547098; }
+[data-category="Specialized engineering"] { --category: #b94d54; }
+[data-category="Competence areas"] { --category: #39809d; }
+[data-category="Tools"] { --category: #83644a; }
+[data-category="Operating systems"] { --category: #6966bb; }
+[data-category="Fields"] { --category: #687889; }

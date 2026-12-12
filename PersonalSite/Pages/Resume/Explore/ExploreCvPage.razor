@@ -57,7 +57,30 @@
                             <button @onclick="Reset">Clear</button>
                         }
                     </div>
-                    @if (!tailor && entered.Any(t => search.Skill(t) != null))
+                    @if (tailor && entered.Any(t => search.Skill(t) != null))
+                    {
+                        <ul class="selected-skills">
+                            @foreach (var term in entered)
+                            {
+                                if (search.Skill(term) is not { } skill) continue;
+                                <li class="skill-name">@skill.Label <SkillCategory Name="@skill.Category" /></li>
+                            }
+                        </ul>
+                        var suggestions = search.Suggestions(entered).ToArray();
+                        @if (suggestions.Length > 0)
+                        {
+                            <div class="examples" role="group" aria-label="Related skills">
+                                <small class="w-100">Add related skills to broaden your CV</small>
+                                @foreach (var suggestion in suggestions)
+                                {
+                                    <button type="button" class="skill-name" @onclick="() => Toggle(suggestion.Label)">
+                                        + @suggestion.Label <SkillCategory Name="@suggestion.Category" />
+                                    </button>
+                                }
+                            </div>
+                        }
+                    }
+                    else if (!tailor && entered.Any(t => search.Skill(t) != null))
                     {
                         <fieldset class="levels">
                             <legend>Minimum skill levels <small>(optional)</small></legend>
@@ -65,7 +88,7 @@
                             {
                                 if (search.Skill(term) is not { } skill) continue;
                                 <label>
-                                    <span>@skill.Label</span>
+                                    <span class="skill-name">@skill.Label <SkillCategory Name="@skill.Category" /></span>
                                     <select value="@minimums.GetValueOrDefault(term)" @onchange="e => SetMinimum(term, e)">
                                         <option value="0">Any level</option>
                                         @for (int level = 1; level <= 5; level++)
@@ -128,7 +151,10 @@
                                 ? "No rating" : skill?.Level < minimum ? "Below minimum" : "No documented example";
                             <li>
                                 <div>
-                                    <strong>@(skill?.Label ?? term)</strong>
+                                    <div class="skill-name">
+                                        <strong>@(skill?.Label ?? term)</strong>
+                                        <SkillCategory Name="@(skill?.Category)" />
+                                    </div>
                                     @if (skill != null)
                                     {
                                         <small class="d-block">@(skill.ProficiencyLabel ?? "Unrated") · Minimum @(minimum == 0 ? "any level" : SkillLabels.ProficiencyLabel(minimum))</small>

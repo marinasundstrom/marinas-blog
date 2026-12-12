@@ -26,7 +26,12 @@ input {
 }
 
 button {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .25rem .75rem;
+    padding-block: .4rem;
     text-align: left;
     width: 100%;
     min-height: 2.75rem;

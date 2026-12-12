@@ -30,6 +30,24 @@
 .action:enabled:hover { filter: brightness(1.12); }
 .secondary:hover { background: var(--site-tint); }
 
+.selected-skills, .skill-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .65rem;
+}
+
+.selected-skills {
+    padding: 0;
+    margin: 1rem 0 0;
+    gap: .75rem 1.5rem;
+}
+
+.skill-name {
+    font-weight: 600;
+    margin-block: .15rem;
+}
+
 .levels, .picker, .status { margin-top: 1.25rem; }
 .levels legend { font-weight: 600; font-size: 1rem; }
 .levels label, .outcomes li {
@@ -143,7 +161,7 @@ summary {
 @media (max-width: 575px) {
     .examples button, .result a { min-height: 44px; align-content: center; }
     .search-row .action { width: 100%; }
-    .levels select { min-width: 0; max-width: 100%; padding-inline: .5rem; }
+    .levels select { width: 100%; min-width: 0; max-width: 100%; padding-inline: .5rem; }
     .profile img { width: 3.25rem; height: 3.25rem; }
     .profile span { font-size: .85rem; }
 }

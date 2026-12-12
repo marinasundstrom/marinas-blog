@@ -1,0 +1,8 @@
+@if (!string.IsNullOrWhiteSpace(Name))
+{
+    <span data-category="@Name">@Name</span>
+}
+
+@code {
+    [Parameter] public string? Name { get; set; }
+}

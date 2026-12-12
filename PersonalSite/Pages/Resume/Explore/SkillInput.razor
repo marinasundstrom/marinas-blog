@@ -1,3 +1,5 @@
+@using PersonalSite.Pages.Resume.Graph
+
 <div class="skill-input">
     <input id="interests" @ref="field" placeholder="C#, Azure, Blazor" maxlength="300"
            autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="skill-options"
@@ -10,7 +12,10 @@
             var index = i;
             <button type="button" role="option" id="skill-option-@index" tabindex="-1"
                     aria-selected="@(active == index ? "true" : "false")" @onmousedown:preventDefault
-                    @onclick="() => Choose(index)">@options[index]</button>
+                    @onclick="() => Choose(index)">
+                <span>@options[index].Label</span>
+                <SkillCategory Name="@options[index].Category" />
+            </button>
         }
     </div>
 </div>
@@ -18,11 +23,11 @@
 @code {
     [Parameter, EditorRequired] public string Value { get; set; } = "";
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
-    [Parameter, EditorRequired] public Func<string, IEnumerable<string>> Complete { get; set; } = null!;
+    [Parameter, EditorRequired] public Func<string, IEnumerable<GraphNode>> Complete { get; set; } = null!;
     [Parameter] public EventCallback Submit { get; set; }
 
     private ElementReference field;
-    private string[] options = [];
+    private GraphNode[] options = [];
     private int active = -1;
     private string prefix = "";
 
@@ -35,9 +40,9 @@
         var existing = CvSearch.Parse(prefix);
         active = -1;
         options = fragment.Length == 0 ? [] : Complete(fragment)
-            .Where(s => !existing.Contains(s, StringComparer.OrdinalIgnoreCase))
+            .Where(s => !existing.Contains(s.Label, StringComparer.OrdinalIgnoreCase))
             .Take(6).ToArray();
-        if (options.FirstOrDefault()?.Equals(fragment, StringComparison.OrdinalIgnoreCase) == true)
+        if (options.FirstOrDefault()?.Label.Equals(fragment, StringComparison.OrdinalIgnoreCase) == true)
             Close();
         await ValueChanged.InvokeAsync(value);
     }
@@ -50,7 +55,7 @@
 
     private async Task Choose(int index)
     {
-        var name = options[index];
+        var name = options[index].Label;
         Close();
         await ValueChanged.InvokeAsync((prefix.Length > 0 ? prefix + " " : "") + name + ", ");
         await field.FocusAsync();

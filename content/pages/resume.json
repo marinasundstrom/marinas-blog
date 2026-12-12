@@ -988,6 +988,9 @@
         },
         {
             "title": "Software Engineer",
+            "contexts": {
+                "Collaboration with dedicated testers": {}
+            },
             "employmentType": "Contract",
             "consultant": true,
             "for": "ESSIQ AB",
@@ -1072,6 +1075,7 @@
         {
             "title": "Web Developer",
             "contexts": {
+                "Collaboration with dedicated testers": {},
                 "Cross-functional team": { "comment": "Collaborated with platform developers, product specialists and hardware testers." },
                 "Collaboration with product specialists": {},
                 "Hardware–software integration": {},

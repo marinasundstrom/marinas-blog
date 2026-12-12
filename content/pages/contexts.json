@@ -39,6 +39,10 @@
         "category": "Ways of working",
         "description": "Helping colleagues understand a system or adopt a technology through guidance and documentation."
     },
+    "Collaboration with dedicated testers": {
+        "category": "Ways of working",
+        "description": "Working alongside team members whose primary responsibility is testing the software."
+    },
     "Collaboration with product specialists": {
         "category": "Ways of working",
         "description": "Working with product specialists to understand how a product is used and how it should behave."

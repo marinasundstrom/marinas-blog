@@ -58,6 +58,10 @@
 
         <div class="experience-description">
             <MarkdownView Content="@experience.Description" />
+            @if (!string.IsNullOrWhiteSpace(experience.DepartureNote))
+            {
+                <p class="small text-body-secondary mb-0">@experience.DepartureNote</p>
+            }
         </div>
 
         @if (experience.Achievements?.Any() ?? false)

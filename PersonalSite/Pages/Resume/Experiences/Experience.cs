@@ -58,6 +58,9 @@ public class Experience
     [JsonPropertyName("endDate")]
     public DateTime? EndDate { get; set; }
 
+    [JsonPropertyName("departureNote")]
+    public string? DepartureNote { get; set; }
+
     [JsonPropertyName("description")]
     public string Description { get; set; } = null!;
 

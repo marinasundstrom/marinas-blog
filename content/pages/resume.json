@@ -307,6 +307,7 @@
             "current": false,
             "startDate": "2022-11-14",
             "endDate": "2023-01-15",
+            "departureNote": "CDON made my position redundant in January 2023.",
             "description": "Developed the product-page experience for CDON's Nordic e-commerce marketplace across frontend and backend. Worked within a modular web architecture with independently deployed site components. Extended the Azure Functions-based data-refiner pipeline to propagate new product information to the product page, using Azure DevOps and CI/CD.",
             "skills": {
                 ".NET": {},

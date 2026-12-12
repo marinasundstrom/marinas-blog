@@ -36,7 +36,8 @@ public record ArticleDetails(
     Achievement[]? Achievements = null,
     string? ExperienceSummary = null,
     string? Location = null,
-    LinkInfo? Reference = null
+    LinkInfo? Reference = null,
+    string? DepartureNote = null
 );
 
 public record GraphEdge(

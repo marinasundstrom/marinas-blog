@@ -1,0 +1,28 @@
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    margin-inline: -.5rem;
+}
+
+a {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.75rem;
+    font-size: 1.1rem;
+    color: var(--bs-secondary-color);
+    border-radius: .6rem;
+}
+
+a:hover, a:focus-visible {
+    color: var(--site-accent);
+    background: var(--site-tint);
+    text-decoration: none;
+}
+
+@media (max-width: 991.98px) {
+    a {
+        width: 2.75rem;
+        font-size: 1.25rem;
+    }
+}

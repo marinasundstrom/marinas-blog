@@ -1,18 +1,79 @@
-.footer .menu a {
-    color: var(--bs-body-color);
-    text-decoration: none;
+.footer {
+    border-top: 1px solid var(--site-rule);
+    color: var(--bs-secondary-color);
+    background: color-mix(in srgb, var(--site-tint) 35%, var(--bs-body-bg));
+    font-size: .9rem;
 }
 
-.footer .menu a:hover {
-    color: inherit;
+.footer-main, .credits {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.footer-main {
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    gap: 1.5rem 3rem;
+}
+
+.intro {
+    max-width: 42ch;
+}
+
+.intro p {
+    margin: .75rem 0 0;
+}
+
+nav {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    align-content: start;
+    gap: .25rem 2rem;
+}
+
+nav a, button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    color: var(--site-accent);
+    font-weight: 600;
+}
+
+.contact {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    gap: .25rem;
+}
+
+button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    gap: .6rem;
+}
+
+button:hover {
     text-decoration: underline;
 }
 
-.footer h4,
-.footer h5 {
-    color: var(--footer-heading);
+.credits {
+    padding-block: 1.25rem 2rem;
+    border-top: 1px solid var(--site-rule);
+    gap: .5rem 1rem;
+    font-size: .8rem;
 }
 
-#scrollToTop {
-    color: var(--bs-emphasis-color);
+@media (max-width: 991.98px) {
+    .contact {
+        align-items: start;
+    }
+
+    .footer-main, .credits {
+        flex-direction: column;
+    }
+
+    nav {
+        grid-template-columns: repeat(2, max-content);
+    }
 }

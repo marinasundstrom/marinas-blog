@@ -1,0 +1,25 @@
+<div class="social-links" itemscope itemtype="https://schema.org/Person" itemid="https://www.sundstrom.dev/#person">
+    <meta itemprop="name" content="@SiteMetadata.Name" />
+    <link itemprop="url" href="https://www.sundstrom.dev/about-me" />
+    @foreach (var (name, url, icon) in Profiles)
+    {
+        <a href="@url" title="@name" aria-label="@name" target="_blank" rel="me noopener" itemprop="sameAs">
+            <i class="fab @icon" aria-hidden="true"></i>
+        </a>
+    }
+    <a href="@SiteMetadata.BuyMeACoffeeUrl" title="Buy Me a Coffee" aria-label="Buy Me a Coffee"
+       target="_blank" rel="noopener">
+        <i class="fas fa-mug-hot" aria-hidden="true"></i>
+    </a>
+</div>
+
+@code {
+    private static readonly (string Name, string Url, string Icon)[] Profiles =
+    [
+        ("GitHub", "https://github.com/marinasundstrom", "fa-github"),
+        ("YouTube", "https://www.youtube.com/@marna_li", "fa-youtube"),
+        ("LinkedIn", "https://www.linkedin.com/in/marinasundstrom", "fa-linkedin"),
+        ("Instagram", "https://www.instagram.com/marna.li.s/", "fa-instagram"),
+        ("X", "https://twitter.com/marna_li", "fa-x-twitter")
+    ];
+}

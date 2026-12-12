@@ -18,15 +18,15 @@
   </symbol>
 </svg>
 
-<li class="nav-item dropdown bd-mode-toggle theme-selector me-4 me-md-0">
-  <a href="#" class="nav-link btn-bd-primary py-2 dropdown-toggle d-flex align-items-center opacity-50" id="bd-theme"
+<div class="dropdown theme-selector">
+  <button type="button" class="dropdown-toggle" id="bd-theme"
     aria-expanded="false" data-bs-toggle="dropdown" aria-label="Toggle theme (auto)">
     <svg class="bi theme-icon-active" width="1em" height="1em">
       <use href="#circle-half"></use>
     </svg>
     <span class="d-lg-none ms-2" id="bd-theme-text">Toggle theme</span>
-  </a>
-  <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text">
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme-text">
     <li>
       <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light"
         aria-pressed="false">
@@ -64,4 +64,4 @@
       </button>
     </li>
   </ul>
-</li>
+</div>

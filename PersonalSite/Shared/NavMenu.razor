@@ -1,158 +1,39 @@
-﻿@using System.Runtime.InteropServices.JavaScript
+@using System.Runtime.InteropServices.JavaScript
 
-<header class="navbar navbar-expand-lg fixed-top navbar-dark bg-brand shadow-sm">
-    <nav class="container px-4 px-md-2 flex-wrap flex-md-nowrap" aria-label="Main navigation">
-
-        <NavLink class="navbar-brand" href="" Match="NavLinkMatch.All">
-            Marina Sundström
-        </NavLink>
-
-        <button class="navbar-toggler p-0 border-0" type="button" id="navbarSideCollapse" aria-label="Toggle navigation"
-                aria-controls="navbarsExampleDefault">
-            <span class="navbar-toggler-icon"></span>
+<header class="navbar fixed-top">
+    <nav class="container" aria-label="Main navigation">
+        <SiteName />
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation"
+                aria-expanded="false" aria-controls="site-menu">
+            <i class="fas fa-bars" aria-hidden="true"></i>
         </button>
-
-        <div class="navbar-collapse offcanvas-collapse bg-brand" id="navbarsExampleDefault">
-
-            <hr class="d-lg-none text-white-50 pt-0 mt-0 mb-3" />
-
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0" itemscope itemtype="https://schema.org/SiteNavigationElement"
-                itemid="https://www.sundstrom.dev/#navigation">
-
-                <li class="nav-item active">
-                    <NavLink class="nav-link" href="" Match="NavLinkMatch.All" itemprop="url">
-                        <span>Articles</span>
-                    </NavLink>
-                </li>
-
-                <li class="nav-item active">
-                    <NavLink class="nav-link" href="about-me" itemprop="url">
-                        <span>About me</span>
-                    </NavLink>
-                </li>
-
-                <li class="nav-item">
-                    <NavLink class="nav-link" href="cv" itemprop="url">
-                        <span>CV</span>
-                    </NavLink>
-                </li>
-
-                <li class="nav-item">
-                    <NavLink class="nav-link" href="portfolio" itemprop="url">
-                        <span>Portfolio</span>
-                    </NavLink>
-                </li>
-            </ul>
-
-            <ul class="navbar-nav">
-
-                <NavMenuDivider OnlyOnSmall="true" />
-
-                <li class="nav-item py-2 py-lg-1 col-12 col-lg-auto d-lg-none">
-                    <b><span class="nav-link">Social</span></b>
-                </li>
-
-                <li itemscope itemtype="https://schema.org/Person" itemid="https://www.sundstrom.dev/#person">
-
-                    <meta itemprop="name" content="Marina Sundström" />
-
-                    <link itemprop="url" href="https://www.sundstrom.dev/about-me" />
-
-                    <ul class="navbar-nav flex-row flex-wrap ms-md-auto">
-
-                        <li class="nav-item me-4 me-md-0">
-                            <a class="nav-link menu-link me-0 py-2 px-lg-0 text-decoration-none text-uppercase"
-                               href="https://github.com/marinasundstrom" title="GitHub" aria-label="GitHub"
-                               target="_blank" rel="me noopener" itemprop="sameAs">
-
-                                <i class="fab fa-github icon-responsive" aria-hidden="true"></i>
-                            </a>
-                        </li>
-
-                        <li class="nav-item me-4 me-md-0">
-                            <a class="nav-link menu-link me-0 py-2 px-lg-0 text-decoration-none text-uppercase"
-                               href="https://www.youtube.com/@@marna_li" title="YouTube" aria-label="YouTube"
-                               target="_blank" rel="me noopener" itemprop="sameAs">
-
-                                <i class="fab fa-youtube icon-responsive" aria-hidden="true"></i>
-                            </a>
-                        </li>
-
-                        <li class="nav-item me-4 me-md-0">
-                            <a class="nav-link menu-link me-0 py-2 px-lg-0 text-decoration-none text-uppercase"
-                               href="https://www.linkedin.com/in/marinasundstrom" title="LinkedIn"
-                               aria-label="LinkedIn" target="_blank" rel="me noopener" itemprop="sameAs">
-
-                                <i class="fab fa-linkedin icon-responsive" aria-hidden="true"></i>
-                            </a>
-                        </li>
-
-                        <li class="nav-item me-4 me-md-0">
-                            <a class="nav-link menu-link me-0 py-2 px-lg-0 text-decoration-none text-uppercase"
-                               href="https://www.instagram.com/marna.li.s/" title="Instagram" aria-label="Instagram"
-                               target="_blank" rel="me noopener" itemprop="sameAs">
-
-                                <i class="fab fa-instagram icon-responsive" aria-hidden="true"></i>
-                            </a>
-                        </li>
-
-                        <li class="nav-item me-4 me-md-0">
-                            <a class="nav-link menu-link me-0 py-2 px-lg-0 text-decoration-none text-uppercase"
-                               href="https://twitter.com/marna_li" title="X" aria-label="X" target="_blank"
-                               rel="me noopener" itemprop="sameAs">
-
-                                <i class="fab fa-x-twitter icon-responsive" aria-hidden="true"></i>
-                            </a>
-                        </li>
-
-                        <li class="nav-item me-4 me-md-0">
-                            <a class="nav-link menu-link me-0 py-2 px-lg-0 text-decoration-none text-uppercase"
-                               href="@SiteMetadata.BuyMeACoffeeUrl" title="Buy Me a Coffee" aria-label="Buy Me a Coffee" target="_blank"
-                               rel="noopener">
-
-                                <i class="fas fa-mug-hot icon-responsive" aria-hidden="true"></i>
-                            </a>
-                        </li>
-
-                        <NavMenuDivider Class="mt-4 mt-md-0" />
-
-                        <ThemeSelector />
-
-                    </ul>
-                </li>
-            </ul>
+        <div class="navbar-collapse" id="site-menu">
+            <div class="sections" itemscope itemtype="https://schema.org/SiteNavigationElement"
+                 itemid="https://www.sundstrom.dev/#navigation">
+                <ArticlesLink href="" Match="NavLinkMatch.All" itemprop="url">Articles</ArticlesLink>
+                <NavLink href="about-me" itemprop="url">About me</NavLink>
+                <NavLink href="cv" itemprop="url">CV</NavLink>
+                <NavLink href="portfolio" itemprop="url">Portfolio</NavLink>
+            </div>
+            <SocialLinks />
+            <ThemeSelector />
         </div>
     </nav>
 </header>
 
 @code {
-    [Parameter]
-    public bool IsCoverPage { get; set; }
-
-    protected override async Task OnInitializedAsync()
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (!firstRender) return;
         try
         {
-            await Init();
-
-            if (IsCoverPage)
-            {
-                ScrollableNavbar();
-            }
+            await JSHost.ImportAsync("NavMenu", "../Shared/NavMenu.razor.js");
+            InitNavbar();
+            InitColorModes();
         }
         catch (Exception exc)
         {
             Console.Error.WriteLine(exc);
         }
-    }
-
-    public async Task Init()
-    {
-        await JSHost.ImportAsync(
-            "NavMenu",
-            "../Shared/NavMenu.razor.js");
-
-        InitNavbar();
-        InitColorModes();
     }
 }

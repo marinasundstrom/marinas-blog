@@ -1,90 +1,93 @@
-.bg-brand {
-    background-color: var(--nav-surface);
+.navbar {
+    height: var(--header-height);
+    padding: 0;
+    background: var(--bs-body-bg);
+    border-bottom: 1px solid var(--site-rule);
 }
 
-.navbar ::deep .navbar-brand {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    letter-spacing: -.025em;
+.navbar .container, .navbar-collapse, .sections {
+    display: flex;
+    align-items: center;
 }
 
-.navbar ::deep .nav-link {
-    font-weight: 500;
-    font-size: .95rem;
+.navbar .container {
+    flex-wrap: nowrap;
+    gap: clamp(1.5rem, 4vw, 4rem);
 }
 
-.navbar ::deep a.nav-link:hover,
-.navbar ::deep a.navbar-brand:hover {
+.navbar-collapse {
+    gap: 1.5rem;
+    flex-basis: auto;
+}
+
+.sections {
+    flex: 1;
+    gap: clamp(1rem, 2vw, 2rem);
+}
+
+.sections ::deep a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--bs-secondary-color);
+    font-size: .9375rem;
+    font-weight: 600;
+}
+
+.sections ::deep a:is(:hover, .active) {
+    color: var(--site-accent);
     text-decoration: none;
 }
 
-.navbar-nav ::deep .nav-link span {
-    position: relative;
+.sections ::deep a.active {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .55rem;
 }
 
-.navbar-nav ::deep a.nav-link:is(:hover, .active) span::before {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 3px;
-    background: white;
+.menu-toggle {
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: transparent;
+    border: 0;
+    border-radius: .6rem;
+    color: var(--site-accent);
+    font-size: 1.25rem;
 }
 
 @media (max-width: 991.98px) {
-    .offcanvas-collapse {
+    .menu-toggle {
+        display: block;
+    }
+
+    .menu-toggle[aria-expanded="true"] {
+        background: var(--site-tint);
+    }
+
+    .navbar-collapse {
+        display: none;
         position: fixed;
-        top: 56px;
-        bottom: 0;
-        left: 100%;
-        width: 100%;
-        padding-right: 1.5rem;
-        padding-left: 1.5rem;
+        inset: var(--header-height) 0 0;
         overflow-y: auto;
-        visibility: hidden;
-        transition: transform .3s ease-in-out, visibility .3s ease-in-out;
+        overscroll-behavior: contain;
+        padding: 1rem 1.5rem;
+        background: var(--bs-body-bg);
     }
 
-    .offcanvas-collapse.open {
-        background-color: var(--nav-surface);
-        visibility: visible;
-        transform: translateX(-100%);
+    .navbar-collapse.open {
+        display: block;
     }
 
-    .navbar:has(.open) {
-        background-color: var(--nav-surface);
-    }
-}
-
-@media (max-width: 575.98px) {
-    .icon-responsive {
-        font-size: 2rem;
-    }
-}
-
-@media (min-width: 992px) {
-    .navbar-collapse,
-    .navbar-nav,
-    .nav-item {
-        align-items: center;
+    .sections {
+        display: block;
+        border-bottom: 1px solid var(--site-rule);
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
     }
 
-    .nav-item,
-    .navbar-nav ::deep .nav-link {
-        display: flex;
-    }
-
-    .navbar-nav ::deep .nav-link {
-        align-items: center;
-        min-height: 40px;
-    }
-
-    .menu-link {
-        justify-content: center;
-        width: 36px;
-    }
-
-    .icon-responsive {
-        font-size: 1.2rem;
-        line-height: 1;
+    .sections ::deep a {
+        font-size: 1.125rem;
+        min-height: 3.25rem;
     }
 }

@@ -7,11 +7,8 @@ namespace PersonalSite.Shared;
 public partial class NavMenu
 {
     [JSImport("init", "NavMenu")]
-    internal static partial string InitNavbar();
+    internal static partial void InitNavbar();
 
     [JSImport("initCM", "NavMenu")]
-    internal static partial string InitColorModes();
-
-    [JSImport("scrollableNavbar", "NavMenu")]
-    internal static partial string ScrollableNavbar();
+    internal static partial void InitColorModes();
 }

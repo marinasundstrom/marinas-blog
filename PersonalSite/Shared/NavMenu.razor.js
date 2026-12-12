@@ -1,42 +1,26 @@
 export function init() {
-    const offCanvasCollapse = document.querySelector('.offcanvas-collapse');
+    const menu = document.getElementById("site-menu");
+    const toggle = document.querySelector(".menu-toggle");
+    const nav = menu.closest("nav");
 
-    // Toggle off canvas when clicking the menu toggle
-    document.querySelector('#navbarSideCollapse').addEventListener('click', () => {
-        offCanvasCollapse.classList.toggle('open');
-    });
+    function setOpen(open) {
+        menu.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.firstElementChild.className = open ? "fas fa-xmark" : "fas fa-bars";
+    }
 
-    // Bootstrap handles the theme dropdown. Close the mobile menu after a choice.
-    offCanvasCollapse.querySelectorAll('a.nav-link:not(.dropdown-toggle), .dropdown-item')
-        .forEach(item => item.addEventListener('click', () => {
-            offCanvasCollapse.classList.remove('open');
-        }));
+    toggle.onclick = () => setOpen(!menu.classList.contains("open"));
+    nav.onclick = event => {
+        if (event.target.closest("a, .dropdown-item")) setOpen(false);
+    };
+    nav.onkeydown = event => {
+        if (event.key === "Escape" && menu.classList.contains("open") && !menu.querySelector(".dropdown-menu.show")) {
+            setOpen(false);
+            toggle.focus();
+        }
+    };
 }
 
 export function initCM() {
     initColorModes();
-}
-
-export function scrollableNavbar() {
-    const navbar = document.querySelector(".navbar");
-    const navbarCollapse = document.querySelector(".navbar-collapse");
-
-    const updateNavbarBackground = () => {
-        if (window.scrollY > 1) {
-            navbar.classList.add("shadow-sm");
-            navbar.classList.add("bg-brand");
-            navbarCollapse.classList.add("bg-brand");
-            navbarCollapse.classList.remove("navbar-transparent");
-        } else {
-            navbar.classList.remove("shadow-sm");
-            navbar.classList.remove("bg-brand");
-            navbarCollapse.classList.remove("bg-brand");
-            navbarCollapse.classList.add("navbar-transparent");
-        }
-    };
-
-    window.addEventListener("scroll", updateNavbarBackground);
-    window.addEventListener("DOMContentLoaded", updateNavbarBackground);
-
-    updateNavbarBackground();
 }

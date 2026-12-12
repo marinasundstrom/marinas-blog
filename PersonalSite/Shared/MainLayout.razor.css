@@ -9,11 +9,11 @@
 }
 
 main {
-    padding-block: 75px 55px;
+    padding-block: var(--header-height) 55px;
 }
 
 .content {
-    padding-top: 1.1rem;
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 @media print {

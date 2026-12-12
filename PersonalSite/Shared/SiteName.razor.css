@@ -1,0 +1,23 @@
+.site-name {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    color: var(--bs-heading-color, var(--bs-body-color));
+    font: 800 1.25rem/1.3 var(--font-heading);
+    letter-spacing: -.035em;
+    white-space: nowrap;
+}
+
+.site-name:hover {
+    color: var(--site-accent);
+    text-decoration: none;
+}
+
+svg {
+    width: 1.45em;
+    stroke: var(--site-accent);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    fill: none;
+}

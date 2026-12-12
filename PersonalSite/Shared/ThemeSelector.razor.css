@@ -1,16 +1,55 @@
-.theme-icon-active {
-    fill: white;
-    margin-block: .134rem .25rem;
+.theme-selector {
+    position: relative;
 }
 
-.dropdown-menu svg {
+.dropdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    min-height: 2.75rem;
+    padding: 0 .65rem;
+    background: transparent;
+    border: 0;
+    border-radius: .6rem;
+    color: var(--bs-secondary-color);
+}
+
+.dropdown-toggle:is(:hover, .show) {
+    background: var(--site-tint);
+    color: var(--site-accent);
+}
+
+svg {
     fill: currentColor;
 }
 
+.dropdown-menu {
+    --bs-dropdown-border-color: var(--site-rule);
+    --bs-dropdown-link-active-bg: var(--site-tint);
+    --bs-dropdown-link-active-color: var(--site-accent);
+    padding: .35rem;
+    border-radius: .8rem;
+    box-shadow: 0 .5rem 1.75rem rgb(0 0 0 / 10%);
+}
+
+.dropdown-item {
+    min-height: 2.5rem;
+    border-radius: .5rem;
+}
+
 @media (min-width: 992px) {
-    .dropdown-toggle {
-        justify-content: center;
-        min-height: 40px;
-        gap: .3rem;
+    .theme-selector::before {
+        content: "";
+        position: absolute;
+        inset: .7rem auto .7rem -.5rem;
+        border-left: 1px solid var(--site-rule);
+    }
+}
+
+@media (max-width: 991.98px) {
+    .theme-selector {
+        margin-top: 1rem;
+        width: fit-content;
     }
 }

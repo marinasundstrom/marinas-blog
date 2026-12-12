@@ -899,7 +899,8 @@
             "contexts": {
                 "Industrial systems": {},
                 "Established product": {},
-                "Hardware–software integration": {}
+                "Hardware–software integration": {},
+                "SAFe": {}
             },
             "employmentType": "Contract",
             "consultant": true,

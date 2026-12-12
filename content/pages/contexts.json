@@ -71,6 +71,10 @@
         "category": "Engagement type",
         "description": "Working on a specific assignment for an external client."
     },
+    "SAFe": {
+        "category": "Ways of working",
+        "description": "Working within the Scaled Agile Framework (SAFe) to coordinate development across teams."
+    },
     "Scrum trial": {
         "category": "Ways of working",
         "description": "Trying Scrum as a team to organize development work."

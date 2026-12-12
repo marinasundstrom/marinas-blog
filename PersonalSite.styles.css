@@ -632,13 +632,40 @@ nav[b-ge6ftnqfbm] {
     white-space: pre-line;
 }
 
-.skill-graph[b-jidc5tlazw]  .graph-info h3 {
+.skill-graph[b-jidc5tlazw]  .graph-contributions h3 {
     margin: 2rem 0 1.25rem;
     font-size: 1.25rem;
     font-weight: 650;
 }
 
+.skill-graph[b-jidc5tlazw]  .graph-summary {
+    margin-top: .75rem;
+    font-weight: 600;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-contributions ul {
+    padding-left: 1.25rem;
+    max-width: 74ch;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-contributions li + li,
+.skill-graph[b-jidc5tlazw]  .graph-project-summary + .graph-project-summary {
+    margin-top: 1rem;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-project-summary p {
+    margin: .5rem 0 0;
+    max-width: 74ch;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-role-list {
+    display: grid;
+    gap: 1rem;
+    max-width: 74ch;
+}
+
 .skill-graph[b-jidc5tlazw]  .graph-groups {
+    margin-top: 2rem;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.75rem 2rem;
@@ -649,10 +676,31 @@ nav[b-ge6ftnqfbm] {
     grid-column: 1 / -1;
 }
 
-.skill-graph[b-jidc5tlazw]  .graph-connection-group h4 {
+.skill-graph[b-jidc5tlazw]  .graph-group-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .25rem .5rem;
+    margin-bottom: .65rem;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-group-heading h3 {
     font-size: 1rem;
     font-weight: 600;
-    margin: 0 0 .65rem;
+    margin: 0;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-details-toggle {
+    border: 0;
+    background: transparent;
+    color: var(--bs-link-color);
+    font-size: .825rem;
+    padding: .25rem 0;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-details-toggle:hover {
+    text-decoration: underline;
 }
 
 .skill-graph[b-jidc5tlazw]  .graph-subheading {
@@ -692,13 +740,32 @@ nav[b-ge6ftnqfbm] {
     outline-offset: 2px;
 }
 
+.skill-graph[b-jidc5tlazw]  .graph-note {
+    max-width: 100%;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-note p {
+    display: none;
+    margin: .35rem 0 .65rem;
+    max-width: 74ch;
+    font-size: .9rem;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-notes-open .graph-note {
+    flex-basis: 100%;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-notes-open .graph-note p {
+    display: block;
+}
+
 .skill-graph[b-jidc5tlazw]  .graph-evidence-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: .65rem;
 }
 
-.skill-graph[b-jidc5tlazw]  .graph-connection {
+.skill-graph[b-jidc5tlazw]  .graph-evidence-grid .graph-connection {
     min-width: 0;
     padding: 1rem;
     border: 1px solid var(--bs-border-color);
@@ -799,7 +866,7 @@ nav[b-ge6ftnqfbm] {
         display: none;
     }
 
-    .skill-graph[b-jidc5tlazw]  :is(.graph-tag, .graph-return, summary, .btn) {
+    .skill-graph[b-jidc5tlazw]  :is(.graph-tag, .graph-return, .graph-details-toggle, summary, .btn) {
         min-height: 44px;
         align-content: center;
     }
@@ -842,45 +909,55 @@ nav[b-ge6ftnqfbm] {
     user-select: none;
 }
 
-/* Bootstrap-styled node preview, positioned in viewport coordinates. */
+/* Positioned against the viewport so the preview can extend past the graph. */
 .skill-graph[b-jidc5tlazw]  .graph-node-preview {
     position: fixed;
     z-index: 1080;
-    width: 320px;
-    max-width: calc(100vw - 16px);
+    width: var(--bs-popover-max-width);
     max-height: calc(100vh - 16px);
     overflow: hidden;
     pointer-events: none;
 }
 
+.skill-graph[b-jidc5tlazw]  .graph-node-preview .graph-kind {
+    margin-bottom: .35rem;
+    font: 500 .8rem var(--font-body);
+}
+
 .skill-graph[b-jidc5tlazw]  .graph-node-preview .popover-header {
-    font-size: .9rem;
-    overflow-wrap: anywhere;
+    font-size: 1.125rem;
 }
 
-.skill-graph[b-jidc5tlazw]  .graph-node-preview .popover-body {
-    font-size: .78rem;
-    line-height: 1.45;
-    overflow-wrap: anywhere;
-}
-
-.skill-graph[b-jidc5tlazw]  .graph-preview-row {
-    display: grid;
-    grid-template-columns: minmax(65px, 30%) 1fr;
-    gap: .5rem;
-    margin-bottom: .3rem;
-}
-
-.skill-graph[b-jidc5tlazw]  .graph-preview-row strong {
-    font-weight: 500;
+.skill-graph[b-jidc5tlazw]  .graph-preview-level {
+    display: inline-block;
+    padding: .2rem .5rem;
+    border-radius: .35rem;
+    color: var(--skill-tag-text);
+    background: var(--skill-tag-bg);
+    font-size: .8rem;
+    font-weight: 600;
 }
 
 .skill-graph[b-jidc5tlazw]  .graph-preview-description {
     margin: .65rem 0 0;
     display: -webkit-box;
-    -webkit-line-clamp: 5;
+    -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-preview-fact {
+    font-size: .825rem;
+    color: var(--bs-secondary-color);
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-preview-fact:not(:first-child) {
+    margin-top: .6rem;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-preview-fact strong {
+    color: var(--bs-body-color);
+    margin-right: .25rem;
 }
 /* /Pages/Resume/Projects/ResumeProjectView.razor.rz.scp.css */
 .resume-project-item[b-wn7wq9f9m3] {
@@ -929,6 +1006,43 @@ nav[b-ge6ftnqfbm] {
     color: var(--bs-warning-text-emphasis, #b8860b);
     font-size: .8em;
     vertical-align: baseline;
+}
+/* /Pages/Resume/ResumeContainer.razor.rz.scp.css */
+.resume-container[b-znm5ycdx5b]  [data-skill-note][data-skill] {
+    background-color: var(--skill-tag-bg);
+    color: var(--skill-tag-text);
+    border-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--skill-tag-border);
+}
+
+.resume-container[b-znm5ycdx5b]  span[data-skill] {
+    cursor: help;
+}
+
+.resume-container[b-znm5ycdx5b]  [data-skill-note][data-skill]:is(:hover, :focus-visible) {
+    background-color: var(--skill-tag-hover);
+    color: var(--skill-tag-hover-text);
+}
+
+.resume-container[b-znm5ycdx5b]  [data-skill]:focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 2px;
+}
+
+.resume-container[b-znm5ycdx5b]  [data-skill-note]::after {
+    content: "\24D8" / "";
+    margin-left: .35rem;
+    font-size: .75rem;
+    opacity: .8;
+}
+
+.resume-container[b-znm5ycdx5b]  [data-skill-preview]:is(:hover, :focus-visible) {
+    background: var(--skill-hover-bg);
+    color: var(--bs-body-color);
+}
+
+.resume-container[b-znm5ycdx5b]  .skill-preview .popover-body {
+    white-space: pre-line;
 }
 /* /Pages/Resume/ResumePage.razor.rz.scp.css */
 .resume-page[b-duje4fbsg8] {
@@ -1354,41 +1468,6 @@ nav[b-ge6ftnqfbm] {
 .skills-sort select[b-13wos3sre4] {
     width: auto;
 }
-/* /Pages/Resume/Skills/ResumeSkillTag.razor.rz.scp.css */
-.resume-tag.resume-tag-interactive[b-6gqvdgymd7] {
-    background-color: var(--skill-tag-bg);
-    color: var(--skill-tag-text);
-    box-shadow: inset 0 0 0 1px var(--skill-tag-border);
-    cursor: help;
-    transition:
-        background-color .15s ease,
-        color .15s ease;
-}
-
-.resume-tag.resume-tag-interactive:hover[b-6gqvdgymd7],
-.resume-tag.resume-tag-interactive:focus-visible[b-6gqvdgymd7] {
-    background-color: var(--skill-tag-hover);
-    color: var(--skill-tag-hover-text);
-}
-
-.resume-tag-interactive:focus-visible[b-6gqvdgymd7] {
-    outline: 2px solid var(--bs-primary);
-    outline-offset: 2px;
-}
-
-.resume-tag-interactive[b-6gqvdgymd7]::after {
-    content: "\24D8";
-    margin-left: .35rem;
-    font-size: .75rem;
-    opacity: .8;
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-    .resume-tag.resume-tag-interactive[b-6gqvdgymd7] {
-        transition: none;
-    }
-}
 /* /Pages/Resume/Skills/SkillEntry.razor.rz.scp.css */
 .skill-item[b-3cudz3z09g] {
     margin: 0 0 .4rem;
@@ -1536,7 +1615,7 @@ nav[b-ge6ftnqfbm] {
     margin: 0 0 .5rem;
 }
 
-.skill-related .resume-tag[b-3cudz3z09g] {
+.skill-related[b-3cudz3z09g]  .resume-tag {
     background-color: color-mix(in srgb,
         var(--bs-body-color) 9%,
     transparent);

@@ -1,8 +1,7 @@
-@using PersonalSite.Models
 @using PersonalSite.Markdown
 
 @{
-    var experience = Model.experience;
+    var experience = Model;
 
     var startDate = experience.GetStartDate();
     DateTime? endDate = experience.GetEndDate();
@@ -10,7 +9,7 @@
 
 <details class="resume-item">
     <summary class="resume-row">
-        @if (!Model.isSub)
+        @if (!IsGrouped)
         {
             <img class="resume-logo" src="@experience.CompanyLogo" alt="" />
         }
@@ -21,7 +20,7 @@
             </span>
 
             <span class="resume-meta">
-                @if (!Model.isSub)
+                @if (!IsGrouped)
                 {
                     <text>@experience.Company · </text>
                 }
@@ -170,7 +169,10 @@
 
     [Parameter]
     [EditorRequired]
-    public Obj Model { get; set; }
+    public Experience Model { get; set; } = null!;
+
+    [Parameter]
+    public bool IsGrouped { get; set; }
 
     void ToggleShowMore()
     {

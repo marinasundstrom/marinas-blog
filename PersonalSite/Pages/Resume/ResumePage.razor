@@ -2,7 +2,6 @@
 @page "/cv"
 @using System.IO
 @using System.Linq
-@using PersonalSite.Models
 @using System.Text.Json
 @inject HttpClient Http
 @inject IJSRuntime JSRuntime
@@ -219,7 +218,7 @@
         "professional background, technical competencies and education.";
 
     bool loaded = false;
-    Resume? resume;
+    ResumeDocument? resume;
     IDictionary<string, Dictionary<string, SkillInfo>>? skillAreas;
     IDictionary<string, StackInfo>? stacks;
     string? objectiveContent;
@@ -233,7 +232,7 @@
 
             Task.Run(async () => {
                 var json = await Http.GetStringAsync("/pages/resume.json");
-                resume = Resume.FromJson(json);
+                resume = ResumeDocument.FromJson(json);
             }),
 
             Task.Run(async () => {

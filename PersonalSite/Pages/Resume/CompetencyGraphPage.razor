@@ -1,5 +1,4 @@
 @page "/cv/competency-graph"
-@using PersonalSite.Models
 @using System.Text.Json
 @inject HttpClient Http
 
@@ -40,7 +39,7 @@
     private const string CanonicalUrl = $"{SiteMetadata.SiteUrl}/cv/competency-graph";
     private const string Description = "Explore Marina Sundström's technical competencies, professional experience and projects through an interactive knowledge graph.";
 
-    private Resume? resume;
+    private ResumeDocument? resume;
     private IDictionary<string, Dictionary<string, SkillInfo>>? skillAreas;
     private string? error;
 
@@ -55,7 +54,7 @@
             var skillsTask = Http.GetStringAsync("/pages/skills.json");
             await Task.WhenAll(resumeTask, skillsTask);
 
-            resume = Resume.FromJson(await resumeTask);
+            resume = ResumeDocument.FromJson(await resumeTask);
             skillAreas = JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, SkillInfo>>>(await skillsTask)
                 ?? throw new JsonException("Missing skill catalogue.");
         }

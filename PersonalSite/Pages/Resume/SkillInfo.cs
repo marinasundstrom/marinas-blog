@@ -1,4 +1,4 @@
-namespace PersonalSite.Models;
+namespace PersonalSite.Pages.Resume;
 
 using System.Text.Json.Serialization;
 

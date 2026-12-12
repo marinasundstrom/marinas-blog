@@ -1,9 +1,9 @@
-namespace PersonalSite.Models;
+namespace PersonalSite.Pages.Resume;
 
 public static class CompetencyGraphBuilder
 {
     public static CompetencyGraph Build(
-        Resume resume,
+        ResumeDocument resume,
         IDictionary<string, Dictionary<string, SkillInfo>> skillAreas)
     {
         var nodes = new Dictionary<string, GraphNode>(

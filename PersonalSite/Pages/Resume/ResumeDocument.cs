@@ -5,9 +5,9 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace PersonalSite.Models
+namespace PersonalSite.Pages.Resume
 {
-    public partial class Resume
+    public partial class ResumeDocument
     {
         [JsonPropertyName("experience")]
         public Experience[] Experience { get; set; } = null!;
@@ -209,14 +209,14 @@ namespace PersonalSite.Models
         public string? Link { get; set; }  = null!;
     }
 
-    public partial class Resume
+    public partial class ResumeDocument
     {
-        public static Resume FromJson(string json) => JsonSerializer.Deserialize<Resume>(json)!;
+        public static ResumeDocument FromJson(string json) => JsonSerializer.Deserialize<ResumeDocument>(json)!;
     }
 
     public static class Serialize
     {
-        public static string ToJson(this Resume self) => JsonSerializer.Serialize(self);
+        public static string ToJson(this ResumeDocument self) => JsonSerializer.Serialize(self);
     }
 
     public static class GroupingExtensions 

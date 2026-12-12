@@ -1,5 +1,4 @@
 @using System.Linq
-@using PersonalSite.Models
 
 <section class="my-4 skills-section">
     <div class="card">
@@ -269,7 +268,7 @@
 
 @code {
     [Parameter, EditorRequired]
-    public Resume? Model { get; set; }
+    public ResumeDocument? Model { get; set; }
 
     [Parameter, EditorRequired]
     public IDictionary<string, Dictionary<string, SkillInfo>>? SkillAreas { get; set; }

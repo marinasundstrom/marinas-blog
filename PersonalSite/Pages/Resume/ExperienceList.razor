@@ -1,12 +1,10 @@
-@using PersonalSite.Models
-
 @foreach (var group in Groups)
 {
     var experiences = group.OrderByDescending(x => x.StartDate).ToArray();
     var latest = experiences.First();
     if (experiences.Length == 1)
     {
-        <ExperienceView Model="@(new Obj(latest, false))" />
+        <ExperienceView Model="@latest" />
     }
     else
     {
@@ -24,7 +22,7 @@
             <div class="resume-group-roles">
                 @foreach (var experience in experiences)
                 {
-                    <ExperienceView Model="@(new Obj(experience, true))" />
+                    <ExperienceView Model="@experience" IsGrouped="true" />
                 }
             </div>
         </section>

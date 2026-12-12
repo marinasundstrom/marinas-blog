@@ -1,13 +1,6 @@
-using System;
-using System.Collections.Generic;
-
 using System.Globalization;
 
-using Humanizer;
-
-using PersonalSite.Models;
-
-namespace PersonalSite
+namespace PersonalSite.Pages.Resume
 {
     public static class DateFormatExtensions
     {

@@ -1,5 +1,4 @@
 @using PersonalSite.Disqus
-@inject NavigationManager NavigationManager
 
 <header>
     <div>
@@ -89,10 +88,10 @@
                 }
             </span>
 
-            @if (ShowCommentCount)
+            @if (CommentUrl is not null)
             {
                 <div>
-                    <CommentCount Url="@NavigationManager.Uri" />
+                    <CommentCount Url="@CommentUrl" />
                 </div>
             }
         </div>
@@ -118,5 +117,5 @@
 
     [Parameter] public bool ShowEstimatedTime { get; set; }
 
-    [Parameter] public bool ShowCommentCount { get; set; }
+    [Parameter] public string? CommentUrl { get; set; }
 }

@@ -47,7 +47,7 @@ else if (post is not null)
 
         <div class="intro">
             <PostHeader Title="@post.Title" Subtitle="@post.Subtitle" Author="@post.Author" Published="@post.Published"
-                        Tags="@post.Tags" EstimatedTime="@post.EstimatedTime" ShowEstimatedTime="isArticle" ShowCommentCount="isArticle" />
+                        Tags="@post.Tags" EstimatedTime="@post.EstimatedTime" ShowEstimatedTime="isArticle" CommentUrl="@CommentUrl" />
 
             @if (post.Image is not null)
             {
@@ -79,7 +79,7 @@ else if (post is not null)
             @if (isArticle)
             {
                 <div class="post-comments">
-                    <DisqusThread />
+                    <DisqusThread @key="CommentUrl" Url="@(CommentUrl!)" />
                 </div>
             }
         </div>
@@ -96,6 +96,8 @@ else if (post is not null)
     private CancellationTokenSource? request;
     private string? loadedPath;
     private bool scrollPending;
+
+    private string? CommentUrl => isArticle ? new Uri(NavigationManager.Uri).GetLeftPart(UriPartial.Path) : null;
 
     private string CanonicalUrl => isArticle
         ? SiteMetadata.ArticleUrl(Slug)

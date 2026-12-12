@@ -1,13 +1,17 @@
-@inject DisqusService DisqusService
+@inject IJSRuntime JS
 
-<div id="disqus_thread"></div>
+<article-comments data-url="@Url"></article-comments>
 
 @code {
-    protected async override Task OnAfterRenderAsync(bool firstRender)
+    [Parameter, EditorRequired] public string Url { get; set; } = null!;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if(firstRender) 
+        if (firstRender)
         {
-            await DisqusService.InitThreadAsync();
+            // Importing the module registers the custom element once per browser tab.
+            await using var module = await JS.InvokeAsync<IJSObjectReference>("import",
+                "./Disqus/DisqusThread.razor.js");
         }
     }
 }

@@ -4,7 +4,6 @@ using PersonalSite;
 using PersonalSite.Pages.Articles;
 using PersonalSite.Pages.Resume;
 using PersonalSite.Markdown;
-using PersonalSite.Disqus;
 using Blazor.Analytics;
 using System.Globalization;
 using Blazored.LocalStorage;
@@ -32,12 +31,6 @@ static void ConfigureServices(IServiceCollection services, string baseAddress)
     services.AddMarkdownServices();
     services.AddScoped<Highlight>();
     services.AddScoped<Mermaid>();
-
-    services.AddScoped<DisqusService>();
-
-    services.AddSingleton<DisqusConfig>(sp => new DisqusConfig() {
-                    Site = "sundstrom-dev"
-                });
 
     services.AddGoogleAnalytics("G-8WNKYRD04R");
 

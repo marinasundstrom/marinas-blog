@@ -1,6 +1,7 @@
-<h4 class="badge comment-badge m-0"><DisqusCount Url="@Url" /></h4>
+<h4 class="badge comment-badge m-0">
+    <span class="disqus-comment-count" data-disqus-url="@Url" @key="Url">#</span>
+</h4>
 
 @code {
-    [Parameter]
-    public string Url { get; set; }
+    [Parameter, EditorRequired] public string Url { get; set; } = null!;
 }

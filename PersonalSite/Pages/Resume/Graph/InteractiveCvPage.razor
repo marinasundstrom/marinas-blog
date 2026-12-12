@@ -1,8 +1,9 @@
+@page "/cv/interactive"
 @page "/cv/competency-graph"
 @using System.Text.Json
 @inject ResumeService Resumes
 
-<PageMetadata Title="Competency Graph" Description="@Description" Canonical="@CanonicalUrl" />
+<PageMetadata Title="Interactive CV" Description="@Description" Canonical="@CanonicalPath" />
 
 <div class="container">
     <article class="sections resume-page">
@@ -12,11 +13,10 @@
             </a>
         </nav>
 
-        <h1>Competency Graph</h1>
+        <h1>Interactive CV</h1>
         <p class="text-muted mb-4">
-            Explore the relationships between my technical skills,
-            professional experience, standalone projects and industry experience.
-            Select a node to see its connections and how competencies have been demonstrated.
+            Explore how my skills connect to the roles, projects and industries I’ve worked in.
+            Search or select a node to see examples.
         </p>
 
         @if (error is not null)
@@ -26,7 +26,7 @@
         }
         else if (data is null)
         {
-            <p role="status" class="text-muted mb-0">Loading competency graph...</p>
+            <p role="status" class="text-muted mb-0">Loading interactive CV...</p>
         }
         else
         {
@@ -36,7 +36,7 @@
 </div>
 
 @code {
-    private const string CanonicalUrl = $"{SiteMetadata.SiteUrl}/cv/competency-graph";
+    public const string CanonicalPath = "/cv/interactive";
     private const string Description = "Explore Marina Sundström's technical competencies, professional experience and projects through an interactive knowledge graph.";
 
     private ResumeData? data;
@@ -53,7 +53,7 @@
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
         {
-            error = "Unable to load the competency graph. Please try again.";
+            error = "Unable to load the interactive CV. Please try again.";
         }
     }
 }

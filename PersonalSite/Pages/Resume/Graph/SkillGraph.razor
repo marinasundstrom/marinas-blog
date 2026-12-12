@@ -54,7 +54,7 @@
             Resume, SkillAreas);
 
         graph = await module.InvokeAsync<IJSObjectReference>(
-            "createGraph", container, data);
+            "createGraph", container, data, InteractiveCvPage.CanonicalPath);
     }
 
     public async ValueTask DisposeAsync()

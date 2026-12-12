@@ -1,3 +1,4 @@
+@using PersonalSite.Pages.Resume.Graph
 @using System.Linq
 
 <section class="my-4 skills-section">
@@ -8,8 +9,8 @@
                     <h2 id="skills">Skills</h2>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
-                    <a class="btn btn-sm btn-outline-secondary" href="/cv/competency-graph">
-                        <i class="oi oi-layers" aria-hidden="true"></i><span> Explore skills</span>
+                    <a class="btn btn-sm btn-outline-secondary" href="@InteractiveCvPage.CanonicalPath">
+                        <i class="oi oi-layers" aria-hidden="true"></i><span> Interactive CV</span>
                     </a>
                     <a class="btn btn-sm btn-outline-secondary" href="/pages/skills.json" target="_blank"><i class="oi oi-data-transfer-download"></i><span> JSON</span></a>
                 </div>

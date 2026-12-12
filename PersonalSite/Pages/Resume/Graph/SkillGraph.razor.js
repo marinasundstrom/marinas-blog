@@ -43,7 +43,7 @@ function appendProjectLinks(parent, node) {
 }
 
 
-export function createGraph(container, data) {
+export function createGraph(container, data, canonicalPath) {
     const allNodes = data.nodes.map(n => ({ ...n }));
     const allEdges = data.edges.map(e => ({ ...e }));
     const relationLabels = { ...structural };
@@ -101,8 +101,9 @@ export function createGraph(container, data) {
         if (selectedId) enabledTypes.add(allNodes.find(n => n.id === selectedId).type);
         return p.get("q") ?? "";
     }
-    function stateUrl() {
+    function stateUrl(path = location.pathname) {
         const url = new URL(location.href);
+        url.pathname = path;
         const p = url.searchParams;
         for (const key of ["node", "mode", "key", "types", "relations", "q"]) p.delete(key);
         if (selectedId) p.set("node", selectedId);
@@ -220,7 +221,7 @@ export function createGraph(container, data) {
         .attr("tabindex", -1)
         .attr("viewBox", [0, 0, width, height])
         .attr("class", "graph-svg")
-        .attr("aria-label", "Interactive competency graph");
+        .attr("aria-label", "Interactive CV graph");
 
     svg.append("defs").append("marker")
         .attr("id", markerId).attr("viewBox", "0 -4 8 8")
@@ -260,7 +261,7 @@ export function createGraph(container, data) {
     const share = toolbar.append("button").attr("type", "button")
         .attr("class", "btn btn-sm btn-outline-secondary").text("Share view")
         .on("click", async () => {
-            const url = stateUrl();
+            const url = stateUrl(canonicalPath);
             try {
                 await navigator.clipboard.writeText(url);
                 shareStatus.text("Link copied.");

@@ -26,3 +26,9 @@ Post saves update the published Markdown and any affected index pages when the
 indexed fields change. Unchanged files retain their timestamps.
 
 Run `python3 Processor/tests/watch.py` to exercise watch mode in a disposable content tree.
+
+## CV skill notes
+
+Run `dotnet run --project Processor -- --skill-coverage` for a read-only report on
+`content/pages/resume.json`. It counts each use of a skill separately and lists missing
+notes for roles, projects within roles and standalone projects. Key skills appear first.

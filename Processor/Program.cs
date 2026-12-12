@@ -2,6 +2,12 @@ using System.Threading.Channels;
 
 var root = Directory.Exists("content") ? Directory.GetCurrentDirectory() : Path.GetFullPath("..");
 var content = Path.Combine(root, "content");
+if (args.Contains("--skill-coverage"))
+{
+    SkillCoverage.Print(Path.Combine(content, "pages", "resume.json"));
+    return;
+}
+
 var processor = new ContentProcessor(content, Path.Combine(root, "PersonalSite", "wwwroot"));
 
 if (!args.Contains("--watch"))

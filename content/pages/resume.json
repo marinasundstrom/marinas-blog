@@ -31,7 +31,7 @@
             "current": false,
             "startDate": "2025-01-20",
             "endDate": "2025-05-05",
-            "description": "Joined a small team building Solid Försäkring's customer self-service product. Established the initial Blazor application structure, implemented the supplied UI design using Bootstrap and component CSS isolation, and helped other developers adopt Blazor. Worked across frontend, ASP.NET Core APIs and service integrations, including implementing secure BankID authentication.",
+            "description": "I worked on a small external team at Itm8 building a customer self-service portal for Solid Försäkring. Established the initial Blazor application structure, implemented the supplied UI design using Bootstrap and component CSS isolation, and helped other developers adopt Blazor. Worked across frontend, ASP.NET Core APIs and service integrations, including implementing secure BankID authentication.",
             "skills": {
                 ".NET": {},
                 "C#": {
@@ -151,7 +151,7 @@
             "current": false,
             "startDate": "2025-01-01",
             "endDate": "2025-05-05",
-            "description": "Worked as a software consultant with itm8 in Malmö, with my main assignment at Solid Försäkring.",
+            "description": "Worked as a software consultant at Itm8 in Malmö. My main assignment was building a self-service portal for Solid Försäkring.",
             "skills": {
                 "Software development": {},
                 ".NET": {

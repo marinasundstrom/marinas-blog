@@ -1639,6 +1639,7 @@
                         "Node.js": {
                             "keySkill": true
                         },
+                        "MySQL": {},
                         "JavaScript": {},
                         "Knockout.js": {
                             "keySkill": true,

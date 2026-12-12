@@ -10,7 +10,6 @@
   <ItemGroup>
     <PackageReference Include="Markdig" Version="0.18.3" />
     <PackageReference Include="YamlDotNet" Version="8.1.0" />
-    <PackageReference Include="ReadTimeEstimator" Version="1.0.0" />
   </ItemGroup>
 
   <ItemGroup>

@@ -4,7 +4,7 @@
 @using PersonalSite.Disqus
 @using PersonalSite.Markdown
 @inject NavigationManager NavigationManager
-@inject HttpClient Http
+@inject ArticleService Articles
 @inject IJSRuntime JSRuntime
 
 <PageMetadata Title="@(notFound ? "Not found" : post?.Title)"
@@ -14,7 +14,7 @@
               Author="@post?.Author"
               Image="@(post?.SocialImage ?? post?.Image)"
               ImageAlt="@(post?.SocialImage is not null ? post.SocialImageAlt : post?.ImageAlt)"
-              Type="@(isBlog && post is not null ? "article" : "website")"
+              Type="@(isArticle && post is not null ? "article" : "website")"
               Published="@post?.Published"
               Tags="@post?.Tags"
               NoIndex="@(notFound || loadingError)" />
@@ -23,219 +23,138 @@
 {
     <NotFound />
 }
-else
+else if (loadingError)
 {
-    @if (loadingError && exception is not null)
-    {
-        <h1>@exception.GetType().Name</h1>
+    <p role="alert">Unable to load this page. Please try again.</p>
+}
+else if (post is not null)
+{
+    <div class="main order-1 pb-5 container" itemscope itemtype="@(isArticle
+             ? "https://schema.org/BlogPosting"
+             : "https://schema.org/WebPage")" itemid="@CanonicalUrl">
 
-        <p>@exception.Message</p>
+        <link itemprop="url" href="@CanonicalUrl" />
 
-        <code>
-                                                                                                                                                                     @exception.StackTrace
-                                                                                                                                                                </code>
-    }
+        @if (isArticle)
+        {
+            <link itemprop="mainEntityOfPage" href="@CanonicalUrl" />
+        }
 
-    @if (post is not null)
-    {
-        <div class="main order-1 pb-5 container" itemscope itemtype="@(isBlog
-                 ? "https://schema.org/BlogPosting"
-                 : "https://schema.org/WebPage")" itemid="@CanonicalUrl">
+        @if (post.Summary is not null)
+        {
+            <meta itemprop="description" content="@post.Summary" />
+        }
 
-            <link itemprop="url" href="@CanonicalUrl" />
+        <div class="intro">
+            <PostHeader Title="@post.Title" Subtitle="@post.Subtitle" Author="@post.Author" Published="@post.Published"
+                        Tags="@post.Tags" EstimatedTime="@post.EstimatedTime" ShowEstimatedTime="isArticle" ShowCommentCount="isArticle" />
 
-            @if (isBlog)
+            @if (post.Image is not null)
             {
-                <link itemprop="mainEntityOfPage" href="@CanonicalUrl" />
-            }
+                <img src="@post.Image" alt="@post.ImageAlt" itemprop="image" class="cover my-2 mt-3" />
 
-            @if (post.Summary is not null)
-            {
-                <meta itemprop="description" content="@post.Summary" />
-            }
-
-            <div class="intro">
-                <PostHeader Title="@post.Title" Subtitle="@post.Subtitle" Author="@post.Author" Published="@post.Published"
-                            Tags="@post.Tags" EstimatedTime="@EstimatedTime" ShowEstimatedTime="isBlog" ShowCommentCount="isBlog" />
-
-                @if (post.Image is not null)
+                @if (post.ImageAlt is not null)
                 {
-                    <img src="@post.Image" alt="@post.ImageAlt" itemprop="image" class="cover my-2 mt-3" />
+                    <small class="text-muted">
+                        @post.ImageAlt
 
-                    @if (post.ImageAlt is not null)
-                    {
-                        <small class="text-muted">
-                            @post.ImageAlt
-
-                            @if (post.ImageCredit is not null)
-                            {
-                                <span> • By @post.ImageCredit</span>
-                            }
-                        </small>
-                    }
+                        @if (post.ImageCredit is not null)
+                        {
+                            <span> • By @post.ImageCredit</span>
+                        }
+                    </small>
                 }
-            </div>
-
-            <div class="toc mt-4 mb-4 my-md-0 ps-xl-3 mb-lg-5 text-muted">
-                <TableOfContents @key="CanonicalUrl" />
-            </div>
-
-            <div class="page-content">
-                <div class="prose" itemprop="@(isBlog ? "articleBody" : "text")">
-                    <MarkdownView Content="@post.Content" />
-                </div>
-
-                @if (isBlog)
-                {
-                    <div class="post-comments">
-                        <DisqusThread />
-                    </div>
-                }
-            </div>
+            }
         </div>
-    }
+
+        <div class="toc mt-4 mb-4 my-md-0 ps-xl-3 mb-lg-5 text-muted">
+            <TableOfContents @key="CanonicalUrl" />
+        </div>
+
+        <div class="page-content">
+            <div class="prose" itemprop="@(isArticle ? "articleBody" : "text")">
+                <MarkdownView Content="@post.Content" />
+            </div>
+
+            @if (isArticle)
+            {
+                <div class="post-comments">
+                    <DisqusThread />
+                </div>
+            }
+        </div>
+    </div>
 }
 
 @code {
-    Post? post;
+    [Parameter] public string Slug { get; set; } = null!;
+
+    private Post? post;
     private bool loadingError;
-    private Exception? exception;
     private bool notFound;
-    private bool isBlog;
+    private bool isArticle;
+    private CancellationTokenSource? request;
+    private string? loadedPath;
+    private bool scrollPending;
 
-    [Parameter]
-    public string Slug { get; set; }
+    private string CanonicalUrl => isArticle
+        ? SiteMetadata.ArticleUrl(Slug)
+        : SiteMetadata.AbsoluteUrl($"/{Slug}");
 
-    [Parameter]
-    public TimeSpan EstimatedTime { get; set; }
-
-    private string CanonicalUrl => isBlog
-    ? SiteMetadata.ArticleUrl(Slug)
-    : SiteMetadata.AbsoluteUrl($"/{Slug}");
-
-    protected override async Task OnInitializedAsync()
+    protected override async Task OnParametersSetAsync()
     {
-        var uri = new Uri(NavigationManager.Uri);
-        if (uri.PathAndQuery.Contains("/blog"))
+        var path = new Uri(NavigationManager.Uri).AbsolutePath;
+        if (path == loadedPath)
+            return;
+
+        loadedPath = path;
+        request?.Cancel();
+        using var current = new CancellationTokenSource();
+        request = current;
+        isArticle = path.StartsWith(ArticleRoutes.Index + "/", StringComparison.OrdinalIgnoreCase);
+        post = null;
+        notFound = loadingError = false;
+
+        try
         {
-            var newUri = NavigationManager.Uri.Replace("/blog", "/articles");
-            NavigationManager.NavigateTo(newUri, replace: true);
+            var result = await Articles.GetPostAsync(Slug, isArticle, current.Token);
+            if (!current.IsCancellationRequested)
+            {
+                post = result;
+                scrollPending = true;
+            }
         }
-
-        NavigationManager.LocationChanged += OnLocationChanged;
-
-        await LoadData();
+        catch (OperationCanceledException) when (current.IsCancellationRequested) { }
+        catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)
+        {
+            if (!current.IsCancellationRequested)
+                notFound = true;
+        }
+        catch (Exception ex)
+        {
+            if (!current.IsCancellationRequested)
+            {
+                Console.Error.WriteLine(ex);
+                loadingError = true;
+            }
+        }
+        finally
+        {
+            if (request == current)
+                request = null;
+        }
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        await ScrollToFragment();
-    }
-
-    private async void OnLocationChanged(object sender, LocationChangedEventArgs e)
-    {
-        await LoadData();
-
-        await ScrollToFragment();
-    }
-
-    private async Task LoadData()
-    {
-        notFound = false;
-        loadingError = false;
-        post = null;
-
-        try
-        {
-            string url = null!;
-
-            isBlog = NavigationManager.Uri.ToLower().Contains("articles") || NavigationManager.Uri.ToLower().Contains("blog");
-
-            if (isBlog)
-            {
-                url = $"/posts/{Slug}.md";
-            }
-            else
-            {
-                url = $"/pages/{Slug}.md";
-            }
-
-            var response = await Http.GetAsync(url);
-
-            response.EnsureSuccessStatusCode();
-
-            var str = await response.Content.ReadAsStringAsync();
-
-            var frontmatter = MarkdownExtensions.GetFrontMatter<BlogFrontMatter>(str);
-
-            post = new Post()
-            {
-                Title = frontmatter.Title,
-                SocialTitle = frontmatter.SocialTitle,
-                Subtitle = frontmatter.Subtitle,
-                Summary = frontmatter.Summary,
-                Slug = Slug,
-                Author = frontmatter.Author,
-                Published = frontmatter.Published,
-                SocialImage = frontmatter.SocialImage,
-                SocialImageAlt = frontmatter.SocialImageAlt,
-                Image = frontmatter.Image,
-                ImageAlt = frontmatter.ImageAlt,
-                ImageCredit = frontmatter.ImageCreditName,
-                Tags = frontmatter.Tags,
-                Content = str
-            };
-
-            var estimator = new ReadTimeEstimator.Implementations.Estimators.MarkdownEstimator();
-            EstimatedTime = TimeSpan.FromMinutes(estimator.ReadTimeInMinutes(post.Content));
-        }
-        catch (HttpRequestException exc)
-        {
-            if (exc.StatusCode == System.Net.HttpStatusCode.NotFound)
-            {
-                notFound = true;
-            }
-            else
-            {
-                loadingError = true;
-                exception = exc;
-                return;
-            }
-        }
-        catch (Exception exc)
-        {
-            exception = exc;
-            loadingError = true;
+        if (post is null || !scrollPending)
             return;
-        }
 
-        StateHasChanged();
+        scrollPending = false;
+        var fragment = new Uri(NavigationManager.Uri).Fragment.TrimStart('#').Split(":~:", 2)[0];
+        if (fragment.Length > 0)
+            await JSRuntime.InvokeVoidAsync("blazorHelpers.scrollToFragment", Uri.UnescapeDataString(fragment));
     }
 
-    public void Dispose()
-    {
-        NavigationManager.LocationChanged -= OnLocationChanged;
-    }
-
-    private async Task ScrollToFragment()
-    {
-        var uri = new Uri(NavigationManager.Uri, UriKind.Absolute);
-        var fragment = uri.Fragment;
-        if (fragment.StartsWith('#'))
-        {
-            // Handle text fragment (https://example.org/#test:~:text=foo)
-            // https://github.com/WICG/scroll-to-text-fragment/
-            var elementId = fragment.Substring(1);
-            var index = elementId.IndexOf(":~:", StringComparison.Ordinal);
-            if (index > 0)
-            {
-                elementId = elementId.Substring(0, index);
-            }
-
-            if (!string.IsNullOrEmpty(elementId))
-            {
-                await JSRuntime.InvokeVoidAsync("blazorHelpers.scrollToFragment", elementId);
-            }
-        }
-    }
+    public void Dispose() => request?.Cancel();
 }

@@ -106,11 +106,11 @@
 
     [Parameter] public string? Subtitle { get; set; } = null!;
 
-    [Parameter][EditorRequired] public string Author { get; set; } = null!;
+    [Parameter] public string? Author { get; set; }
 
     [Parameter][EditorRequired] public DateTime? Published { get; set; }
 
-    [Parameter] public string[] Tags { get; set; } = null!;
+    [Parameter] public string[]? Tags { get; set; }
 
     [Parameter] public bool Smaller { get; set; }
 

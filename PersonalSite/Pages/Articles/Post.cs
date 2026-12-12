@@ -1,34 +1,34 @@
 namespace PersonalSite.Pages.Articles;
 
-public class Post 
+public sealed class Post
 {
-    public string Title { get; set; }
+    public required string Title { get; init; }
 
-    public string? Subtitle { get; set; }
+    public string? Subtitle { get; init; }
 
-    public string? Summary { get; set; }
+    public string? Summary { get; init; }
 
-    public string Slug { get; set; }
+    public required string Slug { get; init; }
 
-    public string[] Tags { get; set; }
+    public string[]? Tags { get; init; }
 
-    public string Author { get; set; }
+    public string? Author { get; init; }
 
-    public DateTime? Published { get; set; }
+    public DateTime? Published { get; init; }
 
-    public DateTime? LastModified { get; set; }
+    public TimeSpan? EstimatedTime { get; init; }
 
-    public string? Image { get; set; }
+    public string? Image { get; init; }
 
-    public string? SocialTitle { get; set; }
+    public string? SocialTitle { get; init; }
 
-    public string? SocialImage { get; set; }
+    public string? SocialImage { get; init; }
 
-    public string? SocialImageAlt { get; set; }
+    public string? SocialImageAlt { get; init; }
 
-    public string? ImageAlt { get; set; }
+    public string? ImageAlt { get; init; }
 
-    public string? ImageCredit { get; set; }
+    public string? ImageCredit { get; init; }
 
-    public string Content { get; set; }
+    public required string Content { get; init; }
 }

@@ -2,7 +2,6 @@
 using System.Threading.Channels;
 
 using PersonalSite.Content.Articles;
-using ReadTimeEstimator.Implementations.Estimators;
 
 string contentDir = Path.GetFullPath("../content");
 string wwwrootDir = Path.GetFullPath("../PersonalSite/wwwroot");
@@ -17,8 +16,6 @@ string tagsDir = Path.Combine(wwwrootDir, "tags");
 
 const int pageSize = 5;
 const int debounceMilliseconds = 300;
-
-var markdownEstimator = new MarkdownEstimator();
 
 if (args.Contains("--watch"))
 {
@@ -79,8 +76,7 @@ async Task ProcessContentAsync()
         var content = MarkdownExtensions.ToHtml(text);
         var excerpt = content.TruncateHtml(500);
 
-        var estimatedTime = TimeSpan.FromMinutes(
-            markdownEstimator.ReadTimeInMinutes(text));
+        var estimatedTime = ReadingTime.Estimate(text);
 
         var post = new PostInfo(
             frontMatter.Title,

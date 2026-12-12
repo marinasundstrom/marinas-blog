@@ -1,16 +1,11 @@
 .resume-group {
     padding-bottom: .5rem;
-    border-bottom: 1px solid var(--bs-border-color);
 }
 
 .resume-group-roles {
     margin-left: .9rem;
     padding-left: .65rem;
     border-left: 1px solid var(--bs-border-color);
-}
-
-.resume-group-roles ::deep .resume-item:last-child {
-    border-bottom: 0;
 }
 
 @media (max-width: 767.98px) {

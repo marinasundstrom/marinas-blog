@@ -1,5 +1,6 @@
 @page "/resume"
 @page "/cv"
+@using PersonalSite.Pages.Resume.Graph
 @using System.Linq
 @using System.Text.Json
 @inject ResumeService Resumes
@@ -10,7 +11,12 @@
 <div class="container">
     <article class="sections resume-page">
 
-        <h1>CV</h1>
+        <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+            <h1 class="mb-0">CV</h1>
+            <a class="btn btn-sm btn-outline-secondary" href="@InteractiveCvPage.CanonicalPath">
+                <i class="oi oi-layers" aria-hidden="true"></i> Interactive
+            </a>
+        </div>
 
         @if (loadFailed)
         {

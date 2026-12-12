@@ -254,6 +254,17 @@
     outline-offset: 2px;
 }
 
+.skill-graph ::deep .graph-inline-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1rem 1.5rem;
+}
+
+.skill-graph ::deep .graph-inline-item .graph-meta {
+    margin-top: 0;
+    font-size: .8rem;
+}
+
 .skill-graph ::deep .graph-evidence-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));

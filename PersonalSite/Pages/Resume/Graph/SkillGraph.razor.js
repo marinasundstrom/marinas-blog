@@ -744,28 +744,24 @@ export function createGraph(container, data, canonicalPath) {
             const title = heading === "Demonstrated skill" ? "Demonstrated skills"
                 : heading === "Contains project" ? "Projects" : heading;
             section.append("h4").text(title);
-            function disclosure() {
-                return section.append("details").attr("class", "graph-application-details")
-                    .attr("data-group", heading)
-                    .property("open", restoring && history.state?.graphView?.groups?.includes(heading) === true);
-            }
             function tag(parent, edge) {
                 const other = otherNode(edge);
                 return parent.append("button").attr("type", "button").attr("class", "graph-tag")
                     .attr("data-node-type", other.type)
-                    .attr("title", [...metadata(other), edge.description].filter(Boolean).join(" — ") || null)
                     .text(experienceLabel(other))
                     .on("click", () => { selectNode(other.id); });
             }
-            function cards(parent, entries) {
-                const grid = parent.append("div").attr("class", "graph-evidence-grid");
+            function renderConnections(parent, entries, asCards = false) {
+                const grid = parent.append("div").attr("class", asCards ? "graph-evidence-grid" : "graph-inline-list");
                 for (const edge of entries) {
                     const other = otherNode(edge);
-                    const item = grid.append("div").attr("class", "graph-connection");
+                    const item = grid.append("div").attr("class", asCards ? "graph-connection" : "graph-inline-item");
                     const row = item.append("div").attr("class", "graph-connection-header");
                     tag(row, edge);
-                    if (edge.keySkill && heading !== "Demonstrated skill") row.append("small").text("Key skill");
-                    appendMetadata(item, other);
+                    if (asCards && edge.keySkill) row.append("small").text("Key skill");
+                    // Experience links already include the company name.
+                    const context = other.type === "experience" ? { ...other, company: null } : other;
+                    appendMetadata(asCards ? item : row, context);
                     if (edge.description) item.append("div").attr("class", "graph-connection-description").text(edge.description);
                     appendProjectLinks(item, other);
                 }
@@ -774,11 +770,13 @@ export function createGraph(container, data, canonicalPath) {
                 section.classed("graph-wide", true);
                 const recent = [...group].sort((a, b) =>
                     (otherNode(b).period ?? "").localeCompare(otherNode(a).period ?? ""));
-                cards(section, recent.slice(0, 6));
+                renderConnections(section, recent.slice(0, 6), true);
                 if (recent.length > 6) {
-                    const more = disclosure();
+                    const more = section.append("details").attr("class", "graph-application-details")
+                        .attr("data-group", heading)
+                        .property("open", restoring && history.state?.graphView?.groups?.includes(heading) === true);
                     more.append("summary").text(`More examples (${recent.length - 6})`);
-                    cards(more, recent.slice(6));
+                    renderConnections(more, recent.slice(6), true);
                 }
                 continue;
             }
@@ -789,15 +787,12 @@ export function createGraph(container, data, canonicalPath) {
             for (const [label, entries] of buckets) {
                 if (!entries.length) continue;
                 if (label) section.append("div").attr("class", "graph-subheading").text(label);
-                const tags = section.append("div").attr("class", "graph-tags");
-                for (const edge of entries) tag(tags, edge);
-            }
-            const detailed = group.filter(e => e.description || metadata(otherNode(e)).length);
-            if (detailed.length) {
-                const details = disclosure();
-                const caption = heading === "Demonstrated skill" ? "Skill details" : "View details";
-                details.append("summary").text(`${caption} (${detailed.length})`);
-                cards(details, detailed);
+                if (entries.some(e => e.description || metadata(otherNode(e)).length)) {
+                    renderConnections(section, entries);
+                } else {
+                    const tags = section.append("div").attr("class", "graph-tags");
+                    for (const edge of entries) tag(tags, edge);
+                }
             }
         }
         backToGraph(info);

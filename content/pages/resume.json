@@ -1597,6 +1597,24 @@
                             "description": "Used T-SQL for the item-register application."
                         }
                     }
+                },
+                {
+                    "title": "BLIS Messenger",
+                    "contexts": {
+                        "Communication systems": {},
+                        "Product development": {}
+                    },
+                    "businessArea": "Radiocommunications",
+                    "description": "Continued developing the Windows application for emergency messaging and automation with other developers."
+                },
+                {
+                    "title": "BLIS Programmer",
+                    "contexts": {
+                        "Device management": {},
+                        "Product development": {}
+                    },
+                    "businessArea": "Radiocommunications",
+                    "description": "Worked with other developers on the Windows application that generated configuration instructions for the BLIS BOSS controller."
                 }
             ],
             "achievements": [

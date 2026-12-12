@@ -128,7 +128,7 @@
         "description": "Software that lets customers manage their own information or services directly."
     },
     "Continuous delivery": {
-        "category": "Ways of working",
+        "category": "Development practices",
         "description": "Keeping software changes ready for release through automated builds, testing and deployment processes."
     },
     "Business process automation": {
@@ -150,5 +150,17 @@
     "University–industry collaboration": {
         "category": "Ways of working",
         "description": "Developing software through a collaboration between a university and an industry partner."
+    },
+    "AI-assisted development": {
+        "category": "Development practices",
+        "description": "Using AI for individual tasks such as technical research, debugging or exploring solutions."
+    },
+    "AI-integrated development": {
+        "category": "Development practices",
+        "description": "Using AI throughout a recurring development workflow, from implementation to review or verification."
+    },
+    "Agentic development": {
+        "category": "Development practices",
+        "description": "Delegating development tasks to coding agents and reviewing their work."
     }
 }

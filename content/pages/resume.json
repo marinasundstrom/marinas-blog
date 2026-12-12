@@ -1918,7 +1918,9 @@
             "id": "checkedexceptions",
             "title": "CheckedExceptions",
             "contexts": {
-                "Developer tooling": {}
+                "Developer tooling": {},
+                "AI-assisted development": { "comment": "Explored Roslyn APIs and analysis algorithms with conversational AI." },
+                "Agentic development": { "comment": "Later delegated selected changes across the solution, including configuration presets." }
             },
             "type": "Independent",
             "openSource": true,
@@ -1960,7 +1962,10 @@
             "id": "raven",
             "title": "Raven",
             "contexts": {
-                "Developer tooling": {}
+                "Developer tooling": {},
+                "AI-assisted development": { "comment": "Explored compiler algorithms with conversational AI early in the project." },
+                "AI-integrated development": { "comment": "Integrated AI into compiler implementation, refactoring and verification." },
+                "Agentic development": { "comment": "Delegated compiler changes and tests to coding agents while retaining responsibility for language design." }
             },
             "type": "Independent",
             "openSource": true,
@@ -2007,7 +2012,9 @@
             "contexts": {
                 "Business systems": {},
                 "Commerce platforms": {},
-                "Prototyping": {}
+                "Prototyping": {},
+                "AI-integrated development": { "comment": "Reviewed and verified agent-assisted changes across the business platform." },
+                "Agentic development": { "comment": "Directed coding agents to implement database-per-tenant support." }
             },
             "type": "Independent",
             "openSource": true,
@@ -2103,7 +2110,10 @@
             "id": "cloudshell",
             "title": "CloudShell",
             "contexts": {
-                "Developer tooling": {}
+                "Developer tooling": {},
+                "AI-assisted development": { "comment": "Explored interface ideas and architecture through dialogue with AI." },
+                "AI-integrated development": { "comment": "Used AI during design, implementation and UI verification." },
+                "Agentic development": { "comment": "Delegated implementation tasks to agents and evaluated the resulting interface." }
             },
             "type": "Independent",
             "openSource": true,
@@ -2192,6 +2202,11 @@
         {
             "id": "myservicebus",
             "title": "MyServiceBus",
+            "contexts": {
+                "AI-assisted development": { "comment": "Used AI to help implement and test the messaging framework." },
+                "AI-integrated development": { "comment": "Incorporated agents into implementation and integration testing." },
+                "Agentic development": { "comment": "Used coding agents to help verify the framework against cloud messaging infrastructure." }
+            },
             "type": "Independent",
             "openSource": true,
             "subtitle": "Cross-platform messaging framework for Java and .NET",

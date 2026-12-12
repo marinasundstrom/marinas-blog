@@ -114,6 +114,14 @@ facts shared by roles at the named company. Role comments override defaults.
 Client assignments do not inherit the consulting employer’s context. Projects
 need their own evidence and do not inherit context from the parent role.
 
+A skill describes a capability. A context describes the conditions or practices
+of a particular role or project. For example, a project may use coding agents
+while the developer applies C# and API design. Record each independently on
+that project. Never infer that every skill on it involved AI or that using
+a skill elsewhere implies the same practice. The interactive CV joins the
+two sets through shared entries. Dates describe the work, not the exact
+period a particular practice was used.
+
 Explore CV requires all chosen contexts on the same entry. Other requirements
 are evaluated within those entries. The interactive graph hides context nodes
 initially, but search and articles can open them. Context articles aggregate

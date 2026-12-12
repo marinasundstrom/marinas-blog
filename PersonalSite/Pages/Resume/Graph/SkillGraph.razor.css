@@ -588,3 +588,30 @@
     margin-bottom: .75rem;
     color: var(--bs-secondary-color);
 }
+
+@media screen and (max-width: 575.98px) {
+    .skill-graph ::deep .graph-evidence-grid { gap: 0; }
+
+    .skill-graph ::deep .graph-evidence-grid .graph-connection {
+        padding: .875rem 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .skill-graph ::deep .graph-evidence-grid .graph-connection + .graph-connection {
+        border-top: 1px solid var(--site-rule);
+    }
+
+    .skill-graph ::deep .graph-evidence-grid .graph-connection-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        justify-items: start;
+    }
+
+    .skill-graph ::deep .graph-connection-header small { font-size: .8125rem; }
+    .skill-graph ::deep .graph-example-filters { gap: 0 .75rem; }
+    .skill-graph ::deep .graph-example-filters input { width: 1.125rem; height: 1.125rem; }
+    .skill-graph ::deep .graph-application-note { font-size: .9375rem; }
+    .skill-graph ::deep .graph-info header p { margin-top: .875rem; line-height: 1.6; }
+}

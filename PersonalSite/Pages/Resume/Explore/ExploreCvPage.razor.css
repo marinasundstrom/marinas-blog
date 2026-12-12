@@ -168,7 +168,9 @@ summary {
     .search-row .action { width: 100%; }
     .levels select { width: 100%; min-width: 0; max-width: 100%; padding-inline: .5rem; }
     .profile img { width: 3.25rem; height: 3.25rem; }
-    .profile span { font-size: .85rem; }
+    .profile h2, .report-heading h2 { font-size: var(--text-h2); }
+    .profile span { font-size: var(--text-sm); }
+    .levels select, .browse select { font-size: 1rem; }
 }
 
 .counts, .evidence {

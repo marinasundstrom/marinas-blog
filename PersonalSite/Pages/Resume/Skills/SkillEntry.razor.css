@@ -200,3 +200,16 @@
         transition: none;
     }
 }
+
+@media screen and (max-width: 575.98px) {
+    .skill-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: .25rem .5rem;
+    }
+
+    .skill-chevron { grid-area: 1 / 2; }
+    .skill-expertise { grid-column: 1; max-width: none; text-align: left; }
+    .skill-expertise, .skill-experience, .skill-experience-summary { font-size: .8125rem; }
+    .skill-description { font-size: .9375rem; }
+}

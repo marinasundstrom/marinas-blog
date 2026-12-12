@@ -382,3 +382,12 @@
         display: none;
     }
 }
+
+@media screen and (max-width: 575.98px) {
+    .resume-page { --entry-inset: .75rem; }
+    .resume-page ::deep .resume-section { margin-top: 1.75rem; padding-top: 1.125rem; }
+    .resume-page ::deep .resume-section h2 { font-size: var(--text-h2); }
+    .resume-page ::deep :is(.resume-row, .resume-group-heading) { gap: .5rem; }
+    .resume-page ::deep :is(.resume-meta, .resume-tag) { font-size: .8125rem; }
+    .resume-page ::deep .resume-detail { font-size: .9375rem; }
+}

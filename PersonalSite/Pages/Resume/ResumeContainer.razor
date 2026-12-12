@@ -2,7 +2,7 @@
 @inject IJSRuntime JS
 @inject ILogger<ResumeContainer> Logger
 
-<div @ref="container" class="container resume-container @(CurrentPath == Graph.InteractiveCvPage.CanonicalPath ? "wide" : null)">
+<div @ref="container" class="container resume-container @(CurrentPath is "/cv" or Graph.InteractiveCvPage.CanonicalPath ? "wide" : null)">
     <header class="cv-header d-print-none">
         <h1>@Title</h1>
         <nav aria-label="CV navigation">

@@ -21,8 +21,8 @@
         },
         {
             "name": "Sharing what we know",
-            "reflection": "I like working through decisions with the people who will use the code. Sometimes the most useful thing to find out is which tools the rest of the team already knows.",
-            "example": "Choosing a CSS framework together",
+            "reflection": "When a colleague is getting started with a framework I know, I like to work through an example from the application we’re building together.",
+            "example": "Establishing the Blazor application structure",
             "node": "experience:Solid Försäkring:2025-01-20:Software Developer"
         }
     ],

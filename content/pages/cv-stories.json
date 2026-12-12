@@ -31,13 +31,13 @@
         "next": "experience:Teleservice Skåne AB:2014-01-01:Software Developer"
     },
     "experience:Solid Försäkring:2025-01-20:Software Developer": {
-        "title": "Choosing a CSS framework for My Pages",
+        "title": "Establishing the Blazor application structure",
         "sections": [
             {
-                "heading": "Choosing a CSS framework for My Pages",
+                "heading": "Establishing the Blazor application structure",
                 "paragraphs": [
-                    "I set up the Blazor solution for My Pages using the template Solid Försäkring supplied. I initially tried Tailwind CSS and had difficulty getting it to work with the project.",
-                    "After discussing it with the other frontend developers on our Itm8 team, we chose Bootstrap. We were more familiar with it and could use Blazor’s CSS isolation to keep custom styles with each component."
+                    "Solid Försäkring supplied a Blazor template and a design for My Pages. Before the other developers on our Itm8 team joined the project, I used the template to set up the frontend and backend. I adapted some of the code and patterns from my own e-commerce projects to fit the portal.",
+                    "As we built the first screens, I helped colleagues who were new to Blazor get started with the application. We used Bootstrap for shared styles and Blazor’s CSS isolation to keep each component’s custom styles alongside its markup."
                 ]
             }
         ],

@@ -1,90 +1,104 @@
 {
     "experience:Teleservice Skåne AB:2014-01-01:Software Developer": {
-        "title": "From a spreadsheet to an automation controller",
+        "title": "Testing the BLIS applications together",
         "sections": [
             {
-                "heading": "From a spreadsheet to an automation controller",
+                "heading": "Testing the BLIS applications together",
                 "paragraphs": [
-                    "The spreadsheet told me how to calculate the settings. The product specialist could tell me what those settings should make the equipment do. Testing together let us follow a change from the values entered on screen to the controller’s response.",
-                    "When I stayed on at Teleservice after the internship, I continued working on both applications, this time alongside other developers."
+                    "I was the only developer on the two applications during my internship. The product specialist knew the equipment, so we could test my code together on the hardware. With BLIS Messenger, for example, we could send a message from the application and check what actually appeared on the pager.",
+                    "When I stayed on as a system developer, other developers joined me in working on both applications."
                 ]
             }
         ],
         "next": "skill:Hardware Integration"
     },
     "skill:Hardware Integration": {
-        "title": "What happens after the software sends an instruction?",
+        "title": "Configuring equipment from a screen",
         "sections": [
             {
-                "heading": "What happens after the software sends an instruction?",
+                "heading": "From Excel to BLIS BOSS",
                 "paragraphs": [
-                    "On BLIS, I could follow a request from a Windows application to a physical controller. A message on a pager or an announcement over a speaker gave us a way to check the whole path. Working with a product specialist helped me connect the behaviour of the equipment to the software I was writing.",
-                    "At Axis, I worked on another part of that problem. I built web interfaces for configuring door locks and authentication methods, working with platform developers on the device APIs behind those screens."
+                    "At Teleservice, the calculations for configuring a BLIS BOSS controller used to be done in Excel. I wrote BLIS Programmer so the person entering the settings could generate the instructions for the controller in the same Windows application."
+                ]
+            },
+            {
+                "heading": "Door locks at Axis",
+                "paragraphs": [
+                    "At Axis I worked on the web screens for configuring door locks and authentication methods. I worked with the platform developers on what the device APIs needed to expose to those screens. We also had product specialists and dedicated testers on the team."
                 ]
             }
         ],
         "next": "experience:Teleservice Skåne AB:2014-01-01:Software Developer"
     },
     "experience:Solid Försäkring:2025-01-20:Software Developer": {
-        "title": "Giving a small team a starting point in Blazor",
+        "title": "Choosing how to style My Pages",
         "sections": [
             {
-                "heading": "Giving a small team a starting point in Blazor",
+                "heading": "Choosing how to style My Pages",
                 "paragraphs": [
-                    "We had a design for My Pages, but what would the next developer on our Itm8 team need to know to build another screen?",
-                    "The first components gave us something concrete to work through together. I could show a colleague which parts of the design Bootstrap already covered and where to put styles that belonged to a single Blazor component."
+                    "I started about a week before the other developers on our Itm8 team. We were building My Pages for Solid Försäkring. I set up the Blazor solution from the template they supplied and started on the first screens.",
+                    "I tried Tailwind CSS first and had trouble getting it to work well with the project. I talked it over with the frontend developers and we settled on Bootstrap. More of us knew it, and we could keep the CSS for each component alongside it. That gave us a common way to work from the supplied design."
                 ]
             }
         ],
         "next": "skill:Blazor"
     },
     "skill:Blazor": {
-        "title": "One framework, two different responsibilities",
+        "title": "Blazor in two insurance applications",
         "sections": [
             {
-                "heading": "One framework, two different responsibilities",
+                "heading": "Customer onboarding at Nordengren AI",
                 "paragraphs": [
-                    "At Nordengren AI, I used Blazor to build a customer-facing insurance website. I worked directly with the business owner and implemented onboarding and authentication with BankID. That meant following a customer’s journey from the first screen through to the backend services.",
-                    "I worked with Blazor and BankID again when our team at Itm8 built a self-service portal for Solid Försäkring. This time I also had to think about how colleagues would find their way around a new application. Setting up the first components and helping the team adopt Blazor were part of the same job."
+                    "I worked directly with the business owner on the insurance site. My part included building the screens a new customer went through and connecting them to BankID for identification."
+                ]
+            },
+            {
+                "heading": "Sharing Blazor experience at Itm8",
+                "paragraphs": [
+                    "Our external team at Itm8 also used BankID in the self-service portal for Solid Försäkring. Blazor was new to some of my colleagues. I had set up the application and could help them get started in the code we were going to maintain together."
                 ]
             }
         ],
         "next": "experience:Solid Försäkring:2025-01-20:Software Developer"
     },
     "experience:Telavox:2023-03-27:Software Developer": {
-        "title": "Finding my way through a telecom platform",
+        "title": "Mapping the Telavox application",
         "sections": [
             {
-                "heading": "Finding my way through a telecom platform",
+                "heading": "Mapping the Telavox application",
                 "paragraphs": [
-                    "One question that brought the architecture into focus for me was what should happen when customer data needed to be removed. Which systems held that information, and how could they coordinate the cleanup?",
-                    "That gave me a practical reason to trace the connections between the systems. The diagrams were a way to share what I was learning with colleagues who needed to follow those same paths."
+                    "As I worked my way through the main application, I drew diagrams of the different parts of the monolith and how they connected. I put the diagrams in Confluence so the rest of the team could refer to the same maps."
                 ]
             }
         ],
         "next": "context:Modernization"
     },
     "experience:Nordengren AI:2020-05-01:Senior Software Developer": {
-        "title": "Following an order through the business",
+        "title": "Generating customer invoices",
         "sections": [
             {
-                "heading": "Following an order through the business",
+                "heading": "Generating customer invoices",
                 "paragraphs": [
-                    "An invoice was a useful way to look at the platform from the customer’s side. What had they ordered, what were they paying for and how did that relate to their subscription?",
-                    "I could take a question like that to the business owner and follow the answer through the data model to the document the customer would receive."
+                    "I used Razor for the invoice templates. We could change the layout in a CSHTML file, render it with the customer’s invoice data and convert the resulting HTML to a PDF.",
+                    "We used this to produce customer invoices. It was slow when we had a lot of them to generate, though. Each invoice went through the whole rendering and PDF conversion process."
                 ]
             }
         ],
         "next": "context:Business systems"
     },
     "independent:raven": {
-        "title": "Learning language design by writing a compiler",
+        "title": "Trying out language ideas in Raven",
         "sections": [
             {
-                "heading": "Learning language design by writing a compiler",
+                "heading": "Trying out language ideas in Raven",
                 "paragraphs": [
-                    "When I have an idea for a programming language, I want to know what it feels like to write a program with it. Raven is where I can try that out. Building a language and SDK for .NET lets me explore how a design choice affects both the compiler and the developer using it.",
-                    "The way I work on Raven has changed too. I started by using conversational AI to research algorithms. I now delegate implementation, refactoring and testing tasks to coding agents while keeping responsibility for the language design and reviewing the results."
+                    "I like to write a small program in Raven to see how a language feature feels to use. Working on the compiler as well means I can change the feature and try the same program again."
+                ]
+            },
+            {
+                "heading": "Working with coding agents",
+                "paragraphs": [
+                    "I started out using conversational AI to look up algorithms. These days I also give coding agents implementation, refactoring and testing tasks. I make the language design decisions and review the changes."
                 ]
             }
         ],

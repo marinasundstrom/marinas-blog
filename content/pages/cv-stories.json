@@ -2,9 +2,8 @@
     "experience:Teleservice Skåne AB:2014-01-01:Software Developer": {
         "title": "From a spreadsheet to an automation controller",
         "paragraphs": [
-            "At Teleservice, a spreadsheet was part of the process for configuring BLIS BOSS, a controller used in emergency alarm and automation systems. People used Excel to calculate the values they needed. My job was to give them a Windows interface that could produce the instructions for the controller.",
-            "I built BLIS Programmer for that workflow. I also built BLIS Messenger, which could send messages to pagers and handheld devices and trigger actions such as activating relays or playing voice announcements.",
-            "I was the sole developer on both applications during my internship. Testing was a shared effort. The product specialist knew how the equipment should behave, and together we could check what actually happened on the hardware. When I stayed on at Teleservice, other developers joined me in working on both applications."
+            "The spreadsheet told me how to calculate the settings. The product specialist could tell me what those settings should make the equipment do. Testing together let us follow a change from the values entered on screen to the controller’s response.",
+            "When I stayed on at Teleservice after the internship, I continued working on both applications, this time alongside other developers."
         ],
         "next": "skill:Hardware Integration"
     },
@@ -19,8 +18,8 @@
     "experience:Solid Försäkring:2025-01-20:Software Developer": {
         "title": "Giving a small team a starting point in Blazor",
         "paragraphs": [
-            "I was part of a small external team at Itm8 building My Pages, a self-service portal for Solid Försäkring’s insurance customers. We had a design to implement and a new Blazor application to set up. The first components would also be examples that other developers could work from.",
-            "I set up the application structure, used Bootstrap and component-scoped CSS to implement the design, and helped colleagues get started with Blazor. I also worked on the ASP.NET Core APIs and integrated BankID so customers could sign in securely."
+            "We had a design for My Pages, but what would the next developer on our Itm8 team need to know to build another screen?",
+            "The first components gave us something concrete to work through together. I could show a colleague which parts of the design Bootstrap already covered and where to put styles that belonged to a single Blazor component."
         ],
         "next": "skill:Blazor"
     },
@@ -35,16 +34,16 @@
     "experience:Telavox:2023-03-27:Software Developer": {
         "title": "Finding my way through a telecom platform",
         "paragraphs": [
-            "Customer accounts and provisioning were part of a large Java application at Telavox. To understand how the parts fitted together, I mapped the architecture of the monolith and published the diagrams in Confluence. That gave colleagues a way to follow the same connections.",
-            "I also investigated how to clean up customer data across systems for GDPR and how services communicated through RabbitMQ. To explore a different deployment model, I containerised the main application and ran it in Kubernetes as a proof of concept."
+            "One question that brought the architecture into focus for me was what should happen when customer data needed to be removed. Which systems held that information, and how could they coordinate the cleanup?",
+            "That gave me a practical reason to trace the connections between the systems. The diagrams were a way to share what I was learning with colleagues who needed to follow those same paths."
         ],
         "next": "context:Modernization"
     },
     "experience:Nordengren AI:2020-05-01:Senior Software Developer": {
         "title": "Following an order through the business",
         "paragraphs": [
-            "What happens after a customer places an order? At Nordengren AI, answering that question meant understanding subscriptions, payments and invoicing. I worked directly with the business owner, who set priorities as the platform evolved.",
-            "As the sole developer, I could follow those decisions through the whole application. I designed the data models and APIs, built customer-facing screens and used Razor to generate PDF invoices. The invoice was one place where the rules we had discussed became something a customer could read."
+            "An invoice was a useful way to look at the platform from the customer’s side. What had they ordered, what were they paying for and how did that relate to their subscription?",
+            "I could take a question like that to the business owner and follow the answer through the data model to the document the customer would receive."
         ],
         "next": "context:Business systems"
     },

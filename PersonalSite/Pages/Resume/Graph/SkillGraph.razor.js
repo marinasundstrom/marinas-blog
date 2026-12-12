@@ -91,11 +91,9 @@ function storyIndex(parent, stories, open) {
 }
 
 function appendNarrative(header, node, stories, nodes, open) {
+    if (node.description) append(header, "p", node.description);
     const story = stories.get(node.id);
-    if (!story) {
-        if (node.description) append(header, "p", node.description);
-        return;
-    }
+    if (!story) return;
     append(header, "h3", story.title).className = "story-title";
     for (const paragraph of story.paragraphs) append(header, "p", paragraph);
     const next = nodes.get(story.next);

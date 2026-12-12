@@ -135,7 +135,8 @@ then sync the content using the Processor.
 [cv-stories.json](content/pages/cv-stories.json) adds first-person narratives to
 selected Interactive CV articles. Use the decoded `node` value from an article URL as
 the key. Set `title`, a list of plain-text `paragraphs`, and `next` pointing to
-another node. The story replaces the short description in that article only.
+another node. The article opens with the standard CV description. Use the story below it
+to explain a decision or a challenge without repeating the overview.
 Start with a concrete need, explain your part and include what you could observe or
 verify. Keep the distinction between an employer and a client clear. Run
 `python3 Processor/tests/cv_stories.py` after editing stories or renaming nodes.

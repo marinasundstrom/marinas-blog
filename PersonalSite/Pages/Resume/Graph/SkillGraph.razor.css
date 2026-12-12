@@ -527,3 +527,40 @@
     color: var(--bs-body-color);
     margin-right: .25rem;
 }
+
+.skill-graph ::deep .graph-disclosure {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    padding: .65rem 1rem;
+    border-radius: var(--bs-border-radius);
+    border: 1px solid var(--skill-border);
+    color: var(--skill-tag-text);
+    background: var(--skill-bg);
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.skill-graph ::deep .graph-disclosure:hover {
+    background: var(--skill-hover-bg);
+}
+
+.skill-graph ::deep .graph-disclosure::after {
+    content: "";
+    width: .55rem;
+    height: .55rem;
+    margin-right: .25rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.skill-graph ::deep .graph-disclosure[aria-expanded=true] {
+    margin-bottom: .5rem;
+}
+
+.skill-graph ::deep .graph-disclosure[aria-expanded=true]::after {
+    transform: rotate(225deg);
+}

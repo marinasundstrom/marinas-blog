@@ -78,7 +78,11 @@ export function createGraph(container, data, canonicalPath) {
     const root = d3.select(container);
     root.selectAll("*").remove();
 
-    const frame = root.append("div").attr("class", "graph-frame");
+    const markerId = `skill-graph-arrow-${++graphSequence}`;
+    const toggleGraph = root.append("button").attr("type", "button")
+        .attr("class", "graph-disclosure").attr("aria-controls", markerId + "-frame")
+        .on("click", () => toggleArticleView(!readingArticle));
+    const frame = root.append("div").attr("class", "graph-frame").attr("id", markerId + "-frame");
     const controls = frame.append("div")
         .attr("class", "graph-controls");
 
@@ -88,8 +92,8 @@ export function createGraph(container, data, canonicalPath) {
     let displayMode = "selected";
     const relationKeys = Object.keys(relationLabels);
     const enabledRelations = new Set(relationKeys);
-    const markerId = `skill-graph-arrow-${++graphSequence}`;
     let selectedId = null;
+    let readingArticle = false;
     let simulation;
     let restoring = true;
     let pendingCenter = false;
@@ -100,6 +104,7 @@ export function createGraph(container, data, canonicalPath) {
 
     function readState(p = new URL(location.href).searchParams) {
         selectedId = allNodes.find(n => n.id === p.get("node"))?.id ?? null;
+        readingArticle = !!selectedId && location.hash === "#article";
         displayMode = ["simple", "selected", "all"].includes(p.get("mode")) ? p.get("mode") : "selected";
         keySkillsOnly = p.get("key") === "1";
         for (const [set, keys, param] of [[enabledTypes, typeKeys, "types"], [enabledRelations, relationKeys, "relations"]]) {
@@ -113,7 +118,8 @@ export function createGraph(container, data, canonicalPath) {
     function stateUrl(path = location.pathname) {
         const url = new URL(location.href);
         url.pathname = path;
-        if (!selectedId && url.hash === "#article") url.hash = "";
+        if (readingArticle && selectedId) url.hash = "article";
+        else if (url.hash === "#article") url.hash = "";
         const p = url.searchParams;
         for (const key of ["node", "mode", "key", "types", "relations", "q"]) p.delete(key);
         if (selectedId) p.set("node", selectedId);
@@ -318,6 +324,7 @@ export function createGraph(container, data, canonicalPath) {
     function selectNode(id) {
         setMoving(false);
         selectedId = id;
+        readingArticle = !!id;
         search.property("value", "");
         pendingCenter = !!id && simulation?.alpha() > simulation?.alphaMin();
         centerSelected();
@@ -338,14 +345,35 @@ export function createGraph(container, data, canonicalPath) {
         .attr("aria-labelledby", markerId + "-title");
     const info = article.append("div").attr("class", "card-body m-md-4");
 
+    function updateDisclosure() {
+        if (!selectedId) readingArticle = false;
+        frame.property("hidden", readingArticle);
+        toggleGraph.property("hidden", !selectedId)
+            .attr("aria-expanded", String(!readingArticle))
+            .text(readingArticle ? "Show graph" : "Hide graph");
+    }
+
+    function toggleArticleView(reading) {
+        setMoving(false);
+        hidePreview();
+        readingArticle = reading;
+        updateDisclosure();
+        syncUrl();
+    }
+
     function revealLinkedArticle() {
-        if (selectedId && location.hash === "#article")
-            scrollFrame = requestAnimationFrame(() => reveal(article, info.select("h2")));
+        if (!readingArticle) return;
+        scrollFrame = requestAnimationFrame(() => {
+            if (readingArticle) reveal(article, info.select("h2"));
+        });
     }
 
     function backToGraph(parent) {
         parent.append("button").attr("class", "graph-return").attr("type", "button")
-            .text("↑ Back to graph").on("click", () => reveal(svg));
+            .text("↑ Back to graph").on("click", () => {
+                toggleArticleView(false);
+                reveal(svg);
+            });
     }
 
     let links;
@@ -661,6 +689,7 @@ export function createGraph(container, data, canonicalPath) {
 
         hidePreview();
         syncUrl();
+        updateDisclosure();
         shareStatus.text("");
         shareLink.style("display", "none");
         const terms = [...new Set(search.property("value")

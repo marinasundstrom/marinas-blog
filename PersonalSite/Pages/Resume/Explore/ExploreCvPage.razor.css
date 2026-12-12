@@ -108,6 +108,11 @@
     margin-top: 1rem;
 }
 
+.browse { margin-top: .5rem; }
+.browse summary { color: var(--site-accent); font-weight: 600; }
+.browse select { max-width: 100%; font-size: .925rem; padding-inline: .5rem; }
+.browse .examples { margin-top: .65rem; }
+
 .examples button {
     border: 1px solid var(--skill-tag-border);
     border-radius: .45rem;

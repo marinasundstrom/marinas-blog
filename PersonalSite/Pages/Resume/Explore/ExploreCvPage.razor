@@ -57,6 +57,29 @@
                             <button @onclick="Reset">Clear</button>
                         }
                     </div>
+                    @if (search.SkillsByCategory.Count > 0)
+                    {
+                        var categories = search.SkillsByCategory;
+                        var category = categories.ContainsKey(browseCategory) ? browseCategory : categories.Keys.First();
+                        <details class="browse">
+                            <summary>Browse skills by category</summary>
+                            <select aria-label="Skill category" @bind="browseCategory">
+                                @foreach (var (name, names) in categories)
+                                {
+                                    <option value="@name">@name (@names.Length)</option>
+                                }
+                            </select>
+                            <div class="examples" role="group" aria-label="@category">
+                                @foreach (var name in categories[category])
+                                {
+                                    var active = entered.Contains(name, StringComparer.OrdinalIgnoreCase);
+                                    <button type="button" aria-pressed="@Pressed(active)" @onclick="() => Toggle(name)">
+                                        @(active ? "✓" : "+") @name
+                                    </button>
+                                }
+                            </div>
+                        </details>
+                    }
                     @if (tailor && entered.Any(t => search.Skill(t) != null))
                     {
                         <ul class="selected-skills">
@@ -302,6 +325,7 @@
     </div>;
 
     private readonly Dictionary<string, int> minimums = new(StringComparer.OrdinalIgnoreCase);
+    private string browseCategory = "Competence areas";
     private string input = "";
     private string[] terms = [];
     private CvMatch[] matches = [];

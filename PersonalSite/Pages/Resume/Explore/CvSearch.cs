@@ -41,6 +41,8 @@ internal sealed class CvSearch
         .ThenBy(skill => skill.Label, StringComparer.OrdinalIgnoreCase)
         .Take(6);
 
+    public IReadOnlyDictionary<string, string[]> SkillsByCategory { get; }
+
     public GraphNode? Skill(string term) => skills.GetValueOrDefault(term);
 
     public IEnumerable<GraphNode> Complete(string fragment) => skills.Keys
@@ -89,6 +91,12 @@ internal sealed class CvSearch
 
         var documented = entries.SelectMany(entry => entry.Fields)
             .Where(field => field.IsSkill).Select(field => field.Label).ToHashSet();
+        SkillsByCategory = skills.Values.Where(skill => documented.Contains(skill.Label))
+            .GroupBy(skill => skill.Category ?? "Other")
+            .OrderBy(group => group.Key, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(group => group.Key, group => group.Select(skill => skill.Label)
+                .Order(StringComparer.OrdinalIgnoreCase).ToArray());
+
         relatedSkills = graph.Edges.Where(edge => edge.Type == "related")
             .SelectMany(edge => new[] { (edge.Source, edge.Target), (edge.Target, edge.Source) })
             .Where(pair => documented.Contains(nodes[pair.Item2].Label))

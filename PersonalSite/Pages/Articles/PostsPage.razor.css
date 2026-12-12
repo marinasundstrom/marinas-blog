@@ -1,28 +1,12 @@
 .articles-layout {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 2.25fr) minmax(17rem, 1fr);
     grid-template-rows: auto 1fr;
     grid-template-areas:
         "articles bio"
         "articles tags";
-    column-gap: 2rem;
-    row-gap: 1.5rem;
+    gap: 2rem clamp(2rem, 6vw, 6rem);
     align-items: start;
-}
-
-.author-bio {
-    grid-area: bio;
-    display: flow-root;
-    min-width: 0;
-}
-
-.author-bio h2 {
-    margin-bottom: .75rem;
-}
-
-.author-bio p {
-    line-height: 1.65;
-    margin-bottom: .75rem;
 }
 
 .article-list {
@@ -30,72 +14,55 @@
     min-width: 0;
 }
 
-.article-tags {
-    grid-area: tags;
-    min-width: 0;
+.author-bio {
+    grid-area: bio;
+    font-size: .925rem;
+    color: var(--bs-secondary-color);
 }
 
-.article-tags h3 {
+.author-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.author-avatar img {
+    width: 4.5rem;
+    height: 4.5rem;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+h2 {
+    margin: 0 0 .25rem;
+    font-size: 1.2rem;
+    color: var(--bs-body-color);
+}
+
+.author-bio p {
+    margin-bottom: .65rem;
+}
+
+.author-bio > a {
+    color: var(--site-accent);
+    font-weight: 600;
+}
+
+.article-tags {
+    grid-area: tags;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--site-rule);
+}
+
+.article-tags h2 {
     margin-bottom: .75rem;
 }
 
-/* Mobile */
 @media (max-width: 767.98px) {
     .articles-layout {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto;
-        grid-template-areas:
-            "bio"
-            "articles"
-            "tags";
-        gap: 1.5rem;
-    }
-
-    .author-bio {
-        padding-bottom: 1.25rem;
-        border-bottom: 1px solid var(--bs-border-color);
-    }
-
-    .author-bio h2 {
-        font-size: 1.35rem;
-        font-weight: 600;
-    }
-
-    .author-bio p {
-        font-size: .9rem;
-        line-height: 1.65;
-    }
-
-    .author-bio a {
-        font-size: .9rem;
-    }
-
-    .article-tags {
-        padding-top: 1.25rem;
-        border-top: 1px solid var(--bs-border-color);
-    }
-}
-
-.author-avatar {
-    display: block;
-    float: right;
-    margin: 0 0 .75rem 1rem;
-}
-
-.author-avatar img {
-    display: block;
-    width: 120px;
-    height: 120px;
-    object-fit: cover;
-}
-
-@media (max-width: 767.98px) {
-    .author-avatar img {
-        width: 88px;
-        height: 88px;
-    }
-
-    .author-avatar {
-        margin-left: .75rem;
+        grid-template-areas: "articles" "bio" "tags";
     }
 }

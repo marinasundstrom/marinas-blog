@@ -1,0 +1,36 @@
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 .5rem;
+}
+
+a, button {
+    display: flex;
+    align-items: center;
+    min-height: 2.4rem;
+    color: var(--site-accent);
+    font-size: .9rem;
+}
+
+a {
+    justify-content: space-between;
+    gap: .75rem;
+    font-weight: 500;
+}
+
+.count {
+    color: var(--bs-secondary-color);
+    font-variant-numeric: tabular-nums;
+    font-size: .825rem;
+}
+
+button {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-weight: 600;
+}
+
+button:hover {
+    text-decoration: underline;
+}

@@ -12,28 +12,20 @@
         <section class="author-bio" itemprop="author" itemscope itemtype="https://schema.org/Person"
                  itemid="https://www.sundstrom.dev/#person">
 
-            <meta itemprop="name" content="Marina Sundström" />
-
-            <a href="/images/profile.jpeg" class="author-avatar">
-                <img src="/images/profile.jpeg" alt="Marina Sundström" class="rounded-circle" itemprop="image" />
-            </a>
-
-            <h2>This is me</h2>
-
-            <div itemprop="description">
-                <p>
-                    I'm a software engineer with a background in .NET, system integration and product development.
-                </p>
-
-                <p>
-                    I enjoy understanding how businesses operate and turning their needs into useful software solutions.
-                    Driven by curiosity, I explore the possibilities of software and AI, reflect on our evolving
-                    profession, and share what I learn.
-                </p>
+            <div class="author-heading">
+                <a href="/images/profile.jpeg" class="author-avatar">
+                    <img src="/images/profile.jpeg" alt="Marina Sundström" itemprop="image" />
+                </a>
+                <div>
+                    <h2 itemprop="name">@SiteMetadata.Name</h2>
+                    <span itemprop="jobTitle">Software engineer</span>
+                </div>
             </div>
-
-            <a href="/about-me" itemprop="url">More about me</a>
-
+            <p itemprop="description">
+                I work with .NET, system integration and product development.
+                I write about building software, the people behind it and how AI is changing our work.
+            </p>
+            <a href="/about-me" itemprop="url">More about me <span aria-hidden="true">→</span></a>
         </section>
 
         <section class="article-list" itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList">
@@ -41,7 +33,7 @@
         </section>
 
         <aside class="article-tags">
-            <h3>Tags</h3>
+            <h2>Topics</h2>
             <Tags />
         </aside>
 

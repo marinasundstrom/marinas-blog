@@ -2,7 +2,7 @@
 @inject IJSRuntime JS
 @inject ILogger<ResumeContainer> Logger
 
-<div @ref="container" class="container resume-container @(CurrentPath is "/cv" or Graph.InteractiveCvPage.CanonicalPath ? "wide" : null)">
+<div @ref="container" class="container resume-container @(CurrentPath is "/cv" or Graph.InteractiveCvPage.CanonicalPath or Timeline.TimelinePage.CanonicalPath ? "wide" : null)">
     <header class="cv-header d-print-none">
         <h1>@Title</h1>
         <nav aria-label="CV navigation">
@@ -26,14 +26,15 @@
     public string Title { get; set; } = null!;
 
     private static readonly (string Path, string Label)[] Views =
-        [("/cv", "Full CV"), (Graph.InteractiveCvPage.CanonicalPath, "Interactive"), ("/cv/explore", "Explore CV")];
+        [("/cv", "Full CV"), (Graph.InteractiveCvPage.CanonicalPath, "Interactive"),
+         (Timeline.TimelinePage.CanonicalPath, "Timeline"), ("/cv/explore", "Explore CV")];
 
     private ElementReference container;
     private IJSObjectReference? notes;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!firstRender || CurrentPath == "/cv/explore") return;
+        if (!firstRender || CurrentPath is "/cv/explore" or Timeline.TimelinePage.CanonicalPath) return;
 
         try
         {

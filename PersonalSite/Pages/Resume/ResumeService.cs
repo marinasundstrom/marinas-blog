@@ -16,9 +16,11 @@ public sealed record ResumePageData(
 
 public sealed class ResumeService(HttpClient http)
 {
+    public Task<ResumeDocument> LoadDocumentAsync() => ReadAsync<ResumeDocument>("resume");
+
     public async Task<ResumeData> LoadAsync()
     {
-        var document = ReadAsync<ResumeDocument>("resume");
+        var document = LoadDocumentAsync();
         var skills = ReadAsync<Dictionary<string, Dictionary<string, SkillInfo>>>("skills");
         var contexts = ReadAsync<Dictionary<string, WorkContext>>("contexts");
         await Task.WhenAll(document, skills, contexts);

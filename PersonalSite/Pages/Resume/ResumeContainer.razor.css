@@ -99,6 +99,10 @@
     .cv-header a { flex: auto; text-align: center; padding-inline: .35rem; }
 }
 
+@media (max-width: 359px) {
+    .cv-header nav { display: grid; grid-template-columns: repeat(2, 1fr); }
+}
+
 @media print {
     .resume-container:has(.explore-cv) { max-width: none; padding: 0; }
 }

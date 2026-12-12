@@ -1,3 +1,4 @@
+using PersonalSite.Pages.Resume.Experiences;
 using PersonalSite.Pages.Resume.Projects;
 using PersonalSite.Pages.Resume.Skills;
 
@@ -5,6 +6,12 @@ namespace PersonalSite.Pages.Resume.Graph;
 
 public static class CompetencyGraphBuilder
 {
+    internal static string ExperienceId(Experience role) =>
+        $"experience:{role.Company}:{role.StartDate:yyyy-MM-dd}:{role.Title}";
+
+    internal static string StandaloneProjectId(ExperienceProject project) =>
+        $"independent:{project.Id ?? project.Title}";
+
     public static CompetencyGraph Build(
         ResumeDocument resume,
         IDictionary<string, Dictionary<string, SkillInfo>> skillAreas)
@@ -180,10 +187,7 @@ public static class CompetencyGraphBuilder
 
         foreach (var experience in resume.Experience)
         {
-            var id =
-                $"experience:{experience.Company}:" +
-                $"{experience.StartDate:yyyy-MM-dd}:" +
-                $"{experience.Title}";
+            var id = ExperienceId(experience);
 
             var companyId = AddCompany(experience.Company);
             var employer = experience.Consultant ? experience.For : null;
@@ -250,7 +254,7 @@ public static class CompetencyGraphBuilder
         {
             AddProject(
                 project,
-                $"independent:{project.Id ?? project.Title}"
+                StandaloneProjectId(project)
             );
         }
 

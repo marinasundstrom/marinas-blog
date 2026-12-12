@@ -1,0 +1,175 @@
+@page "/cv/timeline"
+@using PersonalSite.Pages.Articles
+@using System.Text.Json
+@inject NavigationManager Navigation
+@inject ResumeService Resumes
+@inject ArticleService Articles
+
+<PageMetadata Title="CV timeline" Canonical="@CanonicalPath" Description="Explore Marina Sundström’s roles, consulting assignments, projects, articles and education by year." />
+
+<ResumeContainer Title="CV timeline" CurrentPath="@CanonicalPath">
+    <p class="text-body-secondary">See how my work, personal projects and writing overlap. Project dates describe the span of a project. Activity may vary within that period.</p>
+    @if (failed)
+    {
+        <p role="alert">Unable to load the timeline. <button class="btn btn-link" @onclick="LoadAsync">Retry</button></p>
+    }
+    else if (entries is null)
+    {
+        <p role="status">Loading timeline…</p>
+    }
+    else
+    {
+        <div class="filters d-print-none">
+            <label>Activity
+                <select class="form-select" @bind="track" @bind:after="UpdateUrl">
+                    <option value="">All activities</option>
+                    @foreach (var item in tracks)
+                    {
+                        <option value="@item">@Label(item)</option>
+                    }
+                </select>
+            </label>
+            <label>Year
+                <select class="form-select" @bind="year" @bind:after="UpdateUrl">
+                    <option value="">All years</option>
+                    @foreach (var date in years.Reverse())
+                    {
+                        <option value="@date">@date</option>
+                    }
+                </select>
+            </label>
+            @if (year.HasValue || track.HasValue)
+            {
+                <button class="btn btn-link" @onclick="Reset">Clear filters</button>
+            }
+        </div>
+
+        <div class="overview d-print-none" role="group" aria-label="Filter by year">
+            <div class="axis">
+                <span>Year</span>
+                @foreach (var item in tracks)
+                {
+                    <span>@Label(item)</span>
+                }
+            </div>
+            @foreach (var date in years)
+            {
+                <button type="button" aria-label="@date" aria-pressed="@(date == year ? "true" : "false")"
+                        @onclick="() => SelectYear(date)">
+                    <span>@date</span>
+                    @foreach (var item in tracks)
+                    {
+                        var count = counts.GetValueOrDefault((date, item));
+                        <span class="@item @(count > 0 ? "active" : null) @(track != null && item != track ? "muted" : null)"
+                              title="@($"{Label(item)} in {date} · {count}")">@(count > 0 ? count.ToString() : "")</span>
+                    }
+                </button>
+            }
+        </div>
+
+        var results = entries.Where(e => (track is null || e.Track == track) && (year is null || e.Includes(year.Value))).ToArray();
+        <p role="status" class="small text-body-secondary mt-3">
+            @if (results.Length == 0)
+            {
+                <span>No entries for this selection. Try another year or activity.</span>
+            }
+            else
+            {
+                <span>@results.Length @(results.Length == 1 ? "entry" : "entries") @(year is null ? "by start or publication year" : $"in {year}, including earlier starts")</span>
+            }
+        </p>
+        @foreach (var group in results.GroupBy(e => year ?? e.Start.Year))
+        {
+            <section class="year">
+                <h2>@group.Key</h2>
+                <ul>
+                    @foreach (var entry in group)
+                    {
+                        <li class="@entry.Track">
+                            <a href="@entry.Url">
+                                <span class="kind">@Label(entry.Track)</span>
+                                <span class="title">@entry.Title</span>
+                                <span class="period">@entry.Period</span>
+                                @if (!string.IsNullOrWhiteSpace(entry.Detail))
+                                {
+                                    <span class="detail">@entry.Detail</span>
+                                }
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+    }
+</ResumeContainer>
+
+@code {
+    public const string CanonicalPath = "/cv/timeline";
+    private static readonly Track[] tracks = Enum.GetValues<Track>();
+    private TimelineEntry[]? entries;
+    private int[] years = [];
+    private Dictionary<(int, Track), int> counts = [];
+    private Track? track;
+    private int? year;
+    private bool failed;
+
+    private static string Label(Track item) => item switch
+    {
+        Track.OpenSource => "Open source",
+        Track.Projects => "Other projects",
+        _ => item.ToString()
+    };
+
+    [SupplyParameterFromQuery(Name = "year")] private string? SelectedYear { get; set; }
+    [SupplyParameterFromQuery(Name = "activity")] private string? Activity { get; set; }
+
+    protected override void OnParametersSet() => ReadFilters();
+
+    private void ReadFilters()
+    {
+        year = int.TryParse(SelectedYear, out var value) && years.Contains(value) ? value : null;
+        track = Enum.TryParse<Track>(Activity, out var item) && Enum.IsDefined(item) ? item : null;
+    }
+
+    private void UpdateUrl() => Navigation.NavigateTo(Navigation.GetUriWithQueryParameters(
+        new Dictionary<string, object?> { ["year"] = year, ["activity"] = track?.ToString() }), replace: true);
+
+    private void SelectYear(int date)
+    {
+        year = year == date ? null : date;
+        UpdateUrl();
+    }
+
+    private void Reset()
+    {
+        year = null;
+        track = null;
+        UpdateUrl();
+    }
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        failed = false;
+        try
+        {
+            var resume = Resumes.LoadDocumentAsync();
+            var posts = Articles.GetCatalogAsync(CancellationToken.None);
+            await Task.WhenAll(resume, posts);
+            entries = TimelineEntry.Build(await resume, await posts, DateTime.Today)
+                .OrderByDescending(e => e.Start).ToArray();
+            if (entries.Length == 0) return;
+            var first = entries.Min(e => e.Start.Year);
+            years = Enumerable.Range(first, entries.Max(e => e.LastYear) - first + 1).ToArray();
+            ReadFilters();
+            foreach (var date in years)
+                foreach (var group in entries.Where(e => e.Includes(date)).CountBy(e => e.Track))
+                    counts[(date, group.Key)] = group.Value;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
+        {
+            failed = true;
+        }
+    }
+}

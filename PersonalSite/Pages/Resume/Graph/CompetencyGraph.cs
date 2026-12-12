@@ -5,7 +5,8 @@ namespace PersonalSite.Pages.Resume.Graph;
 public record CompetencyGraph(
     IReadOnlyList<GraphNode> Nodes,
     IReadOnlyList<GraphEdge> Edges,
-    IReadOnlyDictionary<string, RelationshipLabels> Relationships
+    IReadOnlyDictionary<string, RelationshipLabels> Relationships,
+    IReadOnlyDictionary<string, CompanyAlias[]> CompanyAliases
 );
 
 public record GraphNode(

@@ -1,4 +1,9 @@
 {
+    "companyAliases": {
+        "Tedsys AB": [
+            { "name": "Tedkomp", "relationship": "Parent group and trademark" }
+        ]
+    },
     "experience": [
         {
             "title": "Software Developer",

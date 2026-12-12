@@ -242,7 +242,8 @@ public static class CompetencyGraphBuilder
         return new CompetencyGraph(
             nodes.Values.ToArray(),
             edges,
-            relationships
+            relationships,
+            resume.CompanyAliases
         );
     }
 }

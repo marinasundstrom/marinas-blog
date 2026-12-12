@@ -5,8 +5,13 @@ using PersonalSite.Pages.Resume.Projects;
 
 namespace PersonalSite.Pages.Resume;
 
+public record CompanyAlias(string Name, string? Relationship = null);
+
 public class ResumeDocument
 {
+    [JsonPropertyName("companyAliases")]
+    public Dictionary<string, CompanyAlias[]> CompanyAliases { get; set; } = [];
+
     [JsonPropertyName("experience")]
     public Experience[] Experience { get; set; } = null!;
 

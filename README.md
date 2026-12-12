@@ -32,3 +32,13 @@ Run `python3 Processor/tests/watch.py` to exercise watch mode in a disposable co
 Run `dotnet run --project Processor -- --skill-coverage` for a read-only report on
 `content/pages/resume.json`. It counts each use of a skill separately and lists missing
 notes for roles, projects within roles and standalone projects. Key skills appear first.
+
+## Company aliases
+
+In `content/pages/resume.json`, use the exact company or consulting employer name
+as a key under `companyAliases`. Add one object per alias with a `name` and an
+optional `relationship`. See the Tedsys AB entry for an example.
+
+Interactive CV and Explore CV match aliases on roles, assignments and their projects.
+The company preview and article explain the relationship. Keep the original name in
+`company` and `for` so existing article links remain valid.

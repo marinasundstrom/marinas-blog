@@ -3,7 +3,11 @@ using PersonalSite.Pages.Resume.Graph;
 
 namespace PersonalSite.Pages.Resume.Explore;
 
-internal sealed record Evidence(string Label, string? Note = null);
+internal sealed record Evidence(string Label, string? Note = null, CompanyAlias[]? Aliases = null)
+{
+    public bool Matches(Regex pattern) =>
+        pattern.IsMatch(Label) || Aliases?.Any(alias => pattern.IsMatch(alias.Name)) == true;
+}
 internal sealed record CvEntry(GraphNode Node, string Title, string? Period, Evidence[] Fields)
 {
     public string Kind => Node.Type switch
@@ -50,8 +54,11 @@ internal sealed class CvSearch
                 foreach (var edge in outgoing[parent?.Id ?? node.Id].Where(e => e.Type == "industry"))
                     fields.Add(new(nodes[edge.Target].Label));
 
-                foreach (var value in new[] { node.Label, company, node.Employer ?? parent?.Employer,
-                    node.Category, node.BusinessArea, node.ProjectTypeLabel, node.OpenSource ? "Open source" : null })
+                foreach (var name in new[] { company, node.Employer ?? parent?.Employer })
+                    if (!string.IsNullOrWhiteSpace(name))
+                        fields.Add(new(name, Aliases: graph.CompanyAliases.GetValueOrDefault(name.Trim())));
+
+                foreach (var value in new[] { node.Label, node.Category, node.BusinessArea, node.ProjectTypeLabel, node.OpenSource ? "Open source" : null })
                     if (!string.IsNullOrWhiteSpace(value)) fields.Add(new(value));
 
                 return new CvEntry(node, title, node.Period ?? parent?.Period, fields.ToArray());
@@ -78,7 +85,7 @@ internal sealed class CvSearch
             var found = new Dictionary<string, Evidence[]>();
             for (var i = 0; i < terms.Length; i++)
             {
-                var fields = entry.Fields.Where(f => patterns[i].IsMatch(f.Label)).ToArray();
+                var fields = entry.Fields.Where(f => f.Matches(patterns[i])).ToArray();
                 if (fields.Length == 0) continue;
                 found.Add(terms[i], fields);
             }

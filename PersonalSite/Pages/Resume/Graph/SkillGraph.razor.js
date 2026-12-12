@@ -88,6 +88,13 @@ export function createGraph(container, data, canonicalPath) {
         }
     }
 
+    // Resolve aliases after projects inherit the role's company and consulting employer.
+    const aliases = new Map(Object.entries(data.companyAliases));
+    for (const node of allNodes) {
+        const companies = node.type === "company" ? [node.label] : [node.company, node.employer];
+        node.aliases = companies.flatMap(name => aliases.get(name?.trim()) ?? []);
+    }
+
     const width = Math.max(container.clientWidth, 300);
     const height = 650;
 
@@ -760,7 +767,7 @@ export function createGraph(container, data, canonicalPath) {
             focused.add(selectedId);
         } else if (terms.length) {
             for (const node of nodes) {
-                if ([node.label, ...metadata(node)].some(value =>
+                if ([node.label, ...metadata(node), ...node.aliases.map(alias => alias.name)].some(value =>
                     terms.some(term => String(value).toLowerCase().includes(term))))
                     focused.add(node.id);
             }
@@ -808,7 +815,9 @@ export function createGraph(container, data, canonicalPath) {
             return;
         }
 
-        matching.sort((a, b) => Number(terms.includes(b.label.toLowerCase())) - Number(terms.includes(a.label.toLowerCase())));
+        const exact = node => terms.includes(node.label.toLowerCase()) ||
+            (node.type === "company" && node.aliases.some(alias => terms.includes(alias.name.toLowerCase())));
+        matching.sort((a, b) => Number(exact(b)) - Number(exact(a)));
         matchCount.text(matching.length ? `${matching.length} ${matching.length === 1 ? "match" : "matches"}` : "No matches");
         function buttons(parent, items) {
             parent.selectAll("button").data(items, d => d.id).join("button")
@@ -827,6 +836,10 @@ export function createGraph(container, data, canonicalPath) {
 
     function appendMetadata(parent, node, { includeProjectType = true, showLevel = false } = {}) {
         const fields = contextFields(node, includeProjectType);
+        if (node.type === "company") {
+            for (const alias of node.aliases)
+                fields.push(alias.relationship ? `${alias.name} (${alias.relationship})` : alias.name);
+        }
         if (showLevel && node.proficiencyLabel) fields.push(node.proficiencyLabel);
         if (!fields.length && !node.period) return;
         const line = parent.append("div").attr("class", "graph-meta").text(fields.join(" · "));

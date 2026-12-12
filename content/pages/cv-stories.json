@@ -103,5 +103,29 @@
             }
         ],
         "next": "context:Agentic development"
+    },
+    "experience:Ericsson:2012-01-01:Software Developer": {
+        "title": "The mobile side of a charging prototype",
+        "sections": [
+            {
+                "heading": "The mobile side of a charging prototype",
+                "paragraphs": [
+                    "Our university team worked with Ericsson on a prototype for charging electric vehicles. Some of the team worked on connecting the charging post to the existing system. I worked on the part a driver would use on a phone.",
+                    "One thing we explored in the app was how a driver could top up an account and use the balance to pay for charging. I focused on Windows Phone and tried out HTML, JavaScript and Cordova for the mobile client."
+                ]
+            }
+        ]
+    },
+    "independent:checkedexceptions": {
+        "title": "Checking exceptions without changing C#",
+        "sections": [
+            {
+                "heading": "Checking exceptions without changing C#",
+                "paragraphs": [
+                    "I wanted to see how far I could get with a C# attribute and a Roslyn analyzer. The attribute lists the exceptions a method can throw. The interesting part was working out which exceptions could actually reach the caller.",
+                    "For example, a method might call another method that throws an exception and then catch it locally. I had to follow the control flow through the method to distinguish that case from one where the caller still needs to handle the exception."
+                ]
+            }
+        ]
     }
 }

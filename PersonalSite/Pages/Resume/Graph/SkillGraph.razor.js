@@ -246,7 +246,7 @@ export function createGraph(container, data, canonicalPath) {
             render();
         });
     controls.append("small").attr("class", "graph-hint graph-mouse-hint")
-        .text("Drag nodes · Scroll to zoom · Drag background to pan · Select a node to explore");
+        .text("Click to select · Double-click a node to read its article · Drag to move or pan · Scroll to zoom");
     const touchTools = controls.append("div").attr("class", "graph-touch-tools");
     const touchHint = touchTools.append("small").text("Tap a node to see connections");
     const move = touchTools.append("button").attr("type", "button")
@@ -696,11 +696,21 @@ export function createGraph(container, data, canonicalPath) {
                 d.fy = null;
             }));
 
-        nodeSelection.on("click", (event, d) => {
-            event.stopPropagation();
-
-            selectNode(selectedId === d.id ? null : d.id);
-        });
+        // A mouse double-click sends two clicks first. Keep the node selected
+        // throughout so Back returns to the same graph without a deselection.
+        let mouse = false;
+        nodeSelection.on("pointerdown", event => { mouse = event.pointerType === "mouse"; })
+            .on("click", (event, d) => {
+                event.stopPropagation();
+                if (mouse && selectedId === d.id) return;
+                selectNode(selectedId === d.id ? null : d.id);
+            })
+            .on("dblclick", (event, d) => {
+                if (!mouse) return;
+                event.preventDefault();
+                event.stopPropagation(); // Leave D3 double-click zoom on the background.
+                openArticle(d.id);
+            });
 
         nodeSelection.on("keydown", (event, d) => {
             if (event.key === "Escape") hidePreview();

@@ -98,8 +98,7 @@ export function createGraph(container, data, canonicalPath) {
     const graphPath = location.pathname;
     let scrollFrame;
 
-    function readState() {
-        const p = new URL(location.href).searchParams;
+    function readState(p = new URL(location.href).searchParams) {
         selectedId = allNodes.find(n => n.id === p.get("node"))?.id ?? null;
         displayMode = ["simple", "selected", "all"].includes(p.get("mode")) ? p.get("mode") : "selected";
         keySkillsOnly = p.get("key") === "1";
@@ -124,6 +123,17 @@ export function createGraph(container, data, canonicalPath) {
         if (search.property("value")) p.set("q", search.property("value"));
         return url.href;
     }
+    // Disclosures belong to the current history entry, not the shared URL.
+    function saveView(scrollY) {
+        const graphView = {
+            scrollY,
+            moreMatches: moreMatches.property("open"),
+            groups: info.selectAll("details[open], button[data-group][aria-pressed=true]")
+                .nodes().map(el => el.dataset.group)
+        };
+        history.replaceState({ ...history.state, graphView }, "");
+    }
+
     function syncUrl() {
         if (restoring) return;
 
@@ -133,14 +143,7 @@ export function createGraph(container, data, canonicalPath) {
         // Keep one history entry per selection, including the unselected graph.
         // Refine searches and filters in place so Back skips individual keystrokes.
         if (new URL(location.href).searchParams.get("node") !== selectedId) {
-            // Save disclosures before highlight replaces the outgoing article.
-            // Keep them local to this history entry and out of shared URLs.
-            const graphView = {
-                scrollY: window.scrollY,
-                moreMatches: moreMatches.property("open"),
-                groups: info.selectAll("details[open], button[data-group][aria-expanded=true]").nodes().map(el => el.dataset.group)
-            };
-            history.replaceState({ ...history.state, graphView }, "");
+            saveView(window.scrollY);
             history.pushState({ ...history.state, graphView: null }, "", url);
         } else {
             history.replaceState(history.state, "", url);
@@ -149,7 +152,7 @@ export function createGraph(container, data, canonicalPath) {
     const initialQuery = readState();
 
     const toolbar = controls.append("div").attr("class", "graph-toolbar");
-    const search = toolbar.append("input").attr("aria-label", "Find a skill, company, experience or project")
+    const search = toolbar.append("input").attr("aria-label", "Find a skill, company, role, project or industry")
         .attr("type", "search")
         .attr("class", "form-control form-control-sm")
         .attr("placeholder", "Search nodes (separate terms with commas)...").property("value", initialQuery);
@@ -159,6 +162,9 @@ export function createGraph(container, data, canonicalPath) {
     const results = matches.append("div").attr("class", "graph-tags");
     const moreMatches = matches.append("details").attr("class", "graph-application-details");
     const moreSummary = moreMatches.append("summary");
+    moreMatches.on("toggle", () => {
+        if (!matches.property("hidden")) saveView();
+    });
     const otherResults = moreMatches.append("div").attr("class", "graph-tags");
 
     const mode = toolbar.append("select")
@@ -282,9 +288,9 @@ export function createGraph(container, data, canonicalPath) {
                 .call(zoom.transform, d3.zoomIdentity);
 
             pendingCenter = false;
-            selectedId = null;
-            search.property("value", "");
-            highlight();
+            applyControls(new URLSearchParams());
+            advanced.property("open", false);
+            render();
         });
 
     const share = toolbar.append("button").attr("type", "button")
@@ -560,7 +566,7 @@ export function createGraph(container, data, canonicalPath) {
                 return group;
             });
 
-        nodeSelection.attr("aria-label", d => `${experienceLabel(d)}, ${labels[d.type]}`);
+        nodeSelection.attr("aria-label", d => `${experienceLabel(d)}, ${nodeKind(d)}`);
         nodeSelection.select("circle")
             .attr("r", radius)
             .attr("fill", d => colors[d.type])
@@ -704,7 +710,10 @@ export function createGraph(container, data, canonicalPath) {
 
     function renderMatches(matching, terms) {
         matches.property("hidden", !terms.length);
-        if (!terms.length) return;
+        if (!terms.length) {
+            moreMatches.property("open", false);
+            return;
+        }
 
         matching.sort((a, b) => Number(terms.includes(b.label.toLowerCase())) - Number(terms.includes(a.label.toLowerCase())));
         matchCount.text(matching.length ? `${matching.length} ${matching.length === 1 ? "match" : "matches"}` : "No matches");
@@ -716,7 +725,9 @@ export function createGraph(container, data, canonicalPath) {
         }
         buttons(results, matching.slice(0, 6));
         moreMatches.property("hidden", matching.length <= 6)
-            .property("open", restoring && history.state?.graphView?.moreMatches === true);
+            .property("open", matching.length > 6 && (restoring
+                ? history.state?.graphView?.moreMatches === true
+                : moreMatches.property("open")));
         if (matching.length > 6) moreSummary.text(`More matches (${matching.length - 6})`);
         buttons(otherResults, matching.slice(6));
     }
@@ -781,7 +792,7 @@ export function createGraph(container, data, canonicalPath) {
             const title = titles[heading] ?? heading;
             const groupHeader = section.append("div").attr("class", "graph-group-heading");
             groupHeader.append("h3").text(title);
-            const expanded = restoring && history.state?.graphView?.groups?.includes(heading) === true;
+            const expanded = history.state?.graphView?.groups?.includes(heading) === true;
             function tag(parent, edge) {
                 const other = otherNode(edge);
                 const button = parent.append("button").attr("type", "button").attr("class", "graph-tag")
@@ -845,7 +856,11 @@ export function createGraph(container, data, canonicalPath) {
                 if (recent.length > 6) {
                     const more = section.append("details").attr("class", "graph-application-details")
                         .attr("data-group", heading)
-                        .property("open", expanded);
+                        .property("open", expanded)
+                        .on("toggle", () => {
+                            if (more.node().isConnected && more.property("open") !==
+                                Boolean(history.state?.graphView?.groups?.includes(heading))) saveView();
+                        });
                     more.append("summary").text(`More examples (${recent.length - 6})`);
                     cards(more, recent.slice(6));
                 }
@@ -855,32 +870,49 @@ export function createGraph(container, data, canonicalPath) {
             const buckets = heading === "Demonstrated skill"
                 ? [["Key skills", group.filter(e => e.keySkill)], ["Additional skills", group.filter(e => !e.keySkill)]]
                 : [[null, group]];
-            const hasNotes = group.some(edge => edge.description);
-            for (const [label, entries] of buckets) {
-                if (!entries.length) continue;
-                if (label) section.append("div").attr("class", "graph-subheading").text(label);
-                const tags = section.append("div").attr("class", "graph-tags");
-                for (const edge of entries) {
-                    if (!edge.description) {
-                        tag(tags, edge);
-                        continue;
+            const content = section.append("div");
+            function renderSkills(notes) {
+                content.selectAll("*").remove();
+                for (const [label, entries] of buckets) {
+                    if (!entries.length) continue;
+                    if (label) content.append("div").attr("class", "graph-subheading").text(label);
+
+                    const compact = notes ? entries.filter(edge => !edge.description) : entries;
+                    if (compact.length) {
+                        const tags = content.append("div").attr("class", "graph-tags");
+                        for (const edge of compact) tag(tags, edge);
                     }
-                    const note = tags.append("div").attr("class", "graph-note");
-                    tag(note, edge);
-                    note.append("p").text(edge.description);
+
+                    if (!notes) continue;
+                    const described = entries.filter(edge => edge.description);
+                    if (!described.length) continue;
+                    const grid = content.append("div").attr("class", "graph-evidence-grid graph-notes");
+                    for (const edge of described) {
+                        const other = otherNode(edge);
+                        const card = grid.append("button").attr("type", "button").attr("class", "graph-note")
+                            .on("click", () => selectNode(other.id));
+                        card.append("strong").text(experienceLabel(other));
+                        card.append("span").text(edge.description);
+                    }
                 }
             }
 
-            if (hasNotes) {
-                const toggle = groupHeader.append("button").attr("type", "button")
-                    .attr("class", "graph-details-toggle").attr("data-group", heading)
-                    .on("click", () => showNotes(toggle.attr("aria-expanded") !== "true"));
-                function showNotes(open) {
-                    const action = open ? "Hide notes" : "Show notes";
-                    toggle.attr("aria-expanded", String(open)).attr("aria-label", `${action} for ${title}`).text(action);
-                    section.classed("graph-notes-open", open);
+            if (group.some(edge => edge.description)) {
+                const modes = groupHeader.append("div").attr("class", "graph-skill-modes")
+                    .attr("role", "group").attr("aria-label", title + " view");
+                const badges = modes.append("button").attr("type", "button").text("Badges")
+                    .on("click", () => setMode(false, true));
+                const notes = modes.append("button").attr("type", "button").text("Notes")
+                    .attr("data-group", heading).on("click", () => setMode(true, true));
+                function setMode(showNotes, remember = false) {
+                    badges.attr("aria-pressed", String(!showNotes));
+                    notes.attr("aria-pressed", String(showNotes));
+                    renderSkills(showNotes);
+                    if (remember) saveView();
                 }
-                showNotes(expanded);
+                setMode(expanded);
+            } else {
+                renderSkills(false);
             }
         }
         backToGraph(info);
@@ -896,17 +928,21 @@ export function createGraph(container, data, canonicalPath) {
         highlight();
     });
 
+    function applyControls(params) {
+        setMoving(false);
+        search.property("value", readState(params));
+        mode.property("value", displayMode);
+        keyInput.property("checked", keySkillsOnly);
+        for (const [type, input] of typeInputs) input.property("checked", enabledTypes.has(type));
+        relationInputs.select("input").property("checked", d => enabledRelations.has(d));
+    }
+
     function restore() {
         cancelAnimationFrame(scrollFrame);
         if (location.pathname !== graphPath) return;
 
         restoring = true;
-        setMoving(false);
-        search.property("value", readState());
-        mode.property("value", displayMode);
-        keyInput.property("checked", keySkillsOnly);
-        for (const [type, input] of typeInputs) input.property("checked", enabledTypes.has(type));
-        relationInputs.select("input").property("checked", d => enabledRelations.has(d));
+        applyControls();
         pendingCenter = !!selectedId;
         render();
         if (selectedId) centerSelected();
@@ -915,7 +951,7 @@ export function createGraph(container, data, canonicalPath) {
 
         // Apply the saved position after the browser restores its own scroll state.
         const view = history.state?.graphView;
-        if (view) {
+        if (view?.scrollY != null) {
             scrollFrame = requestAnimationFrame(() =>
                 window.scrollTo({ top: view.scrollY, behavior: "instant" }));
         }

@@ -243,7 +243,7 @@
 
 .resume-navigation-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .75rem;
 }
 
@@ -302,6 +302,53 @@
 
 .resume-navigation-link>.navigation-arrow {
     font-size: .65rem;
+}
+
+/* Let each column expand independently, keeping the reading order on smaller screens. */
+@media screen and (min-width: 1200px) {
+    .resume-intro, .resume-columns {
+        display: grid;
+        column-gap: clamp(2.5rem, 5vw, 4.5rem);
+        align-items: start;
+    }
+
+    .resume-intro {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        margin-bottom: 0;
+    }
+
+    .resume-navigation {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .resume-navigation-grid {
+        grid-template-columns: 1fr;
+        gap: .25rem;
+    }
+
+    .resume-summary {
+        max-width: var(--cv-reading-width);
+    }
+
+    .resume-navigation-link {
+        padding: .5rem;
+        background: transparent;
+    }
+
+    .resume-navigation-link:hover {
+        background: var(--site-tint);
+        border-color: transparent;
+    }
+
+    .resume-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .career:only-child {
+        grid-column: 1 / -1;
+    }
 }
 
 /* Mobile navigation */

@@ -16,6 +16,13 @@ main {
     padding-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
+@media screen and (min-width: 1200px) {
+    main:has(.resume-page) {
+        max-width: none;
+        width: 94%;
+    }
+}
+
 @media print {
     .app-container:has(.explore-cv) ::deep :is(.navbar, .footer) {
         display: none;

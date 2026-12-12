@@ -6,6 +6,12 @@
     max-width: calc(var(--cv-reading-width) + var(--bs-gutter-x));
 }
 
+@media screen and (min-width: 1200px) {
+    .resume-container:has(.resume-page) {
+        max-width: 100%;
+    }
+}
+
 .cv-header {
     display: flex;
     align-items: center;

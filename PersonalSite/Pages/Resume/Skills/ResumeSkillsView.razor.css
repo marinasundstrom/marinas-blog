@@ -10,6 +10,12 @@
     column-gap: 2.5rem;
 }
 
+@media screen and (min-width: 1600px) {
+    .skills-grid {
+        column-count: 3;
+    }
+}
+
 .skill-category {
     display: inline-block;
     width: 100%;

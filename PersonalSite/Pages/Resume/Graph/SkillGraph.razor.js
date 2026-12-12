@@ -137,7 +137,7 @@ export function createGraph(container, data, canonicalPath) {
             const graphView = {
                 scrollY: window.scrollY,
                 moreMatches: moreMatches.property("open"),
-                groups: info.selectAll("details[open]").nodes().map(el => el.dataset.group)
+                groups: info.selectAll("details[open], button[data-group][aria-expanded=true]").nodes().map(el => el.dataset.group)
             };
             history.replaceState({ ...history.state, graphView }, "");
             history.pushState({ ...history.state, graphView: null }, "", url);
@@ -356,13 +356,18 @@ export function createGraph(container, data, canonicalPath) {
     }
     function positionPreview() {
         if (!previewAnchor) return;
-        const a = previewAnchor.querySelector("circle").getBoundingClientRect();
+        const a = (previewAnchor.querySelector("circle") ?? previewAnchor).getBoundingClientRect();
         const b = preview.node().getBoundingClientRect();
         const margin = 8;
         const right = a.right + 12;
-        const left = right + b.width <= window.innerWidth - margin ? right : a.left - b.width - 12;
+        let left = right + b.width <= window.innerWidth - margin ? right : a.left - b.width - 12;
+        let top = a.top + (a.height - b.height) / 2;
+        if (left < margin) {
+            left = a.left + (a.width - b.width) / 2;
+            top = a.bottom + b.height + 16 <= window.innerHeight ? a.bottom + 8 : a.top - b.height - 8;
+        }
         preview.style("left", `${Math.max(margin, Math.min(left, window.innerWidth - b.width - margin))}px`)
-            .style("top", `${Math.max(margin, Math.min(a.top + a.height / 2 - b.height / 2, window.innerHeight - b.height - margin))}px`);
+            .style("top", `${Math.max(margin, Math.min(top, window.innerHeight - b.height - margin))}px`);
     }
     function showPreview(anchor, d) {
         hidePreview();
@@ -374,14 +379,22 @@ export function createGraph(container, data, canonicalPath) {
         header.append("div").text(d.label);
 
         const body = preview.append("div").attr("class", "popover-body");
+        if (d.applicationNote) {
+            body.append("div").text(d.applicationNote);
+        } else {
+            appendPreviewSummary(body, d);
+        }
+        preview.style("display", "block");
+        positionPreview();
+    }
+
+    function appendPreviewSummary(body, d) {
         if (d.proficiencyLabel)
             body.append("span").attr("class", "graph-preview-level").text(d.proficiencyLabel);
         appendMetadata(body, d, { includeProjectType: d.type !== "independent-project" });
         if (d.description)
             body.append("p").attr("class", "graph-preview-description").text(d.description);
         appendPreviewFacts(body, d);
-        preview.style("display", "block");
-        positionPreview();
     }
 
     // Summarize the full CV even when graph filters hide some connections.
@@ -743,25 +756,41 @@ export function createGraph(container, data, canonicalPath) {
             const section = body.append("section").attr("class", "graph-connection-group");
             const title = heading === "Demonstrated skill" ? "Demonstrated skills"
                 : heading === "Contains project" ? "Projects" : heading;
-            section.append("h4").text(title);
+            const groupHeader = section.append("div").attr("class", "graph-group-heading");
+            groupHeader.append("h4").text(title);
+            const expanded = restoring && history.state?.graphView?.groups?.includes(heading) === true;
             function tag(parent, edge) {
                 const other = otherNode(edge);
-                return parent.append("button").attr("type", "button").attr("class", "graph-tag")
+                const button = parent.append("button").attr("type", "button").attr("class", "graph-tag")
                     .attr("data-node-type", other.type)
                     .text(experienceLabel(other))
-                    .on("click", () => { selectNode(other.id); });
+                    .on("click", () => selectNode(other.id));
+
+                if (other.type !== "skill") return;
+                if (edge.description) button.append("span").attr("aria-hidden", "true").text(" ⓘ");
+                const skill = edge.description ? { ...other, applicationNote: edge.description } : other;
+                button.on("pointerenter", event => {
+                    if (event.pointerType !== "touch") queuePreview(button.node(), skill);
+                }).on("pointerleave", hidePreview)
+                    .on("focus", () => {
+                        if (button.node().matches(":focus-visible")) showPreview(button.node(), skill);
+                    })
+                    .on("blur", hidePreview)
+                    .on("keydown", event => {
+                        if (event.key === "Escape") hidePreview();
+                    });
             }
-            function renderConnections(parent, entries, asCards = false) {
-                const grid = parent.append("div").attr("class", asCards ? "graph-evidence-grid" : "graph-inline-list");
+            function cards(parent, entries) {
+                const grid = parent.append("div").attr("class", "graph-evidence-grid");
                 for (const edge of entries) {
                     const other = otherNode(edge);
-                    const item = grid.append("div").attr("class", asCards ? "graph-connection" : "graph-inline-item");
+                    const item = grid.append("div").attr("class", "graph-connection");
                     const row = item.append("div").attr("class", "graph-connection-header");
                     tag(row, edge);
-                    if (asCards && edge.keySkill) row.append("small").text("Key skill");
+                    if (edge.keySkill) row.append("small").text("Key skill");
                     // Experience links already include the company name.
                     const context = other.type === "experience" ? { ...other, company: null } : other;
-                    appendMetadata(asCards ? item : row, context);
+                    appendMetadata(item, context);
                     if (edge.description) item.append("div").attr("class", "graph-connection-description").text(edge.description);
                     appendProjectLinks(item, other);
                 }
@@ -770,13 +799,13 @@ export function createGraph(container, data, canonicalPath) {
                 section.classed("graph-wide", true);
                 const recent = [...group].sort((a, b) =>
                     (otherNode(b).period ?? "").localeCompare(otherNode(a).period ?? ""));
-                renderConnections(section, recent.slice(0, 6), true);
+                cards(section, recent.slice(0, 6));
                 if (recent.length > 6) {
                     const more = section.append("details").attr("class", "graph-application-details")
                         .attr("data-group", heading)
-                        .property("open", restoring && history.state?.graphView?.groups?.includes(heading) === true);
+                        .property("open", expanded);
                     more.append("summary").text(`More examples (${recent.length - 6})`);
-                    renderConnections(more, recent.slice(6), true);
+                    cards(more, recent.slice(6));
                 }
                 continue;
             }
@@ -784,15 +813,32 @@ export function createGraph(container, data, canonicalPath) {
             const buckets = heading === "Demonstrated skill"
                 ? [["Key skills", group.filter(e => e.keySkill)], ["Additional skills", group.filter(e => !e.keySkill)]]
                 : [[null, group]];
+            const hasNotes = group.some(edge => edge.description);
             for (const [label, entries] of buckets) {
                 if (!entries.length) continue;
                 if (label) section.append("div").attr("class", "graph-subheading").text(label);
-                if (entries.some(e => e.description || metadata(otherNode(e)).length)) {
-                    renderConnections(section, entries);
-                } else {
-                    const tags = section.append("div").attr("class", "graph-tags");
-                    for (const edge of entries) tag(tags, edge);
+                const tags = section.append("div").attr("class", "graph-tags");
+                for (const edge of entries) {
+                    if (!edge.description) {
+                        tag(tags, edge);
+                        continue;
+                    }
+                    const note = tags.append("div").attr("class", "graph-note");
+                    tag(note, edge);
+                    note.append("p").text(edge.description);
                 }
+            }
+
+            if (hasNotes) {
+                const toggle = groupHeader.append("button").attr("type", "button")
+                    .attr("class", "graph-details-toggle").attr("data-group", heading)
+                    .on("click", () => showNotes(toggle.attr("aria-expanded") !== "true"));
+                function showNotes(open) {
+                    const action = open ? "Hide notes" : "Show notes";
+                    toggle.attr("aria-expanded", String(open)).attr("aria-label", `${action} for ${title}`).text(action);
+                    section.classed("graph-notes-open", open);
+                }
+                showNotes(expanded);
             }
         }
         backToGraph(info);

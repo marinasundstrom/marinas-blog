@@ -160,11 +160,16 @@
                             <div class="card-body m-md-4">
                                 <h2 id="projects">Standalone projects</h2>
                                 <p class="resume-hint">Explore standalone development projects, contributions and applied skills.</p>
-                                <div class="mb-3 d-print-none">
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 d-print-none">
                                     <ResumeViewSwitch Label="Standalone project view" DefaultLabel="All projects"
                                                       AlternateLabel="Group by type" @bind-Alternate="groupProjectsByType" />
+                                    <div class="form-check mb-0">
+                                        <InputCheckbox id="highlighted-projects-first" class="form-check-input" @bind-Value="highlightedProjectsFirst" />
+                                        <label class="form-check-label" for="highlighted-projects-first">Show highlighted first</label>
+                                    </div>
                                 </div>
                                 <ExperienceProjectList Items="@resume.Projects" GroupByType="groupProjectsByType"
+                                                       HighlightedFirst="highlightedProjectsFirst"
                                                        Limit="@(groupProjectsByType || showAllProjects ? null : PreviewCount)" />
                                 @if (!groupProjectsByType)
                                 {
@@ -197,6 +202,7 @@
     private bool loadFailed;
     private bool showAllRoles;
     private bool groupProjectsByType;
+    private bool highlightedProjectsFirst;
     private bool showAllProjects;
     private bool IncludeAssignments { get; set; }
 

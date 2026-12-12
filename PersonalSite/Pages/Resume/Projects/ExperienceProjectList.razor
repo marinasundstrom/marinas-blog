@@ -1,5 +1,5 @@
 @{
-    var ordered = Items.InResumeOrder();
+    var ordered = Items.InResumeOrder(HighlightedFirst);
     var visible = Limit is int count ? ordered.Take(count) : ordered;
 }
 
@@ -23,6 +23,9 @@
 
     [Parameter]
     public bool GroupByType { get; set; }
+
+    [Parameter]
+    public bool HighlightedFirst { get; set; }
 
     [Parameter]
     public int? Limit { get; set; }

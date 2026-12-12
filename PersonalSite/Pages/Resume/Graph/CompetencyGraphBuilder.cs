@@ -140,6 +140,8 @@ public static class CompetencyGraphBuilder
                 Category: project.Subtitle,
                 Description: project.Description,
                 Period: project.FormatPeriod(),
+                Current: project.Current,
+                LastDate: project.EndDate ?? project.StartDate,
                 ProjectTypeLabel: project.Type.Label(),
                 BusinessArea: project.BusinessArea,
                 OpenSource: project.OpenSource,
@@ -184,6 +186,8 @@ public static class CompetencyGraphBuilder
                     (experience.Current
                         ? "Present"
                         : experience.EndDate?.ToString("yyyy-MM") ?? ""),
+                Current: experience.Current,
+                LastDate: (experience.EndDate ?? experience.StartDate).ToString("yyyy-MM"),
                 Company: experience.Company,
                 CompanyId: companyId,
                 Employer: employer,

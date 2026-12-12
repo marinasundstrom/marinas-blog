@@ -80,7 +80,11 @@ export function createGraph(container, data, canonicalPath) {
         if (parent?.type !== "experience" || project?.type !== "project") continue;
         project.company ||= parent.company;
         project.employer ||= parent.employer;
-        project.period ||= parent.period;
+        if (!project.period) {
+            project.period = parent.period;
+            project.current = parent.current;
+            project.lastDate = parent.lastDate;
+        }
     }
 
     const width = Math.max(container.clientWidth, 300);
@@ -950,24 +954,56 @@ export function createGraph(container, data, canonicalPath) {
             }
             if (selected.type === "company" || selected.type === "industry" || applications) {
                 section.classed("graph-wide", true);
-                const ordered = [...group].sort((a, b) => {
-                    if (hasNotes && hasSkillNote(a) !== hasSkillNote(b)) return hasSkillNote(a) ? -1 : 1;
-                    return (otherNode(b).period ?? "").localeCompare(otherNode(a).period ?? "");
-                });
-                cards(section, ordered.slice(0, 6));
-                const remaining = ordered.slice(6);
-                if (remaining.length) {
-                    const more = section.append("details").attr("class", "graph-application-details")
-                        .attr("data-group", heading)
-                        .property("open", expanded)
-                        .on("toggle", () => {
-                            if (more.node().isConnected && more.property("open") !==
-                                Boolean(history.state?.graphView?.groups?.includes(heading))) saveView();
-                        });
+                const first = section.append("div");
+                const more = group.length > 6 ? section.append("details")
+                    .attr("class", "graph-application-details")
+                    .attr("data-group", heading)
+                    .property("open", expanded)
+                    .on("toggle", () => {
+                        if (more.node().isConnected && more.property("open") !==
+                            Boolean(history.state?.graphView?.groups?.includes(heading))) saveView();
+                    }) : null;
+
+                function renderExamples(notesFirst) {
+                    const ordered = [...group].sort((a, b) => {
+                        if (notesFirst && hasSkillNote(a) !== hasSkillNote(b)) return hasSkillNote(a) ? -1 : 1;
+                        const left = otherNode(a);
+                        const right = otherNode(b);
+                        const byPeriod = (right.period ?? "").localeCompare(left.period ?? "");
+                        if (!applications) return byPeriod;
+                        return Number(right.current) - Number(left.current)
+                            || (right.lastDate ?? "").localeCompare(left.lastDate ?? "")
+                            || byPeriod;
+                    });
+                    first.selectAll("*").remove();
+                    cards(first, ordered.slice(0, 6));
+                    if (!more) return;
+                    more.selectAll("*").remove();
+                    const remaining = ordered.slice(6);
                     const notes = hasNotes ? remaining.filter(hasSkillNote).length : 0;
                     const count = notes ? ` · ${notes} more skill ${notes === 1 ? "note" : "notes"}` : "";
                     more.append("summary").text(`More examples (${remaining.length})${count}`);
                     cards(more, remaining);
+                }
+
+                // Both orders are identical when all or none of the entries have notes.
+                if (hasNotes && !group.every(hasSkillNote)) {
+                    const sort = groupHeader.append("div").attr("class", "cv-modes")
+                        .attr("role", "group").attr("aria-label", "Order skill examples");
+                    const options = sort.selectAll("button").data([false, true])
+                        .join("button").attr("type", "button")
+                        .text(recent => recent ? "Most recent" : "With notes first")
+                        .on("click", (_, recent) => {
+                            history.replaceState({ ...history.state, recentSkillExamples: recent }, "");
+                            setOrder(recent);
+                        });
+                    function setOrder(recent) {
+                        options.attr("aria-pressed", value => String(value === recent));
+                        renderExamples(!recent);
+                    }
+                    setOrder(history.state?.recentSkillExamples === true);
+                } else {
+                    renderExamples(false);
                 }
                 continue;
             }

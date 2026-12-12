@@ -16,6 +16,8 @@ public record GraphNode(
     string? Description = null,
     int? Level = null,
     string? Period = null,
+    bool Current = false,
+    string? LastDate = null,
     string? ProjectTypeLabel = null,
     string? ProficiencyLabel = null,
     string? BusinessArea = null,

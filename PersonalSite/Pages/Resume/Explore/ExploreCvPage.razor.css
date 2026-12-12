@@ -1,0 +1,140 @@
+.explore-cv {
+    max-width: 54rem;
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+}
+
+.chooser, .report {
+    margin-top: 1.5rem;
+    border-radius: 1rem;
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid var(--bs-border-color);
+    background: var(--card-surface);
+}
+
+.chooser {
+    background: var(--skill-bg);
+}
+
+.views, .examples, .search-row, .result, .report-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+.views {
+    border-bottom: 1px solid var(--skill-border);
+}
+
+.views button {
+    background: transparent;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    color: var(--bs-secondary-color);
+    padding: .5rem .65rem;
+    font-weight: 600;
+}
+
+.views button[aria-pressed=true] {
+    border-color: var(--skill-tag-text);
+    color: var(--skill-tag-text);
+}
+
+.search-row {
+    margin: .4rem 0;
+}
+
+.search-row input {
+    flex: 1 1 16rem;
+    min-width: 0;
+}
+
+.search-row .btn {
+    min-height: 44px;
+}
+
+.examples {
+    margin-top: 1rem;
+}
+
+.examples button {
+    border: 1px solid var(--skill-tag-border);
+    border-radius: .45rem;
+    color: var(--skill-tag-text);
+    background: var(--card-surface);
+    padding: .35rem .65rem;
+    font-size: .875rem;
+}
+
+.examples button:hover, .examples button:disabled {
+    background: var(--skill-tag-bg);
+}
+
+.report-heading, .result {
+    justify-content: space-between;
+}
+
+.result {
+    padding-block: .35rem;
+    gap: .1rem 1rem;
+}
+
+.result a, .focus {
+    font-weight: 600;
+}
+
+small {
+    font-size: .875rem;
+    color: var(--bs-secondary-color);
+}
+
+section {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--bs-border-color);
+}
+
+section p, .focus {
+    margin: .4rem 0 0;
+    font-size: .925rem;
+}
+
+.focus, summary {
+    color: var(--skill-tag-text);
+}
+
+summary {
+    padding-block: .5rem;
+}
+
+@media (max-width: 575px) {
+    .examples button, .result a { min-height: 44px; align-content: center; }
+    .search-row .btn { width: 100%; }
+    .views button { font-size: .9rem; }
+}
+
+@media print {
+    .report {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        font-size: 10pt;
+    }
+
+    .report, .report * {
+        color: black;
+        background: white;
+        text-decoration: none;
+    }
+
+    h3, .report-heading { break-after: avoid; }
+    section, .result { break-inside: avoid; }
+    section p, .focus, small { font-size: 10pt; }
+    section { margin-top: .5rem; padding-top: .5rem; }
+}
+
+.report-heading h2 {
+    scroll-margin-top: var(--header-offset);
+    outline: none;
+}

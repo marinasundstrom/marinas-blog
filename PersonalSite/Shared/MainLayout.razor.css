@@ -15,3 +15,17 @@ main {
 .content {
     padding-top: 1.1rem;
 }
+
+@media print {
+    .app-container:has(.explore-cv) ::deep :is(.navbar, .footer) {
+        display: none;
+    }
+
+    .app-container:has(.explore-cv), .app-container:has(.explore-cv) main,
+    .app-container:has(.explore-cv) .content {
+        display: block;
+        min-height: auto;
+        padding: 0;
+        max-width: none;
+    }
+}

@@ -36,8 +36,9 @@ function appendKind(parent, node) {
     kind.append("span").text(nodeKind(node));
 }
 
-function appendProjectLinks(parent, node) {
-    const links = [["Project website", node.link], ["Source repository", node.repository]]
+function appendLinks(parent, node, reference) {
+    const links = [["Project website", node.link], ["Source repository", node.repository],
+        [reference?.title, reference?.href]]
         .filter(([, url]) => {
             try { return ["https:", "http:"].includes(new URL(url).protocol); }
             catch { return false; }
@@ -743,21 +744,47 @@ export function createGraph(container, data, canonicalPath) {
         backToGraph(top);
         header.append("h2").attr("tabindex", -1).attr("id", markerId + "-title").text(selected.label);
         appendMetadata(header, selected, { includeProjectType: selected.type !== "independent-project", showLevel: true });
+        const articleData = selected.article;
+        if (articleData?.location) header.append("div").attr("class", "graph-meta").text(articleData.location);
+        if (articleData?.experienceSummary) header.append("div").attr("class", "graph-summary").text(articleData.experienceSummary);
         if (selected.description) header.append("p").text(selected.description);
-        appendProjectLinks(header, selected);
+        appendLinks(header, selected, articleData?.reference);
+
+        if (articleData?.achievements?.length) {
+            const contributions = info.append("section").attr("class", "graph-contributions");
+            contributions.append("h3").text("Key contributions");
+            const list = contributions.append("ul");
+            for (const achievement of articleData.achievements) {
+                const item = list.append("li");
+                item.append("strong").text(achievement.title);
+                if (achievement.description) item.append("div").text(achievement.description);
+            }
+        }
 
         const connections = links.filter(e => e.source.id === selectedId || e.target.id === selectedId);
-        info.append("h3").text(`Connections (${connections.length})`);
         const body = info.append("div").attr("class", "graph-groups");
         const otherNode = e => e.source.id === selectedId ? e.target : e.source;
         const groups = d3.group(connections, e => names(e)[e.source.id === selectedId ? 0 : 1]);
-        const priority = h => ["Demonstrated in", "Demonstrated skill"].includes(h) ? 0 : 1;
-        for (const [heading, group] of [...groups].sort(([a], [b]) => priority(a) - priority(b))) {
+        const titles = {
+            "Demonstrated skill": "Skills used",
+            "Demonstrated in": "Where I used this skill",
+            "Contains project": "Projects",
+            "Part of experience": "Role",
+            "Employment experience": "Roles",
+            "Client assignment": "Client assignments",
+            "Consulting assignment": "Consulting assignments",
+            "Industry experience": "Industries",
+            "Experience in industry": "Roles in this industry"
+        };
+        function priority([, group]) {
+            if (selected.type === "experience" && group[0].type === "contains") return 0;
+            return group[0].type === "applied" ? 1 : 2;
+        }
+        for (const [heading, group] of [...groups].sort((a, b) => priority(a) - priority(b))) {
             const section = body.append("section").attr("class", "graph-connection-group");
-            const title = heading === "Demonstrated skill" ? "Demonstrated skills"
-                : heading === "Contains project" ? "Projects" : heading;
+            const title = titles[heading] ?? heading;
             const groupHeader = section.append("div").attr("class", "graph-group-heading");
-            groupHeader.append("h4").text(title);
+            groupHeader.append("h3").text(title);
             const expanded = restoring && history.state?.graphView?.groups?.includes(heading) === true;
             function tag(parent, edge) {
                 const other = otherNode(edge);
@@ -769,9 +796,13 @@ export function createGraph(container, data, canonicalPath) {
                 if (other.type !== "skill") return;
                 if (edge.description) button.append("span").attr("aria-hidden", "true").text(" ⓘ");
                 const skill = edge.description ? { ...other, applicationNote: edge.description } : other;
-                button.on("pointerenter", event => {
-                    if (event.pointerType !== "touch") queuePreview(button.node(), skill);
-                }).on("pointerleave", hidePreview)
+                // Scrolling to a focused link can move another tag under a stationary pointer.
+                button.on("pointermove", event => {
+                    if (event.pointerType !== "touch" && previewAnchor !== button.node())
+                        queuePreview(button.node(), skill);
+                }).on("pointerleave", () => {
+                    if (!previewAnchor || previewAnchor === button.node()) hidePreview();
+                })
                     .on("focus", () => {
                         if (button.node().matches(":focus-visible")) showPreview(button.node(), skill);
                     })
@@ -781,7 +812,8 @@ export function createGraph(container, data, canonicalPath) {
                     });
             }
             function cards(parent, entries) {
-                const grid = parent.append("div").attr("class", "graph-evidence-grid");
+                const grid = parent.append("div").attr("class",
+                    selected.type === "skill" ? "graph-evidence-grid" : "graph-role-list");
                 for (const edge of entries) {
                     const other = otherNode(edge);
                     const item = grid.append("div").attr("class", "graph-connection");
@@ -791,11 +823,23 @@ export function createGraph(container, data, canonicalPath) {
                     // Experience links already include the company name.
                     const context = other.type === "experience" ? { ...other, company: null } : other;
                     appendMetadata(item, context);
-                    if (edge.description) item.append("div").attr("class", "graph-connection-description").text(edge.description);
-                    appendProjectLinks(item, other);
+                    const description = selected.type === "skill" ? edge.description : other.description;
+                    if (description) item.append("div").attr("class", "graph-connection-description").text(description);
+                    appendLinks(item, other);
                 }
             }
-            if (["Demonstrated in", "Employment experience", "Client assignment", "Consulting assignment"].includes(heading)) {
+            if (selected.type === "experience" && group[0].type === "contains") {
+                section.classed("graph-wide", true);
+                for (const edge of group) {
+                    const project = otherNode(edge);
+                    const entry = section.append("div").attr("class", "graph-project-summary");
+                    tag(entry, edge);
+                    if (project.description) entry.append("p").text(project.description);
+                }
+                continue;
+            }
+            if (selected.type === "company" || selected.type === "industry" ||
+                (selected.type === "skill" && group[0].type === "applied")) {
                 section.classed("graph-wide", true);
                 const recent = [...group].sort((a, b) =>
                     (otherNode(b).period ?? "").localeCompare(otherNode(a).period ?? ""));

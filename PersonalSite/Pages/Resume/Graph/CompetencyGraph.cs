@@ -24,7 +24,15 @@ public record GraphNode(
     string? Repository = null,
     string? Company = null,
     string? CompanyId = null,
-    string? Employer = null
+    string? Employer = null,
+    ArticleDetails? Article = null
+);
+
+public record ArticleDetails(
+    Achievement[]? Achievements = null,
+    string? ExperienceSummary = null,
+    string? Location = null,
+    LinkInfo? Reference = null
 );
 
 public record GraphEdge(

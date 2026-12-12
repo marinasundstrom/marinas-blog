@@ -77,7 +77,8 @@ public static class CompetencyGraphBuilder
                     Category: category,
                     Description: skill.Comment,
                     Level: skill.Level,
-                    ProficiencyLabel: skill.ProficiencyLabel()
+                    ProficiencyLabel: skill.ProficiencyLabel(),
+                    Article: new ArticleDetails(ExperienceSummary: skill.ExperienceSummary, Reference: skill.Link)
                 ));
             }
         }
@@ -138,7 +139,8 @@ public static class CompetencyGraphBuilder
                 BusinessArea: project.BusinessArea,
                 OpenSource: project.OpenSource,
                 Link: project.Link,
-                Repository: project.Repository
+                Repository: project.Repository,
+                Article: new ArticleDetails(Achievements: project.Achievements)
             ));
 
             if (parentId is not null)
@@ -179,7 +181,12 @@ public static class CompetencyGraphBuilder
                         : experience.EndDate?.ToString("yyyy-MM") ?? ""),
                 Company: experience.Company,
                 CompanyId: companyId,
-                Employer: employer
+                Employer: employer,
+                Article: new ArticleDetails(
+                    Achievements: experience.Achievements,
+                    Location: experience.Location,
+                    Reference: string.IsNullOrWhiteSpace(experience.Link) ? null
+                        : new LinkInfo { Title = "Company website", Href = experience.Link })
             ));
 
             AddEdge(companyId, id, experience.Consultant ? "assignment" : "employment");

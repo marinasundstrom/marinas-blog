@@ -7,14 +7,15 @@ summary: >
   models, demonstrating how developers can build interactive web
   applications using C# and .NET.
 published: 2019-05-30
-tags: [Blazor, .NET, Web, WebAssembly]
+topics: [Web development, .NET]
+tags: [Blazor, WebAssembly]
 ---
 
 This is an introductory article on Blazor.
 
 Simply put: Blazor is a framework for client-side .NET web development.
 
-<img src="https://github.com/marinasundstrom/articles/blob/master/assets/blazor_brand.png?raw=true" alt="Blazor Brand" width="150"/>
+<img src="/assets/blazor.png" alt="Blazor Brand" width="150"/>
 
 ## History
 At NDC Oslo back in 2017, Steve Sanderson, of Microsoft, held a presentation titled ["Web Apps can’t really do *that*, can they?"](https://www.youtube.com/watch?v=MiLAE6HMr10&feature=youtu.be&t=31m45s) In this presentation he, among other things, demonstrated WebAssembly (Wasm), how it works, and the benefits it brings to web development. Later, he unveiled an experiment of his: a *web component framework* for .NET, called: Blazor. Sanderson then showed how to write a basic app in C# that run directly in the browser, thanks to WebAssembly.
@@ -73,11 +74,7 @@ A basic example that comes right from the project template is the *Counter*  com
 
 Blazor apps are built using the .NET CLI.
 
-This is what it looks like when running the app:
-
-<a href="https://github.com/marinasundstrom/articles/blob/master/assets/blazor_counter.png?raw=true">
-    <img src="https://github.com/marinasundstrom/articles/blob/master/assets/blazor_counter.png?raw=true" alt="Counter Page" width="100%"/>
-</a>
+When you run the app, the counter starts at zero. Each click on **Click me** increases the count by one by default.
 
 The component can be instantiated from another component like so:
 

@@ -7,7 +7,8 @@ summary: >
   .NET, and the ongoing unification of the ecosystem from a 2021 perspective.
 published: 2021-04-25
 author: "Marina Sundström"
-tags: [.NET, C#]
+topics: [.NET]
+tags: [C#]
 ---
 
 .NET is an open-source platform for building applications for the Web, Mobile, Desktop, and Cloud. Currently, it is at version 5, which was released in November 2020.

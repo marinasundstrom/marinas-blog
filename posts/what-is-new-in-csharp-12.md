@@ -7,7 +7,8 @@ summary: >
   Illustrated with practical code examples and personal reflections
   on the evolution of the language.
 published: 2023-11-13
-tags: [C#, .NET, Programming languages]
+topics: [.NET, Programming languages]
+tags: [C#]
 ---
 
 With the advent of .NET 8 (on November 14, 2023), and .NET Conf soon to take place, let's us see what the next version of C# (12) will bring to developers.

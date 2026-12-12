@@ -8,7 +8,8 @@ summary: >
   web applications with .NET 8.
 subtitle: Understanding the basic concepts
 published: 2023-09-07
-tags: [.NET, ASP.NET Core, Web development, Blazor, Razor]
+topics: [Web development, .NET]
+tags: [ASP.NET Core, Blazor, Razor]
 ---
 
 ## Preface

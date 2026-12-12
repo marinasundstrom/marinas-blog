@@ -7,7 +7,7 @@ summary: >
   AI-assisted development. A look at the experiences, technologies and
   projects that have shaped my skills and interests over the years.
 published: 2023-01-20
-tags: [Personal]
+topics: [Career and personal experiences]
 ---
 
 Here are some of the defining events and projects in my life and career as a programmer and software developer. 

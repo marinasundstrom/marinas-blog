@@ -11,7 +11,9 @@ summary: >
   och mänskliga utmaningar som en sådan omställning kan innebära.
 published: 2026-12-07
 author: "Marina Sundström"
-tags: [Software development, AI, AI assisted development, Agile, Organization, på svenska]
+topics: [AI and development, Software engineering]
+tags: [Agile, Organization]
+language: sv
 ---
 
 ## Introduktion

@@ -7,7 +7,9 @@ summary: >
   yrkeslivet och genom egna projekt.
 published: 2026-12-06
 author: "Marina Sundström"
-tags: [Software development, Azure, Cloud, Software architecture, på svenska]
+topics: [Software architecture, Distributed systems]
+tags: [Azure, Cloud]
+language: sv
 ---
 
 Jag är systemutvecklare och har under många år arbetat med Azure, både i yrkeslivet och genom egna projekt. Mitt intresse ligger framför allt i att bygga system och förstå hur molntjänster kan nyttjas som delar av en systemarkitektur.

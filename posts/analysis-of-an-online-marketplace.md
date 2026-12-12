@@ -8,6 +8,7 @@ summary: >
   recognition and consumer trust, proposing improvements to clarify
   merchant responsibilities and enhance the shopping experience.
 published: 2023-01-18
+topics: [Software engineering]
 tags: [Business analysis]
 ---
 

@@ -7,7 +7,8 @@ summary: >
   the Mono WebAssembly SDK and the potential for .NET bindings to browser APIs
   as envisioned in 2019.
 published: 2019-10-20
-tags: [.NET, WebAssembly, WASM, JavaScript, Blazor]
+topics: [Web development, .NET]
+tags: [WebAssembly, JavaScript, Blazor]
 ---
 
 > This article was written back in 2019-06-15.

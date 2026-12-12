@@ -1,13 +1,16 @@
 /* Markdown HTML is generated at runtime and has no Razor scope attributes. */
 .prose {
   --prose-gap: var(--space-4);
-  --prose-heading-gap: var(--space-6);
+  --prose-heading-gap: 2.5rem;
   --prose-heading-after: var(--space-3);
-  max-width: 85ch;
   min-width: 0;
   font-size: 1.0625rem;
   line-height: var(--leading-relaxed);
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.prose p {
+  text-wrap: pretty;
 }
 
 .prose > * + *,
@@ -42,14 +45,43 @@
 
 .prose blockquote {
   padding-inline-start: var(--space-4);
-  border-inline-start: 3px solid var(--bs-border-color);
+  border-inline-start: 3px solid var(--site-accent);
+  font-size: 1.075em;
   color: var(--bs-secondary-color);
+}
+
+.prose :is(h2, h3, h4) {
+  text-wrap: balance;
+  line-height: 1.3;
+}
+
+.prose h2 {
+  font-size: clamp(1.45rem, 1rem + 1vw, 1.8rem);
+}
+
+.prose h3 {
+  font-size: clamp(1.2rem, 1rem + .55vw, 1.4rem);
+}
+
+.prose :not(pre) > code {
+  color: var(--site-accent);
+  background: var(--site-tint);
+  border-radius: .25rem;
+  padding: .1em .3em;
+  font-size: .9em;
 }
 
 .prose pre {
   font-size: var(--text-sm);
   line-height: 1.6;
   overflow-x: auto;
+}
+
+.prose iframe[src*="youtube.com/embed/"] {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
 }
 
 .prose img {
@@ -77,12 +109,15 @@
   }
 }
 
-[data-bs-theme='dark'] .prose section a:not(.btn):not(.badge) {
-  color: #7fc1ee;
+.prose a:not(.btn) {
+  color: var(--site-accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: .18em;
 }
 
-[data-bs-theme='dark'] .prose section a:hover:not(.btn):not(.badge) {
-  color: #a4d5f5;
+.prose a:not(.btn):hover {
+  text-decoration-color: currentColor;
 }
 
 .prose img.left,
@@ -93,13 +128,21 @@
 }
 
 .prose img.right {
-  margin: 0 0 20 20px;
+  margin: 0 0 1rem 1.25rem;
   float: right;
 }
 
 .prose img.left {
-  margin: 0 20px 20px 0;
+  margin: 0 1.25rem 1rem 0;
   float: left;
+}
+
+@media (max-width: 575.98px) {
+  .prose img:is(.left, .right) {
+    display: block;
+    float: none;
+    margin: 1rem auto;
+  }
 }
 
 .prose p + img,
@@ -110,12 +153,4 @@
 table.table td[colspan],
 table.table th[colspan] {
   text-align: center;
-}
-
-.prose section {
-  margin-bottom: 35px;
-}
-
-.prose p + section {
-  margin-top: 35px;
 }

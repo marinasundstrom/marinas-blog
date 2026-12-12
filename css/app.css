@@ -5,7 +5,10 @@
 
 :root {
   --brand-color: #52708d;
-  --brand-color-dark: #344b63;
+  --site-accent: #385e80;
+  --site-tint: #eaf1f7;
+  --site-rule: #dce4eb;
+  --header-height: 4.25rem;
 
   --font-body: 'Inter', sans-serif;
   --font-heading: 'Manrope', sans-serif;
@@ -33,12 +36,8 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
   --space-8: 3rem;
-  --header-offset: 80px;
-  --toc-accent-color: #6f42c1;
+  --header-offset: calc(var(--header-height) + 1rem);
   --card-surface: #fff;
-  --footer-heading: #434343;
-  --nav-surface: var(--brand-color);
-  --comment-text: #fff;
   --skill-tag-bg: #e4edf5;
   --skill-tag-text: #365a78;
   --skill-tag-border: #b8cddd;
@@ -58,13 +57,12 @@
   --bs-body-color-rgb: 201, 205, 210;
   --bs-heading-color: #e9ecef;
   --bs-secondary-color: #9ca3af;
-  --toc-accent-color: #b69af2;
 
   --cover-overlay: rgba(0, 0, 0, .5);
   --card-surface: #2b3137;
-  --footer-heading: #d2d2d2;
-  --nav-surface: var(--brand-color-dark);
-  --comment-text: #46464d;
+  --site-accent: #abcded;
+  --site-tint: #303e4b;
+  --site-rule: #3c4853;
   --skill-tag-bg: #283d50;
   --skill-tag-text: #bdd9f2;
   --skill-tag-border: #486581;
@@ -168,14 +166,6 @@ hr {
 }
 
 /* Shared Bootstrap components */
-.card {
-  --bs-card-bg: var(--card-surface);
-  --bs-card-border-color: rgba(0, 0, 0, .06);
-  box-shadow:
-    0 2px 8px rgba(0, 0, 0, .04),
-    0 6px 20px rgba(0, 0, 0, .06);
-}
-
 .popover {
   --bs-popover-bg: var(--card-surface);
   --bs-popover-border-color: var(--bs-border-color);
@@ -217,29 +207,6 @@ hr {
 
 [data-bs-theme='dark'] .btn-outline-secondary {
   --bs-btn-color: #f3f3f3;
-}
-
-.badge.tag {
-  background-color: var(--bs-secondary-bg);
-  color: var(--bs-secondary-color);
-  font-family: var(--font-body);
-  font-size: .75rem;
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
-  padding: .15rem .5rem;
-  border-radius: 4px;
-  transition:
-      background-color .15s ease,
-      color .15s ease;
-}
-
-a.badge.tag:hover {
-  background-color: color-mix(in srgb,
-      var(--bs-secondary-bg),
-      var(--bs-body-color) 15%);
-
-  color: var(--bs-emphasis-color);
 }
 
 /* Blazor loading and error states */

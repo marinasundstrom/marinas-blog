@@ -151,13 +151,14 @@ export async function createGraph(container, data, canonicalPath) {
             console.warn("Could not load CV stories", error);
             return new Map();
         });
-    let d3;
     try {
-        d3 = await import("https://cdn.jsdelivr.net/npm/d3@7/+esm");
-    } catch {
+        // The official D3 browser bundle exposes its API on globalThis.
+        await import("/js/d3/d3-7.9.0.min.js");
+    } catch (error) {
+        console.warn("Could not load the CV graph", error);
         return articleReader(container, nodes, stories);
     }
-    return renderGraph(container, data, canonicalPath, d3, stories);
+    return renderGraph(container, data, canonicalPath, globalThis.d3, stories);
 }
 
 function renderGraph(container, data, canonicalPath, d3, stories) {

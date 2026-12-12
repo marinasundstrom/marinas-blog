@@ -2,6 +2,7 @@
 @page "/{*slug}"
 @implements IDisposable
 @using PersonalSite.Disqus
+@using PersonalSite.Pages.About
 @using PersonalSite.Markdown
 @inject NavigationManager NavigationManager
 @inject ArticleService Articles
@@ -29,7 +30,7 @@ else if (loadingError)
 }
 else if (post is not null)
 {
-    <div class="main order-1 pb-5 container @(isArticle ? "article-page" : null)" itemscope itemtype="@(isArticle
+    <div class="main order-1 pb-5 container" itemscope itemtype="@(isArticle
              ? "https://schema.org/BlogPosting"
              : "https://schema.org/WebPage")" itemid="@CanonicalUrl">
 
@@ -47,8 +48,15 @@ else if (post is not null)
 
         <meta itemprop="inLanguage" content="@post.Language" />
         <div class="intro" lang="@post.Language">
-            <PostHeader Title="@post.Title" Subtitle="@post.Subtitle" Author="@post.Author" Published="@post.Published"
-                        Topics="@post.Topics" EstimatedTime="@(isArticle ? post.EstimatedTime : null)" CommentUrl="@CommentUrl" />
+            @if (!isArticle && post.Slug == "about-me")
+            {
+                <AboutHeader Title="@post.Title" Summary="@post.Summary" />
+            }
+            else
+            {
+                <PostHeader Title="@post.Title" Subtitle="@post.Subtitle" Author="@post.Author" Published="@post.Published"
+                            Topics="@post.Topics" EstimatedTime="@(isArticle ? post.EstimatedTime : null)" CommentUrl="@CommentUrl" />
+            }
 
             @if (post.Image is not null)
             {

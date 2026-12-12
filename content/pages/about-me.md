@@ -1,10 +1,8 @@
 ---
 title: About me
+summary: >
+  I'm a software engineer based in Skåne, Sweden, driven by curiosity and a belief in the potential of technology to improve the way we live and work.
 ---
-
-<a href="/images/profile.jpeg"> <img class="rounded-circle right" src="/images/profile.jpeg" style="height: 140px; max-width: 80%; margin-bottom: 35px" /></a>
-
-I'm a software engineer based in Skåne, Sweden, driven by curiosity and a belief in the potential of technology to improve the way we live and work.
 
 I enjoy helping businesses turn ideas and needs into practical software solutions, combining technical expertise, business understanding, and creative problem-solving.
 

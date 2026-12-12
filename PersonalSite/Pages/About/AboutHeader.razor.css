@@ -1,0 +1,47 @@
+header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .85rem 2rem;
+}
+
+.portrait {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    justify-self: center;
+}
+
+img {
+    width: clamp(6rem, 12vw, 9rem);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+h1, p { margin: 0; }
+
+p {
+    max-width: 62ch;
+    font-size: clamp(1.125rem, 1rem + .4vw, 1.35rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+}
+
+nav a {
+    padding-block: .35rem;
+    color: var(--site-accent);
+    font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+    .portrait { grid-row: 1; }
+    img { width: 4.25rem; }
+    p, nav { grid-column: 1 / -1; }
+}

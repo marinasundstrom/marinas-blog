@@ -1,0 +1,16 @@
+<header>
+    <a class="portrait" href="/images/profile.jpeg">
+        <img src="/images/profile.jpeg" alt="@SiteMetadata.Name" width="144" height="144" itemprop="image" />
+    </a>
+    <h1 itemprop="headline">@Title</h1>
+    <p>@Summary</p>
+    <nav aria-label="Explore my work">
+        <a href="/cv">View CV <span aria-hidden="true">→</span></a>
+        <a href="/portfolio">Portfolio <span aria-hidden="true">→</span></a>
+    </nav>
+</header>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = null!;
+    [Parameter] public string? Summary { get; set; }
+}

@@ -4,6 +4,7 @@ public static class SiteMetadata
 {
     public const string Name = "Marina Sundström";
     public const string SiteUrl = "https://www.sundstrom.dev";
+    public const string BuyMeACoffeeUrl = "https://www.buymeacoffee.com/marna.li";
     public const string DefaultImage = "/assets/sundstrom-social.png";
     public const string DefaultDescription =
         "Articles and personal reflections by Marina Sundström on software development, " +

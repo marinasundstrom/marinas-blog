@@ -94,6 +94,30 @@ body {
   }
 }
 
+/* Let phone content grow through landscape widths up to the tablet container. */
+@media screen and (max-width: 767.98px) {
+  :root {
+    --page-inset: clamp(1rem, 4.5vw, 1.5rem);
+    --header-height: 3.75rem;
+  }
+
+  .container {
+    max-width: 46.5rem;
+    padding-inline: var(--page-inset);
+  }
+}
+
+@media screen and (max-width: 575.98px) {
+  :root {
+    --text-h1: clamp(1.625rem, 1.25rem + 2vw, 2rem);
+    --text-h2: clamp(1.3rem, 1rem + 1.5vw, 1.55rem);
+    --text-h3: clamp(1.125rem, 1rem + .8vw, 1.3rem);
+    --text-h4: 1.1rem;
+    --text-h5: 1.0625rem;
+    --leading-relaxed: 1.65;
+  }
+}
+
 /* Base typography */
 h1,
 h2,

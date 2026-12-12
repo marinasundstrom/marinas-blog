@@ -74,7 +74,7 @@
         box-shadow: 0 .75rem 1.5rem rgb(0 0 0 / 8%);
         overflow-y: auto;
         overscroll-behavior: contain;
-        padding: .75rem max(1.5rem, (100% - 42rem) / 2) 1rem;
+        padding: .75rem max(var(--page-inset, 1.5rem), (100% - 42rem) / 2) 1rem;
         background: var(--bs-body-bg);
     }
 

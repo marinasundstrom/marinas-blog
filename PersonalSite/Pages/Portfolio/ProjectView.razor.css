@@ -81,3 +81,9 @@ img {
         aspect-ratio: 2 / 1;
     }
 }
+
+@media screen and (max-width: 575.98px) {
+    article { padding-top: 1.125rem; }
+    h2 { font-size: var(--text-h2); }
+    .project-meta, .technologies { font-size: var(--text-sm); }
+}

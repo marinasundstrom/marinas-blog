@@ -39,3 +39,10 @@ h2 a:hover {
 .summary ::deep p:last-child {
     margin-bottom: 0;
 }
+
+@media screen and (max-width: 575.98px) {
+    article { padding-block: 1.25rem; }
+    h2 { font-size: var(--text-h2); }
+    .subtitle { font-size: 1rem; }
+    .summary { margin-top: .65rem; }
+}

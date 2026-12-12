@@ -63,3 +63,7 @@
     .main { display: block; }
     .toc, .post-comments { display: none; }
 }
+
+@media screen and (max-width: 575.98px) {
+    .main { gap: 1rem; }
+}

@@ -16,6 +16,21 @@ main {
     padding-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
+@media screen and (max-width: 767.98px) {
+    main {
+        padding-bottom: 2rem;
+    }
+
+    .content {
+        padding-top: 1.125rem;
+    }
+
+    /* Main owns the phone gutter, including pages with a nested container. */
+    .content ::deep > .container {
+        padding-inline: 0;
+    }
+}
+
 @media print {
     .app-container:has(.explore-cv) ::deep :is(.navbar, .footer) {
         display: none;

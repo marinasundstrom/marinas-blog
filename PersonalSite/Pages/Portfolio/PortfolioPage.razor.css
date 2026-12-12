@@ -9,3 +9,8 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
     gap: 2rem clamp(2rem, 5vw, 4rem);
 }
+
+@media screen and (max-width: 575.98px) {
+    .portfolio-intro { margin-block: .75rem 1.25rem; }
+    .project-grid { row-gap: 1.25rem; }
+}

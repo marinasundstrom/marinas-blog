@@ -8,7 +8,9 @@
     font-weight: 500;
 }
 
-time + span::before {
-    content: "·";
-    margin-inline: -.65rem .4rem;
+@media (min-width: 768px) {
+    time + span::before {
+        content: "·";
+        margin-inline: -.65rem .4rem;
+    }
 }

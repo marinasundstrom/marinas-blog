@@ -21,3 +21,10 @@ svg {
     stroke-linecap: round;
     fill: none;
 }
+
+@media screen and (max-width: 575.98px) {
+    .site-name {
+        font-size: clamp(1.1rem, .75rem + 2vw, 1.25rem);
+        gap: .45rem;
+    }
+}

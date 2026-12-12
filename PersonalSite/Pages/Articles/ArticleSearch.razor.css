@@ -58,3 +58,9 @@ form button {
 }
 
 form button:hover { border-color: currentColor; }
+
+@media screen and (max-width: 575.98px) {
+    header { flex-wrap: wrap; gap: .25rem .5rem; }
+    input, select { font-size: 1rem; max-width: 100%; }
+    select { flex: 1 1 10rem; }
+}

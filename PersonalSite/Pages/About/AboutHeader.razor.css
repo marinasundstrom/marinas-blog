@@ -41,6 +41,10 @@ nav a {
 }
 
 @media (max-width: 575.98px) {
+    header { gap: .75rem 1rem; }
+    p { font-size: 1.0625rem; }
+    nav { gap: .25rem 1rem; }
+    nav a { min-height: 2.75rem; align-content: center; }
     .portrait { grid-row: 1; }
     img { width: 4.25rem; }
     p, nav { grid-column: 1 / -1; }

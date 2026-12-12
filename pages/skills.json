@@ -604,7 +604,7 @@
         },
         "Bootstrap": {
             "Level": 3,
-            "Comment": "Implemented web interfaces using Bootstrap, including Solid Försäkring.",
+            "Comment": "Used Bootstrap to implement web interfaces, including the customer portal our Itm8 team built for Solid Försäkring.",
             "Contexts": [
                 "Professional"
             ],

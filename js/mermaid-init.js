@@ -1,15 +1,16 @@
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs';
-
-mermaid.initialize({
-    startOnLoad: false,
-    securityLevel: 'strict',
-    theme: 'default'
-});
-
 export async function init() {
     const blocks = document.querySelectorAll(
         'pre > code.language-mermaid, pre.mermaid'
     );
+
+    if (!blocks.length) return;
+
+    const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs');
+    mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        theme: 'default'
+    });
 
     const nodes = [];
 

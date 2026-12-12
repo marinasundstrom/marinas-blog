@@ -1,0 +1,131 @@
+{
+    "experience:Teleservice Skåne AB:2014-01-01:Software Developer": {
+        "title": "Testing BLIS Messenger with real equipment",
+        "sections": [
+            {
+                "heading": "Testing BLIS Messenger with real equipment",
+                "paragraphs": [
+                    "With BLIS Messenger I could follow a message all the way from the Windows application to a pager. I wrote the software, and the product specialist and I tested it together. We could compare what I sent to the BLIS BOSS controller with what appeared on the pager.",
+                    "During my internship I was responsible for the code in both BLIS Messenger and BLIS Programmer. I stayed involved with both products throughout my time as a system developer, by then sharing the development work with colleagues."
+                ]
+            }
+        ],
+        "next": "skill:Hardware Integration"
+    },
+    "skill:Hardware Integration": {
+        "title": "Configuring equipment from a screen",
+        "sections": [
+            {
+                "heading": "From Excel to BLIS BOSS",
+                "paragraphs": [
+                    "At Teleservice, the calculations for configuring a BLIS BOSS controller used to be done in Excel. I wrote BLIS Programmer so the person entering the settings could generate the instructions for the controller in the same Windows application."
+                ]
+            },
+            {
+                "heading": "Door locks at Axis",
+                "paragraphs": [
+                    "At Axis I worked on the web screens for configuring door locks and authentication methods. I worked with the platform developers on what the device APIs needed to expose to those screens. We also had product specialists and dedicated testers on the team."
+                ]
+            }
+        ],
+        "next": "experience:Teleservice Skåne AB:2014-01-01:Software Developer"
+    },
+    "experience:Solid Försäkring:2025-01-20:Software Developer": {
+        "title": "Establishing the Blazor application structure",
+        "sections": [
+            {
+                "heading": "Establishing the Blazor application structure",
+                "paragraphs": [
+                    "Solid Försäkring supplied a Blazor template and a design for My Pages. Before the other developers on our Itm8 team joined the project, I used the template to set up the frontend and backend. I adapted some of the code and patterns from my own e-commerce projects to fit the portal.",
+                    "As we built the first screens, I helped colleagues who were new to Blazor get started with the application. We used Bootstrap for shared styles and Blazor’s CSS isolation to keep each component’s custom styles alongside its markup."
+                ]
+            }
+        ],
+        "next": "skill:Blazor"
+    },
+    "skill:Blazor": {
+        "title": "Blazor in two insurance applications",
+        "sections": [
+            {
+                "heading": "Customer onboarding at Nordengren AI",
+                "paragraphs": [
+                    "I worked directly with the business owner on the insurance site. My part included building the screens a new customer went through and connecting them to BankID for identification."
+                ]
+            },
+            {
+                "heading": "My Pages for Solid Försäkring",
+                "paragraphs": [
+                    "Our external team at Itm8 used Blazor for the self-service portal. I set up the application, helped colleagues get started with Blazor and implemented BankID authentication."
+                ]
+            }
+        ],
+        "next": "experience:Solid Försäkring:2025-01-20:Software Developer"
+    },
+    "experience:Telavox:2023-03-27:Software Developer": {
+        "title": "Mapping the Telavox application",
+        "sections": [
+            {
+                "heading": "Mapping the Telavox application",
+                "paragraphs": [
+                    "I drew diagrams of the main application as I traced how the parts of the monolith connected. I published the diagrams in Confluence, as a shared reference for the team."
+                ]
+            }
+        ],
+        "next": "context:Modernization"
+    },
+    "experience:Nordengren AI:2020-05-01:Senior Software Developer": {
+        "title": "Generating customer invoices",
+        "sections": [
+            {
+                "heading": "Generating customer invoices",
+                "paragraphs": [
+                    "I built the invoice generator using Razor templates. We could change the layout in a CSHTML file. For each invoice, the application filled in the customer and billing details, rendered the template as HTML and converted it to PDF.",
+                    "We used it for customer invoices. Generating a large batch took time because each document went through both rendering steps separately."
+                ]
+            }
+        ],
+        "next": "context:Business systems"
+    },
+    "independent:raven": {
+        "title": "Trying out language ideas in Raven",
+        "sections": [
+            {
+                "heading": "Trying out language ideas in Raven",
+                "paragraphs": [
+                    "One of my favourite things about working on Raven is that I get to be both the language designer and the person writing code in it. I can try a feature in a small program, change the compiler and try the same program again."
+                ]
+            },
+            {
+                "heading": "Working with coding agents",
+                "paragraphs": [
+                    "I started out using conversational AI to look up algorithms. These days I also give coding agents implementation, refactoring and testing tasks. I make the language design decisions and review the changes."
+                ]
+            }
+        ],
+        "next": "context:Agentic development"
+    },
+    "experience:Ericsson:2012-01-01:Software Developer": {
+        "title": "The mobile side of a charging prototype",
+        "sections": [
+            {
+                "heading": "The mobile side of a charging prototype",
+                "paragraphs": [
+                    "Our university team worked with Ericsson on a prototype for charging electric vehicles. Some of the team worked on connecting the charging post to the existing system. I worked on the part a driver would use on a phone.",
+                    "One thing we explored in the app was how a driver could top up an account and use the balance to pay for charging. I focused on Windows Phone and tried out HTML, JavaScript and Cordova for the mobile client."
+                ]
+            }
+        ]
+    },
+    "independent:checkedexceptions": {
+        "title": "Checking exceptions without changing C#",
+        "sections": [
+            {
+                "heading": "Checking exceptions without changing C#",
+                "paragraphs": [
+                    "I wanted to see how far I could get with a C# attribute and a Roslyn analyzer. The attribute lists the exceptions a method can throw. The interesting part was working out which exceptions could actually reach the caller.",
+                    "For example, a method might call another method that throws an exception and then catch it locally. I had to follow the control flow through the method to distinguish that case from one where the caller still needs to handle the exception."
+                ]
+            }
+        ]
+    }
+}

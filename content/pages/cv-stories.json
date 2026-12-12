@@ -18,7 +18,7 @@
             {
                 "heading": "From an Excel worksheet to BLIS Programmer",
                 "paragraphs": [
-                    "Teleservice developed the BLIS automation platform and its hardware. Technicians originally configured the BLIS BOSS controller using an Excel worksheet. They entered settings in cells, and formulas turned those settings into instructions for the device. I wrote BLIS Programmer to give technicians a Windows interface for the same task. We had no plans to sell it to customers.",
+                    "Teleservice developed the BLIS automation platform and its hardware. When technicians installed or updated an automation system, they needed to configure the BLIS BOSS controller. Originally, they used an Excel worksheet. They entered settings in cells, and formulas turned those settings into instructions for the device. I wrote BLIS Programmer to give technicians a Windows interface for the same task. We had no plans to sell it to customers.",
                     "Sending the instructions to the controller was a separate step. We usually used a serial connection, although there were other ways to transfer them."
                 ]
             },

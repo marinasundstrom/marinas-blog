@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.JSInterop;
 
-namespace PersonalSite.Shared;
+namespace PersonalSite.Pages.Articles;
 
 public partial class TableOfContents
 {
@@ -20,7 +20,7 @@ public partial class TableOfContents
             return;
 
         module = await JS.InvokeAsync<IJSObjectReference>("import",
-            "../Shared/TableOfContents.razor.js");
+            "./Pages/Articles/TableOfContents.razor.js");
 
         await module.InvokeVoidAsync("init");
     }

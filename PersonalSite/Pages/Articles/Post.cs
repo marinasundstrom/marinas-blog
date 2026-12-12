@@ -1,4 +1,4 @@
-namespace PersonalSite.Models;
+namespace PersonalSite.Pages.Articles;
 
 public class Post 
 {

@@ -2,10 +2,8 @@
 @page "/blog/{*slug}"
 @page "/{*slug}"
 @implements IDisposable
-@using Models
 @using PersonalSite.Disqus
 @using PersonalSite.Markdown
-@using PersonalSite.Shared
 @inject NavigationManager NavigationManager
 @inject HttpClient Http
 @inject IJSRuntime JSRuntime
@@ -177,7 +175,7 @@ else
                 SocialTitle = frontmatter.SocialTitle,
                 Subtitle = frontmatter.Subtitle,
                 Summary = frontmatter.Summary,
-                Slug = "hello-word",
+                Slug = Slug,
                 Author = frontmatter.Author,
                 Published = frontmatter.Published,
                 SocialImage = frontmatter.SocialImage,

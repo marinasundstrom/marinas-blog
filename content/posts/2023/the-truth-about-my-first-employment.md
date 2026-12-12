@@ -6,7 +6,7 @@ summary: >
   a change in management transformed a supportive work environment,
   leaving a lasting impact on my professional confidence.
 published: 2023-01-17
-tags: [Work experience] 
+topics: [Career and personal experiences]
 ---
 
 My first real job as a Software Developer was back in early 2014 to 2016 for a small-sized company that sold electronics, provided IT-services, as well as being an Internet Service Provider (ISP) - providing broadband and fiber to customers. My first assignment was [building an app for emergency response](/articles/building-software-for-emergency-response) from ground up. It was the best time ever. I worked closely with the product owner who had all the technical knowledge, testing skills, and more. He really left an impression on me. I really showed off my skills, learning a lot more in the process.

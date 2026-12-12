@@ -1,0 +1,75 @@
+@inject NavigationManager Navigation
+
+<header>
+    <h1 class="post-title mb-0" itemprop="name">Articles</h1>
+    <button @ref="toggle" type="button" class="toggle" aria-expanded="@(expanded ? "true" : "false")"
+            aria-controls="article-search" @onclick="Toggle">
+        <i class="fas @(expanded ? "fa-times" : "fa-search")" aria-hidden="true"></i>
+        <span>@(expanded ? "Close search" : "Search articles")</span>
+    </button>
+</header>
+<form id="article-search" hidden="@(!expanded)" role="search" @onkeydown="HandleKey" @onsubmit="Search" @onsubmit:preventDefault>
+    <input @ref="field" type="search" name="q" @bind="query" @bind:event="oninput" placeholder="Search articles, topics and tags" aria-label="Search articles, topics and tags" />
+    <select name="lang" aria-label="Article language" @bind="language">
+        <option value="">All languages</option>
+        <option value="en">English</option>
+        <option value="sv">Svenska</option>
+    </select>
+    <button type="submit">Search</button>
+</form>
+@if (Filter.Active)
+{
+    <div class="selection">
+        @if (Filter.Tag != null)
+        {
+            <span>Tagged <strong>@Filter.Tag</strong></span>
+        }
+        @if (Filter.Query != null)
+        {
+            <span>Results for <strong>“@Filter.Query”</strong></span>
+        }
+        @if (Filter.Language != null)
+        {
+            <span>@(Filter.Language == "sv" ? "Svenska" : "English")</span>
+        }
+        <a href="/articles">Clear filters</a>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public ArticleFilter Filter { get; set; } = null!;
+    private ElementReference toggle;
+    private ElementReference field;
+    private bool expanded;
+    private bool focusPending;
+    private string? query;
+    private string? language;
+
+    protected override void OnInitialized()
+    {
+        query = Filter.Query;
+        language = Filter.Language;
+    }
+
+    private void Toggle()
+    {
+        expanded = !expanded;
+        focusPending = true;
+    }
+
+    private void HandleKey(KeyboardEventArgs args)
+    {
+        if (args.Key == "Escape" && expanded) Toggle();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (focusPending)
+        {
+            focusPending = false;
+            await (expanded ? field : toggle).FocusAsync();
+        }
+    }
+
+    private void Search() => Navigation.NavigateTo(ArticleFilter.Create(query, Filter.Tag, language).Url);
+}

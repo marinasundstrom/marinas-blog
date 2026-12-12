@@ -4,7 +4,6 @@ using PersonalSite.Content.Articles;
 
 internal sealed class ContentProcessor(string content, string output)
 {
-    private const int PageSize = 5;
     private readonly string pages = Path.Combine(content, "pages");
     private readonly string posts = Path.Combine(content, "posts");
     private readonly string drafts = Path.Combine(content, "posts", "drafts");
@@ -131,6 +130,7 @@ internal sealed class ContentProcessor(string content, string output)
     {
         var affectedTopics = new HashSet<string>();
         var countsChanged = full;
+        var tagsChanged = full;
         var postsChanged = full;
         foreach (var path in changed.Where(path => !IsPage(path)))
         {
@@ -139,8 +139,10 @@ internal sealed class ContentProcessor(string content, string output)
             if (before is null && after is null) continue;
             // Editing text beyond the excerpt often leaves the entire index entry unchanged.
             var topicsChanged = !(before?.Topics ?? []).SequenceEqual(after?.Topics ?? []);
-            if (!topicsChanged && before is not null && after is not null &&
-                before with { Topics = after.Topics } == after) continue;
+            var changedTags = !(before?.Tags ?? []).SequenceEqual(after?.Tags ?? []);
+            if (!topicsChanged && !changedTags && before is not null && after is not null &&
+                before with { Topics = after.Topics, Tags = after.Tags } == after) continue;
+            tagsChanged |= changedTags;
             postsChanged = true;
             countsChanged |= topicsChanged;
             affectedTopics.UnionWith(before?.Topics ?? []);
@@ -150,12 +152,26 @@ internal sealed class ContentProcessor(string content, string output)
         if (!postsChanged) return;
         var published = next.Values.Select(s => s.Post).OfType<PostInfo>()
             .OrderByDescending(p => p.Published).ThenBy(p => p.Slug, StringComparer.Ordinal).ToArray();
-        var topics = published.SelectMany(post => (post.Topics ?? []).Select(topic => (topic, post)))
+        var topics = published.SelectMany(post => post.Topics.Select(topic => (topic, post)))
             .ToLookup(pair => pair.topic, pair => pair.post);
         WriteIndex(postOutput, "_index", null, published, expected);
         if (full) affectedTopics.UnionWith(topics.Select(g => g.Key));
         foreach (var topic in affectedTopics)
-            WriteIndex(topicOutput, ArticleIndexPage.TopicFilePrefix(topic), topic, topics[topic], expected);
+            WriteIndex(topicOutput, ArticleTopic.Find(topic)!.Slug, topic, topics[topic], expected);
+
+        // Filtered views and related links need metadata across all pages.
+        var catalog = Path.Combine(postOutput, "_catalog.json");
+        expected.Add(catalog);
+        WriteIfChanged(catalog, JsonSerializer.SerializeToUtf8Bytes(published));
+
+        if (tagsChanged)
+        {
+            var tags = published.SelectMany(post => post.Tags).GroupBy(tag => tag, StringComparer.OrdinalIgnoreCase)
+                .OrderBy(g => g.Key, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.Count());
+            var tagPath = Path.Combine(topicOutput, "_tags.json");
+            expected.Add(tagPath);
+            WriteIfChanged(tagPath, JsonSerializer.SerializeToUtf8Bytes(tags));
+        }
 
         if (countsChanged)
         {
@@ -176,7 +192,8 @@ internal sealed class ContentProcessor(string content, string output)
         var meta = MarkdownExtensions.GetFrontMatter<BlogFrontMatter>(text);
         if (meta is null || meta.IsDraft == true) return null;
         return new PostInfo(meta.Title, meta.Subtitle, meta.Summary, Path.GetFileNameWithoutExtension(path),
-            meta.Author, meta.Image, meta.Published, ReadingTime.Estimate(text), text.ToHtml().TruncateHtml(500), meta.ArticleTopics);
+            meta.Author, meta.Image, meta.Published, ReadingTime.Estimate(text), text.ToHtml().TruncateHtml(500), meta.ArticleTopics,
+            meta.ArticleTags, meta.Language);
     }
 
     private static void WriteIndex(string directory, string prefix, string? name,
@@ -184,7 +201,7 @@ internal sealed class ContentProcessor(string content, string output)
     {
         if (Path.GetFileName(prefix) != prefix)
             throw new InvalidOperationException($"Invalid topic filename: {prefix}");
-        var chunks = entries.Chunk(PageSize).ToArray();
+        var chunks = entries.Chunk(ArticleIndexPage.PageSize).ToArray();
         string PagePath(int number) => Path.Combine(directory, $"{prefix}-{number}.json");
         for (var i = 0; i < chunks.Length; i++)
         {

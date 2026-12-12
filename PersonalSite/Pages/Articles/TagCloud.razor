@@ -1,0 +1,20 @@
+@inject ArticleService Articles
+
+@if (tags is { Count: > 0 })
+{
+    <details>
+        <summary>Tags <span>(@tags.Count)</span></summary>
+        <div>
+            @foreach (var tag in tags.OrderBy(t => t.Key, StringComparer.OrdinalIgnoreCase))
+            {
+                <a href="@ArticleRoutes.Tag(tag.Key)" rel="tag">@tag.Key <span>@tag.Value</span></a>
+            }
+        </div>
+    </details>
+}
+
+@code {
+    private Dictionary<string, int>? tags;
+
+    protected override async Task OnInitializedAsync() => tags = await Articles.GetTagsAsync();
+}

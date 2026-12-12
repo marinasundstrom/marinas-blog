@@ -16,7 +16,7 @@
               ImageAlt="@(post?.SocialImage is not null ? post.SocialImageAlt : post?.ImageAlt)"
               Type="@(isArticle && post is not null ? "article" : "website")"
               Published="@post?.Published"
-              Topics="@post?.Topics"
+              Topics="@post?.Topics.Concat(post.Tags)"
               NoIndex="@(notFound || loadingError)" />
 
 @if (notFound)
@@ -45,7 +45,8 @@ else if (post is not null)
             <meta itemprop="description" content="@post.Summary" />
         }
 
-        <div class="intro">
+        <meta itemprop="inLanguage" content="@post.Language" />
+        <div class="intro" lang="@post.Language">
             <PostHeader Title="@post.Title" Subtitle="@post.Subtitle" Author="@post.Author" Published="@post.Published"
                         Topics="@post.Topics" EstimatedTime="@(isArticle ? post.EstimatedTime : null)" CommentUrl="@CommentUrl" />
 
@@ -72,12 +73,13 @@ else if (post is not null)
         </div>
 
         <div class="page-content">
-            <div class="prose" itemprop="@(isArticle ? "articleBody" : "text")">
+            <div class="prose" lang="@post.Language" itemprop="@(isArticle ? "articleBody" : "text")">
                 <MarkdownView Content="@post.Content" />
             </div>
 
             @if (isArticle)
             {
+                <ArticleFooter @key="post.Slug" Post="@post" />
                 <div class="post-comments" id="comments">
                     <DisqusThread @key="CommentUrl" Url="@(CommentUrl!)" />
                 </div>

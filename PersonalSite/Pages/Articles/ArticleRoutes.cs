@@ -1,3 +1,5 @@
+using PersonalSite.Content.Articles;
+
 namespace PersonalSite.Pages.Articles;
 
 internal static class ArticleRoutes
@@ -6,12 +8,10 @@ internal static class ArticleRoutes
 
     public static string Post(string slug) => $"{Index}/{slug}";
 
-    public static string Topic(string topic)
-    {
-        // A final segment containing a dot looks like a file to the Blazor development server.
-        var suffix = topic.Contains('.') ? "/" : "";
-        return $"/topics/{Uri.EscapeDataString(topic)}{suffix}";
-    }
+    public static string Topic(string name) => $"/topics/{ArticleTopic.Find(name)!.Slug}";
 
-    public static string Page(string path, int page) => page <= 1 ? path : $"{path}?page={page}";
+    public static string Tag(string name) => $"{Index}?tag={Uri.EscapeDataString(name)}";
+
+    public static string Page(string path, int page) =>
+        page <= 1 ? path : $"{path}{(path.Contains('?') ? '&' : '?')}page={page}";
 }

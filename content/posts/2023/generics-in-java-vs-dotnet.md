@@ -8,7 +8,8 @@ summary: >
   how differences in runtime design affect type safety, expressiveness
   and framework development.
 published: 2023-11-11
-tags: [C#, .NET, Java, Generics, Programming languages]
+topics: [Programming languages, .NET]
+tags: [C#, Java, Generics]
 ---
 
 ## Background

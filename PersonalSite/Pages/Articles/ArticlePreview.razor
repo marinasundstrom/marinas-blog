@@ -1,5 +1,6 @@
-<article itemprop="itemListElement" itemscope itemtype="https://schema.org/BlogPosting"
+<article lang="@Post.Language" itemprop="itemListElement" itemscope itemtype="https://schema.org/BlogPosting"
          itemid="@SiteMetadata.ArticleUrl(Post.Slug)">
+    <meta itemprop="inLanguage" content="@Post.Language" />
     <link itemprop="mainEntityOfPage" href="@SiteMetadata.ArticleUrl(Post.Slug)" />
     @if (Post.Image is not null)
     {

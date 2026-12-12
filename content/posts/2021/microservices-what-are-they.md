@@ -7,7 +7,8 @@ summary: >
   organizational implications of adopting microservices, emphasizing
   the mindset rather than the tools or size of individual services.
 published: 2021-09-01
-tags: [Microservices, Distributed applications] 
+topics: [Distributed systems, Software architecture]
+tags: [Microservices]
 ---
 
 Microservices is a hot topic in software development nowadays. Everybody wants to do it, but what is the point of it? 

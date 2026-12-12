@@ -1,10 +1,6 @@
 @implements IDisposable
 @inject ArticleService Articles
 
-<h1 class="post-title mb-0" itemprop="name">
-    @(Topic is null ? "Articles" : $"Articles about {index?.Name ?? Topic}")
-</h1>
-
 @if (notFound)
 {
     <p>No articles were found on this page.</p>
@@ -32,12 +28,13 @@ else
     }
 
     <Pagination Page="@Page" PageCount="@index.TotalPages"
-                Href="@(Topic is null ? ArticleRoutes.Index : ArticleRoutes.Topic(Topic))" />
+                Href="@(Topic is null ? Filter?.Url ?? ArticleRoutes.Index : ArticleRoutes.Topic(Topic.Name))" />
 }
 
 @code {
     [Parameter] public int Page { get; set; }
-    [Parameter] public string? Topic { get; set; }
+    [Parameter] public ArticleTopic? Topic { get; set; }
+    [Parameter] public ArticleFilter? Filter { get; set; }
 
     private ArticleIndexPage? index;
     private bool notFound;
@@ -48,7 +45,10 @@ else
     {
         try
         {
-            index = await Articles.GetIndexAsync(Page, Topic, lifetime.Token);
+            index = Filter is { Active: true }
+                ? Filter.Apply(await Articles.GetCatalogAsync(lifetime.Token), Page)
+                : await Articles.GetIndexAsync(Page, Topic, lifetime.Token);
+            notFound = !index.Posts.Any();
         }
         catch (OperationCanceledException) when (lifetime.IsCancellationRequested) { }
         catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)

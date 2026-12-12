@@ -10,7 +10,9 @@ public sealed class Post
 
     public required string Slug { get; init; }
 
-    public string[]? Topics { get; init; }
+    public required string[] Topics { get; init; }
+    public required string[] Tags { get; init; }
+    public required string Language { get; init; }
 
     public string? Author { get; init; }
 

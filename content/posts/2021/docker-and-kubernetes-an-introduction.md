@@ -9,7 +9,8 @@ summary: >
   deployments in production environments.
 published: 2021-09-01
 image: /assets/container-ship.jpeg
-tags: [Docker, Kubernetes, DevOps, Distributed applications]
+topics: [Distributed systems]
+tags: [Docker, Kubernetes, DevOps]
 ---
 
 *Updated on September 20th, 2021.*

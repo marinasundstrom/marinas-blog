@@ -7,7 +7,8 @@ summary: >
   stream rendering, form binding and pre-rendering, demonstrating
   how Blazor enables flexible web application architectures.
 published: 2023-09-02
-tags: [Blazor, .NET, ASP.NET Core, Web development]
+topics: [Web development, .NET]
+tags: [Blazor, ASP.NET Core]
 ---
 
 Some big exciting stuff is coming to Blazor on the server in ASP.NET Core 8.

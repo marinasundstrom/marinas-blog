@@ -7,7 +7,8 @@ summary: >
   languages, practical use cases and the potential of WebAssembly
   beyond the browser.
 published: 2019-05-25
-tags: [WebAssembly, Web]
+topics: [Web development]
+tags: [WebAssembly]
 ---
 
 There has been a lot of talk about WebAssembly lately. But what is it really?

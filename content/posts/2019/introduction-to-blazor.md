@@ -7,7 +7,8 @@ summary: >
   models, demonstrating how developers can build interactive web
   applications using C# and .NET.
 published: 2019-05-30
-tags: [Blazor, .NET, Web, WebAssembly]
+topics: [Web development, .NET]
+tags: [Blazor, WebAssembly]
 ---
 
 This is an introductory article on Blazor.

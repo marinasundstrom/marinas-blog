@@ -8,7 +8,8 @@ summary: >
 published: 2026-12-05
 # image: /assets/accesscontrol.jpg
 author: "Marina Sundström"
-tags: [Software development, AI, AI assisted development, på svenska]
+topics: [AI and development, Career and personal experiences]
+language: sv
 ---
 
 Sedan jag började använda AI sommaren 2024 har mitt sätt att utveckla programvara förändrats. Genom mina egna projekt har jag utforskat teknikens möjligheter och utvecklat nya arbetssätt. I den här artikeln vill jag berätta om min resa, vad jag har byggt och hur erfarenheterna längs vägen har format mitt sätt att arbeta idag.

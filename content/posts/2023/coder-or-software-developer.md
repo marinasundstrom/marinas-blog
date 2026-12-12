@@ -8,7 +8,7 @@ summary: >
   The article discusses why developing software is about more than
   simply writing code.
 published: 2023-01-19
-tags: [Software development, Programming] 
+topics: [Software engineering]
 ---
 
 I have been thinking about how I as someone who likes building software really identify myself.

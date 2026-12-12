@@ -10,8 +10,15 @@ public class BlogFrontMatter
     [YamlMember(Alias = "topics")]
     public string[]? Topics { get; set; }
 
+    [YamlMember(Alias = "language")]
+    public string Language { get; set; } = "en";
+
     [YamlIgnore]
-    public string[] ArticleTopics => (Topics ?? []).Union(Tags ?? []).ToArray();
+    public string[] ArticleTopics => ArticleTopic.Resolve(Topics);
+
+    [YamlIgnore]
+    public string[] ArticleTags => (Tags ?? []).Select(tag => tag.Trim())
+        .Where(tag => tag.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
 
     [YamlMember(Alias = "title")]
     public string Title { get; set; }

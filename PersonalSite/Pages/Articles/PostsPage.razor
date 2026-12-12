@@ -1,7 +1,7 @@
 @page "/"
 @page "/articles"
 
-<PageMetadata Title="@Title" IncludeSiteName="false" Description="@SiteMetadata.DefaultDescription" Canonical="@CanonicalUrl" />
+<PageMetadata Title="@(Filter.Tag is null ? Title : $"Articles tagged {Filter.Tag}")" NoIndex="@(Filter.Query != null)" IncludeSiteName="false" Description="@SiteMetadata.DefaultDescription" Canonical="@CanonicalUrl" />
 
 <div class="container" itemscope itemtype="https://schema.org/CollectionPage" itemid="@CanonicalUrl">
 
@@ -29,12 +29,14 @@
         </section>
 
         <section class="article-list" itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList">
-            <ArticleList @key="CurrentPage" Page="@CurrentPage" />
+            <ArticleSearch @key="Filter" Filter="@Filter" />
+            <ArticleList @key="(CurrentPage, Filter)" Page="@CurrentPage" Filter="@Filter" />
         </section>
 
         <aside class="article-topics">
             <h2>Topics</h2>
             <Topics />
+            <TagCloud />
         </aside>
 
     </div>
@@ -43,9 +45,15 @@
 @code {
     [SupplyParameterFromQuery] public int? Page { get; set; }
 
+    [SupplyParameterFromQuery(Name = "q")] public string? Query { get; set; }
+    [SupplyParameterFromQuery] public string? Tag { get; set; }
+    [SupplyParameterFromQuery(Name = "lang")] public string? Language { get; set; }
+
+    private ArticleFilter Filter => ArticleFilter.Create(Query, Tag, Language);
+
     private const string Title = "Marina Sundström – Reflections on technology, people and software development";
     private int CurrentPage => Math.Max(1, Page ?? 1);
-    private string CanonicalUrl => SiteMetadata.SiteUrl + (CurrentPage == 1
+    private string CanonicalUrl => SiteMetadata.SiteUrl + (!Filter.Active && CurrentPage == 1
         ? "/"
-        : ArticleRoutes.Page(ArticleRoutes.Index, CurrentPage));
+        : ArticleRoutes.Page(Filter.Url, CurrentPage));
 }

@@ -1,0 +1,23 @@
+footer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--site-rule);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .4rem 1rem;
+    font-size: .9rem;
+}
+
+a {
+    color: var(--site-accent);
+    text-underline-offset: .2em;
+}
+
+.tags + h2 { margin-top: 1.75rem; }
+h2 { font-size: 1.25rem; }
+ul { list-style: none; padding: 0; }
+li { margin-top: .6rem; }

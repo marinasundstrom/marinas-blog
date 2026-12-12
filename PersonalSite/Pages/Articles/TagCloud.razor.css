@@ -1,0 +1,35 @@
+details {
+    border-top: 1px solid var(--site-rule);
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+}
+
+summary {
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding-block: .5rem;
+}
+
+div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    margin-top: .5rem;
+}
+
+a {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem .65rem;
+    font-size: .85rem;
+    color: var(--site-accent);
+    background: var(--site-tint);
+    border-radius: .5rem;
+}
+
+span {
+    color: var(--bs-secondary-color);
+    font-size: .8rem;
+    font-weight: 400;
+}

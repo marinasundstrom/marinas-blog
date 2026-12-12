@@ -8,7 +8,7 @@ summary: >
   the product owner, rapid feedback loops and the rewarding experience
   of developing software that helps save lives.
 published: 2022-10-06
-tags: [Work experience]
+topics: [Career and personal experiences, Projects]
 ---
 
 I started my career back in 2014, as a part-time employee doing a project at the radio comm department at a small IT company in a small town in southern Skåne, Sweden. The company had developed a platform primarily for helping first responders (police, ambulance, firefighters). It consisted of the company's custom-made automation hardware which integrated with other technologies. Now they wanted a Windows application to allow for customers to interface with it and take advantage of all the functionality.

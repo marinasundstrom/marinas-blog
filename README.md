@@ -27,6 +27,24 @@ indexed fields change. Unchanged files retain their timestamps.
 
 Run `python3 Processor/tests/watch.py` to exercise watch mode in a disposable content tree.
 
+## Article topics, tags and language
+
+Use one to three topics from [the topic catalog](Markdown/Articles/ArticleTopic.cs).
+Each topic has a display name, a stable URL slug, an introduction and optional legacy names.
+Use free-form tags for specific tools and concepts. English is the default language.
+Set `language: sv` for articles in Swedish.
+
+```yaml
+topics: [Distributed systems, .NET]
+tags: [C#, Microservices, MassTransit, RabbitMQ]
+language: en
+```
+
+The sidebar and article previews use topics. The collapsed tag cloud and footer links
+filter by exact tag. Article search checks titles, subtitles, summaries, topics and tags.
+Related articles favor less common matches. Each shared tag contributes twice the
+weight of an equally common topic. Ties favor the same language, then newer posts.
+
 ## CV skill notes
 
 Run `dotnet run --project Processor -- --skill-coverage` for a read-only report on

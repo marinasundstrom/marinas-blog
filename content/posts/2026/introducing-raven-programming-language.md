@@ -11,7 +11,8 @@ author: "Marina Sundström"
 image: /assets/raven2.png
 social_image: /assets/raven-banner.png
 social_image_alt: Raven 
-tags: [Software development, Programming languages, Projects, .NET, Raven]
+topics: [Programming languages, Projects, .NET]
+tags: [Raven]
 ---
 
 In this article, I'm going to introduce you to Raven, a modern, general-purpose programming language for .NET.

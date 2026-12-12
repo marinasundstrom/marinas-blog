@@ -7,7 +7,8 @@ summary: >
   boundaries as ways to achieve scalability, fault tolerance and
   maintainability within a single codebase.
 published: 2021-09-06
-tags: [Software engineering, Distributed applications]
+topics: [Software architecture, Distributed systems, Software engineering]
+tags: [Microservices]
 ---
 
 One myth is that you need to "do" microservices in order to scale your service applications horizontally. This has prompted a lot of people to rewrite their existing monoliths into microservices.

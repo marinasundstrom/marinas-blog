@@ -8,7 +8,7 @@ summary: >
   into an open-source learning project.
 published: 2021-11-16
 image: /assets/accesscontrol.jpg
-tags: [Projects, .NET, Web, Distributed applications]
+topics: [Projects, .NET, Distributed systems]
 ---
 
 This is a short presentation about one of my dearest personal projects. The projects combines my passion for programming with my interest in software design - and my desire to learn.

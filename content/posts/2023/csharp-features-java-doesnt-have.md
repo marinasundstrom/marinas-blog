@@ -6,7 +6,8 @@ summary: >
   LINQ, async/await, generics and expression trees. Illustrated with code
   examples and comparisons between the two languages.
 published: 2023-04-14
-tags: [.NET, C#]
+topics: [Programming languages, .NET]
+tags: [C#, Java]
 ---
 
 In this article I list some of the major features in C# and .NET that have no direct equivalent in Java. Some of the features are just mentioned because they are so essential and cool.  

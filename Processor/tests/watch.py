@@ -11,12 +11,12 @@ subprocess.run(["dotnet", "build", "--nologo"], cwd=project, check=True)
 command = ["dotnet", str(project / "bin/Debug/net11.0/Processor.dll")]
 
 
-def post(title, tags="First", draft=False):
+def post(title, topics="Projects", draft=False):
     return f"""---
 title: {title}
 author: Example
 published: 2026-01-01
-tags: [{tags}]
+topics: [{topics}]
 draft: {str(draft).lower()}
 ---
 
@@ -35,7 +35,7 @@ def check(root):
     (pages / "about.md").write_text("About")
     for number in range(6):
         (posts / f"p{number}.md").write_text(post(f"Post {number}"))
-    (posts / "q.md").write_text(post("Q", "Other"))
+    (posts / "q.md").write_text(post("Q", "Software engineering"))
 
     def snapshot():
         return {str(p.relative_to(output)): p.stat().st_mtime_ns
@@ -87,24 +87,26 @@ def check(root):
             assert (output / "pages/cv.json").read_bytes() == page.read_bytes()
 
             p = posts / "p0.md"
-            expect(lambda: p.write_text(post("Revised")), "posts/p0.md", "posts/_index-1.json", "tags/First-1.json")
-            expect(lambda: p.write_text(post("Revised").replace("tags:", "topics:")), "posts/p0.md")
-            expect(lambda: p.write_text(post("Both").replace("tags:", "topics: [First]\ntags:")),
-                   "posts/p0.md", "posts/_index-1.json", "tags/First-1.json")
-            assert json.loads((output / "tags/index.json").read_text()) == {"First": 6, "Other": 1}
+            expect(lambda: p.write_text(post("Revised")), "posts/p0.md", "posts/_catalog.json", "posts/_index-1.json", "tags/projects-1.json")
+            tagged = post("Revised").replace("topics:", "tags: [RabbitMQ, RabbitMQ]\nlanguage: sv\ntopics:")
+            expect(lambda: p.write_text(tagged), "posts/p0.md", "posts/_catalog.json", "posts/_index-1.json", "tags/projects-1.json", "tags/_tags.json")
+            assert json.loads((output / "tags/_tags.json").read_text()) == {"RabbitMQ": 1}
+            entry = json.loads((output / "posts/_catalog.json").read_text())[0]
+            assert entry["Tags"] == ["RabbitMQ"] and entry["Topics"] == ["Projects"] and entry["Language"] == "sv"
+            assert json.loads((output / "tags/index.json").read_text()) == {"Projects": 6, "Software engineering": 1}
             long_post = post("Revised") + " sentence" * 100
-            expect(lambda: p.write_text(long_post + " A"), "posts/p0.md", "posts/_index-1.json", "tags/First-1.json")
+            expect(lambda: p.write_text(long_post + " A"), "tags/_tags.json", "posts/p0.md", "posts/_catalog.json", "posts/_index-1.json", "tags/projects-1.json")
             expect(lambda: p.write_text(long_post + " B"), "posts/p0.md")
-            expect(lambda: p.write_text(post("Revised", ".NET").replace("tags:", "topics:")), "posts/p0.md", "posts/_index-1.json",
-                   "tags/First-1.json", "tags/First-2.json", "tags/tag-.NET-1.json", "tags/index.json")
-            assert not (output / "tags/First-2.json").exists()
-            assert json.loads((output / "tags/index.json").read_text()) == {".NET": 1, "First": 5, "Other": 1}
+            expect(lambda: p.write_text(post("Revised", ".NET")), "posts/p0.md", "posts/_catalog.json", "posts/_index-1.json",
+                   "tags/projects-1.json", "tags/projects-2.json", "tags/dotnet-1.json", "tags/index.json")
+            assert not (output / "tags/projects-2.json").exists()
+            assert json.loads((output / "tags/index.json").read_text()) == {".NET": 1, "Projects": 5, "Software engineering": 1}
             expect(lambda: p.rename(posts / "a.md"), "posts/p0.md", "posts/a.md",
-                   "posts/_index-1.json", "tags/tag-.NET-1.json")
+                   "posts/_catalog.json", "posts/_index-1.json", "tags/dotnet-1.json")
             expect(lambda: (posts / "a.md").write_text(post("Draft", ".NET", True)), "posts/a.md",
-                   "posts/_index-1.json", "posts/_index-2.json", "tags/tag-.NET-1.json", "tags/index.json")
-            expect(lambda: (posts / "q.md").unlink(), "posts/q.md", "posts/_index-1.json",
-                   "posts/_index-2.json", "tags/Other-1.json", "tags/index.json")
+                   "posts/_catalog.json", "posts/_index-1.json", "posts/_index-2.json", "tags/dotnet-1.json", "tags/index.json")
+            expect(lambda: (posts / "q.md").unlink(), "posts/q.md", "posts/_catalog.json", "posts/_index-1.json",
+                   "posts/_index-2.json", "tags/software-engineering-1.json", "tags/index.json")
             expect(lambda: page.rename(pages / "new.json"), "pages/cv.json", "pages/new.json")
             expect(lambda: (pages / "new.json").unlink(), "pages/new.json")
             nested = pages / "nested"
@@ -112,9 +114,9 @@ def check(root):
             expect(lambda: (nested / "note.md").write_text("Nested"), "pages/note.md")
             expect(lambda: nested.rename(root / "removed"), "pages/note.md")
             expect(lambda: (posts / "a.md").rename(drafts / "a.md"))
-            expect(lambda: (drafts / "a.md").write_text(post("New", "New")))
+            expect(lambda: (drafts / "a.md").write_text(post("New", "Web development")))
             expect(lambda: (drafts / "a.md").rename(posts / "z.md"), "posts/z.md",
-                   "posts/_index-1.json", "posts/_index-2.json", "tags/New-1.json", "tags/index.json")
+                   "posts/_catalog.json", "posts/_index-1.json", "posts/_index-2.json", "tags/web-development-1.json", "tags/index.json")
         finally:
             proc.send_signal(signal.SIGINT)
             proc.wait(timeout=5)

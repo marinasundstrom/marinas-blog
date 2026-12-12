@@ -7,7 +7,8 @@ summary: >
   integration with ASP.NET Core and alternative service containers
   such as Autofac.
 published: 2023-11-09
-tags: [C#, .NET]
+topics: [.NET, Software architecture]
+tags: [C#, Dependency injection]
 ---
 
 Microsoft provides a nifty set of dependency injection framework abstractions, as well as a default service container (IoC) implementation. Because of this architecture, it does however allow you to plug in your favorite dependency framework, like Autofac.

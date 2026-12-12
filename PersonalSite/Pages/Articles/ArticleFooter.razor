@@ -1,0 +1,49 @@
+@inject ArticleService Articles
+@implements IDisposable
+
+@if (Post.Tags.Length > 0 || related.Length > 0)
+{
+    <footer>
+        @if (Post.Tags.Length > 0)
+        {
+            <div class="tags">
+                <strong>Tags</strong>
+                @foreach (var tag in Post.Tags)
+                {
+                    <a href="@ArticleRoutes.Tag(tag)" rel="tag" itemprop="keywords">@tag</a>
+                }
+            </div>
+        }
+        @if (related.Length > 0)
+        {
+            <h2>Related articles</h2>
+            <ul>
+                @foreach (var article in related)
+                {
+                    <li><a href="@ArticleRoutes.Post(article.Slug)" lang="@article.Language">@article.Title</a></li>
+                }
+            </ul>
+        }
+    </footer>
+}
+
+@code {
+    [Parameter, EditorRequired] public Post Post { get; set; } = null!;
+    private PostInfo[] related = [];
+    private readonly CancellationTokenSource lifetime = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            related = await Articles.GetRelatedAsync(Post, lifetime.Token);
+        }
+        catch (OperationCanceledException) when (lifetime.IsCancellationRequested) { }
+        catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException)
+        {
+            // The article and its tags remain available without recommendations.
+        }
+    }
+
+    public void Dispose() => lifetime.Cancel();
+}

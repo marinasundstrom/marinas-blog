@@ -1,36 +1,41 @@
 @page "/topics/{topic}"
 @page "/articles/tags/{topic}"
+@inject NavigationManager Navigation
 
-<PageMetadata Title="@($"Articles about {Topic}")"
-              Description="@($"Articles about {Topic} by Marina Sundström.")"
-              Canonical="@CanonicalUrl" />
+@if (subject is not null)
+{
+    <PageMetadata Title="@subject.Name" Description="@subject.Description" Canonical="@CanonicalUrl" />
 
-<div class="container" itemscope itemtype="https://schema.org/CollectionPage" itemid="@CanonicalUrl">
-    <div class="col-xxl-10">
-        <link itemprop="url" href="@CanonicalUrl" />
-
-        <meta itemprop="name" content="@($"Articles about {Topic}")" />
-
-        <meta itemprop="description" content="@($"Articles about {Topic} by Marina Sundström.")" />
-
-        <div itemprop="about" itemscope itemtype="https://schema.org/DefinedTerm" itemid="@TopicUrl">
-
-            <meta itemprop="name" content="@Topic" />
-            <link itemprop="url" href="@TopicUrl" />
-
-        </div>
-
-        <section itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList">
-            <ArticleList @key="(Topic, CurrentPage)" Page="@CurrentPage" Topic="@Topic" />
+    <div class="container" itemscope itemtype="https://schema.org/CollectionPage" itemid="@CanonicalUrl">
+        <section class="col-lg-9 col-xl-8 mx-auto" itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList">
+            <a href="/articles" class="d-inline-block mb-3">← All articles</a>
+            <h1 class="post-title mb-0" itemprop="name">@subject.Name</h1>
+            <p class="mt-3 text-body-secondary" itemprop="description">@subject.Description</p>
+            <ArticleList @key="(subject, CurrentPage)" Page="@CurrentPage" Topic="@subject" />
         </section>
     </div>
-</div>
+}
 
 @code {
     [Parameter] public string Topic { get; set; } = null!;
     [SupplyParameterFromQuery] public int? Page { get; set; }
 
+    private ArticleTopic? subject;
     private int CurrentPage => Math.Max(1, Page ?? 1);
-    private string TopicUrl => SiteMetadata.SiteUrl + ArticleRoutes.Topic(Topic);
-    private string CanonicalUrl => ArticleRoutes.Page(TopicUrl, CurrentPage);
+    private string CanonicalUrl => SiteMetadata.SiteUrl + ArticleRoutes.Page(ArticleRoutes.Topic(subject!.Name), CurrentPage);
+
+    protected override void OnParametersSet()
+    {
+        subject = ArticleTopic.Find(Topic);
+        if (subject != null) return;
+
+        // The previous topic list also included tags and the Swedish language marker.
+        var path = Topic switch
+        {
+            "på svenska" => "/articles?lang=sv",
+            "WASM" => ArticleRoutes.Tag("WebAssembly"),
+            _ => ArticleRoutes.Tag(Topic)
+        };
+        Navigation.NavigateTo(ArticleRoutes.Page(path, CurrentPage), replace: true);
+    }
 }

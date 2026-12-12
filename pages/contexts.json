@@ -39,6 +39,14 @@
         "category": "Ways of working",
         "description": "Helping colleagues understand a system or adopt a technology through guidance and documentation."
     },
+    "Collaboration with dedicated testers": {
+        "category": "Ways of working",
+        "description": "Working alongside team members whose primary responsibility is testing the software."
+    },
+    "Collaboration with product specialists": {
+        "category": "Ways of working",
+        "description": "Working with product specialists to understand how a product is used and how it should behave."
+    },
     "Joint testing with product specialists": {
         "category": "Ways of working",
         "description": "Validating software together with someone who knows the product and its operating environment."
@@ -59,9 +67,17 @@
         "category": "Ways of working",
         "description": "Working directly with a business owner to translate business needs into software."
     },
-    "Architecture forum": {
+    "Consulting assignment": {
+        "category": "Engagement type",
+        "description": "Working on a specific assignment for an external client."
+    },
+    "Kanban": {
         "category": "Ways of working",
-        "description": "Participating in a shared forum for architectural discussions across a programme."
+        "description": "Using Kanban to visualize and manage the flow of work."
+    },
+    "Cross-team collaboration": {
+        "category": "Ways of working",
+        "description": "Working with other teams to deliver changes across a shared product or programme."
     },
     "End-to-end responsibility": {
         "category": "Responsibilities",

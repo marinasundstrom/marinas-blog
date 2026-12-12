@@ -301,12 +301,18 @@
             "employmentType": "Full-time",
             "highlight": false,
             "company": "CDON",
+            "contexts": {
+                "Small team": {},
+                "Kanban": {},
+                "Product development": { "comment": "Improved product pages and the flow of product information through the marketplace." }
+            },
             "companyLogo": "/assets/logos/cdon.jpg",
             "link": "https://www.cdon.com/",
             "location": "Malmö, Sweden",
             "current": false,
             "startDate": "2022-11-14",
             "endDate": "2023-01-15",
+            "departureNote": "CDON made my position redundant in January 2023.",
             "description": "Developed the product-page experience for CDON's Nordic e-commerce marketplace across frontend and backend. Worked within a modular web architecture with independently deployed site components. Extended the Azure Functions-based data-refiner pipeline to propagate new product information to the product page, using Azure DevOps and CI/CD.",
             "skills": {
                 ".NET": {},
@@ -325,7 +331,9 @@
                 },
                 "Microsoft Azure": {},
                 "Azure DevOps": {},
-                "CI/CD": {},
+                "CI/CD": {
+                    "description": "Used Azure DevOps pipelines to release improvements to CDON’s product pages as they were ready."
+                },
                 "Full-Stack Development": {
                     "description": "Developed product pages and supporting data processing."
                 },
@@ -364,7 +372,9 @@
                         },
                         "Microsoft Azure": {},
                         "Azure DevOps": {},
-                        "CI/CD": {},
+                        "CI/CD": {
+                            "description": "Used CI/CD to ship improvements to individual product-page components."
+                        },
                         "Full-Stack Development": {
                             "description": "Developed product pages and supporting data processing."
                         },
@@ -409,7 +419,8 @@
         {
             "title": "Software Developer",
             "contexts": {
-                "Architecture forum": {},
+                "Small team": {},
+                "Cross-team collaboration": {},
                 "Modernization": { "comment": "Worked with legacy database imports and service integrations for the new ownership-transfer process." }
             },
             "employmentType": "Contract",
@@ -422,7 +433,7 @@
             "current": false,
             "startDate": "2022-04-20",
             "endDate": "2022-09-12",
-            "description": "Contributed to backend services for a new apartment ownership-transfer process within HSB's modernization programme. Worked with ASP.NET Core, legacy database imports and service integrations, and helped colleagues debug local services interacting with shared Azure Service Bus infrastructure. Participated in the programme's architecture forum.",
+            "description": "Worked in a small team on backend services for a new apartment ownership-transfer process, collaborating with other teams in HSB's modernization programme. Worked with ASP.NET Core, legacy database imports and service integrations, and helped colleagues debug local services interacting with shared Azure Service Bus infrastructure.",
             "skills": {
                 ".NET": {},
                 "C#": {
@@ -514,7 +525,7 @@
         {
             "title": ".NET Developer",
             "contexts": {
-                "Established product": {}
+                "Internal systems": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -751,6 +762,9 @@
         },
         {
             "title": "Software Developer",
+            "contexts": {
+                "Direct collaboration with business owners": {}
+            },
             "employmentType": "Contract",
             "consultant": true,
             "for": "ESSIQ AB",
@@ -761,7 +775,7 @@
             "current": false,
             "startDate": "2020-02-01",
             "endDate": "2020-05-01",
-            "description": "Developed a customer-facing insurance commerce solution during an initial consulting assignment, working across frontend and backend with ASP.NET Core and Blazor. Implemented BankID-based customer onboarding and authentication. Continued developing the platform in a subsequent full-time role.",
+            "description": "During the initial consulting assignment, I worked directly with the business owner to develop a customer-facing insurance commerce solution using ASP.NET Core and Blazor. Implemented BankID-based customer onboarding and authentication. Continued developing the platform in a subsequent full-time role.",
             "skills": {
                 ".NET": {},
                 "C#": {
@@ -974,6 +988,11 @@
         },
         {
             "title": "Software Engineer",
+            "contexts": {
+                "Collaboration with dedicated testers": {},
+                "Hardware–software integration": {},
+                "Product development": {}
+            },
             "employmentType": "Contract",
             "consultant": true,
             "for": "ESSIQ AB",
@@ -1058,7 +1077,9 @@
         {
             "title": "Web Developer",
             "contexts": {
+                "Collaboration with dedicated testers": {},
                 "Cross-functional team": { "comment": "Collaborated with platform developers, product specialists and hardware testers." },
+                "Collaboration with product specialists": {},
                 "Hardware–software integration": {},
                 "Product development": {}
             },
@@ -1419,6 +1440,10 @@
         },
         {
             "title": "System Developer",
+            "contexts": {
+                "Internal systems": {},
+                "Customer solutions": {}
+            },
             "employmentType": "Full-time",
             "company": "Teleservice Skåne AB",
             "companyLogo": "/assets/logos/teleservice.jpg",
@@ -1474,7 +1499,10 @@
             "projects": [
                 {
                     "title": "TBR – Broadband and fibre provisioning",
-                    "description": "Developed and maintained software supporting provisioning and customer information.",
+                    "contexts": {
+                        "Internal systems": {}
+                    },
+                    "description": "Developed and maintained TBR, an internal system for broadband and fibre provisioning and customer information management.",
                     "achievements": [
                         {
                             "title": "Provisioning and incident workflows",
@@ -1496,7 +1524,8 @@
                 {
                     "title": "FDT item-register tool",
                     "contexts": {
-                        "Customer solutions": {}
+                        "Customer solutions": {},
+                        "Consulting assignment": {}
                     },
                     "description": "Developed a specialized item-register application for a customer.",
                     "skills": {
@@ -1537,14 +1566,14 @@
                 "Hardware–software integration": {},
                 "Joint testing with product specialists": {}
             },
-            "description": "Started at Teleservice by working on BLIS, an emergency-alarm and automation system used by rescue services and industrial facilities. BLIS BOSS was the hardware controller within the system. I built BLIS Messenger, a Windows application integrating with the controller to send messages to handheld devices and pagers and trigger automation such as relays, doors and voice announcements. I also rebuilt BLIS Programmer, a Windows application for configuring the controller. The work used C#, .NET Framework, WPF, XAML and MVVM and involved continuous development and testing against real hardware and communication infrastructure together with the product’s technical specialist.",
+            "description": "Started at Teleservice by working on BLIS, an emergency-alarm and automation system used by rescue services and industrial facilities. BLIS BOSS was the hardware controller within the system. I built BLIS Messenger, a Windows application integrating with the controller to send messages to handheld devices and pagers and trigger automation such as relays, doors and voice announcements. I also built BLIS Programmer, a new Windows interface that replaced calculations previously done in Excel and generated the instructions needed to configure BLIS BOSS. The work used C#, .NET Framework, WPF, XAML and MVVM and involved continuous development and testing against real hardware and communication infrastructure together with the product’s technical specialist.",
             "skills": {
                 ".NET": {},
                 "C#": {
                     "keySkill": true
                 },
                 "WPF": {
-                    "description": "Built BLIS Messenger and rebuilt BLIS Programmer.",
+                    "description": "Used WPF to build the interfaces for BLIS Messenger and BLIS Programmer.",
                     "keySkill": true
                 },
                 "MVVM": {
@@ -1554,11 +1583,11 @@
                     "keySkill": true
                 },
                 "Hardware Integration": {
-                    "description": "Integrated Windows applications with the BLIS BOSS hardware controller and tested functionality against real hardware.",
+                    "description": "Integrated BLIS Messenger with BLIS BOSS and tested the configuration instructions generated by BLIS Programmer with the controller.",
                     "keySkill": true
                 },
                 "Desktop application development": {
-                    "description": "Built BLIS Messenger and rebuilt BLIS Programmer."
+                    "description": "Built Windows applications for emergency messaging and automation controller configuration."
                 },
                 ".NET Framework": {
                     "description": "Used .NET Framework for BLIS applications."
@@ -1609,8 +1638,12 @@
                 },
                 {
                     "title": "BLIS Programmer",
+                    "contexts": {
+                        "Hardware–software integration": {},
+                        "Joint testing with product specialists": { "comment": "Tested BLIS BOSS configuration with the product specialist." }
+                    },
                     "businessArea": "Radiocommunications",
-                    "description": "Rebuilt the Windows application for configuring the BLIS BOSS hardware controller.",
+                    "description": "Developed a new Windows interface for calculations previously performed in Excel spreadsheets. BLIS Programmer used the results to generate configuration instructions for BLIS BOSS, the hardware controller for the BLIS automation platform.",
                     "skills": {
                         "C#": {
                             "keySkill": true
@@ -1618,7 +1651,7 @@
                         ".NET Framework": {},
                         "WPF": {
                             "keySkill": true,
-                            "description": "Rebuilt the Windows-based configuration application for the BLIS BOSS controller."
+                            "description": "Built a WPF interface to replace the spreadsheet-based configuration workflow."
                         },
                         "XAML": {},
                         "MVVM": {
@@ -1626,7 +1659,7 @@
                         },
                         "Hardware Integration": {
                             "keySkill": true,
-                            "description": "Integrated BLIS Programmer with the BLIS BOSS controller to support device configuration."
+                            "description": "Generated the instructions needed to configure the BLIS BOSS controller."
                         },
                         "Desktop application development": {
                             "keySkill": true
@@ -1641,7 +1674,7 @@
         {
             "title": "Software Developer",
             "contexts": {
-                "Internal systems": {}
+                "Prototyping": {}
             },
             "employmentType": "Temporary",
             "company": "Ericsson",
@@ -1651,7 +1684,7 @@
             "current": false,
             "startDate": "2012-06-01",
             "endDate": "2012-08-01",
-            "description": "Continued work from a university software-engineering project on an internal electric-vehicle charging concept. I developed mobile applications using JavaScript and Apache Cordova and contributed to the supporting web portal, giving me early experience working on a product concept across mobile and web.",
+            "description": "Continued developing the electric-vehicle charging proof of concept from my university project at Ericsson. I built mobile applications with JavaScript and Apache Cordova and contributed to the supporting web portal.",
             "skills": {
                 "Software development": {},
                 "Mobile development": {
@@ -1673,6 +1706,9 @@
         },
         {
             "title": "Software Developer",
+            "contexts": {
+                "Prototyping": {}
+            },
             "employmentType": "Internship",
             "company": "Ericsson",
             "companyLogo": "/assets/logos/ericsson.jpg",
@@ -1681,7 +1717,7 @@
             "current": false,
             "startDate": "2012-01-01",
             "endDate": "2012-06-01",
-            "description": "Worked with Ericsson as part of a university software-engineering project exploring an electric-vehicle charging concept. My part focused on a Windows Phone application and evaluating approaches for building the mobile client, including HTML, JavaScript, and Apache Cordova.",
+            "description": "Worked with Ericsson on a proof of concept for electric-vehicle charging as part of a university software engineering project. I focused on a Windows Phone application and evaluated approaches to building the mobile client using HTML, JavaScript and Apache Cordova.",
             "skills": {
                 "Software development": {},
                 "Mobile development": {

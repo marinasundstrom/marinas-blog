@@ -877,6 +877,7 @@ export function createGraph(container, data, canonicalPath) {
         if (articleData?.location) header.append("div").attr("class", "graph-meta").text(articleData.location);
         if (articleData?.experienceSummary) header.append("div").attr("class", "graph-summary").text(articleData.experienceSummary);
         if (selected.description) header.append("p").text(selected.description);
+        if (articleData?.departureNote?.trim()) header.append("p").attr("class", "small text-body-secondary").text(articleData.departureNote);
         appendLinks(header, selected, articleData?.reference);
 
         if (articleData?.achievements?.length) {

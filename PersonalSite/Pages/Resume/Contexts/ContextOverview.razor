@@ -1,0 +1,65 @@
+@if (groups.Length > 0)
+{
+    <section class="context-overview" aria-labelledby="context-heading">
+        <div class="context-heading">
+            <h3 id="context-heading">Work contexts</h3>
+            @if (highlights.Length > 0 && highlights.Length < names.Length)
+            {
+                <button type="button" aria-expanded="@(expanded ? "true" : "false")"
+                        aria-controls="context-list" @onclick="() => expanded = !expanded">
+                    @(expanded ? "Show fewer" : $"Show all ({names.Length})")
+                </button>
+            }
+        </div>
+        <div id="context-list">
+            @if (!expanded && highlights.Length > 0)
+            {
+                @Links(highlights)
+            }
+            else
+            {
+                @foreach (var group in groups)
+                {
+                    <h4>@group.Key</h4>
+                    @Links(group)
+                }
+            }
+        </div>
+    </section>
+}
+
+@code {
+    [Parameter, EditorRequired] public ResumeDocument Resume { get; set; } = null!;
+
+    private static readonly string[] Featured =
+    [
+        "Business systems", "Product development", "Modernization",
+        "Hardware–software integration", "Cross-functional team", "AI-assisted development"
+    ];
+
+    private bool expanded;
+    private string[] names = [];
+    private string[] highlights = [];
+    private IGrouping<string, string>[] groups = [];
+
+    protected override void OnParametersSet()
+    {
+        var projects = Resume.Experience.SelectMany(role => role.Projects).Concat(Resume.Projects);
+        names = Resume.Experience.SelectMany(role => role.Contexts.Keys)
+            .Concat(projects.SelectMany(project => project.Contexts.Keys))
+            .Distinct().Order(StringComparer.OrdinalIgnoreCase).ToArray();
+        highlights = Featured.Intersect(names).ToArray();
+        groups = names.GroupBy(name => Resume.ContextCatalog[name].Category)
+            .OrderBy(group => group.Key, StringComparer.OrdinalIgnoreCase).ToArray();
+    }
+
+    private RenderFragment Links(IEnumerable<string> items) => @<ul>
+        @foreach (var name in items)
+        {
+            <li>
+                <a href="/cv/interactive?node=@(Uri.EscapeDataString($"context:{name}"))#article"
+                   data-context="@name" data-context-note="@Resume.ContextCatalog[name].Description">@name</a>
+            </li>
+        }
+    </ul>;
+}

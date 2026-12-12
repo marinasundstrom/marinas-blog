@@ -615,3 +615,7 @@
     .skill-graph ::deep .graph-application-note { font-size: .9375rem; }
     .skill-graph ::deep .graph-info header p { margin-top: .875rem; line-height: 1.6; }
 }
+
+.skill-graph ::deep .graph-tag[data-node-type="context"] {
+    border-left: 3px solid #328899;
+}

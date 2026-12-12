@@ -7,6 +7,7 @@ const colors = {
     company: "#64748b",
     project: "#9575bd",
     "independent-project": "#c276a0",
+    context: "#328899",
     industry: "#b48c42"
 };
 
@@ -16,6 +17,7 @@ const structural = {
     employment: ["Employment experience", "Employer"],
     assignment: ["Client assignment", "Client company"],
     consultancy: ["Consulting assignment", "Consulting employer"],
+    context: ["Work context", "Work in this context"],
     industry: ["Industry experience", "Experience in industry"]
 };
 const relation = e => e.type === "related" ? e.relationshipType : e.type;
@@ -28,7 +30,7 @@ const contextFields = (n, includeKind = true) => [
 ].filter(Boolean);
 const metadata = n => [...contextFields(n), n.period].filter(Boolean);
 const nodeKind = d => d.type === "independent-project" ? d.projectTypeLabel || "Standalone project" :
-    ({skill: "Skill", experience: "Professional experience", company: "Company", project: "Work project", industry: "Industry"})[d.type];
+    ({skill: "Skill", experience: "Professional experience", company: "Company", project: "Work project", industry: "Industry", context: "Work context"})[d.type];
 
 // Quote only a sentence that names the skill, preserving the original wording.
 function skillExcerpt(description, skill) {
@@ -118,6 +120,7 @@ export function createGraph(container, data, canonicalPath) {
     let restoring = true;
     let pendingCenter = false;
     const typeKeys = Object.keys(colors);
+    const defaultTypes = typeKeys.filter(type => type !== "context");
     const typeInputs = new Map();
     const graphPath = location.pathname;
     let scrollFrame;
@@ -129,7 +132,7 @@ export function createGraph(container, data, canonicalPath) {
         keySkillsOnly = p.get("key") === "1";
         for (const [set, keys, param] of [[enabledTypes, typeKeys, "types"], [enabledRelations, relationKeys, "relations"]]) {
             set.clear();
-            const values = p.has(param) ? p.get(param).split(",") : keys;
+            const values = p.has(param) ? p.get(param).split(",") : param === "types" ? defaultTypes : keys;
             for (const key of keys) if (values.includes(key)) set.add(key);
         }
         if (selectedId) enabledTypes.add(allNodes.find(n => n.id === selectedId).type);
@@ -145,7 +148,8 @@ export function createGraph(container, data, canonicalPath) {
         if (selectedId) p.set("node", selectedId);
         if (displayMode !== "selected") p.set("mode", displayMode);
         if (keySkillsOnly) p.set("key", "1");
-        if (enabledTypes.size !== typeKeys.length) p.set("types", typeKeys.filter(k => enabledTypes.has(k)).join(","));
+        if (enabledTypes.size !== defaultTypes.length || enabledTypes.has("context"))
+            p.set("types", typeKeys.filter(k => enabledTypes.has(k)).join(","));
         if (enabledRelations.size !== relationKeys.length) p.set("relations", relationKeys.filter(k => enabledRelations.has(k)).join(","));
         if (search.property("value")) p.set("q", search.property("value"));
         return url.href;
@@ -184,7 +188,7 @@ export function createGraph(container, data, canonicalPath) {
     const initialQuery = readState();
 
     const toolbar = controls.append("div").attr("class", "graph-toolbar");
-    const search = toolbar.append("input").attr("aria-label", "Find a skill, company, role, project or industry")
+    const search = toolbar.append("input").attr("aria-label", "Find a skill, company, role, project, industry or work context")
         .attr("type", "search")
         .attr("class", "form-control form-control-sm")
         .attr("placeholder", "Search nodes (separate terms with commas)...").property("value", initialQuery);
@@ -215,6 +219,7 @@ export function createGraph(container, data, canonicalPath) {
         company: "Companies",
         project: "Work projects",
         "independent-project": "Standalone projects",
+        context: "Work contexts",
         industry: "Industries"
     };
 
@@ -357,11 +362,22 @@ export function createGraph(container, data, canonicalPath) {
         const k = 1.5;
         svg.interrupt().call(zoom.transform, d3.zoomIdentity.translate(width / 2, height / 2).scale(k).translate(-node.x, -node.y));
     }
+    function showSelection() {
+        // A context can be opened from search or an article while hidden on the canvas.
+        if (nodesById.get(selectedId)?.type === "context" && !enabledTypes.has("context")) {
+            enabledTypes.add("context");
+            typeInputs.get("context").property("checked", true);
+            render();
+        } else {
+            highlight();
+        }
+    }
+
     function selectNode(id) {
         // Keep the viewport still while exploring neighboring nodes.
         pendingCenter = false;
         selectedId = id;
-        highlight();
+        showSelection();
     }
 
     function selectMatch(id) {
@@ -378,7 +394,7 @@ export function createGraph(container, data, canonicalPath) {
         const changed = selectedId !== id;
         selectedId = id;
         readingArticle = true;
-        highlight();
+        showSelection();
         if (changed) {
             pendingCenter = simulation.alpha() > simulation.alphaMin();
             centerSelected();
@@ -509,7 +525,7 @@ export function createGraph(container, data, canonicalPath) {
                 fact([title, role.period].filter(Boolean).join(" · "));
             }
             if (connections.length > 3) fact(`+${connections.length - 3} more`);
-        } else if (node.type === "industry") {
+        } else if (node.type === "industry" || node.type === "context") {
             list("Companies", connections.map(e => other(e).company));
         } else {
             const key = applications.filter(e => e.keySkill);
@@ -765,7 +781,8 @@ export function createGraph(container, data, canonicalPath) {
         if (selectedId) {
             focused.add(selectedId);
         } else if (terms.length) {
-            for (const node of nodes) {
+            for (const node of allNodes) {
+                if (node.type !== "context" && !enabledTypes.has(node.type)) continue;
                 if ([node.label, ...metadata(node), ...node.aliases.map(alias => alias.name)].some(value =>
                     terms.some(term => String(value).toLowerCase().includes(term))))
                     focused.add(node.id);
@@ -802,7 +819,7 @@ export function createGraph(container, data, canonicalPath) {
             .attr("stroke-width", d =>
                 focused.has(d.id) ? 3 : 1.5);
 
-        renderMatches(terms.length ? nodes.filter(n => focused.has(n.id)) : [], terms);
+        renderMatches(terms.length ? allNodes.filter(n => focused.has(n.id)) : [], terms);
         nodeSelection.attr("aria-pressed", d => String(d.id === selectedId));
         renderSelection(nodesById.get(selectedId), neighbors.size - 1);
     }
@@ -874,9 +891,27 @@ export function createGraph(container, data, canonicalPath) {
         }
 
         const connections = links.filter(e => e.source.id === selectedId || e.target.id === selectedId);
+        if (!enabledTypes.has("context") && enabledRelations.has("context")) {
+            for (const edge of allEdges) {
+                if (edge.type === "context" && edge.source === selectedId)
+                    connections.push({ ...edge, source: selected, target: nodesById.get(edge.target) });
+            }
+        }
         const body = article.append("div").attr("class", "graph-groups");
         const otherNode = e => e.source.id === selectedId ? e.target : e.source;
         const groups = d3.group(connections, e => names(e)[e.source.id === selectedId ? 0 : 1]);
+        if (selected.type === "context") {
+            const work = new Set(connections.map(edge => otherNode(edge).id));
+            const roles = connections.filter(edge => otherNode(edge).type === "experience").length;
+            const projects = work.size - roles;
+            header.append("div").attr("class", "graph-summary")
+                .text(`${roles} ${roles === 1 ? "role" : "roles"} · ${projects} ${projects === 1 ? "project" : "projects"}`);
+            // Aggregate only skills from the work shown here. Do not add inferred graph edges.
+            const skills = new Set(links.filter(edge => edge.type === "applied" && work.has(edge.source.id))
+                .map(edge => edge.target));
+            if (skills.size) groups.set("Skills used in this context",
+                [...skills].map(target => ({ source: selected, target })));
+        }
         const titles = {
             "Demonstrated skill": "Skills used",
             "Demonstrated in": "Where I used this skill",
@@ -947,7 +982,9 @@ export function createGraph(container, data, canonicalPath) {
                         context = { ...other, company: null, employer: null, period: other.ownPeriod };
                     }
                     appendMetadata(item, context);
-                    if (applications) {
+                    if (selected.type === "context" && edge.description) {
+                        item.append("p").attr("class", "graph-application-note").text(edge.description);
+                    } else if (applications) {
                         // Keep the overview concise when dedicated notes are available.
                         const note = edge.description?.trim();
                         const text = hasNotes ? note : skillExcerpt(other.description, selected.label);
@@ -968,7 +1005,7 @@ export function createGraph(container, data, canonicalPath) {
                 cards(section, group);
                 continue;
             }
-            if (selected.type === "company" || selected.type === "industry" || applications) {
+            if (selected.type === "company" || selected.type === "industry" || (selected.type === "context" && group[0].type === "context") || applications) {
                 section.classed("graph-wide", true);
                 const recent = [...group].sort((a, b) => {
                     const left = otherNode(a);
@@ -1037,6 +1074,7 @@ export function createGraph(container, data, canonicalPath) {
                 continue;
             }
             if (heading === "Demonstrated skill") section.classed("graph-wide", true);
+            if (selected.type === "context") section.classed("graph-wide", true);
             const buckets = heading === "Demonstrated skill"
                 ? [["Key skills", group.filter(e => e.keySkill)], ["Additional skills", group.filter(e => !e.keySkill)]]
                 : [[null, group]];

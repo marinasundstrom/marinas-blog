@@ -126,6 +126,17 @@ public static class CompetencyGraphBuilder
             }
         }
 
+        void AddContexts(string source, Dictionary<string, Contexts.ContextUse> contexts)
+        {
+            foreach (var (name, use) in contexts)
+            {
+                var definition = resume.ContextCatalog[name];
+                var id = $"context:{name}";
+                AddNode(new GraphNode(id, name, "context", definition.Category, definition.Description));
+                AddEdge(source, id, "context", description: use.Comment);
+            }
+        }
+
         void AddProject(
             ExperienceProject project,
             string id,
@@ -153,6 +164,7 @@ public static class CompetencyGraphBuilder
             if (parentId is not null)
                 AddEdge(parentId, id, "contains");
 
+            AddContexts(id, project.Contexts);
             AddSkillApplications(id, project.Skills);
         }
 
@@ -203,6 +215,7 @@ public static class CompetencyGraphBuilder
             if (!string.IsNullOrWhiteSpace(employer))
                 AddEdge(AddCompany(employer), id, "consultancy");
 
+            AddContexts(id, experience.Contexts);
             AddSkillApplications(id, experience.Skills);
 
             for (var i = 0; i < experience.Projects.Length; i++)

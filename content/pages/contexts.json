@@ -31,6 +31,18 @@
         "category": "Team structure",
         "description": "Working with people from different disciplines on a shared product."
     },
+    "Small team": {
+        "category": "Team structure",
+        "description": "Working in a small delivery team, regardless of the size of the wider organization."
+    },
+    "Knowledge sharing": {
+        "category": "Ways of working",
+        "description": "Helping colleagues understand a system or adopt a technology through guidance and documentation."
+    },
+    "Joint testing with product specialists": {
+        "category": "Ways of working",
+        "description": "Validating software together with someone who knows the product and its operating environment."
+    },
     "Sole developer": {
         "category": "Team structure",
         "description": "Taking responsibility for software development as the only developer."

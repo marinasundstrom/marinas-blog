@@ -1,0 +1,27 @@
+@if (Items.Count > 0)
+{
+    <div class="work-contexts">
+        <h6 class="detail-heading">Work context</h6>
+        @foreach (var name in Items.Keys)
+        {
+            <a href="/cv/interactive?node=@(Uri.EscapeDataString($"context:{name}"))#article">@name</a>
+        }
+        @if (Items.Values.Any(use => !string.IsNullOrWhiteSpace(use.Comment)))
+        {
+            <details>
+                <summary>Context notes</summary>
+                @foreach (var (name, use) in Items)
+                {
+                    if (!string.IsNullOrWhiteSpace(use.Comment))
+                    {
+                        <p><strong>@name</strong> — @use.Comment</p>
+                    }
+                }
+            </details>
+        }
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public Dictionary<string, ContextUse> Items { get; set; } = null!;
+}

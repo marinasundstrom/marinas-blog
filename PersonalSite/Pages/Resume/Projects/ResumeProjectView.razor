@@ -47,6 +47,8 @@
         <span class="resume-chevron" aria-hidden="true"></span>
     </summary>
     <div class="resume-detail">
+        <WorkContexts Items="@Model.Contexts" />
+
         @if (!string.IsNullOrWhiteSpace(Model.Description))
         {
             <div class="experience-description"><MarkdownView Content="@Model.Description" /></div>

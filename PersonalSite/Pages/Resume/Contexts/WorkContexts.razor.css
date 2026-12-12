@@ -1,0 +1,18 @@
+.work-contexts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem .75rem;
+    margin-bottom: 1rem;
+}
+
+h6, p { margin: 0; }
+a, summary { color: var(--site-accent); font-weight: 500; }
+a { padding-block: .25rem; }
+details { flex-basis: 100%; }
+summary { padding-block: .4rem; }
+p { max-width: 70ch; margin-top: .35rem; }
+
+@media (any-pointer: coarse) {
+    a, summary { min-height: 2.75rem; align-content: center; }
+}

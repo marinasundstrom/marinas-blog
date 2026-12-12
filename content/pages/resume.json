@@ -15,6 +15,8 @@
         {
             "title": "Software Developer",
             "contexts": {
+                "Small team": {},
+                "Knowledge sharing": { "comment": "Helped colleagues adopt Blazor while setting up the application structure." },
                 "Product development": {}
             },
             "employmentType": "Contract",
@@ -75,6 +77,7 @@
                 {
                     "title": "My Pages",
                     "contexts": {
+                        "Knowledge sharing": { "comment": "Helped the team get started with Blazor." },
                         "Product development": {}
                     },
                     "description": "Contributed to the customer self-service application, including Blazor development and BankID authentication.",
@@ -168,6 +171,7 @@
         {
             "title": "Software Developer",
             "contexts": {
+                "Knowledge sharing": { "comment": "Shared architecture diagrams with colleagues in Confluence." },
                 "Modernization": { "comment": "Mapped the existing monolith’s architecture and documented it in Confluence." },
                 "Established product": {}
             },
@@ -653,6 +657,7 @@
                 {
                     "title": "Commerce and business platform",
                     "contexts": {
+                        "Direct collaboration with business owners": {},
                         "Sole developer": {}
                     },
                     "description": "Designed and developed the platform as the sole software developer, working with the business owner.",
@@ -1528,6 +1533,10 @@
             "current": false,
             "startDate": "2014-01-01",
             "endDate": "2014-08-01",
+            "contexts": {
+                "Hardware–software integration": {},
+                "Joint testing with product specialists": {}
+            },
             "description": "Started at Teleservice by working on BLIS, an emergency-alarm and automation system used by rescue services and industrial facilities. BLIS BOSS was the hardware controller within the system. I built BLIS Messenger, a Windows application integrating with the controller to send messages to handheld devices and pagers and trigger automation such as relays, doors and voice announcements. I also rebuilt BLIS Programmer, a Windows application for configuring the controller. The work used C#, .NET Framework, WPF, XAML and MVVM and involved continuous development and testing against real hardware and communication infrastructure together with the product’s technical specialist.",
             "skills": {
                 ".NET": {},
@@ -1564,6 +1573,10 @@
             "projects": [
                 {
                     "title": "BLIS Messenger",
+                    "contexts": {
+                        "Hardware–software integration": {},
+                        "Joint testing with product specialists": { "comment": "Tested messaging and automation against the BLIS BOSS controller with the product specialist." }
+                    },
                     "businessArea": "Radiocommunications",
                     "description": "Developed a Windows application integrating with the BLIS BOSS controller for emergency messaging and automation.",
                     "skills": {
@@ -1694,6 +1707,7 @@
         {
             "title": "Student Web Developer",
             "contexts": {
+                "Cross-functional team": { "comment": "Developed the web component alongside software and healthcare collaborators." },
                 "Prototyping": {}
             },
             "employmentType": "Part-time",

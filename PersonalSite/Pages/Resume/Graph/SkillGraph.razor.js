@@ -285,7 +285,7 @@ export function createGraph(container, data) {
         pendingCenter = !!id && simulation?.alpha() > simulation?.alphaMin();
         centerSelected();
         highlight();
-        if (id) reveal(info, info.select("h2"));
+        if (id) reveal(article, info.select("h2"));
     }
 
     function reveal(target, focus = target) {
@@ -297,8 +297,9 @@ export function createGraph(container, data) {
     const labelLayer = viewport.append("g").attr("class", "graph-edge-labels");
     const nodeLayer = viewport.append("g");
 
-    const info = root.append("article").attr("class", "graph-info")
+    const article = root.append("article").attr("class", "card graph-info")
         .attr("aria-labelledby", markerId + "-title");
+    const info = article.append("div").attr("class", "card-body m-md-4");
 
     function backToGraph(parent) {
         parent.append("button").attr("class", "graph-return").attr("type", "button")
@@ -649,7 +650,7 @@ export function createGraph(container, data) {
 
     function renderDetails(selected) {
         info.selectAll("*").remove();
-        info.property("hidden", !selected);
+        article.property("hidden", !selected);
         if (!selected) return;
 
         const header = info.append("header");

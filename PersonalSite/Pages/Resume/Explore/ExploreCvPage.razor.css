@@ -114,7 +114,29 @@ summary {
     .views button { font-size: .9rem; }
 }
 
+.counts, .evidence {
+    font-size: .875rem;
+    color: var(--skill-tag-text);
+    font-weight: 500;
+}
+
+.criterion h3 { margin-bottom: .15rem; }
+.example { margin-top: .5rem; }
+.example p { margin: 0; }
+
+@page cv-report {
+    margin: 15mm;
+}
+
 @media print {
+    .explore-cv { page: cv-report; max-width: none; }
+    .criterion:has(details[open]) { break-inside: auto; }
+    .counts { break-after: avoid; }
+    .example { break-inside: avoid; margin-top: .25rem; }
+    .result { padding-block: .1rem; }
+    .counts, .evidence { font-size: 9pt; }
+    .report-heading h2 { font-size: 19pt; }
+    .report h3 { font-size: 13pt; }
     .report {
         margin: 0;
         padding: 0;

@@ -108,8 +108,13 @@ public static class CompetencyGraphBuilder
         {
             foreach (var (name, application) in applications)
             {
+                // A role can document a skill before it has a catalogue entry.
                 if (!skillIds.TryGetValue(name, out var target))
-                    continue;
+                {
+                    target = $"skill:{name}";
+                    skillIds.Add(name, target);
+                    AddNode(new GraphNode(target, name, "skill"));
+                }
 
                 AddEdge(
                     source,

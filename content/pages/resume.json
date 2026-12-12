@@ -1513,7 +1513,7 @@
             "current": false,
             "startDate": "2014-08-01",
             "endDate": "2016-03-01",
-            "description": "I continued developing BLIS Messenger and BLIS Programmer with other developers while also working on internal systems for broadband and fibre provisioning, customer management and incident handling. For a customer, I built a separate desktop application that connected directly to FDT’s SQL database to provide a specialized view of the item register. My work across desktop and web applications, hardware communication and external integrations helped me develop my understanding of MVVM, dependency injection, asynchronous programming, testing and software design.",
+            "description": "I continued developing BLIS Messenger and BLIS Programmer with other developers while also working on internal systems for broadband and fibre provisioning, customer management and incident handling. For a customer, I built a separate desktop application that connected directly to FDT’s SQL Server database to provide a specialized view of the item register. My work across desktop and web applications, hardware communication and external integrations helped me develop my understanding of MVVM, dependency injection, asynchronous programming, testing and software design.",
             "skills": {
                 ".NET": {},
                 "C#": {
@@ -1534,6 +1534,7 @@
                 "Node.js": {},
                 "MySQL": {},
                 "SQL": {},
+                "SQL Server": {},
                 "ASP.NET MVC": {},
                 "System Integration": {
                     "description": "Integrated customer registers and ticketing systems with internal applications for provisioning and incident handling.",
@@ -1593,7 +1594,7 @@
                         "Customer solutions": {},
                         "Consulting assignment": {}
                     },
-                    "description": "I built a standalone WPF application in C# that queried FDT’s SQL database directly using T-SQL. It gave the customer a specialized view of the item register.",
+                    "description": "I built a standalone WPF application in C# that queried FDT’s SQL Server database directly using T-SQL. It gave the customer a specialized view of the item register.",
                     "skills": {
                         "C#": {
                             "keySkill": true
@@ -1601,6 +1602,7 @@
                         "WPF": {
                             "keySkill": true
                         },
+                        "SQL Server": {},
                         "SQL": {
                             "description": "Used T-SQL for the item-register application."
                         }

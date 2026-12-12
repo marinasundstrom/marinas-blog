@@ -30,6 +30,17 @@ const metadata = n => [...contextFields(n), n.period].filter(Boolean);
 const nodeKind = d => d.type === "independent-project" ? d.projectTypeLabel || "Standalone project" :
     ({skill: "Skill", experience: "Professional experience", company: "Company", project: "Work project", industry: "Industry"})[d.type];
 
+// Quote only a sentence that names the skill, preserving the original wording.
+function skillExcerpt(description, skill) {
+    if (!description || !Intl.Segmenter) return;
+    const escaped = skill.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const mentions = new RegExp(`(?<![\\p{L}\\d])${escaped}(?![\\p{L}\\d+#])`, "iu");
+    const sentences = new Intl.Segmenter("en", { granularity: "sentence" });
+    for (const { segment } of sentences.segment(description)) {
+        if (mentions.test(segment)) return segment.trim();
+    }
+}
+
 function appendKind(parent, node) {
     const kind = parent.append("span").attr("class", "graph-kind");
     kind.append("span").attr("class", "graph-legend-dot").style("background", colors[node.type]);
@@ -895,6 +906,10 @@ export function createGraph(container, data, canonicalPath) {
                         if (event.key === "Escape") hidePreview();
                     });
             }
+            const applications = selected.type === "skill" && group[0].type === "applied";
+            const hasSkillNote = edge => Boolean(edge.description?.trim());
+            const hasNotes = applications && group.some(hasSkillNote);
+
             function cards(parent, entries) {
                 const grid = parent.append("div").attr("class",
                     selected.type === "skill" ? "graph-evidence-grid" : "graph-role-list");
@@ -907,8 +922,19 @@ export function createGraph(container, data, canonicalPath) {
                     // Experience links already include the company name.
                     const context = other.type === "experience" ? { ...other, company: null } : other;
                     appendMetadata(item, context);
-                    const description = selected.type === "skill" ? edge.description : other.description;
-                    if (description) item.append("div").attr("class", "graph-connection-description").text(description);
+                    if (applications) {
+                        // Keep the overview concise when dedicated notes are available.
+                        const note = edge.description?.trim();
+                        const text = hasNotes ? note : skillExcerpt(other.description, selected.label);
+                        if (text) {
+                            const block = item.append("div").attr("class", "graph-application-note");
+                            const source = other.type === "experience" ? "Role excerpt" : "Project excerpt";
+                            block.append("strong").text(note ? "Skill note" : source);
+                            block.append("p").text(text);
+                        }
+                    } else if (other.description) {
+                        item.append("div").attr("class", "graph-connection-description").text(other.description);
+                    }
                     appendLinks(item, other);
                 }
             }
@@ -922,13 +948,15 @@ export function createGraph(container, data, canonicalPath) {
                 }
                 continue;
             }
-            if (selected.type === "company" || selected.type === "industry" ||
-                (selected.type === "skill" && group[0].type === "applied")) {
+            if (selected.type === "company" || selected.type === "industry" || applications) {
                 section.classed("graph-wide", true);
-                const recent = [...group].sort((a, b) =>
-                    (otherNode(b).period ?? "").localeCompare(otherNode(a).period ?? ""));
-                cards(section, recent.slice(0, 6));
-                if (recent.length > 6) {
+                const ordered = [...group].sort((a, b) => {
+                    if (hasNotes && hasSkillNote(a) !== hasSkillNote(b)) return hasSkillNote(a) ? -1 : 1;
+                    return (otherNode(b).period ?? "").localeCompare(otherNode(a).period ?? "");
+                });
+                cards(section, ordered.slice(0, 6));
+                const remaining = ordered.slice(6);
+                if (remaining.length) {
                     const more = section.append("details").attr("class", "graph-application-details")
                         .attr("data-group", heading)
                         .property("open", expanded)
@@ -936,8 +964,10 @@ export function createGraph(container, data, canonicalPath) {
                             if (more.node().isConnected && more.property("open") !==
                                 Boolean(history.state?.graphView?.groups?.includes(heading))) saveView();
                         });
-                    more.append("summary").text(`More examples (${recent.length - 6})`);
-                    cards(more, recent.slice(6));
+                    const notes = hasNotes ? remaining.filter(hasSkillNote).length : 0;
+                    const count = notes ? ` · ${notes} more skill ${notes === 1 ? "note" : "notes"}` : "";
+                    more.append("summary").text(`More examples (${remaining.length})${count}`);
+                    cards(more, remaining);
                 }
                 continue;
             }

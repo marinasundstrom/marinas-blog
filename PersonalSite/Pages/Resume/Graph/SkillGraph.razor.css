@@ -365,6 +365,24 @@
     line-height: 1.5;
 }
 
+.skill-graph ::deep .graph-application-note {
+    margin-top: .75rem;
+    padding-inline-start: .75rem;
+    border-inline-start: 3px solid var(--skill-tag-border);
+    font-size: .875rem;
+    line-height: 1.55;
+}
+
+.skill-graph ::deep .graph-application-note strong {
+    color: var(--skill-tag-text);
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.skill-graph ::deep .graph-application-note p {
+    margin: .2rem 0 0;
+}
+
 .skill-graph ::deep .graph-application-details {
     margin-top: .75rem;
 }

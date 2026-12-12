@@ -1,158 +1,74 @@
 @using PersonalSite.Markdown
 
-<div class="col card-group" itemprop="itemListElement" itemscope itemtype="@SchemaType">
+<article itemprop="itemListElement" itemscope itemtype="@SchemaType">
+    <h2 itemprop="name">@Project.Name</h2>
+    <p class="project-meta">
+        @(Project.For ?? Project.Type)
+        @if (Project.StartDate is { } start)
+        {
+            <text> · </text><time datetime="@start.ToString("yyyy-MM")">@start.ToString("MMM yyyy")</time>
+        }
+        @if (Project.Ongoing)
+        {
+            <text> – Present</text>
+        }
+        else if (Project.EndDate is { } end)
+        {
+            <text> – </text><time datetime="@end.ToString("yyyy-MM")">@end.ToString("MMM yyyy")</time>
+        }
+    </p>
 
-    <div class="card pt-sm-4 p-md-4">
-
+    <div class="project-description" itemprop="description">
         @if (Project.Image is not null)
         {
-            <a href="@Project.Image" target="_blank" rel="noopener">
-                <img class="card-img-top mt-4"
-                     src="@Project.Image"
-                     alt="@Project.Name" itemprop="image" />
+            <a class="preview" href="@Project.Image" target="_blank" rel="noopener" aria-label="View @Project.Name screenshot">
+                <img src="@Project.Image" alt="@Project.Name" itemprop="image" loading="lazy" />
             </a>
         }
-
-        <div class="card-body mt-3">
-            <h2 class="card-title h5" itemprop="name">
-                @Project.Name
-            </h2>
-
-            <div class="card-text small">
-                <p class="text-muted mt-1">
-                    @if (Project.For is not null)
-                    {
-                        @Project.For
-                    }
-                    else
-                    {
-                        @Project.Type
-                    }
-
-                    &bullet;
-
-                    @if (Project.Ongoing)
-                    {
-                        <text>From </text>
-                    }
-
-                    @if (Project.StartDate is not null)
-                    {
-                        <time datetime="@Project.StartDate?.ToString("yyyy-MM")">
-                            @Project.StartDate?.ToString("MMM yyyy")
-                        </time>
-                    }
-
-                    @if (Project.EndDate is not null)
-                    {
-                        <text> - </text>
-
-                        <time datetime="@Project.EndDate?.ToString("yyyy-MM")">
-                            @Project.EndDate?.ToString("MMM yyyy")
-                        </time>
-                    }
-                </p>
-
-                <div itemprop="description">
-                    <MarkdownView Content="@(Project.Description.Split('\n').First())" Truncate="true" />
-                </div>
-
-                <div class="tags mt-4">
-                    @if (Project.Skills is not null)
-                    {
-                        var skills = Project.Skills;
-
-                        @foreach (var skill in skills.Platforms
-                            ?? Enumerable.Empty<string>())
-                        {
-                            <span class="badge tag me-1 mb-1 text-decoration-none" itemprop="keywords">@skill</span>
-                        }
-
-                        @foreach (var language in skills.ProgrammingLanguages
-                            ?? Enumerable.Empty<string>())
-                        {
-                            <span class="badge tag me-1 mb-1 text-decoration-none"
-                                  itemprop="@(IsSourceCode ? "programmingLanguage" : "keywords")">
-                                @language
-                            </span>
-                        }
-
-                        var otherSkills = (skills.Frameworks
-                                ?? Enumerable.Empty<string>())
-                            .Concat(skills.Applications
-                                ?? Enumerable.Empty<string>())
-                            .Concat(skills.Technologies
-                                ?? Enumerable.Empty<string>());
-
-                        @foreach (var skill in otherSkills)
-                        {
-                            <span class="badge tag me-1 mb-1 text-decoration-none" itemprop="keywords">@skill</span>
-                        }
-                    }
-                </div>
-            </div>
-        </div>
-
-        <div class="card-footer">
-            <div class="d-flex justify-content-between align-items-center py-2">
-                <small></small>
-
-                <div>
-                    @foreach (var link in Project.Links)
-                    {
-                        string icon = "fas fa-link";
-                        string? property = null;
-
-                        if (link.Type.Contains("YouTube"))
-                        {
-                            icon = "fab fa-youtube";
-                            property = "subjectOf";
-                        }
-                        else if (link.Type.Contains("GitHub"))
-                        {
-                            icon = "fab fa-github";
-                            property = IsSourceCode
-                                ? "codeRepository"
-                                : "url";
-                        }
-                        else if (link.Type.Contains("Website"))
-                        {
-                            icon = "fas fa-globe";
-                            property = "url";
-                        }
-
-                        <a class="btn btn-sm btn-outline-secondary border-0 ms-2" title="@link.Name" aria-label="@link.Name"
-                           href="@link.Url" target="_blank" rel="noopener" itemprop="@property">
-
-                            <i class="@icon fa-lg" aria-hidden="true"></i>
-
-                        </a>
-                    }
-                </div>
-            </div>
-        </div>
+        <MarkdownView Content="@(Project.Description.Split('\n').First())" Truncate="true" />
     </div>
-</div>
+
+    @if (Project.Skills is { } skills)
+    {
+        <ul class="technologies" aria-label="Technologies">
+            @foreach (var skill in skills.Platforms ?? [])
+            {
+                <li itemprop="keywords">@skill</li>
+            }
+            @foreach (var language in skills.ProgrammingLanguages ?? [])
+            {
+                <li itemprop="@(IsSourceCode ? "programmingLanguage" : "keywords")">@language</li>
+            }
+            @foreach (var skill in (skills.Frameworks ?? []).Concat(skills.Applications ?? []).Concat(skills.Technologies ?? []))
+            {
+                <li itemprop="keywords">@skill</li>
+            }
+        </ul>
+    }
+
+    <div class="project-links">
+        @foreach (var link in Project.Links)
+        {
+            var (icon, property) = link.Type switch
+            {
+                var type when type.Contains("YouTube") => ("fab fa-youtube", "subjectOf"),
+                var type when type.Contains("GitHub") => ("fab fa-github", IsSourceCode ? "codeRepository" : "url"),
+                var type when type.Contains("Website") => ("fas fa-globe", "url"),
+                _ => ("fas fa-link", null)
+            };
+            <a href="@link.Url" target="_blank" rel="noopener" itemprop="@property">
+                <i class="@icon" aria-hidden="true"></i> @link.Name
+            </a>
+        }
+    </div>
+</article>
 
 @code {
-    [Parameter]
-    public bool ShowMore { get; set; }
-
-    [Parameter]
-    [EditorRequired]
+    [Parameter, EditorRequired]
     public Project Project { get; set; } = null!;
 
     [Parameter]
-    public string SchemaType { get; set; } =
-        "https://schema.org/CreativeWork";
+    public string SchemaType { get; set; } = "https://schema.org/CreativeWork";
 
-    private bool IsSourceCode =>
-        SchemaType.Split(' ')
-            .Contains("https://schema.org/SoftwareSourceCode");
-
-    void ToggleShowMore()
-    {
-        ShowMore = !ShowMore;
-        StateHasChanged();
-    }
+    private bool IsSourceCode => SchemaType.Split(' ').Contains("https://schema.org/SoftwareSourceCode");
 }

@@ -1,16 +1,83 @@
-.card-footer {
-    border: 0;
-    background: none;
+article {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    border-top: 1px solid var(--site-rule);
+    padding-top: 1.5rem;
 }
 
-.card-img-top {
-    height: 200px;
-    max-width: 100%;
-    margin: auto;
+h2 {
+    font-size: 1.4rem;
+    margin-bottom: .35rem;
+}
+
+.project-meta, .technologies {
+    color: var(--bs-secondary-color);
+    font-size: .85rem;
+}
+
+.project-description {
+    display: flow-root;
+}
+
+.preview {
+    float: right;
+    width: 35%;
+    margin: .25rem 0 .75rem 1rem;
+}
+
+img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
     object-fit: contain;
+    border-radius: .4rem;
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--site-rule);
 }
 
-.card-title {
-    font-weight: 700;
-    margin: 0;
+.preview:hover img {
+    border-color: var(--site-accent);
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+}
+
+.technologies {
+    padding: 0;
+    list-style: none;
+    margin: .75rem 0 .25rem;
+    font-weight: 500;
+}
+
+.technologies li {
+    display: inline;
+}
+
+.technologies li:not(:last-child)::after {
+    content: ", ";
+}
+
+.project-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    color: var(--site-accent);
+    min-height: 2.75rem;
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+@media (max-width: 479.98px) {
+    .preview {
+        float: none;
+        display: block;
+        width: 100%;
+        margin: 0 0 1rem;
+    }
+
+    img {
+        aspect-ratio: 2 / 1;
+    }
 }

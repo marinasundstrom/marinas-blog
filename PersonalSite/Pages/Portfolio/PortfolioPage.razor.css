@@ -1,0 +1,11 @@
+.portfolio-intro {
+    max-width: 65ch;
+    margin-block: 1rem 2rem;
+    color: var(--bs-secondary-color);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+    gap: 2rem clamp(2rem, 5vw, 4rem);
+}

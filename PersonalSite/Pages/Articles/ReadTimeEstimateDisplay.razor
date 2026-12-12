@@ -1,4 +1,4 @@
-@if(EstimatedTime.TotalMinutes < 1) { <text>Less than a minute</text> } else { @EstimatedTime.Humanize(minUnit: Humanizer.TimeUnit.Minute) } read
+@(EstimatedTime.TotalMinutes < 1 ? "Less than a minute" : $"{Math.Round(EstimatedTime.TotalMinutes)} min") read
 
 @code {
     [Parameter] public TimeSpan EstimatedTime { get; set; }

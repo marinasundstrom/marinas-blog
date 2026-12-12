@@ -1,6 +1,7 @@
-<h4 class="badge comment-badge m-0">
-    <span class="disqus-comment-count" data-disqus-url="@Url" @key="Url">#</span>
-</h4>
+<a href="@($"{Url}#comments")">
+    <i class="far fa-comment" aria-hidden="true"></i>
+    <span class="disqus-comment-count" data-disqus-url="@Url" @key="Url">Comments</span>
+</a>
 
 @code {
     [Parameter, EditorRequired] public string Url { get; set; } = null!;

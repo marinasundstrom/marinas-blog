@@ -1,0 +1,32 @@
+@using PersonalSite.Disqus
+
+@if (Author is not null || Published is not null || EstimatedTime is not null || CommentUrl is not null)
+{
+    <div class="article-meta">
+        @if (Author is not null)
+        {
+            <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+                <span itemprop="name">@Author</span>
+            </span>
+        }
+        @if (Published is { } date)
+        {
+            <time itemprop="datePublished" datetime="@date.ToString("yyyy-MM-dd")">@date.ToString("d MMM yyyy")</time>
+        }
+        @if (EstimatedTime is { } duration)
+        {
+            <span><ReadTimeEstimateDisplay EstimatedTime="duration" /></span>
+        }
+        @if (CommentUrl is not null)
+        {
+            <CommentCount Url="@CommentUrl" />
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public string? Author { get; set; }
+    [Parameter] public DateTime? Published { get; set; }
+    [Parameter] public TimeSpan? EstimatedTime { get; set; }
+    [Parameter] public string? CommentUrl { get; set; }
+}

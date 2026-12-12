@@ -39,7 +39,6 @@
   --header-offset: calc(var(--header-height) + 1rem);
   --toc-accent-color: #6f42c1;
   --card-surface: #fff;
-  --comment-text: #fff;
   --skill-tag-bg: #e4edf5;
   --skill-tag-text: #365a78;
   --skill-tag-border: #b8cddd;
@@ -66,7 +65,6 @@
   --site-accent: #abcded;
   --site-tint: #303e4b;
   --site-rule: #3c4853;
-  --comment-text: #46464d;
   --skill-tag-bg: #283d50;
   --skill-tag-text: #bdd9f2;
   --skill-tag-border: #486581;
@@ -211,29 +209,6 @@ hr {
 
 [data-bs-theme='dark'] .btn-outline-secondary {
   --bs-btn-color: #f3f3f3;
-}
-
-.badge.tag {
-  background-color: var(--bs-secondary-bg);
-  color: var(--bs-secondary-color);
-  font-family: var(--font-body);
-  font-size: .75rem;
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
-  padding: .15rem .5rem;
-  border-radius: 4px;
-  transition:
-      background-color .15s ease,
-      color .15s ease;
-}
-
-a.badge.tag:hover {
-  background-color: color-mix(in srgb,
-      var(--bs-secondary-bg),
-      var(--bs-body-color) 15%);
-
-  color: var(--bs-emphasis-color);
 }
 
 /* Blazor loading and error states */

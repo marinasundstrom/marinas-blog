@@ -1,121 +1,19 @@
-@using PersonalSite.Disqus
-
 <header>
-    <div>
-        @if (Smaller)
-        {
-            <h2 class="post-title mb-2" itemprop="headline">
-                @if (Slug is not null)
-                {
-                    <a href="@ArticleRoutes.Post(Slug)" itemprop="url">@Title</a>
-                }
-                else
-                {
-                    @Title
-                }
-            </h2>
-        }
-        else
-        {
-            <h1 class="post-title mb-2" itemprop="headline">
-                @if (Slug is not null)
-                {
-                    <a href="@ArticleRoutes.Post(Slug)" itemprop="url">@Title</a>
-                }
-                else
-                {
-                    @Title
-                }
-            </h1>
-        }
-
-        @if (Subtitle is not null)
-        {
-            @if (Smaller)
-            {
-                <h4 class="post-subtitle mb-3" itemprop="alternativeHeadline">@Subtitle</h4>
-            }
-            else
-            {
-                <h3 class="post-subtitle mb-3" itemprop="alternativeHeadline">@Subtitle</h3>
-            }
-        }
-
-        <div class="d-flex justify-content-between">
-            <span>
-                <small class="mb-2 text-muted">
-                    @if (Author is not null)
-                    {
-                        <span itemprop="author" itemscope itemtype="https://schema.org/Person">
-                            <span itemprop="name">@Author</span>
-                        </span>
-
-                        <text> • </text>
-                    }
-
-                    @if (Published is not null)
-                    {
-                        <time itemprop="datePublished" datetime="@Published?.ToString("yyyy-MM-dd")">
-                            @Published?.ToString("d MMM yyyy")
-                        </time>
-                    }
-
-                    @if (ShowEstimatedTime && EstimatedTime is not null)
-                    {
-                        <text> • </text>
-                        <ReadTimeEstimateDisplay EstimatedTime="@EstimatedTime.GetValueOrDefault()" />
-                    }
-                </small>
-
-                @if (Tags is not null)
-                {
-                    <small class="text-muted"> • </small>
-
-                    @foreach (var tag in Tags)
-                    {
-                        var tagUrl = ArticleRoutes.Tag(tag);
-
-                        <span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm"
-                              itemid="@($"{SiteMetadata.SiteUrl}{tagUrl}")">
-
-                            <a class="badge tag me-1 mb-1 text-decoration-none" href="@tagUrl" rel="tag" itemprop="url">
-
-                                <span itemprop="name">@tag</span>
-
-                            </a>
-                        </span>
-                    }
-                }
-            </span>
-
-            @if (CommentUrl is not null)
-            {
-                <div>
-                    <CommentCount Url="@CommentUrl" />
-                </div>
-            }
-        </div>
-    </div>
+    <h1 class="post-title mb-2" itemprop="headline">@Title</h1>
+    @if (Subtitle is not null)
+    {
+        <p class="post-subtitle" itemprop="alternativeHeadline">@Subtitle</p>
+    }
+    <ArticleMeta Author="@Author" Published="@Published" EstimatedTime="@EstimatedTime" CommentUrl="@CommentUrl" />
+    <ArticleTopics Items="@Tags" />
 </header>
 
 @code {
-    [Parameter][EditorRequired] public string Title { get; set; } = null!;
-
-    [Parameter] public string? Slug { get; set; }
-
-    [Parameter] public string? Subtitle { get; set; } = null!;
-
+    [Parameter, EditorRequired] public string Title { get; set; } = null!;
+    [Parameter] public string? Subtitle { get; set; }
     [Parameter] public string? Author { get; set; }
-
-    [Parameter][EditorRequired] public DateTime? Published { get; set; }
-
+    [Parameter] public DateTime? Published { get; set; }
     [Parameter] public string[]? Tags { get; set; }
-
-    [Parameter] public bool Smaller { get; set; }
-
     [Parameter] public TimeSpan? EstimatedTime { get; set; }
-
-    [Parameter] public bool ShowEstimatedTime { get; set; }
-
     [Parameter] public string? CommentUrl { get; set; }
 }

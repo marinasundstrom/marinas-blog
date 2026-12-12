@@ -1,0 +1,14 @@
+.article-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    color: var(--bs-secondary-color);
+    font-size: .825rem;
+    font-weight: 500;
+}
+
+time + span::before {
+    content: "·";
+    margin-inline: -.65rem .4rem;
+}

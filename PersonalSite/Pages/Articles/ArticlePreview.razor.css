@@ -1,0 +1,41 @@
+article {
+    padding-block: 1.65rem;
+    overflow-wrap: anywhere;
+}
+
+article + article {
+    border-top: 1px solid var(--site-rule);
+}
+
+h2 {
+    margin: .4rem 0 0;
+    font-size: clamp(1.35rem, 1rem + 1vw, 1.75rem);
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+h2 a {
+    color: inherit;
+}
+
+h2 a:hover {
+    color: var(--site-accent);
+    text-decoration-thickness: .075em;
+    text-underline-offset: .15em;
+}
+
+.subtitle {
+    margin: .4rem 0 0;
+    font-size: 1.075rem;
+    color: var(--bs-secondary-color);
+    line-height: 1.45;
+}
+
+.summary {
+    margin-top: .85rem;
+    max-width: 76ch;
+}
+
+.summary ::deep p:last-child {
+    margin-bottom: 0;
+}

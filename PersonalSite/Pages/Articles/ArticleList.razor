@@ -1,7 +1,7 @@
 @implements IDisposable
 @inject ArticleService Articles
 
-<h1 class="post-title @(Page == 1 ? "mb-3" : "mb-0")" itemprop="name">
+<h1 class="post-title mb-0" itemprop="name">
     @(Tag is null ? "Articles" : $"# {index?.Name ?? Tag}")
 </h1>
 
@@ -21,7 +21,7 @@ else
 {
     @if (Page > 1)
     {
-        <div class="mb-3">
+        <div class="mt-1">
             <small class="text-muted">Page @Page of @index.TotalPages</small>
         </div>
     }

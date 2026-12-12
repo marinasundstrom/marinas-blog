@@ -1,0 +1,18 @@
+@if (Items is { Length: > 0 })
+{
+    <div class="topics">
+        <i class="fas fa-tag" aria-hidden="true"></i>
+        @foreach (var tag in Items)
+        {
+            var url = ArticleRoutes.Tag(tag);
+            <span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm"
+                  itemid="@($"{SiteMetadata.SiteUrl}{url}")">
+                <a href="@url" rel="tag" itemprop="url"><span itemprop="name">@tag</span></a>
+            </span>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public string[]? Items { get; set; }
+}

@@ -59,9 +59,17 @@
         "category": "Ways of working",
         "description": "Working directly with a business owner to translate business needs into software."
     },
-    "Architecture forum": {
+    "Consulting assignment": {
+        "category": "Engagement type",
+        "description": "Working on a specific assignment for an external client."
+    },
+    "Kanban": {
         "category": "Ways of working",
-        "description": "Participating in a shared forum for architectural discussions across a programme."
+        "description": "Using Kanban to visualize and manage the flow of work."
+    },
+    "Cross-team collaboration": {
+        "category": "Ways of working",
+        "description": "Working with other teams to deliver changes across a shared product or programme."
     },
     "End-to-end responsibility": {
         "category": "Responsibilities",

@@ -4,7 +4,11 @@ public record ArticleIndexPage(
     string? Name,
     IEnumerable<PostInfo> Posts,
     int Page,
-    int TotalPages);
+    int TotalPages)
+{
+    // Static file hosts can treat a leading dot as a hidden file.
+    public static string TagFilePrefix(string tag) => tag.StartsWith('.') ? $"tag-{tag}" : tag;
+}
 
 public record PostInfo(
     string Title,

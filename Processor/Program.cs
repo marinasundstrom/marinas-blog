@@ -118,7 +118,7 @@ async Task ProcessContentAsync()
     // Generate paginated tag indexes.
     foreach (var tag in tags)
     {
-        await WriteIndexAsync(tagsDir, tag.Key, tag.Key, tag.Value);
+        await WriteIndexAsync(tagsDir, ArticleIndexPage.TagFilePrefix(tag.Key), tag.Key, tag.Value);
     }
 
     // Generate tag summary.

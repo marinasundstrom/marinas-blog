@@ -525,7 +525,7 @@
         {
             "title": ".NET Developer",
             "contexts": {
-                "Established product": {}
+                "Internal systems": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -989,7 +989,9 @@
         {
             "title": "Software Engineer",
             "contexts": {
-                "Collaboration with dedicated testers": {}
+                "Collaboration with dedicated testers": {},
+                "Hardware–software integration": {},
+                "Product development": {}
             },
             "employmentType": "Contract",
             "consultant": true,

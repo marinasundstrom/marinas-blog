@@ -25,6 +25,14 @@
         gap: 2rem clamp(2.5rem, 5vw, 5rem);
     }
 
+    .article-page .intro {
+        grid-column: 1 / -1;
+    }
+
+    .article-page .toc {
+        grid-row: 2;
+    }
+
     .article-page .prose {
         --prose-gap: 1.25rem;
         font-size: 1.125rem;

@@ -30,6 +30,12 @@ const metadata = n => [...contextFields(n), n.period].filter(Boolean);
 const nodeKind = d => d.type === "independent-project" ? d.projectTypeLabel || "Standalone project" :
     ({skill: "Skill", experience: "Professional experience", company: "Company", project: "Work project", industry: "Industry"})[d.type];
 
+function appendKind(parent, node) {
+    const kind = parent.append("span").attr("class", "graph-kind");
+    kind.append("span").attr("class", "graph-legend-dot").style("background", colors[node.type]);
+    kind.append("span").text(nodeKind(node));
+}
+
 function appendProjectLinks(parent, node) {
     const links = [["Project website", node.link], ["Source repository", node.repository]]
         .filter(([, url]) => {
@@ -313,9 +319,9 @@ export function createGraph(container, data, canonicalPath) {
     let nodeSelection;
     let edgeLabels;
 
-    // A single Bootstrap-styled preview, shared by all nodes.
+    // Reuse one tooltip for pointer and keyboard previews.
     const preview = root.append("div")
-        .attr("class", "popover graph-node-preview shadow-sm")
+        .attr("class", "popover graph-node-preview")
         .attr("id", `${markerId}-preview`)
         .attr("role", "tooltip").style("display", "none");
     let previewAnchor = null;
@@ -342,34 +348,75 @@ export function createGraph(container, data, canonicalPath) {
         anchor.setAttribute("aria-describedby", preview.attr("id"));
         preview.selectAll("*").remove();
         const header = preview.append("div").attr("class", "popover-header");
-        header.append("span").attr("class", "graph-legend-dot d-inline-block me-2").style("background", colors[d.type]);
-        header.append("strong").text(d.label);
-        header.append("div").attr("class", "small text-body-secondary mt-1").text(nodeKind(d));
+        appendKind(header, d);
+        header.append("div").text(d.label);
+
         const body = preview.append("div").attr("class", "popover-body");
-        const rows = [["Company", d.company], ["Via", d.employer],
-            [d.type === "skill" ? "Area" : "Context", d.category], ["Period", d.period],
-            ["Business area", d.businessArea], ["Proficiency", d.type === "skill" ? d.proficiencyLabel : null],
-            ["Source", d.openSource ? "Open source" : null]];
-        for (const [label, value] of rows) {
-            if (!value) continue;
-            const row = body.append("div").attr("class", "graph-preview-row");
-            row.append("span").attr("class", "text-body-secondary").text(label);
-            row.append("strong").text(value);
-        }
-        if (d.description) body.append("p").attr("class", "graph-preview-description").text(d.description);
-        const connected = links.filter(e => endpoint(e.source) === d.id || endpoint(e.target) === d.id);
-        const keyCount = connected.filter(e => e.type === "applied" && e.keySkill).length;
-        body.append("div").attr("class", "small text-body-secondary border-top pt-2 mt-2")
-            .text(`${connected.length} visible connections${keyCount ? ` · ${keyCount} key-skill connections` : ""}`);
-        body.append("div").attr("class", "small text-body-secondary mt-1").text("Click or press Enter to explore relationships");
+        if (d.proficiencyLabel)
+            body.append("span").attr("class", "graph-preview-level").text(d.proficiencyLabel);
+        appendMetadata(body, d, { includeProjectType: d.type !== "independent-project" });
+        if (d.description)
+            body.append("p").attr("class", "graph-preview-description").text(d.description);
+        appendPreviewFacts(body, d);
         preview.style("display", "block");
         positionPreview();
     }
+
+    // Summarize the full CV even when graph filters hide some connections.
+    function appendPreviewFacts(body, node) {
+        const connections = allEdges.filter(e => e.source === node.id || e.target === node.id);
+        const other = e => nodesById.get(e.source === node.id ? e.target : e.source);
+        const applications = connections.filter(e => e.type === "applied");
+        const fact = text => body.append("div").attr("class", "graph-preview-fact").text(text);
+
+        if (node.type === "skill") {
+            const roles = applications.filter(e => other(e).type === "experience").length;
+            const projects = applications.length - roles;
+            const counts = [
+                roles && `${roles} ${roles === 1 ? "role" : "roles"}`,
+                projects && `${projects} ${projects === 1 ? "project" : "projects"}`
+            ].filter(Boolean);
+            if (counts.length) fact(`Applied in ${counts.join(" and ")}`);
+            else list("Related skills", connections.filter(e => e.type === "related").map(e => other(e).label));
+        } else if (node.type === "company") {
+            for (const edge of connections.slice(0, 3)) {
+                const role = other(edge);
+                const title = edge.type === "consultancy" ? experienceLabel(role) : role.label;
+                fact([title, role.period].filter(Boolean).join(" · "));
+            }
+            if (connections.length > 3) fact(`+${connections.length - 3} more`);
+        } else if (node.type === "industry") {
+            list("Companies", connections.map(e => other(e).company));
+        } else {
+            const key = applications.filter(e => e.keySkill);
+            list(key.length ? "Key skills" : "Skills", (key.length ? key : applications).map(e => other(e).label));
+        }
+
+        function list(label, items) {
+            const names = [...new Set(items.filter(Boolean))];
+            if (!names.length) return;
+            const row = body.append("div").attr("class", "graph-preview-fact");
+            row.append("strong").text(label);
+            row.append("span").text(names.slice(0, 4).join(", ") + (names.length > 4 ? ` +${names.length - 4}` : ""));
+        }
+    }
+
     function queuePreview(anchor, d) {
         hidePreview();
         previewTimer = setTimeout(() => showPreview(anchor, d), 300);
     }
-    window.addEventListener("scroll", hidePreview, true);
+    function onPreviewScroll() {
+        // Keyboard focus can scroll the node into view after the focus event.
+        if (previewAnchor === document.activeElement) {
+            const rect = previewAnchor.getBoundingClientRect();
+            if (rect.bottom > 0 && rect.top < window.innerHeight) {
+                positionPreview();
+                return;
+            }
+        }
+        hidePreview();
+    }
+    window.addEventListener("scroll", onPreviewScroll, true);
     window.addEventListener("resize", hidePreview);
 
     function experienceLabel(d) {
@@ -496,7 +543,7 @@ export function createGraph(container, data, canonicalPath) {
         nodeSelection.on("pointerenter.preview", function (event, d) {
             if (event.pointerType !== "touch" && !event.buttons) queuePreview(this, d);
         }).on("pointerleave.preview", hidePreview)
-            .on("focus.preview", function (_, d) { queuePreview(this, d); })
+            .on("focus.preview", function (_, d) { showPreview(this, d); })
             .on("blur.preview", hidePreview);
 
         simulation = d3.forceSimulation(nodes)
@@ -641,9 +688,9 @@ export function createGraph(container, data, canonicalPath) {
         buttons(otherResults, matching.slice(6));
     }
 
-    function appendMetadata(parent, node, isHeader = false) {
-        const fields = contextFields(node, !isHeader || node.type !== "independent-project");
-        if (isHeader && node.proficiencyLabel) fields.push(node.proficiencyLabel);
+    function appendMetadata(parent, node, { includeProjectType = true, showLevel = false } = {}) {
+        const fields = contextFields(node, includeProjectType);
+        if (showLevel && node.proficiencyLabel) fields.push(node.proficiencyLabel);
         if (!fields.length && !node.period) return;
         const line = parent.append("div").attr("class", "graph-meta").text(fields.join(" · "));
         if (node.period) line.append("span").attr("class", "graph-period").text(node.period);
@@ -656,12 +703,10 @@ export function createGraph(container, data, canonicalPath) {
 
         const header = info.append("header");
         const top = header.append("div").attr("class", "graph-info-top");
-        const kind = top.append("span").attr("class", "graph-kind");
-        kind.append("span").attr("class", "graph-legend-dot").style("background", colors[selected.type]);
-        kind.append("span").text(nodeKind(selected));
+        appendKind(top, selected);
         backToGraph(top);
         header.append("h2").attr("tabindex", -1).attr("id", markerId + "-title").text(selected.label);
-        appendMetadata(header, selected, true);
+        appendMetadata(header, selected, { includeProjectType: selected.type !== "independent-project", showLevel: true });
         if (selected.description) header.append("p").text(selected.description);
         appendProjectLinks(header, selected);
 
@@ -762,7 +807,7 @@ export function createGraph(container, data, canonicalPath) {
     return {
         dispose() {
             hidePreview();
-            window.removeEventListener("scroll", hidePreview, true);
+            window.removeEventListener("scroll", onPreviewScroll, true);
             window.removeEventListener("resize", hidePreview);
             window.removeEventListener("popstate", restore);
             simulation?.stop();

@@ -635,3 +635,32 @@
     min-height: 2.75rem;
     text-overflow: ellipsis;
 }
+
+.skill-graph ::deep .story-index {
+    margin-bottom: 1.25rem;
+    color: var(--site-accent);
+}
+
+.skill-graph ::deep .story-index summary {
+    font-weight: 600;
+    padding-block: .6rem;
+}
+
+.skill-graph ::deep .story-index a,
+.skill-graph ::deep .graph-info header > a {
+    display: block;
+    width: fit-content;
+    padding-block: .6rem;
+    color: var(--site-accent);
+    font-weight: 500;
+}
+
+.skill-graph ::deep .graph-info header > a { margin-top: .65rem; }
+.skill-graph ::deep .story-title {
+    margin: 1.75rem 0 0;
+    font-size: clamp(1.15rem, 3vw, 1.4rem);
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.skill-graph ::deep .story-title + p { margin-top: .65rem; }

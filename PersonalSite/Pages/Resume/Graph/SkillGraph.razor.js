@@ -1,6 +1,3 @@
-
-import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
-
 const colors = {
     skill: "#5286c1",
     experience: "#389782",
@@ -63,7 +60,107 @@ function appendLinks(parent, node, reference) {
 }
 
 
-export function createGraph(container, data, canonicalPath) {
+function append(parent, element, text) {
+    const child = document.createElement(element);
+    if (text) child.textContent = text;
+    parent.append(child);
+    return child;
+}
+
+function articleLink(parent, id, label, open) {
+    const link = append(parent, "a", label);
+    link.href = `/cv/interactive?node=${encodeURIComponent(id)}#article`;
+    link.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        open(id);
+    });
+}
+
+function storyIndex(parent, stories, open) {
+    if (!stories.size) return;
+    const menu = append(parent, "details");
+    menu.className = "story-index";
+    append(menu, "summary", "Stories from my work");
+    for (const [id, story] of stories)
+        articleLink(menu, id, story.title, node => {
+            menu.open = false;
+            open(node);
+        });
+    return menu;
+}
+
+function appendNarrative(header, node, stories, nodes, open) {
+    const story = stories.get(node.id);
+    if (!story) {
+        if (node.description) append(header, "p", node.description);
+        return;
+    }
+    append(header, "h3", story.title).className = "story-title";
+    for (const paragraph of story.paragraphs) append(header, "p", paragraph);
+    const next = nodes.get(story.next);
+    if (next) {
+        const label = stories.get(next.id)?.title ?? `Explore ${next.label}`;
+        articleLink(header, next.id, `${label} →`, open);
+    }
+}
+
+// Keep direct article links readable when the external visualization is unavailable.
+function articleReader(container, nodes, stories) {
+    const path = location.pathname;
+    const message = append(container, "p", "The graph is unavailable. You can still read the stories below.");
+    message.className = "text-body-secondary";
+    const menu = storyIndex(container, stories, open);
+    const article = append(container, "article");
+    article.id = "article";
+    article.className = "graph-info";
+    function open(id) {
+        history.pushState({ ...history.state, graphView: null }, "", `${path}?node=${encodeURIComponent(id)}#article`);
+        render();
+    }
+    function render() {
+        if (location.pathname !== path) return;
+        article.replaceChildren();
+        const node = nodes.get(new URL(location.href).searchParams.get("node"));
+        if (menu) menu.open = !node;
+        if (!node) return;
+        const header = append(article, "header");
+        append(header, "div", nodeKind(node)).className = "graph-kind";
+        const title = append(header, "h2", node.label);
+        title.tabIndex = -1;
+        append(header, "div", metadata(node).join(" · ")).className = "graph-meta";
+        appendNarrative(header, node, stories, nodes, open);
+        if (node.article?.departureNote) append(header, "p", node.article.departureNote);
+        title.focus({ preventScroll: true });
+        article.scrollIntoView({ block: "start" });
+    }
+    window.addEventListener("popstate", render);
+    render();
+    return { dispose() {
+        window.removeEventListener("popstate", render);
+        container.replaceChildren();
+    }};
+}
+
+export async function createGraph(container, data, canonicalPath) {
+    const nodes = new Map(data.nodes.map(node => [node.id, node]));
+    const stories = await fetch("/pages/cv-stories.json")
+        .then(response => response.json())
+        .then(content => new Map(Object.entries(content).filter(([id]) => nodes.has(id))))
+        .catch(error => {
+            console.warn("Could not load CV stories", error);
+            return new Map();
+        });
+    let d3;
+    try {
+        d3 = await import("https://cdn.jsdelivr.net/npm/d3@7/+esm");
+    } catch {
+        return articleReader(container, nodes, stories);
+    }
+    return renderGraph(container, data, canonicalPath, d3, stories);
+}
+
+function renderGraph(container, data, canonicalPath, d3, stories) {
     const allNodes = data.nodes.map(n => ({ ...n }));
     const allEdges = data.edges.map(e => ({ ...e }));
     const relationLabels = { ...structural };
@@ -103,6 +200,7 @@ export function createGraph(container, data, canonicalPath) {
     const root = d3.select(container);
     root.selectAll("*").remove();
 
+    storyIndex(container, stories, openArticle);
     const markerId = `skill-graph-arrow-${++graphSequence}`;
     const frame = root.append("div").attr("class", "graph-frame").attr("id", markerId + "-frame");
     const controls = frame.append("div")
@@ -364,10 +462,11 @@ export function createGraph(container, data, canonicalPath) {
         svg.interrupt().call(zoom.transform, d3.zoomIdentity.translate(width / 2, height / 2).scale(k).translate(-node.x, -node.y));
     }
     function showSelection() {
-        // A context can be opened from search or an article while hidden on the canvas.
-        if (nodesById.get(selectedId)?.type === "context" && !enabledTypes.has("context")) {
-            enabledTypes.add("context");
-            typeInputs.get("context").property("checked", true);
+        // A story link can lead to a node type hidden on the canvas.
+        const type = nodesById.get(selectedId)?.type;
+        if (type && !enabledTypes.has(type)) {
+            enabledTypes.add(type);
+            typeInputs.get(type).property("checked", true);
             render();
         } else {
             highlight();
@@ -877,7 +976,7 @@ export function createGraph(container, data, canonicalPath) {
         const articleData = selected.article;
         if (articleData?.location) header.append("div").attr("class", "graph-meta").text(articleData.location);
         if (articleData?.experienceSummary) header.append("div").attr("class", "graph-summary").text(articleData.experienceSummary);
-        if (selected.description) header.append("p").text(selected.description);
+        appendNarrative(header.node(), selected, stories, nodesById, openArticle);
         if (articleData?.departureNote?.trim()) header.append("p").attr("class", "small text-body-secondary").text(articleData.departureNote);
         appendLinks(header, selected, articleData?.reference);
 

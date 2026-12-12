@@ -1,0 +1,34 @@
+"""Check story references and keep the working profile's examples readable."""
+import json
+from pathlib import Path
+
+pages = Path(__file__).resolve().parents[2] / "content" / "pages"
+
+
+def read(name):
+    return json.loads((pages / f"{name}.json").read_text(encoding="utf-8"))
+
+
+resume = read("resume")
+stories = read("cv-stories")
+nodes = {f"skill:{name}" for group in read("skills").values() for name in group}
+nodes.update(f"context:{name}" for name in read("contexts"))
+for role in resume["experience"]:
+    key = f"experience:{role['company']}:{role['startDate']}:{role['title']}"
+    nodes.add(key)
+    for index, project in enumerate(role.get("projects", [])):
+        suffix = project.get("id") or f"{index}:{project['title']}"
+        nodes.add(f"{key}:project:{suffix}")
+for project in resume["projects"]:
+    nodes.add(f"independent:{project.get('id') or project['title']}")
+
+for key, story in stories.items():
+    assert key in nodes, key
+    assert story["next"] in nodes and story["next"] != key, key
+    assert story["title"].strip(), key
+    assert isinstance(story["paragraphs"], list) and story["paragraphs"], key
+    assert all(text.strip() for text in story["paragraphs"]), key
+
+for strength in read("working-profile")["strengths"]:
+    assert strength["node"] in stories, strength["node"]
+print(f"{len(stories)} CV stories with valid references.")

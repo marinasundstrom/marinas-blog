@@ -1,0 +1,59 @@
+{
+    "experience:Teleservice Skåne AB:2014-01-01:Software Developer": {
+        "title": "From a spreadsheet to an automation controller",
+        "paragraphs": [
+            "At Teleservice, a spreadsheet was part of the process for configuring BLIS BOSS, a controller used in emergency alarm and automation systems. People used Excel to calculate the values they needed. My job was to give them a Windows interface that could produce the instructions for the controller.",
+            "I built BLIS Programmer for that workflow. I also built BLIS Messenger, which could send messages to pagers and handheld devices and trigger actions such as activating relays or playing voice announcements.",
+            "I was the sole developer on both applications during my internship. Testing was a shared effort. The product specialist knew how the equipment should behave, and together we could check what actually happened on the hardware. When I stayed on at Teleservice, other developers joined me in working on both applications."
+        ],
+        "next": "skill:Hardware Integration"
+    },
+    "skill:Hardware Integration": {
+        "title": "What happens after the software sends an instruction?",
+        "paragraphs": [
+            "On BLIS, I could follow a request from a Windows application to a physical controller. A message on a pager or an announcement over a speaker gave us a way to check the whole path. Working with a product specialist helped me connect the behaviour of the equipment to the software I was writing.",
+            "At Axis, I worked on another part of that problem. I built web interfaces for configuring door locks and authentication methods, working with platform developers on the device APIs behind those screens."
+        ],
+        "next": "experience:Teleservice Skåne AB:2014-01-01:Software Developer"
+    },
+    "experience:Solid Försäkring:2025-01-20:Software Developer": {
+        "title": "Giving a small team a starting point in Blazor",
+        "paragraphs": [
+            "I was part of a small external team at Itm8 building My Pages, a self-service portal for Solid Försäkring’s insurance customers. We had a design to implement and a new Blazor application to set up. The first components would also be examples that other developers could work from.",
+            "I set up the application structure, used Bootstrap and component-scoped CSS to implement the design, and helped colleagues get started with Blazor. I also worked on the ASP.NET Core APIs and integrated BankID so customers could sign in securely."
+        ],
+        "next": "skill:Blazor"
+    },
+    "skill:Blazor": {
+        "title": "One framework, two different responsibilities",
+        "paragraphs": [
+            "At Nordengren AI, I used Blazor to build a customer-facing insurance website. I worked directly with the business owner and implemented onboarding and authentication with BankID. That meant following a customer’s journey from the first screen through to the backend services.",
+            "I worked with Blazor and BankID again when our team at Itm8 built a self-service portal for Solid Försäkring. This time I also had to think about how colleagues would find their way around a new application. Setting up the first components and helping the team adopt Blazor were part of the same job."
+        ],
+        "next": "experience:Solid Försäkring:2025-01-20:Software Developer"
+    },
+    "experience:Telavox:2023-03-27:Software Developer": {
+        "title": "Finding my way through a telecom platform",
+        "paragraphs": [
+            "Customer accounts and provisioning were part of a large Java application at Telavox. To understand how the parts fitted together, I mapped the architecture of the monolith and published the diagrams in Confluence. That gave colleagues a way to follow the same connections.",
+            "I also investigated how to clean up customer data across systems for GDPR and how services communicated through RabbitMQ. To explore a different deployment model, I containerised the main application and ran it in Kubernetes as a proof of concept."
+        ],
+        "next": "context:Modernization"
+    },
+    "experience:Nordengren AI:2020-05-01:Senior Software Developer": {
+        "title": "Following an order through the business",
+        "paragraphs": [
+            "What happens after a customer places an order? At Nordengren AI, answering that question meant understanding subscriptions, payments and invoicing. I worked directly with the business owner, who set priorities as the platform evolved.",
+            "As the sole developer, I could follow those decisions through the whole application. I designed the data models and APIs, built customer-facing screens and used Razor to generate PDF invoices. The invoice was one place where the rules we had discussed became something a customer could read."
+        ],
+        "next": "context:Business systems"
+    },
+    "independent:raven": {
+        "title": "Learning language design by writing a compiler",
+        "paragraphs": [
+            "When I have an idea for a programming language, I want to know what it feels like to write a program with it. Raven is where I can try that out. Building a language and SDK for .NET lets me explore how a design choice affects both the compiler and the developer using it.",
+            "The way I work on Raven has changed too. I started by using conversational AI to research algorithms. I now delegate implementation, refactoring and testing tasks to coding agents while keeping responsibility for the language design and reviewing the results."
+        ],
+        "next": "context:Agentic development"
+    }
+}

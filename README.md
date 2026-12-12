@@ -130,6 +130,16 @@ skills from their displayed roles and projects.
 Run `python3 Processor/tests/contexts.py` to validate references and search names,
 then sync the content using the Processor.
 
+## Interactive CV stories
+
+[cv-stories.json](content/pages/cv-stories.json) adds first-person narratives to
+selected Interactive CV articles. Use the decoded `node` value from an article URL as
+the key. Set `title`, a list of plain-text `paragraphs`, and `next` pointing to
+another node. The story replaces the short description in that article only.
+Start with a concrete need, explain your part and include what you could observe or
+verify. Keep the distinction between an employer and a client clear. Run
+`python3 Processor/tests/cv_stories.py` after editing stories or renaming nodes.
+
 ## CV skill notes
 
 Run `dotnet run --project Processor -- --skill-coverage` for a read-only report on

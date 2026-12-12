@@ -1,0 +1,14 @@
+@page "/blog"
+@page "/blog/{*Slug}"
+@inject NavigationManager Navigation
+
+@code {
+    [Parameter] public string? Slug { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        var uri = new Uri(Navigation.Uri);
+        var suffix = uri.AbsolutePath["/blog".Length..];
+        Navigation.NavigateTo($"{ArticleRoutes.Index}{suffix}{uri.Query}{uri.Fragment}", replace: true);
+    }
+}

@@ -1,0 +1,26 @@
+<article class="pt-2 mb-4 mb-md-5" itemprop="itemListElement" itemscope
+         itemtype="https://schema.org/BlogPosting" itemid="@SiteMetadata.ArticleUrl(Post.Slug)">
+
+    <link itemprop="mainEntityOfPage" href="@SiteMetadata.ArticleUrl(Post.Slug)" />
+
+    <PostHeader Title="@Post.Title" Slug="@Post.Slug" Subtitle="@Post.Subtitle" Author="@Post.Author"
+                Published="@Post.Published" Tags="@Post.Tags" EstimatedTime="@Post.EstimatedReadTime"
+                ShowEstimatedTime="true" ShowCommentCount="false" Smaller="true" />
+
+    @if (Post.Image is not null)
+    {
+        <link itemprop="image" href="@SiteMetadata.AbsoluteUrl(Post.Image)" />
+    }
+
+    @if (Post.Summary is not null)
+    {
+        <div class="pt-3" itemprop="description">
+            @((MarkupString)Post.Summary)
+        </div>
+    }
+
+</article>
+
+@code {
+    [Parameter, EditorRequired] public PostInfo Post { get; set; } = null!;
+}

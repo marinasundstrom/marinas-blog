@@ -8,7 +8,7 @@
             <h2 class="post-title mb-2" itemprop="headline">
                 @if (Slug is not null)
                 {
-                    <a href="/articles/@Slug" itemprop="url">@Title</a>
+                    <a href="@ArticleRoutes.Post(Slug)" itemprop="url">@Title</a>
                 }
                 else
                 {
@@ -21,7 +21,7 @@
             <h1 class="post-title mb-2" itemprop="headline">
                 @if (Slug is not null)
                 {
-                    <a href="/articles/@Slug" itemprop="url">@Title</a>
+                    <a href="@ArticleRoutes.Post(Slug)" itemprop="url">@Title</a>
                 }
                 else
                 {
@@ -74,12 +74,10 @@
 
                     @foreach (var tag in Tags)
                     {
-                        var tagUrl = $"/articles/tags/{Uri.EscapeDataString(tag)
-                            .Replace(".", "%2E")
-                            .Replace("#", "%23")}";
+                        var tagUrl = ArticleRoutes.Tag(tag);
 
                         <span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm"
-                              itemid="@($"https://www.sundstrom.dev{tagUrl}")">
+                              itemid="@($"{SiteMetadata.SiteUrl}{tagUrl}")">
 
                             <a class="badge tag me-1 mb-1 text-decoration-none" href="@tagUrl" rel="tag" itemprop="url">
 

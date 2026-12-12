@@ -1,11 +1,7 @@
 @page "/"
-@page "/blog"
 @page "/articles"
-@implements IDisposable
-@inject HttpClient Http
-@inject NavigationManager NavigationManager
 
-<PageMetadata Title="@Title" IncludeSiteName="false" Description="@Description" Canonical="@CanonicalUrl" />
+<PageMetadata Title="@Title" IncludeSiteName="false" Description="@SiteMetadata.DefaultDescription" Canonical="@CanonicalUrl" />
 
 <div class="container" itemscope itemtype="https://schema.org/CollectionPage" itemid="@CanonicalUrl">
 
@@ -41,60 +37,7 @@
         </section>
 
         <section class="article-list" itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList">
-
-            @if (Page is null or 1)
-            {
-                <h1 class="post-title mb-3" itemprop="name">
-                    Articles
-                </h1>
-            }
-            else
-            {
-                <h1 class="post-title mb-0" itemprop="name">
-                    Articles
-                </h1>
-
-                <div class="mb-3">
-                    <small class="text-muted">
-                        Page @Page of @totalPages
-                    </small>
-                </div>
-            }
-
-            @if (posts is null)
-            {
-                <text>Loading articles...</text>
-            }
-            else
-            {
-                @foreach (PostInfo post in posts)
-                {
-                    <article class="pt-2 mb-4 mb-md-5" itemprop="itemListElement" itemscope
-                             itemtype="https://schema.org/BlogPosting" itemid="@GetArticleUrl(post.Slug)">
-
-                        <link itemprop="mainEntityOfPage" href="@GetArticleUrl(post.Slug)" />
-
-                        <PostHeader Title="@post.Title" Slug="@post.Slug" Subtitle="@post.Subtitle" Author="@post.Author"
-                                    Published="@post.Published" Tags="@post.Tags" EstimatedTime="@post.EstimatedReadTime"
-                                    ShowEstimatedTime="true" ShowCommentCount="false" Smaller="true" />
-
-                        @if (post.Image is not null)
-                        {
-                            <link itemprop="image" href="@GetAbsoluteUrl(post.Image)" />
-                        }
-
-                        <div class="pt-3" itemprop="description">
-                            @(post.Summary is not null
-                                ? (MarkupString)post.Summary
-                                : string.Empty)
-                        </div>
-
-                    </article>
-                }
-
-                <Pagination Page="@Page.GetValueOrDefault()" PageCount="@totalPages" PageChanged="OnPageChanged"
-                            Href="/articles" />
-            }
+            <ArticleList @key="CurrentPage" Page="@CurrentPage" />
         </section>
 
         <aside class="article-tags">
@@ -106,80 +49,11 @@
 </div>
 
 @code {
-    IEnumerable<PostInfo>? posts;
-    int totalPages = 0;
-
-    [Parameter]
-    [SupplyParameterFromQuery]
-    public int? Page { get; set; } = 1;
-
-    private const string SiteUrl = SiteMetadata.SiteUrl;
+    [SupplyParameterFromQuery] public int? Page { get; set; }
 
     private const string Title = "Marina Sundström – Reflections on technology, people and software development";
-
-    private const string Description =
-        "Articles and personal reflections by Marina Sundström on software development, " +
-        "technology, AI, and the people and practices shaping the software industry.";
-
-    private string CanonicalUrl => Page is null or 1
-        ? $"{SiteUrl}/"
-        : $"{SiteUrl}/articles?page={Page}";
-
-    private static string GetArticleUrl(string slug)
-        => SiteMetadata.ArticleUrl(slug);
-
-    private static string GetAbsoluteUrl(string path)
-        => SiteMetadata.AbsoluteUrl(path);
-
-    protected override async Task OnInitializedAsync()
-    {
-        NavigationManager.LocationChanged += OnLocationChanged;
-
-        await LoadData();
-    }
-
-    private async void OnLocationChanged(object? sender, LocationChangedEventArgs e)
-    {
-        var uri = new Uri(NavigationManager.Uri);
-        if(uri.PathAndQuery.Contains("/blog")) 
-        {
-            var newUri = NavigationManager.Uri.Replace("/blog", "/articles");
-            NavigationManager.NavigateTo(newUri, replace: true);
-        }
-
-        await LoadData();
-
-        StateHasChanged();
-    }
-
-    async Task OnPageChanged(int page)
-    {
-        /*
-        Page = page;
-        await LoadData();
-
-        StateHasChanged();
-        */
-    }
-
-    private async Task LoadData()
-    {
-        if (Page is null) Page = 1;
-
-        var response = await Http.GetAsync($"/posts/_index-{Page}.json");
-
-        response.EnsureSuccessStatusCode();
-
-        var str = await response.Content.ReadAsStringAsync();
-
-        var index = System.Text.Json.JsonSerializer.Deserialize<ArticleIndexPage>(str)
-            ?? throw new System.Text.Json.JsonException("Expected an article index page.");
-        posts = index.Posts;
-        totalPages = index.TotalPages;
-    }
-
-    public void Dispose()
-    {
-        NavigationManager.LocationChanged -= OnLocationChanged;
-    }
+    private int CurrentPage => Math.Max(1, Page ?? 1);
+    private string CanonicalUrl => SiteMetadata.SiteUrl + (CurrentPage == 1
+        ? "/"
+        : ArticleRoutes.Page(ArticleRoutes.Index, CurrentPage));
 }

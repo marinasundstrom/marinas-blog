@@ -1,167 +1,35 @@
 @page "/articles/tags/{tag}"
-@using PersonalSite.Markdown
-@implements IDisposable
-@inject HttpClient Http
-@inject NavigationManager NavigationManager
 
-<PageMetadata Title="@($"# {title ?? Tag}")"
-              Description="@($"Articles about {title ?? Tag} by Marina Sundström.")"
+<PageMetadata Title="@($"# {Tag}")"
+              Description="@($"Articles about {Tag} by Marina Sundström.")"
               Canonical="@CanonicalUrl" />
 
 <div class="container" itemscope itemtype="https://schema.org/CollectionPage" itemid="@CanonicalUrl">
-
     <div class="col-xxl-10">
-        @if (posts is null)
-        {
-            <text>Loading tag</text>
-        }
-        else
-        {
-            <link itemprop="url" href="@CanonicalUrl" />
+        <link itemprop="url" href="@CanonicalUrl" />
 
-            <meta itemprop="name" content="@($"Articles about {title}")" />
+        <meta itemprop="name" content="@($"Articles about {Tag}")" />
 
-            <meta itemprop="description" content="@($"Articles about {title} by Marina Sundström.")" />
+        <meta itemprop="description" content="@($"Articles about {Tag} by Marina Sundström.")" />
 
-            <div itemprop="about" itemscope itemtype="https://schema.org/DefinedTerm" itemid="@TagUrl">
+        <div itemprop="about" itemscope itemtype="https://schema.org/DefinedTerm" itemid="@TagUrl">
 
-                <meta itemprop="name" content="@title" />
-                <link itemprop="url" href="@TagUrl" />
+            <meta itemprop="name" content="@Tag" />
+            <link itemprop="url" href="@TagUrl" />
 
-            </div>
+        </div>
 
-            <section itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList">
-
-                @if (Page is null or 1)
-                {
-                    <h1 class="post-title mb-3" itemprop="name">
-                        # @title
-                    </h1>
-                }
-                else
-                {
-                    <h1 class="post-title mb-0" itemprop="name">
-                        # @title
-                    </h1>
-
-                    <div class="mb-3">
-                        <small class="text-muted">
-                            Page @Page of @totalPages
-                        </small>
-                    </div>
-                }
-
-                @foreach (var post in posts)
-                {
-                    <article class="pt-2 mb-4 mb-md-5" itemprop="itemListElement" itemscope
-                             itemtype="https://schema.org/BlogPosting" itemid="@GetArticleUrl(post.Slug)">
-
-                        <link itemprop="mainEntityOfPage" href="@GetArticleUrl(post.Slug)" />
-
-                        <PostHeader Title="@post.Title" Slug="@post.Slug" Subtitle="@post.Subtitle" Author="@post.Author"
-                                    Published="@post.Published" Tags="@post.Tags" EstimatedTime="@post.EstimatedReadTime"
-                                    ShowEstimatedTime="true" ShowCommentCount="false" Smaller="true" />
-
-                        @if (post.Image is not null)
-                        {
-                            <link itemprop="image" href="@GetAbsoluteUrl(post.Image)" />
-                        }
-
-                        @if (post.Summary is not null)
-                        {
-                            <div class="pt-3" itemprop="description">
-                                @((MarkupString)post.Summary)
-                            </div>
-                        }
-
-                    </article>
-                }
-
-                <Pagination Page="@Page.GetValueOrDefault()" PageCount="@totalPages" PageChanged="OnPageChanged"
-                            Href="@TagPath" />
-
-            </section>
-        }
+        <section itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList">
+            <ArticleList @key="(Tag, CurrentPage)" Page="@CurrentPage" Tag="@Tag" />
+        </section>
     </div>
 </div>
 
 @code {
-    string? title;
+    [Parameter] public string Tag { get; set; } = null!;
+    [SupplyParameterFromQuery] public int? Page { get; set; }
 
-    IEnumerable<PostInfo>? posts;
-
-    int totalPages = 0;
-
-    [Parameter]
-    public string Tag { get; set; }
-
-    [Parameter]
-    [SupplyParameterFromQuery] 
-    public int? Page { get; set; }
-
-    private const string SiteUrl = SiteMetadata.SiteUrl;
-
-    private string EncodedTag => Uri.EscapeDataString(Tag)
-        .Replace(".", "%2E")
-        .Replace("#", "%23");
-
-    private string TagPath => $"/articles/tags/{EncodedTag}";
-
-    private string TagUrl => $"{SiteUrl}{TagPath}";
-
-    private string CanonicalUrl => Page is null or 1
-        ? TagUrl
-        : $"{TagUrl}?page={Page}";
-
-    private static string GetArticleUrl(string slug)
-        => SiteMetadata.ArticleUrl(slug);
-
-    private static string GetAbsoluteUrl(string path)
-        => SiteMetadata.AbsoluteUrl(path);
-
-    protected override async Task OnInitializedAsync()
-    {
-        NavigationManager.LocationChanged += OnLocationChanged;
-
-        await LoadData();
-    }
-
-    private async void OnLocationChanged(object sender, LocationChangedEventArgs e)
-    {
-        await LoadData();
-
-        StateHasChanged();
-    }
-
-    async Task OnPageChanged(int page) 
-    {
-        /*
-        Page = page;
-        await LoadData();
-
-        StateHasChanged();
-        */
-    }
-
-    private async Task LoadData() 
-    {
-        if(Page is null) Page = 1;
-                
-        var response = await Http.GetAsync($"/tags/{Uri.EscapeDataString(Tag).Replace(".", "%2E").Replace("#", "%23")}-{Page}.json");
-
-        response.EnsureSuccessStatusCode();
-
-        var str = await response.Content.ReadAsStringAsync();
-        
-        var index = System.Text.Json.JsonSerializer.Deserialize<ArticleIndexPage>(str)
-            ?? throw new System.Text.Json.JsonException("Expected an article index page.");
-        title = index.Name;
-        posts = index.Posts;
-        totalPages = index.TotalPages;
-    }
-
-    public void Dispose()
-    {
-        NavigationManager.LocationChanged -= OnLocationChanged;
-    }
+    private int CurrentPage => Math.Max(1, Page ?? 1);
+    private string TagUrl => SiteMetadata.SiteUrl + ArticleRoutes.Tag(Tag);
+    private string CanonicalUrl => ArticleRoutes.Page(TagUrl, CurrentPage);
 }

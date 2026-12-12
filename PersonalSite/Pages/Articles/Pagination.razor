@@ -1,88 +1,67 @@
-<nav @attributes="@AdditionalAttributes">
-        <ul class="pagination">
-            @if (StartIndex != 1)
+<nav aria-label="Article pages">
+    <ul class="pagination">
+        @if (StartIndex != 1)
+        {
+            @if (Page != 1)
             {
-                @if (Page != 1)
-                {
-                    <li class="page-item"><a class="page-link" href="@(Href)?page=1"  @onclick="async () => await PagerButtonClicked(1)">First</a></li>
-                }
-                else
-                {
-                    <li class="page-item disabled"><span class="page-link">First</span></li>
-                }
-            }
-            @if (Page > 1)
-            {
-                <li class="page-item"><a class="page-link" aria-label="Previous page" href="@(Href)?page=@(Page - 1)" @onclick="async () => await PagerButtonClicked(Page -1)"><i class="fas fa-angle-left"></i></a></li>
+                <li class="page-item"><a class="page-link" href="@Href">First</a></li>
             }
             else
             {
-                <li class="page-item disabled"><span class="page-link"><i class="fas fa-angle-left"></i></span></li>
+                <li class="page-item disabled"><span class="page-link">First</span></li>
             }
-            @for (var i = StartIndex; i <= FinishIndex; i++)
+        }
+        @if (Page > 1)
+        {
+            <li class="page-item"><a class="page-link" aria-label="Previous page" href="@ArticleRoutes.Page(Href, Page - 1)"><i class="fas fa-angle-left"></i></a></li>
+        }
+        else
+        {
+            <li class="page-item disabled"><span class="page-link"><i class="fas fa-angle-left"></i></span></li>
+        }
+        @for (var i = StartIndex; i <= FinishIndex; i++)
+        {
+            @if (i == Page)
             {
-                var currentIndex = i;
-                @if (i == Page)
-                {
-                    <li class="page-item active"><span class="page-link" aria-current="page">@i</span></li>
-                }
-                else
-                {
-                    <li class="page-item"><a class="page-link" href="@(Href)?page=@currentIndex"  @onclick="async () => await PagerButtonClicked(currentIndex)">@i</a></li>
-                }
-            }
-            @if (Page < PageCount)
-            {
-                <li class="page-item"><a class="page-link" aria-label="Next page" href="@(Href)?page=@(Page + 1)"  @onclick="async () => await PagerButtonClicked(Page + 1)"><i class="fas fa-angle-right"></i></a></li>
+                <li class="page-item active"><span class="page-link" aria-current="page">@i</span></li>
             }
             else
             {
-                <li class="page-item disabled"><span class="page-link"><i class="fas fa-angle-right"></i></span></li>
+                <li class="page-item"><a class="page-link" href="@ArticleRoutes.Page(Href, i)">@i</a></li>
             }
-            @if (FinishIndex != PageCount)
+        }
+        @if (Page < PageCount)
+        {
+            <li class="page-item"><a class="page-link" aria-label="Next page" href="@ArticleRoutes.Page(Href, Page + 1)"><i class="fas fa-angle-right"></i></a></li>
+        }
+        else
+        {
+            <li class="page-item disabled"><span class="page-link"><i class="fas fa-angle-right"></i></span></li>
+        }
+        @if (FinishIndex != PageCount)
+        {
+            @if (Page != PageCount)
             {
-                @if (Page != PageCount)
-                {
-                    <li class="page-item"><a class="page-link" href="@(Href)?page=@(PageCount)"  @onclick="async () => await PagerButtonClicked(PageCount)">Last</a></li>
-                }
-                else
-                {
-                    <li class="page-item disabled"><span class="page-link">Last</span></li>
-                }
+                <li class="page-item"><a class="page-link" href="@ArticleRoutes.Page(Href, PageCount)">Last</a></li>
             }
-        </ul>
-    </nav>
+            else
+            {
+                <li class="page-item disabled"><span class="page-link">Last</span></li>
+            }
+        }
+    </ul>
+</nav>
 
 @code {
-    [Parameter]
-    public EventCallback<int> PageChanged { get; set; }
-
     [Parameter]
     public int Page { get; set; }
 
     [Parameter]
     public int PageCount { get; set; }
 
-    public int StartIndex { get; private set; } = 0;
+    private int StartIndex => Math.Max(Page - 5, 1);
+    private int FinishIndex => Math.Min(Page + 5, PageCount);
 
-    public int FinishIndex { get; private set; } = 0;
-
-    [Parameter(CaptureUnmatchedValues = true)]
-    public IDictionary<string, object> AdditionalAttributes { get; set; } = null!;
-
-    [Parameter]
-    public string? Href { get; set; }
-
-    protected override void OnParametersSet()
-    {
-        StartIndex = Math.Max(Page - 5, 1);
-        FinishIndex = Math.Min(Page + 5, PageCount);
-
-        base.OnParametersSet();
-    }
-
-    protected async Task PagerButtonClicked(int page)
-    {
-        await PageChanged.InvokeAsync(page);
-    }
+    [Parameter, EditorRequired]
+    public string Href { get; set; } = null!;
 }

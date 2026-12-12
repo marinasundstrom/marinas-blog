@@ -1,0 +1,6 @@
+{
+  "name": "sundstrom-social-image",
+  "private": true,
+  "scripts": { "generate": "node generate.mjs" },
+  "dependencies": { "@napi-rs/canvas": "1.2.1" }
+}

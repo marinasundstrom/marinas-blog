@@ -16,6 +16,29 @@ dotnet publish -c Release
 env PRERENDER=true dotnet publish -c Release && dotnet publish -c Release
 ```
 
+## Default social preview
+
+Pages without a custom image use [sundstrom-social.png](PersonalSite/wwwroot/assets/sundstrom-social.png)
+for Open Graph and Twitter. The site serves the committed 1200 × 630 PNG directly.
+
+To regenerate it, run these commands from the repository root with Node.js 22 and npm.
+The generator downloads Manrope 800 and Inter 500 from Google Fonts.
+
+```sh
+npm ci --prefix tools/social-image
+npm --prefix tools/social-image run generate
+```
+
+- Replace [profile.jpeg](PersonalSite/wwwroot/images/profile.jpeg) to change the portrait.
+  The generator uses a centered square crop. Use a photo at least 370 pixels on each side.
+- The background and portrait outline use `--brand-color` and `--site-tint` from
+  [app.css](PersonalSite/wwwroot/css/app.css).
+- Edit [generate.mjs](tools/social-image/generate.mjs) for wording, fonts or layout.
+  Keep the fallback alt text in [PageMetadata.razor](PersonalSite/Shared/PageMetadata.razor) in sync.
+
+Review the generated PNG at thumbnail size and commit it with the source changes.
+Social networks may cache the previous image until they refresh the link preview.
+
 ## Content processing
 
 From the repository root, run `dotnet run --project Processor` to sync content once or

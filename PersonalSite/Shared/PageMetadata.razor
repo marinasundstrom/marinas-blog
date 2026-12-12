@@ -16,10 +16,10 @@
     <meta property="og:type" content="@Type" />
     <meta name="image" property="og:image" content="@ImageUrl" />
 
-    @if (!string.IsNullOrWhiteSpace(ImageAlt))
+    @if (!string.IsNullOrWhiteSpace(EffectiveImageAlt))
     {
-        <meta property="og:image:alt" content="@ImageAlt" />
-        <meta name="twitter:image:alt" content="@ImageAlt" />
+        <meta property="og:image:alt" content="@EffectiveImageAlt" />
+        <meta name="twitter:image:alt" content="@EffectiveImageAlt" />
     }
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -88,6 +88,11 @@
         Canonical is null
             ? null
             : SiteMetadata.AbsoluteUrl(Canonical);
+
+    private string? EffectiveImageAlt =>
+        string.IsNullOrWhiteSpace(Image)
+            ? $"{SiteMetadata.Name}, software engineer · sundstrom.dev"
+            : ImageAlt;
 
     private string ImageUrl =>
         SiteMetadata.AbsoluteUrl(

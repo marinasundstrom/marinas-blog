@@ -1530,19 +1530,20 @@
                 },
                 "PHP": {},
                 "JavaScript": {},
+                "jQuery": {},
                 "Node.js": {},
                 "MySQL": {},
                 "SQL": {},
                 "ASP.NET MVC": {},
                 "System Integration": {
-                    "description": "Worked with external systems supporting broadband and fibre provisioning and operational workflows.",
+                    "description": "Integrated customer registers and ticketing systems with internal applications for provisioning and incident handling.",
                     "keySkill": true
                 },
                 "Desktop application development": {
                     "description": "Developed desktop applications and hardware-facing tools."
                 },
                 "Web development": {
-                    "description": "Worked on operational web applications."
+                    "description": "Developed a web interface for IT technicians and support staff to monitor incoming tickets and handle incidents."
                 },
                 "Dependency Injection": {
                     "description": "Developed practical understanding of dependency injection."
@@ -1564,16 +1565,16 @@
                         "Business systems": {},
                         "Internal systems": {}
                     },
-                    "description": "Developed and maintained TBR, an internal system for broadband and fibre provisioning and customer information management.",
+                    "description": "I developed and maintained TBR, an internal system for broadband and fibre provisioning that integrated with customer registers and the ticketing and incident system.",
                     "achievements": [
                         {
                             "title": "Provisioning and incident workflows",
-                            "description": "Developed and maintained TBR for broadband and fibre provisioning, customer information and incident-related workflows."
+                            "description": "Connected broadband and fibre provisioning workflows with customer records and support tickets."
                         }
                     ],
                     "skills": {
                         "System Integration": {
-                            "description": "Worked with external systems supporting broadband and fibre provisioning and operational workflows.",
+                            "description": "Integrated TBR with customer registers and the ticketing and incident system.",
                             "keySkill": true
                         },
                         "PHP": {},
@@ -1620,6 +1621,33 @@
                     },
                     "businessArea": "Radiocommunications",
                     "description": "Worked with other developers on the Windows application that generated configuration instructions for the BLIS BOSS controller."
+                },
+                {
+                    "id": "ticketing-and-incidents",
+                    "title": "Ticketing and incident system",
+                    "contexts": {
+                        "Internal systems": {}
+                    },
+                    "description": "I developed a web interface that brought together customer registers and incident management systems. IT technicians and support staff across Teleservice used it to monitor incoming support tickets in real time and handle incidents.",
+                    "skills": {
+                        "System Integration": {
+                            "keySkill": true,
+                            "description": "Connected the web interface to customer registers and incident management systems."
+                        },
+                        "PHP": {
+                            "keySkill": true,
+                            "description": "Built the web interface in PHP."
+                        },
+                        "JavaScript": {},
+                        "jQuery": {
+                            "description": "Used jQuery for interactive features in the ticketing interface."
+                        },
+                        "MySQL": {},
+                        "Node.js": {
+                            "keySkill": true,
+                            "description": "Used Node.js on the backend to provide real-time updates on incoming support tickets."
+                        }
+                    }
                 }
             ],
             "achievements": [

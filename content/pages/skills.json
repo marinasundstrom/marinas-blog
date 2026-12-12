@@ -474,6 +474,23 @@
                 "web-frontend"
             ]
         },
+        "jQuery": {
+            "Comment": "Used jQuery to add interactivity to the ticketing and incident system at Teleservice.",
+            "Contexts": [
+                "Professional"
+            ],
+            "RelatedSkills": {
+                "JavaScript": {
+                    "Type": "DependsOn"
+                },
+                "Frontend development": {
+                    "Type": "UsedFor"
+                }
+            },
+            "stacks": [
+                "web-frontend"
+            ]
+        },
         "Node.js": {
             "Level": 2,
             "Link": {

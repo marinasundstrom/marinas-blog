@@ -174,7 +174,8 @@
                 "Business systems": {},
                 "Knowledge sharing": { "comment": "Shared architecture diagrams with colleagues in Confluence." },
                 "Modernization": { "comment": "Mapped the existing monolith’s architecture and documented it in Confluence." },
-                "Established product": {}
+                "Established product": {},
+                "Kanban": {}
             },
             "employmentType": "Full-time",
             "highlight": false,
@@ -619,7 +620,7 @@
             "contexts": {
                 "Business systems": {},
                 "Commerce platforms": {},
-                "Direct collaboration with business owners": {},
+                "Direct collaboration with business owners": { "comment": "The business owner set priorities for the development work." },
                 "Sole developer": {},
                 "End-to-end responsibility": { "comment": "Worked directly with the business owner on requirements, architecture, data models and customer-facing applications." }
             },
@@ -782,7 +783,7 @@
             "title": "Software Developer",
             "contexts": {
                 "Commerce platforms": {},
-                "Direct collaboration with business owners": {}
+                "Direct collaboration with business owners": { "comment": "The business owner set priorities for the development work." }
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -1110,7 +1111,9 @@
                 "Cross-functional team": { "comment": "Collaborated with platform developers, product specialists and hardware testers." },
                 "Collaboration with product specialists": {},
                 "Hardware–software integration": {},
-                "Product development": {}
+                "Product development": {},
+                "Kanban": {},
+                "Scrum trial": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -1312,7 +1315,8 @@
             "contexts": {
                 "Healthcare software": {},
                 "Regulatory requirements": { "comment": "Worked within the established architecture of a regulated medical-device product." },
-                "Established product": {}
+                "Established product": {},
+                "Scrum trial": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -1718,7 +1722,8 @@
         {
             "title": "Software Developer",
             "contexts": {
-                "Prototyping": {}
+                "Prototyping": {},
+                "Scrum trial": {}
             },
             "employmentType": "Temporary",
             "company": "Ericsson",
@@ -1751,7 +1756,8 @@
         {
             "title": "Software Developer",
             "contexts": {
-                "Prototyping": {}
+                "Prototyping": {},
+                "Scrum trial": {}
             },
             "employmentType": "Internship",
             "company": "Ericsson",

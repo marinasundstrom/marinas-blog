@@ -71,6 +71,10 @@
         "category": "Engagement type",
         "description": "Working on a specific assignment for an external client."
     },
+    "Scrum trial": {
+        "category": "Ways of working",
+        "description": "Trying Scrum as a team to organize development work."
+    },
     "Kanban": {
         "category": "Ways of working",
         "description": "Using Kanban to visualize and manage the flow of work."

@@ -1,0 +1,151 @@
+@{
+    var relatedExperiences = Catalog.GetSkillExperiences(Name).ToList();
+    var standaloneProjects = Catalog.GetSkillProjects(Name).ToList();
+    var relatedSkills = Catalog.GetRelatedSkills(Name);
+    var hasDetails =
+        !string.IsNullOrWhiteSpace(Info.Comment)
+        || Info.Link is not null
+        || relatedSkills.Count > 0
+        || relatedExperiences.Count > 0
+        || standaloneProjects.Count > 0;
+
+    RenderFragment heading = @<text>
+        <span class="skill-heading">
+            <span class="skill-name">
+                @Name
+            </span>
+
+            @if (!string.IsNullOrWhiteSpace(Info.ExperienceSummary))
+            {
+                <span class="skill-experience-summary">
+                    @Info.ExperienceSummary
+                </span>
+            }
+
+            @if (Info.Contexts is { Length: > 0 })
+            {
+                <span class="skill-experience">
+                    @string.Join(" · ", Info.Contexts)
+                </span>
+            }
+        </span>
+
+        <span class="skill-expertise">
+            @Expertise
+        </span>
+    </text>;
+}
+
+@if (hasDetails)
+{
+    <details class="skill-item">
+        <summary class="skill-row">
+            @heading
+
+            <span class="skill-chevron" aria-hidden="true"></span>
+        </summary>
+
+        <div class="skill-description">
+            @if (!string.IsNullOrWhiteSpace(Info.Comment))
+            {
+                <p>@Info.Comment</p>
+            }
+
+            @if (Info.Link is not null)
+            {
+                <a href="@Info.Link.Href" target="_blank" rel="noopener noreferrer">
+                    @Info.Link.Title
+                </a>
+            }
+
+            @if (relatedSkills.Count > 0)
+            {
+                <div class="skill-related">
+                    <h6 class="skill-applications-heading">
+                        Related skills
+                    </h6>
+
+                    <div class="resume-tags">
+                        @foreach (var relatedSkill in relatedSkills)
+                        {
+                            <span class="resume-tag" title="@relatedSkill.Description">
+                                @relatedSkill.Name <small class="text-muted">· @relatedSkill.Label</small>
+                            </span>
+                        }
+                    </div>
+                </div>
+            }
+
+            @if (relatedExperiences.Count > 0 || standaloneProjects.Count > 0)
+            {
+                <details class="skill-applications">
+                    <summary class="skill-applications-toggle">
+                        <span class="skill-applications-heading">
+                            Applied in (@(relatedExperiences.Count + standaloneProjects.Count))
+                        </span>
+
+                        <span class="skill-chevron" aria-hidden="true"></span>
+                    </summary>
+
+                    <div class="skill-applications-list">
+                        @if (relatedExperiences.Count > 0)
+                        {
+                            <h6 class="skill-applications-heading mt-2">Professional experience</h6>
+                            @foreach (var application in relatedExperiences)
+                            {
+                                var role = application.Experience;
+                                <SkillApplication Title="@role.Company" Subtitle="@role.Title"
+                                                  Period="@role.StartDate.Year.ToString()" Project="@application.ProjectTitle"
+                                                  Description="@application.Application.Description" />
+                            }
+                        }
+                        @if (standaloneProjects.Count > 0)
+                        {
+                            <h6 class="skill-applications-heading mt-3">Standalone projects</h6>
+                            @foreach (var application in standaloneProjects)
+                            {
+                                var project = application.Project;
+                                <SkillApplication Title="@project.Title" Subtitle="@project.Subtitle"
+                                                  Period="@SkillCatalog.FormatProjectPeriod(project)"
+                                                  KeySkill="@application.Application.KeySkill"
+                                                  Description="@application.Application.Description" />
+                            }
+                        }
+                    </div>
+                </details>
+            }
+        </div>
+    </details>
+}
+else
+{
+    <div class="skill-item">
+        <div class="skill-row skill-row-static">
+            @heading
+
+            <span class="skill-chevron invisible"
+                  aria-hidden="true"></span>
+        </div>
+    </div>
+}
+
+@code {
+    [CascadingParameter]
+    private SkillCatalog Catalog { get; set; } = null!;
+
+    [Parameter, EditorRequired]
+    public string Name { get; set; } = null!;
+
+    [Parameter, EditorRequired]
+    public SkillInfo Info { get; set; } = null!;
+
+    private string Expertise => Info.Level switch
+    {
+        1 => "Familiarity",
+        2 => "Working Knowledge",
+        3 => "Applied Experience",
+        4 => "Advanced Experience",
+        5 => "Core Expertise",
+        _ => "Unspecified"
+    };
+}

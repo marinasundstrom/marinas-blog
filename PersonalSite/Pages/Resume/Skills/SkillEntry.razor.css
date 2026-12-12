@@ -1,0 +1,202 @@
+.skill-item {
+    margin: 0 0 .4rem;
+    border-radius: 6px;
+    border: 1px solid var(--skill-border);
+    background-color: var(--skill-bg);
+    break-inside: avoid;
+    transition:
+        background-color .15s ease,
+        border-color .15s ease;
+}
+
+.skill-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .65rem .75rem;
+    cursor: pointer;
+    list-style: none;
+    border-radius: 5px;
+    transition: background-color .15s ease;
+}
+
+.skill-row::-webkit-details-marker {
+    display: none;
+}
+
+.skill-row::marker {
+    content: "";
+}
+
+.skill-row:hover {
+    background-color: var(--skill-hover-bg);
+}
+
+.skill-row:focus-visible {
+    outline: 2px solid var(--brand-color);
+    outline-offset: 2px;
+}
+
+/* Skill heading */
+.skill-heading {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: .2rem;
+}
+
+.skill-name {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--bs-heading-color, var(--bs-body-color));
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.skill-experience-summary {
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--bs-body-color);
+}
+
+.skill-experience {
+    font-size: .75rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--bs-secondary-color);
+}
+
+/* Expertise classification */
+.skill-expertise {
+    font-size: .75rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--bs-secondary-color);
+    text-align: right;
+    max-width: 40%;
+    padding-top: .1rem;
+    overflow-wrap: anywhere;
+}
+
+/* Expand indicator */
+.skill-chevron {
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin: .4rem .25rem 0 0;
+    flex-shrink: 0;
+    color: var(--bs-secondary-color);
+    transition: transform .15s ease;
+}
+
+.skill-item[open]>.skill-row .skill-chevron {
+    transform: rotate(225deg);
+}
+
+/* Expanded skill */
+.skill-item[open] {
+    background-color: var(--skill-open-bg);
+    border-color: var(--skill-open-border);
+}
+
+.skill-description {
+    padding: .25rem .75rem .75rem;
+    font-size: .85rem;
+    line-height: 1.6;
+    color: var(--bs-secondary-color);
+    overflow-wrap: anywhere;
+}
+
+.skill-description p {
+    margin: .25rem 0 .5rem;
+}
+
+.skill-description p:last-child {
+    margin-bottom: 0;
+}
+
+/* Skills without additional details */
+.skill-row-static {
+    cursor: default;
+}
+
+.skill-row-static:hover {
+    background-color: transparent;
+}
+
+/* The first detail already has space below the summary. */
+.skill-description > * + :is(.skill-related, .skill-applications) {
+    margin-top: 1rem;
+    padding-top: .5rem;
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.skill-applications-heading {
+    font-size: .8rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--bs-body-color);
+    margin: 0 0 .5rem;
+}
+
+.skill-related .resume-tag {
+    background-color: color-mix(in srgb,
+        var(--bs-body-color) 9%,
+    transparent);
+    color: var(--bs-body-color);
+}
+
+.skill-applications-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    cursor: pointer;
+    list-style: none;
+    padding: .25rem 0;
+}
+
+.skill-applications-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.skill-applications-toggle::marker {
+    content: "";
+}
+
+.skill-applications-toggle .skill-applications-heading {
+    margin: 0;
+}
+
+.skill-applications-toggle .skill-chevron {
+    margin: 0 .25rem 0 0;
+}
+
+.skill-applications[open]>.skill-applications-toggle .skill-chevron {
+    transform: rotate(225deg);
+}
+
+.skill-applications-toggle:hover {
+    color: var(--bs-body-color);
+}
+
+.skill-applications-toggle:focus-visible {
+    outline: 2px solid var(--brand-color);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.skill-applications-list {
+    padding-top: .5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skill-item, .skill-row, .skill-chevron {
+        transition: none;
+    }
+}

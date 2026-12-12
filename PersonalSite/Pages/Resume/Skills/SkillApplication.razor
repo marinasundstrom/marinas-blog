@@ -1,0 +1,31 @@
+<div class="py-2">
+    <div class="d-flex flex-wrap justify-content-between gap-2">
+        <strong>@Title</strong>
+        <span>@Period</span>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(Subtitle))
+    {
+        <div>@Subtitle</div>
+    }
+    @if (!string.IsNullOrWhiteSpace(Project))
+    {
+        <div>@Project</div>
+    }
+    @if (KeySkill)
+    {
+        <small class="text-muted">Key skill</small>
+    }
+    @if (!string.IsNullOrWhiteSpace(Description))
+    {
+        <p class="mt-1 mb-0">@Description</p>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = null!;
+    [Parameter, EditorRequired] public string Period { get; set; } = null!;
+    [Parameter] public string? Subtitle { get; set; }
+    [Parameter] public string? Project { get; set; }
+    [Parameter] public bool KeySkill { get; set; }
+    [Parameter] public string? Description { get; set; }
+}

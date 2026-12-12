@@ -1494,6 +1494,7 @@
         {
             "title": "System Developer",
             "contexts": {
+                "Product development": { "comment": "Shared development of BLIS Messenger and BLIS Programmer with other developers after the internship." },
                 "Business systems": {},
                 "Internal systems": {},
                 "Customer solutions": {},
@@ -1507,7 +1508,7 @@
             "current": false,
             "startDate": "2014-08-01",
             "endDate": "2016-03-01",
-            "description": "Continued at Teleservice after the BLIS work and broadened into systems supporting the company's broadband, fibre, IT, and communications businesses. I worked across desktop applications, hardware communication, provisioning, customer management, incident handling, web applications, and integrations with external systems. It was an environment where I could move between product software and operational systems and where I developed much of my early understanding of MVVM, dependency injection, async programming, testing, and software design.",
+            "description": "I continued developing BLIS Messenger and BLIS Programmer with other developers. BLIS remained a focus throughout my time as System Developer as my responsibilities expanded to include systems supporting broadband, fibre, IT and communications. I worked across desktop applications, hardware communication, provisioning, customer management, incident handling, web applications, and integrations with external systems. It was an environment where I could move between product software and operational systems and where I developed much of my early understanding of MVVM, dependency injection, async programming, testing, and software design.",
             "skills": {
                 ".NET": {},
                 "C#": {
@@ -1601,7 +1602,7 @@
             "achievements": [
                 {
                     "title": "Productization",
-                    "description": "Continued developing BLIS Messenger after the internship and contributed to preparing it for commercial release."
+                    "description": "Helped prepare BLIS Messenger for commercial release."
                 }
             ],
             "industries": [
@@ -1622,10 +1623,12 @@
             "contexts": {
                 "Communication systems": {},
                 "Device management": {},
+                "Product development": {},
+                "Sole developer": {},
                 "Hardware–software integration": {},
                 "Joint testing with product specialists": {}
             },
-            "description": "Started at Teleservice by working on BLIS, an emergency-alarm and automation system used by rescue services and industrial facilities. BLIS BOSS was the hardware controller within the system. I built BLIS Messenger, a Windows application integrating with the controller to send messages to handheld devices and pagers and trigger automation such as relays, doors and voice announcements. I also built BLIS Programmer, a new Windows interface that replaced calculations previously done in Excel and generated the instructions needed to configure BLIS BOSS. The work used C#, .NET Framework, WPF, XAML and MVVM and involved continuous development and testing against real hardware and communication infrastructure together with the product’s technical specialist.",
+            "description": "During my internship at Teleservice, I was the sole developer of BLIS Messenger and BLIS Programmer. Both applications were part of BLIS, an emergency alarm and automation system used by rescue services and industrial facilities. BLIS BOSS was the hardware controller within the system. I built BLIS Messenger, a Windows application integrating with the controller to send messages to handheld devices and pagers and trigger automation such as relays, doors and voice announcements. I also built BLIS Programmer, a new Windows interface that replaced calculations previously done in Excel and generated the instructions needed to configure BLIS BOSS. The work used C#, .NET Framework, WPF, XAML and MVVM and involved continuous development and testing against real hardware and communication infrastructure together with the product’s technical specialist.",
             "skills": {
                 ".NET": {},
                 "C#": {
@@ -1662,6 +1665,8 @@
                 {
                     "title": "BLIS Messenger",
                     "contexts": {
+                        "Product development": {},
+                        "Sole developer": { "comment": "I was the sole developer during my internship. Development continued with other developers in my subsequent role." },
                         "Communication systems": {},
                         "Hardware–software integration": {},
                         "Joint testing with product specialists": { "comment": "Tested messaging and automation against the BLIS BOSS controller with the product specialist." }
@@ -1699,6 +1704,8 @@
                 {
                     "title": "BLIS Programmer",
                     "contexts": {
+                        "Product development": {},
+                        "Sole developer": { "comment": "I was the sole developer during my internship. Development continued with other developers in my subsequent role." },
                         "Device management": {},
                         "Hardware–software integration": {},
                         "Joint testing with product specialists": { "comment": "Tested BLIS BOSS configuration with the product specialist." }

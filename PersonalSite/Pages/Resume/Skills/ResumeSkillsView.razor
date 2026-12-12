@@ -40,47 +40,45 @@
                     </select>
                 </div>
             </div>
-            @if (showStacks && Data.Stacks.Count == 0)
+            @if (showStacks && !Catalog.HasStacks)
             {
                 <p class="text-muted">Technology stacks are not available yet.</p>
             }
-            <CascadingValue Value="@catalog" IsFixed="true" @key="catalog">
-                <div class="skills-grid" @key="showStacks">
-                    @foreach (var (skillArea, skills, stackDescription) in catalog.GetSkillGroups(showStacks))
-                    {
-                        <section class="skill-category">
-                            <h5>@skillArea</h5>
-                            @if (showStacks)
+            <div class="skills-grid" @key="showStacks">
+                @foreach (var (skillArea, skills, stackDescription) in Catalog.GetSkillGroups(showStacks))
+                {
+                    <section class="skill-category">
+                        <h5>@skillArea</h5>
+                        @if (showStacks)
+                        {
+                            if (!string.IsNullOrWhiteSpace(stackDescription))
                             {
-                                if (!string.IsNullOrWhiteSpace(stackDescription))
-                                {
-                                    <p class="stack-description">@stackDescription</p>
-                                }
-                                var evidence = catalog.GetStackEvidence(skills.Keys).ToList();
-                                if (evidence.Count > 0)
-                                {
-                                    <details class="stack-evidence">
-                                        <summary>Applied together (@evidence.Count)</summary>
-                                        @foreach (var entry in evidence)
-                                        {
-                                            <div class="stack-evidence-item">
-                                                <strong>@entry.Title</strong>
-                                                <div class="text-muted">@entry.Period</div>
-                                                <div>@string.Join(" · ", entry.Skills)</div>
-                                            </div>
-                                        }
-                                    </details>
-                                }
+                                <p class="stack-description">@stackDescription</p>
                             }
+                            var evidence = Catalog.GetStackEvidence(skills.Keys).ToList();
+                            if (evidence.Count > 0)
+                            {
+                                <details class="stack-evidence">
+                                    <summary>Applied together (@evidence.Count)</summary>
+                                    @foreach (var entry in evidence)
+                                    {
+                                        <div class="stack-evidence-item">
+                                            <strong>@entry.Title</strong>
+                                            <div class="text-muted">@entry.Period</div>
+                                            <div>@string.Join(" · ", entry.Skills)</div>
+                                        </div>
+                                    }
+                                </details>
+                            }
+                        }
 
-                            @foreach (var (skillName, skillInfo) in SkillCatalog.SortSkills(skills, sortMode))
-                            {
-                                <SkillEntry @key="skillName" Name="@skillName" Info="@skillInfo" />
-                            }
-                        </section>
-                    }
-                </div>
-            </CascadingValue>
+                        @foreach (var (skillName, skillInfo) in SkillCatalog.SortSkills(skills, sortMode))
+                        {
+                            <SkillEntry @key="skillName" Name="@skillName" Info="@skillInfo" />
+                        }
+                    </section>
+                }
+            </div>
 
             <div class="mt-4">
                 <small class="text-muted">
@@ -93,20 +91,9 @@
 </section>
 
 @code {
-    [Parameter, EditorRequired]
-    public ResumePageData Data { get; set; } = null!;
+    [CascadingParameter]
+    private SkillCatalog Catalog { get; set; } = null!;
 
-    private SkillCatalog catalog = null!;
-    private ResumePageData? previousData;
     private bool showStacks;
     private SkillSortMode sortMode = SkillSortMode.Proficiency;
-
-    protected override void OnParametersSet()
-    {
-        if (ReferenceEquals(previousData, Data))
-            return;
-
-        catalog = new SkillCatalog(Data);
-        previousData = Data;
-    }
 }

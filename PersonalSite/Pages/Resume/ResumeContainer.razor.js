@@ -12,13 +12,15 @@ export function attachSkillNotes(container) {
     }
 
     function show(event) {
-        const tag = event.target.closest("[data-skill-note]");
+        const tag = event.target.closest("[data-skill]");
         if (!tag || tag === active) return;
         hide();
         active = tag;
         popover = new bootstrap.Popover(tag, {
             title: tag.dataset.skill,
-            content: tag.dataset.skillNote,
+            content: tag.dataset.skillNote ?? tag.dataset.skillPreview,
+            container,
+            customClass: tag.dataset.skillPreview ? "skill-preview" : "",
             trigger: "manual",
             placement: "auto",
             animation: false
@@ -39,7 +41,8 @@ export function attachSkillNotes(container) {
         if (event.key === "Escape") hide();
     }, options);
     container.addEventListener("click", event => {
-        if (event.target !== active || active?.matches("button")) hide();
+        if (event.target.closest("span[data-skill]")) show(event);
+        else hide();
     }, options);
     window.addEventListener("popstate", hide, options);
 

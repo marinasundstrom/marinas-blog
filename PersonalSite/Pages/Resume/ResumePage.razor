@@ -29,159 +29,161 @@
         else
         {
             var resume = data.Resume.Document;
-            <header class="resume-intro">
+            <CascadingValue Value="@catalog" IsFixed="true" @key="catalog">
+                <header class="resume-intro">
 
-                <section class="resume-summary" aria-label="Professional summary">
+                    <section class="resume-summary" aria-label="Professional summary">
 
-                    <PersonalSite.Markdown.MarkdownView Content="@data.Summary" />
+                        <PersonalSite.Markdown.MarkdownView Content="@data.Summary" />
 
-                </section>
+                    </section>
 
-                <nav class="resume-navigation" aria-label="CV sections">
+                    <nav class="resume-navigation" aria-label="CV sections">
 
-                    <div class="resume-navigation-label">
-                        Explore my background
-                    </div>
+                        <div class="resume-navigation-label">
+                            Explore my background
+                        </div>
 
-                    <div class="resume-navigation-grid">
+                        <div class="resume-navigation-grid">
 
-                        <a href="/cv#experience" class="resume-navigation-link">
+                            <a href="/cv#experience" class="resume-navigation-link">
 
-                            <i class="oi oi-briefcase" aria-hidden="true"></i>
+                                <i class="oi oi-briefcase" aria-hidden="true"></i>
 
-                            <span class="resume-navigation-heading">
-                                <span class="resume-navigation-title">
-                                    Experience
+                                <span class="resume-navigation-heading">
+                                    <span class="resume-navigation-title">
+                                        Experience
+                                    </span>
+                                    <span class="resume-navigation-description">
+                                        Roles &amp; projects
+                                    </span>
                                 </span>
-                                <span class="resume-navigation-description">
-                                    Roles &amp; projects
+
+                                <i class="oi oi-chevron-bottom navigation-arrow" aria-hidden="true"></i>
+
+                            </a>
+
+                            <a href="/cv#education" class="resume-navigation-link">
+
+                                <i class="oi oi-book" aria-hidden="true"></i>
+
+                                <span class="resume-navigation-heading">
+                                    <span class="resume-navigation-title">
+                                        Education
+                                    </span>
+                                    <span class="resume-navigation-description">
+                                        Studies &amp; courses
+                                    </span>
                                 </span>
-                            </span>
 
-                            <i class="oi oi-chevron-bottom navigation-arrow" aria-hidden="true"></i>
+                                <i class="oi oi-chevron-bottom navigation-arrow" aria-hidden="true"></i>
 
-                        </a>
+                            </a>
 
-                        <a href="/cv#education" class="resume-navigation-link">
-
-                            <i class="oi oi-book" aria-hidden="true"></i>
-
-                            <span class="resume-navigation-heading">
-                                <span class="resume-navigation-title">
-                                    Education
+                            <a href="/cv#projects" class="resume-navigation-link">
+                                <i class="oi oi-code" aria-hidden="true"></i>
+                                <span class="resume-navigation-heading">
+                                    <span class="resume-navigation-title">Standalone projects</span>
+                                    <span class="resume-navigation-description">Applied expertise</span>
                                 </span>
-                                <span class="resume-navigation-description">
-                                    Studies &amp; courses
+                                <i class="oi oi-chevron-bottom navigation-arrow" aria-hidden="true"></i>
+                            </a>
+
+                            <a href="/cv#skills" class="resume-navigation-link">
+
+                                <i class="oi oi-layers" aria-hidden="true"></i>
+
+                                <span class="resume-navigation-heading">
+                                    <span class="resume-navigation-title">
+                                        Skills
+                                    </span>
+                                    <span class="resume-navigation-description">
+                                        Technical expertise
+                                    </span>
                                 </span>
-                            </span>
 
-                            <i class="oi oi-chevron-bottom navigation-arrow" aria-hidden="true"></i>
+                                <i class="oi oi-chevron-bottom navigation-arrow" aria-hidden="true"></i>
 
-                        </a>
+                            </a>
 
-                        <a href="/cv#projects" class="resume-navigation-link">
-                            <i class="oi oi-code" aria-hidden="true"></i>
-                            <span class="resume-navigation-heading">
-                                <span class="resume-navigation-title">Standalone projects</span>
-                                <span class="resume-navigation-description">Applied expertise</span>
-                            </span>
-                            <i class="oi oi-chevron-bottom navigation-arrow" aria-hidden="true"></i>
-                        </a>
+                        </div>
 
-                        <a href="/cv#skills" class="resume-navigation-link">
+                    </nav>
 
-                            <i class="oi oi-layers" aria-hidden="true"></i>
+                </header>
 
-                            <span class="resume-navigation-heading">
-                                <span class="resume-navigation-title">
-                                    Skills
-                                </span>
-                                <span class="resume-navigation-description">
-                                    Technical expertise
-                                </span>
-                            </span>
+                <section>
+                    <div class="card">
+                        <div class="card-body m-md-4">
+                            <div class="d-flex justify-content-between pb-4">
+                                <h2 id="experience">Experience</h2>
+                                <div>
+                                    <a class="btn btn-sm btn-outline-secondary" href="/pages/resume.json" target="_blank">
+                                        <i class="oi oi-data-transfer-download"></i> JSON
+                                    </a>
+                                </div>
+                            </div>
 
-                            <i class="oi oi-chevron-bottom navigation-arrow" aria-hidden="true"></i>
+                            <div class="form-check mb-4">
+                                <InputCheckbox id="include-assignments" class="form-check-input" @bind-Value="IncludeAssignments" />
+                                <label class="form-check-label" for="include-assignments">Show assignments as consultant</label>
+                            </div>
 
-                        </a>
+                            @{
+                                var groups = resume.Experience
+                                    .Where(x => IncludeAssignments || !x.Consultant)
+                                    .OrderByDescending(x => x.Highlight)
+                                    .ThenByDescending(x => x.EndDate ?? DateTime.MaxValue)
+                                    .GroupBy(x => x.Company)
+                                    .ToArray();
+                            }
 
-                    </div>
+                            <p class="resume-hint">Select a role to view projects, contributions and skills.</p>
+                            <div class="resume-history">
+                                <ExperienceList Groups="@(ShowMore ? groups : groups.Take(5))" />
 
-                </nav>
-
-            </header>
-
-            <section>
-                <div class="card">
-                    <div class="card-body m-md-4">
-                        <div class="d-flex justify-content-between pb-4">
-                            <h2 id="experience">Experience</h2>
-                            <div>
-                                <a class="btn btn-sm btn-outline-secondary" href="/pages/resume.json" target="_blank">
-                                    <i class="oi oi-data-transfer-download"></i> JSON
-                                </a>
+                                @if (groups.Length > 5)
+                                {
+                                    <div class="d-flex justify-content-center">
+                                        <button class="btn btn-sm btn-outline-secondary mt-3" @onclick="ToggleShowMore">
+                                            @(ShowMore ? "Show less" : $"Show {groups.Length - 5} more")
+                                        </button>
+                                    </div>
+                                }
                             </div>
                         </div>
-
-                        <div class="form-check mb-4">
-                            <InputCheckbox id="include-assignments" class="form-check-input" @bind-Value="IncludeAssignments" />
-                            <label class="form-check-label" for="include-assignments">Show assignments as consultant</label>
-                        </div>
-
-                        @{
-                            var groups = resume.Experience
-                                .Where(x => IncludeAssignments || !x.Consultant)
-                                .OrderByDescending(x => x.Highlight)
-                                .ThenByDescending(x => x.EndDate ?? DateTime.MaxValue)
-                                .GroupBy(x => x.Company)
-                                .ToArray();
-                        }
-
-                        <p class="resume-hint">Select a role to view projects, contributions and skills.</p>
-                        <div class="resume-history">
-                            <ExperienceList Groups="@(ShowMore ? groups : groups.Take(5))" />
-
-                            @if (groups.Length > 5)
-                            {
-                                <div class="d-flex justify-content-center">
-                                    <button class="btn btn-sm btn-outline-secondary mt-3" @onclick="ToggleShowMore">
-                                        @(ShowMore ? "Show less" : $"Show {groups.Length - 5} more")
-                                    </button>
-                                </div>
-                            }
-                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <section class="my-4">
-                <div class="card">
-                    <div class="card-body m-md-4">
-                        <h2 id="education">Education</h2>
-                        <p class="resume-hint">Select an education entry to view courses and details.</p>
-
-                        @foreach (var education in resume.Education)
-                        {
-                            <EducationView Model="education" />
-                        }
-                    </div>
-                </div>
-            </section>
-
-            @if (resume.Projects is { Length: > 0 })
-            {
                 <section class="my-4">
                     <div class="card">
                         <div class="card-body m-md-4">
-                            <h2 id="projects">Standalone projects</h2>
-                            <p class="resume-hint">Explore standalone development projects, contributions and applied skills.</p>
-                            <ExperienceProjectList Items="@resume.Projects" />
+                            <h2 id="education">Education</h2>
+                            <p class="resume-hint">Select an education entry to view courses and details.</p>
+
+                            @foreach (var education in resume.Education)
+                            {
+                                <EducationView Model="education" />
+                            }
                         </div>
                     </div>
                 </section>
-            }
 
-            <ResumeSkillsView Data="@data" />
+                @if (resume.Projects is { Length: > 0 })
+                {
+                    <section class="my-4">
+                        <div class="card">
+                            <div class="card-body m-md-4">
+                                <h2 id="projects">Standalone projects</h2>
+                                <p class="resume-hint">Explore standalone development projects, contributions and applied skills.</p>
+                                <ExperienceProjectList Items="@resume.Projects" />
+                            </div>
+                        </div>
+                    </section>
+                }
+
+                <ResumeSkillsView />
+            </CascadingValue>
         }
     </article>
 </ResumeContainer>
@@ -197,6 +199,7 @@
         "professional background, technical competencies and education.";
 
     private ResumePageData? data;
+    private SkillCatalog catalog = null!;
     private bool loadFailed;
     private bool ShowMore { get; set; }
     private bool IncludeAssignments { get; set; }
@@ -209,6 +212,7 @@
         try
         {
             data = await Resumes.LoadPageAsync();
+            catalog = new SkillCatalog(data);
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
         {

@@ -144,7 +144,7 @@
     margin: 0 0 .5rem;
 }
 
-.skill-related .resume-tag {
+.skill-related ::deep .resume-tag {
     background-color: color-mix(in srgb,
         var(--bs-body-color) 9%,
     transparent);

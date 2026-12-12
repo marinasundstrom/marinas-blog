@@ -11,6 +11,10 @@ internal sealed class SkillCatalog
     private readonly ILookup<string, SkillExperience> experiences;
     private readonly ILookup<string, SkillProject> projects;
 
+    private readonly Dictionary<string, string> previews = new(StringComparer.OrdinalIgnoreCase);
+
+    public bool HasStacks => data.Stacks.Count > 0;
+
     public SkillCatalog(ResumePageData data)
     {
         this.data = data;
@@ -24,6 +28,34 @@ internal sealed class SkillCatalog
             .SelectMany(project => (project.Skills ?? []).Select(pair =>
                 (pair.Key, Application: new SkillProject(project, pair.Value))))
             .ToLookup(x => x.Key, x => x.Application, StringComparer.OrdinalIgnoreCase);
+
+        foreach (var (area, skills) in data.Resume.SkillAreas)
+        foreach (var (name, info) in skills)
+        {
+            var lines = new[] { $"{area} · {info.ProficiencyLabel()}", info.ExperienceSummary,
+                info.Comment, ApplicationSummary(name) };
+            previews[name] = string.Join("\n\n", lines.Where(line => !string.IsNullOrWhiteSpace(line)));
+        }
+    }
+
+    public string? GetPreview(string name)
+    {
+        if (previews.TryGetValue(name, out var preview)) return preview;
+
+        // A role can mention a skill that has no catalogue entry yet.
+        var examples = experiences[name].Select(x => x.ProjectTitle ?? x.Experience.Company)
+            .Concat(projects[name].Select(x => x.Project.Title)).Distinct().ToArray();
+        return examples.Length == 0 ? null : $"Applied in {string.Join(", ", examples)}";
+    }
+
+    private string? ApplicationSummary(string name)
+    {
+        var roles = experiences[name].Count(x => x.ProjectTitle is null);
+        var projectCount = experiences[name].Count(x => x.ProjectTitle is not null) + projects[name].Count();
+        var counts = new List<string>();
+        if (roles > 0) counts.Add(roles == 1 ? "1 role" : $"{roles} roles");
+        if (projectCount > 0) counts.Add(projectCount == 1 ? "1 project" : $"{projectCount} projects");
+        return counts.Count == 0 ? null : $"Applied in {string.Join(" and ", counts)}";
     }
 
     public record SkillExperience(Experience Experience, ExperienceSkill Application, string? ProjectTitle = null);

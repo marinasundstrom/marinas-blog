@@ -68,9 +68,8 @@
                     <div class="resume-tags">
                         @foreach (var relatedSkill in relatedSkills)
                         {
-                            <span class="resume-tag" title="@relatedSkill.Description">
-                                @relatedSkill.Name <small class="text-muted">· @relatedSkill.Label</small>
-                            </span>
+                            <ResumeSkillTag Name="@relatedSkill.Name" Relationship="@relatedSkill.Label"
+                                            Description="@relatedSkill.Description" />
                         }
                     </div>
                 </div>

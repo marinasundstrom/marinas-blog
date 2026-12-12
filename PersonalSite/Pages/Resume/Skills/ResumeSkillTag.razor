@@ -1,16 +1,28 @@
-@if (string.IsNullOrWhiteSpace(Description))
-{
-    <span class="resume-tag">@Name</span>
-}
-else
-{
-    <span class="resume-tag" tabindex="0" data-skill="@Name" data-skill-note="@Description">@Name</span>
+@{
+    var note = string.IsNullOrWhiteSpace(Description) ? null : Description;
+    var preview = note is null ? Catalog.GetPreview(Name) : null;
+    var hasContent = note is not null || preview is not null;
 }
 
+<span class="resume-tag" tabindex="@(hasContent ? "0" : null)"
+      data-skill="@(hasContent ? Name : null)" data-skill-note="@note" data-skill-preview="@preview">
+    @Name
+    @if (Relationship is not null)
+    {
+        <small class="text-muted"> · @Relationship</small>
+    }
+</span>
+
 @code {
+    [CascadingParameter]
+    private SkillCatalog Catalog { get; set; } = null!;
+
     [Parameter, EditorRequired]
     public string Name { get; set; } = null!;
 
     [Parameter]
     public string? Description { get; set; }
+
+    [Parameter]
+    public string? Relationship { get; set; }
 }

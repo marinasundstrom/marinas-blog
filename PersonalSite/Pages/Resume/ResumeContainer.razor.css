@@ -5,7 +5,7 @@
     box-shadow: inset 0 0 0 1px var(--skill-tag-border);
 }
 
-.resume-container ::deep span[data-skill-note] {
+.resume-container ::deep span[data-skill] {
     cursor: help;
 }
 
@@ -14,7 +14,7 @@
     color: var(--skill-tag-hover-text);
 }
 
-.resume-container ::deep [data-skill-note]:focus-visible {
+.resume-container ::deep [data-skill]:focus-visible {
     outline: 2px solid var(--bs-primary);
     outline-offset: 2px;
 }
@@ -24,4 +24,13 @@
     margin-left: .35rem;
     font-size: .75rem;
     opacity: .8;
+}
+
+.resume-container ::deep [data-skill-preview]:is(:hover, :focus-visible) {
+    background: var(--skill-hover-bg);
+    color: var(--bs-body-color);
+}
+
+.resume-container ::deep .skill-preview .popover-body {
+    white-space: pre-line;
 }

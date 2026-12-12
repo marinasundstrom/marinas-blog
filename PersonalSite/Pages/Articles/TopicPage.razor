@@ -1,0 +1,36 @@
+@page "/topics/{topic}"
+@page "/articles/tags/{topic}"
+
+<PageMetadata Title="@($"Articles about {Topic}")"
+              Description="@($"Articles about {Topic} by Marina Sundström.")"
+              Canonical="@CanonicalUrl" />
+
+<div class="container" itemscope itemtype="https://schema.org/CollectionPage" itemid="@CanonicalUrl">
+    <div class="col-xxl-10">
+        <link itemprop="url" href="@CanonicalUrl" />
+
+        <meta itemprop="name" content="@($"Articles about {Topic}")" />
+
+        <meta itemprop="description" content="@($"Articles about {Topic} by Marina Sundström.")" />
+
+        <div itemprop="about" itemscope itemtype="https://schema.org/DefinedTerm" itemid="@TopicUrl">
+
+            <meta itemprop="name" content="@Topic" />
+            <link itemprop="url" href="@TopicUrl" />
+
+        </div>
+
+        <section itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList">
+            <ArticleList @key="(Topic, CurrentPage)" Page="@CurrentPage" Topic="@Topic" />
+        </section>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Topic { get; set; } = null!;
+    [SupplyParameterFromQuery] public int? Page { get; set; }
+
+    private int CurrentPage => Math.Max(1, Page ?? 1);
+    private string TopicUrl => SiteMetadata.SiteUrl + ArticleRoutes.Topic(Topic);
+    private string CanonicalUrl => ArticleRoutes.Page(TopicUrl, CurrentPage);
+}

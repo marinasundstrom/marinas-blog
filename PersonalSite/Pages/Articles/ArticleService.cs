@@ -6,16 +6,16 @@ namespace PersonalSite.Pages.Articles;
 
 public sealed class ArticleService(HttpClient http)
 {
-    public async Task<ArticleIndexPage> GetIndexAsync(int page, string? tag, CancellationToken cancellationToken)
+    public async Task<ArticleIndexPage> GetIndexAsync(int page, string? topic, CancellationToken cancellationToken)
     {
-        var prefix = tag is null ? "/posts/_index" : $"/tags/{Uri.EscapeDataString(ArticleIndexPage.TagFilePrefix(tag))}";
+        var prefix = topic is null ? "/posts/_index" : $"/tags/{Uri.EscapeDataString(ArticleIndexPage.TopicFilePrefix(topic))}";
         return await http.GetFromJsonAsync<ArticleIndexPage>($"{prefix}-{page}.json", cancellationToken)
             ?? throw new JsonException("Expected an article index page.");
     }
 
-    public async Task<Dictionary<string, int>> GetTagsAsync() =>
+    public async Task<Dictionary<string, int>> GetTopicsAsync() =>
         await http.GetFromJsonAsync<Dictionary<string, int>>("/tags/index.json")
-            ?? throw new JsonException("Expected an article tag index.");
+            ?? throw new JsonException("Expected an article topic index.");
 
     public async Task<Post> GetPostAsync(string slug, bool isArticle, CancellationToken cancellationToken)
     {
@@ -38,7 +38,7 @@ public sealed class ArticleService(HttpClient http)
             Image = frontmatter.Image,
             ImageAlt = frontmatter.ImageAlt,
             ImageCredit = frontmatter.ImageCreditName,
-            Tags = frontmatter.Tags,
+            Topics = frontmatter.ArticleTopics,
             Content = markdown,
             EstimatedTime = isArticle ? ReadingTime.Estimate(markdown) : null
         };

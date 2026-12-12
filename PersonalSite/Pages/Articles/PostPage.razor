@@ -16,7 +16,7 @@
               ImageAlt="@(post?.SocialImage is not null ? post.SocialImageAlt : post?.ImageAlt)"
               Type="@(isArticle && post is not null ? "article" : "website")"
               Published="@post?.Published"
-              Tags="@post?.Tags"
+              Topics="@post?.Topics"
               NoIndex="@(notFound || loadingError)" />
 
 @if (notFound)
@@ -47,7 +47,7 @@ else if (post is not null)
 
         <div class="intro">
             <PostHeader Title="@post.Title" Subtitle="@post.Subtitle" Author="@post.Author" Published="@post.Published"
-                        Tags="@post.Tags" EstimatedTime="@(isArticle ? post.EstimatedTime : null)" CommentUrl="@CommentUrl" />
+                        Topics="@post.Topics" EstimatedTime="@(isArticle ? post.EstimatedTime : null)" CommentUrl="@CommentUrl" />
 
             @if (post.Image is not null)
             {

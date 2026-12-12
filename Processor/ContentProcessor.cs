@@ -10,7 +10,7 @@ internal sealed class ContentProcessor(string content, string output)
     private readonly string drafts = Path.Combine(content, "posts", "drafts");
     private readonly string pageOutput = Path.Combine(output, "pages");
     private readonly string postOutput = Path.Combine(output, "posts");
-    private readonly string tagOutput = Path.Combine(output, "tags");
+    private readonly string topicOutput = Path.Combine(output, "tags");
 
     private sealed record Source(byte[] Bytes, PostInfo? Post);
     private Dictionary<string, Source> sources = new();
@@ -49,7 +49,7 @@ internal sealed class ContentProcessor(string content, string output)
     public void Refresh()
     {
         ValidateSourceFolders();
-        foreach (var directory in new[] { pageOutput, postOutput, tagOutput })
+        foreach (var directory in new[] { pageOutput, postOutput, topicOutput })
             Directory.CreateDirectory(directory);
         Apply(Discover(pages).Concat(Discover(posts)).Union(sources.Keys), full: true);
         Console.WriteLine($"Processed {sources.Values.Count(s => s.Post != null)} posts.");
@@ -119,7 +119,7 @@ internal sealed class ContentProcessor(string content, string output)
         if (full)
         {
             var generated = Directory.EnumerateFiles(pageOutput).Concat(Directory.EnumerateFiles(postOutput))
-                .Concat(Directory.EnumerateFiles(tagOutput, "*.json"));
+                .Concat(Directory.EnumerateFiles(topicOutput, "*.json"));
             foreach (var file in generated)
                 if (Path.GetExtension(file) is ".md" or ".json" && !expected.Contains(file)) Remove(file);
         }
@@ -129,7 +129,7 @@ internal sealed class ContentProcessor(string content, string output)
     private void UpdateIndexes(Dictionary<string, Source> next, HashSet<string> changed,
         HashSet<string> expected, bool full)
     {
-        var affectedTags = new HashSet<string>();
+        var affectedTopics = new HashSet<string>();
         var countsChanged = full;
         var postsChanged = full;
         foreach (var path in changed.Where(path => !IsPage(path)))
@@ -138,29 +138,29 @@ internal sealed class ContentProcessor(string content, string output)
             var after = next.GetValueOrDefault(path)?.Post;
             if (before is null && after is null) continue;
             // Editing text beyond the excerpt often leaves the entire index entry unchanged.
-            var tagsChanged = !(before?.Tags ?? []).SequenceEqual(after?.Tags ?? []);
-            if (!tagsChanged && before is not null && after is not null &&
-                before with { Tags = after.Tags } == after) continue;
+            var topicsChanged = !(before?.Topics ?? []).SequenceEqual(after?.Topics ?? []);
+            if (!topicsChanged && before is not null && after is not null &&
+                before with { Topics = after.Topics } == after) continue;
             postsChanged = true;
-            countsChanged |= tagsChanged;
-            affectedTags.UnionWith(before?.Tags ?? []);
-            affectedTags.UnionWith(after?.Tags ?? []);
+            countsChanged |= topicsChanged;
+            affectedTopics.UnionWith(before?.Topics ?? []);
+            affectedTopics.UnionWith(after?.Topics ?? []);
         }
 
         if (!postsChanged) return;
         var published = next.Values.Select(s => s.Post).OfType<PostInfo>()
             .OrderByDescending(p => p.Published).ThenBy(p => p.Slug, StringComparer.Ordinal).ToArray();
-        var tags = published.SelectMany(post => (post.Tags ?? []).Select(tag => (tag, post)))
-            .ToLookup(pair => pair.tag, pair => pair.post);
+        var topics = published.SelectMany(post => (post.Topics ?? []).Select(topic => (topic, post)))
+            .ToLookup(pair => pair.topic, pair => pair.post);
         WriteIndex(postOutput, "_index", null, published, expected);
-        if (full) affectedTags.UnionWith(tags.Select(g => g.Key));
-        foreach (var tag in affectedTags)
-            WriteIndex(tagOutput, ArticleIndexPage.TagFilePrefix(tag), tag, tags[tag], expected);
+        if (full) affectedTopics.UnionWith(topics.Select(g => g.Key));
+        foreach (var topic in affectedTopics)
+            WriteIndex(topicOutput, ArticleIndexPage.TopicFilePrefix(topic), topic, topics[topic], expected);
 
         if (countsChanged)
         {
-            var counts = tags.OrderBy(g => g.Key, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.Count());
-            var summary = Path.Combine(tagOutput, "index.json");
+            var counts = topics.OrderBy(g => g.Key, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.Count());
+            var summary = Path.Combine(topicOutput, "index.json");
             expected.Add(summary);
             WriteIfChanged(summary, JsonSerializer.SerializeToUtf8Bytes(counts));
         }
@@ -176,14 +176,14 @@ internal sealed class ContentProcessor(string content, string output)
         var meta = MarkdownExtensions.GetFrontMatter<BlogFrontMatter>(text);
         if (meta is null || meta.IsDraft == true) return null;
         return new PostInfo(meta.Title, meta.Subtitle, meta.Summary, Path.GetFileNameWithoutExtension(path),
-            meta.Author, meta.Image, meta.Published, ReadingTime.Estimate(text), text.ToHtml().TruncateHtml(500), meta.Tags);
+            meta.Author, meta.Image, meta.Published, ReadingTime.Estimate(text), text.ToHtml().TruncateHtml(500), meta.ArticleTopics);
     }
 
     private static void WriteIndex(string directory, string prefix, string? name,
         IEnumerable<PostInfo> entries, HashSet<string> expected)
     {
         if (Path.GetFileName(prefix) != prefix)
-            throw new InvalidOperationException($"Invalid tag filename: {prefix}");
+            throw new InvalidOperationException($"Invalid topic filename: {prefix}");
         var chunks = entries.Chunk(PageSize).ToArray();
         string PagePath(int number) => Path.Combine(directory, $"{prefix}-{number}.json");
         for (var i = 0; i < chunks.Length; i++)

@@ -2,12 +2,12 @@
 {
     <div class="topics">
         <i class="fas fa-tag" aria-hidden="true"></i>
-        @foreach (var tag in Items)
+        @foreach (var topic in Items)
         {
-            var url = ArticleRoutes.Tag(tag);
+            var url = ArticleRoutes.Topic(topic);
             <span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm"
                   itemid="@($"{SiteMetadata.SiteUrl}{url}")">
-                <a href="@url" rel="tag" itemprop="url"><span itemprop="name">@tag</span></a>
+                <a href="@url" rel="tag" itemprop="url"><span itemprop="name">@topic</span></a>
             </span>
         }
     </div>

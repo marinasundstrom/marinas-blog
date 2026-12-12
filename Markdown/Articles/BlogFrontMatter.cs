@@ -5,7 +5,13 @@ namespace PersonalSite.Content.Articles;
 public class BlogFrontMatter
 {
     [YamlMember(Alias = "tags")]
-    public string[] Tags { get; set; }
+    public string[]? Tags { get; set; }
+
+    [YamlMember(Alias = "topics")]
+    public string[]? Topics { get; set; }
+
+    [YamlIgnore]
+    public string[] ArticleTopics => (Topics ?? []).Union(Tags ?? []).ToArray();
 
     [YamlMember(Alias = "title")]
     public string Title { get; set; }

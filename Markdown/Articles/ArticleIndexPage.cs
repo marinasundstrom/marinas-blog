@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace PersonalSite.Content.Articles;
 
 public record ArticleIndexPage(
@@ -7,7 +9,7 @@ public record ArticleIndexPage(
     int TotalPages)
 {
     // Static file hosts can treat a leading dot as a hidden file.
-    public static string TagFilePrefix(string tag) => tag.StartsWith('.') ? $"tag-{tag}" : tag;
+    public static string TopicFilePrefix(string topic) => topic.StartsWith('.') ? $"tag-{topic}" : topic;
 }
 
 public record PostInfo(
@@ -20,4 +22,4 @@ public record PostInfo(
     DateTime? Published,
     TimeSpan? EstimatedReadTime,
     string Excerpt,
-    string[] Tags);
+    [property: JsonPropertyName("Tags")] string[]? Topics);

@@ -4,7 +4,7 @@
     grid-template-rows: auto 1fr;
     grid-template-areas:
         "articles bio"
-        "articles tags";
+        "articles topics";
     gap: 2rem clamp(2rem, 6vw, 6rem);
     align-items: start;
 }
@@ -49,13 +49,13 @@ h2 {
     font-weight: 600;
 }
 
-.article-tags {
-    grid-area: tags;
+.article-topics {
+    grid-area: topics;
     padding-top: 1.5rem;
     border-top: 1px solid var(--site-rule);
 }
 
-.article-tags h2 {
+.article-topics h2 {
     margin-bottom: .75rem;
 }
 
@@ -63,6 +63,6 @@ h2 {
     .articles-layout {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto;
-        grid-template-areas: "articles" "bio" "tags";
+        grid-template-areas: "articles" "bio" "topics";
     }
 }

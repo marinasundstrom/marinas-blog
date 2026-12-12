@@ -35,11 +35,11 @@
                   content="@Published.Value.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)" />
         }
 
-        @if (Tags is not null)
+        @if (Topics is not null)
         {
-            @foreach (var tag in Tags)
+            @foreach (var topic in Topics)
             {
-                <meta property="article:tag" content="@tag" />
+                <meta property="article:tag" content="@topic" />
             }
         }
     }
@@ -61,7 +61,7 @@
     [Parameter] public string? Author { get; set; }
     [Parameter] public string Type { get; set; } = "website";
     [Parameter] public DateTime? Published { get; set; }
-    [Parameter] public IEnumerable<string>? Tags { get; set; }
+    [Parameter] public IEnumerable<string>? Topics { get; set; }
     [Parameter] public bool NoIndex { get; set; }
 
     private string EffectiveTitle =>

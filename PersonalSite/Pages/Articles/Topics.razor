@@ -1,0 +1,44 @@
+@inject ArticleService Articles
+
+@if (topics is null)
+{
+    <span role="status">Loading topics…</span>
+}
+else
+{
+    <div itemscope itemtype="https://schema.org/DefinedTermSet" itemid="@($"{SiteMetadata.SiteUrl}/#topics")">
+        <meta itemprop="name" content="Article topics" />
+        <ul>
+            @foreach (var topic in expanded ? topics : topics.Take(PreviewCount))
+            {
+                var topicPath = ArticleRoutes.Topic(topic.Key);
+                <li itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"
+                    itemid="@($"{SiteMetadata.SiteUrl}{topicPath}")">
+                    <a href="@topicPath" rel="tag" itemprop="url">
+                        <span itemprop="name">@topic.Key</span>
+                        <span class="count">@topic.Value<span class="visually-hidden"> @(topic.Value == 1 ? "article" : "articles")</span></span>
+                    </a>
+                    <link itemprop="inDefinedTermSet" href="@($"{SiteMetadata.SiteUrl}/#topics")" />
+                </li>
+            }
+        </ul>
+        @if (topics.Length > PreviewCount)
+        {
+            <button type="button" aria-expanded="@(expanded ? "true" : "false")" @onclick="() => expanded = !expanded">
+                @(expanded ? "Show fewer topics" : $"Show all {topics.Length} topics")
+            </button>
+        }
+    </div>
+}
+
+@code {
+    private const int PreviewCount = 8;
+    private bool expanded;
+    private KeyValuePair<string, int>[]? topics;
+
+    protected override async Task OnInitializedAsync()
+    {
+        topics = (await Articles.GetTopicsAsync()).OrderByDescending(topic => topic.Value)
+            .ThenBy(topic => topic.Key, StringComparer.OrdinalIgnoreCase).ToArray();
+    }
+}

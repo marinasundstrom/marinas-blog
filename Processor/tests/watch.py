@@ -88,10 +88,14 @@ def check(root):
 
             p = posts / "p0.md"
             expect(lambda: p.write_text(post("Revised")), "posts/p0.md", "posts/_index-1.json", "tags/First-1.json")
+            expect(lambda: p.write_text(post("Revised").replace("tags:", "topics:")), "posts/p0.md")
+            expect(lambda: p.write_text(post("Both").replace("tags:", "topics: [First]\ntags:")),
+                   "posts/p0.md", "posts/_index-1.json", "tags/First-1.json")
+            assert json.loads((output / "tags/index.json").read_text()) == {"First": 6, "Other": 1}
             long_post = post("Revised") + " sentence" * 100
             expect(lambda: p.write_text(long_post + " A"), "posts/p0.md", "posts/_index-1.json", "tags/First-1.json")
             expect(lambda: p.write_text(long_post + " B"), "posts/p0.md")
-            expect(lambda: p.write_text(post("Revised", ".NET")), "posts/p0.md", "posts/_index-1.json",
+            expect(lambda: p.write_text(post("Revised", ".NET").replace("tags:", "topics:")), "posts/p0.md", "posts/_index-1.json",
                    "tags/First-1.json", "tags/First-2.json", "tags/tag-.NET-1.json", "tags/index.json")
             assert not (output / "tags/First-2.json").exists()
             assert json.loads((output / "tags/index.json").read_text()) == {".NET": 1, "First": 5, "Other": 1}

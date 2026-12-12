@@ -5,7 +5,7 @@
         <p class="post-subtitle" itemprop="alternativeHeadline">@Subtitle</p>
     }
     <ArticleMeta Author="@Author" Published="@Published" EstimatedTime="@EstimatedTime" CommentUrl="@CommentUrl" />
-    <ArticleTopics Items="@Tags" />
+    <ArticleTopics Items="@Topics" />
 </header>
 
 @code {
@@ -13,7 +13,7 @@
     [Parameter] public string? Subtitle { get; set; }
     [Parameter] public string? Author { get; set; }
     [Parameter] public DateTime? Published { get; set; }
-    [Parameter] public string[]? Tags { get; set; }
+    [Parameter] public string[]? Topics { get; set; }
     [Parameter] public TimeSpan? EstimatedTime { get; set; }
     [Parameter] public string? CommentUrl { get; set; }
 }

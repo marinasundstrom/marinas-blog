@@ -2,7 +2,7 @@
 @inject ArticleService Articles
 
 <h1 class="post-title mb-0" itemprop="name">
-    @(Tag is null ? "Articles" : $"# {index?.Name ?? Tag}")
+    @(Topic is null ? "Articles" : $"Articles about {index?.Name ?? Topic}")
 </h1>
 
 @if (notFound)
@@ -32,12 +32,12 @@ else
     }
 
     <Pagination Page="@Page" PageCount="@index.TotalPages"
-                Href="@(Tag is null ? ArticleRoutes.Index : ArticleRoutes.Tag(Tag))" />
+                Href="@(Topic is null ? ArticleRoutes.Index : ArticleRoutes.Topic(Topic))" />
 }
 
 @code {
     [Parameter] public int Page { get; set; }
-    [Parameter] public string? Tag { get; set; }
+    [Parameter] public string? Topic { get; set; }
 
     private ArticleIndexPage? index;
     private bool notFound;
@@ -48,7 +48,7 @@ else
     {
         try
         {
-            index = await Articles.GetIndexAsync(Page, Tag, lifetime.Token);
+            index = await Articles.GetIndexAsync(Page, Topic, lifetime.Token);
         }
         catch (OperationCanceledException) when (lifetime.IsCancellationRequested) { }
         catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)

@@ -14,8 +14,6 @@ There has been a lot of talk about WebAssembly lately. But what is it really?
 
 In this article we will have a look at the technology and the benefits it brings for developers.
 
-<img src="https://github.com/marinasundstrom/articles/blob/master/assets/wasm_logo.png?raw=true" alt="WebAssembly Logo" width="150"/>
-
 ## Background
 
 Programming the Web has for a long time been limited to using [JavaScript](https://en.wikipedia.org/wiki/JavaScript). It is true that in the early days we had proprietary browser plugins, like [Java](https://en.wikipedia.org/wiki/Java_(programming_language)), [Flash](https://en.wikipedia.org/wiki/Adobe_Flash) or [Silverlight](https://en.wikipedia.org/wiki/Microsoft_Silverlight). There has been no standard for targeting the web using any other programming language than JavaScript.

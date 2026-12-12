@@ -1,0 +1,121 @@
+/* Markdown HTML is generated at runtime and has no Razor scope attributes. */
+.prose {
+  --prose-gap: var(--space-4);
+  --prose-heading-gap: var(--space-6);
+  --prose-heading-after: var(--space-3);
+  max-width: 85ch;
+  min-width: 0;
+  font-size: 1.0625rem;
+  line-height: var(--leading-relaxed);
+  overflow-wrap: break-word;
+}
+
+.prose > * + *,
+.prose :is(section, blockquote, li) > * + * {
+  margin-block-start: var(--prose-gap);
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6, section):not(:first-child) {
+  margin-block-start: var(--prose-heading-gap);
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6) + :not(:is(h1, h2, h3, h4, h5, h6, section)) {
+  margin-block-start: var(--prose-heading-after);
+}
+
+.prose :is(ul, ol) {
+  padding-inline-start: var(--space-5);
+}
+
+.prose li + li,
+.prose li > :is(ul, ol) {
+  margin-block-start: var(--space-2);
+}
+
+.prose dt {
+  font-weight: 600;
+}
+
+.prose dd + dt {
+  margin-block-start: var(--space-3);
+}
+
+.prose blockquote {
+  padding-inline-start: var(--space-4);
+  border-inline-start: 3px solid var(--bs-border-color);
+  color: var(--bs-secondary-color);
+}
+
+.prose pre {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose figcaption {
+  margin-block-start: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--bs-secondary-color);
+}
+
+@media (max-width: 767.98px) {
+  .prose {
+    font-size: var(--text-base);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .prose {
+    --prose-gap: var(--space-3);
+    --prose-heading-gap: var(--space-5);
+    --prose-heading-after: var(--space-2);
+  }
+}
+
+[data-bs-theme='dark'] .prose section a:not(.btn):not(.badge) {
+  color: #7fc1ee;
+}
+
+[data-bs-theme='dark'] .prose section a:hover:not(.btn):not(.badge) {
+  color: #a4d5f5;
+}
+
+.prose img.left,
+.prose img.right {
+  max-height: 100%;
+  max-width: min(100%, 300px);
+  padding: 4px;
+}
+
+.prose img.right {
+  margin: 0 0 20 20px;
+  float: right;
+}
+
+.prose img.left {
+  margin: 0 20px 20px 0;
+  float: left;
+}
+
+.prose p + img,
+.prose p + a img {
+  padding-top: 20px;
+}
+
+table.table td[colspan],
+table.table th[colspan] {
+  text-align: center;
+}
+
+.prose section {
+  margin-bottom: 35px;
+}
+
+.prose p + section {
+  margin-top: 35px;
+}

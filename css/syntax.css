@@ -4,8 +4,7 @@ pre {
 
 code, pre {
     font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,liberation mono,courier new,monospace;
-    font-size: 1em;
-    font-size: 14px !important;
+    font-size: var(--text-sm);
 }
 
 code.hljs {
@@ -14,64 +13,16 @@ code.hljs {
     background-color: #f3f3f3;
     margin: 0 0 1rem;
 
-    box-shadow: 0 .125rem .25rem rgba(17, 17, 17, 0.075) !important;
+    box-shadow: 0 .125rem .25rem rgba(17, 17, 17, 0.075);
 }
 
 
-pre code.hljs {
-    padding: 1.5rem !important;
+.prose pre code.hljs {
+    padding: 1.5rem;
 }
 
-/*
-
-body.dark:not(.dark) {
-
-.hljs {
-    background: #fff;		    
-    color: #020f80 !important;
-}
-
-.hljs-deletion, .hljs-meta, .hljs-selector-attr, .hljs-selector-pseudo {
-    color: #267f99 !important;
-}
-
-.hljs-built_in, .hljs-keyword, .hljs-name, .hljs-selector-tag{
-    color: #1611ff !important;
-}
-
-.hljs-keyword {
-    color: #0d06ff !important;
-}
-
-.hljs-name, .hljs-selector-tag, .hljs-tag {
-    color: #800000 !important;
-}
-
-.hljs-tag {
-    color: #800000 !important;
-}
-
-.hljs-attr {    
-    color: #e50100 !important;
-}
-
-.hljs-tag > .hljs-string {
-    color: #0d06ff !important;
-}
-
-.hljs-addition, .hljs-attribute, .hljs-literal, .hljs-section, .hljs-string, .hljs-template-tag, .hljs-template-variable, .hljs-title, .hljs-type {
-    color: #267f99 !important;
-}
-
-.hljs-comment {
-    color: #008000 !important;
-}
-
-.hljs-quote {
-    color: #ab362c !important;
-}
-
-.hljs-variable {
-    color: #020f80 !important;
-}
+[data-bs-theme='dark'] code.hljs {
+    color: #fafafa;
+    background-color: #282d36;
+    border: 0;
 }

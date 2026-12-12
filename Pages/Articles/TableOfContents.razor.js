@@ -1,9 +1,4 @@
-
-let cleanup = null;
-
 export function init() {
-    dispose();
-
     const toc = document.getElementById("TableOfContents");
     const content = document.querySelector(".main > .page-content");
 
@@ -62,7 +57,7 @@ export function init() {
     window.addEventListener("resize", scheduleUpdate);
     window.addEventListener("hashchange", scheduleUpdate);
 
-    cleanup = () => {
+    function dispose() {
         window.removeEventListener("scroll", scheduleUpdate);
         window.removeEventListener("resize", scheduleUpdate);
         window.removeEventListener("hashchange", scheduleUpdate);
@@ -70,14 +65,10 @@ export function init() {
         if (frame !== null) {
             cancelAnimationFrame(frame);
         }
-    };
+    }
 
     update();
-}
-
-export function dispose() {
-    cleanup?.();
-    cleanup = null;
+    return { dispose };
 }
 
 function createTable(toc, content) {

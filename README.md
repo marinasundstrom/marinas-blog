@@ -142,6 +142,13 @@ the key. Set `title` for the index and add one or more `sections`, each with a
 related node ID. The article opens with the standard CV description. Use the story below it
 to explain a decision or a challenge without repeating the overview.
 
+Keep the role summary short. Put stories that explain the experience as a
+whole or connect several projects on the experience article, where readers
+can find them directly. For example, testing BLIS Messenger also involved
+configuring the controller with BLIS Programmer. Keep project descriptions
+specific to each application. Use a project article for a story that only
+makes sense in that project's details.
+
 Choose the voice for each example according to the responsibility I had.
 Employment type alone does not determine that responsibility.
 

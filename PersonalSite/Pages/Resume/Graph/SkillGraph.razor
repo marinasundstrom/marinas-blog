@@ -8,38 +8,18 @@
 
 @code {
     [Parameter, EditorRequired]
-    public ResumeDocument Resume { get; set; } = null!;
-
-    [Parameter, EditorRequired]
-    public IDictionary<string, Dictionary<string, SkillInfo>>
-        SkillAreas
-    { get; set; } = null!;
+    public InteractiveCvData Model { get; set; } = null!;
 
     private ElementReference container;
     private IJSObjectReference? module;
     private IJSObjectReference? graph;
 
-    private bool dirty = true;
-    private ResumeDocument? previousResume;
-    private IDictionary<string, Dictionary<string, SkillInfo>>? previousSkillAreas;
-
-    protected override void OnParametersSet()
-    {
-        if (!ReferenceEquals(previousResume, Resume) ||
-            !ReferenceEquals(previousSkillAreas, SkillAreas))
-        {
-            previousResume = Resume;
-            previousSkillAreas = SkillAreas;
-            dirty = true;
-        }
-    }
+    private InteractiveCvData? rendered;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!dirty)
-            return;
-
-        dirty = false;
+        if (ReferenceEquals(rendered, Model)) return;
+        rendered = Model;
 
         module ??= await JSRuntime.InvokeAsync<IJSObjectReference>(
             "import", "./Pages/Resume/Graph/SkillGraph.razor.js");
@@ -51,10 +31,10 @@
         }
 
         var data = CompetencyGraphBuilder.Build(
-            Resume, SkillAreas);
+            Model.Resume.Document, Model.Resume.SkillAreas);
 
         graph = await module.InvokeAsync<IJSObjectReference>(
-            "createGraph", container, data, InteractiveCvPage.CanonicalPath);
+            "createGraph", container, data, InteractiveCvPage.CanonicalPath, Model.Stories);
     }
 
     public async ValueTask DisposeAsync()

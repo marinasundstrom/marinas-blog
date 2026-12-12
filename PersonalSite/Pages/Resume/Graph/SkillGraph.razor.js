@@ -140,15 +140,9 @@ function articleReader(container, nodes, stories) {
     }};
 }
 
-export async function createGraph(container, data, canonicalPath) {
+export async function createGraph(container, data, canonicalPath, storyCatalog) {
     const nodes = new Map(data.nodes.map(node => [node.id, node]));
-    const stories = await fetch("/pages/cv-stories.json")
-        .then(response => response.json())
-        .then(content => new Map(Object.entries(content).filter(([id]) => nodes.has(id))))
-        .catch(error => {
-            console.warn("Could not load CV stories", error);
-            return new Map();
-        });
+    const stories = new Map(Object.entries(storyCatalog).filter(([id]) => nodes.has(id)));
     try {
         // The official D3 browser bundle exposes its API on globalThis.
         await import("/js/d3/d3-7.9.0.min.js");

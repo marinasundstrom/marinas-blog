@@ -23,7 +23,7 @@
         }
         else
         {
-            <SkillGraph Resume="@data.Document" SkillAreas="@data.SkillAreas" />
+            <SkillGraph Model="@data" />
             <a class="btn btn-sm btn-outline-secondary mt-3" href="/cv#skills">Back to CV skills</a>
         }
     </article>
@@ -33,7 +33,7 @@
     public const string CanonicalPath = "/cv/interactive";
     private const string Description = "Explore Marina Sundström's technical competencies, professional experience and projects through an interactive knowledge graph.";
 
-    private ResumeData? data;
+    private InteractiveCvData? data;
     private string? error;
 
     protected override Task OnInitializedAsync() => LoadAsync();
@@ -43,7 +43,7 @@
         error = null;
         try
         {
-            data = await Resumes.LoadAsync();
+            data = await Resumes.LoadInteractiveAsync();
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
         {

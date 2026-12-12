@@ -2,6 +2,7 @@ using PersonalSite.Pages.Resume.Contexts;
 using System.Net.Http.Json;
 using System.Text.Json;
 using PersonalSite.Pages.Resume.Skills;
+using PersonalSite.Pages.Resume.Graph;
 
 namespace PersonalSite.Pages.Resume;
 
@@ -14,7 +15,7 @@ public sealed record ResumePageData(
     string Summary,
     Dictionary<string, StackInfo> Stacks);
 
-public sealed class ResumeService(HttpClient http)
+public sealed class ResumeService(HttpClient http, ILogger<ResumeService> logger)
 {
     public Task<ResumeDocument> LoadDocumentAsync() => ReadAsync<ResumeDocument>("resume");
 
@@ -35,6 +36,23 @@ public sealed class ResumeService(HttpClient http)
                 role.Contexts.TryAdd(name, use);
         }
         return new(resume, await skills);
+    }
+
+    public async Task<InteractiveCvData> LoadInteractiveAsync()
+    {
+        var resume = LoadAsync();
+        Dictionary<string, CvStory> stories;
+        try
+        {
+            stories = await ReadAsync<Dictionary<string, CvStory>>("cv-stories");
+        }
+        catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
+        {
+            logger.LogWarning(ex, "CV stories unavailable. Showing standard descriptions.");
+            stories = [];
+        }
+
+        return new(await resume, stories);
     }
 
     public Task<string> LoadSummaryAsync() => http.GetStringAsync("/pages/resume.md");

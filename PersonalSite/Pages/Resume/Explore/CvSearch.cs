@@ -3,7 +3,7 @@ using PersonalSite.Pages.Resume.Graph;
 
 namespace PersonalSite.Pages.Resume.Explore;
 
-internal sealed record Evidence(string Label, string? Note = null, CompanyAlias[]? Aliases = null, bool IsSkill = false)
+internal sealed record Evidence(string Label, string? Note = null, CompanyAlias[]? Aliases = null, bool IsSkill = false, bool IsContext = false)
 {
     public bool Matches(Regex pattern) =>
         pattern.IsMatch(Label) || Aliases?.Any(alias => pattern.IsMatch(alias.Name)) == true;
@@ -29,6 +29,11 @@ internal sealed class CvSearch
 {
     private readonly CvEntry[] entries;
     private readonly Dictionary<string, GraphNode> skills;
+    private readonly Dictionary<string, GraphNode> contexts;
+
+    public GraphNode? Context(string term) => contexts.GetValueOrDefault(term);
+    public IEnumerable<IGrouping<string?, GraphNode>> ContextGroups =>
+        contexts.Values.OrderBy(node => node.Label).GroupBy(node => node.Category).OrderBy(group => group.Key);
 
     private readonly ILookup<string, GraphNode> relatedSkills;
 
@@ -45,12 +50,12 @@ internal sealed class CvSearch
 
     public GraphNode? Skill(string term) => skills.GetValueOrDefault(term);
 
-    public IEnumerable<GraphNode> Complete(string fragment) => skills.Keys
+    public IEnumerable<GraphNode> Complete(string fragment) => skills.Keys.Concat(contexts.Keys)
         .Where(name => name.Contains(fragment, StringComparison.OrdinalIgnoreCase))
         .OrderByDescending(name => name == "Microsoft Azure" && "Azure".StartsWith(fragment, StringComparison.OrdinalIgnoreCase))
         .ThenByDescending(name => name.StartsWith(fragment, StringComparison.OrdinalIgnoreCase))
         .ThenBy(name => name, StringComparer.OrdinalIgnoreCase)
-        .Select(name => skills[name]);
+        .Select(name => Skill(name) ?? contexts[name]);
 
     public CvSearch(ResumeData data)
     {
@@ -58,6 +63,8 @@ internal sealed class CvSearch
         var graph = CompetencyGraphBuilder.Build(data.Document, data.SkillAreas);
         var nodes = graph.Nodes.ToDictionary(n => n.Id);
         skills = graph.Nodes.Where(n => n.Type == "skill")
+            .ToDictionary(n => n.Label, StringComparer.OrdinalIgnoreCase);
+        contexts = graph.Nodes.Where(n => n.Type == "context")
             .ToDictionary(n => n.Label, StringComparer.OrdinalIgnoreCase);
         var outgoing = graph.Edges.ToLookup(e => e.Source);
         var parents = graph.Edges.Where(e => e.Type == "contains")
@@ -75,6 +82,9 @@ internal sealed class CvSearch
                     var skill = nodes[edge.Target];
                     fields.Add(new(skill.Label, edge.Description, IsSkill: true));
                 }
+
+                foreach (var edge in outgoing[node.Id].Where(e => e.Type == "context"))
+                    fields.Add(new(nodes[edge.Target].Label, edge.Description, IsContext: true));
 
                 foreach (var edge in outgoing[parent?.Id ?? node.Id].Where(e => e.Type == "industry"))
                     fields.Add(new(nodes[edge.Target].Label));
@@ -115,7 +125,8 @@ internal sealed class CvSearch
 
     public CvMatch[] Find(string[] terms, IReadOnlyDictionary<string, int>? minimums = null)
     {
-        var criteria = terms.Select(term =>
+        var filters = terms.Where(term => Context(term) != null).ToArray();
+        var criteria = terms.Except(filters).Select(term =>
         {
             var skill = Skill(term);
             var pattern = new Regex(@"(?<![\p{L}\d])" + Regex.Escape(term) + @"(?![\p{L}\d+#])",
@@ -126,15 +137,24 @@ internal sealed class CvSearch
         foreach (var entry in entries)
         {
             var found = new Dictionary<string, Evidence[]>();
+            // All contexts must apply to the same entry as the requested evidence.
+            foreach (var filter in filters)
+            {
+                var field = entry.Fields.FirstOrDefault(f => f.IsContext && f.Label == contexts[filter].Label);
+                if (field != null) found.Add(filter, [field]);
+            }
+            if (found.Count != filters.Length) continue;
+
             foreach (var (term, skill, pattern, minimum) in criteria)
             {
                 if ((skill?.Level ?? 0) < minimum) continue;
                 // A related product or project title cannot establish a named skill's proficiency.
-                var fields = entry.Fields.Where(f => skill is null ? f.Matches(pattern)
+                var fields = entry.Fields.Where(f => skill is null ? !f.IsContext && f.Matches(pattern)
                     : f.IsSkill && f.Label == skill.Label).ToArray();
                 if (fields.Length > 0) found.Add(term, fields);
             }
-            if (found.Count > 0) results.Add(new(entry, found));
+            if (found.Count > filters.Length || (filters.Length > 0 && criteria.Length == 0))
+                results.Add(new(entry, found));
         }
         return results.OrderByDescending(m => m.ByTerm.Count)
             .ThenByDescending(m => m.Entry.Period, StringComparer.Ordinal).ToArray();

@@ -39,7 +39,7 @@
                     <p class="instructions">@(tailor ? "Choose a focus, then select the roles and projects to include in a printable CV."
                         : "See where I’ve used each skill, which requirements have supporting examples and which are missing from my CV.")</p>
                     <div role="search">
-                        <label class="fw-semibold" for="interests">@(tailor ? "Skills or areas of interest" : "Skills, industries, companies or projects")</label>
+                        <label class="fw-semibold" for="interests">@(tailor ? "Skills, interests or work contexts" : "Skills, work contexts, industries, companies or projects")</label>
                         <div class="search-row">
                             <SkillInput @bind-Value="input" @bind-Value:after="ClearResults" Complete="search.Complete" Submit="Run" />
                             <button class="action" disabled="@(entered.Length == 0)" @onclick="Run">@(tailor ? "Preview CV" : "Check matches")</button>
@@ -79,6 +79,36 @@
                                 }
                             </div>
                         </details>
+                    }
+                    <details class="browse">
+                        <summary>Browse work contexts</summary>
+                        <small>Choose the conditions you’re interested in. Each result must include all selected contexts.</small>
+                        @foreach (var group in search.ContextGroups)
+                        {
+                            <div class="examples" role="group" aria-label="@group.Key">
+                                <strong class="w-100">@group.Key</strong>
+                                @foreach (var item in group)
+                                {
+                                    var active = entered.Contains(item.Label, StringComparer.OrdinalIgnoreCase);
+                                    <button type="button" aria-pressed="@Pressed(active)" @onclick="() => Toggle(item.Label)">
+                                        @(active ? "✓" : "+") @item.Label
+                                    </button>
+                                }
+                            </div>
+                        }
+                    </details>
+                    @if (entered.Any(t => search.Context(t) != null))
+                    {
+                        <div class="examples" role="group" aria-label="Selected work contexts">
+                            <small class="w-100">Only show work in these contexts</small>
+                            @foreach (var term in entered)
+                            {
+                                if (search.Context(term) is not { } context) continue;
+                                <button type="button" aria-label="Remove @context.Label" @onclick="() => Toggle(term)">
+                                    @context.Label ×
+                                </button>
+                            }
+                        </div>
                     }
                     @if (tailor && entered.Any(t => search.Skill(t) != null))
                     {
@@ -132,7 +162,10 @@
             <div class="report @(tailor && included.Count > 0 ? null : "d-print-none")">
                 @{
                     var selected = matches.Where(m => included.Contains(m.Entry.Node.Id)).ToArray();
-                    var matchedCount = terms.Count(t => matches.Any(m => m.ByTerm.ContainsKey(t)));
+                    var together = matches.Count(m => m.ByTerm.Count == terms.Length);
+                    var filters = terms.Where(t => search!.Context(t) != null).ToArray();
+                    var requirements = terms.Except(filters).ToArray();
+                    var matchedCount = requirements.Count(t => matches.Any(m => m.ByTerm.ContainsKey(t)));
                 }
                 <div class="report-heading">
                     <div>
@@ -154,8 +187,30 @@
                     }
                     else
                     {
-                        <strong>@matchedCount of @terms.Length requirements met</strong>
-                        <small class="d-block">Levels are my overall self-assessments. Each match also needs a documented role or project.</small>
+                        @if (requirements.Length == 0)
+                        {
+                            <strong>@matches.Length matching @(matches.Length == 1 ? "entry" : "entries")</strong>
+                        }
+                        else if (filters.Length > 0 && matches.Length == 0)
+                        {
+                            <strong>No documented example combines these requirements with the selected work context.</strong>
+                        }
+                        else
+                        {
+                            <strong>@matchedCount of @requirements.Length @(requirements.Length == 1 ? "requirement" : "requirements") met@(filters.Length > 0 ? " in this context" : "")</strong>
+                        }
+                        @if (requirements.Length > 1 && matches.Length > 0)
+                        {
+                            <span class="d-block">@(together switch {
+                                0 => "No single role or project covers all requirements.",
+                                1 => "One role or project covers all requirements.",
+                                _ => $"{together} roles or projects each cover all requirements."
+                            })</span>
+                        }
+                        @if (requirements.Any(t => search!.Skill(t) != null))
+                        {
+                            <small class="d-block">Skill levels are my overall self-assessments. Each match also needs a documented role or project.</small>
+                        }
                     }
                 </div>
                 @if (printFailed)
@@ -164,14 +219,25 @@
                 }
                 @if (!tailor)
                 {
+                    @if (filters.Length > 0)
+                    {
+                        <div class="examples">
+                            <strong>Work context</strong>
+                            @foreach (var filter in filters)
+                            {
+                                var context = search!.Context(filter)!;
+                                <a href="/cv/interactive?node=@(Uri.EscapeDataString(context.Id))#article">@context.Label</a>
+                            }
+                        </div>
+                    }
                     <ul class="outcomes">
-                        @foreach (var term in terms)
+                        @foreach (var term in requirements)
                         {
                             var skill = search!.Skill(term);
                             var minimum = minimums.GetValueOrDefault(term);
                             var met = matches.Any(m => m.ByTerm.ContainsKey(term));
                             var outcome = met ? "Met" : minimum > 0 && (skill?.Level is null or 0)
-                                ? "No rating" : skill?.Level < minimum ? "Below minimum" : "No documented example";
+                                ? "No rating" : skill?.Level < minimum ? "Below minimum" : filters.Length > 0 ? "No example in this context" : "No documented example";
                             <li>
                                 <div>
                                     <div class="skill-name">
@@ -190,43 +256,61 @@
                     @if (matches.Length > 0)
                     {
                         <h3>Supporting examples</h3>
-                        <small>Roles and projects are counted separately. Examples with a note about the skill appear first.</small>
+                        <small>Roles and projects are counted separately. Examples covering all requirements appear first.</small>
                     }
                     else
                     {
-                        <p>Try a broader term or adjust the minimum level.</p>
+                        <p>Try a broader term, remove a work context or adjust the minimum level.</p>
                     }
-                    @foreach (var term in terms)
+                    @if (filters.Length > 0)
                     {
-                        var hits = matches.Where(m => m.ByTerm.ContainsKey(term))
-                            .OrderByDescending(m => m.ByTerm[term].Any(e => !string.IsNullOrWhiteSpace(e.Note)))
-                            .ToArray();
-                        if (hits.Length == 0) continue;
-                        var roles = hits.Count(hit => hit.Entry.Node.Type == "experience");
-                        var projects = hits.Length - roles;
-                        <section class="criterion">
-                            <h4>@(search!.Skill(term)?.Label ?? term)</h4>
-                            <div class="counts">@roles @(roles == 1 ? "role" : "roles") · @projects @(projects == 1 ? "project" : "projects")</div>
-                            @foreach (var hit in hits.Take(3))
-                            {
-                                @CriterionExample(hit, term)
-                            }
-                            @if (hits.Length > 3)
-                            {
-                                <details>
-                                    <summary class="d-print-none">More examples (@(hits.Length - 3))</summary>
-                                    @foreach (var hit in hits.Skip(3))
-                                    {
-                                        @CriterionExample(hit, term)
-                                    }
-                                </details>
-                            }
-                        </section>
+                        @foreach (var hit in matches)
+                        {
+                            <section>
+                                @EntryLink(hit.Entry)
+                                <div class="evidence">@string.Join(" · ", hit.Evidence.Where(e => !e.IsContext).Select(e => e.Label).Distinct())</div>
+                                @foreach (var item in hit.Evidence.Where(e => !string.IsNullOrWhiteSpace(e.Note)))
+                                {
+                                    <p><strong>@item.Label</strong> — @item.Note</p>
+                                }
+                            </section>
+                        }
+                    }
+                    else
+                    {
+                        @foreach (var term in requirements)
+                        {
+                            var hits = matches.Where(m => m.ByTerm.ContainsKey(term))
+                                .OrderByDescending(m => m.ByTerm.Count == terms.Length)
+                                .ThenByDescending(m => m.ByTerm[term].Any(e => !string.IsNullOrWhiteSpace(e.Note)))
+                                .ToArray();
+                            if (hits.Length == 0) continue;
+                            var roles = hits.Count(hit => hit.Entry.Node.Type == "experience");
+                            var projects = hits.Length - roles;
+                            <section class="criterion">
+                                <h4>@(search!.Skill(term)?.Label ?? term)</h4>
+                                <div class="counts">@roles @(roles == 1 ? "role" : "roles") · @projects @(projects == 1 ? "project" : "projects")</div>
+                                @foreach (var hit in hits.Take(3))
+                                {
+                                    @CriterionExample(hit, term)
+                                }
+                                @if (hits.Length > 3)
+                                {
+                                    <details>
+                                        <summary class="d-print-none">More examples (@(hits.Length - 3))</summary>
+                                        @foreach (var hit in hits.Skip(3))
+                                        {
+                                            @CriterionExample(hit, term)
+                                        }
+                                    </details>
+                                }
+                            </section>
+                        }
                     }
                 }
                 else if (matches.Length == 0)
                 {
-                    <p>Try a broader skill or another spelling.</p>
+                    <p>Try a broader term or remove a work context.</p>
                 }
                 else
                 {

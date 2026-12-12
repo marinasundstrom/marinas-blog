@@ -68,6 +68,38 @@ filter by exact tag. Article search checks titles, subtitles, summaries, topics 
 Related articles favor less common matches. Each shared tag contributes twice the
 weight of an equally common topic. Ties favor the same language, then newer posts.
 
+## CV work contexts
+
+Define each work context in [contexts.json](content/pages/contexts.json) with a category
+and a short, neutral description. Use the exact name on an experience, work project
+or standalone project in [resume.json](content/pages/resume.json). Names are part of
+shared article URLs. Use a comment for a specific example of how the work was done.
+
+```json
+{
+    "contexts": {
+        "Small team": {},
+        "Knowledge sharing": {
+            "comment": "Helped colleagues adopt Blazor while setting up the application structure."
+        }
+    }
+}
+```
+
+Record only documented conditions. Leave unknowns out. Personal preferences and
+personality assessments are separate from experience. Use `companyContexts` only for
+facts shared by roles at the named company. Role comments override defaults.
+Client assignments do not inherit the consulting employer’s context. Projects
+need their own evidence and do not inherit context from the parent role.
+
+Explore CV requires all chosen contexts on the same entry. Other requirements
+are evaluated within those entries. The interactive graph hides context nodes
+initially, but search and articles can open them. Context articles aggregate
+skills from their displayed roles and projects.
+
+Run `python3 Processor/tests/contexts.py` to validate references and search names,
+then sync the content using the Processor.
+
 ## CV skill notes
 
 Run `dotnet run --project Processor -- --skill-coverage` for a read-only report on

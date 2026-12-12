@@ -6,7 +6,7 @@
            aria-expanded="@(options.Length > 0 ? "true" : "false")"
            aria-activedescendant="@(active < 0 ? null : $"skill-option-{active}")"
            value="@Value" @oninput="Edit" @onkeydown="KeyDown" @onblur="Close" aria-describedby="hint" />
-    <div id="skill-options" role="listbox" aria-label="Suggested skills" hidden="@(options.Length == 0)">
+    <div id="skill-options" role="listbox" aria-label="Suggested skills and work contexts" hidden="@(options.Length == 0)">
         @for (int i = 0; i < options.Length; i++)
         {
             var index = i;

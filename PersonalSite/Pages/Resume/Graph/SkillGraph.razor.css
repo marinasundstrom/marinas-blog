@@ -6,7 +6,7 @@
     min-width: 0;
     border: 1px solid var(--bs-border-color);
     border-radius: 8px;
-    overflow: hidden;
+    overflow: clip;
 }
 
 .skill-graph ::deep .graph-controls {
@@ -97,6 +97,11 @@
 .skill-graph ::deep .graph-node text {
     user-select: none;
     pointer-events: none;
+}
+
+/* Let circles remain reachable through overlapping labels in the overview. */
+.skill-graph ::deep .graph-label-link text {
+    pointer-events: bounding-box;
 }
 
 .skill-graph ::deep .graph-edge-label {
@@ -473,6 +478,11 @@
     border-left: 3px solid #64748b;
 }
 
+/* Let circles remain reachable through overlapping labels in the overview. */
+.skill-graph ::deep .graph-label-link text {
+    pointer-events: bounding-box;
+}
+
 .skill-graph ::deep .graph-edge-label {
     user-select: none;
 }
@@ -528,39 +538,33 @@
     margin-right: .25rem;
 }
 
-.skill-graph ::deep .graph-disclosure {
+.skill-graph ::deep .graph-selection {
+    position: sticky;
+    top: var(--header-offset);
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
+    gap: .75rem;
+    min-height: 4.5rem;
+    padding: .6rem 1rem;
+    background: var(--card-surface);
+    border-bottom: 1px solid var(--bs-border-color);
+    font-size: .9rem;
+}
+
+.skill-graph ::deep .graph-selection [role=status] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.skill-graph ::deep .graph-selection small {
+    display: block;
+    color: var(--bs-secondary-color);
+}
+
+.skill-graph ::deep .graph-selection a {
+    flex-shrink: 0;
     min-height: 44px;
-    padding: .65rem 1rem;
-    border-radius: var(--bs-border-radius);
-    border: 1px solid var(--skill-border);
-    color: var(--skill-tag-text);
-    background: var(--skill-bg);
-    font-size: .875rem;
-    font-weight: 600;
-}
-
-.skill-graph ::deep .graph-disclosure:hover {
-    background: var(--skill-hover-bg);
-}
-
-.skill-graph ::deep .graph-disclosure::after {
-    content: "";
-    width: .55rem;
-    height: .55rem;
-    margin-right: .25rem;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: rotate(45deg);
-}
-
-.skill-graph ::deep .graph-disclosure[aria-expanded=true] {
-    margin-bottom: .5rem;
-}
-
-.skill-graph ::deep .graph-disclosure[aria-expanded=true]::after {
-    transform: rotate(225deg);
+    align-content: center;
 }

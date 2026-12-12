@@ -17,7 +17,9 @@
             "contexts": {
                 "Small team": {},
                 "Knowledge sharing": { "comment": "Helped colleagues adopt Blazor while setting up the application structure." },
-                "Product development": {}
+                "Product development": {},
+                "Greenfield development": {},
+                "Customer self-service": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -175,7 +177,8 @@
                 "Knowledge sharing": { "comment": "Shared architecture diagrams with colleagues in Confluence." },
                 "Modernization": { "comment": "Mapped the existing monolith’s architecture and documented it in Confluence." },
                 "Established product": {},
-                "Kanban": {}
+                "Kanban": {},
+                "Communication systems": {}
             },
             "employmentType": "Full-time",
             "highlight": false,
@@ -308,7 +311,9 @@
                 "Commerce platforms": {},
                 "Small team": {},
                 "Kanban": {},
-                "Product development": { "comment": "Improved product pages and the flow of product information through the marketplace." }
+                "Product development": { "comment": "Improved product pages and the flow of product information through the marketplace." },
+                "Business systems": {},
+                "Continuous delivery": {}
             },
             "companyLogo": "/assets/logos/cdon.jpg",
             "link": "https://www.cdon.com/",
@@ -429,7 +434,8 @@
                 "Business systems": {},
                 "Small team": {},
                 "Cross-team collaboration": {},
-                "Modernization": { "comment": "Worked with legacy database imports and service integrations for the new ownership-transfer process." }
+                "Modernization": { "comment": "Worked with legacy database imports and service integrations for the new ownership-transfer process." },
+                "Business process automation": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -537,7 +543,8 @@
             "title": ".NET Developer",
             "contexts": {
                 "Business systems": {},
-                "Internal systems": {}
+                "Internal systems": {},
+                "Established product": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -783,7 +790,8 @@
             "title": "Software Developer",
             "contexts": {
                 "Commerce platforms": {},
-                "Direct collaboration with business owners": { "comment": "The business owner set priorities for the development work." }
+                "Direct collaboration with business owners": { "comment": "The business owner set priorities for the development work." },
+                "Greenfield development": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -890,7 +898,8 @@
             "title": ".NET Senior Expert",
             "contexts": {
                 "Industrial systems": {},
-                "Established product": {}
+                "Established product": {},
+                "Hardware–software integration": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -1113,7 +1122,8 @@
                 "Hardware–software integration": {},
                 "Product development": {},
                 "Kanban": {},
-                "Scrum trial": {}
+                "Scrum trial": {},
+                "Embedded systems": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -1235,7 +1245,8 @@
         {
             "title": "Software Developer",
             "contexts": {
-                "Internal systems": {}
+                "Internal systems": {},
+                "Enterprise applications": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -1316,7 +1327,8 @@
                 "Healthcare software": {},
                 "Regulatory requirements": { "comment": "Worked within the established architecture of a regulated medical-device product." },
                 "Established product": {},
-                "Scrum trial": {}
+                "Scrum trial": {},
+                "Hardware–software integration": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -1484,7 +1496,8 @@
             "contexts": {
                 "Business systems": {},
                 "Internal systems": {},
-                "Customer solutions": {}
+                "Customer solutions": {},
+                "Independent development": {}
             },
             "employmentType": "Full-time",
             "company": "Teleservice Skåne AB",
@@ -1723,7 +1736,8 @@
             "title": "Software Developer",
             "contexts": {
                 "Prototyping": {},
-                "Scrum trial": {}
+                "Scrum trial": {},
+                "University–industry collaboration": {}
             },
             "employmentType": "Temporary",
             "company": "Ericsson",
@@ -1757,7 +1771,8 @@
             "title": "Software Developer",
             "contexts": {
                 "Prototyping": {},
-                "Scrum trial": {}
+                "Scrum trial": {},
+                "University–industry collaboration": {}
             },
             "employmentType": "Internship",
             "company": "Ericsson",

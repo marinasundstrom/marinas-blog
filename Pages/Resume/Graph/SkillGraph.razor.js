@@ -78,7 +78,8 @@ export function createGraph(container, data, canonicalPath) {
     const root = d3.select(container);
     root.selectAll("*").remove();
 
-    const frame = root.append("div").attr("class", "graph-frame");
+    const markerId = `skill-graph-arrow-${++graphSequence}`;
+    const frame = root.append("div").attr("class", "graph-frame").attr("id", markerId + "-frame");
     const controls = frame.append("div")
         .attr("class", "graph-controls");
 
@@ -88,8 +89,8 @@ export function createGraph(container, data, canonicalPath) {
     let displayMode = "selected";
     const relationKeys = Object.keys(relationLabels);
     const enabledRelations = new Set(relationKeys);
-    const markerId = `skill-graph-arrow-${++graphSequence}`;
     let selectedId = null;
+    let readingArticle = false;
     let simulation;
     let restoring = true;
     let pendingCenter = false;
@@ -100,6 +101,7 @@ export function createGraph(container, data, canonicalPath) {
 
     function readState(p = new URL(location.href).searchParams) {
         selectedId = allNodes.find(n => n.id === p.get("node"))?.id ?? null;
+        readingArticle = !!selectedId && location.hash === "#article";
         displayMode = ["simple", "selected", "all"].includes(p.get("mode")) ? p.get("mode") : "selected";
         keySkillsOnly = p.get("key") === "1";
         for (const [set, keys, param] of [[enabledTypes, typeKeys, "types"], [enabledRelations, relationKeys, "relations"]]) {
@@ -110,9 +112,11 @@ export function createGraph(container, data, canonicalPath) {
         if (selectedId) enabledTypes.add(allNodes.find(n => n.id === selectedId).type);
         return p.get("q") ?? "";
     }
-    function stateUrl(path = location.pathname) {
+    function stateUrl(path = location.pathname, articleView = readingArticle) {
         const url = new URL(location.href);
         url.pathname = path;
+        if (articleView && selectedId) url.hash = "article";
+        else if (url.hash === "#article") url.hash = "";
         const p = url.searchParams;
         for (const key of ["node", "mode", "key", "types", "relations", "q"]) p.delete(key);
         if (selectedId) p.set("node", selectedId);
@@ -127,6 +131,7 @@ export function createGraph(container, data, canonicalPath) {
     function saveView(scrollY) {
         const graphView = {
             scrollY,
+            transform: { ...d3.zoomTransform(svg.node()) },
             moreMatches: moreMatches.property("open"),
             groups: info.selectAll("details[open], button[data-group][aria-pressed=true]")
                 .nodes().map(el => el.dataset.group)
@@ -140,11 +145,13 @@ export function createGraph(container, data, canonicalPath) {
         const url = stateUrl();
         if (url === location.href) return;
 
-        // Keep one history entry per selection, including the unselected graph.
-        // Refine searches and filters in place so Back skips individual keystrokes.
-        if (new URL(location.href).searchParams.get("node") !== selectedId) {
+        // Opening an article is a navigation even when the node stays the same.
+        const current = new URL(location.href);
+        if (current.searchParams.get("node") !== selectedId || current.hash !== new URL(url).hash) {
             saveView(window.scrollY);
-            history.pushState({ ...history.state, graphView: null }, "", url);
+            const sameNode = current.searchParams.get("node") === selectedId;
+            const graphView = sameNode ? { transform: history.state.graphView.transform } : null;
+            history.pushState({ ...history.state, graphView }, "", url);
         } else {
             history.replaceState(history.state, "", url);
         }
@@ -239,19 +246,30 @@ export function createGraph(container, data, canonicalPath) {
             render();
         });
     controls.append("small").attr("class", "graph-hint graph-mouse-hint")
-        .text("Drag nodes · Scroll to zoom · Drag background to pan · Select a node to explore");
+        .text("Click to select · Double-click a node to read its article · Drag to move or pan · Scroll to zoom");
     const touchTools = controls.append("div").attr("class", "graph-touch-tools");
-    const touchHint = touchTools.append("small").text("Tap a node to read more");
+    const touchHint = touchTools.append("small").text("Tap a node to see connections");
     const move = touchTools.append("button").attr("type", "button")
         .attr("class", "btn btn-sm btn-outline-secondary").attr("aria-pressed", "false")
         .text("Pan and zoom").on("click", () => setMoving(!moving));
     let moving = false;
     function setMoving(enabled) {
         moving = enabled;
-        touchHint.text(moving ? "Drag to pan · Pinch for labels" : "Tap a node to read more");
+        touchHint.text(moving ? "Drag to pan · Pinch for labels" : "Tap a node to see connections");
         move.text(moving ? "Done" : "Pan and zoom").attr("aria-pressed", String(moving));
         svg.classed("graph-moving", moving);
     }
+    const selection = frame.append("div").attr("class", "graph-selection");
+    const selectionText = selection.append("div").attr("role", "status").attr("aria-atomic", "true");
+    const selectionTitle = selectionText.append("strong");
+    const selectionContext = selectionText.append("small");
+    const readArticle = selection.append("a").attr("class", "btn btn-sm btn-outline-secondary")
+        .text("Read article").on("click", event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            event.preventDefault();
+            openArticle(selectedId);
+        });
+
     const svg = frame.append("svg")
         .attr("tabindex", -1)
         .attr("viewBox", [0, 0, width, height])
@@ -315,13 +333,32 @@ export function createGraph(container, data, canonicalPath) {
         svg.interrupt().call(zoom.transform, d3.zoomIdentity.translate(width / 2, height / 2).scale(k).translate(-node.x, -node.y));
     }
     function selectNode(id) {
-        setMoving(false);
+        // Keep the viewport still while exploring neighboring nodes.
+        pendingCenter = false;
         selectedId = id;
-        search.property("value", "");
-        pendingCenter = !!id && simulation?.alpha() > simulation?.alphaMin();
-        centerSelected();
         highlight();
-        if (id) reveal(article, info.select("h2"));
+    }
+
+    function selectMatch(id) {
+        setMoving(false);
+        search.property("value", "");
+        selectNode(id);
+        pendingCenter = simulation.alpha() > simulation.alphaMin();
+        centerSelected();
+        reveal(selection, readArticle);
+    }
+
+    function openArticle(id) {
+        setMoving(false);
+        const changed = selectedId !== id;
+        selectedId = id;
+        readingArticle = true;
+        highlight();
+        if (changed) {
+            pendingCenter = simulation.alpha() > simulation.alphaMin();
+            centerSelected();
+        }
+        reveal(article, info.select("h2"));
     }
 
     function reveal(target, focus = target) {
@@ -333,13 +370,38 @@ export function createGraph(container, data, canonicalPath) {
     const labelLayer = viewport.append("g").attr("class", "graph-edge-labels");
     const nodeLayer = viewport.append("g");
 
-    const article = root.append("article").attr("class", "card graph-info")
+    const article = root.append("article").attr("id", "article").attr("class", "card graph-info")
         .attr("aria-labelledby", markerId + "-title");
     const info = article.append("div").attr("class", "card-body m-md-4");
 
+    function renderSelection(selected, connectionCount) {
+        frame.property("hidden", readingArticle);
+        renderDetails(readingArticle ? selected : null);
+        if (readingArticle) return;
+
+        selectionTitle.text(selected ? experienceLabel(selected) : "Select a node");
+        selectionContext.text(selected
+            ? [nodeKind(selected), selected.proficiencyLabel ?? selected.period,
+                connectionCount === 1 ? "1 connection" : `${connectionCount} connections`].filter(Boolean).join(" · ")
+            : "Explore connections or open an article.");
+        readArticle.property("hidden", !selected)
+            .attr("href", selected ? stateUrl(graphPath, true) : null);
+    }
+
+    function revealLinkedArticle() {
+        if (!readingArticle) return;
+        scrollFrame = requestAnimationFrame(() => {
+            if (readingArticle) reveal(article, info.select("h2"));
+        });
+    }
+
     function backToGraph(parent) {
         parent.append("button").attr("class", "graph-return").attr("type", "button")
-            .text("↑ Back to graph").on("click", () => reveal(svg));
+            .text("Back to graph").on("click", () => {
+                readingArticle = false;
+                highlight();
+                reveal(selection, svg);
+            });
     }
 
     let links;
@@ -465,8 +527,9 @@ export function createGraph(container, data, canonicalPath) {
     function updateNodeLabels(focused, neighbors, active) {
         // Keep search hits and the selected node legible in a narrow overview.
         nodeSelection.classed("graph-priority", d => active
-            ? focused.has(d.id) || (neighbors.has(d.id) && d.type === "skill")
-            : d.type === "skill" && d.level === 5);
+            ? focused.has(d.id) || (neighbors.has(d.id) && (neighbors.size <= 10 || d.type === "skill"))
+            : d.type === "skill" && d.level === 5)
+            .classed("graph-label-link", d => active && neighbors.has(d.id));
         nodeSelection.select("text").each(function (d) {
             const label = d3.select(this);
             const x = radius(d) + 5;
@@ -633,11 +696,21 @@ export function createGraph(container, data, canonicalPath) {
                 d.fy = null;
             }));
 
-        nodeSelection.on("click", (event, d) => {
-            event.stopPropagation();
-
-            selectNode(selectedId === d.id ? null : d.id);
-        });
+        // A mouse double-click sends two clicks first. Keep the node selected
+        // throughout so Back returns to the same graph without a deselection.
+        let mouse = false;
+        nodeSelection.on("pointerdown", event => { mouse = event.pointerType === "mouse"; })
+            .on("click", (event, d) => {
+                event.stopPropagation();
+                if (mouse && selectedId === d.id) return;
+                selectNode(selectedId === d.id ? null : d.id);
+            })
+            .on("dblclick", (event, d) => {
+                if (!mouse) return;
+                event.preventDefault();
+                event.stopPropagation(); // Leave D3 double-click zoom on the background.
+                openArticle(d.id);
+            });
 
         nodeSelection.on("keydown", (event, d) => {
             if (event.key === "Escape") hidePreview();
@@ -654,6 +727,7 @@ export function createGraph(container, data, canonicalPath) {
             return;
 
         hidePreview();
+        if (!selectedId) readingArticle = false;
         syncUrl();
         shareStatus.text("");
         shareLink.style("display", "none");
@@ -705,7 +779,8 @@ export function createGraph(container, data, canonicalPath) {
                 focused.has(d.id) ? 3 : 1.5);
 
         renderMatches(terms.length ? nodes.filter(n => focused.has(n.id)) : [], terms);
-        renderDetails(nodes.find(n => n.id === selectedId));
+        nodeSelection.attr("aria-pressed", d => String(d.id === selectedId));
+        renderSelection(nodesById.get(selectedId), neighbors.size - 1);
     }
 
     function renderMatches(matching, terms) {
@@ -721,7 +796,7 @@ export function createGraph(container, data, canonicalPath) {
             parent.selectAll("button").data(items, d => d.id).join("button")
                 .attr("type", "button").attr("class", "graph-tag")
                 .attr("data-node-type", d => d.type).text(experienceLabel)
-                .on("click", (_, d) => selectNode(d.id));
+                .on("click", (_, d) => selectMatch(d.id));
         }
         buttons(results, matching.slice(0, 6));
         moreMatches.property("hidden", matching.length <= 6)
@@ -798,7 +873,7 @@ export function createGraph(container, data, canonicalPath) {
                 const button = parent.append("button").attr("type", "button").attr("class", "graph-tag")
                     .attr("data-node-type", other.type)
                     .text(experienceLabel(other))
-                    .on("click", () => selectNode(other.id));
+                    .on("click", () => openArticle(other.id));
 
                 if (other.type !== "skill") return;
                 if (edge.description) {
@@ -890,7 +965,7 @@ export function createGraph(container, data, canonicalPath) {
                     for (const edge of described) {
                         const other = otherNode(edge);
                         const card = grid.append("button").attr("type", "button").attr("class", "graph-note")
-                            .on("click", () => selectNode(other.id));
+                            .on("click", () => openArticle(other.id));
                         card.append("strong").text(experienceLabel(other));
                         card.append("span").text(edge.description);
                     }
@@ -898,7 +973,7 @@ export function createGraph(container, data, canonicalPath) {
             }
 
             if (group.some(edge => edge.description)) {
-                const modes = groupHeader.append("div").attr("class", "graph-skill-modes")
+                const modes = groupHeader.append("div").attr("class", "cv-modes")
                     .attr("role", "group").attr("aria-label", title + " view");
                 const badges = modes.append("button").attr("type", "button").text("Badges")
                     .on("click", () => setMode(false, true));
@@ -937,15 +1012,26 @@ export function createGraph(container, data, canonicalPath) {
         relationInputs.select("input").property("checked", d => enabledRelations.has(d));
     }
 
+    function layoutFilters() {
+        return JSON.stringify([keySkillsOnly, typeKeys.filter(k => enabledTypes.has(k)),
+            relationKeys.filter(k => enabledRelations.has(k))]);
+    }
+
     function restore() {
         cancelAnimationFrame(scrollFrame);
         if (location.pathname !== graphPath) return;
 
         restoring = true;
+        const previousFilters = layoutFilters();
         applyControls();
-        pendingCenter = !!selectedId;
-        render();
-        if (selectedId) centerSelected();
+        const transform = history.state?.graphView?.transform;
+        pendingCenter = !!selectedId && !transform;
+        // A change of selection or reading mode should not rearrange the network.
+        if (previousFilters === layoutFilters()) highlight();
+        else render();
+        if (transform) {
+            svg.interrupt().call(zoom.transform, d3.zoomIdentity.translate(transform.x, transform.y).scale(transform.k));
+        } else if (selectedId) centerSelected();
         else svg.interrupt().call(zoom.transform, d3.zoomIdentity);
         restoring = false;
 
@@ -954,6 +1040,8 @@ export function createGraph(container, data, canonicalPath) {
         if (view?.scrollY != null) {
             scrollFrame = requestAnimationFrame(() =>
                 window.scrollTo({ top: view.scrollY, behavior: "instant" }));
+        } else {
+            revealLinkedArticle();
         }
     }
     window.addEventListener("popstate", restore);
@@ -961,6 +1049,7 @@ export function createGraph(container, data, canonicalPath) {
     render();
     centerSelected();
     restoring = false;
+    revealLinkedArticle();
 
     return {
         dispose() {

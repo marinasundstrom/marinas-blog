@@ -107,6 +107,10 @@
     --prose-heading-gap: var(--space-5);
     --prose-heading-after: var(--space-2);
   }
+
+  .prose h2 { font-size: var(--text-h2); }
+  .prose h3 { font-size: var(--text-h3); }
+  .prose :is(ul, ol) { padding-inline-start: 1.25rem; }
 }
 
 .prose a:not(.btn) {

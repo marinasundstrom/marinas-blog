@@ -94,8 +94,10 @@ function appendNarrative(header, node, stories, nodes, open) {
     if (node.description) append(header, "p", node.description);
     const story = stories.get(node.id);
     if (!story) return;
-    append(header, "h3", story.title).className = "story-title";
-    for (const paragraph of story.paragraphs) append(header, "p", paragraph);
+    for (const section of story.sections) {
+        append(header, "h3", section.heading).className = "story-title";
+        for (const paragraph of section.paragraphs) append(header, "p", paragraph);
+    }
     const next = nodes.get(story.next);
     if (next) {
         const label = stories.get(next.id)?.title ?? `Explore ${next.label}`;

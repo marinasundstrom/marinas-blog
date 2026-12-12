@@ -24,10 +24,14 @@ for project in resume["projects"]:
 
 for key, story in stories.items():
     assert key in nodes, key
-    assert story["next"] in nodes and story["next"] != key, key
+    if "next" in story:
+        assert story["next"] in nodes and story["next"] != key, key
     assert story["title"].strip(), key
-    assert isinstance(story["paragraphs"], list) and story["paragraphs"], key
-    assert all(text.strip() for text in story["paragraphs"]), key
+    assert isinstance(story["sections"], list) and story["sections"], key
+    for section in story["sections"]:
+        assert section["heading"].strip(), key
+        assert isinstance(section["paragraphs"], list) and section["paragraphs"], key
+        assert all(text.strip() for text in section["paragraphs"]), key
 
 for strength in read("working-profile")["strengths"]:
     assert strength["node"] in stories, strength["node"]

@@ -137,8 +137,9 @@ selected Interactive CV articles. Only the interactive view loads this file, as 
 dictionary of [CvStory](PersonalSite/Pages/Resume/Graph/CvStory.cs) records.
 If stories are unavailable, articles still show the standard descriptions.
 Use the decoded `node` value from an article URL as
-the key. Set `title`, a list of plain-text `paragraphs`, and `next` pointing to
-another node. The article opens with the standard CV description. Use the story below it
+the key. Set `title` for the index and add one or more `sections`, each with a
+`heading` and a list of plain-text `paragraphs`. Optionally set `next` to a
+related node ID. The article opens with the standard CV description. Use the story below it
 to explain a decision or a challenge without repeating the overview.
 Give each story a technical theme. Describe what we were doing, use “I” for the
 part I took on and say what the team could do with the work. A diagram people

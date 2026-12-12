@@ -1,57 +1,92 @@
 {
     "experience:Teleservice Skåne AB:2014-01-01:Software Developer": {
         "title": "From a spreadsheet to an automation controller",
-        "paragraphs": [
-            "The spreadsheet told me how to calculate the settings. The product specialist could tell me what those settings should make the equipment do. Testing together let us follow a change from the values entered on screen to the controller’s response.",
-            "When I stayed on at Teleservice after the internship, I continued working on both applications, this time alongside other developers."
+        "sections": [
+            {
+                "heading": "From a spreadsheet to an automation controller",
+                "paragraphs": [
+                    "The spreadsheet told me how to calculate the settings. The product specialist could tell me what those settings should make the equipment do. Testing together let us follow a change from the values entered on screen to the controller’s response.",
+                    "When I stayed on at Teleservice after the internship, I continued working on both applications, this time alongside other developers."
+                ]
+            }
         ],
         "next": "skill:Hardware Integration"
     },
     "skill:Hardware Integration": {
         "title": "What happens after the software sends an instruction?",
-        "paragraphs": [
-            "On BLIS, I could follow a request from a Windows application to a physical controller. A message on a pager or an announcement over a speaker gave us a way to check the whole path. Working with a product specialist helped me connect the behaviour of the equipment to the software I was writing.",
-            "At Axis, I worked on another part of that problem. I built web interfaces for configuring door locks and authentication methods, working with platform developers on the device APIs behind those screens."
+        "sections": [
+            {
+                "heading": "What happens after the software sends an instruction?",
+                "paragraphs": [
+                    "On BLIS, I could follow a request from a Windows application to a physical controller. A message on a pager or an announcement over a speaker gave us a way to check the whole path. Working with a product specialist helped me connect the behaviour of the equipment to the software I was writing.",
+                    "At Axis, I worked on another part of that problem. I built web interfaces for configuring door locks and authentication methods, working with platform developers on the device APIs behind those screens."
+                ]
+            }
         ],
         "next": "experience:Teleservice Skåne AB:2014-01-01:Software Developer"
     },
     "experience:Solid Försäkring:2025-01-20:Software Developer": {
         "title": "Giving a small team a starting point in Blazor",
-        "paragraphs": [
-            "We had a design for My Pages, but what would the next developer on our Itm8 team need to know to build another screen?",
-            "The first components gave us something concrete to work through together. I could show a colleague which parts of the design Bootstrap already covered and where to put styles that belonged to a single Blazor component."
+        "sections": [
+            {
+                "heading": "Giving a small team a starting point in Blazor",
+                "paragraphs": [
+                    "We had a design for My Pages, but what would the next developer on our Itm8 team need to know to build another screen?",
+                    "The first components gave us something concrete to work through together. I could show a colleague which parts of the design Bootstrap already covered and where to put styles that belonged to a single Blazor component."
+                ]
+            }
         ],
         "next": "skill:Blazor"
     },
     "skill:Blazor": {
         "title": "One framework, two different responsibilities",
-        "paragraphs": [
-            "At Nordengren AI, I used Blazor to build a customer-facing insurance website. I worked directly with the business owner and implemented onboarding and authentication with BankID. That meant following a customer’s journey from the first screen through to the backend services.",
-            "I worked with Blazor and BankID again when our team at Itm8 built a self-service portal for Solid Försäkring. This time I also had to think about how colleagues would find their way around a new application. Setting up the first components and helping the team adopt Blazor were part of the same job."
+        "sections": [
+            {
+                "heading": "One framework, two different responsibilities",
+                "paragraphs": [
+                    "At Nordengren AI, I used Blazor to build a customer-facing insurance website. I worked directly with the business owner and implemented onboarding and authentication with BankID. That meant following a customer’s journey from the first screen through to the backend services.",
+                    "I worked with Blazor and BankID again when our team at Itm8 built a self-service portal for Solid Försäkring. This time I also had to think about how colleagues would find their way around a new application. Setting up the first components and helping the team adopt Blazor were part of the same job."
+                ]
+            }
         ],
         "next": "experience:Solid Försäkring:2025-01-20:Software Developer"
     },
     "experience:Telavox:2023-03-27:Software Developer": {
         "title": "Finding my way through a telecom platform",
-        "paragraphs": [
-            "One question that brought the architecture into focus for me was what should happen when customer data needed to be removed. Which systems held that information, and how could they coordinate the cleanup?",
-            "That gave me a practical reason to trace the connections between the systems. The diagrams were a way to share what I was learning with colleagues who needed to follow those same paths."
+        "sections": [
+            {
+                "heading": "Finding my way through a telecom platform",
+                "paragraphs": [
+                    "One question that brought the architecture into focus for me was what should happen when customer data needed to be removed. Which systems held that information, and how could they coordinate the cleanup?",
+                    "That gave me a practical reason to trace the connections between the systems. The diagrams were a way to share what I was learning with colleagues who needed to follow those same paths."
+                ]
+            }
         ],
         "next": "context:Modernization"
     },
     "experience:Nordengren AI:2020-05-01:Senior Software Developer": {
         "title": "Following an order through the business",
-        "paragraphs": [
-            "An invoice was a useful way to look at the platform from the customer’s side. What had they ordered, what were they paying for and how did that relate to their subscription?",
-            "I could take a question like that to the business owner and follow the answer through the data model to the document the customer would receive."
+        "sections": [
+            {
+                "heading": "Following an order through the business",
+                "paragraphs": [
+                    "An invoice was a useful way to look at the platform from the customer’s side. What had they ordered, what were they paying for and how did that relate to their subscription?",
+                    "I could take a question like that to the business owner and follow the answer through the data model to the document the customer would receive."
+                ]
+            }
         ],
         "next": "context:Business systems"
     },
     "independent:raven": {
         "title": "Learning language design by writing a compiler",
-        "paragraphs": [
-            "When I have an idea for a programming language, I want to know what it feels like to write a program with it. Raven is where I can try that out. Building a language and SDK for .NET lets me explore how a design choice affects both the compiler and the developer using it.",
-            "The way I work on Raven has changed too. I started by using conversational AI to research algorithms. I now delegate implementation, refactoring and testing tasks to coding agents while keeping responsibility for the language design and reviewing the results."
+        "sections": [
+            {
+                "heading": "Learning language design by writing a compiler",
+                "paragraphs": [
+                    "When I have an idea for a programming language, I want to know what it feels like to write a program with it. Raven is where I can try that out. Building a language and SDK for .NET lets me explore how a design choice affects both the compiler and the developer using it.",
+                    "The way I work on Raven has changed too. I started by using conversational AI to research algorithms. I now delegate implementation, refactoring and testing tasks to coding agents while keeping responsibility for the language design and reviewing the results."
+                ]
+            }
         ],
         "next": "context:Agentic development"
     }

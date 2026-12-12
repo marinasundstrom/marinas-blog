@@ -799,15 +799,6 @@ summary[b-97p3xsqvl0] {
 }
 
 .skill-graph[b-jidc5tlazw]  .graph-contributions li + li,
-.skill-graph[b-jidc5tlazw]  .graph-project-summary + .graph-project-summary {
-    margin-top: 1rem;
-}
-
-.skill-graph[b-jidc5tlazw]  .graph-project-summary p {
-    margin: .5rem 0 0;
-    max-width: 74ch;
-}
-
 .skill-graph[b-jidc5tlazw]  .graph-role-list {
     display: grid;
     gap: 1rem;
@@ -945,6 +936,24 @@ summary[b-97p3xsqvl0] {
     color: var(--bs-secondary-color);
     margin: .4rem 0 0;
     line-height: 1.5;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-application-note {
+    margin-top: .75rem;
+    padding-inline-start: .75rem;
+    border-inline-start: 3px solid var(--skill-tag-border);
+    font-size: .875rem;
+    line-height: 1.55;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-application-note strong {
+    color: var(--skill-tag-text);
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-application-note p {
+    margin: .2rem 0 0;
 }
 
 .skill-graph[b-jidc5tlazw]  .graph-application-details {
@@ -1149,6 +1158,17 @@ summary[b-97p3xsqvl0] {
     flex-shrink: 0;
     min-height: 44px;
     align-content: center;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-example-filters label {
+    min-height: 2.75rem;
+    font-size: .875rem;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-example-status {
+    display: block;
+    margin-bottom: .75rem;
+    color: var(--bs-secondary-color);
 }
 /* /Pages/Resume/Projects/ResumeProjectView.razor.rz.scp.css */
 .resume-project-item[b-wn7wq9f9m3] {
@@ -1663,6 +1683,12 @@ summary[b-97p3xsqvl0] {
         display: none;
     }
 }
+/* /Pages/Resume/ResumeViewSwitch.razor.rz.scp.css */
+.view-switch[b-shqxjy5uhc] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
 /* /Pages/Resume/Skills/ResumeSkillsView.razor.rz.scp.css */
 @media print {
     .skills-section[b-13wos3sre4] {
@@ -1700,12 +1726,6 @@ summary[b-97p3xsqvl0] {
     margin: 0 0 .5rem;
     padding-bottom: .75rem;
     border-bottom: 1px solid var(--bs-border-color);
-}
-
-.skills-view-switch[b-13wos3sre4] {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .4rem;
 }
 
 .stack-description[b-13wos3sre4] {

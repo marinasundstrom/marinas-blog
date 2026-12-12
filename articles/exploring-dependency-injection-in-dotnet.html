@@ -124,9 +124,9 @@
 <div class="main order-1 pb-5 container" itemscope itemtype="https://schema.org/BlogPosting" itemid="https://www.sundstrom.dev/articles/exploring-dependency-injection-in-dotnet" b-rzf0b107fz><link itemprop="url" href="https://www.sundstrom.dev/articles/exploring-dependency-injection-in-dotnet" b-rzf0b107fz /><link itemprop="mainEntityOfPage" href="https://www.sundstrom.dev/articles/exploring-dependency-injection-in-dotnet" b-rzf0b107fz /><meta itemprop="description" content="A practical exploration of dependency injection and inversion of control in .NET, covering service registration, resolution, lifetimes, scopes and keyed services introduced in .NET 8. The article also demonstrates integration with ASP.NET Core and alternative service containers such as Autofac.&#xA;" b-rzf0b107fz /><div class="intro" b-rzf0b107fz><header b-9mdl8v1xx2><div b-9mdl8v1xx2><h1 class="post-title mb-2" itemprop="headline" b-9mdl8v1xx2>Exploring dependency injection in .NET</h1><div class="d-flex justify-content-between" b-9mdl8v1xx2><span b-9mdl8v1xx2><small class="mb-2 text-muted" b-9mdl8v1xx2><time itemprop="datePublished" datetime="2023-11-09" b-9mdl8v1xx2>9 Nov 2023</time> • 
                         9 minutes read
 
-</small><small class="text-muted" b-9mdl8v1xx2> • </small><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/C%23" b-9mdl8v1xx2><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/C%23" rel="tag" itemprop="url" b-9mdl8v1xx2><span itemprop="name" b-9mdl8v1xx2>C#</span></a></span><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/%2ENET" b-9mdl8v1xx2><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/%2ENET" rel="tag" itemprop="url" b-9mdl8v1xx2><span itemprop="name" b-9mdl8v1xx2>.NET</span></a></span></span><div b-9mdl8v1xx2><h4 class="badge comment-badge m-0" b-purompsrwu><span class="disqus-comment-count" data-disqus-url="http://127.0.0.1:5050/articles/exploring-dependency-injection-in-dotnet">#</span></h4></div></div></div></header></div>
+</small><small class="text-muted" b-9mdl8v1xx2> • </small><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/C%23" b-9mdl8v1xx2><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/C%23" rel="tag" itemprop="url" b-9mdl8v1xx2><span itemprop="name" b-9mdl8v1xx2>C#</span></a></span><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/%2ENET" b-9mdl8v1xx2><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/%2ENET" rel="tag" itemprop="url" b-9mdl8v1xx2><span itemprop="name" b-9mdl8v1xx2>.NET</span></a></span></span><div b-9mdl8v1xx2><h4 class="badge comment-badge m-0" b-purompsrwu><span class="disqus-comment-count" data-disqus-url="http://127.0.0.1:5050/articles/exploring-dependency-injection-in-dotnet" b-purompsrwu>#</span></h4></div></div></div></header></div>
 
-            <div class="toc mt-4 mb-4 my-md-0 ps-xl-3 mb-lg-5 text-muted" b-rzf0b107fz><strong id="TableOfContentsTitle" class="h6 my-2 ms-3" b-ge6ftnqfbm>
+        <div class="toc mt-4 mb-4 my-md-0 ps-xl-3 mb-lg-5 text-muted" b-rzf0b107fz><strong id="TableOfContentsTitle" class="h6 my-2 ms-3" b-ge6ftnqfbm>
     On this page
 </strong>
 
@@ -136,7 +136,7 @@
 
 <hr class="my-2 ms-3 on-sm" b-ge6ftnqfbm></div>
 
-            <div class="page-content" b-rzf0b107fz><div class="prose" itemprop="articleBody" b-rzf0b107fz><p>Microsoft provides a nifty set of dependency injection framework abstractions, as well as a default service container (IoC) implementation. Because of this architecture, it does however allow you to plug in your favorite dependency framework, like Autofac.</p>
+        <div class="page-content" b-rzf0b107fz><div class="prose" itemprop="articleBody" b-rzf0b107fz><p>Microsoft provides a nifty set of dependency injection framework abstractions, as well as a default service container (IoC) implementation. Because of this architecture, it does however allow you to plug in your favorite dependency framework, like Autofac.</p>
 <p>We will cover the <code>ServiceCollection</code>, <code>ServiceProvider</code>, service lifetimes, and scopes.</p>
 <p>For the code to run in a Console application, you need to add a package reference:</p>
 <pre><code class="language-xml">&lt;PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="7.0.0" /&gt;
@@ -476,7 +476,7 @@ public class MyApplicationModule : Module
 <p>This was an introduction of dependency injection in .NET.</p>
 <p>Do you have any thoughts, or questions? Please, leave them below. :)</p>
 </section>
-</div><div class="post-comments" b-rzf0b107fz><div id="disqus_thread"></div></div></div></div></article></main>
+</div><div class="post-comments" b-rzf0b107fz><article-comments data-url="http://127.0.0.1:5050/articles/exploring-dependency-injection-in-dotnet"></article-comments></div></div></div></article></main>
 
     <footer class="footer py-4 bg-body-tertiary shadow-sm" itemscope itemtype="https://schema.org/WPFooter" b-ywfu9uiv25><div class="container py-4 py-md-5 px-4 px-md-3 text-body-secondary" b-ywfu9uiv25><div class="row" b-ywfu9uiv25><div class="col-lg-3 mb-3" b-ywfu9uiv25><h4 b-ywfu9uiv25>Marina Sundström</h4>
 

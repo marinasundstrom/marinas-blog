@@ -124,9 +124,9 @@
 <div class="main order-1 pb-5 container" itemscope itemtype="https://schema.org/BlogPosting" itemid="https://www.sundstrom.dev/articles/what-is-new-in-csharp-12" b-rzf0b107fz><link itemprop="url" href="https://www.sundstrom.dev/articles/what-is-new-in-csharp-12" b-rzf0b107fz /><link itemprop="mainEntityOfPage" href="https://www.sundstrom.dev/articles/what-is-new-in-csharp-12" b-rzf0b107fz /><meta itemprop="description" content="A look at selected features introduced in C# 12 with .NET 8, including primary constructors, collection expressions, expanded type aliases and default parameters for lambda expressions. Illustrated with practical code examples and personal reflections on the evolution of the language.&#xA;" b-rzf0b107fz /><div class="intro" b-rzf0b107fz><header b-9mdl8v1xx2><div b-9mdl8v1xx2><h1 class="post-title mb-2" itemprop="headline" b-9mdl8v1xx2>What is new in C# 12</h1><div class="d-flex justify-content-between" b-9mdl8v1xx2><span b-9mdl8v1xx2><small class="mb-2 text-muted" b-9mdl8v1xx2><time itemprop="datePublished" datetime="2023-11-13" b-9mdl8v1xx2>13 Nov 2023</time> • 
                         6 minutes read
 
-</small><small class="text-muted" b-9mdl8v1xx2> • </small><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/C%23" b-9mdl8v1xx2><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/C%23" rel="tag" itemprop="url" b-9mdl8v1xx2><span itemprop="name" b-9mdl8v1xx2>C#</span></a></span><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/%2ENET" b-9mdl8v1xx2><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/%2ENET" rel="tag" itemprop="url" b-9mdl8v1xx2><span itemprop="name" b-9mdl8v1xx2>.NET</span></a></span><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/Programming%20languages" b-9mdl8v1xx2><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Programming%20languages" rel="tag" itemprop="url" b-9mdl8v1xx2><span itemprop="name" b-9mdl8v1xx2>Programming languages</span></a></span></span><div b-9mdl8v1xx2><h4 class="badge comment-badge m-0" b-purompsrwu><span class="disqus-comment-count" data-disqus-url="http://127.0.0.1:5050/articles/what-is-new-in-csharp-12">#</span></h4></div></div></div></header></div>
+</small><small class="text-muted" b-9mdl8v1xx2> • </small><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/C%23" b-9mdl8v1xx2><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/C%23" rel="tag" itemprop="url" b-9mdl8v1xx2><span itemprop="name" b-9mdl8v1xx2>C#</span></a></span><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/%2ENET" b-9mdl8v1xx2><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/%2ENET" rel="tag" itemprop="url" b-9mdl8v1xx2><span itemprop="name" b-9mdl8v1xx2>.NET</span></a></span><span itemprop="keywords" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/articles/tags/Programming%20languages" b-9mdl8v1xx2><a class="badge tag me-1 mb-1 text-decoration-none" href="/articles/tags/Programming%20languages" rel="tag" itemprop="url" b-9mdl8v1xx2><span itemprop="name" b-9mdl8v1xx2>Programming languages</span></a></span></span><div b-9mdl8v1xx2><h4 class="badge comment-badge m-0" b-purompsrwu><span class="disqus-comment-count" data-disqus-url="http://127.0.0.1:5050/articles/what-is-new-in-csharp-12" b-purompsrwu>#</span></h4></div></div></div></header></div>
 
-            <div class="toc mt-4 mb-4 my-md-0 ps-xl-3 mb-lg-5 text-muted" b-rzf0b107fz><strong id="TableOfContentsTitle" class="h6 my-2 ms-3" b-ge6ftnqfbm>
+        <div class="toc mt-4 mb-4 my-md-0 ps-xl-3 mb-lg-5 text-muted" b-rzf0b107fz><strong id="TableOfContentsTitle" class="h6 my-2 ms-3" b-ge6ftnqfbm>
     On this page
 </strong>
 
@@ -136,7 +136,7 @@
 
 <hr class="my-2 ms-3 on-sm" b-ge6ftnqfbm></div>
 
-            <div class="page-content" b-rzf0b107fz><div class="prose" itemprop="articleBody" b-rzf0b107fz><p>With the advent of .NET 8 (on November 14, 2023), and .NET Conf soon to take place, let's us see what the next version of C# (12) will bring to developers.</p>
+        <div class="page-content" b-rzf0b107fz><div class="prose" itemprop="articleBody" b-rzf0b107fz><p>With the advent of .NET 8 (on November 14, 2023), and .NET Conf soon to take place, let's us see what the next version of C# (12) will bring to developers.</p>
 <p>C# 12 is a fairly minor update to the programming language. And I have picked out the features that I think are worth mentioning.</p>
 <p>One of the features have been previewed many years ago, and been long-awaited.</p>
 <p>A full list of all new language features can be found <a href="https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12">here</a>.</p>
@@ -299,7 +299,7 @@ app.Run();
 </code></pre>
 </section>
 </section>
-</div><div class="post-comments" b-rzf0b107fz><div id="disqus_thread"></div></div></div></div></article></main>
+</div><div class="post-comments" b-rzf0b107fz><article-comments data-url="http://127.0.0.1:5050/articles/what-is-new-in-csharp-12"></article-comments></div></div></div></article></main>
 
     <footer class="footer py-4 bg-body-tertiary shadow-sm" itemscope itemtype="https://schema.org/WPFooter" b-ywfu9uiv25><div class="container py-4 py-md-5 px-4 px-md-3 text-body-secondary" b-ywfu9uiv25><div class="row" b-ywfu9uiv25><div class="col-lg-3 mb-3" b-ywfu9uiv25><h4 b-ywfu9uiv25>Marina Sundström</h4>
 

@@ -1,6 +1,7 @@
 ﻿using System.Text.Json;
 using System.Threading.Channels;
 
+using PersonalSite.Content.Articles;
 using ReadTimeEstimator.Implementations.Estimators;
 
 string contentDir = Path.GetFullPath("../content");
@@ -335,28 +336,10 @@ async Task WriteIndexAsync(
 
     for (int i = 0; i < chunks.Length; i++)
     {
-        var page = new IndexPage(name, chunks[i], i + 1, chunks.Length);
+        var page = new ArticleIndexPage(name, chunks[i], i + 1, chunks.Length);
         var json = JsonSerializer.Serialize(page);
 
         await File.WriteAllTextAsync(
             Path.Combine(directory, $"{filePrefix}-{i + 1}.json"), json);
     }
 }
-
-record IndexPage(
-    string? Name,
-    IEnumerable<PostInfo> Posts,
-    int Page,
-    int TotalPages);
-
-record PostInfo(
-    string Title,
-    string? Subtitle,
-    string? Summary,
-    string Slug,
-    string Author,
-    string? Image,
-    DateTime? Published,
-    TimeSpan? EstimatedReadTime,
-    string Excerpt,
-    string[] Tags);

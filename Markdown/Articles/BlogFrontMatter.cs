@@ -1,5 +1,7 @@
 using YamlDotNet.Serialization;
 
+namespace PersonalSite.Content.Articles;
+
 public class BlogFrontMatter
 {
     [YamlMember(Alias = "tags")]

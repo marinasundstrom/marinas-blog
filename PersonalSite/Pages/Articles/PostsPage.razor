@@ -172,7 +172,8 @@
 
         var str = await response.Content.ReadAsStringAsync();
 
-        var index = System.Text.Json.JsonSerializer.Deserialize<IndexPage>(str);
+        var index = System.Text.Json.JsonSerializer.Deserialize<ArticleIndexPage>(str)
+            ?? throw new System.Text.Json.JsonException("Expected an article index page.");
         posts = index.Posts;
         totalPages = index.TotalPages;
     }
@@ -181,9 +182,4 @@
     {
         NavigationManager.LocationChanged -= OnLocationChanged;
     }
-
-    record IndexPage(IEnumerable<PostInfo> Posts, int Page, int TotalPages);
-
-    record PostInfo(string Title, string? Subtitle, string? Summary, string Slug, string Author, string? Image, DateTime Published, TimeSpan?
-    EstimatedReadTime, string Excerpt, string[] Tags);
 }

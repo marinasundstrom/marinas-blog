@@ -25,8 +25,7 @@
             </div>
 
             <div class="skills-toolbar">
-                <ResumeViewSwitch Label="Browse skills by" DefaultLabel="Competence areas"
-                                  AlternateLabel="Technology stacks" @bind-Alternate="showStacks" />
+                <ResumeViewSwitch Label="Browse skills by" Options="SkillViews" @bind-Value="showStacks" />
                 <div class="skills-sort">
                     <label for="skill-sort">Sort by</label>
                     <select id="skill-sort" class="form-select form-select-sm" @bind="sortMode">
@@ -90,6 +89,7 @@
     [CascadingParameter]
     private SkillCatalog Catalog { get; set; } = null!;
 
+    private static readonly (bool, string)[] SkillViews = [(false, "Competence areas"), (true, "Technology stacks")];
     private bool showStacks;
     private SkillSortMode sortMode = SkillSortMode.Proficiency;
 }

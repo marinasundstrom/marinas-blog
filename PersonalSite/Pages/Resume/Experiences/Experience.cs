@@ -12,6 +12,10 @@ public class Experience
     [JsonPropertyName("consultant")]
     public bool Consultant { get; set; }
 
+    // Employment summary whose work is described in separate client assignments.
+    [JsonPropertyName("employerOnly")]
+    public bool EmployerOnly { get; set; }
+
     [JsonPropertyName("employmentType")]
     public string EmploymentType { get; set; } = null!;
 

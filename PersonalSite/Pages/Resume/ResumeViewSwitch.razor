@@ -1,14 +1,17 @@
+@typeparam TValue
+
 <div class="view-switch d-print-none" role="group" aria-label="@Label">
-    <button type="button" class="btn btn-sm @(Alternate ? "btn-outline-secondary" : "btn-secondary")"
-            aria-pressed="@(!Alternate ? "true" : "false")" @onclick="() => AlternateChanged.InvokeAsync(false)">@DefaultLabel</button>
-    <button type="button" class="btn btn-sm @(Alternate ? "btn-secondary" : "btn-outline-secondary")"
-            aria-pressed="@(Alternate ? "true" : "false")" @onclick="() => AlternateChanged.InvokeAsync(true)">@AlternateLabel</button>
+    @foreach (var (value, text) in Options)
+    {
+        var selected = EqualityComparer<TValue>.Default.Equals(value, Value);
+        <button type="button" class="btn btn-sm @(selected ? "btn-secondary" : "btn-outline-secondary")"
+                aria-pressed="@(selected ? "true" : "false")" @onclick="() => ValueChanged.InvokeAsync(value)">@text</button>
+    }
 </div>
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = null!;
-    [Parameter, EditorRequired] public string DefaultLabel { get; set; } = null!;
-    [Parameter, EditorRequired] public string AlternateLabel { get; set; } = null!;
-    [Parameter] public bool Alternate { get; set; }
-    [Parameter] public EventCallback<bool> AlternateChanged { get; set; }
+    [Parameter, EditorRequired] public (TValue Value, string Text)[] Options { get; set; } = [];
+    [Parameter] public TValue Value { get; set; } = default!;
+    [Parameter] public EventCallback<TValue> ValueChanged { get; set; }
 }

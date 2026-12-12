@@ -42,3 +42,10 @@ optional `relationship`. See the Tedsys AB entry for an example.
 Interactive CV and Explore CV match aliases on roles, assignments and their projects.
 The company preview and article explain the relationship. Keep the original name in
 `company` and `for` so existing article links remain valid.
+
+## CV experience views
+
+The full CV defaults to **Concrete experiences**. Set `"employerOnly": true` on
+an employment record that simply summarizes work described in separate assignments.
+Direct roles remain visible even without a project list. **Employments** excludes
+client assignments marked `"consultant": true`. **All** includes every record.

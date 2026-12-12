@@ -116,21 +116,18 @@
                                 </div>
                             </div>
 
-                            <div class="form-check mb-4">
-                                <InputCheckbox id="include-assignments" class="form-check-input" @bind-Value="IncludeAssignments" />
-                                <label class="form-check-label" for="include-assignments">Show assignments as consultant</label>
-                            </div>
+                            <ResumeViewSwitch Label="Experience view" Options="ExperienceViews" @bind-Value="experienceView" />
+                            <p class="resume-hint mt-2" aria-live="polite">@ExperienceHint</p>
 
                             @{
                                 var groups = resume.Experience
-                                    .Where(x => IncludeAssignments || !x.Consultant)
+                                    .Where(IncludeExperience)
                                     .OrderByDescending(x => x.Highlight)
                                     .ThenByDescending(x => x.EndDate ?? DateTime.MaxValue)
                                     .GroupBy(x => x.Company)
                                     .ToArray();
                             }
 
-                            <p class="resume-hint">Select a role to view projects, contributions and skills.</p>
                             <div class="resume-history">
                                 <ExperienceList Groups="@(showAllRoles ? groups : groups.Take(PreviewCount))" />
                                 <ResumeListToggle Remaining="@(groups.Length - PreviewCount)" @bind-Expanded="showAllRoles" />
@@ -161,8 +158,7 @@
                                 <h2 id="projects">Standalone projects</h2>
                                 <p class="resume-hint">Explore standalone development projects, contributions and applied skills.</p>
                                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 d-print-none">
-                                    <ResumeViewSwitch Label="Standalone project view" DefaultLabel="All projects"
-                                                      AlternateLabel="Group by type" @bind-Alternate="groupProjectsByType" />
+                                    <ResumeViewSwitch Label="Standalone project view" Options="ProjectViews" @bind-Value="groupProjectsByType" />
                                     <div class="form-check mb-0">
                                         <InputCheckbox id="highlighted-projects-first" class="form-check-input" @bind-Value="highlightedProjectsFirst" />
                                         <label class="form-check-label" for="highlighted-projects-first">Show highlighted first</label>
@@ -204,7 +200,32 @@
     private bool groupProjectsByType;
     private bool highlightedProjectsFirst;
     private bool showAllProjects;
-    private bool IncludeAssignments { get; set; }
+    private ExperienceMode experienceView = ExperienceMode.Concrete;
+
+    private enum ExperienceMode { All, Concrete, Employments }
+
+    private static readonly (ExperienceMode, string)[] ExperienceViews =
+    [
+        (ExperienceMode.All, "All"),
+        (ExperienceMode.Concrete, "Concrete experiences"),
+        (ExperienceMode.Employments, "Employments")
+    ];
+
+    private static readonly (bool, string)[] ProjectViews = [(false, "All projects"), (true, "Group by type")];
+
+    private bool IncludeExperience(Experience role) => experienceView switch
+    {
+        ExperienceMode.Concrete => !role.EmployerOnly,
+        ExperienceMode.Employments => !role.Consultant,
+        _ => true
+    };
+
+    private string ExperienceHint => experienceView switch
+    {
+        ExperienceMode.Concrete => "Direct roles and client assignments, with consulting employers listed alongside each assignment.",
+        ExperienceMode.Employments => "Employment history, including consulting firms and internships. Client assignments are hidden.",
+        _ => "All roles, including consulting employers and their client assignments."
+    };
 
     protected override Task OnInitializedAsync() => LoadAsync();
 

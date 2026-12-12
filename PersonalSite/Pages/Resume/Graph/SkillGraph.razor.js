@@ -138,7 +138,7 @@ export function createGraph(container, data, canonicalPath) {
             const graphView = {
                 scrollY: window.scrollY,
                 moreMatches: moreMatches.property("open"),
-                groups: info.selectAll("details[open], button[data-group][aria-expanded=true]").nodes().map(el => el.dataset.group)
+                groups: info.selectAll("details[open], button[data-group][aria-pressed=true]").nodes().map(el => el.dataset.group)
             };
             history.replaceState({ ...history.state, graphView }, "");
             history.pushState({ ...history.state, graphView: null }, "", url);
@@ -855,32 +855,48 @@ export function createGraph(container, data, canonicalPath) {
             const buckets = heading === "Demonstrated skill"
                 ? [["Key skills", group.filter(e => e.keySkill)], ["Additional skills", group.filter(e => !e.keySkill)]]
                 : [[null, group]];
-            const hasNotes = group.some(edge => edge.description);
-            for (const [label, entries] of buckets) {
-                if (!entries.length) continue;
-                if (label) section.append("div").attr("class", "graph-subheading").text(label);
-                const tags = section.append("div").attr("class", "graph-tags");
-                for (const edge of entries) {
-                    if (!edge.description) {
-                        tag(tags, edge);
-                        continue;
+            const content = section.append("div");
+            function renderSkills(notes) {
+                content.selectAll("*").remove();
+                for (const [label, entries] of buckets) {
+                    if (!entries.length) continue;
+                    if (label) content.append("div").attr("class", "graph-subheading").text(label);
+
+                    const compact = notes ? entries.filter(edge => !edge.description) : entries;
+                    if (compact.length) {
+                        const tags = content.append("div").attr("class", "graph-tags");
+                        for (const edge of compact) tag(tags, edge);
                     }
-                    const note = tags.append("div").attr("class", "graph-note");
-                    tag(note, edge);
-                    note.append("p").text(edge.description);
+
+                    if (!notes) continue;
+                    const described = entries.filter(edge => edge.description);
+                    if (!described.length) continue;
+                    const grid = content.append("div").attr("class", "graph-evidence-grid graph-notes");
+                    for (const edge of described) {
+                        const other = otherNode(edge);
+                        const card = grid.append("button").attr("type", "button").attr("class", "graph-note")
+                            .on("click", () => selectNode(other.id));
+                        card.append("strong").text(experienceLabel(other));
+                        card.append("span").text(edge.description);
+                    }
                 }
             }
 
-            if (hasNotes) {
-                const toggle = groupHeader.append("button").attr("type", "button")
-                    .attr("class", "graph-details-toggle").attr("data-group", heading)
-                    .on("click", () => showNotes(toggle.attr("aria-expanded") !== "true"));
-                function showNotes(open) {
-                    const action = open ? "Hide notes" : "Show notes";
-                    toggle.attr("aria-expanded", String(open)).attr("aria-label", `${action} for ${title}`).text(action);
-                    section.classed("graph-notes-open", open);
+            if (group.some(edge => edge.description)) {
+                const modes = groupHeader.append("div").attr("class", "graph-skill-modes")
+                    .attr("role", "group").attr("aria-label", title + " view");
+                const badges = modes.append("button").attr("type", "button").text("Badges")
+                    .on("click", () => setMode(false));
+                const notes = modes.append("button").attr("type", "button").text("Notes")
+                    .attr("data-group", heading).on("click", () => setMode(true));
+                function setMode(showNotes) {
+                    badges.attr("aria-pressed", String(!showNotes));
+                    notes.attr("aria-pressed", String(showNotes));
+                    renderSkills(showNotes);
                 }
-                showNotes(expanded);
+                setMode(expanded);
+            } else {
+                renderSkills(false);
             }
         }
         backToGraph(info);

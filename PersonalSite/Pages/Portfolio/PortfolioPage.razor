@@ -62,12 +62,12 @@
         "including open-source software, programming languages, " +
         "developer tooling and distributed systems.";
 
-    IEnumerable<Models.Project>? projects;
+    IEnumerable<Project>? projects;
 
     protected override async Task OnInitializedAsync()
     {
         var json = await Http.GetStringAsync("/pages/portfolio.json");
-        var portfolio = Models.Portfolio2.FromJson(json);
+        var portfolio = PortfolioDocument.FromJson(json);
 
         projects = portfolio.Projects
             .OrderByDescending(p => p.Ongoing)

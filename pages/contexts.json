@@ -71,6 +71,14 @@
         "category": "Engagement type",
         "description": "Working on a specific assignment for an external client."
     },
+    "SAFe": {
+        "category": "Ways of working",
+        "description": "Working within the Scaled Agile Framework (SAFe) to coordinate development across teams."
+    },
+    "Scrum trial": {
+        "category": "Ways of working",
+        "description": "Trying Scrum as a team to organize development work."
+    },
     "Kanban": {
         "category": "Ways of working",
         "description": "Using Kanban to visualize and manage the flow of work."
@@ -82,5 +90,65 @@
     "End-to-end responsibility": {
         "category": "Responsibilities",
         "description": "Taking ownership from understanding business needs through design and implementation."
+    },
+    "Business systems": {
+        "category": "Software domain",
+        "description": "Software that manages business processes such as orders, invoicing, claims, provisioning or bookings."
+    },
+    "Commerce platforms": {
+        "category": "Software domain",
+        "description": "Software for presenting, selling or purchasing products and services online."
+    },
+    "Industrial systems": {
+        "category": "Software domain",
+        "description": "Software for industrial production, processing or packaging operations."
+    },
+    "Device management": {
+        "category": "Software domain",
+        "description": "Software for configuring, monitoring or controlling physical devices."
+    },
+    "Healthcare software": {
+        "category": "Software domain",
+        "description": "Software supporting clinical care, laboratory analysis or medical training."
+    },
+    "Communication systems": {
+        "category": "Software domain",
+        "description": "Software for delivering messages, alerts or voice communications to people."
+    },
+    "Developer tooling": {
+        "category": "Software domain",
+        "description": "Software that helps developers build, analyze or manage other software."
+    },
+    "Greenfield development": {
+        "category": "Product lifecycle",
+        "description": "Building a new application or system from the ground up."
+    },
+    "Customer self-service": {
+        "category": "Software domain",
+        "description": "Software that lets customers manage their own information or services directly."
+    },
+    "Continuous delivery": {
+        "category": "Ways of working",
+        "description": "Keeping software changes ready for release through automated builds, testing and deployment processes."
+    },
+    "Business process automation": {
+        "category": "Software domain",
+        "description": "Software that automates steps in an operational or administrative workflow."
+    },
+    "Embedded systems": {
+        "category": "Engineering environment",
+        "description": "Developing software that runs on a dedicated device as part of its functionality."
+    },
+    "Enterprise applications": {
+        "category": "Software domain",
+        "description": "Applications that support shared information and workflows across an organization."
+    },
+    "Independent development": {
+        "category": "Ways of working",
+        "description": "Planning and implementing development tasks independently within a broader assignment."
+    },
+    "University–industry collaboration": {
+        "category": "Ways of working",
+        "description": "Developing software through a collaboration between a university and an industry partner."
     }
 }

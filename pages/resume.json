@@ -17,7 +17,9 @@
             "contexts": {
                 "Small team": {},
                 "Knowledge sharing": { "comment": "Helped colleagues adopt Blazor while setting up the application structure." },
-                "Product development": {}
+                "Product development": {},
+                "Greenfield development": {},
+                "Customer self-service": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -171,9 +173,12 @@
         {
             "title": "Software Developer",
             "contexts": {
+                "Business systems": {},
                 "Knowledge sharing": { "comment": "Shared architecture diagrams with colleagues in Confluence." },
                 "Modernization": { "comment": "Mapped the existing monolith’s architecture and documented it in Confluence." },
-                "Established product": {}
+                "Established product": {},
+                "Kanban": {},
+                "Communication systems": {}
             },
             "employmentType": "Full-time",
             "highlight": false,
@@ -228,6 +233,7 @@
                 {
                     "title": "Telecommunications platform",
                     "contexts": {
+                        "Business systems": {},
                         "Modernization": {}
                     },
                     "description": "Backend development and modernization of customer, account and provisioning functionality.",
@@ -302,9 +308,12 @@
             "highlight": false,
             "company": "CDON",
             "contexts": {
+                "Commerce platforms": {},
                 "Small team": {},
                 "Kanban": {},
-                "Product development": { "comment": "Improved product pages and the flow of product information through the marketplace." }
+                "Product development": { "comment": "Improved product pages and the flow of product information through the marketplace." },
+                "Business systems": {},
+                "Continuous delivery": {}
             },
             "companyLogo": "/assets/logos/cdon.jpg",
             "link": "https://www.cdon.com/",
@@ -348,6 +357,9 @@
             "projects": [
                 {
                     "title": "CDON Marketplace – Product pages",
+                    "contexts": {
+                        "Commerce platforms": {}
+                    },
                     "description": "Contributed to the product-page experience and supporting product-data processing.",
                     "achievements": [
                         {
@@ -419,9 +431,11 @@
         {
             "title": "Software Developer",
             "contexts": {
+                "Business systems": {},
                 "Small team": {},
                 "Cross-team collaboration": {},
-                "Modernization": { "comment": "Worked with legacy database imports and service integrations for the new ownership-transfer process." }
+                "Modernization": { "comment": "Worked with legacy database imports and service integrations for the new ownership-transfer process." },
+                "Business process automation": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -465,6 +479,9 @@
             "projects": [
                 {
                     "title": "Apartment ownership transfer",
+                    "contexts": {
+                        "Business systems": {}
+                    },
                     "description": "Contributed to backend services and integration with existing systems.",
                     "achievements": [
                         {
@@ -525,7 +542,9 @@
         {
             "title": ".NET Developer",
             "contexts": {
-                "Internal systems": {}
+                "Business systems": {},
+                "Internal systems": {},
+                "Established product": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -567,6 +586,9 @@
             "projects": [
                 {
                     "title": "Claims management",
+                    "contexts": {
+                        "Business systems": {}
+                    },
                     "description": "Investigated integration of pet-insurance functionality into the existing claims workflow.",
                     "skills": {
                         ".NET": {},
@@ -603,7 +625,9 @@
         {
             "title": "Senior Software Developer",
             "contexts": {
-                "Direct collaboration with business owners": {},
+                "Business systems": {},
+                "Commerce platforms": {},
+                "Direct collaboration with business owners": { "comment": "The business owner set priorities for the development work." },
                 "Sole developer": {},
                 "End-to-end responsibility": { "comment": "Worked directly with the business owner on requirements, architecture, data models and customer-facing applications." }
             },
@@ -668,6 +692,8 @@
                 {
                     "title": "Commerce and business platform",
                     "contexts": {
+                        "Business systems": {},
+                        "Commerce platforms": {},
                         "Direct collaboration with business owners": {},
                         "Sole developer": {}
                     },
@@ -763,7 +789,9 @@
         {
             "title": "Software Developer",
             "contexts": {
-                "Direct collaboration with business owners": {}
+                "Commerce platforms": {},
+                "Direct collaboration with business owners": { "comment": "The business owner set priorities for the development work." },
+                "Greenfield development": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -801,6 +829,9 @@
             "projects": [
                 {
                     "title": "Insurance commerce website",
+                    "contexts": {
+                        "Commerce platforms": {}
+                    },
                     "description": "Developed the customer-facing website and BankID onboarding.",
                     "achievements": [
                         {
@@ -866,7 +897,10 @@
         {
             "title": ".NET Senior Expert",
             "contexts": {
-                "Established product": {}
+                "Industrial systems": {},
+                "Established product": {},
+                "Hardware–software integration": {},
+                "SAFe": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -923,6 +957,7 @@
                 {
                     "title": "PlantMaster",
                     "contexts": {
+                        "Industrial systems": {},
                         "Established product": {}
                     },
                     "description": "Contributed to a new release of the manufacturing execution system, including application development and codebase consolidation.",
@@ -989,6 +1024,7 @@
         {
             "title": "Software Engineer",
             "contexts": {
+                "Device management": {},
                 "Collaboration with dedicated testers": {},
                 "Hardware–software integration": {},
                 "Product development": {}
@@ -1034,6 +1070,9 @@
             "projects": [
                 {
                     "title": "Camera management software",
+                    "contexts": {
+                        "Device management": {}
+                    },
                     "description": "Contributed to the Windows application for managing camera systems.",
                     "achievements": [
                         {
@@ -1077,11 +1116,15 @@
         {
             "title": "Web Developer",
             "contexts": {
+                "Device management": {},
                 "Collaboration with dedicated testers": {},
                 "Cross-functional team": { "comment": "Collaborated with platform developers, product specialists and hardware testers." },
                 "Collaboration with product specialists": {},
                 "Hardware–software integration": {},
-                "Product development": {}
+                "Product development": {},
+                "Kanban": {},
+                "Scrum trial": {},
+                "Embedded systems": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -1118,6 +1161,7 @@
                 {
                     "title": "Physical access control",
                     "contexts": {
+                        "Device management": {},
                         "Hardware–software integration": { "comment": "Integrated support for SimonsVoss smart locks in the embedded web interface." }
                     },
                     "description": "Developed embedded web interfaces, including support for smart locks.",
@@ -1202,7 +1246,8 @@
         {
             "title": "Software Developer",
             "contexts": {
-                "Internal systems": {}
+                "Internal systems": {},
+                "Enterprise applications": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -1280,8 +1325,11 @@
         {
             "title": "Software Engineer",
             "contexts": {
+                "Healthcare software": {},
                 "Regulatory requirements": { "comment": "Worked within the established architecture of a regulated medical-device product." },
-                "Established product": {}
+                "Established product": {},
+                "Scrum trial": {},
+                "Hardware–software integration": {}
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -1316,6 +1364,7 @@
                 {
                     "title": "Automated blood-cell analysis software",
                     "contexts": {
+                        "Healthcare software": {},
                         "Regulatory requirements": {},
                         "Established product": {}
                     },
@@ -1344,6 +1393,9 @@
                 },
                 {
                     "title": "Blood-cell classification training application",
+                    "contexts": {
+                        "Healthcare software": {}
+                    },
                     "description": "Contributed to the browser-based training tool.",
                     "skills": {
                         "Silverlight": {
@@ -1364,6 +1416,7 @@
         {
             "title": "Software Engineer",
             "contexts": {
+                "Business systems": {},
                 "Internal systems": {}
             },
             "employmentType": "Contract",
@@ -1402,6 +1455,7 @@
                 {
                     "title": "Charter flight quotation and booking",
                     "contexts": {
+                        "Business systems": {},
                         "Internal systems": {}
                     },
                     "description": "Maintained and extended the existing application.",
@@ -1441,8 +1495,14 @@
         {
             "title": "System Developer",
             "contexts": {
+                "Product development": { "comment": "Shared development of BLIS Messenger and BLIS Programmer with other developers after the internship." },
+                "Business systems": {},
+                "Communication systems": {},
+                "Device management": {},
+                "Hardware–software integration": {},
                 "Internal systems": {},
-                "Customer solutions": {}
+                "Customer solutions": {},
+                "Independent development": {}
             },
             "employmentType": "Full-time",
             "company": "Teleservice Skåne AB",
@@ -1452,7 +1512,7 @@
             "current": false,
             "startDate": "2014-08-01",
             "endDate": "2016-03-01",
-            "description": "Continued at Teleservice after the BLIS work and broadened into systems supporting the company's broadband, fibre, IT, and communications businesses. I worked across desktop applications, hardware communication, provisioning, customer management, incident handling, web applications, and integrations with external systems. It was an environment where I could move between product software and operational systems and where I developed much of my early understanding of MVVM, dependency injection, async programming, testing, and software design.",
+            "description": "I continued developing BLIS Messenger and BLIS Programmer with other developers. BLIS remained a focus throughout my time as System Developer as my responsibilities expanded to include systems supporting broadband, fibre, IT and communications. I worked across desktop applications, hardware communication, provisioning, customer management, incident handling, web applications, and integrations with external systems. It was an environment where I could move between product software and operational systems and where I developed much of my early understanding of MVVM, dependency injection, async programming, testing, and software design.",
             "skills": {
                 ".NET": {},
                 "C#": {
@@ -1500,6 +1560,7 @@
                 {
                     "title": "TBR – Broadband and fibre provisioning",
                     "contexts": {
+                        "Business systems": {},
                         "Internal systems": {}
                     },
                     "description": "Developed and maintained TBR, an internal system for broadband and fibre provisioning and customer information management.",
@@ -1524,6 +1585,7 @@
                 {
                     "title": "FDT item-register tool",
                     "contexts": {
+                        "Business systems": {},
                         "Customer solutions": {},
                         "Consulting assignment": {}
                     },
@@ -1539,12 +1601,30 @@
                             "description": "Used T-SQL for the item-register application."
                         }
                     }
+                },
+                {
+                    "title": "BLIS Messenger",
+                    "contexts": {
+                        "Communication systems": {},
+                        "Product development": {}
+                    },
+                    "businessArea": "Radiocommunications",
+                    "description": "Continued developing the Windows application for emergency messaging and automation with other developers."
+                },
+                {
+                    "title": "BLIS Programmer",
+                    "contexts": {
+                        "Device management": {},
+                        "Product development": {}
+                    },
+                    "businessArea": "Radiocommunications",
+                    "description": "Worked with other developers on the Windows application that generated configuration instructions for the BLIS BOSS controller."
                 }
             ],
             "achievements": [
                 {
                     "title": "Productization",
-                    "description": "Continued developing BLIS Messenger after the internship and contributed to preparing it for commercial release."
+                    "description": "Helped prepare BLIS Messenger for commercial release."
                 }
             ],
             "industries": [
@@ -1563,10 +1643,14 @@
             "startDate": "2014-01-01",
             "endDate": "2014-08-01",
             "contexts": {
+                "Communication systems": {},
+                "Device management": {},
+                "Product development": {},
+                "Sole developer": {},
                 "Hardware–software integration": {},
                 "Joint testing with product specialists": {}
             },
-            "description": "Started at Teleservice by working on BLIS, an emergency-alarm and automation system used by rescue services and industrial facilities. BLIS BOSS was the hardware controller within the system. I built BLIS Messenger, a Windows application integrating with the controller to send messages to handheld devices and pagers and trigger automation such as relays, doors and voice announcements. I also built BLIS Programmer, a new Windows interface that replaced calculations previously done in Excel and generated the instructions needed to configure BLIS BOSS. The work used C#, .NET Framework, WPF, XAML and MVVM and involved continuous development and testing against real hardware and communication infrastructure together with the product’s technical specialist.",
+            "description": "During my internship at Teleservice, I was the sole developer of BLIS Messenger and BLIS Programmer. Both applications were part of BLIS, an emergency alarm and automation system used by rescue services and industrial facilities. BLIS BOSS was the hardware controller within the system. I built BLIS Messenger, a Windows application integrating with the controller to send messages to handheld devices and pagers and trigger automation such as relays, doors and voice announcements. I also built BLIS Programmer, a new Windows interface that replaced calculations previously done in Excel and generated the instructions needed to configure BLIS BOSS. The work used C#, .NET Framework, WPF, XAML and MVVM and involved continuous development and testing against real hardware and communication infrastructure together with the product’s technical specialist.",
             "skills": {
                 ".NET": {},
                 "C#": {
@@ -1603,6 +1687,9 @@
                 {
                     "title": "BLIS Messenger",
                     "contexts": {
+                        "Product development": {},
+                        "Sole developer": { "comment": "I was the sole developer during my internship. Development continued with other developers in my subsequent role." },
+                        "Communication systems": {},
                         "Hardware–software integration": {},
                         "Joint testing with product specialists": { "comment": "Tested messaging and automation against the BLIS BOSS controller with the product specialist." }
                     },
@@ -1639,6 +1726,9 @@
                 {
                     "title": "BLIS Programmer",
                     "contexts": {
+                        "Product development": {},
+                        "Sole developer": { "comment": "I was the sole developer during my internship. Development continued with other developers in my subsequent role." },
+                        "Device management": {},
                         "Hardware–software integration": {},
                         "Joint testing with product specialists": { "comment": "Tested BLIS BOSS configuration with the product specialist." }
                     },
@@ -1674,7 +1764,9 @@
         {
             "title": "Software Developer",
             "contexts": {
-                "Prototyping": {}
+                "Prototyping": {},
+                "Scrum trial": {},
+                "University–industry collaboration": {}
             },
             "employmentType": "Temporary",
             "company": "Ericsson",
@@ -1707,7 +1799,9 @@
         {
             "title": "Software Developer",
             "contexts": {
-                "Prototyping": {}
+                "Prototyping": {},
+                "Scrum trial": {},
+                "University–industry collaboration": {}
             },
             "employmentType": "Internship",
             "company": "Ericsson",
@@ -1743,6 +1837,7 @@
         {
             "title": "Student Web Developer",
             "contexts": {
+                "Healthcare software": {},
                 "Cross-functional team": { "comment": "Developed the web component alongside software and healthcare collaborators." },
                 "Prototyping": {}
             },
@@ -1822,6 +1917,9 @@
         {
             "id": "checkedexceptions",
             "title": "CheckedExceptions",
+            "contexts": {
+                "Developer tooling": {}
+            },
             "type": "Independent",
             "openSource": true,
             "subtitle": "Checked exception analysis for C#",
@@ -1861,6 +1959,9 @@
         {
             "id": "raven",
             "title": "Raven",
+            "contexts": {
+                "Developer tooling": {}
+            },
             "type": "Independent",
             "openSource": true,
             "subtitle": "Programming language and SDK for .NET",
@@ -1904,6 +2005,8 @@
             "id": "yourbrand",
             "title": "YourBrand",
             "contexts": {
+                "Business systems": {},
+                "Commerce platforms": {},
                 "Prototyping": {}
             },
             "type": "Independent",
@@ -1999,6 +2102,9 @@
         {
             "id": "cloudshell",
             "title": "CloudShell",
+            "contexts": {
+                "Developer tooling": {}
+            },
             "type": "Independent",
             "openSource": true,
             "subtitle": "Self-hosted developer platform",
@@ -2164,6 +2270,7 @@
             "id": "access-control",
             "title": "Access Control",
             "contexts": {
+                "Device management": {},
                 "Hardware–software integration": { "comment": "Connected Raspberry Pi access points to the access control system." }
             },
             "type": "Independent",
@@ -2399,6 +2506,9 @@
         {
             "id": "audio-player",
             "title": "Audio Player",
+            "contexts": {
+                "Device management": {}
+            },
             "type": "Independent",
             "subtitle": "Cross-platform network audio control application",
             "startDate": "2017",
@@ -2444,6 +2554,9 @@
         {
             "id": "vb-lite",
             "title": "VB Lite",
+            "contexts": {
+                "Developer tooling": {}
+            },
             "type": "Educational",
             "openSource": true,
             "subtitle": "Visual Basic compiler for .NET",

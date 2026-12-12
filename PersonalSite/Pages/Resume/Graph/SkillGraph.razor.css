@@ -2,7 +2,7 @@
     min-width: 0;
 }
 
-.skill-graph-container {
+.skill-graph ::deep .graph-frame {
     min-width: 0;
     border: 1px solid var(--bs-border-color);
     border-radius: 8px;
@@ -85,7 +85,8 @@
     height: 650px;
     background: var(--bs-body-bg);
     color: var(--bs-body-color);
-    touch-action: none;
+    scroll-margin-top: 5rem;
+    touch-action: pan-y pinch-zoom;
     cursor: grab;
 }
 
@@ -112,71 +113,114 @@
     stroke-width: 3px;
 }
 
+.skill-graph ::deep .graph-touch-tools,
+.skill-graph ::deep .graph-hint:empty {
+    display: none;
+}
+
+.skill-graph ::deep .graph-svg.graph-moving {
+    touch-action: none;
+}
+
+.skill-graph ::deep .graph-matches small {
+    display: block;
+    margin-bottom: .5rem;
+    color: var(--bs-secondary-color);
+}
+
 .skill-graph ::deep .graph-info {
-    padding: 0;
-    border-top: 1px solid var(--bs-border-color);
-    background: var(--bs-tertiary-bg);
-    font-size: .85rem;
-    max-height: 420px;
-    overflow-y: auto;
-    overflow-x: hidden;
+    max-width: 62rem;
+    margin: 2rem auto;
     overflow-wrap: anywhere;
-    scrollbar-gutter: stable;
 }
 
-.skill-graph ::deep .graph-info:not(:has(.graph-info-header)) {
-    padding: 1rem;
+.skill-graph ::deep .graph-info-top,
+.skill-graph ::deep .graph-kind {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .875rem;
+    font-weight: 600;
 }
 
-.skill-graph ::deep .graph-info-header {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    background: var(--bs-tertiary-bg);
-    padding: .75rem 1rem;
-    border-bottom: 1px solid var(--bs-border-color);
+.skill-graph ::deep .graph-info-top {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: .5rem;
 }
 
-.skill-graph ::deep .graph-info-header strong {
-    font-size: .95rem;
+.skill-graph ::deep .graph-kind {
+    color: var(--bs-secondary-color);
 }
 
-.skill-graph ::deep .graph-info-body {
-    padding: .75rem 1rem 1rem;
-    min-width: 0;
+.skill-graph ::deep .graph-return {
+    border: 0;
+    padding: .5rem 0;
+    background: transparent;
+    color: var(--bs-link-color);
+    font-size: .875rem;
+    font-weight: 500;
 }
 
-.skill-graph ::deep .graph-info-body p {
-    margin: 0 0 .75rem;
-    line-height: 1.5;
+.skill-graph ::deep .graph-return:hover {
+    text-decoration: underline;
+}
+
+.skill-graph ::deep .graph-info h2 {
+    margin: 0 0 .45rem;
+    font-size: clamp(1.6rem, 4vw, 2.15rem);
+    font-weight: 700;
 }
 
 .skill-graph ::deep .graph-meta {
     color: var(--bs-secondary-color);
-    font-size: .75rem;
-    margin-top: .2rem;
-}
-
-.skill-graph ::deep .graph-section-heading {
     font-size: .85rem;
-    margin: .25rem 0 .75rem;
+    margin-top: .35rem;
 }
 
-.skill-graph ::deep .graph-connection-group {
-    border-top: 1px solid var(--bs-border-color);
-    padding: .75rem 0;
+.skill-graph ::deep .graph-period {
+    display: block;
+    font-variant-numeric: tabular-nums;
 }
 
-.skill-graph ::deep .graph-connection-group h6 {
-    font-size: .8rem;
+.skill-graph ::deep .graph-info header .graph-meta {
+    font-size: .95rem;
+}
+
+.skill-graph ::deep .graph-info header p {
+    margin: 1.25rem 0 0;
+    max-width: 74ch;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.skill-graph ::deep .graph-info h3 {
+    margin: 2rem 0 1.25rem;
+    font-size: 1.25rem;
+    font-weight: 650;
+}
+
+.skill-graph ::deep .graph-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.skill-graph ::deep .graph-wide {
+    grid-column: 1 / -1;
+}
+
+.skill-graph ::deep .graph-connection-group h4 {
+    font-size: 1rem;
     font-weight: 600;
-    margin: 0 0 .5rem;
+    margin: 0 0 .65rem;
 }
 
 .skill-graph ::deep .graph-subheading {
-    font-size: .75rem;
+    font-size: .875rem;
     color: var(--bs-secondary-color);
-    margin: .5rem 0 .3rem;
+    margin: .85rem 0 .4rem;
 }
 
 .skill-graph ::deep .graph-tags {
@@ -194,8 +238,8 @@
     background: var(--skill-bg, var(--bs-secondary-bg));
     color: var(--bs-body-color);
     border-radius: 4px;
-    padding: .2rem .5rem;
-    font-size: .75rem;
+    padding: .35rem .65rem;
+    font-size: .875rem;
     font-weight: 500;
     text-align: left;
     line-height: 1.5;
@@ -218,7 +262,7 @@
 
 .skill-graph ::deep .graph-connection {
     min-width: 0;
-    padding: .65rem;
+    padding: 1rem;
     border: 1px solid var(--bs-border-color);
     border-radius: 6px;
     background: var(--bs-body-bg);
@@ -237,18 +281,20 @@
 }
 
 .skill-graph ::deep .graph-connection-description {
-    font-size: .75rem;
+    font-size: .875rem;
     color: var(--bs-secondary-color);
     margin: .4rem 0 0;
     line-height: 1.5;
 }
 
 .skill-graph ::deep .graph-application-details {
-    margin-top: .65rem;
+    margin-top: .75rem;
 }
 
 .skill-graph ::deep .graph-application-details summary {
-    color: var(--bs-secondary-color);
+    color: var(--bs-link-color);
+    font-size: .875rem;
+    padding-block: .5rem;
 }
 
 .skill-graph ::deep .graph-application-details[open] summary {
@@ -273,15 +319,61 @@
 
 @media (max-width: 767.98px) {
     .skill-graph ::deep .graph-svg {
-        height: 480px;
+        height: clamp(320px, 52svh, 480px);
     }
 
+    .skill-graph ::deep .graph-svg:not(.graph-zoomed) .graph-node:not(.graph-priority):not(:focus) text,
+    .skill-graph ::deep .graph-svg:not(.graph-zoomed) .graph-dense {
+        display: none;
+    }
+
+    .skill-graph ::deep .graph-svg:not(.graph-zoomed) .graph-priority text {
+        stroke: var(--bs-body-bg);
+        stroke-width: 3px;
+        paint-order: stroke;
+    }
+
+    .skill-graph ::deep .graph-groups,
     .skill-graph ::deep .graph-evidence-grid {
         grid-template-columns: minmax(0, 1fr);
     }
 
     .skill-graph ::deep .graph-info {
-        max-height: 360px;
+        margin-block: 1.25rem;
+    }
+
+    .skill-graph ::deep .graph-toolbar input,
+    .skill-graph ::deep .graph-mode {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 767.98px), (any-pointer: coarse) {
+    .skill-graph ::deep .graph-touch-tools {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+        flex-wrap: wrap;
+    }
+
+    .skill-graph ::deep .graph-mouse-hint {
+        display: none;
+    }
+
+    .skill-graph ::deep :is(.graph-tag, .graph-return, summary, .btn) {
+        min-height: 44px;
+        align-content: center;
+    }
+
+    .skill-graph ::deep .graph-filters label {
+        min-height: 2rem;
+        font-size: .85rem;
+    }
+
+    .skill-graph ::deep .graph-filters input {
+        width: 1rem;
+        height: 1rem;
     }
 }
 
@@ -291,7 +383,7 @@
         width: 100%;
     }
 
-    .skill-graph ::deep .graph-controls, .skill-graph ::deep .graph-info-header, .skill-graph ::deep .graph-info-body {
+    .skill-graph ::deep .graph-controls {
         padding: .75rem;
     }
 }
@@ -300,8 +392,8 @@
     display: flex;
     flex-wrap: wrap;
     gap: .35rem .75rem;
-    margin: .4rem 0 .65rem;
-    font-size: .75rem;
+    margin: .65rem 0;
+    font-size: .9rem;
 }
 
 .skill-graph ::deep .graph-tag[data-node-type="company"] {

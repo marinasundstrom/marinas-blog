@@ -1663,7 +1663,7 @@
         {
             "title": "Software Developer",
             "contexts": {
-                "Internal systems": {}
+                "Prototyping": {}
             },
             "employmentType": "Temporary",
             "company": "Ericsson",
@@ -1673,7 +1673,7 @@
             "current": false,
             "startDate": "2012-06-01",
             "endDate": "2012-08-01",
-            "description": "Continued work from a university software-engineering project on an internal electric-vehicle charging concept. I developed mobile applications using JavaScript and Apache Cordova and contributed to the supporting web portal, giving me early experience working on a product concept across mobile and web.",
+            "description": "Continued developing the electric-vehicle charging proof of concept from my university project at Ericsson. I built mobile applications with JavaScript and Apache Cordova and contributed to the supporting web portal.",
             "skills": {
                 "Software development": {},
                 "Mobile development": {
@@ -1695,6 +1695,9 @@
         },
         {
             "title": "Software Developer",
+            "contexts": {
+                "Prototyping": {}
+            },
             "employmentType": "Internship",
             "company": "Ericsson",
             "companyLogo": "/assets/logos/ericsson.jpg",
@@ -1703,7 +1706,7 @@
             "current": false,
             "startDate": "2012-01-01",
             "endDate": "2012-06-01",
-            "description": "Worked with Ericsson as part of a university software-engineering project exploring an electric-vehicle charging concept. My part focused on a Windows Phone application and evaluating approaches for building the mobile client, including HTML, JavaScript, and Apache Cordova.",
+            "description": "Worked with Ericsson on a proof of concept for electric-vehicle charging as part of a university software engineering project. I focused on a Windows Phone application and evaluated approaches to building the mobile client using HTML, JavaScript and Apache Cordova.",
             "skills": {
                 "Software development": {},
                 "Mobile development": {

@@ -5,12 +5,17 @@
     <h1 itemprop="headline">@Title</h1>
     <p>@Summary</p>
     <nav aria-label="Explore my work">
+        @if (ShowWorkingProfile)
+        {
+            <a href="/about-me/working-with-me">Working with me <span aria-hidden="true">→</span></a>
+        }
         <a href="/cv">View CV <span aria-hidden="true">→</span></a>
         <a href="/portfolio">Portfolio <span aria-hidden="true">→</span></a>
     </nav>
 </header>
 
 @code {
+    [Parameter] public bool ShowWorkingProfile { get; set; } = true;
     [Parameter, EditorRequired] public string Title { get; set; } = null!;
     [Parameter] public string? Summary { get; set; }
 }

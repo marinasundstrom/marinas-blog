@@ -227,6 +227,15 @@
     font-weight: 600;
 }
 
+.working-profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 44px;
+    color: var(--site-accent);
+    font-weight: 600;
+}
+
 /* Section navigation */
 .resume-navigation {
     margin-top: 1.75rem;

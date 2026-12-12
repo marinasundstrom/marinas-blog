@@ -1,0 +1,37 @@
+{
+    "introduction": "I’m a software engineer who likes to follow a problem from the person using a product down to the services behind it. I’m particularly at home working on backend systems and the connections between them.",
+    "strengths": [
+        {
+            "name": "Systems thinking",
+            "reflection": "When I join a team, I want to know where information comes from, which system is responsible for it and what happens when it changes. At Telavox, I mapped the architecture of our main application and shared the diagrams in Confluence so colleagues could follow those connections too.",
+            "example": "Mapping the Telavox platform",
+            "node": "experience:Telavox:2023-03-27:Software Developer"
+        },
+        {
+            "name": "Business understanding",
+            "reflection": "At Nordengren AI, I worked directly with the business owner on a commerce platform. Decisions about how to handle orders, subscriptions and payments shaped both the data model and what customers could do on screen.",
+            "example": "Building a commerce platform at Nordengren AI",
+            "node": "experience:Nordengren AI:2020-05-01:Senior Software Developer"
+        },
+        {
+            "name": "Learning by building",
+            "reflection": "One way I learn is to build the thing I’m curious about. With Raven, I can try out an idea for a programming language, implement it in the compiler and see how it feels to write code with it.",
+            "example": "Exploring language design with Raven",
+            "node": "independent:raven"
+        },
+        {
+            "name": "Knowledge sharing",
+            "reflection": "I enjoy helping a colleague work through a problem in the code we’re building. At Solid Försäkring, I set up the initial structure of a Blazor application and helped other developers on the team get started with the framework.",
+            "example": "Introducing Blazor at Solid Försäkring",
+            "node": "experience:Solid Försäkring:2025-01-20:Software Developer"
+        }
+    ],
+    "approach": [
+        "I like to start with a concrete question. At Teleservice, how could someone configure an automation controller without doing the calculations in Excel? I built a Windows interface that generated the instructions the controller needed. I was the sole developer during my internship, and I worked with the product specialist to test it on real hardware.",
+        "I also change course when I see how a design reads in practice. On this site, a recruiter can check my CV against a set of requirements. I kept the match count because it answers a useful question, but I wanted the reader to see what I actually contributed. The results now bring a few specific examples to the top."
+    ],
+    "preferences": [
+        "I work best when we agree on the problem we’re solving, what I’m responsible for and which decisions I can make independently. From there, I like the freedom to work out an approach and the opportunity to talk it through with people who know the product.",
+        "I appreciate direct feedback while the work is still taking shape. If a team’s priorities change, it helps to revisit what we’re aiming for and who owns which decisions. I value staying close enough to a product to see what happened after a change went live and learn from it."
+    ]
+}

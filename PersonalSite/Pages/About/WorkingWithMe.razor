@@ -1,0 +1,80 @@
+@page "/about-me/working-with-me"
+@using System.Text.Json
+@inject HttpClient Http
+
+<PageMetadata Title="Working with me" Canonical="/about-me/working-with-me"
+              Description="How Marina Sundström approaches software development and collaboration, with examples from her work." />
+
+<article class="container working-profile">
+    <a class="back" href="/about-me"><span aria-hidden="true">←</span> About me</a>
+    @if (failed)
+    {
+        <p role="alert">Unable to load my profile. <button class="btn btn-link" @onclick="LoadAsync">Retry</button></p>
+    }
+    else if (profile is null)
+    {
+        <p role="status">Loading profile…</p>
+    }
+    else
+    {
+        <AboutHeader Title="Working with me" Summary="@profile.Introduction" ShowWorkingProfile="false" />
+        <section>
+            <h2>My strengths</h2>
+            <div>
+                @foreach (var strength in profile.Strengths)
+                {
+                    <div class="strength">
+                        <div class="heading">
+                            <h3>@strength.Name</h3>
+                            @if (!string.IsNullOrWhiteSpace(strength.SelfAssessment))
+                            {
+                                <span class="assessment" aria-label="My self-assessment">@strength.SelfAssessment</span>
+                            }
+                        </div>
+                        <p>@strength.Reflection</p>
+                        <a href="/cv/interactive?node=@(Uri.EscapeDataString(strength.Node))#article">@strength.Example <span aria-hidden="true">→</span></a>
+                    </div>
+                }
+            </div>
+        </section>
+        <section>
+            <h2>How I work</h2>
+            <div>
+                @foreach (var paragraph in profile.Approach)
+                {
+                    <p>@paragraph</p>
+                }
+            </div>
+        </section>
+        <section>
+            <h2>How I work best</h2>
+            <div>
+                @foreach (var paragraph in profile.Preferences)
+                {
+                    <p>@paragraph</p>
+                }
+            </div>
+        </section>
+    }
+</article>
+
+@code {
+    private WorkingProfile? profile;
+    private bool failed;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        failed = false;
+        try
+        {
+            profile = await Http.GetFromJsonAsync<WorkingProfile>("/pages/working-profile.json")
+                ?? throw new JsonException("Missing working profile.");
+        }
+        catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
+        {
+            failed = true;
+        }
+    }
+}

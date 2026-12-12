@@ -37,7 +37,7 @@
                         <button aria-pressed="@Pressed(tailor)" @onclick="() => ChangeMode(true)">Tailor CV</button>
                     </div>
                     <p class="instructions">@(tailor ? "Choose a focus, then select the roles and projects to include in a printable CV."
-                        : "See where I’ve used each skill, which requirements have supporting examples and which are missing from my CV.")</p>
+                        : "Tell me what matters for the role. Explore what I built, how I worked and where I used the skills you’re looking for.")</p>
                     <div role="search">
                         <label class="fw-semibold" for="interests">@(tailor ? "Skills, interests or work contexts" : "Skills, work contexts, industries, companies or projects")</label>
                         <div class="search-row">
@@ -170,7 +170,7 @@
                 <div class="report-heading">
                     <div>
                         <h2 tabindex="-1" @ref="reportTitle">
-                            <span class="d-print-none">@(tailor ? "CV preview" : "Requirement matches")</span>
+                            <span class="d-print-none">@(tailor ? "CV preview" : "Relevant experience")</span>
                             <span class="d-none d-print-inline">@SiteMetadata.Name</span>
                         </h2>
                     </div>
@@ -189,27 +189,23 @@
                     {
                         @if (requirements.Length == 0)
                         {
-                            <strong>@matches.Length matching @(matches.Length == 1 ? "entry" : "entries")</strong>
-                        }
-                        else if (filters.Length > 0 && matches.Length == 0)
-                        {
-                            <strong>No documented example combines these requirements with the selected work context.</strong>
+                            <span>@matches.Length @(matches.Length == 1 ? "example" : "examples") in the selected context.</span>
                         }
                         else
                         {
-                            <strong>@matchedCount of @requirements.Length @(requirements.Length == 1 ? "requirement" : "requirements") met@(filters.Length > 0 ? " in this context" : "")</strong>
+                            <span><strong>@matchedCount of @requirements.Length</strong> @(requirements.Length == 1 ? "requirement" : "requirements") documented@(filters.Length > 0 ? " in the selected context" : "").</span>
                         }
-                        @if (requirements.Length > 1 && matches.Length > 0)
+                        @if (matches.Length == 0)
+                        {
+                            <p>No examples match these filters. Try a broader search term, a different context or a lower minimum skill level.</p>
+                        }
+                        else if (requirements.Length > 1 && matchedCount == requirements.Length)
                         {
                             <span class="d-block">@(together switch {
-                                0 => "No single role or project covers all requirements.",
-                                1 => "One role or project covers all requirements.",
-                                _ => $"{together} roles or projects each cover all requirements."
+                                0 => "These requirements are covered across separate roles or projects.",
+                                1 => "One role or project covers them all.",
+                                _ => $"{together} roles or projects each cover them all."
                             })</span>
-                        }
-                        @if (requirements.Any(t => search!.Skill(t) != null))
-                        {
-                            <small class="d-block">Skill levels are my overall self-assessments. Each match also needs a documented role or project.</small>
                         }
                     }
                 </div>
@@ -219,10 +215,15 @@
                 }
                 @if (!tailor)
                 {
+                    var ranked = matches.OrderByDescending(m => m.ByTerm.Count)
+                        .ThenByDescending(m => m.Evidence.Any(e => !string.IsNullOrWhiteSpace(e.Note)))
+                        .ToArray();
+                    var featured = CvSearch.SelectExamples(ranked, 3);
+                    var remaining = ranked.Except(featured).ToArray();
                     @if (filters.Length > 0)
                     {
-                        <div class="examples">
-                            <strong>Context filters</strong>
+                        <div class="contexts">
+                            <span>Work context</span>
                             @foreach (var filter in filters)
                             {
                                 var context = search!.Context(filter)!;
@@ -230,82 +231,58 @@
                             }
                         </div>
                     }
-                    <ul class="outcomes">
-                        @foreach (var term in requirements)
-                        {
-                            var skill = search!.Skill(term);
-                            var minimum = minimums.GetValueOrDefault(term);
-                            var met = matches.Any(m => m.ByTerm.ContainsKey(term));
-                            var outcome = met ? "Met" : minimum > 0 && (skill?.Level is null or 0)
-                                ? "No rating" : skill?.Level < minimum ? "Below minimum" : filters.Length > 0 ? "No example in this context" : "No documented example";
-                            <li>
-                                <div>
-                                    <div class="skill-name">
-                                        <strong>@(skill?.Label ?? term)</strong>
-                                        <SkillCategory Name="@(skill?.Category)" />
-                                    </div>
-                                    @if (skill != null)
-                                    {
-                                        <small class="d-block">@(skill.ProficiencyLabel ?? "Unrated") · Minimum @(minimum == 0 ? "any level" : SkillLabels.ProficiencyLabel(minimum))</small>
-                                    }
-                                </div>
-                                <span class="outcome @(met ? "met" : null)">@(met ? "✓ " : "")@outcome</span>
-                            </li>
-                        }
-                    </ul>
-                    @if (matches.Length > 0)
+                    @foreach (var hit in featured)
                     {
-                        <h3>Supporting examples</h3>
-                        <small>Roles and projects are counted separately. Examples covering all requirements appear first.</small>
+                        @WorkExample(hit)
                     }
-                    else
+                    @if (remaining.Length > 0)
                     {
-                        <p>Try a broader term, remove a work context or adjust the minimum level.</p>
+                        <details class="more-work" @key="terms">
+                            <summary>More roles and projects (@remaining.Length)</summary>
+                            @foreach (var hit in remaining)
+                            {
+                                @WorkExample(hit)
+                            }
+                        </details>
                     }
-                    @if (filters.Length > 0)
+                    @if (requirements.Length > 0)
                     {
-                        @foreach (var hit in matches)
-                        {
-                            <section>
-                                @EntryLink(hit.Entry)
-                                <div class="evidence">@string.Join(" · ", hit.Evidence.Where(e => !e.IsContext).Select(e => e.Label).Distinct())</div>
-                                @foreach (var item in hit.Evidence.Where(e => !string.IsNullOrWhiteSpace(e.Note)))
+                        <section class="coverage">
+                            <h3>Evidence by requirement</h3>
+                            @if (requirements.Any(t => search!.Skill(t) != null))
+                            {
+                                <small>Skill levels are my overall self-assessments. Examples reflect the filters you selected.</small>
+                            }
+                            <ul class="outcomes">
+                                @foreach (var term in requirements)
                                 {
-                                    <p><strong>@item.Label</strong> — @item.Note</p>
+                                    var skill = search!.Skill(term);
+                                    var minimum = minimums.GetValueOrDefault(term);
+                                    var count = matches.Count(m => m.ByTerm.ContainsKey(term));
+                                    var outcome = count > 0 ? (count == 1 ? "1 example" : $"{count} examples")
+                                        : minimum > 0 && (skill?.Level is null or 0) ? "No self-assessment"
+                                        : skill?.Level < minimum ? "Below selected level"
+                                        : filters.Length > 0 ? "No example in this context" : "No documented example";
+                                    <li>
+                                        <div>
+                                            @if (skill != null)
+                                            {
+                                                <div class="skill-name">
+                                                    <a href="/cv/interactive?node=@(Uri.EscapeDataString(skill.Id))#article">@skill.Label</a>
+                                                    <SkillCategory Name="@skill.Category" />
+                                                </div>
+                                                <small>@(skill.ProficiencyLabel ?? "Unrated")@(minimum > 0 ? $" · Minimum {SkillLabels.ProficiencyLabel(minimum)}" : "")</small>
+                                            }
+                                            else
+                                            {
+                                                <strong>@term</strong>
+                                            }
+                                        </div>
+                                        <span class="outcome">@outcome</span>
+                                    </li>
                                 }
-                            </section>
-                        }
-                    }
-                    else
-                    {
-                        @foreach (var term in requirements)
-                        {
-                            var hits = matches.Where(m => m.ByTerm.ContainsKey(term))
-                                .OrderByDescending(m => m.ByTerm.Count == terms.Length)
-                                .ThenByDescending(m => m.ByTerm[term].Any(e => !string.IsNullOrWhiteSpace(e.Note)))
-                                .ToArray();
-                            if (hits.Length == 0) continue;
-                            var roles = hits.Count(hit => hit.Entry.Node.Type == "experience");
-                            var projects = hits.Length - roles;
-                            <section class="criterion">
-                                <h4>@(search!.Skill(term)?.Label ?? term)</h4>
-                                <div class="counts">@roles @(roles == 1 ? "role" : "roles") · @projects @(projects == 1 ? "project" : "projects")</div>
-                                @foreach (var hit in hits.Take(3))
-                                {
-                                    @CriterionExample(hit, term)
-                                }
-                                @if (hits.Length > 3)
-                                {
-                                    <details>
-                                        <summary class="d-print-none">More examples (@(hits.Length - 3))</summary>
-                                        @foreach (var hit in hits.Skip(3))
-                                        {
-                                            @CriterionExample(hit, term)
-                                        }
-                                    </details>
-                                }
-                            </section>
-                        }
+                            </ul>
+                        </section>
                     }
                 }
                 else if (matches.Length == 0)
@@ -386,21 +363,36 @@
     private ElementReference reportTitle;
     private bool focusReport;
 
-    private static RenderFragment CriterionExample(CvMatch hit, string term) => @<div class="example">
+    private static RenderFragment WorkExample(CvMatch hit) => @<section class="work-example">
         @EntryLink(hit.Entry)
         @{
-            var evidence = hit.ByTerm[term];
-            var labels = evidence.Select(e => e.Label).Distinct().ToArray();
+            var evidence = hit.Evidence.ToArray();
+            var notes = evidence.Where(e => !string.IsNullOrWhiteSpace(e.Note)).OrderByDescending(e => e.IsSkill).ToArray();
+            var labels = evidence.Where(e => !e.IsContext).Select(e => e.Label).Distinct().ToArray();
         }
-        @if (labels.Length > 1 || !term.Equals(labels[0], StringComparison.OrdinalIgnoreCase))
+        @if (labels.Length > 0)
         {
             <div class="evidence">@string.Join(" · ", labels)</div>
         }
-        @if (evidence.FirstOrDefault(e => !string.IsNullOrWhiteSpace(e.Note)) is { } example)
+        @if (notes.Length == 0)
         {
-            <p>@example.Note</p>
+            <p>@hit.Entry.Node.Description</p>
         }
-    </div>;
+        else
+        {
+            <p>@if (evidence.Length > 1) {<strong>@notes[0].Label · </strong>}@notes[0].Note</p>
+            @if (notes.Length > 1)
+            {
+                <details>
+                    <summary>More notes (@(notes.Length - 1))</summary>
+                    @foreach (var note in notes.Skip(1))
+                    {
+                        <p><strong>@note.Label · </strong>@note.Note</p>
+                    }
+                </details>
+            }
+        }
+    </section>;
 
     private static RenderFragment EntryLink(CvEntry entry) => @<div class="result">
         <a class="d-print-none" href="@entry.Link" target="_blank" rel="noopener">@entry.Title</a>

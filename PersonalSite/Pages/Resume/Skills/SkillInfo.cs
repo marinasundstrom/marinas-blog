@@ -1,4 +1,4 @@
-namespace PersonalSite.Pages.Resume;
+namespace PersonalSite.Pages.Resume.Skills;
 
 using System.Text.Json.Serialization;
 

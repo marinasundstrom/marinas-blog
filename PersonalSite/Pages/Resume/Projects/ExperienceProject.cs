@@ -1,0 +1,73 @@
+using System.Text.Json.Serialization;
+using PersonalSite.Pages.Resume.Skills;
+
+namespace PersonalSite.Pages.Resume.Projects;
+
+public class ExperienceProject
+{
+    [JsonPropertyName("title")]
+    public string Title { get; set; } = null!;
+
+    [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public ExperienceProjectType Type { get; set; }
+        = ExperienceProjectType.Unspecified;
+
+    [JsonPropertyName("openSource")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool OpenSource { get; set; }
+
+    [JsonPropertyName("description")]
+    public string? Description { get; set; }
+
+    [JsonPropertyName("businessArea")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? BusinessArea { get; set; }
+
+    [JsonPropertyName("skills")]
+    public Dictionary<string, ExperienceSkill> Skills { get; set; } = new();
+
+    [JsonPropertyName("achievements")]
+    public Achievement[] Achievements { get; set; } = [];
+
+    [JsonPropertyName("portfolioId")]
+    public string? PortfolioId { get; set; }
+
+    [JsonPropertyName("id")]
+    public string? Id { get; set; }
+
+    [JsonPropertyName("subtitle")]
+    public string? Subtitle { get; set; }
+
+    [JsonPropertyName("startDate")]
+    public string? StartDate { get; set; }
+
+    [JsonPropertyName("endDate")]
+    public string? EndDate { get; set; }
+
+    [JsonPropertyName("current")]
+    public bool Current { get; set; }
+
+    [JsonPropertyName("highlight")]
+    public bool Highlight { get; set; }
+
+    [JsonPropertyName("link")]
+    public string? Link { get; set; }
+
+    [JsonPropertyName("repository")]
+    public string? Repository { get; set; }
+
+    [JsonPropertyName("logo")]
+    public string? Logo { get; set; }
+}
+
+[JsonConverter(typeof(JsonStringEnumConverter))]
+public enum ExperienceProjectType
+{
+    Unspecified = 0,
+    Professional,
+    Independent,
+    Educational,
+    Freelance,
+    HiringAssessment
+}

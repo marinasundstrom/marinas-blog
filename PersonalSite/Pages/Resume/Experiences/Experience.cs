@@ -1,0 +1,64 @@
+using System.Text.Json.Serialization;
+using PersonalSite.Pages.Resume.Projects;
+using PersonalSite.Pages.Resume.Skills;
+
+namespace PersonalSite.Pages.Resume.Experiences;
+
+public class Experience
+{
+    [JsonPropertyName("title")]
+    public string Title { get; set; } = null!;
+
+    [JsonPropertyName("consultant")]
+    public bool Consultant { get; set; }
+
+    [JsonPropertyName("employmentType")]
+    public string EmploymentType { get; set; } = null!;
+
+    [JsonPropertyName("for")]
+    public string? For { get; set; }
+
+    [JsonPropertyName("highlight")]
+    public bool Highlight { get; set; }
+
+    [JsonPropertyName("company")]
+    public string Company { get; set; } = null!;
+
+    [JsonPropertyName("companyLogo")]
+    public string? CompanyLogo { get; set; }
+
+    /// <summary>
+    /// Industries in which the individual gained experience
+    /// through the work performed in this role or assignment.
+    /// Does not necessarily represent the employer's industry.
+    /// </summary>
+    [JsonPropertyName("industries")]
+    public string[] Industries { get; set; } = [];
+
+    [JsonPropertyName("link")]
+    public string? Link { get; set; }
+
+    [JsonPropertyName("location")]
+    public string Location { get; set; } = null!;
+
+    [JsonPropertyName("current")]
+    public bool Current { get; set; }
+
+    [JsonPropertyName("startDate")]
+    public DateTime StartDate { get; set; }
+
+    [JsonPropertyName("endDate")]
+    public DateTime? EndDate { get; set; }
+
+    [JsonPropertyName("description")]
+    public string Description { get; set; } = null!;
+
+    [JsonPropertyName("skills")]
+    public Dictionary<string, ExperienceSkill> Skills { get; set; } = new();
+
+    [JsonPropertyName("projects")]
+    public ExperienceProject[] Projects { get; set; } = [];
+
+    [JsonPropertyName("achievements")]
+    public Achievement[] Achievements { get; set; } = [];
+}

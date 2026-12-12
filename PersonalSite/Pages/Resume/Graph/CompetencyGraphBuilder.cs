@@ -1,3 +1,6 @@
+using PersonalSite.Pages.Resume.Projects;
+using PersonalSite.Pages.Resume.Skills;
+
 namespace PersonalSite.Pages.Resume.Graph;
 
 public static class CompetencyGraphBuilder

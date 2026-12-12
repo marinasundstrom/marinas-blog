@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using PersonalSite.Pages.Resume.Skills;
 
 namespace PersonalSite.Pages.Resume.Graph;
 

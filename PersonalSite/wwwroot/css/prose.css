@@ -3,11 +3,14 @@
   --prose-gap: var(--space-4);
   --prose-heading-gap: 2.5rem;
   --prose-heading-after: var(--space-3);
-  max-width: 46rem;
   min-width: 0;
   font-size: 1.0625rem;
   line-height: var(--leading-relaxed);
   overflow-wrap: anywhere;
+}
+
+.prose p {
+  text-wrap: pretty;
 }
 
 .prose > * + *,

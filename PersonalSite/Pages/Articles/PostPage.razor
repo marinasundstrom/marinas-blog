@@ -29,7 +29,7 @@ else if (loadingError)
 }
 else if (post is not null)
 {
-    <div class="main order-1 pb-5 container" itemscope itemtype="@(isArticle
+    <div class="main order-1 pb-5 container @(isArticle ? "article-page" : null)" itemscope itemtype="@(isArticle
              ? "https://schema.org/BlogPosting"
              : "https://schema.org/WebPage")" itemid="@CanonicalUrl">
 

@@ -1,8 +1,14 @@
 .main {
+    --reading-width: 46rem;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, var(--reading-width));
+    justify-content: center;
     gap: 1.5rem;
     align-items: start;
+}
+
+.article-page {
+    --reading-width: 40rem;
 }
 
 .intro, .page-content {
@@ -16,13 +22,16 @@
 
 @media (min-width: 992px) {
     .main {
-        grid-template-columns: minmax(0, 46rem);
-        justify-content: center;
         gap: 2rem clamp(2.5rem, 5vw, 5rem);
     }
 
+    .article-page .prose {
+        --prose-gap: 1.25rem;
+        font-size: 1.125rem;
+    }
+
     .main:has(.toc nav a) {
-        grid-template-columns: minmax(0, 46rem) clamp(14rem, 20vw, 17rem);
+        grid-template-columns: minmax(0, var(--reading-width)) clamp(14rem, 20vw, 17rem);
         grid-template-rows: auto 1fr;
     }
 

@@ -1,9 +1,21 @@
-@foreach (var project in Items.InResumeOrder())
+@foreach (var group in Items.InResumeOrder().GroupBy(project => GroupByType ? project.Type : ExperienceProjectType.Unspecified))
 {
-    <ResumeProjectView @key="project" Model="@project" />
+    @if (GroupByType)
+    {
+        var heading = group.Key.Label() is { } label ? $"{label}s" : "Other projects";
+        <h3 class="h5 mt-4">@heading <span class="text-body-secondary">(@group.Count())</span></h3>
+    }
+
+    @foreach (var project in group)
+    {
+        <ResumeProjectView @key="project" Model="@project" ShowType="@(!GroupByType)" />
+    }
 }
 
 @code {
     [Parameter, EditorRequired]
     public ExperienceProject[] Items { get; set; } = [];
+
+    [Parameter]
+    public bool GroupByType { get; set; }
 }

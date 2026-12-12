@@ -168,7 +168,11 @@
                             <div class="card-body m-md-4">
                                 <h2 id="projects">Standalone projects</h2>
                                 <p class="resume-hint">Explore standalone development projects, contributions and applied skills.</p>
-                                <ExperienceProjectList Items="@resume.Projects" />
+                                <div class="mb-3 d-print-none">
+                                    <ResumeViewSwitch Label="Standalone project view" DefaultLabel="All projects"
+                                                      AlternateLabel="Group by type" @bind-Alternate="groupProjectsByType" />
+                                </div>
+                                <ExperienceProjectList Items="@resume.Projects" GroupByType="groupProjectsByType" />
                             </div>
                         </div>
                     </section>
@@ -181,6 +185,7 @@
 </ResumeContainer>
 
 @code {
+    private bool groupProjectsByType;
     private const string SiteUrl = SiteMetadata.SiteUrl;
 
     private const string CanonicalUrl = $"{SiteUrl}/cv";

@@ -25,12 +25,8 @@
             </div>
 
             <div class="skills-toolbar">
-                <div class="skills-view-switch" role="group" aria-label="Browse skills by">
-                    <button type="button" class="btn btn-sm @(showStacks ? "btn-outline-secondary" : "btn-secondary")"
-                            aria-pressed="@(!showStacks ? "true" : "false")" @onclick="() => showStacks = false">Competence areas</button>
-                    <button type="button" class="btn btn-sm @(showStacks ? "btn-secondary" : "btn-outline-secondary")"
-                            aria-pressed="@(showStacks ? "true" : "false")" @onclick="() => showStacks = true">Technology stacks</button>
-                </div>
+                <ResumeViewSwitch Label="Browse skills by" DefaultLabel="Competence areas"
+                                  AlternateLabel="Technology stacks" @bind-Alternate="showStacks" />
                 <div class="skills-sort">
                     <label for="skill-sort">Sort by</label>
                     <select id="skill-sort" class="form-select form-select-sm" @bind="sortMode">

@@ -1,6 +1,6 @@
 @using PersonalSite.Markdown
 
-@{ var projectTypeLabel = Model.Type.Label(); }
+@{ var projectTypeLabel = ShowType ? Model.Type.Label() : null; }
 
 <details class="resume-item resume-project-item">
     <summary class="resume-row">
@@ -76,6 +76,8 @@
 </details>
 
 @code {
+    [Parameter] public bool ShowType { get; set; } = true;
+
     [Parameter, EditorRequired]
     public ExperienceProject Model { get; set; } = null!;
 }

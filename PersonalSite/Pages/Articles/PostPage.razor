@@ -51,7 +51,7 @@ else if (post is not null)
 
             @if (post.Image is not null)
             {
-                <img src="@post.Image" alt="@post.ImageAlt" itemprop="image" class="cover my-2 mt-3" />
+                <img src="@post.Image" alt="@post.ImageAlt" itemprop="image" class="cover" />
 
                 @if (post.ImageAlt is not null)
                 {
@@ -67,7 +67,7 @@ else if (post is not null)
             }
         </div>
 
-        <div class="toc mt-4 mb-4 my-md-0 ps-xl-3 mb-lg-5 text-muted">
+        <div class="toc">
             <TableOfContents @key="CanonicalUrl" />
         </div>
 

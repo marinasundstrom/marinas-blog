@@ -8,6 +8,18 @@ export function init() {
 
     if (items.length === 0) return;
 
+    const toggle = toc.parentElement.querySelector('button[aria-controls="TableOfContents"]');
+    function toggleContents() {
+        toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+    }
+
+    function closeContents(event) {
+        if (event.target.closest("a")) toggle.setAttribute("aria-expanded", "false");
+    }
+
+    toggle.addEventListener("click", toggleContents);
+    toc.addEventListener("click", closeContents);
+
     let activeItem = null;
     let frame = null;
 
@@ -39,6 +51,15 @@ export function init() {
 
         activeItem.link.classList.add("active");
         activeItem.link.setAttribute("aria-current", "location");
+
+        // Follow the current section within the sticky list without scrolling the article.
+        const panel = toc.parentElement;
+        if (panel.scrollHeight > panel.clientHeight) {
+            const link = current.link.getBoundingClientRect();
+            const bounds = panel.getBoundingClientRect();
+            if (link.top < bounds.top) panel.scrollTop += link.top - bounds.top;
+            if (link.bottom > bounds.bottom) panel.scrollTop += link.bottom - bounds.bottom;
+        }
     }
 
     function scheduleUpdate() {
@@ -58,6 +79,8 @@ export function init() {
     window.addEventListener("hashchange", scheduleUpdate);
 
     function dispose() {
+        toggle.removeEventListener("click", toggleContents);
+        toc.removeEventListener("click", closeContents);
         window.removeEventListener("scroll", scheduleUpdate);
         window.removeEventListener("resize", scheduleUpdate);
         window.removeEventListener("hashchange", scheduleUpdate);

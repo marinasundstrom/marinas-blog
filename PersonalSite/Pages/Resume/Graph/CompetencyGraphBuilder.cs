@@ -1,4 +1,4 @@
-namespace PersonalSite.Pages.Resume;
+namespace PersonalSite.Pages.Resume.Graph;
 
 public static class CompetencyGraphBuilder
 {

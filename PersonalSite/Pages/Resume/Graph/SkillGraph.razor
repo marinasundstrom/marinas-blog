@@ -42,7 +42,7 @@
         dirty = false;
 
         module ??= await JSRuntime.InvokeAsync<IJSObjectReference>(
-            "import", "./js/skillGraph.js");
+            "import", "./Pages/Resume/Graph/SkillGraph.razor.js");
 
         if (graph is not null)
         {

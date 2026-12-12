@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace PersonalSite.Pages.Resume;
+namespace PersonalSite.Pages.Resume.Graph;
 
 public record CompetencyGraph(
     IReadOnlyList<GraphNode> Nodes,

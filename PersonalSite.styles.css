@@ -1402,7 +1402,7 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     background: var(--bs-body-bg);
     color: var(--bs-body-color);
     scroll-margin-top: 5rem;
-    touch-action: pan-y pinch-zoom;
+    touch-action: none;
     cursor: grab;
 }
 
@@ -1434,13 +1434,9 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     stroke-width: 3px;
 }
 
-.skill-graph[b-jidc5tlazw]  .graph-touch-tools,
+.skill-graph[b-jidc5tlazw]  .graph-touch-hint,
 .skill-graph[b-jidc5tlazw]  .graph-hint:empty {
     display: none;
-}
-
-.skill-graph[b-jidc5tlazw]  .graph-svg.graph-moving {
-    touch-action: none;
 }
 
 .skill-graph[b-jidc5tlazw]  .graph-matches small {
@@ -1752,12 +1748,13 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
 }
 
 @media (max-width: 767.98px), (any-pointer: coarse) {
-    .skill-graph[b-jidc5tlazw]  .graph-touch-tools {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: .5rem;
-        flex-wrap: wrap;
+    .skill-graph[b-jidc5tlazw]  .graph-svg {
+        /* Leave room to scroll the page outside the graph in landscape. */
+        max-height: 65svh;
+    }
+
+    .skill-graph[b-jidc5tlazw]  .graph-touch-hint {
+        display: block;
     }
 
     .skill-graph[b-jidc5tlazw]  .graph-mouse-hint {

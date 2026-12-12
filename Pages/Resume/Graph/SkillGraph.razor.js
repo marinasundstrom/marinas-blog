@@ -371,18 +371,8 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         });
     controls.append("small").attr("class", "graph-hint graph-mouse-hint")
         .text("Click to select · Double-click a node to read its article · Drag to move or pan · Scroll to zoom");
-    const touchTools = controls.append("div").attr("class", "graph-touch-tools");
-    const touchHint = touchTools.append("small").text("Tap a node to see connections");
-    const move = touchTools.append("button").attr("type", "button")
-        .attr("class", "btn btn-sm btn-outline-secondary").attr("aria-pressed", "false")
-        .text("Pan and zoom").on("click", () => setMoving(!moving));
-    let moving = false;
-    function setMoving(enabled) {
-        moving = enabled;
-        touchHint.text(moving ? "Drag to pan · Pinch for labels" : "Tap a node to see connections");
-        move.text(moving ? "Done" : "Pan and zoom").attr("aria-pressed", String(moving));
-        svg.classed("graph-moving", moving);
-    }
+    controls.append("small").attr("class", "graph-hint graph-touch-hint")
+        .text("Tap a node to see connections · Drag to pan · Pinch to zoom");
     const selection = frame.append("div").attr("class", "graph-selection");
     const selectionText = selection.append("div").attr("role", "status").attr("aria-atomic", "true");
     const selectionTitle = selectionText.append("strong");
@@ -416,10 +406,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             svg.classed("graph-zoomed", event.transform.k >= 2);
         });
 
-    // Let a swipe scroll the page until the reader opts into touch gestures.
-    const defaultFilter = zoom.filter();
-    zoom.filter(event => (event.type !== "touchstart" || moving) && defaultFilter(event));
-    svg.call(zoom).style("touch-action", null);
+    svg.call(zoom);
 
     toolbar.append("button").attr("type", "button")
         .attr("class", "btn btn-sm btn-outline-secondary")
@@ -476,7 +463,6 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     }
 
     function selectMatch(id) {
-        setMoving(false);
         search.property("value", "");
         selectNode(id);
         pendingCenter = simulation.alpha() > simulation.alphaMin();
@@ -485,7 +471,6 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     }
 
     function openArticle(id) {
-        setMoving(false);
         const changed = selectedId !== id;
         selectedId = id;
         readingArticle = true;
@@ -1279,7 +1264,6 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     });
 
     function applyControls(params) {
-        setMoving(false);
         search.property("value", readState(params));
         mode.property("value", displayMode);
         keyInput.property("checked", keySkillsOnly);

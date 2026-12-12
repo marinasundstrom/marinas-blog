@@ -1,16 +1,16 @@
 {
-    "introduction": "I’m a software engineer with a particular interest in backend systems and how they fit together. I like working with people who know the product and can explain how they use it.",
+    "introduction": "I like to understand what people use the software for. When I’m working on a product, that shapes the questions I ask about the design, from what someone sees on screen to how the services behind it fit together.",
     "strengths": [
         {
             "name": "Understanding a system",
             "reflection": "When I’m new to a codebase, I often draw a map as I go. It helps me see where data comes from and gives me something to discuss with colleagues.",
-            "example": "Mapping the Telavox application",
+            "example": "Mapping a monolith",
             "node": "experience:Telavox:2023-03-27:Software Developer"
         },
         {
             "name": "Understanding the work behind the software",
             "reflection": "I find it helpful to follow a familiar task, like creating an invoice, from the information someone enters to the document a customer receives.",
-            "example": "Generating invoices at Nordengren AI",
+            "example": "Generating PDF invoices",
             "node": "experience:Nordengren AI:2020-05-01:Senior Software Developer"
         },
         {
@@ -22,13 +22,13 @@
         {
             "name": "Sharing what we know",
             "reflection": "I like working through decisions with the people who will use the code. Sometimes the most useful thing to find out is which tools the rest of the team already knows.",
-            "example": "Choosing a styling approach with my Itm8 colleagues",
+            "example": "Choosing a CSS framework together",
             "node": "experience:Solid Försäkring:2025-01-20:Software Developer"
         }
     ],
     "approach": [
-        "During my internship at Teleservice, I wrote software for an automation controller. The product specialist and I tested it together. I could see what my code sent and we could check how the equipment responded.",
-        "On this site, I wanted someone comparing my CV with a job description to be able to check the match for themselves. I kept the count and brought examples of the work closer to the top of the results."
+        "With BLIS Messenger, the product specialist and I could test the software against the equipment together. I could follow what the code was doing, and the specialist knew how the equipment should respond.",
+        "On this site, I wanted someone reading my CV to be able to judge the work for themselves. When you check a set of requirements, you can follow the results back to examples of where I used a skill."
     ],
     "preferences": [
         "I like us to agree on the problem, what I’m responsible for and which decisions I can make myself. I appreciate direct feedback while there’s still time to change the approach.",

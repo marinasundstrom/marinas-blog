@@ -5,7 +5,7 @@
             {
                 "heading": "Testing BLIS Messenger with real equipment",
                 "paragraphs": [
-                    "One part of BLIS Messenger I particularly enjoyed was being able to follow a message all the way from the Windows application to a pager. I wrote the software, and the product specialist and I tested it together. We could compare what I sent to the BLIS BOSS controller with what appeared on the pager.",
+                    "With BLIS Messenger I could follow a message all the way from the Windows application to a pager. I wrote the software, and the product specialist and I tested it together. We could compare what I sent to the BLIS BOSS controller with what appeared on the pager.",
                     "During my internship I was responsible for the code in both BLIS Messenger and BLIS Programmer. I stayed involved with both products throughout my time as a system developer, by then sharing the development work with colleagues."
                 ]
             }
@@ -67,7 +67,7 @@
             {
                 "heading": "Mapping the Telavox application",
                 "paragraphs": [
-                    "I drew diagrams of the main application as I traced how the parts of the monolith connected. I published the diagrams in Confluence, where the team could consult them alongside the other system documentation."
+                    "I drew diagrams of the main application as I traced how the parts of the monolith connected. I published the diagrams in Confluence, as a shared reference for the team."
                 ]
             }
         ],

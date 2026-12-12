@@ -445,7 +445,7 @@
             "startDate": "2014-01-14",
             "endDate": "2016-03-01",
             "ongoing": false,
-            "description": "A Windows application for the BLIS emergency-alarm and automation platform used by rescue services and industrial facilities. I developed functionality for messaging radio devices and triggering hardware automation, working closely with the product specialist and testing against real equipment. [Read my story](/articles/building-software-for-emergency-response)",
+            "description": "A Windows application for BLIS, an emergency alarm and automation platform developed by Teleservice and used by rescue services and industrial facilities. I developed functionality for messaging radio devices and triggering hardware automation, working closely with the product specialist and testing with the BLIS BOSS controller and pagers. [Read my story](/articles/building-software-for-emergency-response)",
             "image": "/assets/blis.png",
             "links": [
                 {

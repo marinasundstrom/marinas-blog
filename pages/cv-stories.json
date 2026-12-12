@@ -1,24 +1,25 @@
 {
     "experience:Teleservice Skåne AB:2014-01-01:Software Developer": {
-        "title": "Testing BLIS Messenger with real equipment",
+        "title": "Testing BLIS Messenger from desktop to pager",
         "sections": [
             {
-                "heading": "Testing BLIS Messenger with real equipment",
+                "heading": "Testing BLIS Messenger from desktop to pager",
                 "paragraphs": [
-                    "With BLIS Messenger I could follow a message all the way from the Windows application to a pager. I wrote the software, and the product specialist and I tested it together. We could compare what I sent to the BLIS BOSS controller with what appeared on the pager.",
-                    "During my internship I was responsible for the code in both BLIS Messenger and BLIS Programmer. I stayed involved with both products throughout my time as a system developer, by then sharing the development work with colleagues."
+                    "When the product specialist and I tested BLIS Messenger, we could follow a message from the Windows application through the BLIS BOSS controller to a device in our hands. We used both TETRA radio terminals on the Rakel network and POCSAG pagers. We could compare the text I sent from the desktop with what appeared on the receiving device.",
+                    "The two applications I wrote came together in those tests. We used BLIS Programmer to configure how the controller should respond. Then we could trigger a function from Messenger and check whether a relay switched or a voice announcement played."
                 ]
             }
         ],
         "next": "skill:Hardware Integration"
     },
     "skill:Hardware Integration": {
-        "title": "Configuring equipment from a screen",
+        "title": "Configuring devices through software",
         "sections": [
             {
-                "heading": "From Excel to BLIS BOSS",
+                "heading": "From an Excel worksheet to BLIS Programmer",
                 "paragraphs": [
-                    "At Teleservice, the calculations for configuring a BLIS BOSS controller used to be done in Excel. I wrote BLIS Programmer so the person entering the settings could generate the instructions for the controller in the same Windows application."
+                    "Teleservice developed the BLIS automation platform and its hardware. When technicians installed or updated an automation system, they needed to configure the BLIS BOSS controller. Originally, they used an Excel worksheet. They entered settings in cells, and formulas turned those settings into instructions for the device. I wrote BLIS Programmer to give technicians a Windows interface for the same task. We had no plans to sell it to customers.",
+                    "Sending the instructions to the controller was a separate step. We usually used a serial connection, although there were other ways to transfer them."
                 ]
             },
             {

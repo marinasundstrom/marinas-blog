@@ -175,6 +175,20 @@
                 "web-frontend"
             ]
         },
+        "CSS": {
+            "Comment": "Used to style web interfaces, including the file upload tool for CellaVision.",
+            "Contexts": [
+                "Professional"
+            ],
+            "RelatedSkills": {
+                "Web development": {
+                    "Type": "UsedFor"
+                }
+            },
+            "stacks": [
+                "web-frontend"
+            ]
+        },
         "Go": {
             "Level": 1,
             "Comment": "Limited practical experience through the development of Go launcher bindings for CloudShell, rather than general-purpose application development in the language.",
@@ -474,6 +488,23 @@
                 "web-frontend"
             ]
         },
+        "jQuery": {
+            "Comment": "Used jQuery to add interactivity to the ticketing and incident system at Teleservice.",
+            "Contexts": [
+                "Professional"
+            ],
+            "RelatedSkills": {
+                "JavaScript": {
+                    "Type": "DependsOn"
+                },
+                "Frontend development": {
+                    "Type": "UsedFor"
+                }
+            },
+            "stacks": [
+                "web-frontend"
+            ]
+        },
         "Node.js": {
             "Level": 2,
             "Link": {
@@ -670,7 +701,7 @@
         },
         "Knockout.js": {
             "Level": 2,
-            "Comment": "Used in an airline booking modernization prototype.",
+            "Comment": "I introduced Knockout.js in the BLIS alarm monitoring system and also used it in a prototype for modernizing an airline booking system.",
             "Contexts": [
                 "Professional"
             ],
@@ -931,7 +962,7 @@
         },
         "Hardware Integration": {
             "Level": 3,
-            "Comment": "Built software interacting with automation equipment, radio communication systems and IoT devices.",
+            "Comment": "Built software interacting with automation controllers, radio communication systems and IoT devices.",
             "Contexts": [
                 "Professional",
                 "Independent"

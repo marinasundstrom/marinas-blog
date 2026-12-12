@@ -1,6 +1,6 @@
 @page "/cv/competency-graph"
 @using System.Text.Json
-@inject HttpClient Http
+@inject ResumeService Resumes
 
 <PageMetadata Title="Competency Graph" Description="@Description" Canonical="@CanonicalUrl" />
 
@@ -24,13 +24,13 @@
             <p role="alert" class="text-danger mb-0">@error</p>
             <button class="btn btn-sm btn-outline-secondary mt-2" @onclick="LoadAsync">Retry</button>
         }
-        else if (resume is null || skillAreas is null)
+        else if (data is null)
         {
             <p role="status" class="text-muted mb-0">Loading competency graph...</p>
         }
         else
         {
-            <SkillGraph Resume="@resume" SkillAreas="@skillAreas" />
+            <SkillGraph Resume="@data.Document" SkillAreas="@data.SkillAreas" />
         }
     </article>
 </div>
@@ -39,8 +39,7 @@
     private const string CanonicalUrl = $"{SiteMetadata.SiteUrl}/cv/competency-graph";
     private const string Description = "Explore Marina Sundström's technical competencies, professional experience and projects through an interactive knowledge graph.";
 
-    private ResumeDocument? resume;
-    private IDictionary<string, Dictionary<string, SkillInfo>>? skillAreas;
+    private ResumeData? data;
     private string? error;
 
     protected override Task OnInitializedAsync() => LoadAsync();
@@ -50,13 +49,7 @@
         error = null;
         try
         {
-            var resumeTask = Http.GetStringAsync("/pages/resume.json");
-            var skillsTask = Http.GetStringAsync("/pages/skills.json");
-            await Task.WhenAll(resumeTask, skillsTask);
-
-            resume = ResumeDocument.FromJson(await resumeTask);
-            skillAreas = JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, SkillInfo>>>(await skillsTask)
-                ?? throw new JsonException("Missing skill catalogue.");
+            data = await Resumes.LoadAsync();
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
         {

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using PersonalSite;
 using PersonalSite.Pages.Articles;
+using PersonalSite.Pages.Resume;
 using PersonalSite.Markdown;
 using PersonalSite.Disqus;
 using Blazor.Analytics;
@@ -27,6 +28,7 @@ static void ConfigureServices(IServiceCollection services, string baseAddress)
     services.AddBlazoredLocalStorage();
 
     services.AddScoped<ArticleService>();
+    services.AddScoped<ResumeService>();
     services.AddMarkdownServices();
     services.AddScoped<Highlight>();
     services.AddScoped<Mermaid>();

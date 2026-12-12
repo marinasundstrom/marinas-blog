@@ -86,7 +86,7 @@
     background: var(--bs-body-bg);
     color: var(--bs-body-color);
     scroll-margin-top: 5rem;
-    touch-action: pan-y pinch-zoom;
+    touch-action: none;
     cursor: grab;
 }
 
@@ -118,13 +118,9 @@
     stroke-width: 3px;
 }
 
-.skill-graph ::deep .graph-touch-tools,
+.skill-graph ::deep .graph-touch-hint,
 .skill-graph ::deep .graph-hint:empty {
     display: none;
-}
-
-.skill-graph ::deep .graph-svg.graph-moving {
-    touch-action: none;
 }
 
 .skill-graph ::deep .graph-matches small {
@@ -436,12 +432,13 @@
 }
 
 @media (max-width: 767.98px), (any-pointer: coarse) {
-    .skill-graph ::deep .graph-touch-tools {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: .5rem;
-        flex-wrap: wrap;
+    .skill-graph ::deep .graph-svg {
+        /* Leave room to scroll the page outside the graph in landscape. */
+        max-height: 65svh;
+    }
+
+    .skill-graph ::deep .graph-touch-hint {
+        display: block;
     }
 
     .skill-graph ::deep .graph-mouse-hint {

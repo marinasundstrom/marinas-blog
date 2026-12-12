@@ -132,16 +132,8 @@
 
                             <p class="resume-hint">Select a role to view projects, contributions and skills.</p>
                             <div class="resume-history">
-                                <ExperienceList Groups="@(ShowMore ? groups : groups.Take(5))" />
-
-                                @if (groups.Length > 5)
-                                {
-                                    <div class="d-flex justify-content-center">
-                                        <button class="btn btn-sm btn-outline-secondary mt-3" @onclick="ToggleShowMore">
-                                            @(ShowMore ? "Show less" : $"Show {groups.Length - 5} more")
-                                        </button>
-                                    </div>
-                                }
+                                <ExperienceList Groups="@(showAllRoles ? groups : groups.Take(PreviewCount))" />
+                                <ResumeListToggle Remaining="@(groups.Length - PreviewCount)" @bind-Expanded="showAllRoles" />
                             </div>
                         </div>
                     </div>
@@ -172,7 +164,12 @@
                                     <ResumeViewSwitch Label="Standalone project view" DefaultLabel="All projects"
                                                       AlternateLabel="Group by type" @bind-Alternate="groupProjectsByType" />
                                 </div>
-                                <ExperienceProjectList Items="@resume.Projects" GroupByType="groupProjectsByType" />
+                                <ExperienceProjectList Items="@resume.Projects" GroupByType="groupProjectsByType"
+                                                       Limit="@(groupProjectsByType || showAllProjects ? null : PreviewCount)" />
+                                @if (!groupProjectsByType)
+                                {
+                                    <ResumeListToggle Remaining="@(resume.Projects.Length - PreviewCount)" @bind-Expanded="showAllProjects" />
+                                }
                             </div>
                         </div>
                     </section>
@@ -185,7 +182,7 @@
 </ResumeContainer>
 
 @code {
-    private bool groupProjectsByType;
+    private const int PreviewCount = 5;
     private const string SiteUrl = SiteMetadata.SiteUrl;
 
     private const string CanonicalUrl = $"{SiteUrl}/cv";
@@ -198,7 +195,9 @@
     private ResumePageData? data;
     private SkillCatalog catalog = null!;
     private bool loadFailed;
-    private bool ShowMore { get; set; }
+    private bool showAllRoles;
+    private bool groupProjectsByType;
+    private bool showAllProjects;
     private bool IncludeAssignments { get; set; }
 
     protected override Task OnInitializedAsync() => LoadAsync();
@@ -216,6 +215,4 @@
             loadFailed = true;
         }
     }
-
-    private void ToggleShowMore() => ShowMore = !ShowMore;
 }

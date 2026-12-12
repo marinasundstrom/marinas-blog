@@ -1,4 +1,9 @@
-@foreach (var group in Items.InResumeOrder().GroupBy(project => GroupByType ? project.Type : ExperienceProjectType.Unspecified))
+@{
+    var ordered = Items.InResumeOrder();
+    var visible = Limit is int count ? ordered.Take(count) : ordered;
+}
+
+@foreach (var group in visible.GroupBy(project => GroupByType ? project.Type : ExperienceProjectType.Unspecified))
 {
     @if (GroupByType)
     {
@@ -18,4 +23,7 @@
 
     [Parameter]
     public bool GroupByType { get; set; }
+
+    [Parameter]
+    public int? Limit { get; set; }
 }

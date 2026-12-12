@@ -1,0 +1,16 @@
+@if (Remaining > 0)
+{
+    <div class="d-flex justify-content-center d-print-none">
+        <button type="button" class="btn btn-sm btn-outline-secondary mt-3"
+                aria-expanded="@(Expanded ? "true" : "false")"
+                @onclick="() => ExpandedChanged.InvokeAsync(!Expanded)">
+            @(Expanded ? "Show less" : $"Show {Remaining} more")
+        </button>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public int Remaining { get; set; }
+    [Parameter] public bool Expanded { get; set; }
+    [Parameter] public EventCallback<bool> ExpandedChanged { get; set; }
+}

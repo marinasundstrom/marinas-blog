@@ -824,6 +824,24 @@ img[b-7589bh6t3o] {
 .action:enabled:hover[b-97p3xsqvl0] { filter: brightness(1.12); }
 .secondary:hover[b-97p3xsqvl0] { background: var(--site-tint); }
 
+.selected-skills[b-97p3xsqvl0], .skill-name[b-97p3xsqvl0] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .65rem;
+}
+
+.selected-skills[b-97p3xsqvl0] {
+    padding: 0;
+    margin: 1rem 0 0;
+    gap: .75rem 1.5rem;
+}
+
+.skill-name[b-97p3xsqvl0] {
+    font-weight: 600;
+    margin-block: .15rem;
+}
+
 .levels[b-97p3xsqvl0], .picker[b-97p3xsqvl0], .status[b-97p3xsqvl0] { margin-top: 1.25rem; }
 .levels legend[b-97p3xsqvl0] { font-weight: 600; font-size: 1rem; }
 .levels label[b-97p3xsqvl0], .outcomes li[b-97p3xsqvl0] {
@@ -884,6 +902,11 @@ img[b-7589bh6t3o] {
     margin-top: 1rem;
 }
 
+.browse[b-97p3xsqvl0] { margin-top: .5rem; }
+.browse summary[b-97p3xsqvl0] { color: var(--site-accent); font-weight: 600; }
+.browse select[b-97p3xsqvl0] { max-width: 100%; font-size: .925rem; padding-inline: .5rem; }
+.browse .examples[b-97p3xsqvl0] { margin-top: .65rem; }
+
 .examples button[b-97p3xsqvl0] {
     border: 1px solid var(--skill-tag-border);
     border-radius: .45rem;
@@ -937,7 +960,7 @@ summary[b-97p3xsqvl0] {
 @media (max-width: 575px) {
     .examples button[b-97p3xsqvl0], .result a[b-97p3xsqvl0] { min-height: 44px; align-content: center; }
     .search-row .action[b-97p3xsqvl0] { width: 100%; }
-    .levels select[b-97p3xsqvl0] { min-width: 0; max-width: 100%; padding-inline: .5rem; }
+    .levels select[b-97p3xsqvl0] { width: 100%; min-width: 0; max-width: 100%; padding-inline: .5rem; }
     .profile img[b-97p3xsqvl0] { width: 3.25rem; height: 3.25rem; }
     .profile span[b-97p3xsqvl0] { font-size: .85rem; }
 }
@@ -954,11 +977,27 @@ summary[b-97p3xsqvl0] {
 
 @page cv-report {
     margin: 15mm;
+
+    @bottom-left {
+        content: "Marina Sundström  ·  sundstrom.dev/cv";
+        font: 9pt sans-serif;
+        color: #536474;
+    }
+
+    @bottom-right {
+        content: counter(page) " / " counter(pages);
+        font: 9pt sans-serif;
+        color: #536474;
+    }
 }
 
 @media print {
     .explore-cv[b-97p3xsqvl0] { page: cv-report; max-width: none; }
     .result[b-97p3xsqvl0] { padding-block: .1rem; }
+    .result a[b-97p3xsqvl0] { font-size: 11pt; }
+    .cv-identity p[b-97p3xsqvl0] { max-width: none; }
+    .report .focus[b-97p3xsqvl0] { color: #385e80; }
+    .report .contact[b-97p3xsqvl0] { font-size: 10pt; }
     .report-heading h2[b-97p3xsqvl0] { font-size: 19pt; }
     .report h3[b-97p3xsqvl0] { font-size: 13pt; }
     .report[b-97p3xsqvl0] {
@@ -966,7 +1005,8 @@ summary[b-97p3xsqvl0] {
         margin: 0;
         padding: 0;
         border: 0;
-        font-size: 10pt;
+        font-size: 10.5pt;
+        line-height: 1.5;
     }
 
     .report[b-97p3xsqvl0], .report *[b-97p3xsqvl0] {
@@ -977,14 +1017,53 @@ summary[b-97p3xsqvl0] {
 
     h3[b-97p3xsqvl0], .report-heading[b-97p3xsqvl0] { break-after: avoid; }
     section[b-97p3xsqvl0], .result[b-97p3xsqvl0] { break-inside: avoid; }
-    section p[b-97p3xsqvl0], .focus[b-97p3xsqvl0], small[b-97p3xsqvl0] { font-size: 10pt; }
-    section[b-97p3xsqvl0] { margin-top: .5rem; padding-top: .5rem; }
+    section p[b-97p3xsqvl0] { font-size: 10.5pt; orphans: 3; widows: 3; }
+    .focus[b-97p3xsqvl0], small[b-97p3xsqvl0] { font-size: 9.5pt; }
+    section[b-97p3xsqvl0] { margin-top: .85rem; padding-top: .6rem; }
 }
 
 .report-heading h2[b-97p3xsqvl0] {
     scroll-margin-top: var(--header-offset);
     outline: none;
 }
+/* /Pages/Resume/Explore/SkillCategory.razor.rz.scp.css */
+span[b-te9cndxk8c] {
+    --category: var(--site-accent);
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .18rem .55rem;
+    border-radius: .45rem;
+    background: color-mix(in srgb, var(--category) 12%, var(--bs-body-bg));
+    color: var(--bs-body-color);
+    font-size: .78rem;
+    line-height: 1.45;
+    font-weight: 500;
+    text-align: left;
+}
+
+span[b-te9cndxk8c]::before {
+    content: "";
+    width: .5rem;
+    height: .5rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--category);
+}
+
+[data-category="Programming languages"][b-te9cndxk8c] { --category: #427ac4; }
+[data-category="Platforms and frameworks"][b-te9cndxk8c] { --category: #8763be; }
+[data-category="System integration and messaging"][b-te9cndxk8c] { --category: #bd6941; }
+[data-category="Architecture and design"][b-te9cndxk8c] { --category: #ad5381; }
+[data-category="Cloud and containers"][b-te9cndxk8c] { --category: #178f86; }
+[data-category="Databases"][b-te9cndxk8c] { --category: #ad7b1d; }
+[data-category="DevOps and observability"][b-te9cndxk8c] { --category: #618b3f; }
+[data-category="Engineering practices"][b-te9cndxk8c] { --category: #547098; }
+[data-category="Specialized engineering"][b-te9cndxk8c] { --category: #b94d54; }
+[data-category="Competence areas"][b-te9cndxk8c] { --category: #39809d; }
+[data-category="Tools"][b-te9cndxk8c] { --category: #83644a; }
+[data-category="Operating systems"][b-te9cndxk8c] { --category: #6966bb; }
+[data-category="Fields"][b-te9cndxk8c] { --category: #687889; }
 /* /Pages/Resume/Explore/SkillInput.razor.rz.scp.css */
 .skill-input[b-phcrecy9uz] {
     position: relative;
@@ -1014,7 +1093,12 @@ input[b-phcrecy9uz] {
 }
 
 button[b-phcrecy9uz] {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .25rem .75rem;
+    padding-block: .4rem;
     text-align: left;
     width: 100%;
     min-height: 2.75rem;

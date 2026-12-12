@@ -54,27 +54,7 @@
             </a>
         }
 
-        @if (experience.Industries?.Any() ?? false)
-        {
-            <div class="experience-industries">
-                <span class="experience-industries-label">
-                    @(experience.Industries.Length == 1
-                        ? "Industry"
-                        : "Industries")
-                </span>
-
-                <div class="experience-industry-tags">
-                    @foreach (var industry in experience.Industries)
-                    {
-                        <span class="experience-industry-tag">
-                            @industry
-                        </span>
-                    }
-                </div>
-            </div>
-        }
-
-        <WorkContexts Items="@experience.Contexts" />
+        <WorkContexts Items="@experience.Contexts" Industries="@experience.Industries" />
 
         <div class="experience-description">
             <MarkdownView Content="@experience.Description" />

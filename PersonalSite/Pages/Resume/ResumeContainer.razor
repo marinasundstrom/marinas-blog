@@ -39,11 +39,11 @@
         {
             await using var module = await JS.InvokeAsync<IJSObjectReference>(
                 "import", "./Pages/Resume/ResumeContainer.razor.js");
-            notes = await module.InvokeAsync<IJSObjectReference>("attachSkillNotes", container);
+            notes = await module.InvokeAsync<IJSObjectReference>("attachBadgeNotes", container);
         }
         catch (JSException ex)
         {
-            Logger.LogWarning(ex, "Unable to initialize CV skill notes");
+            Logger.LogWarning(ex, "Unable to initialize CV badge notes");
         }
     }
 

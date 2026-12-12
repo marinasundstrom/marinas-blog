@@ -2,35 +2,3 @@
     display: inline-block;
     margin-bottom: .5rem;
 }
-
-/* Industry context */
-.experience-industries {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: .4rem .65rem;
-    margin: .25rem 0 .85rem;
-}
-
-.experience-industries-label {
-    font-size: .75rem;
-    font-weight: 600;
-    color: var(--bs-secondary-color);
-}
-
-.experience-industry-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .3rem;
-}
-
-.experience-industry-tag {
-    display: inline-block;
-    padding: .15rem .5rem;
-    border-radius: 4px;
-    background-color: var(--industry-tag-bg);
-    color: var(--industry-tag-color);
-    font-size: .75rem;
-    font-weight: 500;
-    line-height: 1.5;
-}

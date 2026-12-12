@@ -4,9 +4,21 @@
             { "name": "Tedkomp", "relationship": "Parent group and trademark" }
         ]
     },
+    "companyContexts": {
+        "Itm8": { "Consultancy": {} },
+        "Nexer Group": { "Consultancy": {} },
+        "Skymill": { "Consultancy": {} },
+        "ESSIQ AB": { "Consultancy": {} },
+        "Tedsys AB": { "Consultancy": {} }
+    },
     "experience": [
         {
             "title": "Software Developer",
+            "contexts": {
+                "Small team": {},
+                "Knowledge sharing": { "comment": "Helped colleagues adopt Blazor while setting up the application structure." },
+                "Product development": {}
+            },
             "employmentType": "Contract",
             "consultant": true,
             "for": "Itm8",
@@ -64,6 +76,10 @@
             "projects": [
                 {
                     "title": "My Pages",
+                    "contexts": {
+                        "Knowledge sharing": { "comment": "Helped the team get started with Blazor." },
+                        "Product development": {}
+                    },
                     "description": "Contributed to the customer self-service application, including Blazor development and BankID authentication.",
                     "achievements": [
                         {
@@ -154,6 +170,11 @@
         },
         {
             "title": "Software Developer",
+            "contexts": {
+                "Knowledge sharing": { "comment": "Shared architecture diagrams with colleagues in Confluence." },
+                "Modernization": { "comment": "Mapped the existing monolith’s architecture and documented it in Confluence." },
+                "Established product": {}
+            },
             "employmentType": "Full-time",
             "highlight": false,
             "company": "Telavox",
@@ -206,6 +227,9 @@
             "projects": [
                 {
                     "title": "Telecommunications platform",
+                    "contexts": {
+                        "Modernization": {}
+                    },
                     "description": "Backend development and modernization of customer, account and provisioning functionality.",
                     "skills": {
                         "Java": {
@@ -235,6 +259,9 @@
                 },
                 {
                     "title": "GDPR data retention service",
+                    "contexts": {
+                        "Regulatory requirements": {}
+                    },
                     "description": "Development of a service for coordinating the removal of outdated user data across multiple business systems.",
                     "achievements": [
                         {
@@ -381,6 +408,10 @@
         },
         {
             "title": "Software Developer",
+            "contexts": {
+                "Architecture forum": {},
+                "Modernization": { "comment": "Worked with legacy database imports and service integrations for the new ownership-transfer process." }
+            },
             "employmentType": "Contract",
             "consultant": true,
             "for": "Nexer Group",
@@ -482,6 +513,9 @@
         },
         {
             "title": ".NET Developer",
+            "contexts": {
+                "Established product": {}
+            },
             "employmentType": "Contract",
             "consultant": true,
             "for": "Skymill",
@@ -557,6 +591,11 @@
         },
         {
             "title": "Senior Software Developer",
+            "contexts": {
+                "Direct collaboration with business owners": {},
+                "Sole developer": {},
+                "End-to-end responsibility": { "comment": "Worked directly with the business owner on requirements, architecture, data models and customer-facing applications." }
+            },
             "employmentType": "Full-time",
             "company": "Nordengren AI",
             "companyLogo": null,
@@ -617,6 +656,10 @@
             "projects": [
                 {
                     "title": "Commerce and business platform",
+                    "contexts": {
+                        "Direct collaboration with business owners": {},
+                        "Sole developer": {}
+                    },
                     "description": "Designed and developed the platform as the sole software developer, working with the business owner.",
                     "achievements": [
                         {
@@ -808,6 +851,9 @@
         },
         {
             "title": ".NET Senior Expert",
+            "contexts": {
+                "Established product": {}
+            },
             "employmentType": "Contract",
             "consultant": true,
             "for": "ESSIQ AB",
@@ -862,6 +908,9 @@
             "projects": [
                 {
                     "title": "PlantMaster",
+                    "contexts": {
+                        "Established product": {}
+                    },
                     "description": "Contributed to a new release of the manufacturing execution system, including application development and codebase consolidation.",
                     "achievements": [
                         {
@@ -1008,6 +1057,11 @@
         },
         {
             "title": "Web Developer",
+            "contexts": {
+                "Cross-functional team": { "comment": "Collaborated with platform developers, product specialists and hardware testers." },
+                "Hardware–software integration": {},
+                "Product development": {}
+            },
             "employmentType": "Contract",
             "consultant": true,
             "for": "Tedsys AB",
@@ -1042,6 +1096,9 @@
             "projects": [
                 {
                     "title": "Physical access control",
+                    "contexts": {
+                        "Hardware–software integration": { "comment": "Integrated support for SimonsVoss smart locks in the embedded web interface." }
+                    },
                     "description": "Developed embedded web interfaces, including support for smart locks.",
                     "achievements": [
                         {
@@ -1123,6 +1180,9 @@
         },
         {
             "title": "Software Developer",
+            "contexts": {
+                "Internal systems": {}
+            },
             "employmentType": "Contract",
             "consultant": true,
             "for": "Tedsys AB",
@@ -1198,6 +1258,10 @@
         },
         {
             "title": "Software Engineer",
+            "contexts": {
+                "Regulatory requirements": { "comment": "Worked within the established architecture of a regulated medical-device product." },
+                "Established product": {}
+            },
             "employmentType": "Contract",
             "consultant": true,
             "for": "Tedsys AB",
@@ -1230,6 +1294,10 @@
             "projects": [
                 {
                     "title": "Automated blood-cell analysis software",
+                    "contexts": {
+                        "Regulatory requirements": {},
+                        "Established product": {}
+                    },
                     "description": "Contributed to software development for laboratory analysis products.",
                     "skills": {
                         ".NET": {},
@@ -1274,6 +1342,9 @@
         },
         {
             "title": "Software Engineer",
+            "contexts": {
+                "Internal systems": {}
+            },
             "employmentType": "Contract",
             "consultant": true,
             "for": "Tedsys AB",
@@ -1309,6 +1380,9 @@
             "projects": [
                 {
                     "title": "Charter flight quotation and booking",
+                    "contexts": {
+                        "Internal systems": {}
+                    },
                     "description": "Maintained and extended the existing application.",
                     "achievements": [
                         {
@@ -1421,6 +1495,9 @@
                 },
                 {
                     "title": "FDT item-register tool",
+                    "contexts": {
+                        "Customer solutions": {}
+                    },
                     "description": "Developed a specialized item-register application for a customer.",
                     "skills": {
                         "C#": {
@@ -1456,6 +1533,10 @@
             "current": false,
             "startDate": "2014-01-01",
             "endDate": "2014-08-01",
+            "contexts": {
+                "Hardware–software integration": {},
+                "Joint testing with product specialists": {}
+            },
             "description": "Started at Teleservice by working on BLIS, an emergency-alarm and automation system used by rescue services and industrial facilities. BLIS BOSS was the hardware controller within the system. I built BLIS Messenger, a Windows application integrating with the controller to send messages to handheld devices and pagers and trigger automation such as relays, doors and voice announcements. I also rebuilt BLIS Programmer, a Windows application for configuring the controller. The work used C#, .NET Framework, WPF, XAML and MVVM and involved continuous development and testing against real hardware and communication infrastructure together with the product’s technical specialist.",
             "skills": {
                 ".NET": {},
@@ -1492,6 +1573,10 @@
             "projects": [
                 {
                     "title": "BLIS Messenger",
+                    "contexts": {
+                        "Hardware–software integration": {},
+                        "Joint testing with product specialists": { "comment": "Tested messaging and automation against the BLIS BOSS controller with the product specialist." }
+                    },
                     "businessArea": "Radiocommunications",
                     "description": "Developed a Windows application integrating with the BLIS BOSS controller for emergency messaging and automation.",
                     "skills": {
@@ -1555,6 +1640,9 @@
         },
         {
             "title": "Software Developer",
+            "contexts": {
+                "Internal systems": {}
+            },
             "employmentType": "Temporary",
             "company": "Ericsson",
             "companyLogo": "/assets/logos/ericsson.jpg",
@@ -1618,6 +1706,10 @@
         },
         {
             "title": "Student Web Developer",
+            "contexts": {
+                "Cross-functional team": { "comment": "Developed the web component alongside software and healthcare collaborators." },
+                "Prototyping": {}
+            },
             "employmentType": "Part-time",
             "company": "BTH Innovation",
             "companyLogo": "/assets/logos/bth.jpg",
@@ -1775,6 +1867,9 @@
         {
             "id": "yourbrand",
             "title": "YourBrand",
+            "contexts": {
+                "Prototyping": {}
+            },
             "type": "Independent",
             "openSource": true,
             "subtitle": "Modular business software platform",
@@ -2032,6 +2127,9 @@
         {
             "id": "access-control",
             "title": "Access Control",
+            "contexts": {
+                "Hardware–software integration": { "comment": "Connected Raspberry Pi access points to the access control system." }
+            },
             "type": "Independent",
             "openSource": true,
             "subtitle": "Cloud-connected physical access control system",

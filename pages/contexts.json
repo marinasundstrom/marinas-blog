@@ -1,0 +1,70 @@
+{
+    "Consultancy": {
+        "category": "Business model",
+        "description": "Delivering engineering services through assignments for client organizations."
+    },
+    "Product development": {
+        "category": "Development context",
+        "description": "Building or evolving a product for its users."
+    },
+    "Internal systems": {
+        "category": "Development context",
+        "description": "Software supporting an organization’s own staff and operations."
+    },
+    "Customer solutions": {
+        "category": "Development context",
+        "description": "Software built for a specific customer’s needs."
+    },
+    "Established product": {
+        "category": "Product lifecycle",
+        "description": "Extending a product within an existing architecture and feature set."
+    },
+    "Modernization": {
+        "category": "Product lifecycle",
+        "description": "Updating or replacing existing software while preserving business functionality."
+    },
+    "Prototyping": {
+        "category": "Product lifecycle",
+        "description": "Building working software to explore a concept or test feasibility."
+    },
+    "Cross-functional team": {
+        "category": "Team structure",
+        "description": "Working with people from different disciplines on a shared product."
+    },
+    "Small team": {
+        "category": "Team structure",
+        "description": "Working in a small delivery team, regardless of the size of the wider organization."
+    },
+    "Knowledge sharing": {
+        "category": "Ways of working",
+        "description": "Helping colleagues understand a system or adopt a technology through guidance and documentation."
+    },
+    "Joint testing with product specialists": {
+        "category": "Ways of working",
+        "description": "Validating software together with someone who knows the product and its operating environment."
+    },
+    "Sole developer": {
+        "category": "Team structure",
+        "description": "Taking responsibility for software development as the only developer."
+    },
+    "Hardware–software integration": {
+        "category": "Engineering environment",
+        "description": "Developing software that interacts with physical devices."
+    },
+    "Regulatory requirements": {
+        "category": "Business constraints",
+        "description": "Working with software subject to regulatory or data protection requirements."
+    },
+    "Direct collaboration with business owners": {
+        "category": "Ways of working",
+        "description": "Working directly with a business owner to translate business needs into software."
+    },
+    "Architecture forum": {
+        "category": "Ways of working",
+        "description": "Participating in a shared forum for architectural discussions across a programme."
+    },
+    "End-to-end responsibility": {
+        "category": "Responsibilities",
+        "description": "Taking ownership from understanding business needs through design and implementation."
+    }
+}

@@ -1651,7 +1651,7 @@
                 "Hardware–software integration": {},
                 "Joint testing with product specialists": {}
             },
-            "description": "During my internship at Teleservice, I was the sole developer of BLIS Messenger and BLIS Programmer. Teleservice developed the BLIS emergency alarm and automation platform and its hardware for rescue services and industrial facilities. BLIS BOSS was the platform’s automation controller. I built BLIS Messenger, a Windows application integrating with the controller to send messages to handheld devices and pagers and trigger automation such as relays, doors and voice announcements. I also built BLIS Programmer, a Windows application that replaced an Excel worksheet for generating configuration instructions for BLIS BOSS. The work used C#, .NET Framework, WPF, XAML and MVVM and involved continuous development and testing against real hardware and communication infrastructure together with the product’s technical specialist.",
+            "description": "During my internship at Teleservice, I was the sole developer of BLIS Messenger and BLIS Programmer, two Windows applications for the company’s emergency alarm and automation platform. I worked closely with the product specialist to test both applications with the devices used by rescue services and industrial facilities.",
             "skills": {
                 ".NET": {},
                 "C#": {
@@ -1695,7 +1695,7 @@
                         "Joint testing with product specialists": { "comment": "Tested messaging and automation against the BLIS BOSS controller with the product specialist." }
                     },
                     "businessArea": "Radiocommunications",
-                    "description": "Developed a Windows application integrating with the BLIS BOSS controller for emergency messaging and automation.",
+                    "description": "I built BLIS Messenger in C# and WPF. It connected to BLIS BOSS, the platform’s automation controller, to send messages to TETRA radio terminals and POCSAG pagers. Operators could also trigger relays, open doors and play voice announcements.",
                     "skills": {
                         "C#": {
                             "keySkill": true
@@ -1719,8 +1719,8 @@
                     },
                     "achievements": [
                         {
-                            "title": "Hardware-integrated application development",
-                            "description": "Implemented emergency messaging and automation functionality through integration with the BLIS BOSS controller and tested it against real hardware together with the product specialist."
+                            "title": "Testing with the product specialist",
+                            "description": "We checked that messages reached the intended devices and that the controller triggered the configured actions."
                         }
                     ]
                 },

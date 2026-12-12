@@ -4,11 +4,10 @@
 @using System.Linq
 @using System.Text.Json
 @inject ResumeService Resumes
-@inject IJSRuntime JSRuntime
 
 <PageMetadata Title="CV" Description="@Description" Canonical="@CanonicalUrl" />
 
-<div class="container">
+<ResumeContainer>
     <article class="sections resume-page">
 
         <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
@@ -185,7 +184,7 @@
             <ResumeSkillsView Data="@data" />
         }
     </article>
-</div>
+</ResumeContainer>
 
 @code {
     private const string SiteUrl = SiteMetadata.SiteUrl;
@@ -215,12 +214,6 @@
         {
             loadFailed = true;
         }
-    }
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (data is not null)
-            await JSRuntime.InvokeVoidAsync("blazorHelpers.enablePopovers");
     }
 
     private void ToggleShowMore() => ShowMore = !ShowMore;

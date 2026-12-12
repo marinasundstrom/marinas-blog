@@ -5,7 +5,7 @@
 
 <PageMetadata Title="Interactive CV" Description="@Description" Canonical="@CanonicalPath" />
 
-<div class="container">
+<ResumeContainer>
     <article class="sections resume-page">
         <nav class="mb-3" aria-label="CV navigation">
             <a class="btn btn-sm btn-outline-secondary" href="/cv#skills">
@@ -33,7 +33,7 @@
             <SkillGraph Resume="@data.Document" SkillAreas="@data.SkillAreas" />
         }
     </article>
-</div>
+</ResumeContainer>
 
 @code {
     public const string CanonicalPath = "/cv/interactive";

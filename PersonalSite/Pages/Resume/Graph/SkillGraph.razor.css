@@ -306,17 +306,6 @@
     max-width: 100%;
 }
 
-.skill-graph ::deep .graph-note .graph-tag {
-    background: var(--skill-tag-bg);
-    color: var(--skill-tag-text);
-    border-color: var(--skill-tag-border);
-}
-
-.skill-graph ::deep .graph-note .graph-tag:hover {
-    background: var(--skill-tag-hover);
-    color: var(--skill-tag-hover-text);
-}
-
 .skill-graph ::deep .graph-note p {
     display: none;
     margin: .35rem 0 .65rem;

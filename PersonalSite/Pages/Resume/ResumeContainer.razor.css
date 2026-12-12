@@ -1,0 +1,27 @@
+.resume-container ::deep [data-skill-note][data-skill] {
+    background-color: var(--skill-tag-bg);
+    color: var(--skill-tag-text);
+    border-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--skill-tag-border);
+}
+
+.resume-container ::deep span[data-skill-note] {
+    cursor: help;
+}
+
+.resume-container ::deep [data-skill-note][data-skill]:is(:hover, :focus-visible) {
+    background-color: var(--skill-tag-hover);
+    color: var(--skill-tag-hover-text);
+}
+
+.resume-container ::deep [data-skill-note]:focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 2px;
+}
+
+.resume-container ::deep [data-skill-note]::after {
+    content: "\24D8" / "";
+    margin-left: .35rem;
+    font-size: .75rem;
+    opacity: .8;
+}

@@ -380,11 +380,7 @@ export function createGraph(container, data, canonicalPath) {
         header.append("div").text(d.label);
 
         const body = preview.append("div").attr("class", "popover-body");
-        if (d.applicationNote) {
-            body.append("div").text(d.applicationNote);
-        } else {
-            appendPreviewSummary(body, d);
-        }
+        appendPreviewSummary(body, d);
         preview.style("display", "block");
         positionPreview();
     }
@@ -794,17 +790,19 @@ export function createGraph(container, data, canonicalPath) {
                     .on("click", () => selectNode(other.id));
 
                 if (other.type !== "skill") return;
-                if (edge.description) button.append("span").attr("aria-hidden", "true").text(" ⓘ");
-                const skill = edge.description ? { ...other, applicationNote: edge.description } : other;
+                if (edge.description) {
+                    button.attr("data-skill", other.label).attr("data-skill-note", edge.description);
+                    return;
+                }
                 // Scrolling to a focused link can move another tag under a stationary pointer.
                 button.on("pointermove", event => {
                     if (event.pointerType !== "touch" && previewAnchor !== button.node())
-                        queuePreview(button.node(), skill);
+                        queuePreview(button.node(), other);
                 }).on("pointerleave", () => {
                     if (!previewAnchor || previewAnchor === button.node()) hidePreview();
                 })
                     .on("focus", () => {
-                        if (button.node().matches(":focus-visible")) showPreview(button.node(), skill);
+                        if (button.node().matches(":focus-visible")) showPreview(button.node(), other);
                     })
                     .on("blur", hidePreview)
                     .on("keydown", event => {

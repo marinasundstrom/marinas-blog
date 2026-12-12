@@ -7,12 +7,6 @@ window.blazorHelpers = {
                 block: 'center'
             });
         }
-    },
-    enablePopovers: function() {
-        var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
-        var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
-          return bootstrap.Popover.getOrCreateInstance(popoverTriggerEl)
-        })
     }
 };
 window.setDocumentTitle = function (value) {

@@ -1,0 +1,49 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@inject ILogger<ResumeContainer> Logger
+
+<div @ref="container" class="container resume-container">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public RenderFragment ChildContent { get; set; } = null!;
+
+    private ElementReference container;
+    private IJSObjectReference? notes;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        try
+        {
+            await using var module = await JS.InvokeAsync<IJSObjectReference>(
+                "import", "./Pages/Resume/ResumeContainer.razor.js");
+            notes = await module.InvokeAsync<IJSObjectReference>("attachSkillNotes", container);
+        }
+        catch (JSException ex)
+        {
+            Logger.LogWarning(ex, "Unable to initialize CV skill notes");
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (notes is null) return;
+
+        try
+        {
+            await notes.InvokeVoidAsync("dispose");
+        }
+        catch (JSDisconnectedException)
+        {
+            // The page has already been unloaded.
+        }
+        finally
+        {
+            await notes.DisposeAsync();
+        }
+    }
+}

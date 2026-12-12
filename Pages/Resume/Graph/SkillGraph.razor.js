@@ -160,6 +160,7 @@ export function createGraph(container, data, canonicalPath) {
             scrollY,
             transform: { ...d3.zoomTransform(svg.node()) },
             moreMatches: moreMatches.property("open"),
+            exampleFacet: article.select("select.graph-example-facet").node()?.value,
             exampleFilters: article.selectAll("[data-example-filter]:checked").nodes()
                 .map(el => el.dataset.exampleFilter),
             groups: article.selectAll("details[open], button[data-group][aria-pressed=true]")
@@ -905,17 +906,31 @@ export function createGraph(container, data, canonicalPath) {
                 return edge.source.id === selectedId ? "Software domain" : "Work in this domain";
             return names(edge)[edge.source.id === selectedId ? 0 : 1];
         });
+        // A shared role or project is evidence of overlap, not a direct skill-context edge.
+        // Contexts are hidden on the canvas by default but remain available in skill articles.
+        const examples = connections.filter(edge => selected.type === "skill"
+            ? edge.type === "applied" : selected.type === "context" && edge.type === "context");
+        const work = new Set(examples.map(edge => edge.source.id));
+        const facets = new Map();
+        if (work.size) {
+            const bySkill = selected.type === "context";
+            const candidates = bySkill ? links : allEdges;
+            for (const edge of candidates) {
+                if (edge.type !== (bySkill ? "applied" : "context")) continue;
+                const source = endpoint(edge.source);
+                if (!work.has(source)) continue;
+                const target = endpoint(edge.target);
+                if (!facets.has(target)) facets.set(target, new Map());
+                facets.get(target).set(source, edge);
+            }
+        }
         if (selected.type === "context") {
-            const work = new Set(connections.map(edge => otherNode(edge).id));
             const roles = connections.filter(edge => otherNode(edge).type === "experience").length;
             const projects = work.size - roles;
             header.append("div").attr("class", "graph-summary")
                 .text(`${roles} ${roles === 1 ? "role" : "roles"} · ${projects} ${projects === 1 ? "project" : "projects"}`);
-            // Aggregate only skills from the work shown here. Do not add inferred graph edges.
-            const skills = new Set(links.filter(edge => edge.type === "applied" && work.has(edge.source.id))
-                .map(edge => edge.target));
-            if (skills.size) groups.set("Skills used in this context",
-                [...skills].map(target => ({ source: selected, target })));
+            if (facets.size) groups.set("Skills used in this context",
+                [...facets.keys()].map(id => ({ source: selected, target: nodesById.get(id) })));
         }
         const titles = {
             "Demonstrated skill": "Skills used",
@@ -970,6 +985,7 @@ export function createGraph(container, data, canonicalPath) {
             const hasSkillNote = edge => Boolean(edge.description?.trim());
             const hasNotes = applications && group.some(hasSkillNote);
 
+            let facet;
             function cards(parent, entries) {
                 const grid = parent.append("div").attr("class",
                     selected.type === "skill" ? "graph-evidence-grid" : "graph-role-list");
@@ -1002,6 +1018,12 @@ export function createGraph(container, data, canonicalPath) {
                     } else if (other.description) {
                         item.append("div").attr("class", "graph-connection-description").text(other.description);
                     }
+                    const shared = facets.get(facet?.property("value"))?.get(other.id);
+                    if (shared?.description) {
+                        const note = item.append("div").attr("class", "graph-application-note");
+                        note.append("strong").text(nodesById.get(endpoint(shared.target)).label);
+                        note.append("p").text(shared.description);
+                    }
                     appendLinks(item, other);
                 }
             }
@@ -1023,6 +1045,24 @@ export function createGraph(container, data, canonicalPath) {
                 });
 
                 const filters = [];
+                if (facets.size && (applications || selected.type === "context")) {
+                    const field = section.append("label").attr("class", "graph-facet-label");
+                    field.append("span").text(applications ? "Filter by work context" : "Filter by skill");
+                    facet = field.append("select").attr("class", "graph-example-facet form-select");
+                    facet.append("option").attr("value", "").text(applications ? "All contexts" : "All skills");
+                    const choices = [...facets].map(([id, matches]) => ({
+                        id, label: nodesById.get(id).label, count: matches.size
+                    })).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+                    for (const { id, label, count } of choices)
+                        facet.append("option").attr("value", id).text(`${label} (${count})`);
+                    const previous = history.state?.graphView?.exampleFacet;
+                    if (facets.has(previous)) facet.property("value", previous);
+                    facet.on("change", () => {
+                        renderExamples();
+                        saveView();
+                    });
+                    filters.push(edge => !facet.property("value") || facets.get(facet.property("value")).has(edge.source.id));
+                }
                 if (applications) {
                     const choices = [
                         ["notes", "With notes only", hasSkillNote],
@@ -1060,9 +1100,12 @@ export function createGraph(container, data, canonicalPath) {
 
                 function renderExamples() {
                     const entries = recent.filter(edge => filters.every(matches => matches(edge)));
+                    const overlap = facet?.property("value")
+                        ? ". Dates cover the role or project. The skill and context may apply to different phases."
+                        : "";
                     status?.text(entries.length
-                        ? `${entries.length} of ${recent.length} examples · Most recent first`
-                        : "No examples match both filters. Clear one to see more.");
+                        ? `${entries.length} of ${recent.length} examples · Most recent first${overlap}`
+                        : "No examples match these filters. Clear a filter to see more.");
                     first.selectAll("*").remove();
                     if (entries.length) cards(first, entries.slice(0, 6));
                     if (!more) return;

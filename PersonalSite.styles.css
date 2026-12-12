@@ -1813,6 +1813,22 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
 .skill-graph[b-jidc5tlazw]  .graph-tag[data-node-type="context"] {
     border-left: 3px solid #328899;
 }
+
+.skill-graph[b-jidc5tlazw]  .graph-facet-label {
+    display: grid;
+    gap: .35rem;
+    max-width: 25rem;
+    margin-bottom: .75rem;
+    color: var(--bs-secondary-color);
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-example-facet {
+    min-width: 0;
+    min-height: 2.75rem;
+    text-overflow: ellipsis;
+}
 /* /Pages/Resume/Projects/ResumeProjectView.razor.rz.scp.css */
 .resume-project-item[b-wn7wq9f9m3] {
     min-width: 0;

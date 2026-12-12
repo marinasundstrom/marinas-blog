@@ -931,7 +931,7 @@
         },
         "Hardware Integration": {
             "Level": 3,
-            "Comment": "Built software interacting with automation equipment, radio communication systems and IoT devices.",
+            "Comment": "Built software interacting with automation controllers, radio communication systems and IoT devices.",
             "Contexts": [
                 "Professional",
                 "Independent"

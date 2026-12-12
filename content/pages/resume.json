@@ -1651,7 +1651,7 @@
                 "Hardware–software integration": {},
                 "Joint testing with product specialists": {}
             },
-            "description": "During my internship at Teleservice, I was the sole developer of BLIS Messenger and BLIS Programmer. Both applications were part of BLIS, an emergency alarm and automation system used by rescue services and industrial facilities. BLIS BOSS was the hardware controller within the system. I built BLIS Messenger, a Windows application integrating with the controller to send messages to handheld devices and pagers and trigger automation such as relays, doors and voice announcements. I also built BLIS Programmer, a new Windows interface that replaced calculations previously done in Excel and generated the instructions needed to configure BLIS BOSS. The work used C#, .NET Framework, WPF, XAML and MVVM and involved continuous development and testing against real hardware and communication infrastructure together with the product’s technical specialist.",
+            "description": "During my internship at Teleservice, I was the sole developer of BLIS Messenger and BLIS Programmer. Teleservice developed the BLIS emergency alarm and automation platform and its hardware for rescue services and industrial facilities. BLIS BOSS was the platform’s automation controller. I built BLIS Messenger, a Windows application integrating with the controller to send messages to handheld devices and pagers and trigger automation such as relays, doors and voice announcements. I also built BLIS Programmer, a Windows application that replaced an Excel worksheet for generating configuration instructions for BLIS BOSS. The work used C#, .NET Framework, WPF, XAML and MVVM and involved continuous development and testing against real hardware and communication infrastructure together with the product’s technical specialist.",
             "skills": {
                 ".NET": {},
                 "C#": {
@@ -1734,7 +1734,7 @@
                         "Joint testing with product specialists": { "comment": "Tested BLIS BOSS configuration with the product specialist." }
                     },
                     "businessArea": "Radiocommunications",
-                    "description": "Developed a new Windows interface for calculations previously performed in Excel spreadsheets. BLIS Programmer used the results to generate configuration instructions for BLIS BOSS, the hardware controller for the BLIS automation platform.",
+                    "description": "I built BLIS Programmer to replace an Excel worksheet whose formulas turned values entered in cells into configuration instructions for BLIS BOSS. The Windows application generated those instructions from settings entered in the interface. We usually sent them to the device over a serial connection.",
                     "skills": {
                         "C#": {
                             "keySkill": true
@@ -1750,7 +1750,7 @@
                         },
                         "Hardware Integration": {
                             "keySkill": true,
-                            "description": "Generated the instructions needed to configure the BLIS BOSS controller."
+                            "description": "Generated configuration instructions from user input and tested them on the BLIS BOSS controller."
                         },
                         "Desktop application development": {
                             "keySkill": true

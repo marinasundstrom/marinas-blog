@@ -1,9 +1,9 @@
 {
     "experience:Teleservice Skåne AB:2014-01-01:Software Developer": {
-        "title": "Testing BLIS Messenger with real equipment",
+        "title": "Testing BLIS Messenger from desktop to pager",
         "sections": [
             {
-                "heading": "Testing BLIS Messenger with real equipment",
+                "heading": "Testing BLIS Messenger from desktop to pager",
                 "paragraphs": [
                     "With BLIS Messenger I could follow a message all the way from the Windows application to a pager. I wrote the software, and the product specialist and I tested it together. We could compare what I sent to the BLIS BOSS controller with what appeared on the pager.",
                     "During my internship I was responsible for the code in both BLIS Messenger and BLIS Programmer. I stayed involved with both products throughout my time as a system developer, by then sharing the development work with colleagues."
@@ -13,12 +13,13 @@
         "next": "skill:Hardware Integration"
     },
     "skill:Hardware Integration": {
-        "title": "Configuring equipment from a screen",
+        "title": "Configuring devices through software",
         "sections": [
             {
-                "heading": "From Excel to BLIS BOSS",
+                "heading": "From an Excel worksheet to BLIS Programmer",
                 "paragraphs": [
-                    "At Teleservice, the calculations for configuring a BLIS BOSS controller used to be done in Excel. I wrote BLIS Programmer so the person entering the settings could generate the instructions for the controller in the same Windows application."
+                    "Teleservice developed the BLIS automation platform and its hardware. We used an Excel worksheet to configure BLIS BOSS, the device that served as the automation controller. You entered settings in the cells and the formulas turned them into instructions for the device. I wrote BLIS Programmer to generate the same instructions from a Windows interface.",
+                    "Sending the instructions to the controller was a separate step. We usually used a serial connection, although there were other ways to transfer them."
                 ]
             },
             {

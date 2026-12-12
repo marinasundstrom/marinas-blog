@@ -26,7 +26,7 @@ During the development process the guy that I worked with continuously and thoro
 
 What made this project so great was its focus on the product and that I was involved in the process of shaping it.
 
-After we released "Messenger", I built a Windows application to replace an Excel worksheet. In the worksheet, you entered settings in cells and formulas turned them into instructions for the automation controller. The application generated the same instructions. We usually sent them to the device over a serial connection. We continued to improve "Messenger". We were adding some new major features, but not at the same rate.
+After we released "Messenger", I built a Windows tool for the technicians who configured the automation controllers. It replaced an Excel worksheet. In the worksheet, you entered settings in cells and formulas turned them into instructions for the automation controller. The application generated the same instructions. We usually sent them to the device over a serial connection. We continued to improve "Messenger". We were adding some new major features, but not at the same rate.
 
 But times changed. I joined the development department as a System Engineer, and focused on supporting other departments as well - Broadband and IT support. Then I eventually left the company. But my legacy still remains out there. Though the app, together with company, has been sold and is now owned by a different company.
 

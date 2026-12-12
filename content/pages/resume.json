@@ -1624,7 +1624,7 @@
                         "Product development": {}
                     },
                     "businessArea": "Radiocommunications",
-                    "description": "Worked with other developers on the Windows application that generated configuration instructions for the BLIS BOSS controller."
+                    "description": "I continued developing BLIS Programmer with other developers. Technicians used this Windows tool to generate configuration instructions for the BLIS BOSS controller."
                 },
                 {
                     "id": "blis-alarm-monitoring",
@@ -1789,7 +1789,7 @@
                         "Joint testing with product specialists": { "comment": "Tested BLIS BOSS configuration with the product specialist." }
                     },
                     "businessArea": "Radiocommunications",
-                    "description": "I built BLIS Programmer to replace an Excel worksheet whose formulas turned values entered in cells into configuration instructions for BLIS BOSS. The Windows application generated those instructions from settings entered in the interface. We usually sent them to the device over a serial connection.",
+                    "description": "I built BLIS Programmer as a Windows tool for technicians configuring BLIS BOSS. It replaced an Excel worksheet and generated the same configuration instructions from the settings technicians entered. We usually sent them to the device over a serial connection.",
                     "skills": {
                         "C#": {
                             "keySkill": true

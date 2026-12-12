@@ -4,11 +4,11 @@
     var latest = experiences.First();
     if (experiences.Length == 1)
     {
-        <ExperienceView Model="@latest" />
+        <ExperienceView @key="latest" Model="@latest" />
     }
     else
     {
-        <section class="resume-group">
+        <section @key="group.Key" class="resume-group">
             <div class="resume-group-heading">
                 @if (!string.IsNullOrWhiteSpace(latest.CompanyLogo))
                 {
@@ -22,7 +22,7 @@
             <div class="resume-group-roles">
                 @foreach (var experience in experiences)
                 {
-                    <ExperienceView Model="@experience" IsGrouped="true" />
+                    <ExperienceView @key="experience" Model="@experience" IsGrouped="true" />
                 }
             </div>
         </section>

@@ -1,0 +1,44 @@
+@if (Skills is { Count: > 0 })
+{
+    var keySkills = Skills.Where(skill => skill.Value.KeySkill).ToArray();
+    var additionalSkills = Skills.Where(skill => !skill.Value.KeySkill).ToArray();
+
+    <section class="experience-detail-section">
+        @if (keySkills.Length > 0)
+        {
+            <h6 class="detail-heading">@(IsRole ? "Key skills in this role" : "Key skills")</h6>
+            @Tags(keySkills)
+        }
+
+        @if (additionalSkills.Length > 0)
+        {
+            <details open="@(keySkills.Length == 0)">
+                <summary>@(keySkills.Length > 0 ? "Additional skills" : "Skills") (@additionalSkills.Length)</summary>
+                @Tags(additionalSkills)
+            </details>
+        }
+
+        @if (Skills.Values.Any(skill => !string.IsNullOrWhiteSpace(skill.Description)))
+        {
+            <small class="text-muted">
+                Highlighted skills include details about how they were applied in this @(IsRole ? "role" : "project").
+            </small>
+        }
+    </section>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyDictionary<string, ExperienceSkill>? Skills { get; set; }
+
+    [Parameter]
+    public bool IsRole { get; set; }
+
+    private static RenderFragment Tags(IEnumerable<KeyValuePair<string, ExperienceSkill>> skills) =>
+        @<div class="resume-tags">
+            @foreach (var (name, skill) in skills)
+            {
+                <ResumeSkillTag @key="name" Name="@name" Description="@skill.Description" />
+            }
+        </div>;
+}

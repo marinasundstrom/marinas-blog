@@ -170,14 +170,7 @@
                         <div class="card-body m-md-4">
                             <h2 id="projects">Standalone projects</h2>
                             <p class="resume-hint">Explore standalone development projects, contributions and applied skills.</p>
-                            @foreach (var project in resume.Projects
-                                .OrderByDescending(x => x.Current)
-                                .ThenByDescending(x => x.EndDate ?? x.StartDate, StringComparer.Ordinal)
-                                .ThenByDescending(x => x.StartDate, StringComparer.Ordinal)
-                                .ThenBy(x => x.Title, StringComparer.OrdinalIgnoreCase))
-                            {
-                                <ResumeProjectView Model="@project" />
-                            }
+                            <ExperienceProjectList Items="@resume.Projects" />
                         </div>
                     </div>
                 </section>

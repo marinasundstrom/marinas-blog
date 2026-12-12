@@ -1,26 +1,13 @@
-@if (Items?.Length > 0)
+@foreach (var project in Items
+    .OrderByDescending(x => x.Current)
+    .ThenByDescending(x => x.EndDate ?? x.StartDate, StringComparer.Ordinal)
+    .ThenByDescending(x => x.StartDate, StringComparer.Ordinal)
+    .ThenBy(x => x.Title, StringComparer.OrdinalIgnoreCase))
 {
-    <ul class="project-list">
-        @foreach (var project in Items)
-        {
-            <li class="experience-project">
-                <div class="project-title">@project.Title</div>
-                @if (!string.IsNullOrWhiteSpace(project.Description))
-                {
-                    <p class="project-description">@project.Description</p>
-                }
-                @if (project.Achievements?.Length > 0)
-                {
-                    <div class="project-achievements">
-                        <AchievementList Items="@project.Achievements" />
-                    </div>
-                }
-            </li>
-        }
-    </ul>
+    <ResumeProjectView @key="project" Model="@project" />
 }
 
 @code {
-    [Parameter]
-    public ExperienceProject[]? Items { get; set; }
+    [Parameter, EditorRequired]
+    public ExperienceProject[] Items { get; set; } = [];
 }

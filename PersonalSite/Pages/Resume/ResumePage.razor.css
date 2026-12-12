@@ -156,8 +156,7 @@
     margin-bottom: 1.25rem;
 }
 
-.resume-page ::deep .resume-tags,
-.resume-page ::deep .experience-skills {
+.resume-page ::deep .resume-tags {
     display: flex;
     flex-wrap: wrap;
     gap: .3rem;

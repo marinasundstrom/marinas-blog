@@ -92,89 +92,19 @@
             <section class="experience-detail-section">
                 <h6 class="detail-heading">Products &amp; projects</h6>
 
-                @foreach (var project in experience.Projects
-                    .OrderByDescending(x => x.Current)
-                    .ThenByDescending(x => x.EndDate ?? x.StartDate, StringComparer.Ordinal)
-                    .ThenByDescending(x => x.StartDate, StringComparer.Ordinal)
-                    .ThenBy(x => x.Title, StringComparer.OrdinalIgnoreCase))
-                {
-                    <ResumeProjectView Model="@project" />
-                }
+                <ExperienceProjectList Items="@experience.Projects" />
             </section>
         }
 
-        @if (experience.Skills?.Any() ?? false)
-        {
-            var keySkills = experience.Skills
-                .Where(x => x.Value.KeySkill)
-                .ToList();
-
-            var additionalSkills = experience.Skills
-                .Where(x => !x.Value.KeySkill)
-                .ToList();
-
-            <section class="experience-detail-section">
-                @if (keySkills.Count > 0)
-                {
-                    <h6 class="detail-heading">Key skills in this role</h6>
-
-                    <div class="experience-skills">
-                        @foreach (var skill in keySkills)
-                        {
-                            <ResumeSkillTag Name="@skill.Key" Description="@skill.Value.Description" />
-                        }
-                    </div>
-                }
-
-                @if (additionalSkills.Count > 0)
-                {
-                    <details class="additional-skills" open="@(keySkills.Count == 0)">
-                        <summary class="additional-skills-toggle">
-                            <span>
-                                @(keySkills.Count > 0
-                                    ? $"Additional skills ({additionalSkills.Count})"
-                                    : $"Skills ({additionalSkills.Count})")
-                            </span>
-
-                            <span class="additional-skills-chevron" aria-hidden="true"></span>
-                        </summary>
-
-                        <div class="experience-skills">
-                            @foreach (var skill in additionalSkills)
-                            {
-                                <ResumeSkillTag Name="@skill.Key" Description="@skill.Value.Description" />
-                            }
-                        </div>
-                    </details>
-                }
-
-                @if (experience.Skills.Values.Any(
-                    s => !string.IsNullOrWhiteSpace(s.Description)))
-                {
-                    <small class="text-muted">
-                        Highlighted skills include details about how they
-                        were applied in this role.
-                    </small>
-                }
-            </section>
-        }
+        <AppliedSkills Skills="@experience.Skills" IsRole="true" />
     </div>
 </details>
 
 @code {
-    [Parameter]
-    public bool ShowMore { get; set; }
-
     [Parameter]
     [EditorRequired]
     public Experience Model { get; set; } = null!;
 
     [Parameter]
     public bool IsGrouped { get; set; }
-
-    void ToggleShowMore()
-    {
-        ShowMore = !ShowMore;
-        StateHasChanged();
-    }
 }

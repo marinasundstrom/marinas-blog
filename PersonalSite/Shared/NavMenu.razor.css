@@ -68,10 +68,13 @@
     .navbar-collapse {
         display: none;
         position: fixed;
-        inset: var(--header-height) 0 0;
+        inset: var(--header-height) 0 auto;
+        max-height: calc(100dvh - var(--header-height));
+        border-bottom: 1px solid var(--site-rule);
+        box-shadow: 0 .75rem 1.5rem rgb(0 0 0 / 8%);
         overflow-y: auto;
         overscroll-behavior: contain;
-        padding: 1rem 1.5rem;
+        padding: .75rem max(1.5rem, (100% - 42rem) / 2) 1rem;
         background: var(--bs-body-bg);
     }
 
@@ -82,12 +85,20 @@
     .sections {
         display: block;
         border-bottom: 1px solid var(--site-rule);
-        margin-bottom: 1rem;
-        padding-bottom: 1rem;
+        margin-bottom: .75rem;
+        padding-bottom: .75rem;
     }
 
     .sections ::deep a {
         font-size: 1.125rem;
-        min-height: 3.25rem;
+        min-height: 3rem;
+        padding-inline: .75rem;
+        margin-inline: -.75rem;
+        border-radius: .5rem;
+    }
+
+    .sections ::deep a.active {
+        background: var(--site-tint);
+        text-decoration: none;
     }
 }

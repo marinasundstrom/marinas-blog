@@ -49,7 +49,23 @@ svg {
 
 @media (max-width: 991.98px) {
     .theme-selector {
-        margin-top: 1rem;
-        width: fit-content;
+        margin-top: .25rem;
+        margin-inline-start: -.65rem;
+    }
+
+    .dropdown-menu {
+        position: static;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .dropdown-menu.show {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .dropdown-item {
+        min-height: 2.75rem;
+        padding-inline: .75rem;
     }
 }

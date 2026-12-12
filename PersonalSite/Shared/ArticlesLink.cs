@@ -10,6 +10,7 @@ public sealed class ArticlesLink : NavLink
         var path = new Uri(currentUriAbsolute).AbsolutePath;
         return base.ShouldMatch(currentUriAbsolute) ||
             path.Equals("/articles", StringComparison.OrdinalIgnoreCase) ||
-            path.StartsWith("/articles/", StringComparison.OrdinalIgnoreCase);
+            path.StartsWith("/articles/", StringComparison.OrdinalIgnoreCase) ||
+            path.StartsWith("/topics/", StringComparison.OrdinalIgnoreCase);
     }
 }

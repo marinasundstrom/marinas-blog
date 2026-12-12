@@ -15,3 +15,14 @@ dotnet publish -c Release
 ```sh
 env PRERENDER=true dotnet publish -c Release && dotnet publish -c Release
 ```
+
+## Content processing
+
+From the repository root, run `dotnet run --project Processor` to sync content once or
+`dotnet run --project Processor -- --watch` to keep it in sync while editing.
+
+Watch mode syncs once at startup. Page saves update only the corresponding file.
+Post saves update the published Markdown and any affected index pages when the
+indexed fields change. Unchanged files retain their timestamps.
+
+Run `python3 Processor/tests/watch.py` to exercise watch mode in a disposable content tree.

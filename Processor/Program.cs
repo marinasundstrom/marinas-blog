@@ -1,341 +1,133 @@
-﻿using System.Text.Json;
 using System.Threading.Channels;
 
-using PersonalSite.Content.Articles;
+var root = Directory.Exists("content") ? Directory.GetCurrentDirectory() : Path.GetFullPath("..");
+var content = Path.Combine(root, "content");
+var processor = new ContentProcessor(content, Path.Combine(root, "PersonalSite", "wwwroot"));
 
-string contentDir = Path.GetFullPath("../content");
-string wwwrootDir = Path.GetFullPath("../PersonalSite/wwwroot");
-
-string sourcePagesDir = Path.Combine(contentDir, "pages");
-string sourcePostsDir = Path.Combine(contentDir, "posts");
-string sourceDraftsDir = Path.Combine(sourcePostsDir, "drafts");
-
-string pagesDir = Path.Combine(wwwrootDir, "pages");
-string postsDir = Path.Combine(wwwrootDir, "posts");
-string tagsDir = Path.Combine(wwwrootDir, "tags");
-
-const int pageSize = 5;
-const int debounceMilliseconds = 300;
-
-if (args.Contains("--watch"))
+if (!args.Contains("--watch"))
 {
-    await WatchAsync();
-}
-else
-{
-    await ProcessContentAsync();
+    processor.Refresh();
+    return;
 }
 
-async Task ProcessContentAsync()
+using var cancellation = new CancellationTokenSource();
+var token = cancellation.Token;
+var changes = Channel.CreateUnbounded<string?>(new() { SingleReader = true });
+using var watcher = new FileSystemWatcher(content)
 {
-    Console.WriteLine("Processing content...");
+    IncludeSubdirectories = true,
+    NotifyFilter = NotifyFilters.FileName | NotifyFilters.DirectoryName |
+                   NotifyFilters.LastWrite | NotifyFilters.Size
+};
 
-    List<PostInfo> posts = new();
-    Dictionary<string, List<PostInfo>> tags = new();
+void Queue(string path)
+{
+    if (processor.IsRelevant(path)) changes.Writer.TryWrite(path);
+}
 
-    // Discover source content recursively.
-    var pageFiles = GetContentFiles(sourcePagesDir, "*.md", "*.json");
-    var postFiles = GetContentFiles(sourcePostsDir, "*.md");
+watcher.Created += (_, e) => Queue(e.FullPath);
+watcher.Changed += (_, e) =>
+{
+    // Some platforms also report a directory modification for every file save.
+    if (!Directory.Exists(e.FullPath)) Queue(e.FullPath);
+};
+watcher.Deleted += (_, e) => Queue(e.FullPath);
+watcher.Renamed += (_, e) =>
+{
+    Queue(e.OldFullPath);
+    Queue(e.FullPath);
+};
+watcher.Error += (_, e) =>
+{
+    Console.Error.WriteLine($"Watcher error: {e.GetException().Message}");
+    changes.Writer.TryWrite(null); // Events may have been lost. Reconcile from disk.
+};
+Console.CancelKeyPress += (_, e) =>
+{
+    e.Cancel = true;
+    cancellation.Cancel();
+};
 
-    // Prepare output directories.
-    Directory.CreateDirectory(pagesDir);
-    Directory.CreateDirectory(postsDir);
-    Directory.CreateDirectory(tagsDir);
-
-    // Remove previously generated content.
-    CleanDirectory(pagesDir, "*.md", "*.json");
-    CleanDirectory(postsDir, "*.md", "*.json");
-    CleanDirectory(tagsDir, "*.json");
-
-    // Copy pages into a flat directory structure.
-    foreach (var file in pageFiles)
+watcher.EnableRaisingEvents = true;
+Console.WriteLine($"Watching {content}. Press Ctrl+C to stop.");
+// FSEvents can be delayed or dropped on macOS. Check inexpensive file stamps
+// alongside native events; the latter also catch saves preserving timestamps.
+var poll = OperatingSystem.IsMacOS() || Environment.GetEnvironmentVariable("DOTNET_USE_POLLING_FILE_WATCHER") == "1"
+    ? PollAsync() : Task.CompletedTask;
+changes.Writer.TryWrite(null);
+var refresh = false;
+try
+{
+    while (await changes.Reader.WaitToReadAsync(token))
     {
-        var destination = Path.Combine(pagesDir, Path.GetFileName(file));
-
-        Console.WriteLine($"Copying page: {file}");
-        File.Copy(file, destination, overwrite: true);
-    }
-
-    // Process and copy published posts.
-    foreach (var file in postFiles)
-    {
-        Console.WriteLine($"Processing post: {file}");
-
-        var fileName = Path.GetFileNameWithoutExtension(file);
-        var text = await File.ReadAllTextAsync(file);
-
-        var frontMatter =
-            MarkdownExtensions.GetFrontMatter<BlogFrontMatter>(text);
-
-        if (frontMatter is null)
-            continue;
-
-        if (frontMatter.IsDraft.GetValueOrDefault())
-            continue;
-
-        var content = MarkdownExtensions.ToHtml(text);
-        var excerpt = content.TruncateHtml(500);
-
-        var estimatedTime = ReadingTime.Estimate(text);
-
-        var post = new PostInfo(
-            frontMatter.Title,
-            frontMatter.Subtitle,
-            frontMatter.Summary,
-            fileName,
-            frontMatter.Author,
-            frontMatter.Image,
-            frontMatter.Published,
-            estimatedTime,
-            excerpt,
-            frontMatter.Tags);
-
-        posts.Add(post);
-
-        // Copy Markdown without preserving the year directory.
-        var destination = Path.Combine(postsDir, Path.GetFileName(file));
-        File.Copy(file, destination, overwrite: true);
-
-        // Build tag index.
-        if (frontMatter.Tags is not null)
+        var paths = new HashSet<string>();
+        // Allow a short batch for atomic saves without waiting indefinitely for quiet.
+        if (changes.Reader.TryPeek(out var first) && first is not null)
+            await Task.Delay(60, token);
+        while (changes.Reader.TryRead(out var path))
         {
-            foreach (var tag in frontMatter.Tags)
-            {
-                if (!tags.TryGetValue(tag, out var tagPosts))
-                {
-                    tagPosts = new List<PostInfo>();
-                    tags[tag] = tagPosts;
-                }
-
-                tagPosts.Add(post);
-            }
+            if (path is null) refresh = true;
+            else paths.Add(path);
         }
-    }
 
-    // Generate paginated post index.
-    await WriteIndexAsync(postsDir, "_index", null, posts);
-
-    // Generate paginated tag indexes.
-    foreach (var tag in tags)
-    {
-        await WriteIndexAsync(tagsDir, ArticleIndexPage.TagFilePrefix(tag.Key), tag.Key, tag.Value);
-    }
-
-    // Generate tag summary.
-    var tagsJson = JsonSerializer.Serialize(
-        tags.ToDictionary(x => x.Key, x => x.Value.Count));
-
-    await File.WriteAllTextAsync(
-        Path.Combine(tagsDir, "index.json"), tagsJson);
-
-    Console.WriteLine($"Processed {posts.Count} posts and {tags.Count} tags.");
-}
-
-bool IsIgnoredPath(string path)
-{
-    var relativePath = Path.GetRelativePath(
-        sourceDraftsDir, Path.GetFullPath(path));
-
-    return relativePath == "." ||
-        (!Path.IsPathRooted(relativePath) &&
-         relativePath != ".." &&
-         !relativePath.StartsWith(
-             ".." + Path.DirectorySeparatorChar,
-             StringComparison.Ordinal));
-}
-
-async Task WatchAsync()
-{
-    using var cts = new CancellationTokenSource();
-
-    var changes = Channel.CreateBounded<bool>(
-        new BoundedChannelOptions(1)
+        for (var attempt = 0; ; attempt++)
         {
-            FullMode = BoundedChannelFullMode.DropWrite,
-            SingleReader = true,
-            SingleWriter = false
-        });
-
-    using var watcher = new FileSystemWatcher(contentDir)
-    {
-        IncludeSubdirectories = true,
-        NotifyFilter = NotifyFilters.FileName |
-                       NotifyFilters.DirectoryName |
-                       NotifyFilters.LastWrite |
-                       NotifyFilters.Size
-    };
-
-    void OnChanged(object sender, FileSystemEventArgs e)
-    {
-        if (IsIgnoredPath(e.FullPath))
-            return;
-
-        Console.WriteLine($"[Watch] {e.ChangeType}: {e.FullPath}");
-        changes.Writer.TryWrite(true);
-    }
-
-    void OnRenamed(object sender, RenamedEventArgs e)
-    {
-        if (IsIgnoredPath(e.OldFullPath) && IsIgnoredPath(e.FullPath))
-            return;
-
-        Console.WriteLine($"[Watch] Renamed: {e.OldFullPath} -> {e.FullPath}");
-        changes.Writer.TryWrite(true);
-    }
-
-    void OnError(object sender, ErrorEventArgs e)
-    {
-        Console.Error.WriteLine($"Watcher error: {e.GetException().Message}");
-        changes.Writer.TryWrite(true);
-    }
-
-    void OnCancel(object? sender, ConsoleCancelEventArgs e)
-    {
-        e.Cancel = true;
-        cts.Cancel();
-    }
-
-    watcher.Changed += OnChanged;
-    watcher.Created += OnChanged;
-    watcher.Deleted += OnChanged;
-    watcher.Renamed += OnRenamed;
-    watcher.Error += OnError;
-
-    Console.CancelKeyPress += OnCancel;
-
-    try
-    {
-        watcher.EnableRaisingEvents = true;
-
-        Console.WriteLine($"Watching {contentDir}");
-        Console.WriteLine("Press Ctrl+C to stop.");
-
-        // Trigger initial processing.
-        changes.Writer.TryWrite(true);
-
-        while (await changes.Reader.WaitToReadAsync(cts.Token))
-        {
-            // Consume pending notifications.
-            while (changes.Reader.TryRead(out _))
-            {
-            }
-
-            // Debounce until filesystem activity settles.
-            bool hasChanges;
-
-            do
-            {
-                await Task.Delay(debounceMilliseconds, cts.Token);
-                hasChanges = false;
-
-                while (changes.Reader.TryRead(out _))
-                {
-                    hasChanges = true;
-                }
-            }
-            while (hasChanges);
-
-            cts.Token.ThrowIfCancellationRequested();
-
             try
             {
-                await ProcessContentAsync();
+                if (refresh) processor.Refresh();
+                else processor.Update(paths);
+                refresh = false;
+                break;
+            }
+            catch (IOException) when (attempt < 2)
+            {
+                // Editors can briefly lock or replace the file during a save.
+                await Task.Delay(75, token);
             }
             catch (Exception ex)
             {
                 Console.Error.WriteLine($"Content processing failed: {ex.Message}");
+                refresh = true;
+                break;
             }
         }
     }
-    catch (OperationCanceledException) when (cts.IsCancellationRequested)
-    {
-        // Normal shutdown.
-    }
-    finally
-    {
-        watcher.EnableRaisingEvents = false;
-        Console.CancelKeyPress -= OnCancel;
-    }
-
+}
+catch (OperationCanceledException) when (token.IsCancellationRequested)
+{
     Console.WriteLine("Stopped watching content.");
 }
-
-// Helpers
-
-string[] GetContentFiles(string directory, params string[] patterns)
+finally
 {
-    var files = EnumerateContentFiles(directory, patterns).ToArray();
-
-    // Ensure that flattening does not cause filename collisions.
-    var duplicates = files
-        .GroupBy(
-            x => Path.GetFileName(x),
-            StringComparer.OrdinalIgnoreCase)
-        .Where(x => x.Count() > 1)
-        .ToArray();
-
-    if (duplicates.Length > 0)
-    {
-        var conflictingFiles = string.Join(
-            Environment.NewLine,
-            duplicates.SelectMany(x => x));
-
-        throw new InvalidOperationException(
-            $"Duplicate content filenames in {directory}:" +
-            Environment.NewLine + conflictingFiles);
-    }
-
-    return files;
+    cancellation.Cancel();
+    await poll;
 }
 
-// Prune the drafts subtree before enumerating its files.
-IEnumerable<string> EnumerateContentFiles(string directory, string[] patterns)
+async Task PollAsync()
 {
-    if (IsIgnoredPath(directory))
-        yield break;
-
-    foreach (var pattern in patterns)
+    using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(125));
+    Dictionary<string, (DateTime Modified, long Length)>? previous = null;
+    try
     {
-        foreach (var file in Directory.EnumerateFiles(directory, pattern))
-            yield return file;
-    }
-
-    foreach (var child in Directory.EnumerateDirectories(directory))
-    {
-        foreach (var file in EnumerateContentFiles(child, patterns))
-            yield return file;
-    }
-}
-
-void CleanDirectory(string directory, params string[] patterns)
-{
-    foreach (var pattern in patterns)
-    {
-        foreach (var file in Directory.GetFiles(
-            directory, pattern, SearchOption.AllDirectories))
+        do
         {
-            File.Delete(file);
-        }
+            try
+            {
+                var current = processor.Snapshot();
+                if (previous is not null)
+                {
+                    foreach (var (file, stamp) in current)
+                        if (!previous.TryGetValue(file, out var old) || old != stamp) Queue(file);
+                    foreach (var file in previous.Keys)
+                        if (!current.ContainsKey(file)) Queue(file);
+                }
+                previous = current;
+            }
+            catch (IOException)
+            {
+                // A rename during enumeration will be picked up on the next tick.
+            }
+        } while (await timer.WaitForNextTickAsync(token));
     }
-}
-
-async Task WriteIndexAsync(
-    string directory,
-    string filePrefix,
-    string? name,
-    IEnumerable<PostInfo> entries)
-{
-    var chunks = entries
-        .OrderByDescending(x => x.Published)
-        .Chunk(pageSize)
-        .ToArray();
-
-    for (int i = 0; i < chunks.Length; i++)
-    {
-        var page = new ArticleIndexPage(name, chunks[i], i + 1, chunks.Length);
-        var json = JsonSerializer.Serialize(page);
-
-        await File.WriteAllTextAsync(
-            Path.Combine(directory, $"{filePrefix}-{i + 1}.json"), json);
-    }
+    catch (OperationCanceledException) when (token.IsCancellationRequested) { }
 }

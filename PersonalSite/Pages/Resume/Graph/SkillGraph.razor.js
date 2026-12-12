@@ -148,6 +148,8 @@ export function createGraph(container, data, canonicalPath) {
             scrollY,
             transform: { ...d3.zoomTransform(svg.node()) },
             moreMatches: moreMatches.property("open"),
+            exampleFilters: info.selectAll("[data-example-filter]:checked").nodes()
+                .map(el => el.dataset.exampleFilter),
             groups: info.selectAll("details[open], button[data-group][aria-pressed=true]")
                 .nodes().map(el => el.dataset.group)
         };
@@ -933,7 +935,7 @@ export function createGraph(container, data, canonicalPath) {
                         if (text) {
                             const block = item.append("div").attr("class", "graph-application-note");
                             const source = other.type === "experience" ? "Role excerpt" : "Project excerpt";
-                            block.append("strong").text(note ? "Skill note" : source);
+                            block.append("strong").text(note ? "How I used it" : source);
                             block.append("p").text(text);
                         }
                     } else if (other.description) {
@@ -954,6 +956,42 @@ export function createGraph(container, data, canonicalPath) {
             }
             if (selected.type === "company" || selected.type === "industry" || applications) {
                 section.classed("graph-wide", true);
+                const recent = [...group].sort((a, b) => {
+                    const left = otherNode(a);
+                    const right = otherNode(b);
+                    const byPeriod = (right.period ?? "").localeCompare(left.period ?? "");
+                    if (!applications) return byPeriod;
+                    return Number(right.current) - Number(left.current)
+                        || (right.lastDate ?? "").localeCompare(left.lastDate ?? "")
+                        || byPeriod;
+                });
+
+                const filters = [];
+                if (applications) {
+                    const choices = [
+                        ["notes", "With notes only", hasSkillNote],
+                        ["key", "Key skills only", edge => edge.keySkill]
+                    ].filter(([, , test]) => group.some(test) && !group.every(test));
+                    if (choices.length) {
+                        const controls = section.append("div").attr("class", "graph-filters graph-example-filters")
+                            .attr("role", "group").attr("aria-label", "Filter skill examples");
+                        for (const [name, label, test] of choices) {
+                            const field = controls.append("label");
+                            const input = field.append("input").attr("type", "checkbox")
+                                .attr("data-example-filter", name)
+                                .property("checked", history.state?.graphView?.exampleFilters?.includes(name) === true)
+                                .on("change", () => {
+                                    renderExamples();
+                                    saveView();
+                                });
+                            field.append("span").text(`${label} (${group.filter(test).length})`);
+                            filters.push(edge => !input.property("checked") || test(edge));
+                        }
+                    }
+                }
+
+                const status = filters.length ? section.append("small").attr("role", "status")
+                    .attr("class", "graph-example-status") : null;
                 const first = section.append("div");
                 const more = group.length > 6 ? section.append("details")
                     .attr("class", "graph-application-details")
@@ -964,47 +1002,24 @@ export function createGraph(container, data, canonicalPath) {
                             Boolean(history.state?.graphView?.groups?.includes(heading))) saveView();
                     }) : null;
 
-                function renderExamples(notesFirst) {
-                    const ordered = [...group].sort((a, b) => {
-                        if (notesFirst && hasSkillNote(a) !== hasSkillNote(b)) return hasSkillNote(a) ? -1 : 1;
-                        const left = otherNode(a);
-                        const right = otherNode(b);
-                        const byPeriod = (right.period ?? "").localeCompare(left.period ?? "");
-                        if (!applications) return byPeriod;
-                        return Number(right.current) - Number(left.current)
-                            || (right.lastDate ?? "").localeCompare(left.lastDate ?? "")
-                            || byPeriod;
-                    });
+                function renderExamples() {
+                    const entries = recent.filter(edge => filters.every(matches => matches(edge)));
+                    status?.text(entries.length
+                        ? `${entries.length} of ${recent.length} examples · Most recent first`
+                        : "No examples match both filters. Clear one to see more.");
                     first.selectAll("*").remove();
-                    cards(first, ordered.slice(0, 6));
+                    if (entries.length) cards(first, entries.slice(0, 6));
                     if (!more) return;
                     more.selectAll("*").remove();
-                    const remaining = ordered.slice(6);
+                    const remaining = entries.slice(6);
+                    more.property("hidden", !remaining.length);
+                    if (!remaining.length) return;
                     const notes = hasNotes ? remaining.filter(hasSkillNote).length : 0;
                     const count = notes ? ` · ${notes} more skill ${notes === 1 ? "note" : "notes"}` : "";
                     more.append("summary").text(`More examples (${remaining.length})${count}`);
                     cards(more, remaining);
                 }
-
-                // Both orders are identical when all or none of the entries have notes.
-                if (hasNotes && !group.every(hasSkillNote)) {
-                    const sort = groupHeader.append("div").attr("class", "cv-modes")
-                        .attr("role", "group").attr("aria-label", "Order skill examples");
-                    const options = sort.selectAll("button").data([false, true])
-                        .join("button").attr("type", "button")
-                        .text(recent => recent ? "Most recent" : "With notes first")
-                        .on("click", (_, recent) => {
-                            history.replaceState({ ...history.state, recentSkillExamples: recent }, "");
-                            setOrder(recent);
-                        });
-                    function setOrder(recent) {
-                        options.attr("aria-pressed", value => String(value === recent));
-                        renderExamples(!recent);
-                    }
-                    setOrder(history.state?.recentSkillExamples === true);
-                } else {
-                    renderExamples(false);
-                }
+                renderExamples();
                 continue;
             }
             if (heading === "Demonstrated skill") section.classed("graph-wide", true);

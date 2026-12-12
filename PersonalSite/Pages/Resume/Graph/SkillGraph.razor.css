@@ -586,3 +586,14 @@
     min-height: 44px;
     align-content: center;
 }
+
+.skill-graph ::deep .graph-example-filters label {
+    min-height: 2.75rem;
+    font-size: .875rem;
+}
+
+.skill-graph ::deep .graph-example-status {
+    display: block;
+    margin-bottom: .75rem;
+    color: var(--bs-secondary-color);
+}

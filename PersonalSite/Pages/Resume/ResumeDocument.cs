@@ -1,3 +1,4 @@
+using PersonalSite.Pages.Resume.Contexts;
 using System.Text.Json.Serialization;
 using PersonalSite.Pages.Resume.Education;
 using PersonalSite.Pages.Resume.Experiences;
@@ -9,6 +10,12 @@ public record CompanyAlias(string Name, string? Relationship = null);
 
 public class ResumeDocument
 {
+    [JsonIgnore]
+    public Dictionary<string, WorkContext> ContextCatalog { get; set; } = [];
+
+    [JsonPropertyName("companyContexts")]
+    public Dictionary<string, Dictionary<string, ContextUse>> CompanyContexts { get; set; } = [];
+
     [JsonPropertyName("companyAliases")]
     public Dictionary<string, CompanyAlias[]> CompanyAliases { get; set; } = [];
 

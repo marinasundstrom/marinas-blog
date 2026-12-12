@@ -1,3 +1,4 @@
+using PersonalSite.Pages.Resume.Contexts;
 using System.Text.Json.Serialization;
 using PersonalSite.Pages.Resume.Projects;
 using PersonalSite.Pages.Resume.Skills;
@@ -6,6 +7,9 @@ namespace PersonalSite.Pages.Resume.Experiences;
 
 public class Experience
 {
+    [JsonPropertyName("contexts")]
+    public Dictionary<string, ContextUse> Contexts { get; set; } = [];
+
     [JsonPropertyName("title")]
     public string Title { get; set; } = null!;
 

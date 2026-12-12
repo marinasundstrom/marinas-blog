@@ -1,3 +1,4 @@
+using PersonalSite.Pages.Resume.Contexts;
 using System.Net.Http.Json;
 using System.Text.Json;
 using PersonalSite.Pages.Resume.Skills;
@@ -15,13 +16,23 @@ public sealed record ResumePageData(
 
 public sealed class ResumeService(HttpClient http)
 {
-    // The graph only needs the work history and skill catalogue.
     public async Task<ResumeData> LoadAsync()
     {
         var document = ReadAsync<ResumeDocument>("resume");
         var skills = ReadAsync<Dictionary<string, Dictionary<string, SkillInfo>>>("skills");
-        await Task.WhenAll(document, skills);
-        return new(await document, await skills);
+        var contexts = ReadAsync<Dictionary<string, WorkContext>>("contexts");
+        await Task.WhenAll(document, skills, contexts);
+        var resume = await document;
+        resume.ContextCatalog = await contexts;
+
+        // Only the company where the work took place supplies defaults.
+        foreach (var role in resume.Experience)
+        {
+            if (!resume.CompanyContexts.TryGetValue(role.Company, out var defaults)) continue;
+            foreach (var (name, use) in defaults)
+                role.Contexts.TryAdd(name, use);
+        }
+        return new(resume, await skills);
     }
 
     public Task<string> LoadSummaryAsync() => http.GetStringAsync("/pages/resume.md");

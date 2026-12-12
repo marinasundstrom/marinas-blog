@@ -20,6 +20,23 @@
     display: none;
 }
 
+@media screen and (min-width: 1200px) {
+    .article-page {
+        --example-outset: 3rem;
+    }
+
+    .article-page:has(.toc nav a) {
+        column-gap: calc(var(--example-outset) + 2rem);
+    }
+
+    /* Only standalone examples can use the gutters, keeping nested content inside its parent. */
+    .article-page ::deep :is(.prose, .prose section) > :is(pre, table, figure, .mermaid) {
+        margin-inline: calc(-1 * var(--example-outset));
+        width: calc(100% + 2 * var(--example-outset));
+        max-width: none;
+    }
+}
+
 @media (min-width: 992px) {
     .main {
         gap: 2rem clamp(2.5rem, 5vw, 5rem);

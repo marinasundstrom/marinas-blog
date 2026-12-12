@@ -77,6 +77,13 @@
   overflow-x: auto;
 }
 
+.prose iframe[src*="youtube.com/embed/"] {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
 .prose img {
   max-width: 100%;
   height: auto;
@@ -128,6 +135,14 @@
 .prose img.left {
   margin: 0 1.25rem 1rem 0;
   float: left;
+}
+
+@media (max-width: 575.98px) {
+  .prose img:is(.left, .right) {
+    display: block;
+    float: none;
+    margin: 1rem auto;
+  }
 }
 
 .prose p + img,

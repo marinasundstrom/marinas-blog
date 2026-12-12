@@ -4,7 +4,8 @@ namespace PersonalSite.Pages.Resume.Graph;
 
 public record CompetencyGraph(
     IReadOnlyList<GraphNode> Nodes,
-    IReadOnlyList<GraphEdge> Edges
+    IReadOnlyList<GraphEdge> Edges,
+    IReadOnlyDictionary<string, RelationshipLabels> Relationships
 );
 
 public record GraphNode(
@@ -15,7 +16,8 @@ public record GraphNode(
     string? Description = null,
     int? Level = null,
     string? Period = null,
-    string? ProjectType = null,
+    string? ProjectTypeLabel = null,
+    string? ProficiencyLabel = null,
     string? BusinessArea = null,
     bool OpenSource = false,
     string? Link = null,
@@ -31,5 +33,5 @@ public record GraphEdge(
     string Type,
     bool KeySkill = false,
     string? Description = null,
-    SkillRelationshipType? RelationshipType = null
+    string? RelationshipType = null
 );

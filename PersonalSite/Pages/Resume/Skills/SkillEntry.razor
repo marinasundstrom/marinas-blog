@@ -31,7 +31,7 @@
         </span>
 
         <span class="skill-expertise">
-            @Expertise
+            @Info.ProficiencyLabel()
         </span>
     </text>;
 }
@@ -138,14 +138,4 @@ else
 
     [Parameter, EditorRequired]
     public SkillInfo Info { get; set; } = null!;
-
-    private string Expertise => Info.Level switch
-    {
-        1 => "Familiarity",
-        2 => "Working Knowledge",
-        3 => "Applied Experience",
-        4 => "Advanced Experience",
-        5 => "Core Expertise",
-        _ => "Unspecified"
-    };
 }

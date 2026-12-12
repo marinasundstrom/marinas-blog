@@ -135,19 +135,9 @@ internal sealed class SkillCatalog
                     StringComparer.OrdinalIgnoreCase.Equals(source, target))
                     continue;
 
-                var (forward, reverse) = relationship.Type switch
-                {
-                    SkillRelationshipType.DependsOn => ("Depends on", "Required by"),
-                    SkillRelationshipType.PartOf => ("Part of", "Includes"),
-                    SkillRelationshipType.SpecializationOf => ("Specialization of", "Specialized by"),
-                    SkillRelationshipType.Implements => ("Implements", "Implemented by"),
-                    SkillRelationshipType.UsedFor => ("Used for", "Supported by"),
-                    SkillRelationshipType.AlternativeTo => ("Alternative to", "Alternative to"),
-                    _ => ("Related", "Related")
-                };
-
-                Add(source, target, forward, relationship.Description);
-                Add(target, source, reverse, relationship.Description);
+                var labels = relationship.Type.Labels();
+                Add(source, target, labels.Forward, relationship.Description);
+                Add(target, source, labels.Reverse, relationship.Description);
             }
         }
 

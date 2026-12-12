@@ -13,6 +13,8 @@ public static class CompetencyGraphBuilder
             StringComparer.OrdinalIgnoreCase);
 
         var edges = new List<GraphEdge>();
+        var relationships = Enum.GetValues<SkillRelationshipType>()
+            .ToDictionary(type => type.ToString(), type => type.Labels());
 
         var edgeKeys = new HashSet<string>(
             StringComparer.OrdinalIgnoreCase);
@@ -41,9 +43,8 @@ public static class CompetencyGraphBuilder
                 StringComparison.OrdinalIgnoreCase))
                 return;
 
-            var symmetric = type == "related" &&
-                relationshipType is null or SkillRelationshipType.Related
-                    or SkillRelationshipType.AlternativeTo;
+            var relationshipKey = relationshipType?.ToString();
+            var symmetric = relationshipKey is not null && !relationships[relationshipKey].Directional;
 
             var endpoints = symmetric
                 ? string.Join("|", new[] { source, target }
@@ -56,7 +57,7 @@ public static class CompetencyGraphBuilder
                 return;
 
             edges.Add(new GraphEdge(
-                source, target, type, keySkill, description, relationshipType));
+                source, target, type, keySkill, description, relationshipKey));
         }
 
         // Create all canonical skill nodes first.
@@ -75,7 +76,8 @@ public static class CompetencyGraphBuilder
                     Type: "skill",
                     Category: category,
                     Description: skill.Comment,
-                    Level: skill.Level
+                    Level: skill.Level,
+                    ProficiencyLabel: skill.ProficiencyLabel()
                 ));
             }
         }
@@ -132,7 +134,7 @@ public static class CompetencyGraphBuilder
                 Category: project.Subtitle,
                 Description: project.Description,
                 Period: project.FormatPeriod(),
-                ProjectType: project.Type.ToString(),
+                ProjectTypeLabel: project.Type.Label(),
                 BusinessArea: project.BusinessArea,
                 OpenSource: project.OpenSource,
                 Link: project.Link,
@@ -223,7 +225,8 @@ public static class CompetencyGraphBuilder
 
         return new CompetencyGraph(
             nodes.Values.ToArray(),
-            edges
+            edges,
+            relationships
         );
     }
 }

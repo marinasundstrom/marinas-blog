@@ -10,15 +10,6 @@ const colors = {
     industry: "#b48c42"
 };
 
-const semantics = {
-    Related: ["Related", "Related"],
-    DependsOn: ["Depends on", "Required by"],
-    PartOf: ["Part of", "Includes"],
-    SpecializationOf: ["Specialization of", "Specialized by"],
-    Implements: ["Implements", "Implemented by"],
-    UsedFor: ["Used for", "Supported by"],
-    AlternativeTo: ["Alternative to", "Alternative to"]
-};
 const structural = {
     applied: ["Demonstrated skill", "Demonstrated in"],
     contains: ["Contains project", "Part of experience"],
@@ -28,17 +19,10 @@ const structural = {
     industry: ["Industry experience", "Experience in industry"]
 };
 const relation = e => e.type === "related" ? e.relationshipType : e.type;
-const names = e => semantics[relation(e)] ?? structural[e.type] ?? semantics.Related;
-const directional = e => e.type === "related" && !["Related", "AlternativeTo"].includes(relation(e));
 const endpoint = n => typeof n === "object" ? n.id : n;
 const edgeKey = e => JSON.stringify([endpoint(e.source), endpoint(e.target), e.type, e.relationshipType]);
 let graphSequence = 0;
-const projectTypeLabels = {
-    Professional: "Professional project", Independent: "Independent project",
-    Educational: "Educational project", Freelance: "Freelance project",
-    HiringAssessment: "Technical assessment"
-};
-const metadata = n => [n.company, n.employer ? `Via ${n.employer}` : null, n.category, projectTypeLabels[n.projectType], n.businessArea,
+const metadata = n => [n.company, n.employer ? `Via ${n.employer}` : null, n.category, n.projectTypeLabel, n.businessArea,
     n.openSource ? "Open source" : null, n.period].filter(Boolean);
 function appendProjectLinks(parent, node) {
     const links = [["Project website", node.link], ["Source repository", node.repository]]
@@ -55,7 +39,13 @@ function appendProjectLinks(parent, node) {
 
 export function createGraph(container, data) {
     const allNodes = data.nodes.map(n => ({ ...n }));
-    const allEdges = data.edges.map(e => ({ ...e, relationshipType: e.type === "related" ? (typeof e.relationshipType === "number" ? Object.keys(semantics)[e.relationshipType] : e.relationshipType) ?? "Related" : null }));
+    const allEdges = data.edges.map(e => ({ ...e }));
+    const relationLabels = { ...structural };
+    for (const [type, { forward, reverse }] of Object.entries(data.relationships))
+        relationLabels[type] = [forward, reverse];
+
+    const names = e => relationLabels[relation(e)] ?? relationLabels.Related;
+    const directional = e => e.type === "related" && data.relationships[e.relationshipType]?.directional;
 
     // Resolve work-project context from the complete graph, before filtering.
     const nodesById = new Map(allNodes.map(n => [n.id, n]));
@@ -82,14 +72,14 @@ export function createGraph(container, data) {
 
     let keySkillsOnly = false;
     let displayMode = "selected";
-    const enabledRelations = new Set([...Object.keys(semantics), ...Object.keys(structural)]);
+    const relationKeys = Object.keys(relationLabels);
+    const enabledRelations = new Set(relationKeys);
     const markerId = `skill-graph-arrow-${++graphSequence}`;
     let selectedId = null;
     let simulation;
     let restoring = true;
     let pendingCenter = false;
     const typeKeys = Object.keys(colors);
-    const relationKeys = [...Object.keys(structural), ...Object.keys(semantics)];
     const typeInputs = new Map();
     function readState() {
         const p = new URL(location.href).searchParams;
@@ -184,17 +174,17 @@ export function createGraph(container, data) {
     advanced.append("summary").text("Relationship filters");
     const relationFilters = advanced.append("div").attr("class", "graph-filters mt-2");
     const relationInputs = relationFilters.selectAll("label")
-        .data([...Object.keys(structural), ...Object.keys(semantics)])
+        .data(relationKeys)
         .join("label");
     relationInputs.append("input").attr("type", "checkbox").property("checked", d => enabledRelations.has(d))
         .on("change", function (_, type) {
             this.checked ? enabledRelations.add(type) : enabledRelations.delete(type);
             render();
         });
-    relationInputs.append("span").text(type => (semantics[type] ?? structural[type])[0]);
+    relationInputs.append("span").text(type => relationLabels[type][0]);
     advanced.append("button").attr("type", "button").attr("class", "btn btn-sm btn-outline-secondary mt-2")
         .text("Select all relationships").on("click", () => {
-            for (const type of [...Object.keys(structural), ...Object.keys(semantics)]) enabledRelations.add(type);
+            for (const type of relationKeys) enabledRelations.add(type);
             relationInputs.select("input").property("checked", true);
             render();
         });
@@ -284,8 +274,6 @@ export function createGraph(container, data) {
         .attr("role", "tooltip").style("display", "none");
     let previewAnchor = null;
     let previewTimer;
-    const proficiency = ["Unspecified", "Familiarity", "Working Knowledge",
-        "Applied Experience", "Advanced Experience", "Core Expertise"];
     function hidePreview() {
         clearTimeout(previewTimer);
         previewAnchor?.removeAttribute("aria-describedby");
@@ -310,13 +298,13 @@ export function createGraph(container, data) {
         const header = preview.append("div").attr("class", "popover-header");
         header.append("span").attr("class", "graph-legend-dot d-inline-block me-2").style("background", colors[d.type]);
         header.append("strong").text(d.label);
-        const kind = d.type === "independent-project" ? projectTypeLabels[d.projectType] || "Standalone project" :
+        const kind = d.type === "independent-project" ? d.projectTypeLabel || "Standalone project" :
             ({skill: "Skill", experience: "Professional experience", company: "Company", project: "Work project", industry: "Industry"})[d.type];
         header.append("div").attr("class", "small text-body-secondary mt-1").text(kind);
         const body = preview.append("div").attr("class", "popover-body");
         const rows = [["Company", d.company], ["Via", d.employer],
             [d.type === "skill" ? "Area" : "Context", d.category], ["Period", d.period],
-            ["Business area", d.businessArea], ["Proficiency", d.type === "skill" ? proficiency[d.level] : null],
+            ["Business area", d.businessArea], ["Proficiency", d.type === "skill" ? d.proficiencyLabel : null],
             ["Source", d.openSource ? "Open source" : null]];
         for (const [label, value] of rows) {
             if (!value) continue;
@@ -361,7 +349,7 @@ export function createGraph(container, data) {
                 lines.push(d.company || "Work project");
                 if (d.period) lines.push(d.period);
             } else if (d.type === "independent-project") {
-                lines.push(projectTypeLabels[d.projectType] || "Standalone project");
+                lines.push(d.projectTypeLabel || "Standalone project");
                 if (d.period) lines.push(d.period);
             }
             label.attr("dy", null).selectAll("tspan").data(lines).join("tspan")

@@ -1,5 +1,7 @@
 @using PersonalSite.Markdown
 
+@{ var projectTypeLabel = Model.Type.Label(); }
+
 <details class="resume-item resume-project-item">
     <summary class="resume-row">
         @if (!string.IsNullOrWhiteSpace(Model.Logo))
@@ -28,12 +30,12 @@
             {
                 <span class="resume-meta">@period</span>
             }
-            @if (ProjectTypeLabel is not null || Model.OpenSource)
+            @if (projectTypeLabel is not null || Model.OpenSource)
             {
                 <span class="project-classifications">
-                    @if (ProjectTypeLabel is not null)
+                    @if (projectTypeLabel is not null)
                     {
-                        <span class="project-classification">@ProjectTypeLabel</span>
+                        <span class="project-classification">@projectTypeLabel</span>
                     }
                     @if (Model.OpenSource)
                     {
@@ -76,14 +78,4 @@
 @code {
     [Parameter, EditorRequired]
     public ExperienceProject Model { get; set; } = null!;
-
-    private string? ProjectTypeLabel => Model.Type switch
-    {
-        ExperienceProjectType.Professional => "Professional project",
-        ExperienceProjectType.Independent => "Independent project",
-        ExperienceProjectType.Educational => "Educational project",
-        ExperienceProjectType.Freelance => "Freelance project",
-        ExperienceProjectType.HiringAssessment => "Technical assessment",
-        _ => null
-    };
 }

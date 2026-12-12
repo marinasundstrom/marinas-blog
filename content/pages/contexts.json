@@ -39,6 +39,10 @@
         "category": "Ways of working",
         "description": "Helping colleagues understand a system or adopt a technology through guidance and documentation."
     },
+    "Collaboration with product specialists": {
+        "category": "Ways of working",
+        "description": "Working with product specialists to understand how a product is used and how it should behave."
+    },
     "Joint testing with product specialists": {
         "category": "Ways of working",
         "description": "Validating software together with someone who knows the product and its operating environment."

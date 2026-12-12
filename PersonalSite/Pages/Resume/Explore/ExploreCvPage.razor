@@ -7,6 +7,7 @@
 
 <ResumeContainer Title="Explore CV" CurrentPath="/cv/explore">
     <article class="explore-cv">
+        @{ var entered = CvSearch.Parse(input); }
         <div class="d-print-none">
             @if (failed)
             {
@@ -20,81 +21,143 @@
             else
             {
                 <div class="chooser">
-                    <div role="group" aria-label="Choose a view" class="cv-modes">
-                        <button aria-pressed="@Pressed(!tailor)" @onclick="() => tailor = false">Match criteria</button>
-                        <button aria-pressed="@Pressed(tailor)" @onclick="() => tailor = true">Tailor CV</button>
-                    </div>
-                    <p class="mt-3">@(tailor ? "Choose skills to build a printable CV with relevant roles and projects."
-                        : "Check each requirement against documented skills, industries, employers and project titles.")</p>
-                    <form @onsubmit="Run" @onsubmit:preventDefault>
-                        <label class="fw-semibold" for="interests">@(tailor ? "Skills of interest" : "Your criteria")</label>
-                        <div class="search-row">
-                            <input id="interests" class="form-control" placeholder="C#, Azure, Blazor" maxlength="300"
-                                   @bind="input" @bind:event="oninput" @bind:after="ClearResults" aria-describedby="hint" />
-                            <button class="btn btn-primary" disabled="@string.IsNullOrWhiteSpace(input)">@(tailor ? "Build CV" : "Check matches")</button>
+                    @if (!tailor || terms.Length == 0)
+                    {
+                        <div class="profile">
+                            <img src="/images/profile.jpeg" alt="" width="68" height="68" />
+                            <div>
+                                <h2>@SiteMetadata.Name</h2>
+                                <span>Software engineer · Skåne, Sweden</span>
+                            </div>
                         </div>
-                        <small id="hint" class="text-body-secondary">Separate terms with commas. Searches stay in this browser.</small>
-                    </form>
+                        <p class="lead-in">@profile</p>
+                    }
+                    <div role="group" aria-label="Choose a view" class="cv-modes">
+                        <button aria-pressed="@Pressed(!tailor)" @onclick="() => ChangeMode(false)">Check requirements</button>
+                        <button aria-pressed="@Pressed(tailor)" @onclick="() => ChangeMode(true)">Tailor CV</button>
+                    </div>
+                    <p class="instructions">@(tailor ? "Choose a focus, then select the roles and projects to include in a printable CV."
+                        : "See where I’ve used each skill, which requirements have supporting examples and which are missing from my CV.")</p>
+                    <div role="search">
+                        <label class="fw-semibold" for="interests">@(tailor ? "Skills or areas of interest" : "Skills, industries, companies or projects")</label>
+                        <div class="search-row">
+                            <SkillInput @bind-Value="input" @bind-Value:after="ClearResults" Complete="search.Complete" Submit="Run" />
+                            <button class="action" disabled="@(entered.Length == 0)" @onclick="Run">@(tailor ? "Preview CV" : "Check matches")</button>
+                        </div>
+                        <small id="hint">Separate terms with commas. Your search stays in this browser.</small>
+                    </div>
                     <div class="examples">
-                        @foreach (var term in new[] { "C#", ".NET", "Azure", "Blazor", "React", "System integration" })
+                        @foreach (var term in new[] { "C#", ".NET", "Microsoft Azure", "Blazor", "React", "System integration" })
                         {
-                            <button @onclick="() => Add(term)" disabled="@CvSearch.Parse(input).Contains(term, StringComparer.OrdinalIgnoreCase)">+ @term</button>
+                            var active = entered.Contains(term, StringComparer.OrdinalIgnoreCase);
+                            <button type="button" aria-pressed="@Pressed(active)" @onclick="() => Toggle(term)">@(active ? "✓" : "+") @term</button>
                         }
                         @if (input.Length > 0)
                         {
                             <button @onclick="Reset">Clear</button>
                         }
                     </div>
+                    @if (!tailor && entered.Any(t => search.Skill(t) != null))
+                    {
+                        <fieldset class="levels">
+                            <legend>Minimum skill levels <small>(optional)</small></legend>
+                            @foreach (var term in entered)
+                            {
+                                if (search.Skill(term) is not { } skill) continue;
+                                <label>
+                                    <span>@skill.Label</span>
+                                    <select value="@minimums.GetValueOrDefault(term)" @onchange="e => SetMinimum(term, e)">
+                                        <option value="0">Any level</option>
+                                        @for (int level = 1; level <= 5; level++)
+                                        {
+                                            <option value="@level">@SkillLabels.ProficiencyLabel(level)</option>
+                                        }
+                                    </select>
+                                </label>
+                            }
+                        </fieldset>
+                    }
                 </div>
             }
         </div>
 
         @if (terms.Length > 0)
         {
-            <div class="report">
+            <div class="report @(tailor && included.Count > 0 ? null : "d-print-none")">
+                @{
+                    var selected = matches.Where(m => included.Contains(m.Entry.Node.Id)).ToArray();
+                    var matchedCount = terms.Count(t => matches.Any(m => m.ByTerm.ContainsKey(t)));
+                }
                 <div class="report-heading">
                     <div>
-                        <h2 tabindex="-1" @ref="reportTitle">@SiteMetadata.Name</h2>
-                        <div>Software engineer · @(tailor ? "Selected experience" : "Criteria report")</div>
-                        <a class="d-none d-print-inline" href="@(SiteMetadata.SiteUrl)/cv">@(SiteMetadata.SiteUrl)/cv</a>
+                        <h2 tabindex="-1" @ref="reportTitle">
+                            <span class="d-print-none">@(tailor ? "CV preview" : "Requirement matches")</span>
+                            <span class="d-none d-print-inline">@SiteMetadata.Name</span>
+                        </h2>
                     </div>
-                    @if (matches.Length > 0)
+                    @if (tailor && selected.Length > 0)
                     {
-                        <button class="btn btn-outline-secondary d-print-none" @onclick="Print">Print / Save PDF</button>
+                        <button class="secondary d-print-none" @onclick="Print">Print / Save PDF</button>
                     }
                 </div>
-                <p role="status" class="mt-3">
+                <div role="status" class="status d-print-none">
                     @if (tailor)
                     {
-                        <span class="d-print-none">Showing @(showAll ? matches.Length : examples.Length) of @matches.Length matching entries.</span>
+                        <strong>@selected.Length of @matches.Length matching entries selected</strong>
+                        <small class="d-block">The PDF includes my profile, LinkedIn and full CV links, and the entries you select below.</small>
                     }
                     else
                     {
-                        <span>Criteria with documented matches · @terms.Count(t => matches.Any(m => m.ByTerm.ContainsKey(t))) of @terms.Length</span>
-                        <small class="d-block">Roles and their projects are counted separately. Examples with more matching criteria appear first.</small>
+                        <strong>@matchedCount of @terms.Length requirements met</strong>
+                        <small class="d-block">Levels are my overall self-assessments. Each match also needs a documented role or project.</small>
                     }
-                </p>
+                </div>
                 @if (printFailed)
                 {
                     <p class="d-print-none" role="alert">Use the Print command in your browser menu.</p>
                 }
                 @if (!tailor)
                 {
+                    <ul class="outcomes">
+                        @foreach (var term in terms)
+                        {
+                            var skill = search!.Skill(term);
+                            var minimum = minimums.GetValueOrDefault(term);
+                            var met = matches.Any(m => m.ByTerm.ContainsKey(term));
+                            var outcome = met ? "Met" : minimum > 0 && (skill?.Level is null or 0)
+                                ? "No rating" : skill?.Level < minimum ? "Below minimum" : "No documented example";
+                            <li>
+                                <div>
+                                    <strong>@(skill?.Label ?? term)</strong>
+                                    @if (skill != null)
+                                    {
+                                        <small class="d-block">@(skill.ProficiencyLabel ?? "Unrated") · Minimum @(minimum == 0 ? "any level" : SkillLabels.ProficiencyLabel(minimum))</small>
+                                    }
+                                </div>
+                                <span class="outcome @(met ? "met" : null)">@(met ? "✓ " : "")@outcome</span>
+                            </li>
+                        }
+                    </ul>
+                    @if (matches.Length > 0)
+                    {
+                        <h3>Supporting examples</h3>
+                        <small>Roles and projects are counted separately. Examples with a note about the skill appear first.</small>
+                    }
+                    else
+                    {
+                        <p>Try a broader term or adjust the minimum level.</p>
+                    }
                     @foreach (var term in terms)
                     {
-                        var hits = matches.Where(m => m.ByTerm.ContainsKey(term)).ToArray();
+                        var hits = matches.Where(m => m.ByTerm.ContainsKey(term))
+                            .OrderByDescending(m => m.ByTerm[term].Any(e => !string.IsNullOrWhiteSpace(e.Note)))
+                            .ToArray();
+                        if (hits.Length == 0) continue;
                         var roles = hits.Count(hit => hit.Entry.Node.Type == "experience");
                         var projects = hits.Length - roles;
                         <section class="criterion">
-                            <h3>@term</h3>
-                            @if (hits.Length > 0)
-                            {
-                                <div class="counts">@roles @(roles == 1 ? "role" : "roles") · @projects @(projects == 1 ? "project" : "projects")</div>
-                            }
-                            @if (hits.Length == 0)
-                            {
-                                <p>No documented match.<span class="d-print-none"> Try a broader term or another spelling.</span></p>
-                            }
+                            <h4>@(search!.Skill(term)?.Label ?? term)</h4>
+                            <div class="counts">@roles @(roles == 1 ? "role" : "roles") · @projects @(projects == 1 ? "project" : "projects")</div>
                             @foreach (var hit in hits.Take(3))
                             {
                                 @CriterionExample(hit, term)
@@ -111,10 +174,6 @@
                             }
                         </section>
                     }
-                    @if (matches.Length > 0)
-                    {
-                        <button class="btn btn-primary mt-3 d-print-none" @onclick="BuildFromReport">Build CV from these matches</button>
-                    }
                 }
                 else if (matches.Length == 0)
                 {
@@ -122,12 +181,37 @@
                 }
                 else
                 {
-                    <p class="focus">@(string.Join(" · ", terms.Where(t => (showAll ? matches : examples).Any(m => m.ByTerm.ContainsKey(t)))))</p>
-                    @if (matches.Length > Limit)
+                    <details class="picker d-print-none">
+                        <summary>Choose roles and projects</summary>
+                        <div class="examples">
+                            <button @onclick="Suggest">Suggested selection</button>
+                            <button @onclick="() => Select(matches)">Select all</button>
+                            <button @onclick="included.Clear">Clear selection</button>
+                        </div>
+                        @foreach (var match in matches)
+                        {
+                            var entry = match.Entry;
+                            <label>
+                                <input type="checkbox" checked="@included.Contains(entry.Node.Id)"
+                                       @onchange="e => SetIncluded(entry.Node.Id, e.Value is true)" />
+                                <span>@entry.Title <small>@entry.Kind · @entry.Period</small></span>
+                            </label>
+                        }
+                    </details>
+                    @if (selected.Length > 0)
                     {
-                        <label class="d-print-none"><input type="checkbox" @bind="showAll" /> Include all @matches.Length entries instead of the top @Limit</label>
+                        <header class="cv-identity">
+                            <h3 class="d-print-none">@SiteMetadata.Name</h3>
+                            <div>Software engineer · Skåne, Sweden</div>
+                            <div class="contact">
+                                <a href="@(SiteMetadata.SiteUrl)/cv">sundstrom.dev/cv</a>
+                                <a href="@SiteMetadata.LinkedInUrl">linkedin.com/in/marinasundstrom</a>
+                            </div>
+                            <p>@profile</p>
+                        </header>
+                        <p class="focus">@string.Join(" · ", selected.SelectMany(m => m.Evidence).Select(e => e.Label).Distinct(StringComparer.OrdinalIgnoreCase))</p>
                     }
-                    @foreach (var group in (showAll ? matches : examples)
+                    @foreach (var group in selected
                         .GroupBy(m => m.Entry.Node.Type == "experience" ? "Experience" : "Projects").OrderBy(g => g.Key))
                     {
                         <h3 class="mt-4">@group.Key</h3>
@@ -154,8 +238,18 @@
 @code {
     private const int Limit = 6;
     private CvSearch? search;
-    private bool failed, tailor, showAll, printFailed;
-    private CvMatch[] examples = [];
+    private bool failed, tailor, printFailed;
+    private string profile = "";
+    private HashSet<string> included = [];
+
+    private void Select(IEnumerable<CvMatch> entries) => included = entries.Select(m => m.Entry.Node.Id).ToHashSet();
+    private void Suggest() => Select(CvSearch.SelectExamples(matches, Limit));
+
+    private void SetIncluded(string id, bool value)
+    {
+        if (value) included.Add(id);
+        else included.Remove(id);
+    }
     private ElementReference reportTitle;
     private bool focusReport;
 
@@ -181,6 +275,7 @@
         <small>@entry.Kind@if (entry.Period is not null) {<span> · @entry.Period</span>}</small>
     </div>;
 
+    private readonly Dictionary<string, int> minimums = new(StringComparer.OrdinalIgnoreCase);
     private string input = "";
     private string[] terms = [];
     private CvMatch[] matches = [];
@@ -190,7 +285,15 @@
     private async Task LoadAsync()
     {
         failed = false;
-        try { search = new(await Resumes.LoadAsync()); }
+        try
+        {
+            var resume = Resumes.LoadAsync();
+            var summary = Resumes.LoadSummaryAsync();
+            await Task.WhenAll(resume, summary);
+            profile = (await summary).ReplaceLineEndings("\n").Split("\n\n", StringSplitOptions.TrimEntries)
+                .FirstOrDefault(p => p.Length > 0 && !p.StartsWith('#')) ?? "";
+            search = new(await resume);
+        }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
         {
             failed = true;
@@ -198,26 +301,45 @@
     }
 
     private static string Pressed(bool value) => value ? "true" : "false";
-    private void ClearResults() { terms = []; matches = []; showAll = false; }
-    private void Reset() { input = ""; ClearResults(); }
-    private void Add(string term)
+    private void ClearResults()
     {
-        input = string.Join(", ", CvSearch.Parse(input).Append(term));
+        terms = [];
+        matches = [];
+        included.Clear();
+        printFailed = false;
+        foreach (var key in minimums.Keys.Except(CvSearch.Parse(input), StringComparer.OrdinalIgnoreCase).ToArray())
+            minimums.Remove(key);
+    }
+
+    private void SetMinimum(string term, ChangeEventArgs args)
+    {
+        minimums[term] = int.Parse((string)args.Value!);
+        ClearResults();
+    }
+    private void Reset() { input = ""; ClearResults(); }
+    private void Toggle(string term)
+    {
+        var items = CvSearch.Parse(input).ToList();
+        if (items.RemoveAll(item => item.Equals(term, StringComparison.OrdinalIgnoreCase)) == 0)
+            items.Add(term);
+        input = string.Join(", ", items);
         ClearResults();
     }
 
     private void Run()
     {
         terms = CvSearch.Parse(input);
-        matches = search!.Find(terms);
-        examples = CvSearch.SelectExamples(matches, Limit);
+        input = string.Join(", ", terms);
+        matches = search!.Find(terms, tailor ? null : minimums);
+        if (tailor) Suggest();
         focusReport = terms.Length > 0;
     }
 
-    private void BuildFromReport()
+    private void ChangeMode(bool value)
     {
-        tailor = true;
-        focusReport = true;
+        if (tailor == value) return;
+        tailor = value;
+        ClearResults();
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

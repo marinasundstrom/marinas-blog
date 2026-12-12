@@ -1,0 +1,73 @@
+<div class="skill-input">
+    <input id="interests" @ref="field" placeholder="C#, Azure, Blazor" maxlength="300"
+           autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="skill-options"
+           aria-expanded="@(options.Length > 0 ? "true" : "false")"
+           aria-activedescendant="@(active < 0 ? null : $"skill-option-{active}")"
+           value="@Value" @oninput="Edit" @onkeydown="KeyDown" @onblur="Close" aria-describedby="hint" />
+    <div id="skill-options" role="listbox" aria-label="Suggested skills" hidden="@(options.Length == 0)">
+        @for (int i = 0; i < options.Length; i++)
+        {
+            var index = i;
+            <button type="button" role="option" id="skill-option-@index" tabindex="-1"
+                    aria-selected="@(active == index ? "true" : "false")" @onmousedown:preventDefault
+                    @onclick="() => Choose(index)">@options[index]</button>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Value { get; set; } = "";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    [Parameter, EditorRequired] public Func<string, IEnumerable<string>> Complete { get; set; } = null!;
+    [Parameter] public EventCallback Submit { get; set; }
+
+    private ElementReference field;
+    private string[] options = [];
+    private int active = -1;
+    private string prefix = "";
+
+    private async Task Edit(ChangeEventArgs args)
+    {
+        var value = args.Value?.ToString() ?? "";
+        var start = value.LastIndexOfAny([',', ';']) + 1;
+        prefix = value[..start].TrimEnd();
+        var fragment = value[start..].Trim();
+        var existing = CvSearch.Parse(prefix);
+        active = -1;
+        options = fragment.Length == 0 ? [] : Complete(fragment)
+            .Where(s => !existing.Contains(s, StringComparer.OrdinalIgnoreCase))
+            .Take(6).ToArray();
+        if (options.FirstOrDefault()?.Equals(fragment, StringComparison.OrdinalIgnoreCase) == true)
+            Close();
+        await ValueChanged.InvokeAsync(value);
+    }
+
+    private void Close()
+    {
+        active = -1;
+        options = [];
+    }
+
+    private async Task Choose(int index)
+    {
+        var name = options[index];
+        Close();
+        await ValueChanged.InvokeAsync((prefix.Length > 0 ? prefix + " " : "") + name + ", ");
+        await field.FocusAsync();
+    }
+
+    private async Task KeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key == "Escape") Close();
+        else if (args.Key == "Enter")
+        {
+            if (active >= 0) await Choose(active);
+            else { Close(); await Submit.InvokeAsync(); }
+        }
+        else if (options.Length > 0)
+        {
+            if (args.Key == "ArrowDown") active = (active + 1) % options.Length;
+            if (args.Key == "ArrowUp") active = active <= 0 ? options.Length - 1 : active - 1;
+        }
+    }
+}

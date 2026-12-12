@@ -4,7 +4,9 @@ public record RelationshipLabels(string Forward, string Reverse, bool Directiona
 
 internal static class SkillLabels
 {
-    public static string ProficiencyLabel(this SkillInfo skill) => skill.Level switch
+    public static string ProficiencyLabel(this SkillInfo skill) => ProficiencyLabel(skill.Level);
+
+    public static string ProficiencyLabel(int level) => level switch
     {
         1 => "Familiarity",
         2 => "Working Knowledge",

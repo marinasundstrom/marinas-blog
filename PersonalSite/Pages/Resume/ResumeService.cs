@@ -24,10 +24,12 @@ public sealed class ResumeService(HttpClient http)
         return new(await document, await skills);
     }
 
+    public Task<string> LoadSummaryAsync() => http.GetStringAsync("/pages/resume.md");
+
     public async Task<ResumePageData> LoadPageAsync()
     {
         var resume = LoadAsync();
-        var summary = http.GetStringAsync("/pages/resume.md");
+        var summary = LoadSummaryAsync();
         var stacks = ReadAsync<Dictionary<string, StackInfo>>("stacks");
         await Task.WhenAll(resume, summary, stacks);
         return new(await resume, await summary, await stacks);

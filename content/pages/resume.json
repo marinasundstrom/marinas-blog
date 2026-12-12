@@ -1513,7 +1513,7 @@
             "current": false,
             "startDate": "2014-08-01",
             "endDate": "2016-03-01",
-            "description": "I continued developing BLIS Messenger and BLIS Programmer with other developers. BLIS remained a focus throughout my time as System Developer as my responsibilities expanded to include systems supporting broadband, fibre, IT and communications. I worked across desktop applications, hardware communication, provisioning, customer management, incident handling, web applications, and integrations with external systems. It was an environment where I could move between product software and operational systems and where I developed much of my early understanding of MVVM, dependency injection, async programming, testing, and software design.",
+            "description": "I continued developing BLIS Messenger and BLIS Programmer with other developers while also working on internal systems for broadband and fibre provisioning, customer management and incident handling. For a customer, I built a separate desktop application that connected directly to FDT’s SQL database to provide a specialized view of the item register. My work across desktop and web applications, hardware communication and external integrations helped me develop my understanding of MVVM, dependency injection, asynchronous programming, testing and software design.",
             "skills": {
                 ".NET": {},
                 "C#": {
@@ -1590,7 +1590,7 @@
                         "Customer solutions": {},
                         "Consulting assignment": {}
                     },
-                    "description": "Developed a specialized item-register application for a customer.",
+                    "description": "I built a standalone WPF application in C# that queried FDT’s SQL database directly using T-SQL. It gave the customer a specialized view of the item register.",
                     "skills": {
                         "C#": {
                             "keySkill": true

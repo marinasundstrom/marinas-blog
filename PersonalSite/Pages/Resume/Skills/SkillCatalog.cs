@@ -20,10 +20,7 @@ internal sealed class SkillCatalog
             .ToLookup(x => x.Name, x => x.Application, StringComparer.OrdinalIgnoreCase);
 
         projects = data.Resume.Document.Projects
-            .OrderByDescending(project => project.Current)
-            .ThenByDescending(project => project.EndDate ?? project.StartDate, StringComparer.Ordinal)
-            .ThenByDescending(project => project.StartDate, StringComparer.Ordinal)
-            .ThenBy(project => project.Title, StringComparer.OrdinalIgnoreCase)
+            .InResumeOrder()
             .SelectMany(project => (project.Skills ?? []).Select(pair =>
                 (pair.Key, Application: new SkillProject(project, pair.Value))))
             .ToLookup(x => x.Key, x => x.Application, StringComparer.OrdinalIgnoreCase);
@@ -97,10 +94,10 @@ internal sealed class SkillCatalog
             var period = $"{experience.StartDate:yyyy-MM} – {(experience.Current ? "Present" : experience.EndDate?.ToString("yyyy-MM"))}";
             Add($"{experience.Company} · {experience.Title}", period, experience.Skills);
             foreach (var project in experience.Projects ?? [])
-                Add($"{experience.Company} · {project.Title}", FormatProjectPeriod(project) is { Length: > 0 } date ? date : period, project.Skills);
+                Add($"{experience.Company} · {project.Title}", project.FormatPeriod() ?? period, project.Skills);
         }
         foreach (var project in data.Resume.Document.Projects ?? [])
-            Add(project.Title, FormatProjectPeriod(project), project.Skills);
+            Add(project.Title, project.FormatPeriod() ?? string.Empty, project.Skills);
         foreach (var entry in evidence.OrderByDescending(x => x.Skills.Length).ThenByDescending(x => x.Period, StringComparer.Ordinal))
             yield return entry;
     }
@@ -161,14 +158,4 @@ internal sealed class SkillCatalog
     public IReadOnlyList<RelatedSkillView> GetRelatedSkills(string skillName) =>
         skillRelationshipIndex.TryGetValue(skillName, out var entries)
             ? entries : Array.Empty<RelatedSkillView>();
-
-    public static string FormatProjectPeriod(ExperienceProject project)
-    {
-        var end = project.Current ? "Present" : project.EndDate;
-        if (string.IsNullOrWhiteSpace(project.StartDate))
-            return end ?? "";
-        return string.IsNullOrWhiteSpace(end)
-            ? project.StartDate
-            : $"{project.StartDate} – {end}";
-    }
 }

@@ -1,7 +1,10 @@
 <div class="py-2">
     <div class="d-flex flex-wrap justify-content-between gap-2">
         <strong>@Title</strong>
-        <span>@Period</span>
+        @if (Period is not null)
+        {
+            <span>@Period</span>
+        }
     </div>
     @if (!string.IsNullOrWhiteSpace(Subtitle))
     {
@@ -23,7 +26,7 @@
 
 @code {
     [Parameter, EditorRequired] public string Title { get; set; } = null!;
-    [Parameter, EditorRequired] public string Period { get; set; } = null!;
+    [Parameter, EditorRequired] public string? Period { get; set; }
     [Parameter] public string? Subtitle { get; set; }
     [Parameter] public string? Project { get; set; }
     [Parameter] public bool KeySkill { get; set; }

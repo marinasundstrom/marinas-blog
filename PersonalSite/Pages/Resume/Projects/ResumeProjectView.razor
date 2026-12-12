@@ -24,9 +24,9 @@
             {
                 <span class="project-business-area">@Model.BusinessArea</span>
             }
-            @if (!string.IsNullOrWhiteSpace(Period))
+            @if (Model.FormatPeriod() is { } period)
             {
-                <span class="resume-meta">@Period</span>
+                <span class="resume-meta">@period</span>
             }
             @if (ProjectTypeLabel is not null || Model.OpenSource)
             {
@@ -76,8 +76,6 @@
 @code {
     [Parameter, EditorRequired]
     public ExperienceProject Model { get; set; } = null!;
-
-    private string Period => string.Join(" – ", new[] { Model.StartDate, Model.Current ? "Present" : Model.EndDate }.Where(x => !string.IsNullOrWhiteSpace(x)));
 
     private string? ProjectTypeLabel => Model.Type switch
     {

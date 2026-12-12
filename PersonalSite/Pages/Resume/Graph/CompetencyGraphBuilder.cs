@@ -131,7 +131,7 @@ public static class CompetencyGraphBuilder
                     : "project",
                 Category: project.Subtitle,
                 Description: project.Description,
-                Period: FormatProjectPeriod(project),
+                Period: project.FormatPeriod(),
                 ProjectType: project.Type.ToString(),
                 BusinessArea: project.BusinessArea,
                 OpenSource: project.OpenSource,
@@ -225,16 +225,5 @@ public static class CompetencyGraphBuilder
             nodes.Values.ToArray(),
             edges
         );
-    }
-
-    private static string? FormatProjectPeriod(
-        ExperienceProject project)
-    {
-        if (project.StartDate is null)
-            return null;
-
-        return string.Join(" – ", new[] { project.StartDate,
-            project.Current ? "Present" : project.EndDate }
-            .Where(x => !string.IsNullOrWhiteSpace(x)));
     }
 }

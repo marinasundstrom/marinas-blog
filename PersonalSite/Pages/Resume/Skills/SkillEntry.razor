@@ -106,7 +106,7 @@
                             {
                                 var project = application.Project;
                                 <SkillApplication Title="@project.Title" Subtitle="@project.Subtitle"
-                                                  Period="@SkillCatalog.FormatProjectPeriod(project)"
+                                                  Period="@project.FormatPeriod()"
                                                   KeySkill="@application.Application.KeySkill"
                                                   Description="@application.Application.Description" />
                             }

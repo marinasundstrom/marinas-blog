@@ -1,8 +1,4 @@
-@foreach (var project in Items
-    .OrderByDescending(x => x.Current)
-    .ThenByDescending(x => x.EndDate ?? x.StartDate, StringComparer.Ordinal)
-    .ThenByDescending(x => x.StartDate, StringComparer.Ordinal)
-    .ThenBy(x => x.Title, StringComparer.OrdinalIgnoreCase))
+@foreach (var project in Items.InResumeOrder())
 {
     <ResumeProjectView @key="project" Model="@project" />
 }

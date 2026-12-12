@@ -170,14 +170,6 @@ hr {
 }
 
 /* Shared Bootstrap components */
-.card {
-  --bs-card-bg: var(--card-surface);
-  --bs-card-border-color: rgba(0, 0, 0, .06);
-  box-shadow:
-    0 2px 8px rgba(0, 0, 0, .04),
-    0 6px 20px rgba(0, 0, 0, .06);
-}
-
 .popover {
   --bs-popover-bg: var(--card-surface);
   --bs-popover-border-color: var(--bs-border-color);

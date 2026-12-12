@@ -4,6 +4,16 @@
     --entry-inset: 1rem;
 }
 
+.resume-page ::deep .resume-section {
+    margin-top: clamp(2.25rem, 5vw, 3.5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--site-rule);
+}
+
+.resume-page ::deep .resume-section h2 {
+    font-size: clamp(1.45rem, 1.1rem + 1vw, 1.8rem);
+}
+
 /* Shared layout for experience, education and standalone project entries. */
 .resume-hint {
     font-size: .875rem;

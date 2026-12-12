@@ -156,9 +156,9 @@ export function createGraph(container, data, canonicalPath) {
             scrollY,
             transform: { ...d3.zoomTransform(svg.node()) },
             moreMatches: moreMatches.property("open"),
-            exampleFilters: info.selectAll("[data-example-filter]:checked").nodes()
+            exampleFilters: article.selectAll("[data-example-filter]:checked").nodes()
                 .map(el => el.dataset.exampleFilter),
-            groups: info.selectAll("details[open], button[data-group][aria-pressed=true]")
+            groups: article.selectAll("details[open], button[data-group][aria-pressed=true]")
                 .nodes().map(el => el.dataset.group)
         };
         history.replaceState({ ...history.state, graphView }, "");
@@ -383,7 +383,7 @@ export function createGraph(container, data, canonicalPath) {
             pendingCenter = simulation.alpha() > simulation.alphaMin();
             centerSelected();
         }
-        reveal(article, info.select("h2"));
+        reveal(article, article.select("h2"));
     }
 
     function reveal(target, focus = target) {
@@ -395,9 +395,8 @@ export function createGraph(container, data, canonicalPath) {
     const labelLayer = viewport.append("g").attr("class", "graph-edge-labels");
     const nodeLayer = viewport.append("g");
 
-    const article = root.append("article").attr("id", "article").attr("class", "card graph-info")
+    const article = root.append("article").attr("id", "article").attr("class", "graph-info")
         .attr("aria-labelledby", markerId + "-title");
-    const info = article.append("div").attr("class", "card-body m-md-4");
 
     function renderSelection(selected, connectionCount) {
         frame.property("hidden", readingArticle);
@@ -416,7 +415,7 @@ export function createGraph(container, data, canonicalPath) {
     function revealLinkedArticle() {
         if (!readingArticle) return;
         scrollFrame = requestAnimationFrame(() => {
-            if (readingArticle) reveal(article, info.select("h2"));
+            if (readingArticle) reveal(article, article.select("h2"));
         });
     }
 
@@ -847,11 +846,11 @@ export function createGraph(container, data, canonicalPath) {
     }
 
     function renderDetails(selected) {
-        info.selectAll("*").remove();
+        article.selectAll("*").remove();
         article.property("hidden", !selected);
         if (!selected) return;
 
-        const header = info.append("header");
+        const header = article.append("header");
         const top = header.append("div").attr("class", "graph-info-top");
         appendKind(top, selected);
         backToGraph(top);
@@ -864,7 +863,7 @@ export function createGraph(container, data, canonicalPath) {
         appendLinks(header, selected, articleData?.reference);
 
         if (articleData?.achievements?.length) {
-            const contributions = info.append("section").attr("class", "graph-contributions");
+            const contributions = article.append("section").attr("class", "graph-contributions");
             contributions.append("h3").text("Key contributions");
             const list = contributions.append("ul");
             for (const achievement of articleData.achievements) {
@@ -875,7 +874,7 @@ export function createGraph(container, data, canonicalPath) {
         }
 
         const connections = links.filter(e => e.source.id === selectedId || e.target.id === selectedId);
-        const body = info.append("div").attr("class", "graph-groups");
+        const body = article.append("div").attr("class", "graph-groups");
         const otherNode = e => e.source.id === selectedId ? e.target : e.source;
         const groups = d3.group(connections, e => names(e)[e.source.id === selectedId ? 0 : 1]);
         const titles = {
@@ -1086,7 +1085,7 @@ export function createGraph(container, data, canonicalPath) {
                 renderSkills(false);
             }
         }
-        backToGraph(info);
+        backToGraph(article);
     }
 
     search.on("input", () => {

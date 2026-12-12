@@ -104,75 +104,63 @@
 
                 </header>
 
-                <section>
-                    <div class="card">
-                        <div class="card-body m-md-4">
-                            <div class="d-flex justify-content-between pb-4">
-                                <h2 id="experience">Experience</h2>
-                                <div>
-                                    <a class="btn btn-sm btn-outline-secondary" href="/pages/resume.json" target="_blank">
-                                        <i class="oi oi-data-transfer-download"></i> JSON
-                                    </a>
-                                </div>
-                            </div>
-
-                            <ResumeViewSwitch Label="Experience view" Options="ExperienceViews" @bind-Value="experienceView" />
-                            <p class="resume-hint mt-2" aria-live="polite">@ExperienceHint</p>
-
-                            @{
-                                var groups = resume.Experience
-                                    .Where(IncludeExperience)
-                                    .OrderByDescending(x => x.Highlight)
-                                    .ThenByDescending(x => x.EndDate ?? DateTime.MaxValue)
-                                    .GroupBy(x => x.Company)
-                                    .ToArray();
-                            }
-
-                            <div class="resume-history">
-                                <ExperienceList Groups="@(showAllRoles ? groups : groups.Take(PreviewCount))" />
-                                <ResumeListToggle Remaining="@(groups.Length - PreviewCount)" @bind-Expanded="showAllRoles" />
-                            </div>
+                <section class="resume-section">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h2 class="mb-0" id="experience">Experience</h2>
+                        <div>
+                            <a class="btn btn-sm btn-outline-secondary" href="/pages/resume.json" target="_blank">
+                                <i class="oi oi-data-transfer-download"></i> JSON
+                            </a>
                         </div>
+                    </div>
+
+                    <ResumeViewSwitch Label="Experience view" Options="ExperienceViews" @bind-Value="experienceView" />
+                    <p class="resume-hint mt-2" aria-live="polite">@ExperienceHint</p>
+
+                    @{
+                        var groups = resume.Experience
+                            .Where(IncludeExperience)
+                            .OrderByDescending(x => x.Highlight)
+                            .ThenByDescending(x => x.EndDate ?? DateTime.MaxValue)
+                            .GroupBy(x => x.Company)
+                            .ToArray();
+                    }
+
+                    <div class="resume-history">
+                        <ExperienceList Groups="@(showAllRoles ? groups : groups.Take(PreviewCount))" />
+                        <ResumeListToggle Remaining="@(groups.Length - PreviewCount)" @bind-Expanded="showAllRoles" />
                     </div>
                 </section>
 
-                <section class="my-4">
-                    <div class="card">
-                        <div class="card-body m-md-4">
-                            <h2 id="education">Education</h2>
-                            <p class="resume-hint">Select an education entry to view courses and details.</p>
+                <section class="resume-section">
+                    <h2 id="education">Education</h2>
+                    <p class="resume-hint">Select an education entry to view courses and details.</p>
 
-                            @foreach (var education in resume.Education)
-                            {
-                                <EducationView Model="education" />
-                            }
-                        </div>
-                    </div>
+                    @foreach (var education in resume.Education)
+                    {
+                        <EducationView Model="education" />
+                    }
                 </section>
 
                 @if (resume.Projects is { Length: > 0 })
                 {
-                    <section class="my-4">
-                        <div class="card">
-                            <div class="card-body m-md-4">
-                                <h2 id="projects">Standalone projects</h2>
-                                <p class="resume-hint">Explore standalone development projects, contributions and applied skills.</p>
-                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 d-print-none">
-                                    <ResumeViewSwitch Label="Standalone project view" Options="ProjectViews" @bind-Value="groupProjectsByType" />
-                                    <div class="form-check mb-0">
-                                        <InputCheckbox id="highlighted-projects-first" class="form-check-input" @bind-Value="highlightedProjectsFirst" />
-                                        <label class="form-check-label" for="highlighted-projects-first">Show highlighted first</label>
-                                    </div>
-                                </div>
-                                <ExperienceProjectList Items="@resume.Projects" GroupByType="groupProjectsByType"
-                                                       HighlightedFirst="highlightedProjectsFirst"
-                                                       Limit="@(groupProjectsByType || showAllProjects ? null : PreviewCount)" />
-                                @if (!groupProjectsByType)
-                                {
-                                    <ResumeListToggle Remaining="@(resume.Projects.Length - PreviewCount)" @bind-Expanded="showAllProjects" />
-                                }
+                    <section class="resume-section">
+                        <h2 id="projects">Standalone projects</h2>
+                        <p class="resume-hint">Explore standalone development projects, contributions and applied skills.</p>
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 d-print-none">
+                            <ResumeViewSwitch Label="Standalone project view" Options="ProjectViews" @bind-Value="groupProjectsByType" />
+                            <div class="form-check mb-0">
+                                <InputCheckbox id="highlighted-projects-first" class="form-check-input" @bind-Value="highlightedProjectsFirst" />
+                                <label class="form-check-label" for="highlighted-projects-first">Show highlighted first</label>
                             </div>
                         </div>
+                        <ExperienceProjectList Items="@resume.Projects" GroupByType="groupProjectsByType"
+                                               HighlightedFirst="highlightedProjectsFirst"
+                                               Limit="@(groupProjectsByType || showAllProjects ? null : PreviewCount)" />
+                        @if (!groupProjectsByType)
+                        {
+                            <ResumeListToggle Remaining="@(resume.Projects.Length - PreviewCount)" @bind-Expanded="showAllProjects" />
+                        }
                     </section>
                 }
 

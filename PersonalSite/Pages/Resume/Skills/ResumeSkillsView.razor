@@ -1,87 +1,83 @@
 @using PersonalSite.Pages.Resume.Graph
 @using System.Linq
 
-<section class="my-4 skills-section">
-    <div class="card">
-        <div class="card-body m-md-4">
-            <div class="d-flex flex-wrap align-items-start gap-2">
-                <div class="flex-grow-1">
-                    <h2 id="skills">Skills</h2>
-                </div>
-                <div class="d-flex flex-wrap gap-2">
-                    <a class="btn btn-sm btn-outline-secondary" href="@InteractiveCvPage.CanonicalPath">
-                        <i class="oi oi-layers" aria-hidden="true"></i><span> Interactive CV</span>
-                    </a>
-                    <a class="btn btn-sm btn-outline-secondary" href="/pages/skills.json" target="_blank"><i class="oi oi-data-transfer-download"></i><span> JSON</span></a>
-                </div>
-            </div>
-
-            <div class="mb-4">
-                <small class="text-muted">
-                    Technical expertise and experience across
-                    professional work, standalone projects and education.
-                    Select a skill to learn more.
-                </small>
-            </div>
-
-            <div class="skills-toolbar">
-                <ResumeViewSwitch Label="Browse skills by" Options="SkillViews" @bind-Value="showStacks" />
-                <div class="skills-sort">
-                    <label for="skill-sort">Sort by</label>
-                    <select id="skill-sort" class="form-select form-select-sm" @bind="sortMode">
-                        <option value="@SkillSortMode.Proficiency">Proficiency</option>
-                        <option value="@SkillSortMode.MostRecent">Most recent</option>
-                        <option value="@SkillSortMode.Alphabetical">Alphabetical</option>
-                    </select>
-                </div>
-            </div>
-            @if (showStacks && !Catalog.HasStacks)
-            {
-                <p class="text-muted">Technology stacks are not available yet.</p>
-            }
-            <div class="skills-grid" @key="showStacks">
-                @foreach (var (skillArea, skills, stackDescription) in Catalog.GetSkillGroups(showStacks))
-                {
-                    <section class="skill-category">
-                        <h5>@skillArea</h5>
-                        @if (showStacks)
-                        {
-                            if (!string.IsNullOrWhiteSpace(stackDescription))
-                            {
-                                <p class="stack-description">@stackDescription</p>
-                            }
-                            var evidence = Catalog.GetStackEvidence(skills.Keys).ToList();
-                            if (evidence.Count > 0)
-                            {
-                                <details class="stack-evidence">
-                                    <summary>Applied together (@evidence.Count)</summary>
-                                    @foreach (var entry in evidence)
-                                    {
-                                        <div class="stack-evidence-item">
-                                            <strong>@entry.Title</strong>
-                                            <div class="text-muted">@entry.Period</div>
-                                            <div>@string.Join(" · ", entry.Skills)</div>
-                                        </div>
-                                    }
-                                </details>
-                            }
-                        }
-
-                        @foreach (var (skillName, skillInfo) in SkillCatalog.SortSkills(skills, sortMode))
-                        {
-                            <SkillEntry @key="skillName" Name="@skillName" Info="@skillInfo" />
-                        }
-                    </section>
-                }
-            </div>
-
-            <div class="mt-4">
-                <small class="text-muted">
-                    Expertise classifications are self-assessed
-                    and reflect both knowledge and practical application.
-                </small>
-            </div>
+<section class="resume-section skills-section">
+    <div class="d-flex flex-wrap align-items-start gap-2">
+        <div class="flex-grow-1">
+            <h2 id="skills">Skills</h2>
         </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-sm btn-outline-secondary" href="@InteractiveCvPage.CanonicalPath">
+                <i class="oi oi-layers" aria-hidden="true"></i><span> Interactive CV</span>
+            </a>
+            <a class="btn btn-sm btn-outline-secondary" href="/pages/skills.json" target="_blank"><i class="oi oi-data-transfer-download"></i><span> JSON</span></a>
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <small class="text-muted">
+            Technical expertise and experience across
+            professional work, standalone projects and education.
+            Select a skill to learn more.
+        </small>
+    </div>
+
+    <div class="skills-toolbar">
+        <ResumeViewSwitch Label="Browse skills by" Options="SkillViews" @bind-Value="showStacks" />
+        <div class="skills-sort">
+            <label for="skill-sort">Sort by</label>
+            <select id="skill-sort" class="form-select form-select-sm" @bind="sortMode">
+                <option value="@SkillSortMode.Proficiency">Proficiency</option>
+                <option value="@SkillSortMode.MostRecent">Most recent</option>
+                <option value="@SkillSortMode.Alphabetical">Alphabetical</option>
+            </select>
+        </div>
+    </div>
+    @if (showStacks && !Catalog.HasStacks)
+    {
+        <p class="text-muted">Technology stacks are not available yet.</p>
+    }
+    <div class="skills-grid" @key="showStacks">
+        @foreach (var (skillArea, skills, stackDescription) in Catalog.GetSkillGroups(showStacks))
+        {
+            <section class="skill-category">
+                <h5>@skillArea</h5>
+                @if (showStacks)
+                {
+                    if (!string.IsNullOrWhiteSpace(stackDescription))
+                    {
+                        <p class="stack-description">@stackDescription</p>
+                    }
+                    var evidence = Catalog.GetStackEvidence(skills.Keys).ToList();
+                    if (evidence.Count > 0)
+                    {
+                        <details class="stack-evidence">
+                            <summary>Applied together (@evidence.Count)</summary>
+                            @foreach (var entry in evidence)
+                            {
+                                <div class="stack-evidence-item">
+                                    <strong>@entry.Title</strong>
+                                    <div class="text-muted">@entry.Period</div>
+                                    <div>@string.Join(" · ", entry.Skills)</div>
+                                </div>
+                            }
+                        </details>
+                    }
+                }
+
+                @foreach (var (skillName, skillInfo) in SkillCatalog.SortSkills(skills, sortMode))
+                {
+                    <SkillEntry @key="skillName" Name="@skillName" Info="@skillInfo" />
+                }
+            </section>
+        }
+    </div>
+
+    <div class="mt-4">
+        <small class="text-muted">
+            Expertise classifications are self-assessed
+            and reflect both knowledge and practical application.
+        </small>
     </div>
 </section>
 

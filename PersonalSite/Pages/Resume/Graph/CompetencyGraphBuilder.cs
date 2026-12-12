@@ -191,6 +191,7 @@ public static class CompetencyGraphBuilder
                 Company: experience.Company,
                 CompanyId: companyId,
                 Employer: employer,
+                EmployerOnly: experience.EmployerOnly,
                 Article: new ArticleDetails(
                     Achievements: experience.Achievements,
                     Location: experience.Location,

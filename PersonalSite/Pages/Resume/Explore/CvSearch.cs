@@ -8,7 +8,7 @@ internal sealed record Evidence(string Label, string? Note = null, CompanyAlias[
     public bool Matches(Regex pattern) =>
         pattern.IsMatch(Label) || Aliases?.Any(alias => pattern.IsMatch(alias.Name)) == true;
 }
-internal sealed record CvEntry(GraphNode Node, string Title, string? Period, Evidence[] Fields)
+internal sealed record CvEntry(GraphNode Node, string Title, string? Period, Evidence[] Fields, string ContextId)
 {
     public string Kind => Node.Type switch
     {
@@ -72,7 +72,7 @@ internal sealed class CvSearch
                 foreach (var value in new[] { node.Label, node.Category, node.BusinessArea, node.ProjectTypeLabel, node.OpenSource ? "Open source" : null })
                     if (!string.IsNullOrWhiteSpace(value)) fields.Add(new(value));
 
-                return new CvEntry(node, title, node.Period ?? parent?.Period, fields.ToArray());
+                return new CvEntry(node, title, node.Period ?? parent?.Period, fields.ToArray(), parent?.Id ?? node.Id);
             }).ToArray();
     }
 
@@ -118,11 +118,20 @@ internal sealed class CvSearch
     {
         var selected = new List<CvMatch>();
         var covered = new HashSet<string>();
-        while (selected.Count < limit && selected.Count < matches.Length)
+        var contexts = new HashSet<string>();
+        // Keep employer summaries and related projects available for manual selection.
+        while (selected.Count < limit)
         {
             var next = matches.Except(selected)
-                .MaxBy(match => match.ByTerm.Keys.Count(term => !covered.Contains(term)))!;
+                .Where(m => m.ByTerm.Keys.Any(term => !covered.Contains(term)) ||
+                    (!m.Entry.Node.EmployerOnly && !contexts.Contains(m.Entry.ContextId)))
+                .OrderByDescending(m => m.ByTerm.Keys.Count(term => !covered.Contains(term)))
+                .ThenBy(m => m.Entry.Node.EmployerOnly)
+                .ThenBy(m => contexts.Contains(m.Entry.ContextId))
+                .FirstOrDefault();
+            if (next is null) break;
             covered.UnionWith(next.ByTerm.Keys);
+            contexts.Add(next.Entry.ContextId);
             selected.Add(next);
         }
         return selected.ToArray();

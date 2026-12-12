@@ -28,7 +28,8 @@ public record GraphNode(
     string? Company = null,
     string? CompanyId = null,
     string? Employer = null,
-    ArticleDetails? Article = null
+    ArticleDetails? Article = null,
+    bool EmployerOnly = false
 );
 
 public record ArticleDetails(

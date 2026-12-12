@@ -1497,6 +1497,9 @@
             "contexts": {
                 "Product development": { "comment": "Shared development of BLIS Messenger and BLIS Programmer with other developers after the internship." },
                 "Business systems": {},
+                "Communication systems": {},
+                "Device management": {},
+                "Hardware–software integration": {},
                 "Internal systems": {},
                 "Customer solutions": {},
                 "Independent development": {}

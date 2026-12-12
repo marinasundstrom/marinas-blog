@@ -86,6 +86,28 @@ shared article URLs. Use a comment for a specific example of how the work was do
 }
 ```
 
+### Choosing tags
+
+Use the narrowest entry that supports each claim. Start with the process or
+device the software serves and add working conditions that explain your contribution.
+
+| Question | Field or category | Example |
+| --- | --- | --- |
+| Which sector did the work serve? | Industry | Insurance |
+| What did the software do? | Software domain | Business systems for claims management |
+| Who used it or commissioned it? | Development context | Internal systems or Customer solutions |
+| What stage was the product at? | Product lifecycle | Modernization or Prototyping |
+| How was the work organized? | Team structure and Ways of working | Small team and Cross-team collaboration |
+| What did you use to deliver it? | Skills | C#, WPF, CI/CD |
+
+The CV displays the exact category `Software domain` separately. Use **Business systems**
+when the work involved a concrete operational process. A staff intranet alone supports
+**Internal systems**. A customer-facing storefront supports **Commerce platforms**.
+An order and invoicing platform with a storefront can support both software domains.
+Reserve **Device management** for configuring, monitoring or controlling devices.
+Use **Hardware–software integration** when the work involved interfacing with hardware.
+Document the evidence in the description or a short context note.
+
 Record only documented conditions. Leave unknowns out. Personal preferences and
 personality assessments are separate from experience. Use `companyContexts` only for
 facts shared by roles at the named company. Role comments override defaults.

@@ -687,7 +687,7 @@
         },
         "Knockout.js": {
             "Level": 2,
-            "Comment": "Used in an airline booking modernization prototype.",
+            "Comment": "I introduced Knockout.js in the BLIS alarm monitoring system and also used it in a prototype for modernizing an airline booking system.",
             "Contexts": [
                 "Professional"
             ],

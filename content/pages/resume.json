@@ -1555,7 +1555,9 @@
                     "description": "Developed early practical understanding of testing."
                 },
                 "C++": {},
-                "Knockout.js": {},
+                "Knockout.js": {
+                    "description": "Introduced Knockout.js to add interactivity to the BLIS alarm monitoring interface."
+                },
                 "Git": {}
             },
             "projects": [
@@ -1621,6 +1623,28 @@
                     },
                     "businessArea": "Radiocommunications",
                     "description": "Worked with other developers on the Windows application that generated configuration instructions for the BLIS BOSS controller."
+                },
+                {
+                    "id": "blis-alarm-monitoring",
+                    "title": "BLIS alarm monitoring system",
+                    "contexts": {
+                        "Device management": {}
+                    },
+                    "businessArea": "Radiocommunications",
+                    "description": "We used this web application to monitor BLIS devices installed at customer sites and configure them remotely. I introduced Knockout.js to make the interface interactive.",
+                    "skills": {
+                        "PHP": {
+                            "keySkill": true
+                        },
+                        "Node.js": {
+                            "keySkill": true
+                        },
+                        "JavaScript": {},
+                        "Knockout.js": {
+                            "keySkill": true,
+                            "description": "Introduced Knockout.js for interactivity in the monitoring interface."
+                        }
+                    }
                 },
                 {
                     "id": "ticketing-and-incidents",

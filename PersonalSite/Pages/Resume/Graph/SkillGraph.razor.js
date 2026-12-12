@@ -94,6 +94,9 @@ export function createGraph(container, data, canonicalPath) {
     let pendingCenter = false;
     const typeKeys = Object.keys(colors);
     const typeInputs = new Map();
+    const graphPath = location.pathname;
+    let scrollFrame;
+
     function readState() {
         const p = new URL(location.href).searchParams;
         selectedId = allNodes.find(n => n.id === p.get("node"))?.id ?? null;
@@ -121,7 +124,26 @@ export function createGraph(container, data, canonicalPath) {
         return url.href;
     }
     function syncUrl() {
-        if (!restoring) history.replaceState(history.state, "", stateUrl());
+        if (restoring) return;
+
+        const url = stateUrl();
+        if (url === location.href) return;
+
+        // Keep one history entry per selection, including the unselected graph.
+        // Refine searches and filters in place so Back skips individual keystrokes.
+        if (new URL(location.href).searchParams.get("node") !== selectedId) {
+            // Save disclosures before highlight replaces the outgoing article.
+            // Keep them local to this history entry and out of shared URLs.
+            const graphView = {
+                scrollY: window.scrollY,
+                moreMatches: moreMatches.property("open"),
+                groups: info.selectAll("details[open]").nodes().map(el => el.dataset.group)
+            };
+            history.replaceState({ ...history.state, graphView }, "");
+            history.pushState({ ...history.state, graphView: null }, "", url);
+        } else {
+            history.replaceState(history.state, "", url);
+        }
     }
     const initialQuery = readState();
 
@@ -683,7 +705,8 @@ export function createGraph(container, data, canonicalPath) {
                 .on("click", (_, d) => selectNode(d.id));
         }
         buttons(results, matching.slice(0, 6));
-        moreMatches.property("hidden", matching.length <= 6).property("open", false);
+        moreMatches.property("hidden", matching.length <= 6)
+            .property("open", restoring && history.state?.graphView?.moreMatches === true);
         if (matching.length > 6) moreSummary.text(`More matches (${matching.length - 6})`);
         buttons(otherResults, matching.slice(6));
     }
@@ -721,6 +744,11 @@ export function createGraph(container, data, canonicalPath) {
             const title = heading === "Demonstrated skill" ? "Demonstrated skills"
                 : heading === "Contains project" ? "Projects" : heading;
             section.append("h4").text(title);
+            function disclosure() {
+                return section.append("details").attr("class", "graph-application-details")
+                    .attr("data-group", heading)
+                    .property("open", restoring && history.state?.graphView?.groups?.includes(heading) === true);
+            }
             function tag(parent, edge) {
                 const other = otherNode(edge);
                 return parent.append("button").attr("type", "button").attr("class", "graph-tag")
@@ -748,7 +776,7 @@ export function createGraph(container, data, canonicalPath) {
                     (otherNode(b).period ?? "").localeCompare(otherNode(a).period ?? ""));
                 cards(section, recent.slice(0, 6));
                 if (recent.length > 6) {
-                    const more = section.append("details").attr("class", "graph-application-details");
+                    const more = disclosure();
                     more.append("summary").text(`More examples (${recent.length - 6})`);
                     cards(more, recent.slice(6));
                 }
@@ -766,7 +794,7 @@ export function createGraph(container, data, canonicalPath) {
             }
             const detailed = group.filter(e => e.description || metadata(otherNode(e)).length);
             if (detailed.length) {
-                const details = section.append("details").attr("class", "graph-application-details");
+                const details = disclosure();
                 const caption = heading === "Demonstrated skill" ? "Skill details" : "View details";
                 details.append("summary").text(`${caption} (${detailed.length})`);
                 cards(details, detailed);
@@ -786,7 +814,11 @@ export function createGraph(container, data, canonicalPath) {
     });
 
     function restore() {
+        cancelAnimationFrame(scrollFrame);
+        if (location.pathname !== graphPath) return;
+
         restoring = true;
+        setMoving(false);
         search.property("value", readState());
         mode.property("value", displayMode);
         keyInput.property("checked", keySkillsOnly);
@@ -797,6 +829,13 @@ export function createGraph(container, data, canonicalPath) {
         if (selectedId) centerSelected();
         else svg.interrupt().call(zoom.transform, d3.zoomIdentity);
         restoring = false;
+
+        // Apply the saved position after the browser restores its own scroll state.
+        const view = history.state?.graphView;
+        if (view) {
+            scrollFrame = requestAnimationFrame(() =>
+                window.scrollTo({ top: view.scrollY, behavior: "instant" }));
+        }
     }
     window.addEventListener("popstate", restore);
     pendingCenter = !!selectedId;
@@ -806,6 +845,7 @@ export function createGraph(container, data, canonicalPath) {
 
     return {
         dispose() {
+            cancelAnimationFrame(scrollFrame);
             hidePreview();
             window.removeEventListener("scroll", onPreviewScroll, true);
             window.removeEventListener("resize", hidePreview);

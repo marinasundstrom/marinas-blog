@@ -1,12 +1,12 @@
 {
     "experience:Teleservice Skåne AB:2014-01-01:Software Developer": {
-        "title": "Testing the BLIS applications together",
+        "title": "Testing BLIS Messenger with real equipment",
         "sections": [
             {
-                "heading": "Testing the BLIS applications together",
+                "heading": "Testing BLIS Messenger with real equipment",
                 "paragraphs": [
-                    "I was the only developer on the two applications during my internship. The product specialist knew the equipment, so we could test my code together on the hardware. With BLIS Messenger, for example, we could send a message from the application and check what actually appeared on the pager.",
-                    "When I stayed on as a system developer, other developers joined me in working on both applications."
+                    "One part of BLIS Messenger I particularly enjoyed was being able to follow a message all the way from the Windows application to a pager. I wrote the software, and the product specialist and I tested it together. We could compare what I sent to the BLIS BOSS controller with what appeared on the pager.",
+                    "During my internship I was responsible for the code in both BLIS Messenger and BLIS Programmer. I stayed involved with both products throughout my time as a system developer, by then sharing the development work with colleagues."
                 ]
             }
         ],
@@ -31,13 +31,13 @@
         "next": "experience:Teleservice Skåne AB:2014-01-01:Software Developer"
     },
     "experience:Solid Försäkring:2025-01-20:Software Developer": {
-        "title": "Choosing how to style My Pages",
+        "title": "Choosing a CSS framework for My Pages",
         "sections": [
             {
-                "heading": "Choosing how to style My Pages",
+                "heading": "Choosing a CSS framework for My Pages",
                 "paragraphs": [
-                    "I started about a week before the other developers on our Itm8 team. We were building My Pages for Solid Försäkring. I set up the Blazor solution from the template they supplied and started on the first screens.",
-                    "I tried Tailwind CSS first and had trouble getting it to work well with the project. I talked it over with the frontend developers and we settled on Bootstrap. More of us knew it, and we could keep the CSS for each component alongside it. That gave us a common way to work from the supplied design."
+                    "I set up the Blazor solution for My Pages using the template Solid Försäkring supplied. I initially tried Tailwind CSS and had difficulty getting it to work with the project.",
+                    "After discussing it with the other frontend developers on our Itm8 team, we chose Bootstrap. We were more familiar with it and could use Blazor’s CSS isolation to keep custom styles with each component."
                 ]
             }
         ],
@@ -53,9 +53,9 @@
                 ]
             },
             {
-                "heading": "Sharing Blazor experience at Itm8",
+                "heading": "My Pages for Solid Försäkring",
                 "paragraphs": [
-                    "Our external team at Itm8 also used BankID in the self-service portal for Solid Försäkring. Blazor was new to some of my colleagues. I had set up the application and could help them get started in the code we were going to maintain together."
+                    "Our external team at Itm8 used Blazor for the self-service portal. I set up the application, helped colleagues get started with Blazor and implemented BankID authentication."
                 ]
             }
         ],
@@ -67,7 +67,7 @@
             {
                 "heading": "Mapping the Telavox application",
                 "paragraphs": [
-                    "As I worked my way through the main application, I drew diagrams of the different parts of the monolith and how they connected. I put the diagrams in Confluence so the rest of the team could refer to the same maps."
+                    "I drew diagrams of the main application as I traced how the parts of the monolith connected. I published the diagrams in Confluence, where the team could consult them alongside the other system documentation."
                 ]
             }
         ],
@@ -79,8 +79,8 @@
             {
                 "heading": "Generating customer invoices",
                 "paragraphs": [
-                    "I used Razor for the invoice templates. We could change the layout in a CSHTML file, render it with the customer’s invoice data and convert the resulting HTML to a PDF.",
-                    "We used this to produce customer invoices. It was slow when we had a lot of them to generate, though. Each invoice went through the whole rendering and PDF conversion process."
+                    "I built the invoice generator using Razor templates. We could change the layout in a CSHTML file. For each invoice, the application filled in the customer and billing details, rendered the template as HTML and converted it to PDF.",
+                    "We used it for customer invoices. Generating a large batch took time because each document went through both rendering steps separately."
                 ]
             }
         ],
@@ -92,7 +92,7 @@
             {
                 "heading": "Trying out language ideas in Raven",
                 "paragraphs": [
-                    "I like to write a small program in Raven to see how a language feature feels to use. Working on the compiler as well means I can change the feature and try the same program again."
+                    "One of my favourite things about working on Raven is that I get to be both the language designer and the person writing code in it. I can try a feature in a small program, change the compiler and try the same program again."
                 ]
             },
             {

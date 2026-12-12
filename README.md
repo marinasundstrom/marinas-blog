@@ -141,11 +141,21 @@ the key. Set `title` for the index and add one or more `sections`, each with a
 `heading` and a list of plain-text `paragraphs`. Optionally set `next` to a
 related node ID. The article opens with the standard CV description. Use the story below it
 to explain a decision or a challenge without repeating the overview.
-Give each story a technical theme. Describe what we were doing, use “I” for the
-part I took on and say what the team could do with the work. A diagram people
-could consult or a prototype we could test is enough. Only claim adoption,
-delivery or measured improvements when there is evidence. Keep solo work in
-the first person and distinguish a consulting team from its client.
+
+Choose the voice for each example according to the responsibility I had.
+Employment type alone does not determine that responsibility.
+
+- For my own projects, explain what interests me, what I tried and where I
+  want to take the work. Distinguish plans from working features.
+- For products I helped shape, describe the decisions I made, what we did
+  together and how responsibility changed over time. BLIS is one example.
+- For assignments, state the task, my contribution and any known outcome.
+  Include the reason when documented. An investigation can end with an open
+  question. Leave unknown goals, benefits and release status unstated.
+
+Use “I” for my contribution and “we” for shared work. Identify the consulting
+team and client separately. Keep personal reflections about the work grounded
+in my own account.
 
 Use the full CV for scope and responsibilities, the interactive article for a
 specific example and Working with me for preferences with links to examples.

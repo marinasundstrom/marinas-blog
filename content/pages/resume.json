@@ -1358,6 +1358,13 @@
                 "Desktop application development": {
                     "description": "Worked within a mixed native and managed medical-device application."
                 },
+                "HTML": {},
+                "CSS": {},
+                "REST APIs": {},
+                "TypeScript": {
+                    "description": "Built a web application for uploading files through a web API."
+                },
+                "Web development": {},
                 "Full-Stack Development": {}
             },
             "projects": [
@@ -1405,6 +1412,22 @@
                             "keySkill": true
                         },
                         "XAML": {}
+                    }
+                },
+                {
+                    "id": "file-upload-tool",
+                    "title": "File upload tool",
+                    "description": "I built a file upload tool using HTML, CSS and TypeScript. The browser sent the selected file to a web API.",
+                    "skills": {
+                        "TypeScript": {
+                            "keySkill": true
+                        },
+                        "HTML": {},
+                        "CSS": {},
+                        "REST APIs": {
+                            "description": "Implemented the client-side request to upload a file."
+                        },
+                        "Web development": {}
                     }
                 }
             ],

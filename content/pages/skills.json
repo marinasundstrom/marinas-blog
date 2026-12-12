@@ -175,6 +175,20 @@
                 "web-frontend"
             ]
         },
+        "CSS": {
+            "Comment": "Used to style web interfaces, including the file upload tool for CellaVision.",
+            "Contexts": [
+                "Professional"
+            ],
+            "RelatedSkills": {
+                "Web development": {
+                    "Type": "UsedFor"
+                }
+            },
+            "stacks": [
+                "web-frontend"
+            ]
+        },
         "Go": {
             "Level": 1,
             "Comment": "Limited practical experience through the development of Go launcher bindings for CloudShell, rather than general-purpose application development in the language.",

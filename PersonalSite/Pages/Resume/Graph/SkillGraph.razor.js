@@ -80,6 +80,7 @@ export function createGraph(container, data, canonicalPath) {
         if (parent?.type !== "experience" || project?.type !== "project") continue;
         project.company ||= parent.company;
         project.employer ||= parent.employer;
+        project.ownPeriod = project.period;
         if (!project.period) {
             project.period = parent.period;
             project.current = parent.current;
@@ -912,6 +913,7 @@ export function createGraph(container, data, canonicalPath) {
                         if (event.key === "Escape") hidePreview();
                     });
             }
+            const workProjects = selected.type === "experience" && group[0].type === "contains";
             const applications = selected.type === "skill" && group[0].type === "applied";
             const hasSkillNote = edge => Boolean(edge.description?.trim());
             const hasNotes = applications && group.some(hasSkillNote);
@@ -926,7 +928,12 @@ export function createGraph(container, data, canonicalPath) {
                     tag(row, edge);
                     if (edge.keySkill) row.append("small").text("Key skill");
                     // Experience links already include the company name.
-                    const context = other.type === "experience" ? { ...other, company: null } : other;
+                    let context = other;
+                    if (other.type === "experience") context = { ...other, company: null };
+                    if (workProjects) {
+                        // The role header already supplies the employer and inherited dates.
+                        context = { ...other, company: null, employer: null, period: other.ownPeriod };
+                    }
                     appendMetadata(item, context);
                     if (applications) {
                         // Keep the overview concise when dedicated notes are available.
@@ -944,14 +951,9 @@ export function createGraph(container, data, canonicalPath) {
                     appendLinks(item, other);
                 }
             }
-            if (selected.type === "experience" && group[0].type === "contains") {
+            if (workProjects) {
                 section.classed("graph-wide", true);
-                for (const edge of group) {
-                    const project = otherNode(edge);
-                    const entry = section.append("div").attr("class", "graph-project-summary");
-                    tag(entry, edge);
-                    if (project.description) entry.append("p").text(project.description);
-                }
+                cards(section, group);
                 continue;
             }
             if (selected.type === "company" || selected.type === "industry" || applications) {

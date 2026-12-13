@@ -7,7 +7,7 @@ namespace PersonalSite.Pages.Resume;
 public enum WorkSampleType { SourceCode, TechnicalVideo, Article, LiveDemo, Package, Presentation }
 
 public sealed record WorkSample(string Title, WorkSampleType Type, string Url, string? Description = null,
-    string[]? Projects = null, string[]? Skills = null)
+    string[]? Projects = null, string[]? Skills = null, string? Language = null)
 {
     internal IEnumerable<string> Targets()
     {

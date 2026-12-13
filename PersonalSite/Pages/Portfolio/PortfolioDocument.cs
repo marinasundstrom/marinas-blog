@@ -24,7 +24,7 @@ public record PortfolioDocument(string[] FeaturedProjects, string[] MoreProjects
             var target = sample.Targets().FirstOrDefault(nodes.ContainsKey);
             if (target is not null)
             {
-                samples.Add(new(nodes[target], skills[target].ToArray(), sample.Title, sample.Description));
+                samples.Add(new(nodes[target], skills[target].ToArray(), sample));
                 if (FeaturedSamples.Contains(key)) featuredCount++;
             }
         }

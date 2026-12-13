@@ -1,5 +1,6 @@
 {
     "service-discovery-en": {
+        "language": "English",
         "title": "Service discovery in .NET with Steeltoe (English)",
         "type": "TechnicalVideo",
         "url": "https://www.youtube.com/watch?v=FxrMKdSiIlg",
@@ -8,6 +9,7 @@
         "description": "How two ASP.NET Core APIs register with Consul and a client finds them by name."
     },
     "service-discovery-sv": {
+        "language": "Swedish",
         "title": "Service discovery i .NET-applikationer (på svenska)",
         "type": "TechnicalVideo",
         "url": "https://www.youtube.com/watch?v=ZGOn-SDGQ4k",

@@ -4,8 +4,8 @@
     var project = Entry.Project;
 }
 <article itemprop="itemListElement" itemscope itemtype="https://schema.org/CreativeWork">
-    <p class="project-meta">@string.Join(" · ", new[] { project.ProjectTypeLabel, project.Period }.Where(s => !string.IsNullOrWhiteSpace(s)))</p>
-    <h3><a itemprop="url" href="@project.ArticlePath"><span itemprop="name">@(Entry.SampleTitle ?? project.Label)</span><span class="arrow" aria-hidden="true"> ➞</span></a></h3>
+    <p class="project-meta">@Entry.Metadata</p>
+    <h3><a itemprop="url" href="@project.ArticlePath"><span itemprop="name">@Entry.Title</span><span class="arrow" aria-hidden="true"> ➞</span></a></h3>
     @if (project.Screenshots is { Length: > 0 } images)
     {
         <div class="screenshots">
@@ -15,7 +15,7 @@
             }
         </div>
     }
-    <p itemprop="description">@(Entry.Summary ?? Summary(project.Description ?? project.Category))</p>
+    <p itemprop="description">@(Entry.Sample?.Description ?? Summary(project.Description ?? project.Category))</p>
     @if (Entry.Skills.Length > 0)
     {
         <div class="skills" role="group" aria-label="Key skills">

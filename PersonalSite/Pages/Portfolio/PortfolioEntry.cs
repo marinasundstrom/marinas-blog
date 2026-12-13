@@ -1,5 +1,28 @@
+using PersonalSite.Pages.Resume;
 using PersonalSite.Pages.Resume.Graph;
+using PersonalSite.Pages.Resume.Projects;
 
 namespace PersonalSite.Pages.Portfolio;
 
-public record PortfolioEntry(GraphNode Project, GraphNode[] Skills, string? SampleTitle = null, string? Summary = null);
+public record PortfolioEntry(GraphNode Project, GraphNode[] Skills, WorkSample? Sample = null)
+{
+    public string Title => Sample is null || Project.ProjectTypeLabel == ExperienceProjectType.Exploration.Label()
+        ? Project.Label
+        : Sample.Title;
+
+    public string Metadata
+    {
+        get
+        {
+            var kind = Project.ProjectTypeLabel ?? (Project.Type == "project" ? "Work project" : null);
+            var format = Sample?.Type switch
+            {
+                WorkSampleType.TechnicalVideo => "Video",
+                WorkSampleType.Article => "Article",
+                _ => null
+            };
+            return string.Join(" · ", new[] { kind, Project.Period, format, Sample?.Language }
+                .Where(value => !string.IsNullOrWhiteSpace(value)));
+        }
+    }
+}

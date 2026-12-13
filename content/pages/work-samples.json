@@ -1,4 +1,20 @@
 {
+    "office-weather-contract": {
+        "title": "Office Weather API contract",
+        "type": "SourceCode",
+        "url": "https://github.com/marinasundstrom/RecruitmentTest-June2024/blob/ca358a0ade9ac566202f79e399d9bd7f4f9e3a8e/FullstackTest/Itm8OfficeWeather.Client/OpenAPIs/OpenAPI.yaml",
+        "projects": ["itm8-office-weather"],
+        "skills": ["OpenAPI"],
+        "description": "The OpenAPI document describes the weather endpoint, the data returned for each office and the error response."
+    },
+    "office-weather-client": {
+        "title": "Generating a C# client for Office Weather",
+        "type": "SourceCode",
+        "url": "https://github.com/marinasundstrom/RecruitmentTest-June2024/blob/ca358a0ade9ac566202f79e399d9bd7f4f9e3a8e/FullstackTest/Itm8OfficeWeather.Client/Itm8OfficeWeather.Client.csproj#L21-L41",
+        "projects": ["itm8-office-weather"],
+        "skills": ["NSwag"],
+        "description": "I configured NSwag to generate a typed client and interfaces from the OpenAPI document when building the Blazor app."
+    },
     "service-discovery-en": {
         "language": "English",
         "portfolioTitle": "Service discovery in .NET with Steeltoe",

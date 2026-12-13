@@ -862,6 +862,12 @@
     font-size: .875rem;
 }
 
+.skill-graph ::deep .sample-project {
+    margin-top: .35rem;
+    color: var(--bs-secondary-color);
+    font-size: .875rem;
+}
+
 .skill-graph ::deep .graph-work-samples a { font-weight: 600; }
 .skill-graph ::deep .graph-work-samples p {
     margin: .25rem 0 0;

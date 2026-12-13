@@ -112,6 +112,8 @@
                             "keySkill": true
                         },
                         "REST APIs": {},
+                        "OpenAPI": {},
+                        "NSwag": {},
                         "Software Testing": {
                             "description": "I helped write unit tests to verify that the Blazor app’s BankID services behaved as expected.",
                             "keySkill": true
@@ -745,6 +747,8 @@
                         "SQL Server": {},
                         "SQL": {},
                         "REST APIs": {},
+                        "OpenAPI": {},
+                        "NSwag": {},
                         "BankID": {},
                         "Software Architecture": {
                             "description": "I designed the customer-facing applications, APIs and data model for the commerce platform.",

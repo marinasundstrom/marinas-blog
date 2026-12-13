@@ -84,7 +84,7 @@ const sampleTypes = {
     Presentation: ["Presentation", "monitor"]
 };
 
-function appendWorkSamples(article, node) {
+function appendWorkSamples(article, node, nodes, open) {
     if (node.screenshots?.length) {
         const gallery = append(article, "div");
         gallery.className = "project-screenshots";
@@ -118,6 +118,16 @@ function appendWorkSamples(article, node) {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         if (sample.description) append(body, "p", sample.description);
+        if (node.type === "skill") {
+            for (const id of sample.projects ?? []) {
+                const project = nodes.get(id.startsWith("experience:") ? id : `independent:${id}`);
+                if (!project) continue;
+                const context = append(body, "div");
+                context.className = "sample-project";
+                context.append("Project · ");
+                articleLink(context, project, project.label, open);
+            }
+        }
     }
 }
 
@@ -230,7 +240,7 @@ function articleReader(container, nodes, stories, routes) {
         append(header, "div", metadata(node).join(" · ")).className = "graph-meta";
         appendNarrative(header, node, stories, nodes, open);
         if (node.article?.departureNote) append(header, "p", node.article.departureNote);
-        appendWorkSamples(article, node);
+        appendWorkSamples(article, node, nodes, open);
         title.focus({ preventScroll: true });
         article.scrollIntoView({ block: "start" });
     }
@@ -1195,7 +1205,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         appendNarrative(header.node(), selected, stories, nodesById, openArticle);
         if (articleData?.departureNote?.trim()) header.append("p").attr("class", "small text-body-secondary").text(articleData.departureNote);
         appendLinks(header, { ...selected, repository: null }, articleData?.reference);
-        appendWorkSamples(article.node(), selected);
+        appendWorkSamples(article.node(), selected, nodesById, openArticle);
 
         if (articleData?.achievements?.length) {
             const contributions = article.append("section").attr("class", "graph-contributions");

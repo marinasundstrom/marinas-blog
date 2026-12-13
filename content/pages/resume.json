@@ -2442,7 +2442,6 @@
             "id": "agent-recruiter",
             "title": "Agent Recruiter",
             "type": "HiringAssessment",
-            "openSource": true,
             "subtitle": "Cross-platform recruitment matching application",
             "description": "A technical recruitment assessment completed in January 2020. Developed a cross-platform mobile application for matching candidates against selected technologies and experience requirements, with a swipe-based interface for accepting or rejecting candidates. The application included locally persisted search criteria and candidate decisions. The published repository also includes later updates and a replacement API with sample data.",
             "startDate": "2020-01",
@@ -2494,7 +2493,6 @@
             "id": "itm8-office-weather",
             "title": "Office Weather",
             "type": "HiringAssessment",
-            "openSource": true,
             "subtitle": "Full-stack weather forecast application",
             "description": "A technical recruitment assessment completed in June 2024. Built a .NET 8 application that retrieves weather forecasts from SMHI for itm8 offices in Sweden and Denmark and presents temperatures in a sortable Blazor interface. Implemented an ASP.NET Core API, documented its contract with OpenAPI, generated a typed client with NSwag, and added automated endpoint tests.",
             "startDate": "2024-06",
@@ -2657,7 +2655,6 @@
                 "Developer tooling": {}
             },
             "type": "Educational",
-            "openSource": true,
             "subtitle": "Visual Basic compiler for .NET",
             "startDate": "2011",
             "endDate": "2011",

@@ -1759,6 +1759,7 @@
             "startDate": "2026-09",
             "current": true,
             "description": "An experimental managed runtime inspired by .NET, implemented in Rust. It includes an IL-style interpreter, typed bytecode verification, garbage collection, generics, reflection and native interoperability. The project explores runtime and type-system design and provides an experimental compilation target for Raven.",
+            "repositorySkills": ["Rust", "Virtual machines"],
             "repository": "https://github.com/marinasundstrom/neoCLR",
             "skills": {
                 "Rust": { "keySkill": true, "description": "I used Rust to implement the runtime and its interpreter." },
@@ -1857,6 +1858,7 @@
                     "description": "Evolved towards an integrated agent-based workflow for compiler implementation, refactoring, testing and verification, while retaining responsibility for language design and technical decisions."
                 }
             },
+            "repositorySkills": ["C#", ".NET", "Programming language design", "Compiler Architecture", "Software Testing", "Developer Experience"],
             "repository": "https://github.com/marinasundstrom/raven"
         },
         {
@@ -2155,6 +2157,7 @@
                     "description": "Developed an idiomatic Kotlin API on top of the Java messaging framework."
                 }
             },
+            "repositorySkills": ["Java", "C#", ".NET", "Kotlin", "RabbitMQ", "Message-Driven Architecture", "System Integration", "OpenTelemetry", "Azure Service Bus", "Microsoft Aspire", "Software Testing", "API Design", "Distributed Systems"],
             "repository": "https://github.com/marinasundstrom/MyServiceBus"
         },
         {
@@ -2238,6 +2241,7 @@
             "endDate": "2020-02",
             "current": false,
             "highlight": false,
+            "repositorySkills": ["C#", ".NET", "Xamarin.Forms", "XAML", "Mobile development", "MVVM", "Entity Framework Core"],
             "repository": "https://github.com/marinasundstrom/agent-recruiter",
             "skills": {
                 "C#": {
@@ -2422,6 +2426,7 @@
             "endDate": "2021-02",
             "current": false,
             "highlight": false,
+            "repositorySkills": ["C#", ".NET", "Xamarin.Forms", "MVVM", "Mobile development", "Asynchronous Programming", "System Integration"],
             "repository": "https://github.com/marinasundstrom/commuter",
             "description": "A cross-platform mobile application for daily commuters in the Skåne region of Sweden. Uses the user's location to identify nearby public transport stops and display upcoming departures through integration with Skånetrafiken's public API. Designed around the everyday needs of commuters, with automatically refreshed departure information and an interface inspired by physical departure boards.",
             "skills": {
@@ -2513,6 +2518,7 @@
             "endDate": "2011",
             "current": false,
             "highlight": false,
+            "repositorySkills": ["C#", ".NET", ".NET Framework", "Compiler Architecture", "Programming language design"],
             "repository": "https://github.com/marinasundstrom/vb-lite-compiler",
             "description": "A partial Visual Basic compiler developed during a compiler construction course at Blekinge Institute of Technology in 2011. Written in C# and targeting .NET Framework 4.0, the compiler supports executable modules and functions, expression parsing, selected object-oriented language constructs and source-level error diagnostics.",
             "skills": {
@@ -2567,6 +2573,7 @@
             "startDate": "2008",
             "endDate": "2009",
             "timelineHighlight": true,
+            "repositorySkills": ["C#", ".NET", ".NET Framework", "Compiler Architecture", "Programming language design"],
             "repository": "https://github.com/marinasundstrom/cmicro-compiler",
             "contexts": {
                 "Developer tooling": {}
@@ -2681,6 +2688,7 @@
             "type": "Independent",
             "startDate": "2016",
             "openSource": true,
+            "repositorySkills": ["C#", ".NET", "API Design", "Windows"],
             "repository": "https://github.com/marinasundstrom/HttpListener",
             "contexts": {
                 "Developer tooling": {}
@@ -2899,6 +2907,7 @@
             "startDate": "2017",
             "endDate": "2018",
             "openSource": true,
+            "repositorySkills": ["C#", ".NET", "API Design", "Internet of things (IoT)"],
             "repository": "https://github.com/marinasundstrom/tplink-smarthome",
             "contexts": {
                 "Device management": {}

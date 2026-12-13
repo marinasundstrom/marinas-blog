@@ -3023,6 +3023,144 @@
                 },
                 ".NET": {}
             }
+        },
+        {
+            "id": "finance-app",
+            "title": "Finance App",
+            "subtitle": "Bookkeeping and invoicing",
+            "type": "Independent",
+            "startDate": "2021-10",
+            "endDate": "2022-05",
+            "repository": "https://github.com/marinasundstrom/finance-app",
+            "integratedInto": "independent:yourbrand",
+            "description": "I started with a bookkeeping view to explore how to record transactions using the Swedish BAS chart of accounts. I later added invoicing. The application became the basis for the finance module in YourBrand.",
+            "skills": {
+                "Domain Modelling": {
+                    "keySkill": true,
+                    "description": "I modelled accounts, vouchers and the entries that record a transaction."
+                },
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "I built the bookkeeping and invoice views with MudBlazor."
+                },
+                "MudBlazor": {},
+                ".NET": {}
+            },
+            "openSource": true
+        },
+        {
+            "id": "product-catalog",
+            "title": "Product Catalog",
+            "subtitle": "Configurable products and pricing",
+            "type": "Independent",
+            "startDate": "2021-12",
+            "endDate": "2022-01",
+            "repository": "https://github.com/marinasundstrom/product-catalog",
+            "integratedInto": "independent:yourbrand",
+            "description": "When should an offer price replace a product’s regular price? I built a separate catalogue to explore pricing rules and how customers could configure a product by choosing among options.",
+            "skills": {
+                "Domain Modelling": {
+                    "keySkill": true,
+                    "description": "I modelled product options, groups of options and the variants they described."
+                },
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "I built forms for editing products, options and variants."
+                },
+                "Bootstrap": {
+                    "description": "I used Bootstrap for the first version of the catalogue."
+                },
+                "MudBlazor": {
+                    "description": "I later moved the catalogue interface to MudBlazor while keeping its own data model."
+                }
+            }
+        },
+        {
+            "id": "time-report",
+            "title": "TimeReport",
+            "subtitle": "Project activities and timesheets",
+            "type": "Independent",
+            "startDate": "2021-12",
+            "endDate": "2022-02",
+            "repository": "https://github.com/marinasundstrom/TimeReport",
+            "integratedInto": "independent:yourbrand",
+            "description": "I built a time reporting application where people could record hours against activities on a project. It brought project membership, timesheets and expense reporting together.",
+            "skills": {
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "I built the project and timesheet views in Blazor WebAssembly."
+                },
+                "MudBlazor": {
+                    "description": "I used dialogs to add activities and expenses."
+                },
+                "Domain Modelling": {
+                    "keySkill": true,
+                    "description": "I linked timesheet entries to project activities so hours could be reported by activity."
+                },
+                "C#": {}
+            },
+            "openSource": true
+        },
+        {
+            "id": "eshop",
+            "title": "eShop",
+            "subtitle": "A dedicated storefront built from YourBrand",
+            "type": "Independent",
+            "startDate": "2022-10",
+            "endDate": "2024-03",
+            "repository": "https://github.com/marinasundstrom/eShop",
+            "integratedInto": "independent:yourbrand",
+            "description": "I took the catalogue, ordering and inventory modules from YourBrand and built a dedicated online store. One practical problem was moving a catalogue between stores without losing the connection between product variants and their images.",
+            "skills": {
+                "Domain Modelling": {
+                    "keySkill": true,
+                    "description": "I used a custom pizza to model how selected toppings change the price and appear on the order."
+                },
+                "System Integration": {
+                    "keySkill": true,
+                    "description": "I built an import and export format that bundled CSV records and product images in a single archive."
+                },
+                "Docker Compose": {
+                    "description": "I used Compose to run dependencies locally."
+                },
+                "Blazor": {},
+                ".NET": {}
+            },
+            "openSource": true
+        },
+        {
+            "id": "yourbrand-cloud",
+            "title": "YourBrand cloud rewrite",
+            "subtitle": "Running the storefront and services on Azure",
+            "type": "Independent",
+            "startDate": "2023-07",
+            "endDate": "2024-03",
+            "repository": "https://github.com/marinasundstrom/yourbrand_new_old",
+            "integratedInto": "independent:yourbrand",
+            "description": "I wanted to learn what it took to run the store on Azure. I moved the existing storefront to server-side rendering and rewrote selected services for .NET 8. I later brought application modules back into YourBrand and kept the Azure deployment separate.",
+            "skills": {
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "I migrated the storefront from Blazor WebAssembly to server-side rendering."
+                },
+                "Azure Container Apps": {
+                    "keySkill": true,
+                    "description": "I deployed the containerized services to Azure."
+                },
+                "GitHub Actions": {
+                    "keySkill": true,
+                    "description": "I set up workflows to build, test and deploy services and run database migrations."
+                },
+                "Event-Driven Architecture": {
+                    "description": "The cart service listened for catalogue changes to keep its local prices, VAT and product details up to date."
+                },
+                "Bicep": {
+                    "description": "I defined the Azure resources for the services, messaging and storage in Bicep."
+                },
+                "Microsoft Azure": {},
+                ".NET": {}
+            },
+            "openSource": true
         }
     ]
 }

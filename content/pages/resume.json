@@ -2292,20 +2292,20 @@
                     "description": "Developed backend services for access management, device communication and event logging."
                 },
                 "Microsoft Azure": {
-                    "description": "Designed and implemented a cloud-connected IoT system using Azure hosting, device connectivity, event streaming and mobile notifications."
+                    "description": "I set up the Azure resources that connected the Raspberry Pi to the web service and the mobile app."
                 },
                 "Azure IoT Hub": {
                     "keySkill": true,
-                    "description": "Connected Raspberry Pi-based access points to cloud services."
+                    "description": "I used IoT Hub to communicate with the Raspberry Pi that monitored the door."
                 },
                 "Azure App Service": {
-                    "description": "Hosted backend application services supporting access management."
+                    "description": "I hosted both the web interface and the ASP.NET Core service in Azure Web Apps."
                 },
                 "Azure Event Hubs": {
-                    "description": "Used event streaming to communicate access-related events between devices and backend services."
+                    "description": "I used Event Hubs to carry access events from the Raspberry Pi to the web service."
                 },
                 "Azure Notification Hubs": {
-                    "description": "Delivered mobile notifications for access-related events."
+                    "description": "I configured push notifications so the phone received an alert if the door opened while the alarm was armed."
                 },
                 "Hardware Integration": {
                     "keySkill": true,

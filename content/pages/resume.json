@@ -158,7 +158,6 @@
             "endDate": "2025-05-05",
             "description": "I worked as a software consultant at Itm8 in Malmö. My main assignment was building a self-service portal for Solid Försäkring.",
             "skills": {
-                "Software development": {},
                 ".NET": {
                     "keySkill": true
                 },
@@ -962,7 +961,6 @@
                     "description": "Assisted with a WPF database migration tool."
                 },
                 "ASP.NET Web API": {},
-                "Software Testing": {},
                 "Automated UI Testing": {
                     "title": "Automated UI testing evaluation",
                     "description": "Explored automated UI testing approaches for WPF-based tools."
@@ -1023,7 +1021,6 @@
                             "description": "Assisted with a WPF database migration tool."
                         },
                         "ASP.NET Web API": {},
-                        "Software Testing": {},
                         "Automated UI Testing": {
                             "title": "Automated UI testing evaluation",
                             "description": "Explored automated UI testing approaches for WPF-based tools."
@@ -1243,7 +1240,6 @@
             "endDate": "2018-04-01",
             "description": "My consulting assignments with Tedsys included physical access control at Axis Communications, laboratory software at CellaVision, intranet search at Skanska and charter bookings at BRA.",
             "skills": {
-                "Software development": {},
                 "Web development": {
                     "keySkill": true
                 },
@@ -1889,7 +1885,6 @@
             "endDate": "2012-08-01",
             "description": "I continued working on Ericsson’s electric vehicle charging proof of concept after the university project. I built the mobile applications and contributed to the web portal.",
             "skills": {
-                "Software development": {},
                 "Mobile development": {
                     "keySkill": true
                 },
@@ -1928,7 +1923,6 @@
                     "description": "I used C# for the native Windows Phone prototype alongside the Cordova client."
                 },
                 ".NET": {},
-                "Software development": {},
                 "Mobile development": {
                     "keySkill": true
                 },
@@ -2121,7 +2115,6 @@
                     "keySkill": true,
                     "description": "Developed SDK integration, language server, editor extension and a browser-based playground."
                 },
-                "Software Architecture": {},
                 "Software Testing": {},
                 "AI-assisted Software Engineering": {
                     "description": "Initially used conversational AI for technical research, algorithm exploration and development support."

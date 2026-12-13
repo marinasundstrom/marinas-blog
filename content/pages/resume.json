@@ -828,7 +828,7 @@
                 {
                     "id": "commerce-modernization",
                     "title": "New storefront for an existing commerce system",
-                    "description": "Alongside the insurance website, I worked on modernizing a system from an earlier client project. I adapted parts of my Coffee Shop app to build a new storefront and connected it to the existing database through SQL queries and stored procedures.",
+                    "description": "While working on the insurance website, I took on an informal side project. I adapted parts of Coffee Shop to build a new storefront for an earlier client’s commerce system, using SQL queries and stored procedures to connect to the existing database. The work impressed Nordengren AI’s owner and led to him hiring me full time.",
                     "influencedBy": {
                         "independent:coffee-shop": "I adapted parts of Coffee Shop for the new storefront."
                     },

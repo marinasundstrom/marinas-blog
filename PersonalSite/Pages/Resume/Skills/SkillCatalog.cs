@@ -9,6 +9,7 @@ internal enum SkillSortMode { Proficiency, MostRecent, Alphabetical }
 internal sealed class SkillCatalog
 {
     private readonly ResumePageData data;
+    private readonly SkillEvidenceResolver resolver;
     private readonly ILookup<string, SkillExperience> experiences;
     private readonly ILookup<string, SkillProject> projects;
 
@@ -19,9 +20,9 @@ internal sealed class SkillCatalog
     public SkillCatalog(ResumePageData data)
     {
         this.data = data;
+        resolver = new SkillEvidenceResolver(data.Resume.SkillAreas.Values.SelectMany(area => area));
         BuildSkillRelationshipIndex();
 
-        var resolver = new SkillEvidenceResolver(data.Resume.SkillAreas.Values.SelectMany(area => area));
         experiences = GetApplications(data.Resume.Document.Experience, resolver)
             .ToLookup(x => x.Name, x => x.Application, StringComparer.OrdinalIgnoreCase);
 
@@ -39,6 +40,8 @@ internal sealed class SkillCatalog
             previews[name] = (name, string.Join("\n\n", lines.Where(line => !string.IsNullOrWhiteSpace(line))), hint);
         }
     }
+
+    public string[][]? SpecializationPaths(string name) => resolver.SpecializationPaths(name);
 
     public string SkillId(string name) =>
         CompetencyGraphBuilder.SkillId(previews.TryGetValue(name, out var skill) ? skill.Name : name);
@@ -185,7 +188,10 @@ internal sealed class SkillCatalog
                     continue;
 
                 var labels = relationship.Type.Labels();
-                Add(source, target, labels.Forward, relationship.Description);
+                // The expanded skill already links to its parents above the description.
+                if (relationship.Type != SkillRelationshipType.SpecializationOf ||
+                    resolver.SpecializationPaths(source) is null || !string.IsNullOrWhiteSpace(relationship.Description))
+                    Add(source, target, labels.Forward, relationship.Description);
                 Add(target, source, labels.Reverse, relationship.Description);
             }
         }

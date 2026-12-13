@@ -112,6 +112,19 @@
     overflow-wrap: anywhere;
 }
 
+.skill-paths {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .1rem .5rem;
+    margin-bottom: .5rem;
+    line-height: 1.9;
+}
+
+.skill-paths a {
+    display: inline-block;
+    font-weight: 600;
+}
+
 .skill-description p {
     margin: .25rem 0 .5rem;
 }

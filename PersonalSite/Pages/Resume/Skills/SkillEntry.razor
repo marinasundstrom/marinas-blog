@@ -3,7 +3,9 @@
     var standaloneProjects = Catalog.GetSkillProjects(Name).ToList();
     var courses = Catalog.GetCourses(Name).ToList();
     var relatedSkills = Catalog.GetRelatedSkills(Name);
+    var paths = Catalog.SpecializationPaths(Name);
     var hasDetails =
+        paths is { Length: > 0 } ||
         !string.IsNullOrWhiteSpace(Info.Comment)
         || Info.Link is not null
         || courses.Count > 0
@@ -55,6 +57,28 @@
         </summary>
 
         <div class="skill-description">
+            @if (paths is { Length: > 0 })
+            {
+                <nav class="skill-paths" aria-label="Broader skills">
+                    <span>Specialization of</span>
+                    <div>
+                        @foreach (var path in paths)
+                        {
+                            <div>
+                                @foreach (var parent in path)
+                                {
+                                    @if (parent != path[0])
+                                    {
+                                        <span aria-hidden="true"> › </span>
+                                    }
+                                    <a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(Catalog.SkillId(parent))">@parent</a>
+                                }
+                            </div>
+                        }
+                    </div>
+                </nav>
+            }
+
             @if (!string.IsNullOrWhiteSpace(Info.Comment))
             {
                 <p>@Info.Comment</p>

@@ -4,6 +4,7 @@
 .OpenSource { --accent: #d0793c; }
 .Articles { --accent: #bc567d; }
 .Education { --accent: #72849e; }
+.Activities { --accent: #b08a24; }
 
 .filters {
     display: flex;

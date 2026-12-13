@@ -5,12 +5,12 @@ using PersonalSite.Pages.Resume.Projects;
 
 namespace PersonalSite.Pages.Resume.Timeline;
 
-internal enum Track { Employment, Assignments, Projects, OpenSource, Articles, Education }
+internal enum Track { Employment, Assignments, Projects, OpenSource, Articles, Education, Activities }
 
-internal record TimelineEntry(Track Track, DateTime Start, int LastYear, string Period,
+internal record TimelineEntry(Track Track, DateTime? Start, int? LastYear, string Period,
     string Title, string? Detail, string Url, bool ShowByDefault = true)
 {
-    public bool Includes(int year) => Start.Year <= year && year <= LastYear;
+    public bool Includes(int year) => Start?.Year <= year && year <= LastYear;
 
     public static IEnumerable<TimelineEntry> Build(ResumeDocument resume, IEnumerable<PostInfo> posts, DateTime today)
     {
@@ -20,19 +20,46 @@ internal record TimelineEntry(Track Track, DateTime Start, int LastYear, string 
             current ? $"{Month(start)} – Present" :
             end is null || Month(start) == Month(end.Value) ? Month(start) : $"{Month(start)} – {Month(end.Value)}";
 
+        static IEnumerable<TimelineEntry> Activities(CvActivity[] activities, string owner, string url, string? ownerPeriod)
+        {
+            foreach (var activity in activities)
+            {
+                var dates = activity.Period?.Split('–', StringSplitOptions.TrimEntries);
+                DateTime? start = null;
+                int? lastYear = null;
+                if (dates is { Length: 1 or 2 } && TryTimelineDate(dates[0], out var first)
+                    && TryTimelineDate(dates[^1], out var last) && last >= first)
+                {
+                    start = first;
+                    lastYear = last.Year;
+                }
+
+                var detail = start is null && ownerPeriod is not null ? $"{owner} ({ownerPeriod})" : owner;
+                yield return new(Track.Activities, start, lastYear, activity.Period ?? "",
+                    activity.Title, detail, url);
+            }
+        }
+
         foreach (var role in resume.Experience)
         {
             var via = role.Consultant && !string.IsNullOrEmpty(role.For) ? $" · via {role.For}" : "";
+            var url = Article(CompetencyGraphBuilder.ExperienceId(role));
+            var period = Period(role.StartDate, role.EndDate, role.Current);
             yield return new(role.Consultant ? Track.Assignments : Track.Employment, role.StartDate,
                 role.Current ? today.Year : role.EndDate?.Year ?? role.StartDate.Year,
-                Period(role.StartDate, role.EndDate, role.Current), role.Company, role.Title + via,
-                Article(CompetencyGraphBuilder.ExperienceId(role)));
+                period, role.Company, role.Title + via, url);
+            foreach (var entry in Activities(role.Activities, role.Company, url, period))
+                yield return entry;
+            foreach (var project in role.Projects)
+            foreach (var entry in Activities(project.Activities, $"{project.Title} · {role.Company}",
+                Article(CompetencyGraphBuilder.WorkProjectId(role, project)), project.FormatPeriod() ?? period))
+                yield return entry;
         }
 
         foreach (var project in resume.Projects)
         {
-            if (!TryProjectDate(project.StartDate, out var start)) continue;
-            var hasEnd = TryProjectDate(project.EndDate, out var end);
+            if (!TryTimelineDate(project.StartDate, out var start)) continue;
+            var hasEnd = TryTimelineDate(project.EndDate, out var end);
             var period = !hasEnd && !project.Current ? $"Started {project.StartDate}" : project.FormatPeriod()!;
             var detail = project.Type.Label();
             if (!string.IsNullOrWhiteSpace(project.OriginCompany))
@@ -43,6 +70,11 @@ internal record TimelineEntry(Track Track, DateTime Start, int LastYear, string 
                 project.TimelineHighlight);
         }
 
+        foreach (var standalone in resume.StandaloneEntries())
+        foreach (var entry in Activities(standalone.Project.Activities, standalone.Project.Title,
+            Article(CompetencyGraphBuilder.StandaloneProjectId(standalone.Project)), standalone.Period))
+            yield return entry;
+
         foreach (var post in posts)
             if (post.Published is DateTime published && published.Date <= today.Date)
                 yield return new(Track.Articles, published, published.Year,
@@ -50,11 +82,16 @@ internal record TimelineEntry(Track Track, DateTime Start, int LastYear, string 
                     $"/articles/{post.Slug}");
 
         foreach (var study in resume.Education)
+        {
+            var url = Article(CompetencyGraphBuilder.EducationId(study.Id));
+            var period = Period(study.StartDate, study.EndDate, study.EndDate is null);
             yield return new(Track.Education, study.StartDate, study.EndDate?.Year ?? today.Year,
-                Period(study.StartDate, study.EndDate, study.EndDate is null), study.School, study.FieldOfStudy,
-                Article(CompetencyGraphBuilder.EducationId(study.Id)));
+                period, study.School, study.FieldOfStudy, url);
+            foreach (var entry in Activities(study.Activities, study.School, url, period))
+                yield return entry;
+        }
     }
 
-    private static bool TryProjectDate(string? value, out DateTime date) =>
+    private static bool TryTimelineDate(string? value, out DateTime date) =>
         DateTime.TryParseExact(value, ["yyyy", "yyyy-MM"], CultureInfo.InvariantCulture, DateTimeStyles.None, out date);
 }

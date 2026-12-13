@@ -152,6 +152,10 @@ Only the title is required. Use the existing skill names from `skills.json`.
 ```
 
 Activities appear under their parent and link back from the listed skills.
+The timeline (`/cv/timeline?activity=Activities`) includes activities even when
+their project is outside the curated selection. Use `YYYY`, `YYYY-MM` or a
+range such as `2021-09 – 2022-03` for year filtering. Activities without a
+sortable date appear under **Undated** with the parent period in parentheses.
 They are separate from course and applied skill evidence. They do not add
 employment duration or count as applied experience in matching. Keep a
 project for work with its own deliverable, such as the hackathon application.

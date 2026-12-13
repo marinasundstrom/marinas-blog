@@ -5,10 +5,10 @@
 @inject ResumeService Resumes
 @inject ArticleService Articles
 
-<PageMetadata Title="CV timeline" Canonical="@CanonicalPath" Description="Explore Marina Sundström’s roles, consulting assignments, projects, articles and education by year." />
+<PageMetadata Title="CV timeline" Canonical="@CanonicalPath" Description="Explore Marina Sundström’s roles, consulting assignments, projects, activities, articles and education by year." />
 
 <ResumeContainer Title="CV timeline" CurrentPath="@CanonicalPath">
-    <p class="text-body-secondary">See how my work, selected projects and writing overlap. Project dates describe the span of a project. Activity may vary within that period.</p>
+    <p class="text-body-secondary">See how my work, selected projects, writing and other activities overlap. Project dates cover the full span of each project.</p>
     @if (failed)
     {
         <p role="alert">Unable to load the timeline. <button class="btn btn-link" @onclick="LoadAsync">Retry</button></p>
@@ -21,9 +21,9 @@
     {
         var visible = showAllProjects ? entries : entries.Where(e => e.ShowByDefault).ToArray();
         <div class="filters d-print-none">
-            <label>Activity
+            <label>Category
                 <select class="form-select" @bind="track" @bind:after="UpdateUrl">
-                    <option value="">All activities</option>
+                    <option value="">All categories</option>
                     @foreach (var item in tracks)
                     {
                         <option value="@item">@Label(item)</option>
@@ -77,17 +77,17 @@
         <p role="status" class="small text-body-secondary mt-3">
             @if (results.Length == 0)
             {
-                <span>No entries for this selection. Try another year or activity.</span>
+                <span>No entries for this selection. Try another year or category.</span>
             }
             else
             {
-                <span>@results.Length @(results.Length == 1 ? "entry" : "entries") @(year is null ? "by start or publication year" : $"in {year}, including earlier starts")</span>
+                <span>@results.Length @(results.Length == 1 ? "entry" : "entries") @(year is null ? "· newest first" : $"in {year}, including earlier starts")</span>
             }
         </p>
-        @foreach (var group in results.GroupBy(e => year ?? e.Start.Year))
+        @foreach (var group in results.GroupBy(e => year ?? e.Start?.Year))
         {
             <section class="year">
-                <h2>@group.Key</h2>
+                <h2>@(group.Key?.ToString() ?? "Undated")</h2>
                 <ul>
                     @foreach (var entry in group)
                     {
@@ -174,9 +174,8 @@
             await Task.WhenAll(resume, posts);
             entries = TimelineEntry.Build(await resume, await posts, DateTime.Today)
                 .OrderByDescending(e => e.Start).ToArray();
-            if (entries.Length == 0) return;
-            var first = entries.Min(e => e.Start.Year);
-            years = Enumerable.Range(first, entries.Max(e => e.LastYear) - first + 1).ToArray();
+            if (entries.Min(e => e.Start?.Year) is int first && entries.Max(e => e.LastYear) is int last)
+                years = Enumerable.Range(first, last - first + 1).ToArray();
             ReadFilters();
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)

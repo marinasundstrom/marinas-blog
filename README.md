@@ -204,7 +204,9 @@ one project entry and preserve its ID as the project evolves.
 
 For coursework, set the project's optional `educationId` to the `id` of the
 education entry for that programme. The project keeps its standalone listing,
-timeline visibility and article URL. C Micro is an example.
+timeline visibility and article URL. The Interactive CV links the project and
+programme in both directions. Each education entry on the timeline opens its
+own article using the same stable ID, for example `education:john-bauergymnasiet-it`.
 
 ### Standalone projects with sub-projects
 

@@ -396,6 +396,10 @@
     border-left: 3px solid #c276a0;
 }
 
+.skill-graph ::deep .graph-tag[data-node-type="education"] {
+    border-left: 3px solid #72849e;
+}
+
 .skill-graph ::deep .graph-tag[data-node-type="industry"] {
     border-left: 3px solid #b48c42;
 }

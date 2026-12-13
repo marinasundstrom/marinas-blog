@@ -9,6 +9,8 @@ public static class CompetencyGraphBuilder
     internal static string ExperienceId(Experience role) =>
         $"experience:{role.Company}:{role.StartDate:yyyy-MM-dd}:{role.Title}";
 
+    internal static string EducationId(string id) => $"education:{id}";
+
     internal static string StandaloneProjectId(ExperienceProject project) =>
         $"independent:{project.Id ?? project.Title}";
 
@@ -254,6 +256,25 @@ public static class CompetencyGraphBuilder
             }
         }
 
+        foreach (var study in resume.Education)
+        {
+            AddNode(new GraphNode(
+                Id: EducationId(study.Id),
+                Label: study.School,
+                Type: "education",
+                Category: study.FieldOfStudy,
+                Description: study.Description,
+                Period: $"{study.StartDate:yyyy-MM} – {study.EndDate?.ToString("yyyy-MM") ?? "Present"}",
+                Current: study.EndDate is null,
+                Article: new ArticleDetails(
+                    Location: study.Location,
+                    Courses: study.Courses,
+                    Activities: study.Activities,
+                    Reference: string.IsNullOrWhiteSpace(study.Link) ? null
+                        : new LinkInfo { Title = "School website", Href = study.Link })
+            ));
+        }
+
         // Standalone projects (retain legacy IDs and node type).
 
         foreach (var entry in resume.StandaloneEntries())
@@ -270,6 +291,8 @@ public static class CompetencyGraphBuilder
         // Keep each role's dates, skills and notes on its own project.
         foreach (var (id, project, _) in projects)
         {
+            if (project.EducationId is { } educationId)
+                AddEdge(EducationId(educationId), id, "coursework");
             foreach (var (source, note) in project.InfluencedBy)
                 AddEdge(source, id, "influenced", description: note);
             if (project.IntegratedInto is { } target)

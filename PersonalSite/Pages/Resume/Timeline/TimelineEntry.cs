@@ -51,7 +51,8 @@ internal record TimelineEntry(Track Track, DateTime Start, int LastYear, string 
 
         foreach (var study in resume.Education)
             yield return new(Track.Education, study.StartDate, study.EndDate?.Year ?? today.Year,
-                Period(study.StartDate, study.EndDate, study.EndDate is null), study.School, study.FieldOfStudy, "/cv#education");
+                Period(study.StartDate, study.EndDate, study.EndDate is null), study.School, study.FieldOfStudy,
+                Article(CompetencyGraphBuilder.EducationId(study.Id)));
     }
 
     private static bool TryProjectDate(string? value, out DateTime date) =>

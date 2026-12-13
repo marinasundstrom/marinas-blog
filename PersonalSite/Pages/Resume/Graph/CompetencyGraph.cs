@@ -37,7 +37,9 @@ public record ArticleDetails(
     string? ExperienceSummary = null,
     string? Location = null,
     LinkInfo? Reference = null,
-    string? DepartureNote = null
+    string? DepartureNote = null,
+    string[]? Courses = null,
+    string[]? Activities = null
 );
 
 public record GraphEdge(

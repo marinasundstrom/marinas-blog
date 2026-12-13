@@ -32,6 +32,8 @@ nodes.update(projects)
 education_ids = {entry["id"] for entry in resume["education"]}
 assert len(education_ids) == len(resume["education"]) and all(education_ids), "Missing or duplicate education ID"
 
+nodes.update(f"education:{key}" for key in education_ids)
+
 for key, project in projects.items():
     if "educationId" in project:
         assert project["educationId"] in education_ids, (key, project["educationId"])

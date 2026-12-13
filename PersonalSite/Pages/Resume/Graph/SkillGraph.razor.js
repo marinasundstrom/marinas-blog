@@ -2,6 +2,7 @@ const colors = {
     skill: "#5286c1",
     experience: "#389782",
     company: "#64748b",
+    education: "#72849e",
     project: "#9575bd",
     "independent-project": "#c276a0",
     context: "#328899",
@@ -13,6 +14,7 @@ const structural = {
     influenced: ["Influenced", "Influenced by"],
     integratedInto: ["Integrated into", "Incorporates"],
     continued: ["Continued in", "Continued from"],
+    coursework: ["School projects", "Education"],
     origin: ["Started at", "Projects started here"],
     contains: ["Contains project", "Part of experience"],
     employment: ["Employment experience", "Employer"],
@@ -31,7 +33,7 @@ const contextFields = (n, includeKind = true) => [
 ].filter(Boolean);
 const metadata = n => [...contextFields(n), n.period].filter(Boolean);
 const nodeKind = d => d.type === "independent-project" ? d.projectTypeLabel || "Standalone project" :
-    ({skill: "Skill", experience: "Professional experience", company: "Company", project: "Work project", industry: "Industry", context: "Work context"})[d.type];
+    ({skill: "Skill", experience: "Professional experience", company: "Company", education: "Education", project: "Work project", industry: "Industry", context: "Work context"})[d.type];
 
 // Quote only a sentence that names the skill, preserving the original wording.
 function skillExcerpt(description, skill) {
@@ -325,6 +327,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         skill: "Skills",
         experience: "Experience",
         company: "Companies",
+        education: "Education",
         project: "Work projects",
         "independent-project": "Standalone projects",
         context: "Work contexts",
@@ -612,6 +615,8 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             ].filter(Boolean);
             if (counts.length) fact(`Applied in ${counts.join(" and ")}`);
             else list("Related skills", connections.filter(e => e.type === "related").map(e => other(e).label));
+        } else if (node.type === "education") {
+            list("School projects", connections.map(e => other(e).label));
         } else if (node.type === "company") {
             for (const edge of connections.slice(0, 3)) {
                 const role = other(edge);
@@ -1134,7 +1139,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                 }
                 continue;
             }
-            if (childProjects || group[0].type === "continued") {
+            if (childProjects || selected.type === "education" || group[0].type === "continued") {
                 section.classed("graph-wide", true);
                 cards(section, group);
                 continue;
@@ -1277,6 +1282,12 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             } else {
                 renderSkills(false);
             }
+        }
+        for (const [heading, items] of [["Courses", articleData?.courses], ["Activities", articleData?.activities]]) {
+            if (!items?.length) continue;
+            const section = body.append("section");
+            section.append("div").attr("class", "graph-group-heading").append("h3").text(heading);
+            section.append("ul").attr("class", "ps-3 mb-0").selectAll("li").data(items).join("li").text(item => item);
         }
         backToGraph(article);
     }

@@ -2,14 +2,14 @@
     "Fields": {
         "Software development": {
             "Level": 4,
-            "Comment": "Programming since 2007; professional software development since 2014, across product development, consultancy and independent projects.",
+            "Comment": "I built a parish website around 2006 and began studying C# systematically in 2007. I have worked professionally in software development since 2014.",
             "Contexts": [
                 "Professional",
                 "Independent"
             ],
-            "FirstDocumentedYear": 2007,
+            "FirstDocumentedYear": 2006,
             "LastDocumentedYear": 2026,
-            "ExperienceSummary": "Programming since 2007; professional software development since 2014",
+            "ExperienceSummary": "Professional software development since 2014",
             "RelatedSkills": {}
         }
     },
@@ -28,7 +28,7 @@
                 "Education"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2008,
+            "FirstDocumentedYear": 2006,
             "RelatedSkills": {},
             "stacks": [
                 "dotnet-backend",
@@ -235,10 +235,11 @@
             "Comment": "My primary development platform, spanning desktop, web, distributed applications and language tooling.",
             "Contexts": [
                 "Professional",
-                "Independent"
+                "Independent",
+                "Education"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2008,
+            "FirstDocumentedYear": 2006,
             "RelatedSkills": {
                 ".NET Framework": {
                     "Type": "Related"
@@ -270,7 +271,7 @@
                 "Education"
             ],
             "LastDocumentedYear": 2016,
-            "FirstDocumentedYear": 2008,
+            "FirstDocumentedYear": 2006,
             "RelatedSkills": {
                 "Silverlight": {
                     "Type": "Related"
@@ -383,7 +384,8 @@
             "Comment": "Extensive desktop application experience, including emergency response, camera management and insurance systems.",
             "Contexts": [
                 "Professional",
-                "Independent"
+                "Independent",
+                "Education"
             ],
             "LastDocumentedYear": 2022,
             "FirstDocumentedYear": 2008,
@@ -595,7 +597,7 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2019,
-            "FirstDocumentedYear": 2016,
+            "FirstDocumentedYear": 2006,
             "RelatedSkills": {
                 "ASP.NET": {
                     "Type": "PartOf"
@@ -1651,7 +1653,7 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2016,
+            "FirstDocumentedYear": 2006,
             "ExperienceSummary": "Experience with relational persistence across commercial and independent projects",
             "RelatedSkills": {
                 "SQL": {
@@ -2231,7 +2233,8 @@
             "Comment": "Designed, developed and maintained desktop applications, primarily for Windows using C# and WPF. Experience includes industrial software, device configuration tools, emergency messaging systems and enterprise applications, with an emphasis on maintainable application architecture, user interfaces and system integration.",
             "Contexts": [
                 "Professional",
-                "Independent"
+                "Independent",
+                "Education"
             ],
             "RelatedSkills": {
                 "Software development": {
@@ -2308,9 +2311,10 @@
         },
         "Web development": {
             "Level": 4,
-            "Comment": "Developed web applications and interfaces across professional assignments.",
+            "Comment": "Developed web applications and interfaces for independent projects and professional assignments.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
             "RelatedSkills": {},
             "stacks": [

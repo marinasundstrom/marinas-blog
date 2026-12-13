@@ -4,7 +4,7 @@ summary: >
   I'm a software engineer based in Skåne, Sweden. I work mainly with C# and .NET, and I'm particularly interested in backend systems, developer tools and programming languages.
 ---
 
-I've been programming since 2007 and working professionally with software since 2014. I like figuring out how things work, and I often end up building something of my own in the process.
+I started exploring programming in my teens and worked through a C# textbook during the summer of 2007. I've been developing software professionally since 2014. I like figuring out how things work, and I often end up building something of my own in the process.
 
 ## Projects and interests
 

@@ -2822,6 +2822,84 @@
                 "ASP.NET Core": {},
                 "JavaScript": {}
             }
+        },
+        {
+            "id": "parish-website",
+            "title": "Local parish website",
+            "subtitle": "An early web application for a local congregation",
+            "type": "Independent",
+            "startDate": "2006",
+            "endDate": "2006",
+            "description": "I built a website for a local parish. It was one of my first attempts at writing software for other people. I worked on the pages people saw and the database behind them.",
+            "skills": {
+                "ASP.NET Web Forms": {
+                    "keySkill": true,
+                    "description": "I built the pages and wrote the application logic in C#."
+                },
+                "SQL Server": {
+                    "keySkill": true,
+                    "description": "I used SQL Server to store the website’s data."
+                },
+                "C#": {},
+                "Web development": {}
+            }
+        },
+        {
+            "id": "json-parser",
+            "title": "JSON parser",
+            "subtitle": "Learning how to parse structured text",
+            "type": "Independent",
+            "startDate": "2008",
+            "endDate": "2008",
+            "description": "My first attempt at writing a parser was a small C# project. I wanted to understand how a program could read JSON text and turn it into data I could work with in .NET.",
+            "skills": {
+                "C#": {
+                    "keySkill": true,
+                    "description": "I wrote the code that read the JSON input and interpreted its structure."
+                },
+                ".NET": {}
+            }
+        },
+        {
+            "id": "mvc-framework",
+            "title": "MVC framework",
+            "subtitle": "Mapping web requests to controller actions",
+            "type": "Independent",
+            "startDate": "2008",
+            "endDate": "2008",
+            "description": "I built a small web framework to explore how an HTTP request reaches the code that handles it. I used reflection to find and call the controller action mapped to each request.",
+            "skills": {
+                "C#": {
+                    "keySkill": true,
+                    "description": "I used reflection to invoke controller methods at runtime."
+                },
+                "Web development": {
+                    "keySkill": true,
+                    "description": "I mapped HTTP requests to actions in my own MVC framework."
+                },
+                ".NET": {}
+            }
+        },
+        {
+            "id": "sudoku-solver",
+            "title": "Sudoku solver",
+            "subtitle": "A desktop puzzle solver",
+            "type": "Educational",
+            "startDate": "2008",
+            "endDate": "2008",
+            "description": "For a school assignment, I wrote an algorithm to solve Sudoku puzzles and built a desktop interface to display the solution.",
+            "skills": {
+                "C#": {
+                    "keySkill": true,
+                    "description": "I implemented the puzzle-solving algorithm in C#."
+                },
+                "WPF": {
+                    "keySkill": true,
+                    "description": "I built the interface that displayed the solved puzzle."
+                },
+                ".NET": {},
+                "Desktop application development": {}
+            }
         }
     ]
 }

@@ -2444,6 +2444,7 @@
         },
         {
             "id": "audio-player",
+            "originCompany": "AXIS Communications",
             "screenshots": [{"src": "/assets/audioplayer.png", "alt": "Audio Player app"}],
             "title": "Mobile remote for Axis network speakers",
             "contexts": {
@@ -2456,7 +2457,7 @@
             "current": false,
             "highlight": false,
             "repository": "https://github.com/marinasundstrom/AudioPlayer-18",
-            "description": "An independent cross-platform mobile application for controlling Axis network speakers, developed to explore mobile application development and software design in .NET. Supports audio playback control, browsing on-device music libraries, automatic speaker discovery and management of speaker zones. Built using Xamarin.Forms, a custom MVVM library and Reactive Extensions. The project is not affiliated with Axis Communications.",
+            "description": "I built a cross-platform mobile app to discover Axis network speakers, control playback, browse music libraries and manage speaker zones. I started it as an independent side project during my web development assignment at Axis. Axis lent me a speaker so I could develop and test the app at home. I later gave a talk to the team and demonstrated the app.",
             "skills": {
                 "C#": {},
                 ".NET": {},

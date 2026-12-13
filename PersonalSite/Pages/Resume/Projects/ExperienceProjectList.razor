@@ -1,9 +1,8 @@
 @{
     var ordered = Items.InResumeOrder(HighlightedFirst);
-    var visible = Limit is int count ? ordered.Take(count) : ordered;
 }
 
-@foreach (var group in visible.GroupBy(project => GroupByType ? project.Type : ExperienceProjectType.Unspecified))
+@foreach (var group in ordered.GroupBy(project => GroupByType ? project.Type : ExperienceProjectType.Unspecified))
 {
     @if (GroupByType)
     {
@@ -26,7 +25,4 @@
 
     [Parameter]
     public bool HighlightedFirst { get; set; }
-
-    [Parameter]
-    public int? Limit { get; set; }
 }

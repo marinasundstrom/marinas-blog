@@ -150,23 +150,33 @@
 
                     @if (resume.Projects is { Length: > 0 })
                     {
+                        var featured = resume.Projects.Where(project => project.Highlight).ToArray();
+                        var canShowAll = featured.Length > 0 && featured.Length < resume.Projects.Length;
+                        var projects = canShowAll && !showAllProjects ? featured : resume.Projects;
                         <section class="resume-section">
                             <h2 class="mb-3" id="projects">Standalone projects</h2>
                             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 d-print-none">
                                 <ResumeViewSwitch Label="Standalone project view" Options="ProjectViews" @bind-Value="groupProjectsByType" />
-                                <div class="form-check mb-0">
-                                    <InputCheckbox id="highlighted-projects-first" class="form-check-input" @bind-Value="highlightedProjectsFirst" />
-                                    <label class="form-check-label" for="highlighted-projects-first">Show highlighted first</label>
-                                </div>
+                                @if (canShowAll)
+                                {
+                                    <div class="d-flex flex-wrap gap-2 gap-sm-3">
+                                        <label class="form-check mb-0">
+                                            <input type="checkbox" class="form-check-input" @bind="showAllProjects" />
+                                            Show all projects (@resume.Projects.Length)
+                                        </label>
+                                        @if (showAllProjects)
+                                        {
+                                            <label class="form-check mb-0">
+                                                <input type="checkbox" class="form-check-input" @bind="highlightedProjectsFirst" />
+                                                Show highlighted first
+                                            </label>
+                                        }
+                                    </div>
+                                }
                             </div>
                             <p class="resume-hint mt-2">Select a project to see contributions, links and skills.</p>
-                            <ExperienceProjectList Items="@resume.Projects" GroupByType="groupProjectsByType"
-                                                   HighlightedFirst="highlightedProjectsFirst"
-                                                   Limit="@(groupProjectsByType || showAllProjects ? null : PreviewCount)" />
-                            @if (!groupProjectsByType)
-                            {
-                                <ResumeListToggle Remaining="@(resume.Projects.Length - PreviewCount)" @bind-Expanded="showAllProjects" />
-                            }
+                            <ExperienceProjectList Items="@projects" GroupByType="groupProjectsByType"
+                                                   HighlightedFirst="highlightedProjectsFirst" />
                         </section>
                     }
                 </div>
@@ -207,7 +217,7 @@
         (ExperienceMode.Employments, "Employments")
     ];
 
-    private static readonly (bool, string)[] ProjectViews = [(false, "All projects"), (true, "Group by type")];
+    private static readonly (bool, string)[] ProjectViews = [(false, "List"), (true, "Group by type")];
 
     private bool IncludeExperience(Experience role) => experienceView switch
     {

@@ -182,7 +182,9 @@ The [CV timeline](PersonalSite/Pages/Resume/Timeline/TimelinePage.razor) reads
 dated standalone projects from [resume.json](content/pages/resume.json). Set
 `timelineHighlight` to `true` for milestones that help explain how my interests
 or responsibilities developed. This is separate from `highlight`, which marks a
-featured project on the Full CV.
+featured project on the Full CV. The Full CV shows featured projects by default
+in both list and grouped views. **Show all projects** includes the remaining
+standalone projects. If none are featured, the Full CV shows the whole list.
 
 Leave `timelineHighlight` out for other projects. Readers can select **Show all
 projects** or visit `/cv/timeline?projects=all` to include them. The filter

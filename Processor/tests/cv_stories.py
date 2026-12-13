@@ -53,6 +53,12 @@ for field, catalog in [("Projects", projects), ("Samples", samples)]:
     assert not set(selection).difference(catalog), (field, set(selection).difference(catalog))
 
 for key, project in projects.items():
+    repository_skills = project.get("repositorySkills", [])
+    if repository_skills:
+        assert project.get("repository"), key
+        assert len(set(repository_skills)) == len(repository_skills), key
+        for skill in repository_skills:
+            assert skill in skills and skill in project["skills"], (key, skill)
     for image in project.get("screenshots", []):
         assert image["alt"].strip() and image["src"].startswith("/assets/"), key
         assert (pages.parents[1] / "PersonalSite" / "wwwroot" / image["src"].lstrip("/")).is_file(), image

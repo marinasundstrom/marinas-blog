@@ -903,3 +903,13 @@
     border-radius: .35rem;
     border: 1px solid var(--site-rule);
 }
+
+.skill-graph ::deep .sample-repositories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    align-items: baseline;
+    font-size: .925rem;
+}
+.skill-graph ::deep .sample-repositories span { color: var(--bs-secondary-color); }
+.skill-graph ::deep .sample-repositories a { padding-block: .35rem; }

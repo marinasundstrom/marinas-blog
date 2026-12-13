@@ -98,6 +98,9 @@ public class ExperienceProject
     [JsonPropertyName("repository")]
     public string? Repository { get; set; }
 
+    [JsonPropertyName("repositorySkills")]
+    public string[] RepositorySkills { get; set; } = [];
+
     [JsonPropertyName("logo")]
     public string? Logo { get; set; }
 }

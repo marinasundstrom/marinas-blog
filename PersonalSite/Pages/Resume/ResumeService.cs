@@ -57,22 +57,25 @@ public sealed class ResumeService(HttpClient http, ILogger<ResumeService> logger
         }
 
         var data = await resume;
-        // The existing repository field is already explicit project evidence.
-        var repositories = data.Document.StandaloneEntries()
+        data.Document.SampleCatalog = samples.Where(pair => ValidUrl(pair.Value.Url))
+            .ToDictionary(pair => pair.Key, pair => pair.Value);
+
+        var projects = data.Document.StandaloneEntries()
             .Select(entry => entry.Project)
             .Select(p => (id: CompetencyGraphBuilder.StandaloneProjectId(p), project: p))
             .Concat(data.Document.Experience.SelectMany(role => role.Projects.Select(p =>
-                (id: CompetencyGraphBuilder.WorkProjectId(role, p), project: p))))
-            .Where(pair => !string.IsNullOrWhiteSpace(pair.project.Repository))
-            .Select(pair => (pair.id, sample: new WorkSample("Source repository", WorkSampleType.SourceCode,
-                pair.project.Repository!)));
+                (id: CompetencyGraphBuilder.WorkProjectId(role, p), project: p))));
+        foreach (var (id, project) in projects)
+        {
+            if (project.Repository is not { } url || !ValidUrl(url)) continue;
+            var target = id.StartsWith("independent:", StringComparison.Ordinal) ? id["independent:".Length..] : id;
+            data.Document.SampleCatalog[$"repository:{id}"] = new WorkSample(
+                $"{project.Title} repository", WorkSampleType.SourceCode, url,
+                Projects: [target], Skills: project.RepositorySkills);
+        }
 
-        data.Document.SampleCatalog = samples.Where(pair => ValidUrl(pair.Value.Url))
-            .ToDictionary(pair => pair.Key, pair => pair.Value);
         data.Document.WorkSamples = data.Document.SampleCatalog.Values
             .SelectMany(sample => sample.Targets().Select(id => (id, sample)))
-            .Concat(repositories)
-            .Where(pair => ValidUrl(pair.sample.Url))
             .GroupBy(pair => pair.id)
             .ToDictionary(g => g.Key, g => g.Select(pair => pair.sample).DistinctBy(s => s.Url).ToArray());
         return data;

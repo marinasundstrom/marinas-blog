@@ -91,8 +91,8 @@ function relatedSamples(node, nodes) {
     for (const id of [node.id, ...(node.article?.specializations ?? [])]) {
         for (const project of nodes.get(id)?.sampleProjects ?? []) {
             for (const sample of project.samples) {
-                // Automatically generated repository links have no curated project targets.
-                if (!sample.projects?.length || seen.has(sample.url)) continue;
+                // Repository evidence is opt-in per skill.
+                if (sample.url === project.repository || !sample.projects?.length || seen.has(sample.url)) continue;
                 seen.add(sample.url);
                 related.push(sample);
             }
@@ -122,7 +122,26 @@ function appendWorkSamples(article, node, nodes, open) {
     section.className = "graph-work-samples";
     if (node.samples.length) {
         append(section, "h2", "Work samples");
-        appendSampleList(section, node.samples, node, nodes, open);
+        const repositories = new Map();
+        const primary = [];
+        for (const sample of node.samples) {
+            const project = node.type === "skill" && sample.type === "SourceCode"
+                ? sampleProjects(sample, nodes).find(p => p.repository === sample.url) : null;
+            if (project) repositories.set(sample.url, project.label);
+            else primary.push(sample);
+        }
+        if (primary.length) appendSampleList(section, primary, node, nodes, open);
+        if (repositories.size) {
+            const row = append(section, "div");
+            row.className = "sample-repositories";
+            append(row, "span", "Repositories");
+            for (const [url, title] of repositories) {
+                const link = append(row, "a", title);
+                link.href = url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+            }
+        }
     }
     if (related.length) {
         const details = append(section, "details");
@@ -130,6 +149,11 @@ function appendWorkSamples(article, node, nodes, open) {
         append(details, "p", "These samples come from projects where I used this skill or a specialization. They may focus on other parts of the work.");
         appendSampleList(details, related, node, nodes, open);
     }
+}
+
+function sampleProjects(sample, nodes) {
+    return (sample.projects ?? []).map(id =>
+        nodes.get(id.startsWith("experience:") ? id : `independent:${id}`)).filter(Boolean);
 }
 
 function appendSampleList(parent, samples, node, nodes, open) {
@@ -149,9 +173,7 @@ function appendSampleList(parent, samples, node, nodes, open) {
         link.rel = "noopener noreferrer";
         if (sample.description) append(body, "p", sample.description);
         if (node.type === "skill") {
-            for (const id of sample.projects ?? []) {
-                const project = nodes.get(id.startsWith("experience:") ? id : `independent:${id}`);
-                if (!project) continue;
+            for (const project of sampleProjects(sample, nodes)) {
                 const context = append(body, "div");
                 context.className = "sample-project";
                 context.append("Project · ");

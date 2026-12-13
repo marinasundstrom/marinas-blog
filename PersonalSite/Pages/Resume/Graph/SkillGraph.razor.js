@@ -1116,12 +1116,23 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                 });
         }
 
+        function reference(parent, edge) {
+            const other = otherNode(edge);
+            const link = nodeLink(parent, other).attr("class", "graph-reference");
+            const label = edge.type === "influenced" && other.company ? `${other.label} · ${other.company}` : experienceLabel(other);
+            appendTagLabel(link.node(), other, label);
+        }
+
+        function entryHeading(item, edge) {
+            const row = item.append("div").attr("class", "graph-connection-header");
+            reference(row.append("h4"), edge);
+            if (edge.keySkill) row.append("small").text("Key skill");
+        }
+
         function tag(parent, edge) {
             const other = otherNode(edge);
             if (other.type !== "skill" && other.type !== "context") {
-                const link = nodeLink(parent, other).attr("class", "graph-tag");
-                const label = edge.type === "influenced" && other.company ? `${other.label} · ${other.company}` : experienceLabel(other);
-                appendTagLabel(link.node(), other, label);
+                reference(parent, edge);
                 return;
             }
 
@@ -1153,15 +1164,13 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             const hasNotes = applications && group.some(hasSkillNote);
 
             let facet;
-            function cards(parent, entries) {
+            function renderEntries(parent, entries) {
                 const grid = parent.append("div").attr("class",
                     selected.type === "skill" ? "graph-evidence-grid" : "graph-role-list");
                 for (const edge of entries) {
                     const other = otherNode(edge);
                     const item = grid.append("div").attr("class", "graph-connection");
-                    const row = item.append("div").attr("class", "graph-connection-header");
-                    tag(row, edge);
-                    if (edge.keySkill) row.append("small").text("Key skill");
+                    entryHeading(item, edge);
                     // Experience links already include the company name.
                     let context = other;
                     if (other.type === "experience") context = { ...other, company: null };
@@ -1187,7 +1196,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                             block.append("p").text(text);
                         }
                     } else if (other.description) {
-                        item.append("div").attr("class", "graph-connection-description").text(other.description);
+                        item.append("p").attr("class", "graph-connection-description").text(other.description);
                     }
                     const shared = facets.get(facet?.property("value"))?.get(other.id);
                     if (shared?.description) {
@@ -1202,7 +1211,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                 for (const edge of group) {
                     const school = otherNode(edge);
                     const item = section.append("div").attr("class", "graph-connection");
-                    tag(item, edge);
+                    entryHeading(item, edge);
                     const courses = school.article.courses.filter(course => course.skills?.includes(selected.label));
                     const details = item.append("div").attr("class", "graph-meta").text(courses.map(c => c.title).join(" · "));
                     details.append("span").attr("class", "graph-period").text(school.period);
@@ -1212,14 +1221,14 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             if (group[0].type === "influenced" || group[0].type === "assessment") {
                 for (const edge of group) {
                     const item = section.append("div").attr("class", "graph-connection");
-                    tag(item, edge);
-                    if (edge.description) item.append("div").attr("class", "graph-connection-description").text(edge.description);
+                    entryHeading(item, edge);
+                    if (edge.description) item.append("p").attr("class", "graph-connection-description").text(edge.description);
                 }
                 continue;
             }
             if (childProjects || selected.type === "education" || group[0].type === "continued") {
                 section.classed("graph-wide", true);
-                cards(section, group);
+                renderEntries(section, group);
                 continue;
             }
             if (selected.type === "company" || selected.type === "industry" || (selected.type === "context" && group[0].type === "context") || applications) {
@@ -1297,7 +1306,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                         ? `${entries.length} of ${recent.length} examples · Most recent first${overlap}`
                         : "No examples match these filters. Clear a filter to see more.");
                     first.selectAll("*").remove();
-                    if (entries.length) cards(first, entries.slice(0, 6));
+                    if (entries.length) renderEntries(first, entries.slice(0, 6));
                     if (!more) return;
                     more.selectAll("*").remove();
                     const remaining = entries.slice(6);
@@ -1306,7 +1315,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                     const notes = hasNotes ? remaining.filter(hasSkillNote).length : 0;
                     const count = notes ? ` · ${notes} more skill ${notes === 1 ? "note" : "notes"}` : "";
                     more.append("summary").text(`More examples (${remaining.length})${count}`);
-                    cards(more, remaining);
+                    renderEntries(more, remaining);
                 }
                 renderExamples();
                 continue;
@@ -1369,7 +1378,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                 item.append("strong").text(course.title);
                 if (course.currentProficiency)
                     item.append("span").attr("class", "graph-meta").text(` · ${course.currentProficiency} today`);
-                if (course.note) item.append("div").attr("class", "graph-connection-description").text(course.note);
+                if (course.note) item.append("p").attr("class", "graph-connection-description").text(course.note);
                 const skills = (course.skills ?? []).map(name => courseSkills.get(name)).filter(Boolean);
                 if (skills.length) {
                     const tags = item.append("div").attr("class", "graph-tags mt-1");

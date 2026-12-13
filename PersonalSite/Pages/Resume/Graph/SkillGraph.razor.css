@@ -310,13 +310,14 @@
     line-height: 1.5;
 }
 
-.skill-graph ::deep .graph-tag:has(.article-logo) {
+.skill-graph ::deep .graph-tag:has(.article-logo),
+.skill-graph ::deep .graph-reference {
     display: inline-flex;
     align-items: center;
     gap: .5rem;
 }
 
-.skill-graph ::deep .graph-tag .article-logo {
+.skill-graph ::deep :is(.graph-tag, .graph-reference) .article-logo {
     width: 1.5rem;
     height: 1.5rem;
 }
@@ -325,7 +326,7 @@
     background: var(--skill-hover-bg, var(--bs-tertiary-bg));
 }
 
-.skill-graph ::deep :is(.graph-tag, .graph-note, summary):focus-visible {
+.skill-graph ::deep :is(.graph-tag, .graph-note, .graph-reference, summary):focus-visible {
     outline: 2px solid var(--brand-color, var(--bs-primary));
     outline-offset: 2px;
 }
@@ -372,31 +373,83 @@
     gap: .65rem;
 }
 
-.skill-graph ::deep .graph-evidence-grid .graph-connection {
+.skill-graph ::deep .graph-evidence-grid:not(.graph-notes) {
+    gap: 1.25rem 2rem;
+}
+
+.skill-graph ::deep .graph-connection {
     min-width: 0;
-    padding: 1rem;
-    border: 1px solid var(--bs-border-color);
-    border-radius: 6px;
-    background: var(--bs-body-bg);
+}
+
+.skill-graph ::deep .graph-evidence-grid .graph-connection,
+.skill-graph ::deep .graph-role-list .graph-connection + .graph-connection {
+    padding-top: 1rem;
+    border-top: 1px solid var(--site-rule);
+}
+
+.skill-graph ::deep .graph-connection-group > .graph-connection + .graph-connection {
+    margin-top: 1rem;
 }
 
 .skill-graph ::deep .graph-connection-header {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: .25rem .5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+.skill-graph ::deep .graph-connection-header h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.skill-graph ::deep .graph-reference {
+    max-width: 100%;
+    color: var(--site-accent);
+    text-decoration: none;
+    vertical-align: middle;
+}
+
+@media (any-pointer: coarse) {
+    .skill-graph ::deep .graph-reference {
+        min-height: 2.75rem;
+    }
+}
+
+.skill-graph ::deep .graph-reference span::after {
+    content: "\a0→" / "";
+    font-size: .85em;
+}
+
+.skill-graph ::deep .graph-reference:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.skill-graph ::deep .graph-tags > .graph-reference {
+    margin-inline-end: .75rem;
+    font-weight: 500;
 }
 
 .skill-graph ::deep .graph-connection-header small {
+    flex: none;
     color: var(--bs-secondary-color);
-    font-size: .7rem;
+    font-size: .8125rem;
+}
+
+.skill-graph ::deep .graph-connection .graph-meta {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+    line-height: 1.5;
 }
 
 .skill-graph ::deep .graph-connection-description {
-    font-size: .875rem;
-    color: var(--bs-secondary-color);
-    margin: .4rem 0 0;
-    line-height: 1.5;
+    font-size: .9375rem;
+    margin: .45rem 0 0;
+    line-height: 1.6;
 }
 
 .skill-graph ::deep .graph-application-note {
@@ -638,26 +691,6 @@
 }
 
 @media screen and (max-width: 575.98px) {
-    .skill-graph ::deep .graph-evidence-grid { gap: 0; }
-
-    .skill-graph ::deep .graph-evidence-grid .graph-connection {
-        padding: .875rem 0;
-        border: 0;
-        border-radius: 0;
-    }
-
-    .skill-graph ::deep .graph-evidence-grid .graph-connection + .graph-connection {
-        border-top: 1px solid var(--site-rule);
-    }
-
-    .skill-graph ::deep .graph-evidence-grid .graph-connection-header {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        justify-items: start;
-    }
-
-    .skill-graph ::deep .graph-connection-header small { font-size: .8125rem; }
     .skill-graph ::deep .graph-example-filters { gap: 0 .75rem; }
     .skill-graph ::deep .graph-example-filters input { width: 1.125rem; height: 1.125rem; }
     .skill-graph ::deep .graph-application-note { font-size: .9375rem; }

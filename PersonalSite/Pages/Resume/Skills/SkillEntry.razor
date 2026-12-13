@@ -129,6 +129,11 @@
                     </summary>
 
                     <div class="skill-applications-list">
+                        @if (relatedExperiences.SelectMany(x => x.Evidence).Concat(standaloneProjects.SelectMany(x => x.Evidence))
+                            .Any(source => source.Application.KeySkill))
+                        {
+                            <small class="text-body-secondary"><i class="oi oi-star key-skill-marker" aria-hidden="true"></i> Key skill</small>
+                        }
                         @if (relatedExperiences.Count > 0)
                         {
                             <h6 class="skill-applications-heading mt-2">Professional experience</h6>

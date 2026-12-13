@@ -1240,10 +1240,16 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             link.append("span").text(label);
         }
 
+        function keySkillMarker(parent) {
+            parent.append("span").attr("class", "key-skill-marker")
+                .attr("role", "img").attr("aria-label", "Key skill").attr("title", "Key skill")
+                .append("i").attr("class", "oi oi-star").attr("aria-hidden", "true");
+        }
+
         function entryHeading(item, edge) {
             const row = item.append("div").attr("class", "graph-connection-header");
             reference(row.append("h4"), edge);
-            if (edge.keySkill) row.append("small").text("Key skill");
+            if (edge.keySkill) keySkillMarker(row);
         }
 
         function tag(parent, edge) {
@@ -1351,7 +1357,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                             const description = source.description?.trim();
                             const line = item.append("div").attr("class", description ? "graph-application-note" : "graph-specialty");
                             nodeLink(line, source.target).text(source.target.label);
-                            if (source.keySkill) line.append("small").text(" · Key skill");
+                            if (source.keySkill) keySkillMarker(line);
                             if (description) line.append("p").text(description);
                         }
                     } else if (other.description) {
@@ -1452,6 +1458,11 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                         ["notes", "With notes only", e => e.description?.trim()],
                         ["key", "Key skills only", e => e.keySkill]
                     ].filter(([, , test]) => sources.some(test) && !sources.every(test));
+                    if (sources.every(e => e.keySkill)) {
+                        const legend = groupHeader.append("small").attr("class", "text-body-secondary");
+                        legend.append("i").attr("class", "oi oi-star key-skill-marker").attr("aria-hidden", "true");
+                        legend.append("span").text(" Key skill");
+                    }
                     if (choices.length) {
                         const controls = filterBar.append("div").attr("class", "graph-filters graph-example-filters")
                             .attr("role", "group").attr("aria-label", "Filter skill examples");
@@ -1464,6 +1475,8 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                                     renderExamples();
                                     saveView();
                                 });
+                            if (name === "key")
+                                field.append("i").attr("class", "oi oi-star key-skill-marker").attr("aria-hidden", "true");
                             field.append("span").text(`${label} (${group.filter(edge => edge.sources.some(test)).length})`);
                             sourceFilters.push(edge => !input.property("checked") || test(edge));
                         }
@@ -1513,16 +1526,32 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             }
             if (heading === "Demonstrated skill") section.classed("graph-wide", true);
             if (selected.type === "context") section.classed("graph-wide", true);
-            const buckets = heading === "Demonstrated skill"
-                ? [["Key skills", group.filter(e => e.keySkill)], ["Additional skills", group.filter(e => !e.keySkill)]]
-                : [[null, group]];
-            const content = section.append("div");
-            function renderSkills(notes) {
-                content.selectAll("*").remove();
-                for (const [label, entries] of buckets) {
-                    if (!entries.length) continue;
-                    if (label) content.append("div").attr("class", "graph-subheading").text(label);
+            const buckets = [];
+            if (heading === "Demonstrated skill" && group.some(edge => edge.keySkill)) {
+                const label = section.append("div").attr("class", "graph-subheading");
+                label.append("i").attr("class", "oi oi-star key-skill-marker").attr("aria-hidden", "true");
+                label.append("span").text(" Key skills");
+                buckets.push([section.append("div"), group.filter(edge => edge.keySkill)]);
 
+                const additional = group.filter(edge => !edge.keySkill);
+                if (additional.length) {
+                    const key = "Additional skills";
+                    const details = section.append("details").attr("class", "graph-application-details")
+                        .attr("data-group", key)
+                        .property("open", history.state?.graphView?.groups?.includes(key) === true)
+                        .on("toggle", () => {
+                            if (details.node().isConnected) saveView();
+                        });
+                    details.append("summary").text(`${key} (${additional.length})`);
+                    buckets.push([details.append("div"), additional]);
+                }
+            } else {
+                buckets.push([section.append("div"), group]);
+            }
+
+            function renderSkills(notes) {
+                for (const [content, entries] of buckets) {
+                    content.selectAll("*").remove();
                     const compact = notes ? entries.filter(edge => !edge.description) : entries;
                     if (compact.length) {
                         const tags = content.append("div").attr("class", "graph-tags");

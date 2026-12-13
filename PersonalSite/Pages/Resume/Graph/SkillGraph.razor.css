@@ -425,8 +425,7 @@
 .skill-graph ::deep .graph-connection-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: .5rem;
+    gap: .35rem;
 }
 
 .skill-graph ::deep .graph-connection-header h4 {
@@ -463,12 +462,6 @@
 .skill-graph ::deep .graph-tags > .graph-reference {
     margin-inline-end: .75rem;
     font-weight: 500;
-}
-
-.skill-graph ::deep .graph-connection-header small {
-    flex: none;
-    color: var(--bs-secondary-color);
-    font-size: .8125rem;
 }
 
 .skill-graph ::deep .graph-connection .graph-meta {

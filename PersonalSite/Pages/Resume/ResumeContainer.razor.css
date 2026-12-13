@@ -186,3 +186,13 @@
     overflow-y: auto;
     overscroll-behavior: contain;
 }
+
+.resume-container ::deep .key-skill-marker {
+    color: var(--site-accent);
+    font-size: .82em;
+    flex: none;
+}
+
+.resume-container ::deep a + .key-skill-marker {
+    margin-inline-start: .35em;
+}

@@ -1,6 +1,14 @@
+@{ var keySkill = Evidence.Any(source => source.Direct && source.Application.KeySkill); }
+
 <div class="py-2">
     <div class="d-flex flex-wrap justify-content-between gap-2">
-        <strong><a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(NodeId)">@Title</a></strong>
+        <strong>
+            <a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(NodeId)">@Title</a>
+            @if (keySkill && ProjectId is null)
+            {
+                <KeySkillMarker />
+            }
+        </strong>
         @if (Period is not null)
         {
             <span>@Period</span>
@@ -12,7 +20,13 @@
     }
     @if (ProjectId is not null)
     {
-        <div><a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(ProjectId)">@Project</a></div>
+        <div>
+            <a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(ProjectId)">@Project</a>
+            @if (keySkill)
+            {
+                <KeySkillMarker />
+            }
+        </div>
     }
     @foreach (var source in Evidence)
     {
@@ -22,13 +36,9 @@
                 <a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(CompetencyGraphBuilder.SkillId(source.Name))">@source.Name</a>
                 @if (source.Application.KeySkill)
                 {
-                    <span class="text-muted"> · Key skill</span>
+                    <KeySkillMarker />
                 }
             </div>
-        }
-        else if (source.Application.KeySkill)
-        {
-            <small class="text-muted">Key skill</small>
         }
         @if (!string.IsNullOrWhiteSpace(source.Application.Description))
         {

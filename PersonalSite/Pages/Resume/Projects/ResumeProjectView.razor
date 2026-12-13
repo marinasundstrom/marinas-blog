@@ -58,7 +58,7 @@
             <div class="project-links mb-3">
                 @if (!string.IsNullOrWhiteSpace(Model.Link))
                 {
-                    <a href="@Model.Link" target="_blank" rel="noopener noreferrer">Project website</a>
+                    <a href="@Model.Link" target="_blank" rel="noopener noreferrer">@(Model.LinkLabel ?? "Project website")</a>
                 }
                 @if (!string.IsNullOrWhiteSpace(Model.Repository))
                 {

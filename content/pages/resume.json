@@ -2518,6 +2518,38 @@
             ]
         },
         {
+            "id": "maui-blazor-hybrid",
+            "title": ".NET MAUI Blazor Hybrid sample",
+            "type": "Independent",
+            "subtitle": "Cross-platform app and Web API",
+            "description": "I built a sample app to explore how a Blazor interface could work alongside native mobile features. The app included QR code scanning, image uploads and a paginated list of people. I recorded a walkthrough showing the Fluent UI interface and the Web API behind it.",
+            "startDate": "2024-02",
+            "endDate": "2025-01",
+            "link": "https://www.youtube.com/watch?v=_8OOA4wmUKE",
+            "linkLabel": "Watch the walkthrough on YouTube",
+            "repository": "https://github.com/marinasundstrom/MyMauiBlazorApp",
+            "skills": {
+                ".NET MAUI": {
+                    "keySkill": true,
+                    "description": "I used .NET MAUI to host Blazor components in a native app for iPhone, Android and Mac Catalyst."
+                },
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "I used Fluent UI components to display a paginated list of people and a dialog for adding a person."
+                },
+                "Mobile development": {
+                    "keySkill": true,
+                    "description": "I added QR code scanning and image uploads to the mobile app."
+                },
+                "C#": {},
+                ".NET": {},
+                "ASP.NET Core": {},
+                "NSwag": {},
+                "OpenAPI": {},
+                "PostgreSQL": {}
+            }
+        },
+        {
             "id": "itm8-office-weather",
             "title": "Office Weather",
             "assessmentFor": {

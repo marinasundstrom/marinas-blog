@@ -585,6 +585,20 @@
                 "dotnet-fullstack"
             ]
         },
+        ".NET MAUI": {
+            "Level": 2,
+            "Aliases": ["MAUI", "MAUI Blazor Hybrid"],
+            "Comment": "I built a Blazor Hybrid sample for iPhone, Android and Mac Catalyst and recorded a walkthrough of the app and its Web API.",
+            "Contexts": ["Independent"],
+            "FirstDocumentedYear": 2024,
+            "LastDocumentedYear": 2025,
+            "RelatedSkills": {
+                ".NET": { "Type": "DependsOn" },
+                "Mobile development": { "Type": "UsedFor" },
+                "Blazor": { "Type": "Related" }
+            },
+            "stacks": ["dotnet-mobile"]
+        },
         "Xamarin.Forms": {
             "Level": 3,
             "Comment": "Built cross-platform mobile applications in independent projects including Commuter and Access Control.",
@@ -2458,9 +2472,9 @@
         },
         "Mobile development": {
             "Level": 3,
-            "Comment": "Built mobile applications using Xamarin.Forms, Cordova and earlier Windows Phone technologies.",
+            "Comment": "I built mobile apps with Xamarin.Forms, Cordova and Windows Phone technologies, and later explored Blazor Hybrid with .NET MAUI.",
             "FirstDocumentedYear": 2012,
-            "LastDocumentedYear": 2020,
+            "LastDocumentedYear": 2025,
             "Contexts": [
                 "Professional",
                 "Independent"

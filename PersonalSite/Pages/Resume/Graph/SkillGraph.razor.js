@@ -55,7 +55,7 @@ function appendKind(parent, node) {
 }
 
 function appendLinks(parent, node, reference) {
-    const links = [["Project website", node.link], ["Source repository", node.repository],
+    const links = [[node.linkLabel ?? "Project website", node.link], ["Source repository", node.repository],
         [reference?.title, reference?.href]]
         .filter(([, url]) => {
             try { return ["https:", "http:"].includes(new URL(url).protocol); }

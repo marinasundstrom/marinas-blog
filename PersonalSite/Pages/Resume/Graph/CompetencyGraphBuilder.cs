@@ -189,6 +189,7 @@ public static class CompetencyGraphBuilder
                 BusinessArea: project.BusinessArea,
                 OpenSource: project.OpenSource,
                 Link: project.Link,
+                LinkLabel: project.LinkLabel,
                 Repository: project.Repository,
                 Article: new ArticleDetails(Achievements: project.Achievements)
             ));

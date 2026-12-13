@@ -73,6 +73,23 @@
             "As we built the first screens, I helped colleagues who were new to Blazor get started with the application. We used Bootstrap for shared styles and Blazor’s CSS isolation to keep each component’s custom styles alongside its markup."
         ]
     },
+    "coffee-shop-to-nordengren": {
+        "title": "How Coffee Shop led to a full-time role at Nordengren AI",
+        "topics": ["E-commerce", "Modernization"],
+        "period": "2020",
+        "sortDate": "2020-05",
+        "projects": [
+            "experience:Nordengren AI:2020-02-01:Software Developer:project:commerce-modernization",
+            "independent:coffee-shop"
+        ],
+        "skills": ["Blazor", "Legacy Modernization"],
+        "paragraphs": [
+            "While working on an insurance website as a consultant for Nordengren AI, I got curious about how online stores worked. In my own time, I built Coffee Shop in Blazor. I used coffee and pastries to try out different ways of showing product options and discounts, then added a basket and checkout.",
+            "The owner of Nordengren AI had a commerce system from an earlier client project. Alongside the insurance assignment, I adapted parts of Coffee Shop to give that system a new storefront. I connected it to the existing database using SQL queries and stored procedures.",
+            "It was an informal side project. The owner was impressed by what I’d built and hired me full time. We went on to work together on a platform for managing orders, subscriptions and invoicing."
+        ],
+        "next": "experience:Nordengren AI:2020-05-01:Senior Software Developer"
+    },
     "nordengren-customer-onboarding": {
         "title": "Customer onboarding at Nordengren AI",
         "topics": ["Identity verification"],

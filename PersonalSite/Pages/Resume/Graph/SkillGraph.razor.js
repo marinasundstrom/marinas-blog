@@ -98,6 +98,38 @@ function storyIndex(parent, stories, open) {
     return menu;
 }
 
+function appendArticleTitle(header, node) {
+    const title = append(header, "h2");
+    title.tabIndex = -1;
+    if (node.logo) {
+        const logo = append(title, "img");
+        logo.alt = "";
+        logo.className = "article-logo";
+        logo.addEventListener("error", () => logo.remove(), { once: true });
+        logo.src = node.logo;
+    }
+    append(title, "span", node.label);
+    return title;
+}
+
+const sectionIcons = {
+    "Skills used": "layers", "Skills used in this context": "layers",
+    "Where I used this skill": "briefcase", "Roles": "briefcase",
+    "Client assignments": "briefcase", "Consulting assignments": "briefcase",
+    "Roles in this industry": "briefcase", "Work in this context": "briefcase",
+    "Work in this domain": "briefcase", "Projects": "code", "Sub-projects": "code",
+    "School projects": "code", "Key contributions": "task",
+    "Work context": "people", "Software domain": "grid-three-up", "Industries": "globe",
+    "Courses": "book", "Studied in": "book", "Education": "book"
+};
+
+function sectionHeading(parent, title) {
+    const heading = parent.append("h3");
+    const icon = sectionIcons[title];
+    if (icon) heading.append("span").attr("class", `oi oi-${icon}`).attr("aria-hidden", "true");
+    heading.append("span").text(title);
+}
+
 function appendNarrative(header, node, stories, nodes, open) {
     if (node.description) append(header, "p", node.description);
     const story = stories.get(node.id);
@@ -134,8 +166,7 @@ function articleReader(container, nodes, stories) {
         if (!node) return;
         const header = append(article, "header");
         append(header, "div", nodeKind(node)).className = "graph-kind";
-        const title = append(header, "h2", node.label);
-        title.tabIndex = -1;
+        const title = appendArticleTitle(header, node);
         append(header, "div", metadata(node).join(" · ")).className = "graph-meta";
         appendNarrative(header, node, stories, nodes, open);
         if (node.article?.departureNote) append(header, "p", node.article.departureNote);
@@ -987,7 +1018,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         const top = header.append("div").attr("class", "graph-info-top");
         appendKind(top, selected);
         backToGraph(top);
-        header.append("h2").attr("tabindex", -1).attr("id", markerId + "-title").text(selected.label);
+        appendArticleTitle(header.node(), selected).id = markerId + "-title";
         appendMetadata(header, selected, { includeProjectType: selected.type !== "independent-project", showLevel: true });
         const articleData = selected.article;
         if (articleData?.location) header.append("div").attr("class", "graph-meta").text(articleData.location);
@@ -999,7 +1030,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
 
         if (articleData?.achievements?.length) {
             const contributions = article.append("section").attr("class", "graph-contributions");
-            contributions.append("h3").text("Key contributions");
+            sectionHeading(contributions, "Key contributions");
             const list = contributions.append("ul");
             for (const achievement of articleData.achievements) {
                 const item = list.append("li");
@@ -1103,7 +1134,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             const section = body.append("section").attr("class", "graph-connection-group");
             const title = titles[heading] ?? heading;
             const groupHeader = section.append("div").attr("class", "graph-group-heading");
-            groupHeader.append("h3").text(title);
+            sectionHeading(groupHeader, title);
             const expanded = history.state?.graphView?.groups?.includes(heading) === true;
             const childProjects = group[0].type === "contains" && group[0].source.id === selectedId;
             const applications = selected.type === "skill" && group[0].type === "applied";
@@ -1320,7 +1351,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         }
         if (articleData?.courses?.length) {
             const section = body.append("section").attr("class", "graph-wide");
-            section.append("div").attr("class", "graph-group-heading").append("h3").text("Courses");
+            sectionHeading(section.append("div").attr("class", "graph-group-heading"), "Courses");
             const list = section.append("ul").attr("class", "list-unstyled graph-role-list");
             for (const course of articleData.courses) {
                 const item = list.append("li");
@@ -1337,7 +1368,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         }
         if (articleData?.activities?.length) {
             const section = body.append("section");
-            section.append("div").attr("class", "graph-group-heading").append("h3").text("Activities");
+            sectionHeading(section.append("div").attr("class", "graph-group-heading"), "Activities");
             section.append("ul").attr("class", "ps-3 mb-0").selectAll("li").data(articleData.activities).join("li").text(item => item);
         }
         backToGraph(article);

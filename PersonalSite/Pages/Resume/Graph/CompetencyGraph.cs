@@ -30,6 +30,7 @@ public record GraphNode(
     string? CompanyId = null,
     string? Employer = null,
     ArticleDetails? Article = null,
+    string? Logo = null,
     bool EmployerOnly = false
 );
 

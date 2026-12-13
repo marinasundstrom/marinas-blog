@@ -170,6 +170,7 @@ public static class CompetencyGraphBuilder
             AddNode(new GraphNode(
                 Id: id,
                 Label: project.Title,
+                Logo: project.Logo,
                 Type: parentId is null
                     ? "independent-project"
                     : "project",
@@ -198,7 +199,12 @@ public static class CompetencyGraphBuilder
         string AddCompany(string name)
         {
             var companyId = CompanyId(name);
-            AddNode(new GraphNode(companyId, name.Trim(), "company"));
+            if (!nodes.ContainsKey(companyId))
+            {
+                var logo = resume.Experience.FirstOrDefault(role =>
+                    CompanyId(role.Company) == companyId && !string.IsNullOrWhiteSpace(role.CompanyLogo))?.CompanyLogo;
+                AddNode(new GraphNode(companyId, name.Trim(), "company", Logo: logo));
+            }
             return companyId;
         }
 
@@ -214,6 +220,7 @@ public static class CompetencyGraphBuilder
             AddNode(new GraphNode(
                 Id: id,
                 Label: experience.Title,
+                Logo: experience.CompanyLogo,
                 Type: "experience",
                 Category: experience.EmploymentType,
                 Description: experience.Description,
@@ -265,6 +272,7 @@ public static class CompetencyGraphBuilder
             AddNode(new GraphNode(
                 Id: EducationId(study.Id),
                 Label: study.School,
+                Logo: study.Logo,
                 Type: "education",
                 Category: study.FieldOfStudy,
                 Description: study.Description,

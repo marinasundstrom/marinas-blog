@@ -36,22 +36,22 @@
                     <span>Courses (@education.Courses.Length)</span>
                     <span class="resume-chevron" aria-hidden="true"></span>
                 </summary>
-                <ul class="list-unstyled">
+                <ul class="course-list list-unstyled">
                     @foreach (var course in education.Courses)
                     {
-                        <li class="mb-2">
-                            <span class="fw-semibold">@course.Title</span>
+                        <li>
+                            <strong>@course.Title</strong>
                             @if (course.CurrentProficiency is { } level)
                             {
                                 <span class="text-body-secondary"> · @level today</span>
                             }
                             @if (course.Note is not null)
                             {
-                                <div>@course.Note</div>
+                                <p>@course.Note</p>
                             }
                             @if (course.Skills is { Length: > 0 })
                             {
-                                <div class="resume-tags mt-1">
+                                <div class="resume-tags">
                                     @foreach (var skill in course.Skills)
                                     {
                                         <ResumeSkillTag Name="@skill" />

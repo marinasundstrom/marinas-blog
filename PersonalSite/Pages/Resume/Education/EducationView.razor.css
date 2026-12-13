@@ -14,3 +14,34 @@
 .education-courses[open] > summary .resume-chevron {
     transform: rotate(225deg);
 }
+
+.course-list > li {
+    padding-block: .75rem;
+    line-height: 1.5;
+}
+
+.course-list > li:first-child {
+    padding-top: 0;
+}
+
+.course-list > li:last-child {
+    padding-bottom: 0;
+}
+
+.course-list > li + li {
+    border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.course-list strong {
+    color: var(--bs-body-color);
+    font-weight: 600;
+}
+
+.course-list p {
+    margin: .25rem 0 0;
+    max-width: 68ch;
+}
+
+.course-list .resume-tags {
+    margin-top: .5rem;
+}

@@ -310,6 +310,17 @@
     line-height: 1.5;
 }
 
+.skill-graph ::deep .graph-tag:has(.article-logo) {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.skill-graph ::deep .graph-tag .article-logo {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
 .skill-graph ::deep .graph-tag:hover {
     background: var(--skill-hover-bg, var(--bs-tertiary-bg));
 }

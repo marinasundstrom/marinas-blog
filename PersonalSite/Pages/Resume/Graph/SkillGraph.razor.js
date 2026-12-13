@@ -98,16 +98,19 @@ function storyIndex(parent, stories, open) {
     return menu;
 }
 
+function appendLogo(parent, src) {
+    if (!src) return;
+    const logo = append(parent, "img");
+    logo.alt = "";
+    logo.className = "article-logo";
+    logo.addEventListener("error", () => logo.remove(), { once: true });
+    logo.src = src;
+}
+
 function appendArticleTitle(header, node) {
     const title = append(header, "h2");
     title.tabIndex = -1;
-    if (node.logo) {
-        const logo = append(title, "img");
-        logo.alt = "";
-        logo.className = "article-logo";
-        logo.addEventListener("error", () => logo.remove(), { once: true });
-        logo.src = node.logo;
-    }
+    appendLogo(title, node.logo);
     append(title, "span", node.label);
     return title;
 }
@@ -1109,8 +1112,10 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         function tag(parent, edge) {
             const other = otherNode(edge);
             if (other.type !== "skill" && other.type !== "context") {
-                nodeLink(parent, other).attr("class", "graph-tag")
-                    .text(edge.type === "influenced" && other.company ? `${other.label} · ${other.company}` : experienceLabel(other));
+                const link = nodeLink(parent, other).attr("class", "graph-tag");
+                if (selected.type === "skill" && other.type === "experience")
+                    appendLogo(link.node(), other.logo);
+                link.append("span").text(edge.type === "influenced" && other.company ? `${other.label} · ${other.company}` : experienceLabel(other));
                 return;
             }
 

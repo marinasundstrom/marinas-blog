@@ -62,12 +62,16 @@
             }
         </div>
 
-        <div class="overview d-print-none" role="group" aria-label="Filter by year">
+        <div class="overview d-print-none" role="group" aria-label="Filter by category and year">
             <div class="axis">
                 <span>Year</span>
                 @foreach (var item in tracks)
                 {
-                    <span>@Label(item)</span>
+                    <button type="button" class="track-toggle @item" aria-pressed="@(selected.Contains(item) ? "true" : "false")"
+                            @onclick="() => ToggleCategory(item, !selected.Contains(item))">
+                        <span class="dot" aria-hidden="true"></span>
+                        @Label(item)
+                    </button>
                 }
             </div>
             @foreach (var date in years)

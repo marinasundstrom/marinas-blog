@@ -68,16 +68,38 @@
         font-weight: 600;
     }
 
-    .axis, .overview button {
+    .axis, .overview > button {
         display: grid;
         grid-auto-rows: 2rem;
         gap: .3rem;
         align-items: stretch;
     }
 
-    .axis { padding-right: 1rem; }
+    .axis { padding-right: .5rem; }
+    .track-toggle {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        padding-inline: .35rem;
+        border: 0;
+        border-radius: .3rem;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        white-space: nowrap;
+    }
+    .track-toggle[aria-pressed=false] { color: var(--bs-secondary-color); }
+    .track-toggle[aria-pressed=false] .dot {
+        background: transparent;
+        border: 2px solid var(--accent);
+    }
+    .track-toggle:is(:hover, :focus-visible) {
+        background: var(--bs-tertiary-bg);
+        text-decoration: underline;
+    }
+    .track-toggle:focus-visible { outline: 2px solid var(--skill-tag-text); }
     .overview span { display: flex; align-items: center; }
-    .overview button {
+    .overview > button {
         flex: 1;
         background: transparent;
         color: inherit;
@@ -86,20 +108,20 @@
         padding: 0;
     }
 
-    .overview button span {
+    .overview > button span {
         justify-content: center;
         border-radius: .2rem;
     }
 
-    .overview button span:not(:first-child) { background: var(--bs-tertiary-bg); }
-    .overview button span.active { background: color-mix(in srgb, var(--accent) 25%, var(--bs-body-bg)); }
+    .overview > button span:not(:first-child) { background: var(--bs-tertiary-bg); }
+    .overview > button span.active { background: color-mix(in srgb, var(--accent) 25%, var(--bs-body-bg)); }
     .overview .muted { opacity: .35; }
-    .overview button:is(:hover, :focus-visible, [aria-pressed=true]) {
+    .overview > button:is(:hover, :focus-visible, [aria-pressed=true]) {
         outline: 2px solid var(--skill-tag-text);
         outline-offset: 1px;
     }
 
-    .overview button[aria-pressed=true] span:first-child { background: var(--skill-tag-bg); }
+    .overview > button[aria-pressed=true] span:first-child { background: var(--skill-tag-bg); }
 }
 
 .year {

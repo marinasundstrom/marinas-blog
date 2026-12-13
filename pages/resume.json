@@ -412,11 +412,16 @@
             "startDate": "2022-04-04",
             "endDate": "2022-09-30",
             "description": "I worked as a software consultant with Nexer Group in Malmö, primarily on HSB’s modernization programme.",
+            "activities": [
+                {
+                    "title": "Introduction to Azure Functions",
+                    "period": "2022",
+                    "note": "I tried Azure Functions in a workshop before Nexer’s internal hackathon.",
+                    "skills": ["Azure Functions"]
+                }
+            ],
             "skills": {
                 "Software development": {},
-                "Azure Functions": {
-                    "description": "I tried Azure Functions in an introductory workshop before Nexer’s internal hackathon."
-                },
                 ".NET": {
                     "keySkill": true
                 },
@@ -819,6 +824,31 @@
                         }
                     },
                     "businessArea": "Insurance Distribution"
+                },
+                {
+                    "id": "commerce-modernization",
+                    "title": "New storefront for an existing commerce system",
+                    "description": "I built a new storefront for an existing commerce system as a side project alongside the insurance website. The storefront used the original database and stored procedures.",
+                    "influencedBy": {
+                        "independent:coffee-shop": "I adapted parts of Coffee Shop for the new storefront."
+                    },
+                    "contexts": {
+                        "Modernization": {},
+                        "Commerce platforms": {}
+                    },
+                    "skills": {
+                        "Blazor": { "keySkill": true },
+                        "Bootstrap": {},
+                        "ASP.NET Core": { "keySkill": true },
+                        "SQL": {
+                            "keySkill": true,
+                            "description": "I queried the existing database and called stored procedures from the new application."
+                        },
+                        "Stored Procedures": {},
+                        "Legacy Modernization": {
+                            "description": "I built a new web interface on top of the existing database."
+                        }
+                    }
                 }
             ],
             "industries": [
@@ -1055,6 +1085,8 @@
                 {
                     "id": "0:Physical access control",
                     "title": "Lock and authentication settings for access controllers",
+                    "startDate": "2017-05",
+                    "endDate": "2018-04",
                     "contexts": {
                         "Device management": {},
                         "Hardware–software integration": { "comment": "Integrated support for SimonsVoss smart locks in the embedded web interface." }
@@ -1090,6 +1122,8 @@
                 {
                     "id": "1:Door Station",
                     "title": "Installer interface for Axis Door Station",
+                    "startDate": "2017-05",
+                    "endDate": "2018-04",
                     "description": "I helped build the interface for installers setting up Axis Door Station devices.",
                     "skills": {
                         "JavaScript": {
@@ -1836,8 +1870,8 @@
             "startDate": "2006-08-01",
             "endDate": "2009-05-01",
             "activities": [
-                "European Rural Youth Forum",
-                "JB Abroad"
+                { "title": "European Rural Youth Forum" },
+                { "title": "JB Abroad" }
             ],
             "description": "Upper-secondary IT studies focused on programming, web development, computer networks, Windows Server, Linux, and project entrepreneurship. Final project: a compiler implemented in C#.",
             "courses": [
@@ -2393,6 +2427,41 @@
             ]
         },
         {
+            "id": "coffee-shop",
+            "title": "Coffee Shop",
+            "type": "Exploration",
+            "subtitle": "Exploring e-commerce with Blazor",
+            "description": "I became interested in e-commerce during my Nordengren AI assignment and built a coffee shop as a side project. I used coffee and pastries to explore how to present product variants and discounts, then built a shopping basket and checkout in Blazor.",
+            "startDate": "2020",
+            "repository": "https://github.com/marinasundstrom/coffee-shop",
+            "repositorySkills": ["Blazor", "ASP.NET Core", "C#", ".NET", "MediatR", "Bootstrap", "OpenAPI", "NSwag"],
+            "influencedBy": {
+                "independent:showroom": "Coffee Shop followed Showroom, where I first used MediatR. I used the same approach to handle requests in Coffee Shop."
+            },
+            "contexts": {
+                "Commerce platforms": {}
+            },
+            "skills": {
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "I built the shopping basket and checkout as Blazor components."
+                },
+                "ASP.NET Core": { "keySkill": true },
+                "Bootstrap": {},
+                "OpenAPI": {
+                    "description": "I published an OpenAPI description of the store’s ASP.NET Core API."
+                },
+                "NSwag": {
+                    "description": "I used NSwag to generate C# clients for the Blazor app from the OpenAPI document."
+                },
+                "MediatR": {
+                    "description": "I used MediatR to route the checkout command to its handler."
+                },
+                "C#": {},
+                ".NET": {}
+            }
+        },
+        {
             "id": "point-of-sale",
             "title": "Exploring microservices with a point-of-sale app",
             "type": "Exploration",
@@ -2617,7 +2686,13 @@
             "highlight": false,
             "repositorySkills": ["Xamarin.Forms", "MVVM"],
             "repository": "https://github.com/marinasundstrom/AudioPlayer-18",
-            "description": "I built a cross-platform mobile app to discover Axis network speakers, control playback, browse music libraries and manage speaker zones. I started it as an independent side project during my web development assignment at Axis. Axis lent me a speaker so I could develop and test the app at home. I later gave a talk to the team and demonstrated the app.",
+            "description": "I built a cross-platform mobile app to discover Axis network speakers, control playback, browse music libraries and manage speaker zones. I started it as an independent side project during my web development assignment at Axis. Axis lent me a speaker so I could develop and test the app at home.",
+            "activities": [
+                {
+                    "title": "Demo for the Axis team",
+                    "note": "I gave a talk to the team and demonstrated how the app controlled the speaker."
+                }
+            ],
             "skills": {
                 "C#": {},
                 ".NET": {},

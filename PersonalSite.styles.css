@@ -2167,6 +2167,23 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     font-size: .85em;
 }
 
+.skill-graph[b-jidc5tlazw]  .story-index-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1rem;
+    padding-block: .35rem;
+}
+
+.skill-graph[b-jidc5tlazw]  .story-index-row a { padding-block: .25rem; }
+
+.skill-graph[b-jidc5tlazw]  .story-topics {
+    color: var(--bs-secondary-color);
+    font-size: .875rem;
+    font-weight: 500;
+    text-wrap: pretty;
+}
+
 .skill-graph[b-jidc5tlazw]  .story-meta a {
     color: var(--site-accent);
     font-weight: 500;
@@ -3467,6 +3484,7 @@ dd[b-lvxu40bb8g] {
 .OpenSource[b-goy7j40t9a] { --accent: #d0793c; }
 .Articles[b-goy7j40t9a] { --accent: #bc567d; }
 .Education[b-goy7j40t9a] { --accent: #72849e; }
+.Activities[b-goy7j40t9a] { --accent: #b08a24; }
 
 .filters[b-goy7j40t9a] {
     display: flex;

@@ -1,6 +1,7 @@
 {
     "yourbrand-cart-scaling": {
         "title": "Scaling the cart service when messages arrived",
+        "topics": ["Cloud scaling", "Operating costs"],
         "projects": ["independent:yourbrand-cloud"],
         "skills": ["Microsoft Azure", "Azure Container Apps", "Azure Service Bus", "MassTransit"],
         "paragraphs": [
@@ -11,6 +12,7 @@
     },
     "testing-blis-messenger": {
         "title": "Testing BLIS Messenger from desktop to pager",
+        "topics": ["End-to-end testing"],
         "period": "2014",
         "sortDate": "2014",
         "experience": "experience:Teleservice Skåne AB:2014-01-01:Software Developer",
@@ -25,6 +27,7 @@
     },
     "blis-programmer": {
         "title": "From an Excel worksheet to BLIS Programmer",
+        "topics": ["Modernization", "Technician tools"],
         "projects": [
             "experience:Teleservice Skåne AB:2014-01-01:Software Developer:project:1:BLIS Programmer"
         ],
@@ -39,6 +42,7 @@
     },
     "axis-door-locks": {
         "title": "Configuring smart locks at Axis",
+        "topics": ["Hardware integration", "Cross-team collaboration"],
         "projects": [
             "experience:AXIS Communications:2017-05-01:Web Developer:project:0:Physical access control"
         ],
@@ -53,6 +57,7 @@
     },
     "blazor-application-structure": {
         "title": "Establishing the Blazor application structure",
+        "topics": ["Application design", "Knowledge sharing"],
         "period": "Early 2025",
         "sortDate": "2025",
         "projects": [
@@ -68,8 +73,26 @@
             "As we built the first screens, I helped colleagues who were new to Blazor get started with the application. We used Bootstrap for shared styles and Blazor’s CSS isolation to keep each component’s custom styles alongside its markup."
         ]
     },
+    "coffee-shop-to-nordengren": {
+        "title": "How Coffee Shop led to a full-time role at Nordengren AI",
+        "topics": ["E-commerce", "Modernization"],
+        "period": "2020",
+        "sortDate": "2020-05",
+        "projects": [
+            "experience:Nordengren AI:2020-02-01:Software Developer:project:commerce-modernization",
+            "independent:coffee-shop"
+        ],
+        "skills": ["Blazor", "Legacy Modernization"],
+        "paragraphs": [
+            "While working on an insurance website as a consultant for Nordengren AI, I got curious about how online stores worked. In my own time, I built Coffee Shop in Blazor. I used coffee and pastries to try out different ways of showing product options and discounts, then added a basket and checkout.",
+            "The owner of Nordengren AI had a commerce system from an earlier client project. Alongside the insurance assignment, I adapted parts of Coffee Shop to give that system a new storefront. I connected it to the existing database using SQL queries and stored procedures.",
+            "It was an informal side project. The owner was impressed by what I’d built and hired me full time. We went on to work together on a platform for managing orders, subscriptions and invoicing."
+        ],
+        "next": "experience:Nordengren AI:2020-05-01:Senior Software Developer"
+    },
     "nordengren-customer-onboarding": {
         "title": "Customer onboarding at Nordengren AI",
+        "topics": ["Identity verification"],
         "projects": [
             "experience:Nordengren AI:2020-02-01:Software Developer:project:0:Insurance commerce website"
         ],
@@ -84,6 +107,7 @@
     },
     "solid-my-pages": {
         "title": "Testing BankID sign-in for My Pages",
+        "topics": ["Authentication", "Unit testing"],
         "projects": [
             "experience:Solid Försäkring:2025-01-20:Software Developer:project:0:My Pages"
         ],
@@ -101,6 +125,7 @@
     },
     "mapping-telavox": {
         "title": "Mapping the Telavox application",
+        "topics": ["Architecture documentation"],
         "period": "2023",
         "sortDate": "2023",
         "projects": [
@@ -117,6 +142,7 @@
     },
     "customer-invoices": {
         "title": "Generating PDF invoices with Razor",
+        "topics": ["Document generation"],
         "period": "2020–2021",
         "sortDate": "2021",
         "projects": [
@@ -133,6 +159,7 @@
     },
     "raven-language-design": {
         "title": "Trying out language ideas in Raven",
+        "topics": ["Language design"],
         "period": "Since late 2024",
         "sortDate": "2024-11",
         "projects": [
@@ -148,6 +175,7 @@
     },
     "raven-coding-agents": {
         "title": "Working with coding agents on the Raven compiler",
+        "topics": ["AI-assisted development"],
         "period": "Since 2025",
         "sortDate": "2025",
         "projects": [
@@ -165,6 +193,7 @@
     },
     "charging-prototype": {
         "title": "The mobile side of a charging prototype",
+        "topics": ["Prototyping"],
         "period": "Spring 2012",
         "sortDate": "2012",
         "experience": "experience:Ericsson:2012-01-01:Software Developer",
@@ -180,6 +209,7 @@
     },
     "checked-exceptions": {
         "title": "Checking exceptions without changing C#",
+        "topics": ["Static analysis"],
         "period": "November 2024",
         "sortDate": "2024-11",
         "projects": [
@@ -196,6 +226,7 @@
     },
     "showroom-to-yourbrand": {
         "title": "From Showroom to YourBrand",
+        "topics": ["Modernization", "Code reuse"],
         "period": "2018–2022",
         "sortDate": "2022",
         "projects": [
@@ -215,6 +246,7 @@
     },
     "recurring-orders": {
         "title": "Modelling recurring orders",
+        "topics": ["Domain modelling"],
         "period": "2020–2021 and 2024–2025",
         "sortDate": "2025",
         "projects": [

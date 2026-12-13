@@ -291,6 +291,8 @@ public static class CompetencyGraphBuilder
                 AddEdge(StandaloneProjectId(parent), id, "contains");
             if (!string.IsNullOrWhiteSpace(project.OriginCompany))
                 AddEdge(id, AddCompany(project.OriginCompany), "origin");
+            if (project.AssessmentFor is { } assessment)
+                AddEdge(id, AddCompany(assessment.Company), "assessment", description: assessment.Comment);
         }
 
         // Keep each role's dates, skills and notes on its own project.

@@ -58,6 +58,12 @@ for study in resume["education"]:
             assert name in skills and "Education" in skills[name].get("Contexts", []), (study["id"], course["title"], name)
 
 for key, project in projects.items():
+    if "assessmentFor" in project:
+        assessment = project["assessmentFor"]
+        assert key.startswith("independent:") and project["type"] == "HiringAssessment", key
+        assert assessment["company"].strip() and "originCompany" not in project, key
+        if "comment" in assessment:
+            assert assessment["comment"].strip(), key
     if "educationId" in project:
         assert project["educationId"] in education_ids, (key, project["educationId"])
     references = list(project.get("influencedBy", {}))

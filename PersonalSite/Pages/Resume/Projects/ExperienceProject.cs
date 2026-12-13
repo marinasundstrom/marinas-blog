@@ -16,8 +16,13 @@ internal record StandaloneEntry(ExperienceProject Project, StandaloneProject? Pa
     public string? Period => Project.FormatPeriod() ?? Parent?.FormatPeriod();
 }
 
+public record HiringAssessment(string Company, string? Comment = null);
+
 public class ExperienceProject
 {
+    [JsonPropertyName("assessmentFor")]
+    public HiringAssessment? AssessmentFor { get; set; }
+
     [JsonPropertyName("educationId")]
     public string? EducationId { get; set; }
 

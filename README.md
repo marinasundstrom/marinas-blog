@@ -193,6 +193,10 @@ Use year precision for approximate dates and omit an unknown end date.
 
 ## Project origins
 
+For a standalone `HiringAssessment`, use `assessmentFor` with a `company` and
+optional `comment`. The Interactive CV shows the note on both the project and
+company articles. The assessment stays separate from employment.
+
 Use `originCompany` on a standalone project to record where it began. Match the
 company name in the CV so the Interactive CV can link the existing company and
 project in both directions. The project keeps its own dates and skills. The

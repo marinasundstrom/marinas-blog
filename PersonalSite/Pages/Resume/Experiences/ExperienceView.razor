@@ -13,6 +13,10 @@
         {
             <img class="resume-logo" src="@experience.CompanyLogo" alt="" />
         }
+        else if (!ShowLogo && !IsGrouped)
+        {
+            <span class="experience-dot" aria-hidden="true"></span>
+        }
 
         <span class="resume-heading">
             <span class="resume-name">

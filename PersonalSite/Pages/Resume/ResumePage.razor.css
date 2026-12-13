@@ -90,6 +90,16 @@
     outline-offset: 2px;
 }
 
+.resume-page ::deep .experience-dot {
+    align-self: flex-start;
+    flex: none;
+    width: .625rem;
+    height: .625rem;
+    margin-top: .4rem;
+    border-radius: 50%;
+    background: #389782;
+}
+
 .resume-page ::deep .resume-logo {
     width: 32px;
     height: 32px;
@@ -211,7 +221,17 @@
         --entry-inset: .75rem;
     }
 
-    .resume-page ::deep .resume-logo {
+    .resume-page ::deep .experience-dot {
+    align-self: flex-start;
+    flex: none;
+    width: .625rem;
+    height: .625rem;
+    margin-top: .4rem;
+    border-radius: 50%;
+    background: #389782;
+}
+
+.resume-page ::deep .resume-logo {
         width: 26px;
         height: 26px;
     }

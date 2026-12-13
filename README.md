@@ -383,6 +383,14 @@ timeline visibility and article URL. The Interactive CV links the project and
 programme in both directions. Each education entry on the timeline opens its
 own article using the same stable ID, for example `education:john-bauergymnasiet-it`.
 
+### Project dates on experience pages
+
+Set `startDate` and `endDate` on a work project when its dates are known.
+The Interactive CV shows a distinct project period even for a single project.
+When several projects share a role, each explicitly dated project shows its
+period, even if it matches the role. Inherited dates appear on the project's
+own page and in skill examples, but are omitted under the role.
+
 ### Standalone projects with sub-projects
 
 Use a standalone project's optional `projects` array for distinct pieces of work

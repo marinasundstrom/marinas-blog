@@ -472,7 +472,15 @@ export async function createGraph(container, data, canonicalPath, storyCatalog, 
     // Resolve article context independently of canvas filters and the availability of D3.
     for (const edge of data.edges) {
         if (edge.type === "contains" && nodes.get(edge.source)?.type === "experience") {
-            nodes.get(edge.target).experienceId = edge.source;
+            const project = nodes.get(edge.target);
+            const parent = nodes.get(edge.source);
+            project.experienceId = parent.id;
+            project.ownPeriod = project.period;
+            if (!project.period) {
+                project.period = parent.period;
+                project.current = parent.current;
+                project.lastDate = parent.lastDate;
+            }
             continue;
         }
         if (edge.type !== "applied") continue;
@@ -531,12 +539,6 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         project.role = experienceLabel(parent);
         project.company ||= parent.company;
         project.employer ||= parent.employer;
-        project.ownPeriod = project.period;
-        if (!project.period) {
-            project.period = parent.period;
-            project.current = parent.current;
-            project.lastDate = parent.lastDate;
-        }
     }
 
     // Resolve aliases after projects inherit the role's company and consulting employer.
@@ -1629,9 +1631,11 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                         context = { ...other, company: other.role };
                     }
                     if (childProjects) {
-                        // The parent header already supplies the shared context.
+                        // Only repeat the role's dates when comparing explicitly dated projects.
+                        const period = other.period !== selected.period ? other.period
+                            : group.length > 1 ? other.ownPeriod : null;
                         context = { ...other, parentProject: null, company: null, employer: null,
-                            projectTypeLabel: null, period: other.parentProject && other.period !== selected.period ? other.period : other.ownPeriod };
+                            projectTypeLabel: null, period };
                     }
                     appendMetadata(item, context);
                     if (selected.type === "context" && edge.description) {

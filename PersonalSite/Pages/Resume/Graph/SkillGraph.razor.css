@@ -233,10 +233,9 @@
 
 .skill-graph ::deep .graph-contributions ul {
     padding-left: 1.25rem;
-    max-width: 74ch;
 }
 
-.skill-graph ::deep .graph-contributions li + li,
+.skill-graph ::deep .graph-contributions ul,
 .skill-graph ::deep .graph-role-list {
     display: grid;
     gap: 1rem;

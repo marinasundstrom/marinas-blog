@@ -93,10 +93,8 @@
 
             @if (relatedSkills.Count > 0)
             {
-                <div class="skill-related">
-                    <h6 class="skill-applications-heading">
-                        Related skills
-                    </h6>
+                <details class="skill-section">
+                    @SectionToggle("Related skills", relatedSkills.Count)
 
                     <div class="resume-tags">
                         @foreach (var relatedSkill in relatedSkills)
@@ -105,28 +103,24 @@
                                             Description="@relatedSkill.Description" />
                         }
                     </div>
-                </div>
+                </details>
             }
 
             @if (courses.Count > 0)
             {
-                <h6 class="skill-applications-heading mt-3">Studied in</h6>
-                @foreach (var (id, school, period, titles) in courses)
-                {
-                    <SkillApplication NodeId="@CompetencyGraphBuilder.EducationId(id)" Title="@school" Period="@period" Subtitle="@titles" />
-                }
+                <details class="skill-section">
+                    @SectionToggle("Studied in", courses.Count)
+                    @foreach (var (id, school, period, titles) in courses)
+                    {
+                        <SkillApplication NodeId="@CompetencyGraphBuilder.EducationId(id)" Title="@school" Period="@period" Subtitle="@titles" />
+                    }
+                </details>
             }
 
             @if (relatedExperiences.Count > 0 || standaloneProjects.Count > 0)
             {
-                <details class="skill-applications">
-                    <summary class="skill-applications-toggle">
-                        <span class="skill-applications-heading">
-                            Applied in (@(relatedExperiences.Count + standaloneProjects.Count))
-                        </span>
-
-                        <span class="skill-chevron" aria-hidden="true"></span>
-                    </summary>
+                <details class="skill-section">
+                    @SectionToggle("Applied in", relatedExperiences.Count + standaloneProjects.Count)
 
                     <div class="skill-applications-list">
                         @if (relatedExperiences.SelectMany(x => x.Evidence).Concat(standaloneProjects.SelectMany(x => x.Evidence))
@@ -175,6 +169,13 @@ else
 }
 
 @code {
+    private static RenderFragment SectionToggle(string title, int count) =>
+        @<summary class="skill-section-toggle">
+            <span>@title (@count)</span>
+            <span class="skill-chevron" aria-hidden="true"></span>
+        </summary>;
+
+
     [CascadingParameter]
     private SkillCatalog Catalog { get; set; } = null!;
 

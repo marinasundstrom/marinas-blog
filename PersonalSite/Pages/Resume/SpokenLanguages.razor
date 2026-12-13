@@ -1,33 +1,14 @@
-@using PersonalSite.Pages.Resume.Graph
-
 <dl class="spoken-languages">
     @foreach (var (name, language) in Items)
     {
         <div>
             <dt>@name</dt>
-            <dd>
-                @language.Proficiency
-                @foreach (var role in Roles.Where(r => r.LanguageUse.ContainsKey(name)))
-                {
-                    <a class="d-print-none" href="@Article(CompetencyGraphBuilder.ExperienceId(role))"
-                       aria-label="@($"{name} at {role.Company}, {role.LanguageUse[name]}")">@role.Company · @role.LanguageUse[name]</a>
-                }
-                @foreach (var study in Studies.Where(s => s.Courses.Any(c => c.Language == name)))
-                {
-                    <a class="d-print-none" href="@Article(CompetencyGraphBuilder.EducationId(study.Id))"
-                       aria-label="@($"{name} studies at {study.School}")">@study.School</a>
-                }
-            </dd>
+            <dd>@language.Proficiency</dd>
         </div>
     }
 </dl>
 
 @code {
-    private static string Article(string id) => $"{InteractiveCvPage.CanonicalPath}?node={Uri.EscapeDataString(id)}#article";
-
-    [Parameter] public Experience[] Roles { get; set; } = [];
-    [Parameter] public EducationEntry[] Studies { get; set; } = [];
-
     [Parameter, EditorRequired]
     public IEnumerable<KeyValuePair<string, Language>> Items { get; set; } = [];
 }

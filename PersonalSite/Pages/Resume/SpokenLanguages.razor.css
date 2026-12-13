@@ -11,12 +11,6 @@ dd {
     color: var(--bs-secondary-color);
 }
 
-a {
-    display: block;
-    font-size: .85rem;
-    color: var(--site-accent);
-}
-
 @media (max-width: 35.99rem) {
     .spoken-languages { display: block; }
     dd { text-align: end; }

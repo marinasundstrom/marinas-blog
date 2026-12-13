@@ -1,3 +1,19 @@
+.skills-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+}
+
+.skills-toggle[aria-expanded="true"] .resume-chevron {
+    transform: rotate(225deg);
+}
+
 @media print {
     .skills-section {
         break-inside: avoid;

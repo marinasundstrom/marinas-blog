@@ -360,15 +360,28 @@
     }
 }
 
-/* Mobile navigation */
-@media (max-width: 767.98px) {
-    .resume-navigation-grid {
-        grid-template-columns: 1fr;
-        gap: .35rem;
+/* Keep section jumps within reach while reading long lists. */
+.mobile-sections { display: none; }
+
+@media screen and (max-width: 767.98px) {
+    .resume-navigation { display: none; }
+
+    .mobile-sections {
+        display: block;
+        position: sticky;
+        top: var(--header-height);
+        z-index: 20;
+        padding-block: .375rem;
+        background: var(--bs-body-bg);
     }
 
-    .resume-navigation-link {
-        padding: .75rem;
+    .mobile-sections select {
+        min-height: 2.75rem;
+        font-size: 1rem;
+    }
+
+    .resume-page ::deep :is(#summary, #experience, #education, #languages, #projects, #skills) {
+        scroll-margin-top: 3.5rem;
     }
 
     .resume-intro {

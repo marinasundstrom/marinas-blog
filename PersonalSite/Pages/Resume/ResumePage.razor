@@ -3,6 +3,7 @@
 @using System.Linq
 @using System.Text.Json
 @inject ResumeService Resumes
+@inject NavigationManager Navigation
 
 <PageMetadata Title="CV" Description="@Description" Canonical="@CanonicalUrl" />
 
@@ -23,6 +24,24 @@
             var resume = data.Resume.Document;
             <CascadingValue Value="@resume.ContextCatalog" IsFixed="true" @key="resume">
             <CascadingValue Value="@catalog" IsFixed="true" @key="catalog">
+                <nav class="mobile-sections" aria-label="CV sections">
+                    <select class="form-select form-select-sm" aria-label="Jump to CV section"
+                            @bind:get="string.Empty" @bind:set="JumpToSection">
+                        <option value="" disabled>Jump to section…</option>
+                        <option value="summary">Summary</option>
+                        <option value="experience">Experience</option>
+                        <option value="education">Education</option>
+                        @if (resume.SpokenLanguages.Any())
+                        {
+                            <option value="languages">Languages</option>
+                        }
+                        @if (resume.Projects is { Length: > 0 })
+                        {
+                            <option value="projects">Standalone projects</option>
+                        }
+                        <option value="skills">Skills</option>
+                    </select>
+                </nav>
                 <header class="resume-intro">
 
                     <section class="resume-summary" aria-label="Professional summary">
@@ -150,7 +169,7 @@
                         {
                             <section class="resume-section" id="languages">
                                 <h2>Languages</h2>
-                                <SpokenLanguages Items="@resume.SpokenLanguages" Studies="@resume.Education" Roles="@resume.Experience" />
+                                <LanguageList Resume="@resume" />
                             </section>
                         }
                     </div>
@@ -239,6 +258,8 @@
         ExperienceMode.Employments => "Employment and internships, excluding client assignments.",
         _ => "All roles, including consulting firms and their client assignments."
     };
+
+    private void JumpToSection(string section) => Navigation.NavigateTo($"/cv#{section}");
 
     protected override Task OnInitializedAsync() => LoadAsync();
 

@@ -212,9 +212,11 @@ evidence in Explore CV.
 
 For a language course, set `language` to a key in the résumé's `languages` map.
 Record current, self-assessed `proficiency` once on the language. A course
-does not establish a level. An empty record such as `"German": {}` keeps the
-course without listing German as a spoken language. The Full CV shows languages
-with proficiency, and **Include languages in CV** adds them to the tailored
+does not establish a level. Only languages with a level appear in the CV.
+Set `includeInCv` to `false` to omit a language even if it has a level.
+Its courses remain in Education. An optional `comment` appears when readers
+expand the language on the Full CV, alongside linked work and study examples.
+**Include languages in CV** adds the names and levels to the tailored
 preview and printout. Language levels do not affect skill matching.
 
 For a role or assignment, `languageUse` maps each language to a short description

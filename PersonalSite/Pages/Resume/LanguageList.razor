@@ -1,0 +1,72 @@
+@using PersonalSite.Pages.Resume.Graph
+
+@foreach (var (name, language) in Resume.SpokenLanguages)
+{
+    var roles = Resume.Experience.Where(role => role.LanguageUse.ContainsKey(name))
+        .OrderByDescending(role => role.StartDate).ToArray();
+    var studies = Resume.Education.Where(study => study.Courses.Any(course => course.Language == name)).ToArray();
+    var hasDetails = roles.Length > 0 || studies.Length > 0 || !string.IsNullOrWhiteSpace(language.Comment);
+
+    RenderFragment heading = @<text>
+        <span class="resume-heading"><span class="resume-name">@name</span></span>
+        <span class="level">@language.Proficiency</span>
+    </text>;
+
+    @if (!hasDetails)
+    {
+        <div class="resume-item"><div class="resume-group-heading">@heading</div></div>
+        continue;
+    }
+    <details class="resume-item" @key="name">
+        <summary class="resume-row">
+            @heading
+            <span class="resume-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="resume-detail">
+            @if (!string.IsNullOrWhiteSpace(language.Comment))
+            {
+                <p>@language.Comment</p>
+            }
+            @if (roles.Length > 0)
+            {
+                <h3 class="detail-heading">At work</h3>
+                <ul>
+                    @foreach (var role in roles)
+                    {
+                        <li>
+                            <a href="@Article(CompetencyGraphBuilder.ExperienceId(role))">@role.Company</a>
+                            <span class="period">@Period(role.StartDate, role.EndDate)</span>
+                            <div>@role.LanguageUse[name]</div>
+                        </li>
+                    }
+                </ul>
+            }
+            @if (studies.Length > 0)
+            {
+                <h3 class="detail-heading">Education</h3>
+                <ul>
+                    @foreach (var study in studies)
+                    {
+                        <li>
+                            <a href="@Article(CompetencyGraphBuilder.EducationId(study.Id))">@study.School</a>
+                            <span class="period">@Period(study.StartDate, study.EndDate)</span>
+                            @foreach (var course in study.Courses.Where(c => c.Language == name && c.Title != name))
+                            {
+                                <div>@course.Title</div>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </details>
+}
+
+@code {
+    [Parameter, EditorRequired] public ResumeDocument Resume { get; set; } = null!;
+
+    private static string Article(string id) => $"{InteractiveCvPage.CanonicalPath}?node={Uri.EscapeDataString(id)}#article";
+
+    private static string Period(DateTime start, DateTime? end) =>
+        end?.Year == start.Year ? start.Year.ToString() : $"{start.Year} – {end?.Year.ToString() ?? "Present"}";
+}

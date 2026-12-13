@@ -1979,8 +1979,11 @@
     "languages": {
         "Swedish": { "proficiency": "Native" },
         "English": { "proficiency": "Professional" },
-        "Spanish": { "proficiency": "Intermediate" },
-        "German": {}
+        "Spanish": {
+            "proficiency": "Intermediate",
+            "comment": "After a year of Spanish at school, I kept learning through music and song lyrics. I had a chance to use Spanish during a study trip to Jerez de la Frontera in 2008."
+        },
+        "German": { "includeInCv": false }
     },
     "education": [
         {

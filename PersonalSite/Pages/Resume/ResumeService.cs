@@ -29,7 +29,7 @@ public sealed class ResumeService(HttpClient http, ILogger<ResumeService> logger
         resume.ContextCatalog = await contexts;
 
         foreach (var course in resume.Education.SelectMany(study => study.Courses))
-            if (course.Language is { } name && resume.Languages.TryGetValue(name, out var language))
+            if (course.Language is { } name && resume.Languages.TryGetValue(name, out var language) && language.IncludeInCv)
                 course.CurrentProficiency = language.Proficiency;
 
         // Only the company where the work took place supplies defaults.

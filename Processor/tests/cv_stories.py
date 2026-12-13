@@ -37,6 +37,9 @@ nodes.update(f"education:{key}" for key in education_ids)
 languages = resume.get("languages", {})
 for name, language in languages.items():
     assert name.strip(), name
+    assert isinstance(language.get("includeInCv", True), bool), name
+    if "comment" in language:
+        assert language["comment"].strip(), name
     if "proficiency" in language:
         assert language["proficiency"].strip(), name
 

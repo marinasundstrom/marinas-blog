@@ -1,0 +1,21 @@
+.level, .period {
+    color: var(--bs-secondary-color);
+    font-size: .85rem;
+}
+
+.period {
+    margin-inline-start: .45rem;
+    white-space: nowrap;
+}
+
+.resume-detail > .detail-heading:first-child { margin-top: 0; }
+.resume-detail > :last-child { margin-bottom: 0; }
+
+ul {
+    padding: 0;
+    list-style: none;
+    margin: 0;
+}
+
+li + li { margin-top: .65rem; }
+li div::first-letter { text-transform: uppercase; }

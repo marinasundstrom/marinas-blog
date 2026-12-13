@@ -151,7 +151,7 @@
                             }
 
                             <div class="resume-history">
-                                <ExperienceList Groups="@(showAllRoles ? groups : groups.Take(PreviewCount))" />
+                                <ExperienceList ShowLogos="@(experienceView == ExperienceMode.Employments)" Groups="@(showAllRoles ? groups : groups.Take(PreviewCount))" />
                                 <ResumeListToggle Remaining="@(groups.Length - PreviewCount)" @bind-Expanded="showAllRoles" />
                             </div>
                         </section>

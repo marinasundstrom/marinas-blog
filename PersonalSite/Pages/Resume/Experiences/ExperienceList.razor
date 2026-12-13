@@ -4,13 +4,13 @@
     var latest = experiences.First();
     if (experiences.Length == 1)
     {
-        <ExperienceView @key="latest" Model="@latest" />
+        <ExperienceView @key="latest" Model="@latest" ShowLogo="@ShowLogos" />
     }
     else
     {
         <section @key="group.Key" class="resume-group">
             <div class="resume-group-heading">
-                @if (!string.IsNullOrWhiteSpace(latest.CompanyLogo))
+                @if (ShowLogos && !string.IsNullOrWhiteSpace(latest.CompanyLogo))
                 {
                     <img class="resume-logo" src="@latest.CompanyLogo" alt="" />
                 }
@@ -30,6 +30,9 @@
 }
 
 @code {
+    [Parameter]
+    public bool ShowLogos { get; set; }
+
     [Parameter, EditorRequired]
     public IEnumerable<IGrouping<string, Experience>> Groups { get; set; } = null!;
 }

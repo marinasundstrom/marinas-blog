@@ -9,7 +9,7 @@
 
 <details class="resume-item">
     <summary class="resume-row">
-        @if (!IsGrouped)
+        @if (ShowLogo && !string.IsNullOrWhiteSpace(experience.CompanyLogo))
         {
             <img class="resume-logo" src="@experience.CompanyLogo" alt="" />
         }
@@ -96,6 +96,9 @@
 </details>
 
 @code {
+    [Parameter]
+    public bool ShowLogo { get; set; }
+
     [Parameter]
     [EditorRequired]
     public Experience Model { get; set; } = null!;

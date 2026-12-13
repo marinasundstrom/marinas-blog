@@ -1242,6 +1242,9 @@
             "RelatedSkills": {
                 "Distributed Systems": {
                     "Type": "SpecializationOf"
+                },
+                "Software Architecture": {
+                    "Type": "SpecializationOf"
                 }
             },
             "stacks": [
@@ -1259,6 +1262,9 @@
             "RelatedSkills": {
                 "Message-Driven Architecture": {
                     "Type": "Related"
+                },
+                "Software Architecture": {
+                    "Type": "SpecializationOf"
                 }
             },
             "stacks": [
@@ -1278,6 +1284,9 @@
             "RelatedSkills": {
                 "System Integration": {
                     "Type": "Related"
+                },
+                "Software Architecture": {
+                    "Type": "SpecializationOf"
                 }
             },
             "stacks": [
@@ -1299,6 +1308,9 @@
                 },
                 "Monolithic Architecture": {
                     "Type": "Related"
+                },
+                "Software Architecture": {
+                    "Type": "SpecializationOf"
                 }
             }
         },
@@ -1669,6 +1681,9 @@
             "RelatedSkills": {
                 "Microservices": {
                     "Type": "Related"
+                },
+                "Software development": {
+                    "Type": "SpecializationOf"
                 }
             },
             "stacks": [
@@ -1771,7 +1786,7 @@
             "LastDocumentedYear": 2016,
             "RelatedSkills": {
                 "SQL": {
-                    "Type": "Related"
+                    "Type": "Implements"
                 }
             }
         },
@@ -2079,6 +2094,9 @@
                 },
                 "Software Testing": {
                     "Type": "UsedFor"
+                },
+                "Software development": {
+                    "Type": "SpecializationOf"
                 }
             },
             "stacks": [
@@ -2129,7 +2147,11 @@
             "Contexts": [
                 "Professional"
             ],
-            "RelatedSkills": {},
+            "RelatedSkills": {
+                "Software Testing": {
+                    "Type": "SpecializationOf"
+                }
+            },
             "stacks": [
                 "system-integration"
             ]
@@ -2280,6 +2302,9 @@
                 },
                 "Developer Experience": {
                     "Type": "UsedFor"
+                },
+                "Software development": {
+                    "Type": "SpecializationOf"
                 }
             },
             "stacks": [
@@ -2298,7 +2323,11 @@
             ],
             "LastDocumentedYear": 2025,
             "FirstDocumentedYear": 2014,
-            "RelatedSkills": {},
+            "RelatedSkills": {
+                "Software development": {
+                    "Type": "SpecializationOf"
+                }
+            },
             "stacks": [
                 "dotnet-fullstack"
             ]
@@ -2366,6 +2395,9 @@
                 },
                 "Web development": {
                     "Type": "UsedFor"
+                },
+                "Software development": {
+                    "Type": "SpecializationOf"
                 }
             },
             "stacks": [
@@ -2384,6 +2416,9 @@
             "RelatedSkills": {
                 "Full-Stack Development": {
                     "Type": "PartOf"
+                },
+                "Software development": {
+                    "Type": "SpecializationOf"
                 }
             },
             "stacks": [
@@ -2426,7 +2461,11 @@
                 "Independent",
                 "Education"
             ],
-            "RelatedSkills": {},
+            "RelatedSkills": {
+                "Software development": {
+                    "Type": "SpecializationOf"
+                }
+            },
             "stacks": [
                 "dotnet-fullstack",
                 "web-frontend"

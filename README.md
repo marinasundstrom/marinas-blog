@@ -155,6 +155,19 @@ Run
 
 ## CV skill notes
 
+Record a skill on a role or project when you can explain how you used it.
+Keep that note on the specific skill. Add a broader skill separately only
+when it conveys something else about the work.
+
+Define relationships once in `content/pages/skills.json`, under the source
+skill's `RelatedSkills`. The site supplies the reverse label. Use
+`SpecializationOf` when every example of the narrower skill also demonstrates
+the broader skill. For example, mobile development is software development.
+Frontend development is `PartOf` full-stack development, so frontend work alone
+doesn't establish full-stack experience. A tool such as Xamarin.Forms is
+`UsedFor` mobile development. Keep specialization links to immediate parents
+and avoid cycles.
+
 Run `dotnet run --project Processor -- --skill-coverage` for a read-only report on
 `content/pages/resume.json`. It counts each use of a skill separately and lists missing
 notes for roles, projects within roles and standalone projects. Key skills appear first.

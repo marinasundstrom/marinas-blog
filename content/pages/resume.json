@@ -2434,7 +2434,7 @@
             "description": "I became interested in e-commerce during my Nordengren AI assignment and built a coffee shop as a side project. I used coffee and pastries to explore how to present product variants and discounts, then built a shopping basket and checkout in Blazor.",
             "startDate": "2020",
             "repository": "https://github.com/marinasundstrom/coffee-shop",
-            "repositorySkills": ["Blazor", "ASP.NET Core", "C#", ".NET", "MediatR"],
+            "repositorySkills": ["Blazor", "ASP.NET Core", "C#", ".NET", "MediatR", "Bootstrap", "OpenAPI", "NSwag"],
             "influencedBy": {
                 "independent:showroom": "Coffee Shop followed Showroom, where I first used MediatR. I used the same approach to handle requests in Coffee Shop."
             },
@@ -2447,6 +2447,13 @@
                     "description": "I built the shopping basket and checkout as Blazor components."
                 },
                 "ASP.NET Core": { "keySkill": true },
+                "Bootstrap": {},
+                "OpenAPI": {
+                    "description": "I published an OpenAPI description of the store’s ASP.NET Core API."
+                },
+                "NSwag": {
+                    "description": "I used NSwag to generate C# clients for the Blazor app from the OpenAPI document."
+                },
                 "MediatR": {
                     "description": "I used MediatR to route the checkout command to its handler."
                 },

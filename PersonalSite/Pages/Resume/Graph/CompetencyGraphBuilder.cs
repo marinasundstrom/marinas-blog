@@ -218,6 +218,7 @@ public static class CompetencyGraphBuilder
                 Article: new ArticleDetails(
                     Achievements: experience.Achievements,
                     Location: experience.Location,
+                    LanguageSummary: experience.LanguageSummary,
                     DepartureNote: experience.DepartureNote,
                     Reference: string.IsNullOrWhiteSpace(experience.Link) ? null
                         : new LinkInfo { Title = "Company website", Href = experience.Link })

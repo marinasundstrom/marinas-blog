@@ -975,6 +975,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         appendMetadata(header, selected, { includeProjectType: selected.type !== "independent-project", showLevel: true });
         const articleData = selected.article;
         if (articleData?.location) header.append("div").attr("class", "graph-meta").text(articleData.location);
+        if (articleData?.languageSummary) header.append("div").attr("class", "graph-meta").text(articleData.languageSummary);
         if (articleData?.experienceSummary) header.append("div").attr("class", "graph-summary").text(articleData.experienceSummary);
         appendNarrative(header.node(), selected, stories, nodesById, openArticle);
         if (articleData?.departureNote?.trim()) header.append("p").attr("class", "small text-body-secondary").text(articleData.departureNote);

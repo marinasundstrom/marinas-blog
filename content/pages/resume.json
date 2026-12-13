@@ -909,6 +909,10 @@
             "consultant": true,
             "for": "ESSIQ AB",
             "company": "Tetra Pak",
+            "languageUse": {
+                "English": "working language",
+                "Swedish": "most often spoken"
+            },
             "companyLogo": "/assets/logos/tetrapak.jpg",
             "link": "https://www.tetrapak.com/",
             "location": "Lund, Sweden",

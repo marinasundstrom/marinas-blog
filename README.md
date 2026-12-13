@@ -217,6 +217,11 @@ course without listing German as a spoken language. The Full CV shows languages
 with proficiency, and **Include languages in CV** adds them to the tailored
 preview and printout. Language levels do not affect skill matching.
 
+For a role or assignment, `languageUse` maps each language to a short description
+of its use, such as `"English": "working language"`. Keep this on the specific
+experience. The Full CV links to that experience from Languages. The tailored
+CV lists only the self-assessed levels.
+
 For coursework, set the project's optional `educationId` to the `id` of the
 education entry for that programme. The project keeps its standalone listing,
 timeline visibility and article URL. The Interactive CV links the project and

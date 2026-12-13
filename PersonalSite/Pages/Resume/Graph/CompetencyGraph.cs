@@ -39,6 +39,7 @@ public record ArticleDetails(
     string? Location = null,
     LinkInfo? Reference = null,
     string? DepartureNote = null,
+    string? LanguageSummary = null,
     EducationCourse[]? Courses = null,
     string[]? Activities = null
 );

@@ -40,6 +40,10 @@ for name, language in languages.items():
     if "proficiency" in language:
         assert language["proficiency"].strip(), name
 
+for role in resume["experience"]:
+    for name, usage in role.get("languageUse", {}).items():
+        assert name in languages and usage.strip(), (role["company"], name)
+
 for study in resume["education"]:
     for course in study.get("courses", []):
         assert course["title"].strip(), study["id"]

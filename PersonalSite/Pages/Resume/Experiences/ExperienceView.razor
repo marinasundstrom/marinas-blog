@@ -56,6 +56,11 @@
 
         <WorkContexts Items="@experience.Contexts" Industries="@experience.Industries" />
 
+        @if (experience.LanguageSummary is { } languages)
+        {
+            <p class="small text-body-secondary"><strong>Languages</strong> @languages</p>
+        }
+
         <div class="experience-description">
             <MarkdownView Content="@experience.Description" />
             @if (!string.IsNullOrWhiteSpace(experience.DepartureNote))

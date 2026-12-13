@@ -7,6 +7,13 @@ namespace PersonalSite.Pages.Resume.Experiences;
 
 public class Experience
 {
+    [JsonPropertyName("languageUse")]
+    public Dictionary<string, string> LanguageUse { get; set; } = [];
+
+    [JsonIgnore]
+    public string? LanguageSummary => LanguageUse.Count == 0 ? null
+        : string.Join(" · ", LanguageUse.Select(pair => $"{pair.Key} ({pair.Value})"));
+
     [JsonPropertyName("contexts")]
     public Dictionary<string, ContextUse> Contexts { get; set; } = [];
 

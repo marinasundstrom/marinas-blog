@@ -3284,7 +3284,7 @@
                 "independent:coffee-shop": "I had explored product variants and discounts in Coffee Shop.",
                 "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I drew on my experience modelling products for Nordengren AI’s commerce platform."
             },
-            "description": "I built a product configurator where customers could choose options and see how their choices affected the price. I also explored when an offer price should replace the regular price.",
+            "description": "I built a product configurator to explore how customers could choose among product options and variants. I also explored when an offer price should replace the regular price.",
             "skills": {
                 "ASP.NET Core": {
                     "description": "I built the APIs that supplied product data to the configurator.",

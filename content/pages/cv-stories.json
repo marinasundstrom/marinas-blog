@@ -227,6 +227,53 @@
             "For example, a method might call another method that throws an exception and then catch it locally. I had to follow the control flow through the method to distinguish that case from one where the caller still needs to handle the exception."
         ]
     },
+    "accounting-app-to-finance-app": {
+        "title": "Why I built my own bookkeeping app",
+        "topics": ["Bookkeeping", "Interface design"],
+        "projects": ["independent:finance-app"],
+        "skills": ["Domain Modelling", "User Experience"],
+        "paragraphs": [
+            "A friend had compared bookkeeping tools including Bokio and wanted to build his own. I’d worked on accounting and invoicing at Nordengren AI, and I wondered how far I could get if I started from scratch.",
+            "I read up on bookkeeping and looked at how Bokio and Fortnox presented it to the person entering a transaction. As I modelled accounts, vouchers and entries, I used those examples to decide what to show on the bookkeeping screen.",
+            "I called it Accounting App until I added invoicing. That was when I changed the name to Finance App. The work later became the basis for the finance module in YourBrand."
+        ],
+        "next": "independent:yourbrand"
+    },
+    "configuring-products": {
+        "title": "When is a product choice a variant?",
+        "topics": ["Product configuration", "Domain modelling"],
+        "projects": ["independent:product-catalog"],
+        "skills": ["Domain Modelling", "Blazor", "ASP.NET Core"],
+        "paragraphs": [
+            "I’d wanted to build a working product configurator for some time. I’d already worked with products in Coffee Shop and on Nordengren AI’s commerce platform. Working on Finance App gave me the push to try it with the same tools.",
+            "The question was how to describe what a customer could buy. Should I list each variant as a separate choice, let the customer pick from groups of options, or combine the two approaches?",
+            "I built the views and the logic for handling those choices in Blazor WebAssembly. The configurator got its product data from APIs I wrote in ASP.NET Core."
+        ]
+    },
+    "reporting-time-as-a-subcontractor": {
+        "title": "Reporting the same hours to several companies",
+        "topics": ["Consulting", "Time reporting"],
+        "projects": ["independent:time-report"],
+        "skills": ["Domain Modelling"],
+        "paragraphs": [
+            "As a subcontractor, I sometimes had to report the same hours to several companies involved in an assignment. That got me interested in how a timesheet works from the point of view of the person filling it in.",
+            "In TimeReport, I started with the projects a person belonged to and the activities they could report time against. Each entry linked the hours to an activity. I also brought expense reporting into the application."
+        ]
+    },
+    "bringing-apps-together": {
+        "title": "How the separate applications became YourBrand",
+        "topics": ["Business systems", "Application integration"],
+        "period": "2021–2022",
+        "sortDate": "2022",
+        "timelinePeriods": [{"start": 2021, "end": 2022}],
+        "projects": ["independent:yourbrand"],
+        "skills": ["System Design"],
+        "paragraphs": [
+            "Finance App gave me a starting point for two more applications. First came Product Catalog, then TimeReport. I used Blazor and ASP.NET Core for all three.",
+            "At Skymill, I saw a group of interns working on a business system. It made me think about how my own applications could fit together. I already had Showroom for presenting consultants, TimeReport for recording their hours and Finance App for bookkeeping and invoicing.",
+            "I brought those applications together in YourBrand. Product Catalog became part of the commerce side of the system, and the modules shared a portal."
+        ]
+    },
     "showroom-to-yourbrand": {
         "title": "From Showroom to YourBrand",
         "topics": ["Modernization", "Code reuse"],

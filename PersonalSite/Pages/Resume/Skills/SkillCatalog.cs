@@ -23,7 +23,7 @@ internal sealed class SkillCatalog
         this.data = data;
         resolver = new SkillEvidenceResolver(data.Resume.SkillAreas.Values.SelectMany(area => area));
         BuildSkillRelationshipIndex();
-        activities = ActivityReferences(data.Resume.Document)
+        activities = data.Resume.Document.ActivityReferences()
             .SelectMany(reference => (reference.Activity.Skills ?? []).Select(name => (name, reference)))
             .ToLookup(pair => pair.name, pair => pair.reference, StringComparer.OrdinalIgnoreCase);
 
@@ -74,30 +74,7 @@ internal sealed class SkillCatalog
         return counts.Count == 0 ? null : $"Applied in {string.Join(" and ", counts)}";
     }
 
-    public record ActivityReference(string NodeId, string Parent, CvActivity Activity);
-
     public IEnumerable<ActivityReference> GetActivities(string name) => activities[name];
-
-    private static IEnumerable<ActivityReference> ActivityReferences(ResumeDocument document)
-    {
-        foreach (var role in document.Experience)
-        {
-            foreach (var activity in role.Activities)
-                yield return new(CompetencyGraphBuilder.ExperienceId(role), $"{role.Title} · {role.Company}", activity);
-            foreach (var project in role.Projects)
-            foreach (var activity in project.Activities)
-                yield return new(CompetencyGraphBuilder.WorkProjectId(role, project), project.Title, activity);
-        }
-        foreach (var entry in document.StandaloneEntries())
-        foreach (var activity in entry.Project.Activities)
-            yield return new(CompetencyGraphBuilder.StandaloneProjectId(entry.Project), entry.Title, activity);
-        foreach (var group in document.IndependentActivityGroups)
-        foreach (var activity in group.Activities)
-            yield return new(CompetencyGraphBuilder.EducationId(group.EducationId), group.Title, activity);
-        foreach (var study in document.Education)
-        foreach (var activity in study.Activities)
-            yield return new(CompetencyGraphBuilder.EducationId(study.Id), study.School, activity);
-    }
 
     public record SkillExperience(Experience Experience, SkillEvidence[] Evidence, ExperienceProject? Project = null);
     public record SkillProject(StandaloneEntry Entry, SkillEvidence[] Evidence);

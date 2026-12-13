@@ -1,3 +1,4 @@
+using PersonalSite.Pages.Resume.Graph;
 using PersonalSite.Pages.Resume.Contexts;
 using System.Text.Json.Serialization;
 using PersonalSite.Pages.Resume.Education;
@@ -6,7 +7,10 @@ using PersonalSite.Pages.Resume.Projects;
 
 namespace PersonalSite.Pages.Resume;
 
-public record CvActivity(string Title, string? Note = null, string? Period = null, string[]? Skills = null, string? Role = null);
+public record CvActivity(string Title, string? Note = null, string? Period = null,
+    string[]? Skills = null, string? Role = null, Dictionary<string, string>? LanguageUse = null);
+
+internal record ActivityReference(string NodeId, string Parent, CvActivity Activity);
 
 public record IndependentActivityGroup(string Title, string EducationId, CvActivity[] Activities);
 
@@ -60,6 +64,27 @@ public class ResumeDocument
 
     [JsonPropertyName("projects")]
     public StandaloneProject[] Projects { get; set; } = [];
+
+    internal IEnumerable<ActivityReference> ActivityReferences()
+    {
+        foreach (var role in Experience)
+        {
+            foreach (var activity in role.Activities)
+                yield return new(CompetencyGraphBuilder.ExperienceId(role), $"{role.Title} · {role.Company}", activity);
+            foreach (var project in role.Projects)
+            foreach (var activity in project.Activities)
+                yield return new(CompetencyGraphBuilder.WorkProjectId(role, project), project.Title, activity);
+        }
+        foreach (var entry in StandaloneEntries())
+        foreach (var activity in entry.Project.Activities)
+            yield return new(CompetencyGraphBuilder.StandaloneProjectId(entry.Project), entry.Title, activity);
+        foreach (var group in IndependentActivityGroups)
+        foreach (var activity in group.Activities)
+            yield return new(CompetencyGraphBuilder.EducationId(group.EducationId), group.Title, activity);
+        foreach (var study in Education)
+        foreach (var activity in study.Activities)
+            yield return new(CompetencyGraphBuilder.EducationId(study.Id), study.School, activity);
+    }
 
     internal IEnumerable<StandaloneEntry> StandaloneEntries()
     {

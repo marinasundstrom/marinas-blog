@@ -4,7 +4,9 @@
     var roles = Resume.Experience.Where(role => role.LanguageUse.ContainsKey(name))
         .OrderByDescending(role => role.StartDate).ToArray();
     var studies = Resume.Education.Where(study => study.Courses.Any(course => course.Language == name)).ToArray();
-    var hasDetails = roles.Length > 0 || studies.Length > 0 || !string.IsNullOrWhiteSpace(language.Comment);
+    var activities = Resume.ActivityReferences()
+        .Where(item => item.Activity.LanguageUse?.ContainsKey(name) == true).ToArray();
+    var hasDetails = activities.Length > 0 || roles.Length > 0 || studies.Length > 0 || !string.IsNullOrWhiteSpace(language.Comment);
 
     RenderFragment heading = @<text>
         <span class="resume-heading"><span class="resume-name">@name</span></span>
@@ -36,6 +38,24 @@
                             <a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(CompetencyGraphBuilder.ExperienceId(role))">@role.Company</a>
                             <span class="period">@Period(role.StartDate, role.EndDate)</span>
                             <div>@role.LanguageUse[name]</div>
+                        </li>
+                    }
+                </ul>
+            }
+            @if (activities.Length > 0)
+            {
+                <h3 class="detail-heading">Activities</h3>
+                <ul>
+                    @foreach (var (nodeId, parent, activity) in activities)
+                    {
+                        <li>
+                            <a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(nodeId)">@activity.Title</a>
+                            @if (activity.Period is { } period)
+                            {
+                                <span class="period">@period</span>
+                            }
+                            <div class="text-body-secondary">@parent</div>
+                            <div>@(activity.LanguageUse![name])</div>
                         </li>
                     }
                 </ul>

@@ -126,6 +126,8 @@ for owner in [*experiences.values(), *projects.values(), *resume["education"], *
         for field in ("period", "note", "role"):
             if field in activity:
                 assert isinstance(activity[field], str) and activity[field].strip(), activity
+        for name, usage in activity.get("languageUse", {}).items():
+            assert name in languages and isinstance(usage, str) and usage.strip(), (activity["title"], name)
         names = activity.get("skills", [])
         assert isinstance(names, list) and len(names) == len(set(names)), activity
         assert set(names) <= skills.keys(), activity

@@ -384,10 +384,11 @@ expand the language on the Full CV, alongside linked work and study examples.
 **Include languages in CV** adds the names and levels to the tailored
 preview and printout. Language levels do not affect skill matching.
 
-For a role or assignment, `languageUse` maps each language to a short description
-of its use, such as `"English": "working language"`. Keep this on the specific
-experience. The Full CV links to that experience from Languages. The tailored
-CV lists only the self-assessed levels.
+Use `languageUse` on a role, assignment or activity to describe how you used
+each language, for example `"English": "working language"`. Use the names from
+`languages`. The Full CV links each example to its CV article. Activity evidence
+appears separately from courses and work. The tailored CV lists only the
+self-assessed levels.
 
 For coursework, set the project's optional `educationId` to the `id` of the
 education entry for that programme. The project keeps its standalone listing,

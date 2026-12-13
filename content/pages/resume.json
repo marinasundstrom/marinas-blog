@@ -1837,7 +1837,7 @@
         "English": { "proficiency": "Professional" },
         "Spanish": {
             "proficiency": "Intermediate",
-            "comment": "After a year of Spanish at school, I kept learning through music and song lyrics. I had a chance to use Spanish during a study trip to Jerez de la Frontera in 2008."
+            "comment": "After a year of Spanish at school, I kept learning through music and song lyrics."
         },
         "German": { "includeInCv": false }
     },
@@ -1913,6 +1913,9 @@
                     "title": "JB Abroad",
                     "role": "Participant",
                     "period": "2008-08 – 2008-10",
+                    "languageUse": {
+                        "Spanish": "I studied and used Spanish during a stay in Jerez de la Frontera, Spain."
+                    },
                     "note": "I was in the first group of students from John Bauer schools across Sweden to go to Jerez de la Frontera, Spain. We studied Spanish and worked on group projects. Outside class we went to the cinema and to nightclubs together. We also took a two-day trip to Tangier, Morocco."
                 }
             ],

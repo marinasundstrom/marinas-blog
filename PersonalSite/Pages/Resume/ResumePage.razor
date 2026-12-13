@@ -175,7 +175,7 @@
 
                             @foreach (var education in resume.Education)
                             {
-                                <EducationView Model="education" />
+                                <EducationView Model="education" RelatedActivities="@resume.RelatedActivities(education.Id)" />
                             }
                         </section>
                         @if (resume.SpokenLanguages.Any())

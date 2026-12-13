@@ -8,6 +8,8 @@ namespace PersonalSite.Pages.Resume;
 
 public record CvActivity(string Title, string? Note = null, string? Period = null, string[]? Skills = null, string? Role = null);
 
+public record IndependentActivityGroup(string Title, string EducationId, CvActivity[] Activities);
+
 public record CompanyProfile(string Description, string? WebsiteTitle = null);
 
 public record CompanyAlias(string Name, string? Relationship = null);
@@ -46,6 +48,12 @@ public class ResumeDocument
     [JsonIgnore]
     public IEnumerable<KeyValuePair<string, Language>> SpokenLanguages =>
         Languages.Where(pair => pair.Value.IncludeInCv && !string.IsNullOrWhiteSpace(pair.Value.Proficiency));
+
+    [JsonPropertyName("independentActivityGroups")]
+    public IndependentActivityGroup[] IndependentActivityGroups { get; set; } = [];
+
+    public IEnumerable<IndependentActivityGroup> RelatedActivities(string educationId) =>
+        IndependentActivityGroups.Where(group => group.EducationId == educationId);
 
     [JsonPropertyName("education")]
     public EducationEntry[] Education { get; set; } = null!;

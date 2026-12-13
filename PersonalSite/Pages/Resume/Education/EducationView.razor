@@ -23,6 +23,16 @@
     <div class="resume-detail">
         <MarkdownView Content="@education.Description" />
         <ActivityList Items="@education.Activities" />
+        @foreach (var group in RelatedActivities)
+        {
+            <details class="education-courses">
+                <summary class="detail-heading">
+                    <span>@group.Title · Independent</span>
+                    <span class="resume-chevron" aria-hidden="true"></span>
+                </summary>
+                <ActivityList Items="@group.Activities" />
+            </details>
+        }
         @if (education.Courses is { Length: > 0 })
         {
             <details class="education-courses">
@@ -65,6 +75,8 @@
 </details>
 
 @code {
+    [Parameter] public IEnumerable<IndependentActivityGroup> RelatedActivities { get; set; } = [];
+
     [Parameter, EditorRequired]
     public EducationEntry Model { get; set; } = null!;
     [Parameter]

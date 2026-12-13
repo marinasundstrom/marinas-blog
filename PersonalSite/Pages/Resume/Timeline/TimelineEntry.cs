@@ -81,6 +81,11 @@ internal record TimelineEntry(Track Track, DateTime? Start, int? LastYear, strin
                     published.ToString("d MMM yyyy", CultureInfo.InvariantCulture), post.Title, post.Subtitle,
                     $"/articles/{post.Slug}");
 
+        foreach (var group in resume.IndependentActivityGroups)
+        foreach (var entry in Activities(group.Activities, group.Title,
+            Article(CompetencyGraphBuilder.EducationId(group.EducationId)), null))
+            yield return entry;
+
         foreach (var study in resume.Education)
         {
             var url = Article(CompetencyGraphBuilder.EducationId(study.Id));

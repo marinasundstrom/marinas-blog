@@ -113,7 +113,12 @@ for key, project in projects.items():
     for target in references:
         assert target in projects and target != key, (key, target)
 
-for owner in [*experiences.values(), *projects.values(), *resume["education"]]:
+groups = resume.get("independentActivityGroups", [])
+for group in groups:
+    assert group["title"].strip() and group["educationId"] in education_ids, group
+    assert group["activities"], group
+
+for owner in [*experiences.values(), *projects.values(), *resume["education"], *groups]:
     activities = owner.get("activities", [])
     assert isinstance(activities, list)
     for activity in activities:

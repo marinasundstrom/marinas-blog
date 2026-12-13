@@ -294,6 +294,7 @@ public static class CompetencyGraphBuilder
                     Location: study.Location,
                     Courses: study.Courses,
                     Activities: study.Activities,
+                    RelatedActivities: resume.RelatedActivities(study.Id).ToArray(),
                     Reference: string.IsNullOrWhiteSpace(study.Link) ? null
                         : new LinkInfo { Title = "School website", Href = study.Link })
             ));
@@ -344,7 +345,8 @@ public static class CompetencyGraphBuilder
 
         // A workshop can support a skill without making it part of the role's regular work.
         foreach (var node in nodes.Values)
-        foreach (var activity in node.Article?.Activities ?? [])
+        foreach (var activity in (node.Article?.Activities ?? []).Concat(
+            (node.Article?.RelatedActivities ?? []).SelectMany(group => group.Activities)))
         foreach (var name in activity.Skills ?? [])
             if (skillIds.TryGetValue(name, out var skillId))
                 AddEdge(node.Id, skillId, "activity");

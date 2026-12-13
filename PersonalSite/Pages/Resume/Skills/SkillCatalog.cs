@@ -91,6 +91,9 @@ internal sealed class SkillCatalog
         foreach (var entry in document.StandaloneEntries())
         foreach (var activity in entry.Project.Activities)
             yield return new(CompetencyGraphBuilder.StandaloneProjectId(entry.Project), entry.Title, activity);
+        foreach (var group in document.IndependentActivityGroups)
+        foreach (var activity in group.Activities)
+            yield return new(CompetencyGraphBuilder.EducationId(group.EducationId), group.Title, activity);
         foreach (var study in document.Education)
         foreach (var activity in study.Activities)
             yield return new(CompetencyGraphBuilder.EducationId(study.Id), study.School, activity);

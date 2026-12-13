@@ -143,6 +143,10 @@ Only the title is required. Use `role` for the capacity in which you took part
 when their dates or roles differ from the membership period.
 Use the existing skill names from `skills.json`.
 
+For an independent group connected to a school, use the top-level
+`independentActivityGroups` array with `title`, `educationId` and `activities`.
+The school provides a link to the group. Its dates do not constrain the events.
+
 ```json
 "activities": [
     {

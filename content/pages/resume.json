@@ -2543,6 +2543,7 @@
                 "Prototyping": {}
             },
             "skills": {
+                "User Experience": {},
                 "Microservices": {
                     "keySkill": true,
                     "description": "I split the checkout flow across services for the product catalog, carts, customers and billing."
@@ -3286,6 +3287,7 @@
             },
             "description": "I built a product configurator to explore how customers could choose among product options and variants. I also explored when an offer price should replace the regular price.",
             "skills": {
+                "User Experience": {},
                 "ASP.NET Core": {
                     "description": "I built the APIs that supplied product data to the configurator.",
                     "keySkill": true

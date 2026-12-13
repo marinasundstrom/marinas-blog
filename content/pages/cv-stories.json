@@ -239,13 +239,26 @@
         ],
         "next": "independent:yourbrand"
     },
+    "point-of-sale-receipts": {
+        "title": "What goes on a receipt?",
+        "topics": ["Point of sale", "Information design"],
+        "period": "Summer 2021",
+        "sortDate": "2021",
+        "projects": ["independent:point-of-sale"],
+        "skills": ["User Experience"],
+        "paragraphs": [
+            "I spent a surprising amount of time looking at receipts that summer. I was working on my point-of-sale app, and I wanted the receipt it produced to look like one I might actually get at a till.",
+            "Whenever I went shopping, I’d look at what that particular shop had put on the receipt. Comparing receipts from different shops around Sweden helped me decide which details to include on mine."
+        ]
+    },
     "configuring-products": {
         "title": "When is a product choice a variant?",
         "topics": ["Product configuration", "Domain modelling"],
         "projects": ["independent:product-catalog"],
-        "skills": ["Domain Modelling", "Blazor", "ASP.NET Core"],
+        "skills": ["Domain Modelling", "User Experience", "Blazor", "ASP.NET Core"],
         "paragraphs": [
-            "I’d wanted to build a working product configurator for some time. I’d already worked with products in Coffee Shop and on Nordengren AI’s commerce platform. Working on Finance App gave me the push to try it with the same tools.",
+            "I often went out to eat on my own. I’d sit there thinking about whatever I was building at the time. When I could order on my phone, I’d find myself looking at the restaurant’s app or website and thinking about how I’d build the same screen.",
+            "I’d wanted to build a product configurator for a long time. Those ordering screens gave me ideas for Product Catalog that I later carried into eShop and YourBrand.",
             "The question was how to describe what a customer could buy. Should I list each variant as a separate choice, let the customer pick from groups of options, or combine the two approaches?",
             "I built the views and the logic for handling those choices in Blazor WebAssembly. The configurator got its product data from APIs I wrote in ASP.NET Core."
         ]
@@ -281,7 +294,7 @@
         "skills": ["Domain Modelling"],
         "paragraphs": [
             "I forked YourBrand to focus on running an online store. I called the fork eShop and left out the parts I didn’t need. I already had Product Catalog and Finance. Building the new modules for handling sales and orders gave me a way to bring those parts together around a purchase.",
-            "I built the storefront for customers and the administration portal for managing the store. A pizza was a useful example. I’d already explored how to define product options in Product Catalog. Now I had to work out how a customer’s choice of toppings changed the price and how those choices would appear on the order.",
+            "I built the storefront for customers and the administration portal for managing the store. I thought back to the restaurant ordering apps I’d used. A pizza was a useful example. I’d already explored how to define product options in Product Catalog. Now I had to work out how a customer’s choice of toppings changed the price and how those choices would appear on the order.",
             "By 2024, I wanted to keep developing the store and the rest of YourBrand in one place. Bringing the work back took some effort. I had to fit the changes I’d made in eShop back into the original modules and make them work consistently with the rest of YourBrand."
         ]
     },

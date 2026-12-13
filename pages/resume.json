@@ -8,6 +8,67 @@
         "Product Engineering",
         "Programming language design"
     ],
+    "companyProfiles": {
+        "Solid Försäkring": {
+            "description": "Solid Försäkring provides insurance through retail and other business partners. Customers can manage their policies through the Mina sidor portal."
+        },
+        "Itm8": {
+            "description": "Itm8 provides IT services and software development consulting to businesses."
+        },
+        "Telavox": {
+            "description": "Telavox brings business telephony, messaging and contact centre services together in a cloud platform."
+        },
+        "CDON": {
+            "description": "CDON operates a Nordic online marketplace where retailers sell products to consumers."
+        },
+        "Nexer Group": {
+            "description": "Nexer Group is a technology consultancy working in software development, business systems and digital services."
+        },
+        "HSB": {
+            "description": "HSB is a Swedish cooperative housing organisation that develops housing and provides services to housing associations."
+        },
+        "Skymill": {
+            "description": "Skymill is a software consultancy that works with clients on software engineering and product development."
+        },
+        "Trygg Hansa": {
+            "description": "Trygg-Hansa provides insurance for individuals and businesses in Sweden, including cover for pets."
+        },
+        "Nordengren AI": {
+            "description": "Nordengren AI developed online sales and business systems for service providers, including insurance sales and subscription management."
+        },
+        "ESSIQ AB": {
+            "description": "ESSIQ is an engineering consultancy whose work includes software development for industrial systems and connected products."
+        },
+        "Tetra Pak": {
+            "description": "Tetra Pak supplies food processing and packaging systems, including software for managing production in plants."
+        },
+        "AXIS Communications": {
+            "description": "Axis Communications develops network cameras, access controllers and software for physical security."
+        },
+        "Tedsys AB": {
+            "description": "Tedsys was a software consultancy in southern Sweden. Its consultants worked on client projects in fields including physical security, healthcare and construction.",
+            "websiteTitle": "Company website (now redirects to Knightec Group)"
+        },
+        "Skanska AB": {
+            "description": "Skanska develops and builds infrastructure, homes and commercial properties."
+        },
+        "CellaVision": {
+            "description": "CellaVision develops instruments and software that medical laboratories use to examine and classify blood cells."
+        },
+        "BRA - Braathens Regional Airlines": {
+            "description": "Braathens Regional Airlines operated regional and charter flights in Sweden and abroad."
+        },
+        "Teleservice Skåne AB": {
+            "description": "Teleservice provides broadband, fibre networks and IT services in southern Sweden. It also developed the BLIS alarm and automation platform."
+        },
+        "Ericsson": {
+            "description": "Ericsson develops telecommunications networks and software for mobile operators."
+        },
+        "BTH Innovation": {
+            "description": "BTH Innovation supported students and researchers at Blekinge Institute of Technology in developing and testing new ideas.",
+            "websiteTitle": "Blekinge Institute of Technology website"
+        }
+    },
     "companyAliases": {
         "Tedsys AB": [
             { "name": "Tedkomp", "relationship": "Parent group and trademark" }
@@ -40,7 +101,7 @@
             "current": false,
             "startDate": "2025-01-20",
             "endDate": "2025-05-05",
-            "description": "Our small team at Itm8 built a self-service portal for Solid Försäkring customers. I set up the application and helped colleagues get started with Blazor.",
+            "description": "I worked on a small external team at Itm8 building Mina sidor, a self-service portal for Solid Försäkring customers.",
             "skills": {
                 "Microsoft Azure": {},
                 "Azure DevOps": {},
@@ -53,7 +114,7 @@
             "projects": [
                 {
                     "id": "0:My Pages",
-                    "title": "Customer self-service features for My Pages",
+                    "title": "Mina sidor – Customer self-service portal",
                     "contexts": {
                         "Small team": {},
                         "Greenfield development": {},
@@ -61,7 +122,7 @@
                         "Knowledge sharing": { "comment": "Helped the team get started with Blazor." },
                         "Product development": {}
                     },
-                    "description": "I implemented the supplied design and connected the customer portal to existing services. I worked on both the Blazor components and the APIs behind them.",
+                    "description": "Mina sidor (My Pages) lets customers sign in with BankID and view their insurance policies. I built the Blazor screens from Solid Försäkring’s design and worked on the APIs that connected them to the insurer’s existing services.",
                     "achievements": [
                         {
                             "title": "Blazor application foundation",
@@ -69,7 +130,7 @@
                         },
                         {
                             "title": "BankID authentication",
-                            "description": "I integrated BankID sign-in and helped write unit tests for the services that handled it in the Blazor app. The tests let us check how the app handled authentication without going through the full sign-in flow each time."
+                            "description": "Integrated BankID sign-in and contributed unit tests for the Blazor authentication services."
                         }
                     ],
                     "skills": {
@@ -345,7 +406,7 @@
             "company": "Nexer Group",
             "employerOnly": true,
             "companyLogo": "/assets/logos/nexer.jpg",
-            "link": "https://www.nexergroup.com/",
+            "link": "https://nexergroup.com/",
             "location": "Malmö, Sweden",
             "current": false,
             "startDate": "2022-04-04",
@@ -1576,6 +1637,9 @@
                             "keySkill": true,
                             "description": "Generated configuration instructions from user input and tested them on the BLIS BOSS controller."
                         },
+                        "Serial Communication": {
+                            "description": "We usually transferred the configuration instructions to BLIS BOSS over a serial connection."
+                        },
                         "Desktop application development": {}
                     }
                 }
@@ -1759,6 +1823,7 @@
             "startDate": "2026-09",
             "current": true,
             "description": "An experimental managed runtime inspired by .NET, implemented in Rust. It includes an IL-style interpreter, typed bytecode verification, garbage collection, generics, reflection and native interoperability. The project explores runtime and type-system design and provides an experimental compilation target for Raven.",
+            "repositorySkills": ["Rust", "Virtual machines"],
             "repository": "https://github.com/marinasundstrom/neoCLR",
             "skills": {
                 "Rust": { "keySkill": true, "description": "I used Rust to implement the runtime and its interpreter." },
@@ -1857,6 +1922,7 @@
                     "description": "Evolved towards an integrated agent-based workflow for compiler implementation, refactoring, testing and verification, while retaining responsibility for language design and technical decisions."
                 }
             },
+            "repositorySkills": ["C#", ".NET", "Programming language design", "Compiler Architecture", "Software Testing", "Developer Experience"],
             "repository": "https://github.com/marinasundstrom/raven"
         },
         {
@@ -2155,6 +2221,7 @@
                     "description": "Developed an idiomatic Kotlin API on top of the Java messaging framework."
                 }
             },
+            "repositorySkills": ["Java", "C#", ".NET", "Kotlin", "RabbitMQ", "Message-Driven Architecture", "System Integration", "OpenTelemetry", "Azure Service Bus", "Microsoft Aspire", "Software Testing", "API Design", "Distributed Systems"],
             "repository": "https://github.com/marinasundstrom/MyServiceBus"
         },
         {
@@ -2238,6 +2305,7 @@
             "endDate": "2020-02",
             "current": false,
             "highlight": false,
+            "repositorySkills": ["C#", ".NET", "Xamarin.Forms", "XAML", "Mobile development", "MVVM", "Entity Framework Core"],
             "repository": "https://github.com/marinasundstrom/agent-recruiter",
             "skills": {
                 "C#": {
@@ -2422,6 +2490,7 @@
             "endDate": "2021-02",
             "current": false,
             "highlight": false,
+            "repositorySkills": ["C#", ".NET", "Xamarin.Forms", "MVVM", "Mobile development", "Asynchronous Programming", "System Integration"],
             "repository": "https://github.com/marinasundstrom/commuter",
             "description": "A cross-platform mobile application for daily commuters in the Skåne region of Sweden. Uses the user's location to identify nearby public transport stops and display upcoming departures through integration with Skånetrafiken's public API. Designed around the everyday needs of commuters, with automatically refreshed departure information and an interface inspired by physical departure boards.",
             "skills": {
@@ -2513,6 +2582,7 @@
             "endDate": "2011",
             "current": false,
             "highlight": false,
+            "repositorySkills": ["C#", ".NET", ".NET Framework", "Compiler Architecture", "Programming language design"],
             "repository": "https://github.com/marinasundstrom/vb-lite-compiler",
             "description": "A partial Visual Basic compiler developed during a compiler construction course at Blekinge Institute of Technology in 2011. Written in C# and targeting .NET Framework 4.0, the compiler supports executable modules and functions, expression parsing, selected object-oriented language constructs and source-level error diagnostics.",
             "skills": {
@@ -2567,6 +2637,7 @@
             "startDate": "2008",
             "endDate": "2009",
             "timelineHighlight": true,
+            "repositorySkills": ["C#", ".NET", ".NET Framework", "Compiler Architecture", "Programming language design"],
             "repository": "https://github.com/marinasundstrom/cmicro-compiler",
             "contexts": {
                 "Developer tooling": {}
@@ -2681,6 +2752,7 @@
             "type": "Independent",
             "startDate": "2016",
             "openSource": true,
+            "repositorySkills": ["C#", ".NET", "API Design", "Windows"],
             "repository": "https://github.com/marinasundstrom/HttpListener",
             "contexts": {
                 "Developer tooling": {}
@@ -2899,6 +2971,7 @@
             "startDate": "2017",
             "endDate": "2018",
             "openSource": true,
+            "repositorySkills": ["C#", ".NET", "API Design", "Internet of things (IoT)"],
             "repository": "https://github.com/marinasundstrom/tplink-smarthome",
             "contexts": {
                 "Device management": {}

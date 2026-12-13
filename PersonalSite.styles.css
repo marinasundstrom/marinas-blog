@@ -1943,6 +1943,23 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     font-size: .9rem;
 }
 
+.skill-graph[b-jidc5tlazw]  .example-samples {
+    align-items: baseline;
+    color: var(--bs-secondary-color);
+    font-size: .875rem;
+}
+
+.skill-graph[b-jidc5tlazw]  .example-samples a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .35rem;
+    color: var(--site-accent);
+    font-weight: 600;
+    padding-block: .25rem;
+}
+
+.skill-graph[b-jidc5tlazw]  .example-samples .oi { font-size: .8em; }
+
 /* Let circles remain reachable through overlapping labels in the overview. */
 .skill-graph[b-jidc5tlazw]  .graph-label-link text {
     pointer-events: bounding-box;
@@ -2082,13 +2099,41 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     color: var(--site-accent);
 }
 
+.skill-graph[b-jidc5tlazw]  .story-order {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+    color: var(--bs-secondary-color);
+    font-size: .875rem;
+}
+
+.skill-graph[b-jidc5tlazw]  .story-order select { width: auto; }
+
+.skill-graph[b-jidc5tlazw]  .story-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 2rem;
+    max-width: 74ch;
+}
+
+.skill-graph[b-jidc5tlazw]  .story-heading h2 { margin: 0; font-size: 1.25rem; }
+.skill-graph[b-jidc5tlazw]  .story-heading .story-order { margin: 0; }
+.skill-graph[b-jidc5tlazw]  .story-list h3.story-title { font-size: 1.1rem; }
+.skill-graph[b-jidc5tlazw]  .story-list h3.story-title:first-child { margin-top: 1rem; }
+
 .skill-graph[b-jidc5tlazw]  .story-index summary {
     font-weight: 600;
     padding-block: .6rem;
 }
 
 .skill-graph[b-jidc5tlazw]  .story-index a,
-.skill-graph[b-jidc5tlazw]  .graph-info header > a {
+.skill-graph[b-jidc5tlazw]  .graph-info header > a,
+.skill-graph[b-jidc5tlazw]  .graph-info header .story-list > a {
     display: block;
     width: fit-content;
     padding-block: .6rem;
@@ -2096,7 +2141,8 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     font-weight: 500;
 }
 
-.skill-graph[b-jidc5tlazw]  .graph-info header > a { margin-top: .65rem; }
+.skill-graph[b-jidc5tlazw]  .graph-info header > a,
+.skill-graph[b-jidc5tlazw]  .graph-info header .story-list > a { margin-top: .65rem; }
 .skill-graph[b-jidc5tlazw]  .story-title {
     margin: 1.75rem 0 0;
     font-size: clamp(1.15rem, 3vw, 1.4rem);
@@ -2104,7 +2150,39 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     text-wrap: balance;
 }
 
-.skill-graph[b-jidc5tlazw]  .story-title + p { margin-top: .65rem; }
+.skill-graph[b-jidc5tlazw]  .story-title[data-project]::before {
+    content: attr(data-project);
+    display: block;
+    margin-bottom: .35rem;
+    color: var(--bs-secondary-color);
+    font-size: .875rem;
+    font-weight: 500;
+    letter-spacing: normal;
+}
+
+.skill-graph[b-jidc5tlazw]  .story-title a { color: inherit; }
+.skill-graph[b-jidc5tlazw]  .story-title a::after {
+    content: "\a0→" / "";
+    color: var(--site-accent);
+    font-size: .85em;
+}
+
+.skill-graph[b-jidc5tlazw]  .story-meta a {
+    color: var(--site-accent);
+    font-weight: 500;
+}
+
+.skill-graph[b-jidc5tlazw]  .story-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .15rem 1rem;
+    margin-top: .35rem;
+    color: var(--bs-secondary-color);
+    font-size: .9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-info header :is(.story-title, .story-meta) + p { margin-top: .65rem; }
 
 .skill-graph[b-jidc5tlazw]  .graph-specialty {
     margin-top: .35rem;
@@ -2195,6 +2273,9 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     font-weight: 600;
 }
 
+.skill-graph[b-jidc5tlazw]  .graph-groups > .graph-work-samples { grid-column: 1 / -1; }
+.skill-graph[b-jidc5tlazw]  .graph-groups > .graph-work-samples h2 { margin-top: 0; }
+
 .skill-graph[b-jidc5tlazw]  .graph-work-samples details { margin-top: 1.25rem; }
 .skill-graph[b-jidc5tlazw]  .graph-work-samples summary {
     color: var(--site-accent);
@@ -2260,14 +2341,30 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
 }
 
 .skill-graph[b-jidc5tlazw]  .sample-repositories {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .25rem 1rem;
-    align-items: baseline;
+    max-width: 36rem;
     font-size: .925rem;
 }
-.skill-graph[b-jidc5tlazw]  .sample-repositories span { color: var(--bs-secondary-color); }
-.skill-graph[b-jidc5tlazw]  .sample-repositories a { padding-block: .35rem; }
+
+.skill-graph[b-jidc5tlazw]  .sample-repositories h3 {
+    font-size: inherit;
+    color: var(--bs-secondary-color);
+    margin-bottom: .25rem;
+}
+
+.skill-graph[b-jidc5tlazw]  .sample-repositories details { margin-top: .5rem; }
+
+.skill-graph[b-jidc5tlazw]  .repository-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: baseline;
+    border-bottom: 1px solid var(--site-rule);
+}
+
+.skill-graph[b-jidc5tlazw]  .repository-row a {
+    padding-block: .6rem;
+    overflow-wrap: anywhere;
+}
 /* /Pages/Resume/LanguageList.razor.rz.scp.css */
 .level[b-si16pkfqm4], .period[b-si16pkfqm4] {
     color: var(--bs-secondary-color);

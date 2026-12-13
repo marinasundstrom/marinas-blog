@@ -5,25 +5,29 @@
             "name": "Understanding a system",
             "reflection": "When I’m new to a codebase, I often draw a map as I go. It helps me see where data comes from and gives me something to discuss with colleagues.",
             "example": "Mapping a monolith",
-            "node": "experience:Telavox:2023-03-27:Software Developer"
+            "node": "experience:Telavox:2023-03-27:Software Developer:project:0:Telecommunications platform",
+            "story": "mapping-telavox"
         },
         {
             "name": "Understanding the work behind the software",
             "reflection": "I find it helpful to follow a familiar task, like creating an invoice, from the information someone enters to the document a customer receives.",
             "example": "Generating PDF invoices",
-            "node": "experience:Nordengren AI:2020-05-01:Senior Software Developer"
+            "node": "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform",
+            "story": "customer-invoices"
         },
         {
             "name": "Learning by building",
             "reflection": "I learn a lot from trying to use something I’ve built. A short example program can tell me quite a bit about a language feature.",
             "example": "Trying out language ideas in Raven",
-            "node": "independent:raven"
+            "node": "independent:raven",
+            "story": "raven-language-design"
         },
         {
             "name": "Sharing what we know",
             "reflection": "When a colleague is getting started with a framework I know, I like to work through an example from the application we’re building together.",
             "example": "Establishing the Blazor application structure",
-            "node": "experience:Solid Försäkring:2025-01-20:Software Developer"
+            "node": "experience:Solid Försäkring:2025-01-20:Software Developer:project:0:My Pages",
+            "story": "blazor-application-structure"
         }
     ],
     "approach": [

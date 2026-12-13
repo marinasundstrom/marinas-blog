@@ -224,6 +224,11 @@
             "stacks": [
                 "developer-platforms"
             ]
+        },
+        "Rust": {
+            "Comment": "I used Rust to implement the runtime and interpreter for neoCLR.",
+            "Contexts": ["Independent"],
+            "RelatedSkills": {}
         }
     },
     "Platforms and frameworks": {
@@ -2365,6 +2370,11 @@
                 "developer-platforms",
                 "compiler-tooling"
             ]
+        },
+        "Virtual machines": {
+            "Comment": "In neoCLR I explored how a virtual machine verifies and executes typed bytecode.",
+            "Contexts": ["Independent"],
+            "RelatedSkills": {}
         }
     },
     "Competence areas": {

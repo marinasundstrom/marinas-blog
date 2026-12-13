@@ -1,4 +1,11 @@
 {
+    "solid-mina-sidor": {
+        "title": "Mina sidor · Solid Försäkring",
+        "type": "Website",
+        "url": "https://minasidor.solidab.se/",
+        "projects": ["experience:Solid Försäkring:2025-01-20:Software Developer:project:0:My Pages"],
+        "description": "Solid Försäkring’s customer portal. Sign-in is required to view policy details."
+    },
     "service-discovery-en": {
         "language": "English",
         "portfolioTitle": "Service discovery in .NET with Steeltoe",

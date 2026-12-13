@@ -287,16 +287,27 @@ function renderStories(parent, entries, controls, render) {
     draw();
 }
 
+function appendStoryTopics(parent, story) {
+    if (!story.topics?.length) return;
+    const topics = append(parent, "span");
+    topics.className = "story-topics";
+    append(topics, "span", "Story topics: ").className = "visually-hidden";
+    topics.append(story.topics.join(" · "));
+}
+
 function storyIndex(parent, stories, open) {
     if (!stories.length) return;
     const menu = append(parent, "details");
     menu.className = "story-index";
     append(menu, "summary", "Stories from my work");
     renderStories(menu, stories, menu, (list, { story, destination }) => {
-        articleLink(list, destination, story.title, (node, hash) => {
+        const row = append(list, "div");
+        row.className = "story-index-row";
+        articleLink(row, destination, story.title, (node, hash) => {
             menu.open = false;
             open(node, hash);
         }, story.id);
+        appendStoryTopics(row, story);
     });
     return menu;
 }
@@ -396,7 +407,7 @@ function appendStories(header, node, nodes, open) {
 
         const period = story.period?.trim() || project?.period || role?.period;
         const showRole = isSkill && role?.type === "experience";
-        if (showRole || period) {
+        if (showRole || period || story.topics?.length) {
             const meta = append(list, "div");
             meta.className = "story-meta";
             if (showRole) {
@@ -404,6 +415,7 @@ function appendStories(header, node, nodes, open) {
                 articleLink(meta, role, `${label} →`, open, story.experience ? story.id : null);
             }
             if (period) append(meta, "span", period);
+            appendStoryTopics(meta, story);
         }
         for (const paragraph of story.paragraphs) append(list, "p", paragraph);
         if (projects.includes(node)) {

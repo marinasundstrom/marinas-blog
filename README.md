@@ -228,6 +228,11 @@ and `skills` (an array of skill names). Choose skills the story actually
 illustrates and register them on the relevant role or project. The site displays the
 same text on each linked article. It never imports all the skills from a project.
 
+Use optional `"topics": ["Modernization", "Code reuse"]` to give readers a
+hint about the story’s theme. Prefer one or two short phrases. These labels
+appear in the story index and beneath story titles. They are independent of
+blog topics and do not register skills or work contexts for matching.
+
 Experience and project articles show stories oldest first. Skill articles and
 the story index default to newest first and offer a choice of order when there
 are multiple stories. Use `sortDate`

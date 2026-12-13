@@ -3,6 +3,7 @@ namespace PersonalSite.Pages.Resume.Graph;
 public sealed record CvStory(
     string Title,
     string[] Paragraphs,
+    string[]? Topics = null,
     string? Period = null,
     string? SortDate = null,
     string? Experience = null,

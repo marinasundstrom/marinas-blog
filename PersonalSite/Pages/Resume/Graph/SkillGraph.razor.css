@@ -812,6 +812,23 @@
     font-size: .85em;
 }
 
+.skill-graph ::deep .story-index-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1rem;
+    padding-block: .35rem;
+}
+
+.skill-graph ::deep .story-index-row a { padding-block: .25rem; }
+
+.skill-graph ::deep .story-topics {
+    color: var(--bs-secondary-color);
+    font-size: .875rem;
+    font-weight: 500;
+    text-wrap: pretty;
+}
+
 .skill-graph ::deep .story-meta a {
     color: var(--site-accent);
     font-weight: 500;

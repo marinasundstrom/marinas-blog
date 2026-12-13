@@ -130,6 +130,10 @@ for key, story in stories.items():
     assert story["title"].strip(), key
     assert isinstance(story["paragraphs"], list) and story["paragraphs"], key
     assert all(text.strip() for text in story["paragraphs"]), key
+    topics = story.get("topics", [])
+    assert isinstance(topics, list), key
+    assert all(isinstance(t, str) and t.strip() and t == t.strip() for t in topics), key
+    assert len({t.casefold() for t in topics}) == len(topics), key
     if "period" in story:
         assert isinstance(story["period"], str) and story["period"].strip(), key
     if "sortDate" in story:

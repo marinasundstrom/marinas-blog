@@ -1218,6 +1218,17 @@
                 "developer-platforms"
             ]
         },
+        "Service Discovery": {
+            "Level": 2,
+            "Comment": "I explored service discovery in ASP.NET Core using Steeltoe and Consul and recorded walkthroughs in English and Swedish.",
+            "Contexts": ["Independent"],
+            "FirstDocumentedYear": 2024,
+            "LastDocumentedYear": 2024,
+            "RelatedSkills": {
+                "Distributed Systems": { "Type": "UsedFor" }
+            },
+            "stacks": ["cloud-native"]
+        },
         "Distributed Systems": {
             "Level": 4,
             "Comment": "Designed independent distributed applications and worked with service-based professional systems.",

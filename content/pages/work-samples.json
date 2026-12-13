@@ -1,4 +1,18 @@
 {
+    "service-discovery-en": {
+        "title": "Service discovery in .NET with Steeltoe (English)",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=FxrMKdSiIlg",
+        "projects": ["service-discovery-demo"],
+        "skills": ["Service Discovery", "Distributed Systems", "ASP.NET Core"]
+    },
+    "service-discovery-sv": {
+        "title": "Service discovery i .NET-applikationer (på svenska)",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=ZGOn-SDGQ4k",
+        "projects": ["service-discovery-demo"],
+        "skills": ["Service Discovery", "Distributed Systems", "ASP.NET Core"]
+    },
     "maui-blazor-walkthrough": {
         "title": ".NET MAUI Blazor Hybrid walkthrough",
         "type": "TechnicalVideo",

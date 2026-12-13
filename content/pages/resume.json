@@ -2518,9 +2518,38 @@
             ]
         },
         {
+            "id": "service-discovery-demo",
+            "title": "Service discovery in .NET",
+            "type": "Exploration",
+            "subtitle": "Finding ASP.NET Core services by name",
+            "description": "I wanted to understand how one application could call two APIs without knowing their addresses in advance. I built a small example and kept separate branches so I could compare the original setup with service discovery.",
+            "startDate": "2024-02",
+            "endDate": "2024-02",
+            "repository": "https://github.com/marinasundstrom/service-discovery-demo",
+            "skills": {
+                "Service Discovery": {
+                    "keySkill": true,
+                    "description": "I registered two APIs with Consul and used Steeltoe to resolve their names when making HTTP requests."
+                },
+                "Distributed Systems": {
+                    "keySkill": true,
+                    "description": "I explored how a service registry lets a client find other services as their addresses change."
+                },
+                "ASP.NET Core": {
+                    "keySkill": true,
+                    "description": "I configured named HTTP clients for the two APIs and added service discovery to each client."
+                },
+                ".NET": {},
+                "C#": {},
+                "Docker Compose": {
+                    "description": "I ran Consul locally with Docker Compose."
+                }
+            }
+        },
+        {
             "id": "maui-blazor-hybrid",
             "title": ".NET MAUI Blazor Hybrid sample",
-            "type": "Independent",
+            "type": "Exploration",
             "subtitle": "Cross-platform app and Web API",
             "description": "I built a sample app to explore how a Blazor interface could work alongside native mobile features. The app included QR code scanning, image uploads and a paginated list of people.",
             "startDate": "2024-02",

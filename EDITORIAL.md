@@ -38,6 +38,13 @@ feature or investigation, name the task and the system it involved, such as
 “Installer interface for Axis Door Station”. Keep the product name on its own
 when the project covered the product itself.
 
+Choose key skills by reading the entry with Additional skills collapsed.
+Which skills explain the main task and my contribution? Three to five often
+tell the story, and a narrow task may need only one. Choose independently
+for a role and its projects. For example, a role can highlight full-stack
+development while a project highlights the tests behind a sign-in flow.
+Keep supporting skills and their notes available for readers who want detail.
+
 | Layer | What belongs here |
 | --- | --- |
 | Experience | The work, my role and the people I worked with. Keep enough detail to stand alone, especially when there are no project entries. |

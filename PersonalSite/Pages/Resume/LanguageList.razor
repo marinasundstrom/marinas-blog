@@ -34,7 +34,7 @@
                     @foreach (var role in roles)
                     {
                         <li>
-                            <a href="@Article(CompetencyGraphBuilder.ExperienceId(role))">@role.Company</a>
+                            <a href="@InteractiveCvPage.ArticleUrl(CompetencyGraphBuilder.ExperienceId(role))">@role.Company</a>
                             <span class="period">@Period(role.StartDate, role.EndDate)</span>
                             <div>@role.LanguageUse[name]</div>
                         </li>
@@ -48,7 +48,7 @@
                     @foreach (var study in studies)
                     {
                         <li>
-                            <a href="@Article(CompetencyGraphBuilder.EducationId(study.Id))">@study.School</a>
+                            <a href="@InteractiveCvPage.ArticleUrl(CompetencyGraphBuilder.EducationId(study.Id))">@study.School</a>
                             <span class="period">@Period(study.StartDate, study.EndDate)</span>
                             @foreach (var course in study.Courses.Where(c => c.Language == name && c.Title != name))
                             {
@@ -64,8 +64,6 @@
 
 @code {
     [Parameter, EditorRequired] public ResumeDocument Resume { get; set; } = null!;
-
-    private static string Article(string id) => $"{InteractiveCvPage.CanonicalPath}?node={Uri.EscapeDataString(id)}#article";
 
     private static string Period(DateTime start, DateTime? end) =>
         end?.Year == start.Year ? start.Year.ToString() : $"{start.Year} – {end?.Year.ToString() ?? "Present"}";

@@ -31,6 +31,10 @@
 
 @code {
     public const string CanonicalPath = "/cv/interactive";
+
+    internal static string ArticleUrl(string nodeId) =>
+        $"{CanonicalPath}?node={Uri.EscapeDataString(nodeId)}#article";
+
     private const string Description = "Explore Marina Sundström's technical competencies, professional experience and projects through an interactive knowledge graph.";
 
     private InteractiveCvData? data;

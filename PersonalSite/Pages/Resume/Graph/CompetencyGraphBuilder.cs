@@ -40,6 +40,7 @@ public static class CompetencyGraphBuilder
         var edgeKeys = new HashSet<string>(
             StringComparer.OrdinalIgnoreCase);
 
+        var evidence = new SkillEvidenceResolver(skillAreas.Values.SelectMany(area => area));
         var skillIds = new Dictionary<string, string>(
             StringComparer.OrdinalIgnoreCase);
 
@@ -99,7 +100,8 @@ public static class CompetencyGraphBuilder
                     Description: skill.Comment,
                     Level: skill.Level,
                     ProficiencyLabel: skill.ProficiencyLabel(),
-                    Article: new ArticleDetails(ExperienceSummary: skill.ExperienceSummary, Reference: skill.Link)
+                    Article: new ArticleDetails(ExperienceSummary: skill.ExperienceSummary, Reference: skill.Link,
+                        Specializations: evidence.Specializations(name).Select(SkillId).ToArray())
                 ));
             }
         }

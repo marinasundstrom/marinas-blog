@@ -114,7 +114,7 @@
                                 <SkillApplication NodeId="@CompetencyGraphBuilder.ExperienceId(role)" Title="@role.Company" Subtitle="@role.Title"
                                                   Period="@role.StartDate.Year.ToString()" Project="@application.Project?.Title"
                                                   ProjectId="@(application.Project is { } project ? CompetencyGraphBuilder.WorkProjectId(role, project) : null)"
-                                                  Description="@application.Application.Description" />
+                                                  Evidence="@application.Evidence" />
                             }
                         }
                         @if (standaloneProjects.Count > 0)
@@ -126,8 +126,7 @@
                                 <SkillApplication NodeId="@CompetencyGraphBuilder.StandaloneProjectId(entry.Project)"
                                                   Title="@entry.Title" Subtitle="@entry.Project.Subtitle"
                                                   Period="@entry.Period"
-                                                  KeySkill="@application.Application.KeySkill"
-                                                  Description="@application.Application.Description" />
+                                                  Evidence="@application.Evidence" />
                             }
                         }
                     </div>

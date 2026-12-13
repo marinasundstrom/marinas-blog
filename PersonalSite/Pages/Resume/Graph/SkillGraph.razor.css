@@ -758,3 +758,13 @@
 }
 
 .skill-graph ::deep .story-title + p { margin-top: .65rem; }
+
+.skill-graph ::deep .graph-specialty {
+    margin-top: .35rem;
+    font-size: .875rem;
+}
+
+.skill-graph ::deep :is(.graph-specialty, .graph-application-note) a {
+    color: var(--skill-tag-text);
+    font-weight: 600;
+}

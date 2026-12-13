@@ -14,13 +14,26 @@
     {
         <div><a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(ProjectId)">@Project</a></div>
     }
-    @if (KeySkill)
+    @foreach (var source in Evidence)
     {
-        <small class="text-muted">Key skill</small>
-    }
-    @if (!string.IsNullOrWhiteSpace(Description))
-    {
-        <p class="mt-1 mb-0">@Description</p>
+        @if (!source.Direct)
+        {
+            <div class="small mt-1">
+                <a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(CompetencyGraphBuilder.SkillId(source.Name))">@source.Name</a>
+                @if (source.Application.KeySkill)
+                {
+                    <span class="text-muted"> · Key skill</span>
+                }
+            </div>
+        }
+        else if (source.Application.KeySkill)
+        {
+            <small class="text-muted">Key skill</small>
+        }
+        @if (!string.IsNullOrWhiteSpace(source.Application.Description))
+        {
+            <p class="mt-1 mb-0">@source.Application.Description</p>
+        }
     }
 </div>
 
@@ -31,6 +44,5 @@
     [Parameter, EditorRequired] public string? Period { get; set; }
     [Parameter] public string? Subtitle { get; set; }
     [Parameter] public string? Project { get; set; }
-    [Parameter] public bool KeySkill { get; set; }
-    [Parameter] public string? Description { get; set; }
+    [Parameter] public SkillEvidence[] Evidence { get; set; } = [];
 }

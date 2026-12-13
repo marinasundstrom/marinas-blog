@@ -21,13 +21,14 @@ internal sealed class SkillCatalog
         this.data = data;
         BuildSkillRelationshipIndex();
 
-        experiences = GetApplications(data.Resume.Document.Experience)
+        var resolver = new SkillEvidenceResolver(data.Resume.SkillAreas.Values.SelectMany(area => area));
+        experiences = GetApplications(data.Resume.Document.Experience, resolver)
             .ToLookup(x => x.Name, x => x.Application, StringComparer.OrdinalIgnoreCase);
 
         projects = data.Resume.Document.StandaloneEntries()
-            .SelectMany(entry => entry.Project.Skills.Select(pair =>
-                (pair.Key, Application: new SkillProject(entry, pair.Value))))
-            .ToLookup(x => x.Key, x => x.Application, StringComparer.OrdinalIgnoreCase);
+            .SelectMany(entry => resolver.Resolve(entry.Project.Skills).Select(pair =>
+                (pair.Name, Application: new SkillProject(entry, pair.Evidence))))
+            .ToLookup(x => x.Name, x => x.Application, StringComparer.OrdinalIgnoreCase);
 
         foreach (var (area, skills) in data.Resume.SkillAreas)
         foreach (var (name, info) in skills)
@@ -61,18 +62,19 @@ internal sealed class SkillCatalog
         return counts.Count == 0 ? null : $"Applied in {string.Join(" and ", counts)}";
     }
 
-    public record SkillExperience(Experience Experience, ExperienceSkill Application, ExperienceProject? Project = null);
-    public record SkillProject(StandaloneEntry Entry, ExperienceSkill Application);
+    public record SkillExperience(Experience Experience, SkillEvidence[] Evidence, ExperienceProject? Project = null);
+    public record SkillProject(StandaloneEntry Entry, SkillEvidence[] Evidence);
 
-    private static IEnumerable<(string Name, SkillExperience Application)> GetApplications(IEnumerable<Experience> roles)
+    private static IEnumerable<(string Name, SkillExperience Application)> GetApplications(
+        IEnumerable<Experience> roles, SkillEvidenceResolver resolver)
     {
         foreach (var role in roles.OrderByDescending(x => x.EndDate ?? DateTime.MaxValue))
         {
-            foreach (var (name, skill) in role.Skills ?? [])
+            foreach (var (name, skill) in resolver.Resolve(role.Skills))
                 yield return (name, new(role, skill));
 
             foreach (var project in role.Projects ?? [])
-            foreach (var (name, skill) in project.Skills ?? [])
+            foreach (var (name, skill) in resolver.Resolve(project.Skills))
                 yield return (name, new(role, skill, project));
         }
     }

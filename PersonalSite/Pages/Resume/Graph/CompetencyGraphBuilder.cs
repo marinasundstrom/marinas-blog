@@ -164,6 +164,9 @@ public static class CompetencyGraphBuilder
             }
         }
 
+        var awards = resume.Awards.SelectMany(award => award.Nodes.Select(node => (node, award)))
+            .ToLookup(pair => pair.node, pair => pair.award);
+
         var projects = new List<(string Id, ExperienceProject Project, string? Start)>();
 
         void AddProject(
@@ -191,7 +194,8 @@ public static class CompetencyGraphBuilder
                 OpenSource: project.OpenSource,
                 Link: project.Link,
                 Repository: project.Repository,
-                Article: new ArticleDetails(Achievements: project.Achievements, Activities: project.Activities)
+                Article: new ArticleDetails(Achievements: project.Achievements, Activities: project.Activities,
+                    Awards: awards[id].ToArray())
             ));
 
             projects.Add((id, project, project.StartDate ?? roleStart?.ToString("yyyy-MM-dd")));
@@ -247,6 +251,7 @@ public static class CompetencyGraphBuilder
                 EmployerOnly: experience.EmployerOnly,
                 Article: new ArticleDetails(
                     Achievements: experience.Achievements,
+                    Awards: awards[id].ToArray(),
                     Activities: experience.Activities,
                     Location: experience.Location,
                     LanguageSummary: experience.LanguageSummary,
@@ -293,6 +298,7 @@ public static class CompetencyGraphBuilder
                 Article: new ArticleDetails(
                     Location: study.Location,
                     Courses: study.Courses,
+                    Awards: awards[EducationId(study.Id)].ToArray(),
                     Activities: study.Activities,
                     RelatedActivities: resume.RelatedActivities(study.Id).ToArray(),
                     Reference: string.IsNullOrWhiteSpace(study.Link) ? null

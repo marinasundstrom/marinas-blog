@@ -5,7 +5,7 @@ using PersonalSite.Pages.Resume.Projects;
 
 namespace PersonalSite.Pages.Resume.Timeline;
 
-internal enum Track { Employment, Assignments, Projects, OpenSource, Articles, Education, Activities }
+internal enum Track { Employment, Assignments, Projects, OpenSource, Articles, Education, Activities, Awards }
 
 internal record TimelineEntry(Track Track, DateTime? Start, int? LastYear, string Period,
     string Title, string? Detail, string Url, bool ShowByDefault = true)
@@ -74,6 +74,11 @@ internal record TimelineEntry(Track Track, DateTime? Start, int? LastYear, strin
         foreach (var entry in Activities(standalone.Project.Activities, standalone.Project.Title,
             Article(CompetencyGraphBuilder.StandaloneProjectId(standalone.Project)), standalone.Period))
             yield return entry;
+
+        foreach (var award in resume.Awards)
+            if (TryTimelineDate(award.Period, out var date))
+                yield return new(Track.Awards, date, date.Year, award.Period, award.Title, award.Note,
+                    Article(award.Nodes[0]));
 
         foreach (var post in posts)
             if (post.Published is DateTime published && published.Date <= today.Date)

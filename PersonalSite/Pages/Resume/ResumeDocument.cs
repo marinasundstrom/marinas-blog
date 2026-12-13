@@ -14,6 +14,8 @@ internal record ActivityReference(string NodeId, string Parent, CvActivity Activ
 
 public record IndependentActivityGroup(string Title, string EducationId, CvActivity[] Activities);
 
+public record CvAward(string Title, string Period, string Note, string[] Nodes);
+
 public record CompanyProfile(string Description, string? WebsiteTitle = null);
 
 public record CompanyAlias(string Name, string? Relationship = null);
@@ -58,6 +60,9 @@ public class ResumeDocument
 
     public IEnumerable<IndependentActivityGroup> RelatedActivities(string educationId) =>
         IndependentActivityGroups.Where(group => group.EducationId == educationId);
+
+    [JsonPropertyName("awards")]
+    public CvAward[] Awards { get; set; } = [];
 
     [JsonPropertyName("education")]
     public EducationEntry[] Education { get; set; } = null!;

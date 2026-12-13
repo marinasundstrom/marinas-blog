@@ -22,6 +22,7 @@
     </summary>
     <div class="resume-detail">
         <MarkdownView Content="@education.Description" />
+        <AwardList NodeId="@CompetencyGraphBuilder.EducationId(education.Id)" />
         <ActivityList Items="@education.Activities" />
         @foreach (var group in RelatedActivities)
         {

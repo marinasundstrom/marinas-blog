@@ -52,6 +52,7 @@ public record ArticleDetails(
     string? SpecializationHint = null,
     string[]? Specializations = null,
     IndependentActivityGroup[]? RelatedActivities = null,
+    CvAward[]? Awards = null,
     CvActivity[]? Activities = null
 );
 

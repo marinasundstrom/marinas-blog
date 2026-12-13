@@ -113,6 +113,14 @@ for key, project in projects.items():
     for target in references:
         assert target in projects and target != key, (key, target)
 
+award_targets = set(experiences) | set(projects) | {f"education:{key}" for key in education_ids}
+for award in resume.get("awards", []):
+    assert award["title"].strip() and award["note"].strip(), award
+    assert re.fullmatch(r"[0-9]{4}(?:-(?:0[1-9]|1[0-2]))?", award["period"]), award
+    targets = award["nodes"]
+    assert isinstance(targets, list) and targets and len(set(targets)) == len(targets), award
+    assert set(targets) <= award_targets, award
+
 groups = resume.get("independentActivityGroups", [])
 for group in groups:
     assert group["title"].strip() and group["educationId"] in education_ids, group

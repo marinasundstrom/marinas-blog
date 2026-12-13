@@ -226,6 +226,13 @@ examples where a specific implementation matters and pin those to a commit SHA.
 Keep `link` for project websites. Run `python3 Processor/tests/cv_stories.py`
 to check references and sync the content using the Processor.
 
+## Honors & awards
+
+Store each recognition once in `resume.json` under `awards`. Include a `title`,
+a `period` (`YYYY` or `YYYY-MM`), a short `note` and a list of `nodes` for the
+related education, experience or project articles. The first node is the
+timeline destination. Each linked entry shows the award in both CV views.
+
 ## Interactive CV stories
 
 [cv-stories.json](content/pages/cv-stories.json) adds first-person narratives to

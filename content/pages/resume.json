@@ -1841,6 +1841,20 @@
         },
         "German": { "includeInCv": false }
     },
+    "awards": [
+        {
+            "title": "IT Student of the Year",
+            "period": "2009-06",
+            "note": "For my interest in computer science and programming.",
+            "nodes": ["education:john-bauergymnasiet-it"]
+        },
+        {
+            "title": "Project of the Year",
+            "period": "2009-06",
+            "note": "For C Micro, my first compiler, which I built from scratch in .NET for a C-like language.",
+            "nodes": ["independent:c-micro", "education:john-bauergymnasiet-it"]
+        }
+    ],
     "independentActivityGroups": [
         {
             "title": "European Rural Youth Forum",

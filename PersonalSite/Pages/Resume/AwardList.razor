@@ -1,0 +1,21 @@
+@if (Awards.Any(award => award.Nodes.Contains(NodeId)))
+{
+    <section class="experience-detail-section">
+        <h6 class="detail-heading">Honors &amp; awards</h6>
+        <ul class="list-unstyled mb-0 d-grid gap-2">
+            @foreach (var award in Awards.Where(item => item.Nodes.Contains(NodeId)))
+            {
+                <li>
+                    <strong>@award.Title</strong>
+                    <span class="text-body-secondary"> · @award.Period</span>
+                    <p class="my-1">@award.Note</p>
+                </li>
+            }
+        </ul>
+    </section>
+}
+
+@code {
+    [CascadingParameter] public CvAward[] Awards { get; set; } = [];
+    [Parameter, EditorRequired] public string NodeId { get; set; } = null!;
+}

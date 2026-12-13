@@ -5,6 +5,7 @@
 .Articles { --accent: #bc567d; }
 .Education { --accent: #72849e; }
 .Activities { --accent: #b08a24; }
+.Awards { --accent: #ad632b; }
 
 .filters {
     display: flex;

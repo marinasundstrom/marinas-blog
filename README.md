@@ -247,6 +247,14 @@ reflection. An unpublished app can still be an independent project if its main
 purpose was to solve a practical problem. Keep coursework and hiring assessments
 in their own categories. Choose Full CV and timeline highlights separately.
 
+Give each exploration a short title that tells readers what you built or
+investigated. Include a technology when it helps explain the experiment, as in
+“Service discovery in .NET with Steeltoe”. Use the shared `title` in
+`content/pages/resume.json` across the CV, tailored résumé, timeline and
+Portfolio. Keep the project ID stable when editing the title. Use different
+wording only when it serves a specific purpose, such as a video title that
+describes one part of the project.
+
 For a standalone `HiringAssessment`, use `assessmentFor` with a `company` and
 optional `comment`. The Interactive CV shows the note on both the project and
 company articles. The assessment stays separate from employment.

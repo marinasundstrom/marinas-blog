@@ -2545,7 +2545,7 @@
         },
         {
             "id": "service-discovery-demo",
-            "title": "Service discovery in .NET",
+            "title": "Service discovery in .NET with Steeltoe",
             "type": "Exploration",
             "subtitle": "Finding ASP.NET Core services by name",
             "description": "I wanted to understand how one application could call two APIs without knowing their addresses in advance. I built a small example and kept separate branches so I could compare the original setup with service discovery.",
@@ -2574,7 +2574,7 @@
         },
         {
             "id": "maui-blazor-hybrid",
-            "title": ".NET MAUI Blazor Hybrid sample",
+            "title": "Building a mobile app with .NET MAUI and Blazor",
             "type": "Exploration",
             "subtitle": "Cross-platform app and Web API",
             "description": "I built a sample app to explore how a Blazor interface could work alongside native mobile features. The app included QR code scanning, image uploads and a paginated list of people.",
@@ -2797,7 +2797,7 @@
         },
         {
             "id": "virtual-computer",
-            "title": "Virtual Computer",
+            "title": "Simulating CPU instructions and register changes",
             "subtitle": "An instruction set simulator",
             "type": "Exploration",
             "startDate": "2008",
@@ -3035,7 +3035,7 @@
         },
         {
             "id": "json-parser",
-            "title": "JSON parser",
+            "title": "Writing a JSON parser in C#",
             "subtitle": "Learning how to parse structured text",
             "type": "Exploration",
             "startDate": "2008",
@@ -3051,7 +3051,7 @@
         },
         {
             "id": "mvc-framework",
-            "title": "MVC framework",
+            "title": "Routing HTTP requests to MVC actions with reflection",
             "subtitle": "Mapping web requests to controller actions",
             "type": "Exploration",
             "startDate": "2008",
@@ -3125,7 +3125,7 @@
         },
         {
             "id": "tour-guide",
-            "title": "Location-based tour guide",
+            "title": "A location-based tour guide for Windows Phone",
             "subtitle": "An unpublished Windows Phone app",
             "type": "Exploration",
             "startDate": "2013",

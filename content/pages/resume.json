@@ -763,6 +763,9 @@
                             "description": "I designed the customer-facing applications, APIs and data model for the commerce platform.",
                             "keySkill": true
                         },
+                        "Clean Architecture": {
+                            "description": "The commerce and business platform for Nordengren AI was my first attempt at applying Clean Architecture."
+                        },
                         "Distributed Monolith": {},
                         "Domain Modelling": {
                             "description": "Designed customer, order and subscription models, including recurrence and delivery generation.",
@@ -2185,7 +2188,16 @@
                 },
                 "Software Architecture": {
                     "keySkill": true,
-                    "description": "Evolved service organization from Clean Architecture towards vertical slices and composed domain-specific UI modules in a shared portal."
+                    "description": "I brought the user interfaces for different business modules together in a shared portal."
+                },
+                "Clean Architecture": {
+                    "description": "I used Clean Architecture to structure the services in YourBrand."
+                },
+                "Vertical Slice Architecture": {
+                    "description": "I’m gradually moving towards vertical slices, grouping code by the feature it supports."
+                },
+                "Refactoring": {
+                    "description": "I refactor YourBrand continuously as the modules evolve. One example is the ongoing shift towards vertical slices."
                 },
                 "Distributed Systems": {
                     "keySkill": true,
@@ -2498,8 +2510,8 @@
                     "description": "Developed a mobile application for monitoring and remotely controlling the access system."
                 },
                 "Mobile development": {},
-                "Software Architecture": {
-                    "description": "Later restructured the application using Clean Architecture and a distributed service architecture."
+                "Clean Architecture": {
+                    "description": "I applied Clean Architecture in a later refactor of Access Control, when I reorganized the application into distributed services."
                 },
                 "Docker": {},
                 "MassTransit": {}

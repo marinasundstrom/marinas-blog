@@ -1345,6 +1345,34 @@
                 }
             }
         },
+        "Clean Architecture": {
+            "Comment": "I first tried Clean Architecture on a commerce platform and later applied it in my own projects.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2020,
+            "RelatedSkills": {
+                "Software Architecture": {
+                    "Type": "SpecializationOf"
+                },
+                "Vertical Slice Architecture": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Vertical Slice Architecture": {
+            "Comment": "I’m exploring how to keep the code for each feature together as I refactor YourBrand.",
+            "Contexts": [
+                "Independent"
+            ],
+            "LastDocumentedYear": 2026,
+            "RelatedSkills": {
+                "Software Architecture": {
+                    "Type": "SpecializationOf"
+                }
+            }
+        },
         "Domain Modelling": {
             "Level": 4,
             "Comment": "Modelled business concepts and workflows in commerce, insurance and independent enterprise software.",
@@ -2048,7 +2076,7 @@
                 "Professional",
                 "Independent"
             ],
-            "LastDocumentedYear": 2019,
+            "LastDocumentedYear": 2026,
             "FirstDocumentedYear": 2016,
             "RelatedSkills": {
                 "Legacy Modernization": {

@@ -807,3 +807,29 @@
 .skill-graph ::deep .graph-skill-paths a:is(:hover, :focus-visible) {
     text-decoration: underline;
 }
+
+.skill-graph-container {
+    min-width: 0;
+}
+
+@media screen and (min-width: 992px) {
+    .skill-graph:has(.toc nav li) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--cv-reading-width)) clamp(14rem, 20vw, 17rem);
+        gap: clamp(2rem, 4vw, 4rem);
+        align-items: start;
+        justify-content: center;
+    }
+
+    .skill-graph ::deep .toc {
+        grid-column: 2;
+        grid-row: 1;
+        margin-top: 2rem;
+    }
+}
+
+@media screen and (max-width: 991.98px) {
+    .skill-graph:has(.toc nav li) ::deep :is(.graph-info, .graph-info h3) {
+        scroll-margin-top: 2.9rem;
+    }
+}

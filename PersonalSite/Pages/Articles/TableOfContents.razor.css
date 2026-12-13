@@ -1,3 +1,27 @@
+.toc {
+    position: sticky;
+    top: var(--header-offset);
+    max-height: calc(100dvh - var(--header-offset) - 1.5rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.toc:not(:has(nav li)) {
+    display: none;
+}
+
+@media print {
+    .toc { display: none; }
+}
+
+nav ::deep button {
+    background: transparent;
+    border: 0;
+    width: 100%;
+    text-align: start;
+    font: inherit;
+}
+
 strong {
     display: block;
     margin-bottom: .85rem;
@@ -22,7 +46,7 @@ nav ::deep ul {
     list-style: none;
 }
 
-nav ::deep a {
+nav ::deep :is(a, button) {
     display: block;
     padding: .3rem .5rem .3rem 1rem;
     color: inherit;
@@ -30,29 +54,38 @@ nav ::deep a {
     overflow-wrap: anywhere;
 }
 
-nav ::deep ul ul a {
+nav ::deep ul ul :is(a, button) {
     padding-left: 2rem;
     font-size: .825rem;
 }
 
-nav ::deep a:hover {
+nav ::deep :is(a, button):hover {
     color: var(--site-accent);
     background-color: var(--site-tint);
     text-decoration: none;
 }
 
-nav ::deep a.active {
+nav ::deep :is(a, button).active {
     color: var(--site-accent);
     border-color: currentColor;
     font-weight: 600;
 }
 
-nav ::deep a:focus-visible {
+nav ::deep :is(a, button):focus-visible {
     outline: 2px solid var(--site-accent);
     outline-offset: -2px;
 }
 
 @media (max-width: 991.98px) {
+    .toc {
+        --toc-height: 2.9rem;
+        top: var(--header-height);
+        z-index: 20;
+        background: var(--bs-body-bg);
+        max-height: none;
+        overflow: visible;
+    }
+
     strong, button[aria-expanded="false"] + nav {
         display: none;
     }
@@ -88,7 +121,7 @@ nav ::deep a:focus-visible {
         box-shadow: 0 .5rem 1rem rgb(0 0 0 / 8%);
     }
 
-    nav ::deep a {
+    nav ::deep :is(a, button) {
         padding-block: .7rem;
     }
 }

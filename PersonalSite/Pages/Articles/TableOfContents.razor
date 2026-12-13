@@ -1,7 +1,9 @@
-<strong id="TableOfContentsTitle">On this page</strong>
-<button type="button" aria-expanded="false" aria-controls="TableOfContents">
-    On this page
-    <i class="fas fa-chevron-down" aria-hidden="true"></i>
-</button>
-<nav id="TableOfContents" aria-label="On this page" itemscope
-     itemtype="https://schema.org/SiteNavigationElement"></nav>
+<div class="toc" @ref="panel">
+    <strong>@Title</strong>
+    <button type="button" aria-expanded="false" aria-controls="TableOfContents">
+        @Title
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+    <nav id="TableOfContents" aria-label="@Title" itemscope
+         itemtype="https://schema.org/SiteNavigationElement"></nav>
+</div>

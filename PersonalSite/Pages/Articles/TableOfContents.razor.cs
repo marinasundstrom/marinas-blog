@@ -5,6 +5,11 @@ namespace PersonalSite.Pages.Articles;
 
 public partial class TableOfContents : IAsyncDisposable
 {
+    [Parameter] public string Title { get; set; } = "On this page";
+    [Parameter] public string? DynamicContentSelector { get; set; }
+    [Parameter] public int MinimumSections { get; set; } = 1;
+
+    private ElementReference panel;
     [Inject] private IJSRuntime JS { get; set; } = null!;
 
     private IJSObjectReference? module;
@@ -27,7 +32,7 @@ public partial class TableOfContents : IAsyncDisposable
         }
 
         module = imported;
-        navigation = await module.InvokeAsync<IJSObjectReference?>("init");
+        navigation = await module.InvokeAsync<IJSObjectReference?>("init", panel, DynamicContentSelector, MinimumSections);
         if (disposed)
             await ReleaseNavigationAsync();
     }

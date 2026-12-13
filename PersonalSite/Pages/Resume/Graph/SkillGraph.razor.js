@@ -574,6 +574,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     function renderSelection(selected, connectionCount) {
         frame.property("hidden", readingArticle);
         renderDetails(readingArticle ? selected : null);
+        container.dispatchEvent(new Event("toc-refresh", { bubbles: true }));
         if (readingArticle) return;
 
         selectionTitle.text(selected ? experienceLabel(selected) : "Select a node");

@@ -76,9 +76,7 @@ else if (post is not null)
             }
         </div>
 
-        <div class="toc">
-            <TableOfContents @key="CanonicalUrl" />
-        </div>
+        <TableOfContents @key="CanonicalUrl" />
 
         <div class="page-content">
             <div class="prose" lang="@post.Language" itemprop="@(isArticle ? "articleBody" : "text")">

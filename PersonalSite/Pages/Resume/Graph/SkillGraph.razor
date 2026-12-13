@@ -3,6 +3,8 @@
 @inject IJSRuntime JSRuntime
 
 <div class="skill-graph">
+    <PersonalSite.Pages.Articles.TableOfContents Title="In this article"
+        DynamicContentSelector=".graph-info:not([hidden])" MinimumSections="3" />
     <div @ref="container" class="skill-graph-container"></div>
 </div>
 

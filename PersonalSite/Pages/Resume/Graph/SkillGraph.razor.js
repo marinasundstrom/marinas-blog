@@ -117,7 +117,7 @@ function appendArticleTitle(header, node) {
 
 const sectionIcons = {
     "Skills used": "layers", "Skills used in this context": "layers",
-    "Where I used this skill": "briefcase", "Roles": "briefcase",
+    "Specializations": "layers", "Where I used this skill": "briefcase", "Roles": "briefcase",
     "Client assignments": "briefcase", "Consulting assignments": "briefcase",
     "Roles in this industry": "briefcase", "Work in this context": "briefcase",
     "Work in this domain": "briefcase", "Projects": "code", "Sub-projects": "code",
@@ -126,6 +126,16 @@ const sectionIcons = {
     "Courses": "book", "Studied in": "book", "Education": "book",
     "Activities": "list", "Parent project": "code", "Role": "briefcase"
 };
+
+function workBreakdown(examples) {
+    const types = d3.rollup(examples, items => items.length, edge => edge.source.type);
+    return [["experience", "role"], ["project", "work project"], ["independent-project", "standalone project"]]
+        .filter(([type]) => types.has(type))
+        .map(([type, label]) => {
+            const count = types.get(type);
+            return `${count} ${label}${count === 1 ? "" : "s"}`;
+        }).join(" · ");
+}
 
 function sectionHeading(parent, title) {
     const heading = parent.append("h3");
@@ -1206,6 +1216,39 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             badge.append("button").attr("type", "button").attr("aria-expanded", "false")
                 .attr("aria-label", `Show details for ${other.label}`).text("ⓘ");
         }
+        // A project may demonstrate several specializations. Count it once in the
+        // overview and once per applicable branch, including deeper descendants.
+        const branchesById = new Map();
+        if (selected.type === "skill" && articleData?.specializations?.length && examples.length) {
+            const branches = articleData.specializations.map(id => {
+                const node = nodesById.get(id);
+                const ids = new Set([id, ...node.article.specializations]);
+                const matches = examples.filter(edge => edge.sources.some(e => ids.has(e.target.id)));
+                return { node, matches, ids };
+            }).filter(branch => branch.matches.length)
+                .sort((a, b) => b.matches.length - a.matches.length || a.node.label.localeCompare(b.node.label));
+
+            if (branches.length) {
+                const overview = body.append("section").attr("class", "graph-wide");
+                sectionHeading(overview.append("div").attr("class", "graph-group-heading"), "Specializations");
+                overview.append("p").attr("class", "graph-work-summary").text(workBreakdown(examples));
+                const list = overview.append("ul").attr("class", "graph-specializations");
+                for (const { node, matches, ids } of branches) {
+                    branchesById.set(node.id, { matches, ids });
+                    const item = list.append("li");
+                    nodeLink(item, node).attr("class", "graph-reference").append("span").text(node.label);
+                    item.append("div").attr("class", "graph-meta").text(workBreakdown(matches));
+                }
+                overview.append("small").attr("class", "text-body-secondary")
+                    .text("Each role or project counts once in the overview and can appear under several specializations.");
+
+                // Keep links to related skills without examples available below.
+                const heading = relationLabels.SpecializationOf[1];
+                const remaining = (groups.get(heading) ?? []).filter(edge => !branchesById.has(otherNode(edge).id));
+                if (remaining.length) groups.set(heading, remaining);
+                else groups.delete(heading);
+            }
+        }
         // Course skills are shown alongside each course, separate from applied work.
         const courseSkills = new Map((groups.get("Course skills") ?? []).map(edge => [edge.target.label, edge]));
         groups.delete("Course skills");
@@ -1330,26 +1373,28 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                 const sourceFilters = [];
                 if (applications) {
                     const sources = group.flatMap(edge => edge.sources);
-                    const counts = d3.rollup(sources, values => values.length, e => e.target.id);
-                    if ([...counts.keys()].some(id => id !== selectedId)) {
+                    if (branchesById.size) {
                         const field = filterBar.append("label").attr("class", "graph-facet-label");
                         field.append("span").text("Filter by specialization");
                         specialization = field.append("select").attr("class", "graph-example-facet graph-specialization form-select");
                         specialization.append("option").attr("value", "").text("All examples");
-                        const options = [...counts].sort(([a], [b]) =>
-                            Number(b === selectedId) - Number(a === selectedId) ||
-                            nodesById.get(a).label.localeCompare(nodesById.get(b).label));
-                        for (const [id, count] of options) {
-                            const name = id === selectedId ? "Direct examples" : nodesById.get(id).label;
-                            specialization.append("option").attr("value", id).text(`${name} (${count})`);
+                        const direct = sources.filter(e => e.target.id === selectedId).length;
+                        if (direct) specialization.append("option").attr("value", selectedId).text(`Direct examples (${direct})`);
+                        for (const [id, branch] of branchesById) {
+                            specialization.append("option").attr("value", id)
+                                .text(`${nodesById.get(id).label} (${branch.matches.length})`);
                         }
                         const previous = history.state?.graphView?.specialization;
-                        if (counts.has(previous)) specialization.property("value", previous);
+                        if (branchesById.has(previous) || (direct && previous === selectedId))
+                            specialization.property("value", previous);
                         specialization.on("change", () => {
                             renderExamples();
                             saveView();
                         });
-                        sourceFilters.push(e => !specialization.property("value") || e.target.id === specialization.property("value"));
+                        sourceFilters.push(e => {
+                            const id = specialization.property("value");
+                            return !id || e.target.id === id || branchesById.get(id)?.ids.has(e.target.id);
+                        });
                     }
                     const choices = [
                         ["notes", "With notes only", e => e.description?.trim()],

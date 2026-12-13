@@ -768,3 +768,29 @@
     color: var(--skill-tag-text);
     font-weight: 600;
 }
+
+.skill-graph ::deep .graph-work-summary {
+    margin-bottom: .75rem;
+    font-weight: 500;
+}
+
+.skill-graph ::deep .graph-specializations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    column-gap: 2rem;
+    padding: 0;
+    margin: 0 0 .5rem;
+    list-style: none;
+}
+
+.skill-graph ::deep .graph-specializations li {
+    padding-block: .7rem;
+    border-top: 1px solid var(--site-rule);
+    font-size: .9375rem;
+    font-weight: 600;
+}
+
+.skill-graph ::deep .graph-specializations .graph-meta {
+    margin-top: .15rem;
+    font-weight: 400;
+}

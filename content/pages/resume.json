@@ -2186,6 +2186,10 @@
                     "keySkill": true,
                     "description": "Modelled business functionality across commerce, orders, finance and inventory."
                 },
+                "System Design": {
+                    "keySkill": true,
+                    "description": "I designed how the storefront and shared portal connect to the services that handle orders, inventory and finance, and how those services communicate through APIs and messages."
+                },
                 "Software Architecture": {
                     "keySkill": true,
                     "description": "I brought the user interfaces for different business modules together in a shared portal."

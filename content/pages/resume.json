@@ -2761,12 +2761,31 @@
             "contexts": {
                 "Communication systems": {}
             },
-            "description": "I worked with friends and colleagues on a website where people could follow local lightning activity on a map and receive SMS alerts. I built and ran the notification service on a Raspberry Pi with a GSM modem.",
+            "description": "I worked with friends and colleagues on a website where people could follow local lightning activity on a live map and sign up for SMS alerts.",
             "skills": {
                 "System Integration": {
                     "keySkill": true,
-                    "description": "We used lightning data from Blitzortung to update the live map."
+                    "description": "We initially extracted lightning activity from the Blitzortung website and later started working with the underlying data directly."
                 },
+                "Node.js": {
+                    "keySkill": true,
+                    "description": "We used Node.js for the backend that supplied the live map."
+                }
+            }
+        },
+        {
+            "id": "osterlentracker-sms",
+            "title": "Österlentracker SMS service",
+            "subtitle": "Lightning alerts from a Raspberry Pi",
+            "type": "Independent",
+            "startDate": "2015",
+            "endDate": "2016",
+            "integratedInto": "independent:osterlentracker",
+            "contexts": {
+                "Communication systems": {}
+            },
+            "description": "I rewrote the SMS alert service in C# and ran it on a Raspberry Pi at home. The service queued outgoing alerts and sent them through a GSM modem.",
+            "skills": {
                 "C#": {
                     "keySkill": true,
                     "description": "I ported a task queue from JavaScript to C# to queue outgoing alerts."
@@ -2779,10 +2798,8 @@
                     "description": "I used AT commands to communicate with the modem."
                 },
                 "Linux": {
-                    "description": "I ran the C# service on Linux using Mono."
-                },
-                "Node.js": {
-                    "description": "We used Node.js for the website backend."
+                    "keySkill": true,
+                    "description": "I used Mono to run the .NET service on Linux on the Raspberry Pi."
                 },
                 ".NET": {}
             }

@@ -2071,6 +2071,63 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
 }
 
 .skill-graph[b-jidc5tlazw]  .story-title + p { margin-top: .65rem; }
+
+.skill-graph[b-jidc5tlazw]  .graph-specialty {
+    margin-top: .35rem;
+    font-size: .875rem;
+}
+
+.skill-graph[b-jidc5tlazw]  :is(.graph-specialty, .graph-application-note) a {
+    color: var(--skill-tag-text);
+    font-weight: 600;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-work-summary {
+    margin-bottom: .75rem;
+    font-weight: 500;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-specializations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    column-gap: 2rem;
+    padding: 0;
+    margin: 0 0 .5rem;
+    list-style: none;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-specializations li {
+    padding-block: .7rem;
+    border-top: 1px solid var(--site-rule);
+    font-size: .9375rem;
+    font-weight: 600;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-specializations .graph-meta {
+    margin-top: .15rem;
+    font-weight: 400;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-skill-paths {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .1rem .5rem;
+    margin-top: .5rem;
+    font-size: .9rem;
+    line-height: 1.9;
+    color: var(--bs-secondary-color);
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-skill-paths a {
+    display: inline-block;
+    color: var(--site-accent);
+    font-weight: 600;
+    text-underline-offset: .2em;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-skill-paths a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+}
 /* /Pages/Resume/LanguageList.razor.rz.scp.css */
 .level[b-si16pkfqm4], .period[b-si16pkfqm4] {
     color: var(--bs-secondary-color);

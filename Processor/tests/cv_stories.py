@@ -113,6 +113,18 @@ for key, project in projects.items():
     for target in references:
         assert target in projects and target != key, (key, target)
 
+for owner in [*experiences.values(), *projects.values(), *resume["education"]]:
+    activities = owner.get("activities", [])
+    assert isinstance(activities, list)
+    for activity in activities:
+        assert isinstance(activity, dict) and activity["title"].strip(), activity
+        for field in ("period", "note"):
+            if field in activity:
+                assert isinstance(activity[field], str) and activity[field].strip(), activity
+        names = activity.get("skills", [])
+        assert isinstance(names, list) and len(names) == len(set(names)), activity
+        assert set(names) <= skills.keys(), activity
+
 for key, story in stories.items():
     assert re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key), key
     assert story["title"].strip(), key

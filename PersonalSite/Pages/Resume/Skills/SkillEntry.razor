@@ -1,6 +1,7 @@
 @{
     var relatedExperiences = Catalog.GetSkillExperiences(Name).ToList();
     var standaloneProjects = Catalog.GetSkillProjects(Name).ToList();
+    var activities = Catalog.GetActivities(Name).ToList();
     var courses = Catalog.GetCourses(Name).ToList();
     var relatedSkills = Catalog.GetRelatedSkills(Name);
     var paths = Catalog.SpecializationPaths(Name);
@@ -8,6 +9,7 @@
         paths is { Length: > 0 } ||
         !string.IsNullOrWhiteSpace(Info.Comment)
         || Info.Link is not null
+        || activities.Count > 0
         || courses.Count > 0
         || relatedSkills.Count > 0
         || relatedExperiences.Count > 0
@@ -103,6 +105,17 @@
                                             Description="@relatedSkill.Description" />
                         }
                     </div>
+                </details>
+            }
+
+            @if (activities.Count > 0)
+            {
+                <details class="skill-section">
+                    @SectionToggle("Activities", activities.Count)
+                    @foreach (var (nodeId, parent, activity) in activities)
+                    {
+                        <SkillApplication NodeId="@nodeId" Title="@activity.Title" Period="@activity.Period" Subtitle="@parent" />
+                    }
                 </details>
             }
 

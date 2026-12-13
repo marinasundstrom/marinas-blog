@@ -22,13 +22,7 @@
     </summary>
     <div class="resume-detail">
         <MarkdownView Content="@education.Description" />
-        @if (education.Activities?.Any() ?? false)
-        {
-            <h6 class="detail-heading">Activities</h6>
-            <div class="resume-tags">
-                @foreach (var activity in education.Activities) { <span class="resume-tag">@activity</span> }
-            </div>
-        }
+        <ActivityList Items="@education.Activities" />
         @if (education.Courses is { Length: > 0 })
         {
             <details class="education-courses">

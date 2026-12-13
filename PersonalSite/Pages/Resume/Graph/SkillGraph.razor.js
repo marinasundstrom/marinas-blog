@@ -14,6 +14,7 @@ const structural = {
     influenced: ["Influenced", "Influenced by"],
     integratedInto: ["Integrated into", "Incorporates"],
     continued: ["Continued in", "Continued from"],
+    activity: ["Activity skills", "Activities"],
     studied: ["Course skills", "Studied in"],
     coursework: ["School projects", "Education"],
     assessment: ["Hiring assessment for", "Hiring assessments"],
@@ -1588,6 +1589,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         // Course skills are shown alongside each course, separate from applied work.
         const courseSkills = new Map((groups.get("Course skills") ?? []).map(edge => [edge.target.label, edge]));
         groups.delete("Course skills");
+        const activitySkills = new Map((groups.get("Activity skills") ?? []).map(edge => [edge.target.label, edge]));
+        groups.delete("Activity skills");
         for (const [heading, group] of [...groups].sort((a, b) => priority(a) - priority(b))) {
             const section = body.append("section").attr("class", "graph-connection-group");
             const title = titles[heading] ?? heading;
@@ -1655,6 +1658,18 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                     const hasRepository = samples.some(sample => sample.url === other.repository);
                     appendLinks(item.node(), hasRepository ? { ...other, repository: null } : other);
                 }
+            }
+            if (group[0].type === "activity") {
+                for (const edge of group) {
+                    const item = section.append("div").attr("class", "graph-connection");
+                    entryHeading(item, edge);
+                    for (const activity of edge.source.article.activities) {
+                        if (activity.skills?.includes(selected.label))
+                            item.append("div").attr("class", "graph-meta")
+                                .text([activity.title, activity.period].filter(Boolean).join(" · "));
+                    }
+                }
+                continue;
             }
             if (group[0].type === "studied") {
                 for (const edge of group) {
@@ -1874,27 +1889,27 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 renderSkills(false);
             }
         }
-        if (articleData?.courses?.length) {
+        for (const [title, entries, skillsByName] of [
+            ["Courses", articleData?.courses, courseSkills],
+            ["Activities", articleData?.activities, activitySkills]
+        ]) {
+            if (!entries?.length) continue;
             const section = body.append("section").attr("class", "graph-wide");
-            sectionHeading(section.append("div").attr("class", "graph-group-heading").node(), "Courses");
+            sectionHeading(section.append("div").attr("class", "graph-group-heading").node(), title);
             const list = section.append("ul").attr("class", "list-unstyled graph-role-list");
-            for (const course of articleData.courses) {
+            for (const entry of entries) {
                 const item = list.append("li");
-                item.append("strong").text(course.title);
-                if (course.currentProficiency)
-                    item.append("span").attr("class", "graph-meta").text(` · ${course.currentProficiency} today`);
-                if (course.note) item.append("p").attr("class", "graph-connection-description").text(course.note);
-                const skills = (course.skills ?? []).map(name => courseSkills.get(name)).filter(Boolean);
+                item.append("strong").text(entry.title);
+                if (entry.period) item.append("span").attr("class", "graph-meta").text(` · ${entry.period}`);
+                if (entry.currentProficiency)
+                    item.append("span").attr("class", "graph-meta").text(` · ${entry.currentProficiency} today`);
+                if (entry.note) item.append("p").attr("class", "graph-connection-description").text(entry.note);
+                const skills = (entry.skills ?? []).map(name => skillsByName.get(name)).filter(Boolean);
                 if (skills.length) {
                     const tags = item.append("div").attr("class", "graph-tags mt-1");
                     for (const edge of skills) tag(tags, edge);
                 }
             }
-        }
-        if (articleData?.activities?.length) {
-            const section = body.append("section");
-            sectionHeading(section.append("div").attr("class", "graph-group-heading").node(), "Activities");
-            section.append("ul").attr("class", "ps-3 mb-0").selectAll("li").data(articleData.activities).join("li").text(item => item);
         }
         backToGraph(article);
     }

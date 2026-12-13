@@ -14,6 +14,9 @@ public class Experience
     public string? LanguageSummary => LanguageUse.Count == 0 ? null
         : string.Join(" · ", LanguageUse.Select(pair => $"{pair.Key} ({pair.Value})"));
 
+    [JsonPropertyName("activities")]
+    public CvActivity[] Activities { get; set; } = [];
+
     [JsonPropertyName("contexts")]
     public Dictionary<string, ContextUse> Contexts { get; set; } = [];
 

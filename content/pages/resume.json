@@ -412,11 +412,16 @@
             "startDate": "2022-04-04",
             "endDate": "2022-09-30",
             "description": "I worked as a software consultant with Nexer Group in Malmö, primarily on HSB’s modernization programme.",
+            "activities": [
+                {
+                    "title": "Introduction to Azure Functions",
+                    "period": "2022",
+                    "note": "I tried Azure Functions in a workshop before Nexer’s internal hackathon.",
+                    "skills": ["Azure Functions"]
+                }
+            ],
             "skills": {
                 "Software development": {},
-                "Azure Functions": {
-                    "description": "I tried Azure Functions in an introductory workshop before Nexer’s internal hackathon."
-                },
                 ".NET": {
                     "keySkill": true
                 },
@@ -1836,8 +1841,8 @@
             "startDate": "2006-08-01",
             "endDate": "2009-05-01",
             "activities": [
-                "European Rural Youth Forum",
-                "JB Abroad"
+                { "title": "European Rural Youth Forum" },
+                { "title": "JB Abroad" }
             ],
             "description": "Upper-secondary IT studies focused on programming, web development, computer networks, Windows Server, Linux, and project entrepreneurship. Final project: a compiler implemented in C#.",
             "courses": [
@@ -2617,7 +2622,13 @@
             "highlight": false,
             "repositorySkills": ["Xamarin.Forms", "MVVM"],
             "repository": "https://github.com/marinasundstrom/AudioPlayer-18",
-            "description": "I built a cross-platform mobile app to discover Axis network speakers, control playback, browse music libraries and manage speaker zones. I started it as an independent side project during my web development assignment at Axis. Axis lent me a speaker so I could develop and test the app at home. I later gave a talk to the team and demonstrated the app.",
+            "description": "I built a cross-platform mobile app to discover Axis network speakers, control playback, browse music libraries and manage speaker zones. I started it as an independent side project during my web development assignment at Axis. Axis lent me a speaker so I could develop and test the app at home.",
+            "activities": [
+                {
+                    "title": "Demo for the Axis team",
+                    "note": "I gave a talk to the team and demonstrated how the app controlled the speaker."
+                }
+            ],
             "skills": {
                 "C#": {},
                 ".NET": {},

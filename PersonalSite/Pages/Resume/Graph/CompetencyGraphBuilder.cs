@@ -191,7 +191,7 @@ public static class CompetencyGraphBuilder
                 OpenSource: project.OpenSource,
                 Link: project.Link,
                 Repository: project.Repository,
-                Article: new ArticleDetails(Achievements: project.Achievements)
+                Article: new ArticleDetails(Achievements: project.Achievements, Activities: project.Activities)
             ));
 
             projects.Add((id, project, project.StartDate ?? roleStart?.ToString("yyyy-MM-dd")));
@@ -247,6 +247,7 @@ public static class CompetencyGraphBuilder
                 EmployerOnly: experience.EmployerOnly,
                 Article: new ArticleDetails(
                     Achievements: experience.Achievements,
+                    Activities: experience.Activities,
                     Location: experience.Location,
                     LanguageSummary: experience.LanguageSummary,
                     DepartureNote: experience.DepartureNote,
@@ -340,6 +341,13 @@ public static class CompetencyGraphBuilder
                 previous = entry.Id;
             }
         }
+
+        // A workshop can support a skill without making it part of the role's regular work.
+        foreach (var node in nodes.Values)
+        foreach (var activity in node.Article?.Activities ?? [])
+        foreach (var name in activity.Skills ?? [])
+            if (skillIds.TryGetValue(name, out var skillId))
+                AddEdge(node.Id, skillId, "activity");
 
         return new CompetencyGraph(
             nodes.Values.ToArray(),

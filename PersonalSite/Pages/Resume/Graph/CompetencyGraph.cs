@@ -51,7 +51,7 @@ public record ArticleDetails(
     string[][]? SpecializationPaths = null,
     string? SpecializationHint = null,
     string[]? Specializations = null,
-    string[]? Activities = null
+    CvActivity[]? Activities = null
 );
 
 public record GraphEdge(

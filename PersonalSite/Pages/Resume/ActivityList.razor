@@ -1,0 +1,35 @@
+@if (Items.Length > 0)
+{
+    <section class="experience-detail-section">
+        <h6 class="detail-heading">Activities</h6>
+        <ul class="list-unstyled mb-0 d-grid gap-2">
+            @foreach (var activity in Items)
+            {
+                <li>
+                    <strong>@activity.Title</strong>
+                    @if (activity.Period is { } period)
+                    {
+                        <span class="text-body-secondary"> · @period</span>
+                    }
+                    @if (activity.Note is { } note)
+                    {
+                        <p class="my-1">@note</p>
+                    }
+                    @if (activity.Skills is { Length: > 0 } skills)
+                    {
+                        <div class="resume-tags mt-1">
+                            @foreach (var skill in skills)
+                            {
+                                <ResumeSkillTag Name="@skill" />
+                            }
+                        </div>
+                    }
+                </li>
+            }
+        </ul>
+    </section>
+}
+
+@code {
+    [Parameter, EditorRequired] public CvActivity[] Items { get; set; } = [];
+}

@@ -134,6 +134,28 @@ skills from their displayed roles and projects.
 Run `python3 Processor/tests/contexts.py` to validate references and search names,
 then sync the content using the Processor.
 
+## Activities in the CV
+
+An experience, project (including a sub-project) or education entry can list
+side activities such as workshops, talks and student exchanges in `resume.json`.
+Only the title is required. Use the existing skill names from `skills.json`.
+
+```json
+"activities": [
+    {
+        "title": "Introduction to Azure Functions",
+        "period": "2022",
+        "note": "I tried Azure Functions in a workshop before Nexer’s internal hackathon.",
+        "skills": ["Azure Functions"]
+    }
+]
+```
+
+Activities appear under their parent and link back from the listed skills.
+They are separate from course and applied skill evidence. They do not add
+employment duration or count as applied experience in matching. Keep a
+project for work with its own deliverable, such as the hackathon application.
+
 ## Linking articles to the Interactive CV
 
 Add an optional `cv` mapping to a post’s YAML frontmatter. Each key is the

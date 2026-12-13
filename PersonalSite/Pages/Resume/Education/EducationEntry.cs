@@ -34,7 +34,7 @@ public class EducationEntry
     public DateTime? EndDate { get; set; }
 
     [JsonPropertyName("activities")]
-    public string[] Activities { get; set; } = [];
+    public CvActivity[] Activities { get; set; } = [];
 
     [JsonPropertyName("description")]
     public string Description { get; set; } = null!;

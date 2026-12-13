@@ -44,9 +44,7 @@
                     "description": "Established the initial application structure and helped colleagues adopt Blazor.",
                     "keySkill": true
                 },
-                "REST APIs": {
-                    "keySkill": true
-                },
+                "REST APIs": {},
                 "BankID": {
                     "description": "Implemented secure customer authentication.",
                     "keySkill": true
@@ -68,8 +66,7 @@
                     "keySkill": true
                 },
                 "System Integration": {
-                    "description": "Integrated the customer self-service application with the client's existing BankID service.",
-                    "keySkill": true
+                    "description": "Integrated the customer self-service application with the client's existing BankID service."
                 },
                 "Authentication": {
                     "description": "Implemented secure customer authentication using BankID."
@@ -97,9 +94,7 @@
                     ],
                     "skills": {
                         ".NET": {},
-                        "C#": {
-                            "keySkill": true
-                        },
+                        "C#": {},
                         "ASP.NET Core": {
                             "keySkill": true
                         },
@@ -107,9 +102,7 @@
                             "description": "Established the initial application structure and helped colleagues adopt Blazor.",
                             "keySkill": true
                         },
-                        "REST APIs": {
-                            "keySkill": true
-                        },
+                        "REST APIs": {},
                         "Software Testing": {
                             "description": "I helped write unit tests to verify that the Blazor app’s BankID services behaved as expected.",
                             "keySkill": true
@@ -128,8 +121,7 @@
                             "description": "Developed and integrated ASP.NET Core APIs supporting customer self-service functionality."
                         },
                         "Full-Stack Development": {
-                            "description": "Worked across the customer-facing application, backend APIs and service integrations.",
-                            "keySkill": true
+                            "description": "Worked across the customer-facing application, backend APIs and service integrations."
                         },
                         "System Integration": {
                             "description": "Integrated the customer self-service application with the client's existing BankID service.",
@@ -199,9 +191,7 @@
                 "Java": {
                     "keySkill": true
                 },
-                "MySQL": {
-                    "keySkill": true
-                },
+                "MySQL": {},
                 "SQL": {},
                 "RabbitMQ": {
                     "keySkill": true
@@ -221,7 +211,8 @@
                     "keySkill": true
                 },
                 "Backend development": {
-                    "description": "Worked on customer, account and provisioning functionality."
+                    "description": "Worked on customer, account and provisioning functionality.",
+                    "keySkill": true
                 },
                 "Monolithic Architecture": {
                     "description": "Mapped the central Java monolith."
@@ -262,7 +253,8 @@
                             "keySkill": true
                         },
                         "Backend development": {
-                            "description": "Worked on customer, account and provisioning functionality."
+                            "description": "Worked on customer, account and provisioning functionality.",
+                            "keySkill": true
                         },
                         "Monolithic Architecture": {
                             "description": "Mapped the central Java monolith."
@@ -470,9 +462,7 @@
                     "description": "Worked on legacy database imports and service integrations for apartment ownership transfer.",
                     "keySkill": true
                 },
-                "SQL Server": {
-                    "keySkill": true
-                },
+                "SQL Server": {},
                 "Azure Service Bus": {
                     "description": "Helped colleagues debug local services interacting with shared messaging infrastructure.",
                     "keySkill": true
@@ -583,9 +573,7 @@
                     "description": "Investigated the implications of claims workflow changes for batch processing.",
                     "keySkill": true
                 },
-                "WCF": {
-                    "keySkill": true
-                },
+                "WCF": {},
                 "Desktop application development": {
                     "description": "Investigated an established WPF claims-management application."
                 },
@@ -603,9 +591,7 @@
                     "description": "I traced how answers to a claims questionnaire affected processing across the desktop application and its services. I also examined how adding pet insurance would affect the databases and batch jobs.",
                     "skills": {
                         ".NET": {},
-                        "C#": {
-                            "keySkill": true
-                        },
+                        "C#": {},
                         "WPF": {
                             "description": "Investigated the questionnaire-driven claims workflow in an established WPF and WCF application.",
                             "keySkill": true
@@ -659,12 +645,8 @@
                 "ASP.NET Core": {
                     "keySkill": true
                 },
-                "Blazor": {
-                    "keySkill": true
-                },
-                "SQL Server": {
-                    "keySkill": true
-                },
+                "Blazor": {},
+                "SQL Server": {},
                 "SQL": {},
                 "REST APIs": {},
                 "BankID": {},
@@ -744,18 +726,14 @@
                     ],
                     "skills": {
                         ".NET": {},
-                        "C#": {
-                            "keySkill": true
-                        },
+                        "C#": {},
                         "ASP.NET Core": {
                             "keySkill": true
                         },
                         "Blazor": {
                             "keySkill": true
                         },
-                        "SQL Server": {
-                            "keySkill": true
-                        },
+                        "SQL Server": {},
                         "SQL": {},
                         "REST APIs": {},
                         "BankID": {},
@@ -763,14 +741,16 @@
                             "description": "I designed the customer-facing applications, APIs and data model for the commerce platform.",
                             "keySkill": true
                         },
+                        "Clean Architecture": {
+                            "description": "The commerce and business platform for Nordengren AI was my first attempt at applying Clean Architecture."
+                        },
                         "Distributed Monolith": {},
                         "Domain Modelling": {
                             "description": "Designed customer, order and subscription models, including recurrence and delivery generation.",
                             "keySkill": true
                         },
                         "Product Engineering": {
-                            "description": "Translated evolving business needs into software while working directly with the business owner.",
-                            "keySkill": true
+                            "description": "Translated evolving business needs into software while working directly with the business owner."
                         },
                         "Entity Framework Core": {},
                         "Full-Stack Development": {
@@ -945,18 +925,14 @@
                 },
                 "XAML": {},
                 "React": {},
-                "SQL": {
-                    "keySkill": true
-                },
+                "SQL": {},
                 "Refactoring": {
                     "description": "Played a central role in consolidating two diverged repositories and restructuring duplicated projects.",
                     "keySkill": true
                 },
                 "Azure DevOps": {},
                 "Software Architecture": {},
-                "REST APIs": {
-                    "keySkill": true
-                },
+                "REST APIs": {},
                 "MVVM": {},
                 "Full-Stack Development": {},
                 "Frontend development": {},
@@ -998,9 +974,7 @@
                         "C#": {
                             "keySkill": true
                         },
-                        "ASP.NET": {
-                            "keySkill": true
-                        },
+                        "ASP.NET": {},
                         "WPF": {
                             "description": "Assisted in developing a database migration tool.",
                             "keySkill": true
@@ -1015,9 +989,7 @@
                             "keySkill": true
                         },
                         "Software Architecture": {},
-                        "REST APIs": {
-                            "keySkill": true
-                        },
+                        "REST APIs": {},
                         "MVVM": {},
                         "Full-Stack Development": {},
                         "Frontend development": {},
@@ -1445,7 +1417,8 @@
                         "HTML": {},
                         "CSS": {},
                         "REST APIs": {
-                            "description": "Implemented the client-side request to upload a file."
+                            "description": "Implemented the client-side request to upload a file.",
+                            "keySkill": true
                         },
                         "Web development": {}
                     }
@@ -1562,15 +1535,9 @@
                 "C#": {
                     "keySkill": true
                 },
-                "WPF": {
-                    "keySkill": true
-                },
-                "MVVM": {
-                    "keySkill": true
-                },
-                "Serial Communication": {
-                    "keySkill": true
-                },
+                "WPF": {},
+                "MVVM": {},
+                "Serial Communication": {},
                 "PHP": {},
                 "JavaScript": {},
                 "jQuery": {},
@@ -1584,10 +1551,12 @@
                     "keySkill": true
                 },
                 "Desktop application development": {
-                    "description": "Developed desktop applications and hardware-facing tools."
+                    "description": "Developed desktop applications and hardware-facing tools.",
+                    "keySkill": true
                 },
                 "Web development": {
-                    "description": "Developed a web interface for IT technicians and support staff to monitor incoming tickets and handle incidents."
+                    "description": "Developed a web interface for IT technicians and support staff to monitor incoming tickets and handle incidents.",
+                    "keySkill": true
                 },
                 "Dependency Injection": {
                     "description": "Developed practical understanding of dependency injection."
@@ -1648,7 +1617,8 @@
                         },
                         "SQL Server": {},
                         "SQL": {
-                            "description": "Used T-SQL for the item-register application."
+                            "description": "Used T-SQL for the item-register application.",
+                            "keySkill": true
                         }
                     }
                 },
@@ -1818,9 +1788,7 @@
                             "description": "Developed the Windows application for emergency messaging and automation."
                         },
                         "XAML": {},
-                        "MVVM": {
-                            "keySkill": true
-                        },
+                        "MVVM": {},
                         "Desktop application development": {
                             "keySkill": true
                         },
@@ -1866,9 +1834,7 @@
                             "keySkill": true,
                             "description": "Generated configuration instructions from user input and tested them on the BLIS BOSS controller."
                         },
-                        "Desktop application development": {
-                            "keySkill": true
-                        }
+                        "Desktop application development": {}
                     }
                 }
             ],
@@ -2062,9 +2028,7 @@
                 "C#": {
                     "keySkill": true
                 },
-                ".NET": {
-                    "keySkill": true
-                },
+                ".NET": {},
                 "Roslyn": {
                     "keySkill": true,
                     "description": "Developed diagnostic analyzers using Roslyn's syntax and semantic analysis APIs."
@@ -2074,7 +2038,8 @@
                     "description": "Implemented analysis of exception propagation, declarations and exception handling."
                 },
                 "Developer Experience": {
-                    "description": "Designed compiler diagnostics and configurable analysis settings to support developers within their existing development environment."
+                    "description": "Designed compiler diagnostics and configurable analysis settings to support developers within their existing development environment.",
+                    "keySkill": true
                 },
                 "Software Testing": {
                     "description": "Validated analyzer behaviour across different C# language constructs and exception-handling scenarios."
@@ -2105,9 +2070,7 @@
             "highlight": true,
             "description": "A general-purpose programming language and SDK for .NET, exploring compiler architecture, language design and developer tooling.",
             "skills": {
-                "C#": {
-                    "keySkill": true
-                },
+                "C#": {},
                 ".NET": {
                     "keySkill": true
                 },
@@ -2154,9 +2117,7 @@
             "highlight": true,
             "description": "A modular business software prototype combining commerce, finance, inventory and operational workflows through a shared portal and customer-facing store.",
             "skills": {
-                ".NET": {
-                    "keySkill": true
-                },
+                ".NET": {},
                 "ASP.NET Core": {
                     "keySkill": true
                 },
@@ -2176,35 +2137,41 @@
                 "CQRS": {
                     "description": "In the product catalog, I used separate handlers for creating products and querying the product list."
                 },
-                "Product Engineering": {
-                    "keySkill": true
-                },
+                "Product Engineering": {},
                 "Domain Modelling": {
                     "keySkill": true,
                     "description": "Modelled business functionality across commerce, orders, finance and inventory."
                 },
-                "Software Architecture": {
+                "System Design": {
                     "keySkill": true,
-                    "description": "Evolved service organization from Clean Architecture towards vertical slices and composed domain-specific UI modules in a shared portal."
+                    "description": "I designed how the storefront and shared portal connect to the services that handle orders, inventory and finance, and how those services communicate through APIs and messages."
+                },
+                "Software Architecture": {
+                    "description": "I brought the user interfaces for different business modules together in a shared portal."
+                },
+                "Clean Architecture": {
+                    "description": "I used Clean Architecture to structure the services in YourBrand."
+                },
+                "Vertical Slice Architecture": {
+                    "description": "I’m gradually moving towards vertical slices, grouping code by the feature it supports."
+                },
+                "Refactoring": {
+                    "description": "I refactor YourBrand continuously as the modules evolve. One example is the ongoing shift towards vertical slices."
                 },
                 "Distributed Systems": {
                     "keySkill": true,
                     "description": "Developed largely independent domain services with shared infrastructure."
                 },
-                "Cloud-native Development": {
-                    "keySkill": true
-                },
+                "Cloud-native Development": {},
                 "TypeScript": {},
                 "SQL Server": {},
                 "Docker": {},
                 "Docker Compose": {},
                 "RabbitMQ": {},
                 "Microsoft Azure": {
-                    "keySkill": true,
                     "description": "Adapted the distributed business platform for Azure hosting, including cloud resource configuration, container deployment, service identities and scaling."
                 },
                 "Azure Container Apps": {
-                    "keySkill": true,
                     "description": "Configured container-based hosting for independently deployed application services."
                 },
                 "Azure Entra": {
@@ -2241,7 +2208,6 @@
                     "description": "Delivered real-time data to the web application."
                 },
                 "AI-integrated Software Engineering": {
-                    "keySkill": true,
                     "description": "Directed coding agents in cross-cutting changes across the business platform, including database-per-tenant support, with review and verification of the resulting implementation."
                 },
                 "OpenAPI": {},
@@ -2278,11 +2244,9 @@
                     "description": "Designed a resource-oriented developer platform with an extensible control plane, resource providers and language-specific launcher SDKs."
                 },
                 "Developer Experience": {
-                    "keySkill": true,
                     "description": "Designed developer-facing workflows, abstractions and SDKs that simplify application deployment, infrastructure management and resource modelling across programming languages."
                 },
                 "User Experience": {
-                    "keySkill": true,
                     "description": "Actively shaped the platform's user experience through iterative design in collaboration with AI agents. Explored alternative layouts, information hierarchies, interaction patterns and resource management workflows, providing feedback and evaluating implemented designs."
                 },
                 "Cloud-native Development": {
@@ -2290,7 +2254,6 @@
                     "description": "Explored cloud-native application development, deployment and resource management in self-hosted environments."
                 },
                 "Distributed Systems": {
-                    "keySkill": true,
                     "description": "Designed a platform for managing interconnected application components, infrastructure resources and distributed services."
                 },
                 "System Design": {
@@ -2305,11 +2268,9 @@
                     "description": "Designed a consistent resource modelling API across multiple programming languages, adapting launcher SDKs to language-specific conventions."
                 },
                 "C#": {
-                    "keySkill": true,
                     "description": "Implemented core platform functionality and a .NET launcher SDK for modelling application resource graphs."
                 },
                 ".NET": {
-                    "keySkill": true,
                     "description": "Used as the primary implementation platform and as a supported ecosystem for application launcher development."
                 },
                 "Docker": {
@@ -2342,7 +2303,6 @@
                     "description": "Developed an idiomatic Python launcher SDK for defining application resource graphs."
                 },
                 "AI-integrated Software Engineering": {
-                    "keySkill": true,
                     "description": "Integrated AI agents into the platform's design and development process, including collaborative UX exploration, architectural reasoning, iterative implementation, structured task delegation and verification of UI behaviour. Guided design decisions through continuous dialogue, feedback and evaluation of implemented solutions."
                 }
             },
@@ -2371,8 +2331,7 @@
                     "keySkill": true
                 },
                 "C#": {
-                    "description": "Designed and implemented messaging abstractions and APIs in C#.",
-                    "keySkill": true
+                    "description": "Designed and implemented messaging abstractions and APIs in C#."
                 },
                 ".NET": {
                     "description": "Implemented the .NET version of the framework, adapting the messaging model to the .NET ecosystem.",
@@ -2383,8 +2342,7 @@
                     "keySkill": true
                 },
                 "Distributed Systems": {
-                    "description": "Explored asynchronous communication between distributed application components through transport-independent messaging abstractions.",
-                    "keySkill": true
+                    "description": "Explored asynchronous communication between distributed application components through transport-independent messaging abstractions."
                 },
                 "API Design": {
                     "description": "Designed a consistent messaging programming model across Java and .NET while accommodating language-specific conventions.",
@@ -2416,8 +2374,7 @@
                     "description": "Designed reusable messaging abstractions that separate application-level messaging concerns from transport-specific implementations."
                 },
                 "Developer Experience": {
-                    "description": "Designed developer-facing APIs that simplify the implementation of message-driven applications across different programming languages.",
-                    "keySkill": true
+                    "description": "Designed developer-facing APIs that simplify the implementation of message-driven applications across different programming languages."
                 },
                 "AI-integrated Software Engineering": {
                     "description": "Integrated coding agents into the implementation and verification workflow, including automated integration testing against real cloud messaging infrastructure."
@@ -2446,18 +2403,13 @@
             "highlight": true,
             "description": "An independent IoT and physical access control project connecting Raspberry Pi-based access points with cloud-hosted services, a web application and a mobile client. Explored hardware integration, event-driven communication, real-time monitoring and remote access management.",
             "skills": {
-                "C#": {
-                    "keySkill": true
-                },
-                ".NET": {
-                    "keySkill": true
-                },
+                "C#": {},
+                ".NET": {},
                 "ASP.NET Core": {
                     "keySkill": true,
                     "description": "Developed backend services for access management, device communication and event logging."
                 },
                 "Microsoft Azure": {
-                    "keySkill": true,
                     "description": "Designed and implemented a cloud-connected IoT system using Azure hosting, device connectivity, event streaming and mobile notifications."
                 },
                 "Azure IoT Hub": {
@@ -2468,7 +2420,6 @@
                     "description": "Hosted backend application services supporting access management."
                 },
                 "Azure Event Hubs": {
-                    "keySkill": true,
                     "description": "Used event streaming to communicate access-related events between devices and backend services."
                 },
                 "Azure Notification Hubs": {
@@ -2498,8 +2449,8 @@
                     "description": "Developed a mobile application for monitoring and remotely controlling the access system."
                 },
                 "Mobile development": {},
-                "Software Architecture": {
-                    "description": "Later restructured the application using Clean Architecture and a distributed service architecture."
+                "Clean Architecture": {
+                    "description": "I applied Clean Architecture in a later refactor of Access Control, when I reorganized the application into distributed services."
                 },
                 "Docker": {},
                 "MassTransit": {}
@@ -2573,12 +2524,8 @@
             "highlight": false,
             "repository": "https://github.com/marinasundstrom/RecruitmentTest-June2024",
             "skills": {
-                "C#": {
-                    "keySkill": true
-                },
-                ".NET": {
-                    "keySkill": true
-                },
+                "C#": {},
+                ".NET": {},
                 "ASP.NET Core": {
                     "keySkill": true,
                     "description": "Implemented API endpoints for retrieving and processing weather forecasts."
@@ -2604,10 +2551,10 @@
                     "description": "Used Task.WhenAll to retrieve weather forecasts concurrently for multiple office locations."
                 },
                 "Software Testing": {
-                    "description": "I wrote unit tests and covered endpoint failures when retrieving office and weather data."
+                    "description": "I wrote unit tests and covered endpoint failures when retrieving office and weather data.",
+                    "keySkill": true
                 },
                 "Full-Stack Development": {
-                    "keySkill": true,
                     "description": "Implemented the ASP.NET Core backend and Blazor frontend as one hosted application."
                 }
             },
@@ -2643,9 +2590,7 @@
             "repository": "https://github.com/marinasundstrom/commuter",
             "description": "A cross-platform mobile application for daily commuters in the Skåne region of Sweden. Uses the user's location to identify nearby public transport stops and display upcoming departures through integration with Skånetrafiken's public API. Designed around the everyday needs of commuters, with automatically refreshed departure information and an interface inspired by physical departure boards.",
             "skills": {
-                "C#": {
-                    "keySkill": true
-                },
+                "C#": {},
                 ".NET": {},
                 "Xamarin.Forms": {
                     "keySkill": true,
@@ -2686,9 +2631,7 @@
             "repository": "https://github.com/marinasundstrom/AudioPlayer-18",
             "description": "An independent cross-platform mobile application for controlling Axis network speakers, developed to explore mobile application development and software design in .NET. Supports audio playback control, browsing on-device music libraries, automatic speaker discovery and management of speaker zones. Built using Xamarin.Forms, a custom MVVM library and Reactive Extensions. The project is not affiliated with Axis Communications.",
             "skills": {
-                "C#": {
-                    "keySkill": true
-                },
+                "C#": {},
                 ".NET": {},
                 "Xamarin.Forms": {
                     "keySkill": true
@@ -2701,7 +2644,6 @@
                     "description": "Designed and implemented a custom MVVM library for structuring the application."
                 },
                 "Reactive Extensions": {
-                    "keySkill": true,
                     "description": "Applied Reactive Extensions within the mobile application."
                 },
                 "System Integration": {
@@ -2743,15 +2685,14 @@
                 "C#": {
                     "keySkill": true
                 },
-                ".NET Framework": {
-                    "keySkill": true
-                },
+                ".NET Framework": {},
                 "Compiler Architecture": {
                     "keySkill": true,
                     "description": "Designed and implemented a compiler inspired by the Mono C# and Small Basic compilers."
                 },
                 "Programming language design": {
-                    "description": "Explored language semantics through a partial implementation of Visual Basic."
+                    "description": "Explored language semantics through a partial implementation of Visual Basic.",
+                    "keySkill": true
                 },
                 "Software Architecture": {
                     "description": "Structured the compiler around language processing, code generation and diagnostics."
@@ -3137,6 +3078,12 @@
                     "keySkill": true,
                     "description": "I implemented commands for discovering devices, switching power and setting brightness."
                 },
+                "Refactoring": {
+                    "description": "I refactored the TP-Link integration, but I accidentally discarded the changes in Git. The published repository doesn’t include that work."
+                },
+                "SOLID Design": {
+                    "description": "I applied SOLID principles during the refactor. I think the way Axis structured its camera management software influenced my approach."
+                },
                 ".NET": {}
             }
         },
@@ -3198,7 +3145,7 @@
                     "description": "I built forms for editing products, options and variants."
                 },
                 "Bootstrap": {
-                    "description": "I used Bootstrap for the first version of the catalogue."
+                    "description": "I built the first version of the catalogue interface with Bootstrap before switching to MudBlazor."
                 },
                 "MudBlazor": {
                     "description": "I later moved the catalogue interface to MudBlazor while keeping its own data model."

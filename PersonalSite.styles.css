@@ -1546,10 +1546,9 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
 
 .skill-graph[b-jidc5tlazw]  .graph-contributions ul {
     padding-left: 1.25rem;
-    max-width: 74ch;
 }
 
-.skill-graph[b-jidc5tlazw]  .graph-contributions li + li,
+.skill-graph[b-jidc5tlazw]  .graph-contributions ul,
 .skill-graph[b-jidc5tlazw]  .graph-role-list {
     display: grid;
     gap: 1rem;
@@ -1738,8 +1737,7 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
 .skill-graph[b-jidc5tlazw]  .graph-connection-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: .5rem;
+    gap: .35rem;
 }
 
 .skill-graph[b-jidc5tlazw]  .graph-connection-header h4 {
@@ -1776,12 +1774,6 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
 .skill-graph[b-jidc5tlazw]  .graph-tags > .graph-reference {
     margin-inline-end: .75rem;
     font-weight: 500;
-}
-
-.skill-graph[b-jidc5tlazw]  .graph-connection-header small {
-    flex: none;
-    color: var(--bs-secondary-color);
-    font-size: .8125rem;
 }
 
 .skill-graph[b-jidc5tlazw]  .graph-connection .graph-meta {
@@ -2386,6 +2378,16 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     max-height: 55dvh;
     overflow-y: auto;
     overscroll-behavior: contain;
+}
+
+.resume-container[b-znm5ycdx5b]  .key-skill-marker {
+    color: var(--site-accent);
+    font-size: .82em;
+    flex: none;
+}
+
+.resume-container[b-znm5ycdx5b]  a + .key-skill-marker {
+    margin-inline-start: .35em;
 }
 /* /Pages/Resume/ResumePage.razor.rz.scp.css */
 .resume-page[b-duje4fbsg8] {

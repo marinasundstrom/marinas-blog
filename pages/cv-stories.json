@@ -69,7 +69,7 @@
             "Frontend development"
         ],
         "paragraphs": [
-            "Solid Försäkring supplied a Blazor template and a design for My Pages. Before the other developers on our Itm8 team joined the project, I used the template to set up the frontend and backend. I adapted some of the code and patterns from my own e-commerce projects to fit the portal.",
+            "Solid Försäkring supplied a Blazor template and a design for My Pages. Before the other developers on our Itm8 team joined the project, I used the template to set up the frontend and backend. I adapted patterns from YourBrand to fit the template, drawing in particular on the storefront rewrite where I had learned to use Blazor’s static server-side rendering (SSR).",
             "As we built the first screens, I helped colleagues who were new to Blazor get started with the application. We used Bootstrap for shared styles and Blazor’s CSS isolation to keep each component’s custom styles alongside its markup."
         ]
     },
@@ -119,7 +119,7 @@
             "System Integration"
         ],
         "paragraphs": [
-            "Our team at Itm8 connected the My Pages portal to Solid Försäkring’s existing BankID service. I implemented the sign-in flow and helped write unit tests for the services that handled authentication in the Blazor application.",
+            "I had already connected Blazor screens to BankID for Nordengren AI’s insurance website. That experience helped me set up the sign-in flow for My Pages, where our team at Itm8 worked with Solid Försäkring’s existing BankID service. I also helped write unit tests for the services that handled authentication in the Blazor application.",
             "When we changed the code, we could run the tests to check the application’s behaviour without having to sign in with BankID each time."
         ]
     },

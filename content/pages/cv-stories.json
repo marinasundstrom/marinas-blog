@@ -1,4 +1,14 @@
 {
+    "yourbrand-cart-scaling": {
+        "title": "Scaling the cart service when messages arrived",
+        "projects": ["independent:yourbrand-cloud"],
+        "skills": ["Microsoft Azure", "Azure Container Apps", "Azure Service Bus", "MassTransit"],
+        "paragraphs": [
+            "I wanted to keep working on the store locally without running the whole system in Azure. With MassTransit I could use RabbitMQ on my machine and Azure Service Bus in the cloud.",
+            "In Azure I could also use the queue to decide when to run the cart service. I configured Azure Container Apps to start an instance when a request to look up a cart was waiting in the queue. That way the service could scale down when the store was quiet.",
+            "Elsewhere in the application, a feature that kept polling a database ran up an unexpected bill. It made me pay closer attention to what the application was still doing when nobody was using the store."
+        ]
+    },
     "testing-blis-messenger": {
         "title": "Testing BLIS Messenger from desktop to pager",
         "period": "2014",

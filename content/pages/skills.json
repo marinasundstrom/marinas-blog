@@ -1540,6 +1540,7 @@
             ]
         },
         "Azure Entra": {
+            "Aliases": ["Microsoft Entra ID", "Entra ID"],
             "Level": 2,
             "Comment": "Practical exposure to cloud identity configuration in independent application development.",
             "Contexts": [
@@ -1558,6 +1559,34 @@
             "stacks": [
                 "azure"
             ]
+        },
+        "Azure Key Vault": {
+            "Contexts": ["Independent"],
+            "RelatedSkills": {
+                "Microsoft Azure": { "Type": "PartOf" }
+            },
+            "stacks": ["azure"]
+        },
+        "Azure App Configuration": {
+            "Contexts": ["Independent"],
+            "RelatedSkills": {
+                "Microsoft Azure": { "Type": "PartOf" }
+            },
+            "stacks": ["azure"]
+        },
+        "Azure Container Registry": {
+            "Contexts": ["Independent"],
+            "RelatedSkills": {
+                "Microsoft Azure": { "Type": "PartOf" }
+            },
+            "stacks": ["azure"]
+        },
+        "Azure SQL Database": {
+            "Contexts": ["Independent"],
+            "RelatedSkills": {
+                "Microsoft Azure": { "Type": "PartOf" }
+            },
+            "stacks": ["azure"]
         },
         "Azure Blob Storage": {
             "Level": 2,

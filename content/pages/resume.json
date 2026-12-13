@@ -3184,34 +3184,62 @@
             "type": "Independent",
             "startDate": "2023-07",
             "endDate": "2024-03",
-            "repositorySkills": ["Blazor", "ASP.NET Core"],
+            "repositorySkills": ["Blazor", "ASP.NET Core", "Microsoft Azure", "Azure Container Apps", "Azure Service Bus", "Azure Entra", "Azure Key Vault", "Azure Container Registry", "Bicep", "GitHub Actions"],
             "repository": "https://github.com/marinasundstrom/yourbrand_new_old",
             "integratedInto": "independent:yourbrand",
-            "description": "I wanted to learn what it took to run the store on Azure. I moved the existing storefront to server-side rendering and rewrote selected services for .NET 8. I later brought application modules back into YourBrand and kept the Azure deployment separate.",
+            "description": "I rewrote parts of the YourBrand store for .NET 8 to explore how Azure services fit together. I wanted to set up the infrastructure myself, from deploying the storefront and APIs on Azure Container Apps to deciding which resources each service could access. In 2024 I brought application modules back into YourBrand and kept the Azure deployment separate.",
             "skills": {
-                "ASP.NET Core": {
-                    "keySkill": true
-                },
-                "C#": {},
-                "Blazor": {
+                "Microsoft Azure": {
                     "keySkill": true,
-                    "description": "I migrated the storefront from Blazor WebAssembly to server-side rendering."
+                    "description": "I provisioned the resources for the store and documented how to recreate the environment."
                 },
                 "Azure Container Apps": {
                     "keySkill": true,
-                    "description": "I deployed the containerized services to Azure."
+                    "description": "I deployed the storefront, admin interface and backend services as container apps and configured them to scale with demand."
+                },
+                "Azure Service Bus": {
+                    "keySkill": true,
+                    "description": "I used Service Bus for asynchronous messaging and configured the cart service to scale when messages arrived in its queue."
+                },
+                "Azure Entra": {
+                    "keySkill": true,
+                    "description": "I used Microsoft Entra ID and system-assigned managed identities to grant each container app access to Azure resources through role assignments."
                 },
                 "GitHub Actions": {
                     "keySkill": true,
-                    "description": "I set up workflows to build, test and deploy services and run database migrations."
+                    "description": "I set up a workflow for each service to build, test and deploy it and run database migrations when its files changed."
+                },
+                "Azure SQL Database": {
+                    "description": "I set up separate databases for the catalog, carts, sales and storefront services."
+                },
+                "Azure Blob Storage": {
+                    "description": "I used Blob Storage for object storage in the cloud deployment."
+                },
+                "Azure Container Registry": {
+                    "description": "I stored Docker images in the registry and granted the container apps permission to pull them."
+                },
+                "Azure App Configuration": {
+                    "description": "I centralized application settings so the services could read their configuration from Azure."
+                },
+                "Azure Key Vault": {
+                    "description": "I stored secrets separately from application settings and granted access through managed identities."
+                },
+                "Bicep": {
+                    "description": "I experimented with templates to recreate Azure resources. I still configured much of the environment manually."
+                },
+                "MassTransit": {
+                    "description": "I used MassTransit with RabbitMQ locally and Azure Service Bus in the cloud."
+                },
+                "RabbitMQ": {},
+                "Docker": {},
+                "ASP.NET Core": {},
+                "C#": {},
+                "Blazor": {
+                    "description": "I migrated the storefront from Blazor WebAssembly to server-side rendering."
                 },
                 "Event-Driven Architecture": {
                     "description": "The cart service listened for catalogue changes to keep its local prices, VAT and product details up to date."
                 },
-                "Bicep": {
-                    "description": "I defined the Azure resources for the services, messaging and storage in Bicep."
-                },
-                "Microsoft Azure": {},
                 ".NET": {},
                 "OpenAPI": {},
                 "NSwag": {}

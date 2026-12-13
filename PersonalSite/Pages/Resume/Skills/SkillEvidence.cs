@@ -8,26 +8,43 @@ internal sealed class SkillEvidenceResolver
 {
     private readonly Dictionary<string, HashSet<string>> descendants = new(StringComparer.OrdinalIgnoreCase);
 
+    private readonly Dictionary<string, string> specializationHints = new(StringComparer.OrdinalIgnoreCase);
+
+    public string? SpecializationHint(string name) => specializationHints.GetValueOrDefault(name);
+
     public SkillEvidenceResolver(IEnumerable<KeyValuePair<string, SkillInfo>> skills)
     {
         var catalogue = skills.ToDictionary(x => x.Key, x => x.Value, StringComparer.OrdinalIgnoreCase);
         foreach (var name in catalogue.Keys)
         {
+            var paths = new List<string>();
+            var path = new List<string>();
             var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { name };
             void Visit(string child)
             {
+                var hasParent = false;
                 foreach (var (parent, relationship) in catalogue[child].RelatedSkills ?? [])
                 {
                     if (relationship.Type != SkillRelationshipType.SpecializationOf ||
-                        !catalogue.ContainsKey(parent) || !visited.Add(parent)) continue;
+                        !catalogue.ContainsKey(parent)) continue;
+                    hasParent = true;
+                    if (!visited.Add(parent)) continue;
 
                     if (!descendants.TryGetValue(parent, out var children))
                         descendants[parent] = children = new(StringComparer.OrdinalIgnoreCase);
                     children.Add(name);
+                    path.Add(parent);
                     Visit(parent);
+                    path.RemoveAt(path.Count - 1);
+                    visited.Remove(parent);
                 }
+
+                if (path.Count > 0 && !hasParent)
+                    paths.Add(path.Count == 1 ? path[0] : $"{path[0]} (within {string.Join(" › ", path.Skip(1).Reverse())})");
             }
             Visit(name);
+            if (paths.Count > 0)
+                specializationHints[name] = $"Specialization of {string.Join(" and ", paths)}";
         }
     }
 

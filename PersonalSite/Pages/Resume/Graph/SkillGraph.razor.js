@@ -564,7 +564,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
 
         selectionTitle.text(selected ? experienceLabel(selected) : "Select a node");
         selectionContext.text(selected
-            ? [nodeKind(selected), selected.proficiencyLabel ?? selected.period,
+            ? [nodeKind(selected), selected.proficiencyLabel ?? selected.period, selected.article?.specializationHint,
                 connectionCount === 1 ? "1 connection" : `${connectionCount} connections`].filter(Boolean).join(" · ")
             : "Explore connections or open an article.");
         readArticle.property("hidden", !selected)
@@ -640,25 +640,21 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         if (d.proficiencyLabel)
             body.append("span").attr("class", "graph-preview-level").text(d.proficiencyLabel);
         appendMetadata(body, d, { includeProjectType: d.type !== "independent-project" });
+        if (d.article?.specializationHint)
+            body.append("div").attr("class", "graph-preview-fact").text(d.article.specializationHint);
         if (d.description)
             body.append("p").attr("class", "graph-preview-description").text(d.description);
         appendPreviewFacts(body, d);
     }
 
     // Article badges and graph previews use the same unfiltered application counts.
-    const applicationCounts = new Map();
-    for (const edge of allEdges) {
-        if (edge.type !== "applied") continue;
-        const counts = applicationCounts.get(edge.target) ?? { roles: 0, projects: 0 };
-        if (nodesById.get(edge.source).type === "experience") counts.roles++;
-        else counts.projects++;
-        applicationCounts.set(edge.target, counts);
-    }
-
+    const applicationsBySkill = d3.group(allEdges.filter(e => e.type === "applied"), e => e.target);
     function applicationSummary(id) {
-        const counts = applicationCounts.get(id);
-        if (!counts) return null;
-        const { roles, projects } = counts;
+        const skills = [id, ...(nodesById.get(id)?.article?.specializations ?? [])];
+        const work = new Set(skills.flatMap(skill => applicationsBySkill.get(skill) ?? []).map(e => e.source));
+        if (!work.size) return null;
+        const roles = [...work].filter(source => nodesById.get(source).type === "experience").length;
+        const projects = work.size - roles;
         return "Applied in " + [
             roles && `${roles} ${roles === 1 ? "role" : "roles"}`,
             projects && `${projects} ${projects === 1 ? "project" : "projects"}`
@@ -1205,10 +1201,12 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
 
             // Match BadgeLink.razor so the shared preview handler works for dynamic articles.
             const kind = other.type === "context" ? "context" : edge.description ? "skill-note" : "skill";
-            const preview = edge.description || [
+            const hint = other.article?.specializationHint;
+            const lines = edge.description ? [edge.description, hint] : [
                 [other.category, other.proficiencyLabel].filter(Boolean).join(" · "),
-                other.article?.experienceSummary, other.description, applicationSummary(other.id)
-            ].filter(Boolean).join("\n\n");
+                hint, other.article?.experienceSummary, other.description, applicationSummary(other.id)
+            ];
+            const preview = lines.filter(Boolean).join("\n\n");
             const badge = parent.append("span").attr("class", `cv-badge ${kind}`);
             nodeLink(badge, other).text(other.label);
             if (!preview) return;

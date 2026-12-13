@@ -12,7 +12,7 @@ internal sealed class SkillCatalog
     private readonly ILookup<string, SkillExperience> experiences;
     private readonly ILookup<string, SkillProject> projects;
 
-    private readonly Dictionary<string, (string Name, string Preview)> previews = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, (string Name, string Preview, string? Hint)> previews = new(StringComparer.OrdinalIgnoreCase);
 
     public bool HasStacks => data.Stacks.Count > 0;
 
@@ -33,17 +33,22 @@ internal sealed class SkillCatalog
         foreach (var (area, skills) in data.Resume.SkillAreas)
         foreach (var (name, info) in skills)
         {
-            var lines = new[] { $"{area} · {info.ProficiencyLabel()}", info.ExperienceSummary,
+            var hint = resolver.SpecializationHint(name);
+            var lines = new[] { $"{area} · {info.ProficiencyLabel()}", hint, info.ExperienceSummary,
                 info.Comment, ApplicationSummary(name) };
-            previews[name] = (name, string.Join("\n\n", lines.Where(line => !string.IsNullOrWhiteSpace(line))));
+            previews[name] = (name, string.Join("\n\n", lines.Where(line => !string.IsNullOrWhiteSpace(line))), hint);
         }
     }
 
     public string SkillId(string name) =>
         CompetencyGraphBuilder.SkillId(previews.TryGetValue(name, out var skill) ? skill.Name : name);
 
-    public string? GetPreview(string name)
+    public string? GetPreview(string name, string? note = null)
     {
+        if (note is not null)
+            return previews.GetValueOrDefault(name).Hint is { } hint ? $"{note}\n\n{hint}" : note;
+
+
         if (previews.TryGetValue(name, out var preview)) return preview.Preview;
 
         // A role can mention a skill that has no catalogue entry yet.

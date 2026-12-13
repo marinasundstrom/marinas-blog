@@ -3,7 +3,7 @@
 }
 
 <BadgeLink Name="@Name" NodeId="@Catalog.SkillId(Name)" Relationship="@Relationship"
-           Kind="@(note is null ? "skill" : "skill-note")" Preview="@(note ?? Catalog.GetPreview(Name))" />
+           Kind="@(note is null ? "skill" : "skill-note")" Preview="@(Catalog.GetPreview(Name, note))" />
 
 @code {
     [CascadingParameter]

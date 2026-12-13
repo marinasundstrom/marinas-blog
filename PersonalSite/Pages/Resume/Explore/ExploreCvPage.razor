@@ -249,6 +249,26 @@
                             }
                         </details>
                     }
+                    @if (samples.Length > 0)
+                    {
+                        <section class="matched-samples" @key="samples">
+                            <h3>Relevant work samples</h3>
+                            @foreach (var sample in samples.Take(3))
+                            {
+                                @SampleLink(sample)
+                            }
+                            @if (samples.Length > 3)
+                            {
+                                <details>
+                                    <summary>More work samples (@(samples.Length - 3))</summary>
+                                    @foreach (var sample in samples.Skip(3))
+                                    {
+                                        @SampleLink(sample)
+                                    }
+                                </details>
+                            }
+                        </section>
+                    }
                     @if (requirements.Length > 0)
                     {
                         <section class="coverage">
@@ -419,6 +439,25 @@
         }
     </section>;
 
+    private static RenderFragment SampleLink(MatchedSample hit) => @<div class="sample">
+        <small>@(hit.Sample.Type switch
+        {
+            WorkSampleType.SourceCode => "Source code",
+            WorkSampleType.TechnicalVideo => "Video",
+            WorkSampleType.LiveDemo => "Live demo",
+            _ => hit.Sample.Type.ToString()
+        })@foreach (var skill in hit.Skills) {<span> · @skill</span>}</small>
+        <a href="@hit.Sample.Url" target="_blank" rel="noopener noreferrer">@hit.Sample.Title</a>
+        @if (hit.Sample.Description is { } description)
+        {
+            <p>@description</p>
+        }
+        @if (hit.Project is { } project)
+        {
+            <small>Project · <a href="@project.Link" target="_blank" rel="noopener">@project.Title</a></small>
+        }
+    </div>;
+
     private static RenderFragment EntryLink(CvEntry entry) => @<div class="result">
         <a class="d-print-none" href="@entry.Link" target="_blank" rel="noopener">@entry.Title</a>
         <a class="d-none d-print-inline" href="@SiteMetadata.AbsoluteUrl(entry.Link)">@entry.Title</a>
@@ -430,6 +469,7 @@
     private string input = "";
     private string[] terms = [];
     private CvMatch[] matches = [];
+    private MatchedSample[] samples = [];
 
     protected override Task OnInitializedAsync() => LoadAsync();
 
@@ -438,7 +478,7 @@
         failed = false;
         try
         {
-            var resume = Resumes.LoadAsync();
+            var resume = Resumes.LoadWithSamplesAsync();
             var summary = Resumes.LoadSummaryAsync();
             await Task.WhenAll(resume, summary);
             profile = (await summary).ReplaceLineEndings("\n").Split("\n\n", StringSplitOptions.TrimEntries)
@@ -458,6 +498,7 @@
     {
         terms = [];
         matches = [];
+        samples = [];
         included.Clear();
         printFailed = false;
         foreach (var key in minimums.Keys.Except(search!.Parse(input), StringComparer.OrdinalIgnoreCase).ToArray())
@@ -485,6 +526,7 @@
         input = string.Join(", ", terms);
         matches = search!.Find(terms, tailor ? null : minimums);
         if (tailor) Suggest();
+        else samples = search.FindSamples(matches, terms).OrderByDescending(s => s.Skills.Length).ToArray();
         focusReport = terms.Length > 0;
     }
 

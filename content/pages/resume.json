@@ -55,6 +55,9 @@
                     "id": "0:My Pages",
                     "title": "Customer self-service features for My Pages",
                     "contexts": {
+                        "Small team": {},
+                        "Greenfield development": {},
+                        "Customer self-service": {},
                         "Knowledge sharing": { "comment": "Helped the team get started with Blazor." },
                         "Product development": {}
                     },
@@ -182,6 +185,8 @@
                     "id": "0:Telecommunications platform",
                     "title": "Customer accounts and telecom service provisioning",
                     "contexts": {
+                        "Established product": {},
+                        "Communication systems": {},
                         "Business systems": {},
                         "Modernization": {}
                     },
@@ -287,6 +292,11 @@
                 {
                     "title": "CDON Marketplace – Product pages",
                     "contexts": {
+                        "Small team": {},
+                        "Kanban": {},
+                        "Product development": {},
+                        "Business systems": {},
+                        "Continuous delivery": {},
                         "Commerce platforms": {}
                     },
                     "description": "The marketplace used independently deployed components. I worked on the pages customers saw and the pipeline that processed product updates.",
@@ -389,6 +399,10 @@
                 {
                     "title": "Apartment ownership transfer",
                     "contexts": {
+                        "Small team": {},
+                        "Cross-team collaboration": {},
+                        "Modernization": {},
+                        "Business process automation": {},
                         "Business systems": {}
                     },
                     "description": "I developed ASP.NET Core services that integrated with HSB’s existing systems. I also helped colleagues debug locally running services that communicated through shared Azure Service Bus infrastructure.",
@@ -475,6 +489,8 @@
                     "id": "0:Claims management",
                     "title": "How questionnaire answers affect claims processing",
                     "contexts": {
+                        "Internal systems": {},
+                        "Established product": {},
                         "Business systems": {}
                     },
                     "description": "I traced how answers to a claims questionnaire affected processing across the desktop application and its services. I also examined how adding pet insurance would affect the databases and batch jobs.",
@@ -551,6 +567,7 @@
                         "independent:showroom": "I drew on Showroom’s architecture when designing Nordengren AI’s commerce and business platform."
                     },
                     "contexts": {
+                        "End-to-end responsibility": {},
                         "Business systems": {},
                         "Commerce platforms": {},
                         "Direct collaboration with business owners": {},
@@ -668,6 +685,8 @@
                 {
                     "title": "Insurance commerce website",
                     "contexts": {
+                        "Direct collaboration with business owners": {},
+                        "Greenfield development": {},
                         "Commerce platforms": {}
                     },
                     "description": "I built the customer-facing insurance website and connected it to BankID so customers could identify themselves during registration and sign in again later.",
@@ -761,6 +780,7 @@
                     "id": "0:PlantMaster",
                     "title": "Consolidating two versions of PlantMaster",
                     "contexts": {
+                        "SAFe": {},
                         "Industrial systems": {},
                         "Established product": {}
                     },
@@ -1036,6 +1056,10 @@
             "projects": [
                 {
                     "title": "Enterprise search integration",
+                    "contexts": {
+                        "Internal systems": {},
+                        "Enterprise applications": {}
+                    },
                     "description": "I connected the Episerver intranet to an external search platform through ASP.NET Web API and built the browser interface for displaying results, including classified information.",
                     "achievements": [
                         {
@@ -1103,6 +1127,7 @@
                 {
                     "title": "Automated blood-cell analysis software",
                     "contexts": {
+                        "Hardware–software integration": {},
                         "Healthcare software": {},
                         "Regulatory requirements": {},
                         "Established product": {}

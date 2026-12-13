@@ -171,6 +171,13 @@ Use `projects` for standalone project IDs or full work-project node IDs
 List only the skills demonstrated by the sample. Linking a project does not
 automatically link its skills or their specializations.
 
+Explore CV lists relevant samples in the match report. Skill queries require
+an explicit sample skill that appears in the filtered evidence, including
+specializations. For project, company or context searches, samples follow
+the matching projects. A sample never adds a match or affects the tailored CV.
+Role contexts are not automatically applied to every project. Record them on
+a project when the work supports that connection.
+
 Existing project `repository` URLs already appear as source code samples on project
 articles. Keep `link` for project websites. Run `python3 Processor/tests/cv_stories.py`
 to check references and sync the content using the Processor.

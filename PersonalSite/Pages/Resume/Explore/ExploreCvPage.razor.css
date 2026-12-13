@@ -192,6 +192,12 @@ summary {
 .work-example .result a { font-size: 1.075rem; }
 .work-example p { max-width: 76ch; line-height: 1.65; }
 .work-example summary { font-size: .9rem; }
+.matched-samples { margin-top: 1.75rem; }
+.sample { margin-block: 1rem; }
+.sample small { display: block; color: var(--bs-secondary-color); }
+.sample a, .matched-samples summary { color: var(--site-accent); }
+.sample > a { display: inline-block; font-weight: 600; padding-block: .2rem; }
+.sample p { margin: 0 0 .25rem; max-width: 70ch; }
 .more-work, .coverage { margin-top: 1.5rem; }
 .more-work > summary { font-weight: 600; }
 .coverage h3 { margin-bottom: .35rem; }

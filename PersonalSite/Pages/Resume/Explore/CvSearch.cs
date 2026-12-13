@@ -25,9 +25,12 @@ internal sealed record CvMatch(CvEntry Entry, Dictionary<string, Evidence[]> ByT
     public IEnumerable<Evidence> Evidence => ByTerm.Values.SelectMany(items => items).Distinct();
 }
 
+internal sealed record MatchedSample(WorkSample Sample, string[] Skills, CvEntry? Project);
+
 internal sealed class CvSearch
 {
     private readonly CvEntry[] entries;
+    private readonly WorkSample[] samples;
     private readonly Dictionary<string, GraphNode> skills;
     private readonly Dictionary<string, GraphNode> skillAliases;
     private readonly Dictionary<string, GraphNode> contexts;
@@ -62,6 +65,7 @@ internal sealed class CvSearch
 
     public CvSearch(ResumeData data)
     {
+        samples = data.Document.SampleCatalog.Values.ToArray();
         // Use the same applications and identifiers as the interactive articles.
         var graph = CompetencyGraphBuilder.Build(data.Document, data.SkillAreas);
         var nodes = graph.Nodes.ToDictionary(n => n.Id);
@@ -178,6 +182,26 @@ internal sealed class CvSearch
         }
         return results.OrderByDescending(m => m.ByTerm.Count)
             .ThenByDescending(m => m.Entry.Period, StringComparer.Ordinal).ToArray();
+    }
+
+    public IEnumerable<MatchedSample> FindSamples(CvMatch[] matches, string[] terms)
+    {
+        if (matches.Length == 0) yield break;
+        var byId = matches.ToDictionary(m => m.Entry.Node.Id);
+        var skillSearch = terms.Any(term => Skill(term) is not null);
+        var filtered = terms.Any(term => Context(term) is not null);
+        foreach (var sample in samples.DistinctBy(s => s.Url))
+        {
+            // Only explicit sample tags can substantiate a skill. Use the filtered
+            // evidence so specializations and minimum levels follow the report.
+            var linked = sample.Targets().Where(byId.ContainsKey).Select(id => byId[id]).ToArray();
+            if (linked.Length == 0 && (filtered || sample.Projects is { Length: > 0 } || !skillSearch)) continue;
+            var evidence = linked.Length > 0 ? linked : matches;
+            var skills = evidence.SelectMany(m => m.Evidence).Where(e => e.IsSkill)
+                .Select(e => e.Label).Intersect(sample.Skills ?? [], StringComparer.OrdinalIgnoreCase).ToArray();
+            if (skillSearch && skills.Length == 0) continue;
+            yield return new(sample, skills, linked.FirstOrDefault()?.Entry);
+        }
     }
 
     // Cover distinct interests before filling the short CV with further examples.

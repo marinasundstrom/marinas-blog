@@ -1,0 +1,16 @@
+.education-courses > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.75rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+.education-courses > summary::-webkit-details-marker {
+    display: none;
+}
+
+.education-courses[open] > summary .resume-chevron {
+    transform: rotate(225deg);
+}

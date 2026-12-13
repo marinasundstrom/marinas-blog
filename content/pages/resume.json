@@ -658,7 +658,7 @@
                 "REST APIs": {},
                 "BankID": {},
                 "Software Architecture": {
-                    "description": "Designed the overall commerce and business platform as the sole developer.",
+                    "description": "As the sole developer, I drew on the architecture of Showroom when designing Nordengren AI’s e-commerce and business platform.",
                     "keySkill": true
                 },
                 "Distributed Monolith": {},
@@ -746,7 +746,7 @@
                         "REST APIs": {},
                         "BankID": {},
                         "Software Architecture": {
-                            "description": "Designed the overall commerce and business platform as the sole developer.",
+                            "description": "I designed the customer-facing applications, APIs and data model for the commerce platform.",
                             "keySkill": true
                         },
                         "Distributed Monolith": {},

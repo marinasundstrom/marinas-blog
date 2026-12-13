@@ -28,7 +28,7 @@
                 "Education"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2009,
+            "FirstDocumentedYear": 2008,
             "RelatedSkills": {},
             "stacks": [
                 "dotnet-backend",
@@ -238,7 +238,7 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2014,
+            "FirstDocumentedYear": 2008,
             "RelatedSkills": {
                 ".NET Framework": {
                     "Type": "Related"
@@ -266,10 +266,11 @@
             "Comment": "Extensive earlier experience building and maintaining Windows applications and enterprise systems.",
             "Contexts": [
                 "Professional",
-                "Independent"
+                "Independent",
+                "Education"
             ],
             "LastDocumentedYear": 2016,
-            "FirstDocumentedYear": 2014,
+            "FirstDocumentedYear": 2008,
             "RelatedSkills": {
                 "Silverlight": {
                     "Type": "Related"
@@ -385,7 +386,7 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2022,
-            "FirstDocumentedYear": 2014,
+            "FirstDocumentedYear": 2008,
             "ExperienceSummary": "Experience across industrial and commercial desktop applications",
             "RelatedSkills": {
                 ".NET": {
@@ -513,7 +514,8 @@
             },
             "Comment": "Earlier experience with JavaScript-based services and operational applications at Teleservice.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
             "LastDocumentedYear": 2016,
             "FirstDocumentedYear": 2014,
@@ -2086,7 +2088,7 @@
                 "Education"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2009,
+            "FirstDocumentedYear": 2008,
             "RelatedSkills": {},
             "stacks": [
                 "compiler-tooling"
@@ -2100,7 +2102,7 @@
                 "Education"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2009,
+            "FirstDocumentedYear": 2008,
             "RelatedSkills": {
                 "Developer Experience": {
                     "Type": "Related"
@@ -2452,7 +2454,7 @@
         "Linux": {
             "Level": 3,
             "Comment": "Used Linux environments for development, containers and hosting experiments.",
-            "FirstDocumentedYear": 2017,
+            "FirstDocumentedYear": 2015,
             "LastDocumentedYear": 2018,
             "Contexts": [
                 "Independent"

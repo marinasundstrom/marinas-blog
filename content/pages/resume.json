@@ -2683,6 +2683,147 @@
                     "description": "Structured the compiler around language processing, code generation and diagnostics."
                 }
             }
+        },
+        {
+            "id": "virtual-computer",
+            "title": "Virtual Computer",
+            "subtitle": "An instruction set simulator",
+            "type": "Independent",
+            "startDate": "2008",
+            "endDate": "2008",
+            "description": "I built a desktop application that let me watch a virtual computer execute instructions. I could see how each instruction changed the values in its registers.",
+            "skills": {
+                "C#": {
+                    "keySkill": true,
+                    "description": "I wrote the code that read and executed my own instruction set."
+                },
+                "WPF": {
+                    "keySkill": true,
+                    "description": "I displayed the register values as the instructions ran."
+                },
+                ".NET": {},
+                "Desktop application development": {}
+            }
+        },
+        {
+            "id": "c-micro",
+            "title": "C Micro",
+            "subtitle": "My first compiler",
+            "type": "Educational",
+            "startDate": "2008",
+            "endDate": "2009",
+            "timelineHighlight": true,
+            "repository": "https://github.com/marinasundstrom/cmicro-compiler",
+            "contexts": {
+                "Developer tooling": {}
+            },
+            "description": "For my final school project, I designed a small language inspired by C and C#. I wrote a compiler that turned programs in that language into executable .NET code.",
+            "skills": {
+                "Programming language design": {
+                    "keySkill": true,
+                    "description": "I drew on C and C# when designing the syntax of C Micro."
+                },
+                "Compiler Architecture": {
+                    "keySkill": true,
+                    "description": "I parsed the source code and used Reflection Emit to generate intermediate language instructions."
+                },
+                "C#": {
+                    "description": "I implemented the compiler in C#."
+                },
+                ".NET Framework": {}
+            }
+        },
+        {
+            "id": "osterlentracker",
+            "title": "Österlentracker",
+            "subtitle": "Live lightning map and SMS alerts",
+            "type": "Independent",
+            "startDate": "2015",
+            "endDate": "2016",
+            "timelineHighlight": true,
+            "contexts": {
+                "Communication systems": {}
+            },
+            "description": "I worked with friends and colleagues on a website where people could follow local lightning activity on a map and receive SMS alerts. I built and ran the notification service on a Raspberry Pi with a GSM modem.",
+            "skills": {
+                "System Integration": {
+                    "keySkill": true,
+                    "description": "We used lightning data from Blitzortung to update the live map."
+                },
+                "C#": {
+                    "keySkill": true,
+                    "description": "I ported a task queue from JavaScript to C# to queue outgoing alerts."
+                },
+                "Hardware Integration": {
+                    "keySkill": true,
+                    "description": "I connected the SMS service to a GSM modem on a Raspberry Pi."
+                },
+                "Serial Communication": {
+                    "description": "I used AT commands to communicate with the modem."
+                },
+                "Linux": {
+                    "description": "I ran the C# service on Linux using Mono."
+                },
+                "Node.js": {
+                    "description": "We used Node.js for the website backend."
+                },
+                ".NET": {}
+            }
+        },
+        {
+            "id": "http-listener",
+            "title": "HttpListener",
+            "subtitle": "Remote control for a Windows IoT application",
+            "type": "Independent",
+            "startDate": "2016",
+            "openSource": true,
+            "repository": "https://github.com/marinasundstrom/HttpListener",
+            "contexts": {
+                "Developer tooling": {}
+            },
+            "description": "I wanted to control an RGB LED on a Raspberry Pi over HTTP. The Windows IoT application lacked the listener API I needed, so I built one using the underlying Windows APIs.",
+            "skills": {
+                "API Design": {
+                    "keySkill": true,
+                    "description": "I modelled the interface on the .NET HttpListener API so the application could receive HTTP requests."
+                },
+                "Internet of things (IoT)": {
+                    "keySkill": true,
+                    "description": "I used the listener to control the LED application remotely."
+                },
+                ".NET": {},
+                "Windows": {}
+            }
+        },
+        {
+            "id": "showroom",
+            "title": "Showroom",
+            "subtitle": "Presenting consultants to prospective customers",
+            "type": "Independent",
+            "startDate": "2018",
+            "timelineHighlight": true,
+            "repository": "https://github.com/marinasundstrom/showroom",
+            "contexts": {
+                "Business systems": {}
+            },
+            "description": "I explored how consultants could maintain their profiles, managers could present them to customers and customers could respond. I later brought parts of Showroom into YourBrand.",
+            "skills": {
+                "Software Architecture": {
+                    "keySkill": true,
+                    "description": "I organized the code by feature around the tasks each user needed to perform."
+                },
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "I built the web interface for presenting consultant profiles."
+                },
+                "Domain Modelling": {
+                    "description": "I modelled how consultants, customers and presentations related to one another."
+                },
+                "C#": {},
+                ".NET": {},
+                "ASP.NET Core": {},
+                "JavaScript": {}
+            }
         }
     ]
 }

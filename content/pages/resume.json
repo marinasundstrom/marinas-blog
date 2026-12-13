@@ -2753,7 +2753,7 @@
         {
             "id": "osterlentracker",
             "title": "Österlentracker",
-            "subtitle": "Live lightning map and SMS alerts",
+            "subtitle": "Community lightning tracking service",
             "type": "Independent",
             "startDate": "2015",
             "endDate": "2016",
@@ -2762,78 +2762,73 @@
                 "Communication systems": {}
             },
             "description": "I worked with friends and colleagues on a website where people could follow local lightning activity on a live map and sign up for SMS alerts.",
-            "skills": {
-                "System Integration": {
-                    "keySkill": true,
-                    "description": "We initially extracted lightning activity from the Blitzortung website and later started working with the underlying data directly."
+            "projects": [
+                {
+                    "id": "osterlentracker-map",
+                    "title": "Live lightning map",
+                    "description": "We built a map that showed local lightning activity as new data arrived from Blitzortung.",
+                    "skills": {
+                        "System Integration": {
+                            "keySkill": true,
+                            "description": "We initially extracted lightning activity from the Blitzortung website and later started working with the underlying data directly."
+                        },
+                        "Node.js": {
+                            "keySkill": true,
+                            "description": "We used Node.js for the backend that supplied the live map."
+                        }
+                    }
                 },
-                "Node.js": {
-                    "keySkill": true,
-                    "description": "We used Node.js for the backend that supplied the live map."
+                {
+                    "id": "osterlentracker-sms",
+                    "title": "SMS notification service",
+                    "contexts": {
+                        "Communication systems": {}
+                    },
+                    "description": "I rewrote the SMS alert service in C# and ran it on a Raspberry Pi at home. The service queued outgoing alerts and sent them through a GSM modem.",
+                    "skills": {
+                        "C#": {
+                            "keySkill": true,
+                            "description": "I ported a task queue from JavaScript to C# to queue outgoing alerts."
+                        },
+                        "Hardware Integration": {
+                            "keySkill": true,
+                            "description": "I connected the SMS service to a GSM modem on a Raspberry Pi."
+                        },
+                        "Serial Communication": {
+                            "description": "I used AT commands to communicate with the modem."
+                        },
+                        "Linux": {
+                            "keySkill": true,
+                            "description": "I used Mono to run the .NET service on Linux on the Raspberry Pi."
+                        },
+                        ".NET": {}
+                    }
+                },
+                {
+                    "id": "osterlentracker-community",
+                    "title": "Experimental community website",
+                    "contexts": {
+                        "Prototyping": {}
+                    },
+                    "description": "I started an experimental rewrite of Österlentracker to explore how the site could feel more like a community. I tried an early version of ASP.NET Core, but it wasn’t ready for what we needed, so we never shipped the rewrite.",
+                    "skills": {
+                        "ASP.NET Core": {
+                            "keySkill": true,
+                            "description": "I used an early build of ASP.NET Core to prototype the new site."
+                        },
+                        "SignalR": {
+                            "keySkill": true,
+                            "description": "I explored real-time updates for the site with SignalR."
+                        },
+                        "Entity Framework": {
+                            "description": "I used Entity Framework for data access in the prototype."
+                        },
+                        "PostgreSQL": {
+                            "description": "I used PostgreSQL as the database for the experimental site."
+                        }
+                    }
                 }
-            }
-        },
-        {
-            "id": "osterlentracker-sms",
-            "title": "Österlentracker SMS service",
-            "subtitle": "Lightning alerts from a Raspberry Pi",
-            "type": "Independent",
-            "startDate": "2015",
-            "endDate": "2016",
-            "integratedInto": "independent:osterlentracker",
-            "contexts": {
-                "Communication systems": {}
-            },
-            "description": "I rewrote the SMS alert service in C# and ran it on a Raspberry Pi at home. The service queued outgoing alerts and sent them through a GSM modem.",
-            "skills": {
-                "C#": {
-                    "keySkill": true,
-                    "description": "I ported a task queue from JavaScript to C# to queue outgoing alerts."
-                },
-                "Hardware Integration": {
-                    "keySkill": true,
-                    "description": "I connected the SMS service to a GSM modem on a Raspberry Pi."
-                },
-                "Serial Communication": {
-                    "description": "I used AT commands to communicate with the modem."
-                },
-                "Linux": {
-                    "keySkill": true,
-                    "description": "I used Mono to run the .NET service on Linux on the Raspberry Pi."
-                },
-                ".NET": {}
-            }
-        },
-        {
-            "id": "osterlentracker-community",
-            "title": "Österlentracker community prototype",
-            "subtitle": "An experimental rewrite of the lightning map website",
-            "type": "Independent",
-            "startDate": "2015",
-            "endDate": "2016",
-            "contexts": {
-                "Prototyping": {}
-            },
-            "influencedBy": {
-                "independent:osterlentracker": "The existing lightning map was the starting point for the community site."
-            },
-            "description": "I started an experimental rewrite of Österlentracker to explore how the site could feel more like a community. I tried an early version of ASP.NET Core, but it wasn’t ready for what we needed, so we never shipped the rewrite.",
-            "skills": {
-                "ASP.NET Core": {
-                    "keySkill": true,
-                    "description": "I used an early build of ASP.NET Core to prototype the new site."
-                },
-                "SignalR": {
-                    "keySkill": true,
-                    "description": "I explored real-time updates for the site with SignalR."
-                },
-                "Entity Framework": {
-                    "description": "I used Entity Framework for data access in the prototype."
-                },
-                "PostgreSQL": {
-                    "description": "I used PostgreSQL as the database for the experimental site."
-                }
-            }
+            ]
         },
         {
             "id": "http-listener",

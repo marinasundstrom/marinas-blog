@@ -73,6 +73,16 @@
                 <AchievementList Items="@Model.Achievements" />
             </section>
         }
+        @if (Model is StandaloneProject { Projects.Length: > 0 } parent)
+        {
+            <section class="experience-detail-section">
+                <h6 class="detail-heading">Sub-projects</h6>
+                @foreach (var child in parent.Projects)
+                {
+                    <ResumeProjectView @key="child" Model="@child" ShowType="false" />
+                }
+            </section>
+        }
         <AppliedSkills Skills="@Model.Skills" />
     </div>
 </details>

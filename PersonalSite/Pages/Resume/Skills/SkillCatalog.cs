@@ -23,10 +23,9 @@ internal sealed class SkillCatalog
         experiences = GetApplications(data.Resume.Document.Experience)
             .ToLookup(x => x.Name, x => x.Application, StringComparer.OrdinalIgnoreCase);
 
-        projects = data.Resume.Document.Projects
-            .InResumeOrder()
-            .SelectMany(project => (project.Skills ?? []).Select(pair =>
-                (pair.Key, Application: new SkillProject(project, pair.Value))))
+        projects = data.Resume.Document.StandaloneEntries()
+            .SelectMany(entry => entry.Project.Skills.Select(pair =>
+                (pair.Key, Application: new SkillProject(entry, pair.Value))))
             .ToLookup(x => x.Key, x => x.Application, StringComparer.OrdinalIgnoreCase);
 
         foreach (var (area, skills) in data.Resume.SkillAreas)
@@ -44,7 +43,7 @@ internal sealed class SkillCatalog
 
         // A role can mention a skill that has no catalogue entry yet.
         var examples = experiences[name].Select(x => x.ProjectTitle ?? x.Experience.Company)
-            .Concat(projects[name].Select(x => x.Project.Title)).Distinct().ToArray();
+            .Concat(projects[name].Select(x => x.Entry.Title)).Distinct().ToArray();
         return examples.Length == 0 ? null : $"Applied in {string.Join(", ", examples)}";
     }
 
@@ -59,7 +58,7 @@ internal sealed class SkillCatalog
     }
 
     public record SkillExperience(Experience Experience, ExperienceSkill Application, string? ProjectTitle = null);
-    public record SkillProject(ExperienceProject Project, ExperienceSkill Application);
+    public record SkillProject(StandaloneEntry Entry, ExperienceSkill Application);
 
     private static IEnumerable<(string Name, SkillExperience Application)> GetApplications(IEnumerable<Experience> roles)
     {
@@ -128,8 +127,8 @@ internal sealed class SkillCatalog
             foreach (var project in experience.Projects ?? [])
                 Add($"{experience.Company} · {project.Title}", project.FormatPeriod() ?? period, project.Skills);
         }
-        foreach (var project in data.Resume.Document.Projects ?? [])
-            Add(project.Title, project.FormatPeriod() ?? string.Empty, project.Skills);
+        foreach (var entry in data.Resume.Document.StandaloneEntries())
+            Add(entry.Title, entry.Period ?? string.Empty, entry.Project.Skills);
         foreach (var entry in evidence.OrderByDescending(x => x.Skills.Length).ThenByDescending(x => x.Period, StringComparer.Ordinal))
             yield return entry;
     }

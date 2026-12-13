@@ -44,7 +44,7 @@
 
     protected override void OnParametersSet()
     {
-        var projects = Resume.Experience.SelectMany(role => role.Projects).Concat(Resume.Projects);
+        var projects = Resume.Experience.SelectMany(role => role.Projects).Concat(Resume.StandaloneEntries().Select(entry => entry.Project));
         names = Resume.Experience.SelectMany(role => role.Contexts.Keys)
             .Concat(projects.SelectMany(project => project.Contexts.Keys))
             .Distinct().Order(StringComparer.OrdinalIgnoreCase).ToArray();

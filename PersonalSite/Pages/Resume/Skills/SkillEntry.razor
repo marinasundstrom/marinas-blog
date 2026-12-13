@@ -103,9 +103,9 @@
                             <h6 class="skill-applications-heading mt-3">Standalone projects</h6>
                             @foreach (var application in standaloneProjects)
                             {
-                                var project = application.Project;
-                                <SkillApplication Title="@project.Title" Subtitle="@project.Subtitle"
-                                                  Period="@project.FormatPeriod()"
+                                var entry = application.Entry;
+                                <SkillApplication Title="@entry.Title" Subtitle="@entry.Project.Subtitle"
+                                                  Period="@entry.Period"
                                                   KeySkill="@application.Application.KeySkill"
                                                   Description="@application.Application.Description" />
                             }

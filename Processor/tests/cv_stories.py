@@ -21,7 +21,12 @@ for role in resume["experience"]:
         suffix = project.get("id") or f"{index}:{project['title']}"
         projects[f"{key}:project:{suffix}"] = project
 for project in resume["projects"]:
-    projects[f"independent:{project.get('id') or project['title']}"] = project
+    for entry in [project, *project.get("projects", [])]:
+        if entry is not project:
+            assert entry.get("id") and "projects" not in entry, entry["title"]
+        key = f"independent:{entry.get('id') or entry['title']}"
+        assert key not in projects, key
+        projects[key] = entry
 nodes.update(projects)
 
 for key, project in projects.items():

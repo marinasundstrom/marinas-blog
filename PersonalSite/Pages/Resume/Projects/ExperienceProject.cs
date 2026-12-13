@@ -4,6 +4,18 @@ using PersonalSite.Pages.Resume.Skills;
 
 namespace PersonalSite.Pages.Resume.Projects;
 
+public sealed class StandaloneProject : ExperienceProject
+{
+    [JsonPropertyName("projects")]
+    public ExperienceProject[] Projects { get; set; } = [];
+}
+
+internal record StandaloneEntry(ExperienceProject Project, StandaloneProject? Parent)
+{
+    public string Title => Parent is null ? Project.Title : $"{Parent.Title} · {Project.Title}";
+    public string? Period => Project.FormatPeriod() ?? Parent?.FormatPeriod();
+}
+
 public class ExperienceProject
 {
     [JsonPropertyName("productId")]

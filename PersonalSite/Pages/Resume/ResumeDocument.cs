@@ -26,5 +26,15 @@ public class ResumeDocument
     public EducationEntry[] Education { get; set; } = null!;
 
     [JsonPropertyName("projects")]
-    public ExperienceProject[] Projects { get; set; } = [];
+    public StandaloneProject[] Projects { get; set; } = [];
+
+    internal IEnumerable<StandaloneEntry> StandaloneEntries()
+    {
+        foreach (var project in Projects.InResumeOrder())
+        {
+            yield return new(project, null);
+            foreach (var child in project.Projects)
+                yield return new(child, project);
+        }
+    }
 }

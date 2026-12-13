@@ -12,7 +12,7 @@ def read(name):
 resume = read("resume")
 catalog = read("contexts")
 roles = resume["experience"]
-projects = resume["projects"] + [p for role in roles for p in role.get("projects", [])]
+projects = resume["projects"] + [p for parent in roles + resume["projects"] for p in parent.get("projects", [])]
 companies = resume.get("companyContexts", {})
 assert set(companies) <= {role["company"] for role in roles}
 

@@ -150,7 +150,8 @@ public static class CompetencyGraphBuilder
             ExperienceProject project,
             string id,
             string? parentId = null,
-            DateTime? roleStart = null)
+            DateTime? roleStart = null,
+            StandaloneEntry? standalone = null)
         {
             AddNode(new GraphNode(
                 Id: id,
@@ -160,10 +161,10 @@ public static class CompetencyGraphBuilder
                     : "project",
                 Category: project.Subtitle,
                 Description: project.Description,
-                Period: project.FormatPeriod(),
+                Period: standalone?.Period ?? project.FormatPeriod(),
                 Current: project.Current,
                 LastDate: project.EndDate ?? project.StartDate,
-                ProjectTypeLabel: project.Type.Label(),
+                ProjectTypeLabel: standalone?.Parent is null ? project.Type.Label() : "Sub-project",
                 BusinessArea: project.BusinessArea,
                 OpenSource: project.OpenSource,
                 Link: project.Link,
@@ -255,10 +256,13 @@ public static class CompetencyGraphBuilder
 
         // Standalone projects (retain legacy IDs and node type).
 
-        foreach (var project in resume.Projects)
+        foreach (var entry in resume.StandaloneEntries())
         {
+            var (project, parent) = entry;
             var id = StandaloneProjectId(project);
-            AddProject(project, id);
+            AddProject(project, id, standalone: entry);
+            if (parent is not null)
+                AddEdge(StandaloneProjectId(parent), id, "contains");
             if (!string.IsNullOrWhiteSpace(project.OriginCompany))
                 AddEdge(id, AddCompany(project.OriginCompany), "origin");
         }

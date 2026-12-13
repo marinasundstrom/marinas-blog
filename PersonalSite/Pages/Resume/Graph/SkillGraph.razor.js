@@ -26,7 +26,7 @@ const endpoint = n => typeof n === "object" ? n.id : n;
 const edgeKey = e => JSON.stringify([endpoint(e.source), endpoint(e.target), e.type, e.relationshipType]);
 let graphSequence = 0;
 const contextFields = (n, includeKind = true) => [
-    n.company, n.employer && `Via ${n.employer}`, n.category,
+    n.parentProject, n.company, n.employer && `Via ${n.employer}`, n.category,
     includeKind && n.projectTypeLabel, n.businessArea, n.openSource && "Open source"
 ].filter(Boolean);
 const metadata = n => [...contextFields(n), n.period].filter(Boolean);
@@ -180,6 +180,10 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         if (edge.type !== "contains") continue;
         const parent = nodesById.get(endpoint(edge.source));
         const project = nodesById.get(endpoint(edge.target));
+        if (parent?.type === "independent-project") {
+            project.parentProject = parent.label;
+            continue;
+        }
         if (parent?.type !== "experience" || project?.type !== "project") continue;
         project.role = experienceLabel(parent);
         project.company ||= parent.company;
@@ -675,7 +679,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                 lines.push(d.company || "Work project");
                 if (d.period) lines.push(d.period);
             } else if (d.type === "independent-project") {
-                lines.push(d.projectTypeLabel || "Standalone project");
+                lines.push(d.parentProject || d.projectTypeLabel || "Standalone project");
                 if (d.period) lines.push(d.period);
             }
             label.attr("dy", null).selectAll("tspan").data(lines).join("tspan")
@@ -991,6 +995,8 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         const body = article.append("div").attr("class", "graph-groups");
         const otherNode = e => e.source.id === selectedId ? e.target : e.source;
         const groups = d3.group(connections, edge => {
+            if (edge.type === "contains" && edge.source.type === "independent-project")
+                return edge.source.id === selectedId ? "Sub-projects" : "Parent project";
             if (edge.type === "context" && edge.target.category === "Software domain")
                 return edge.source.id === selectedId ? "Software domain" : "Work in this domain";
             return names(edge)[edge.source.id === selectedId ? 0 : 1];
@@ -1033,7 +1039,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             "Experience in industry": "Roles in this industry"
         };
         function priority([, group]) {
-            if (selected.type === "experience" && group[0].type === "contains") return 0;
+            if (group[0].type === "contains" && group[0].source.id === selectedId) return 0;
             return group[0].type === "applied" ? 1 : 2;
         }
         for (const [heading, group] of [...groups].sort((a, b) => priority(a) - priority(b))) {
@@ -1069,7 +1075,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                         if (event.key === "Escape") hidePreview();
                     });
             }
-            const workProjects = selected.type === "experience" && group[0].type === "contains";
+            const childProjects = group[0].type === "contains" && group[0].source.id === selectedId;
             const applications = selected.type === "skill" && group[0].type === "applied";
             const hasSkillNote = edge => Boolean(edge.description?.trim());
             const hasNotes = applications && group.some(hasSkillNote);
@@ -1090,9 +1096,10 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                     if (edge.type === "continued" && other.role) {
                         context = { ...other, company: other.role };
                     }
-                    if (workProjects) {
-                        // The role header already supplies the employer and inherited dates.
-                        context = { ...other, company: null, employer: null, period: other.ownPeriod };
+                    if (childProjects) {
+                        // The parent header already supplies the shared context.
+                        context = { ...other, parentProject: null, company: null, employer: null,
+                            projectTypeLabel: null, period: other.parentProject && other.period !== selected.period ? other.period : other.ownPeriod };
                     }
                     appendMetadata(item, context);
                     if (selected.type === "context" && edge.description) {
@@ -1127,7 +1134,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                 }
                 continue;
             }
-            if (workProjects || group[0].type === "continued") {
+            if (childProjects || group[0].type === "continued") {
                 section.classed("graph-wide", true);
                 cards(section, group);
                 continue;

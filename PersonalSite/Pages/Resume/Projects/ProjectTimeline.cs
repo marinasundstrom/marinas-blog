@@ -3,8 +3,8 @@ namespace PersonalSite.Pages.Resume.Projects;
 internal static class ProjectTimeline
 {
     // Dates retain the precision supplied by the résumé (yyyy or yyyy-MM).
-    public static IOrderedEnumerable<ExperienceProject> InResumeOrder(
-        this IEnumerable<ExperienceProject> projects, bool highlightedFirst = false) =>
+    public static IOrderedEnumerable<T> InResumeOrder<T>(
+        this IEnumerable<T> projects, bool highlightedFirst = false) where T : ExperienceProject =>
         projects.OrderByDescending(project => highlightedFirst && project.Highlight)
             .ThenByDescending(project => project.Current)
             .ThenByDescending(project => project.EndDate ?? project.StartDate, StringComparer.Ordinal)

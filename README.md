@@ -200,6 +200,18 @@ Showroom is a `SideProject` that started between assignments at ESSIQ AB and
 continued independently. Keep the original branding in the description. Keep
 one project entry and preserve its ID as the project evolves.
 
+### Standalone projects with sub-projects
+
+Use a standalone project's optional `projects` array for distinct pieces of work
+within one initiative. Only the parent appears on the timeline and in the main
+project list. Children expand in the order written. Give each child a unique
+`id` across all standalone projects to preserve its `independent:<id>` article
+link when moving it into a group. Nesting is limited to one level.
+
+For example, Österlentracker has a map, an SMS service and a community prototype.
+Their dates default to the parent period. Keep skills, notes and work contexts
+on the entry where they apply so searches point to the relevant work.
+
 ### Project continuity in the Interactive CV
 
 Give projects that continue work on the same product a shared `productId`,

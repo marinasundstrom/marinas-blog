@@ -75,7 +75,9 @@ internal sealed class CvSearch
             {
                 parents.TryGetValue(node.Id, out var parent);
                 var company = node.Company ?? parent?.Company;
-                var title = company is null ? node.Label : $"{node.Label} · {company}";
+                var group = parent?.Type == "independent-project" ? parent.Label : null;
+                var title = group is not null ? $"{group} · {node.Label}"
+                    : company is null ? node.Label : $"{node.Label} · {company}";
                 var fields = new List<Evidence>();
                 foreach (var edge in outgoing[node.Id].Where(e => e.Type == "applied"))
                 {
@@ -95,7 +97,7 @@ internal sealed class CvSearch
                     if (!string.IsNullOrWhiteSpace(name))
                         fields.Add(new(name, Aliases: graph.CompanyAliases.GetValueOrDefault(name.Trim())));
 
-                foreach (var value in new[] { node.Label, node.Category, node.BusinessArea, node.ProjectTypeLabel, node.OpenSource ? "Open source" : null })
+                foreach (var value in new[] { node.Label, group, node.Category, node.BusinessArea, node.ProjectTypeLabel, node.OpenSource ? "Open source" : null })
                     if (!string.IsNullOrWhiteSpace(value)) fields.Add(new(value));
 
                 return new CvEntry(node, title, node.Period ?? parent?.Period, fields.ToArray(), parent?.Id ?? node.Id);

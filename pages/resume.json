@@ -51,6 +51,7 @@
                     "description": "Implemented secure customer authentication.",
                     "keySkill": true
                 },
+                "Software Testing": {},
                 "Microsoft Azure": {},
                 "Azure DevOps": {},
                 "Software Architecture": {
@@ -90,7 +91,7 @@
                         },
                         {
                             "title": "BankID authentication",
-                            "description": "Implemented secure customer authentication."
+                            "description": "I integrated BankID sign-in and helped write unit tests for the services that handled it in the Blazor app. The tests let us check how the app handled authentication without going through the full sign-in flow each time."
                         }
                     ],
                     "skills": {
@@ -106,6 +107,10 @@
                             "keySkill": true
                         },
                         "REST APIs": {
+                            "keySkill": true
+                        },
+                        "Software Testing": {
+                            "description": "I helped write unit tests to verify that the Blazor app’s BankID services behaved as expected.",
                             "keySkill": true
                         },
                         "BankID": {
@@ -2554,9 +2559,13 @@
         {
             "id": "itm8-office-weather",
             "title": "Office Weather",
+            "assessmentFor": {
+                "company": "Itm8",
+                "comment": "This project led to my role at Itm8. The consultant manager was impressed that I’d included unit tests."
+            },
             "type": "HiringAssessment",
             "subtitle": "Full-stack weather forecast application",
-            "description": "A technical recruitment assessment completed in June 2024. Built a .NET 8 application that retrieves weather forecasts from SMHI for itm8 offices in Sweden and Denmark and presents temperatures in a sortable Blazor interface. Implemented an ASP.NET Core API, documented its contract with OpenAPI, generated a typed client with NSwag, and added automated endpoint tests.",
+            "description": "A technical recruitment assessment completed in June 2024. Built a .NET 8 application that retrieves weather forecasts from SMHI for Itm8 offices in Sweden and Denmark and presents temperatures in a sortable Blazor interface. Implemented an ASP.NET Core API, documented its contract with OpenAPI, generated a typed client with NSwag, and added automated endpoint tests.",
             "startDate": "2024-06",
             "endDate": "2024-06",
             "current": false,
@@ -2594,7 +2603,7 @@
                     "description": "Used Task.WhenAll to retrieve weather forecasts concurrently for multiple office locations."
                 },
                 "Software Testing": {
-                    "description": "Implemented endpoint tests, including cases involving failures when retrieving office and weather data."
+                    "description": "I wrote unit tests and covered endpoint failures when retrieving office and weather data."
                 },
                 "Full-Stack Development": {
                     "keySkill": true,
@@ -2604,7 +2613,7 @@
             "achievements": [
                 {
                     "title": "Weather API integration",
-                    "description": "Implemented forecast retrieval from SMHI for itm8 office locations in Sweden and Denmark."
+                    "description": "Implemented forecast retrieval from SMHI for Itm8 office locations in Sweden and Denmark."
                 },
                 {
                     "title": "Generated API client",

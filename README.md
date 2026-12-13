@@ -196,7 +196,7 @@ Run
 
 ## CV skill notes
 
-Record a skill on a role or project when you can explain how you used it.
+Follow the [project and role guidance](EDITORIAL.md#writing-a-cv-entry) when recording skills.
 Keep that note on the specific skill. Add a broader skill separately only
 when it conveys something else about the work.
 

@@ -42,43 +42,11 @@
             "endDate": "2025-05-05",
             "description": "Our small team at Itm8 built a self-service portal for Solid Försäkring customers. I set up the application and helped colleagues get started with Blazor.",
             "skills": {
-                ".NET": {},
-                "C#": {
-                    "keySkill": true
-                },
-                "ASP.NET Core": {
-                    "keySkill": true
-                },
-                "Blazor": {
-                    "description": "Established the initial application structure and helped colleagues adopt Blazor.",
-                    "keySkill": true
-                },
-                "REST APIs": {},
-                "BankID": {
-                    "description": "Implemented secure customer authentication.",
-                    "keySkill": true
-                },
-                "Software Testing": {},
                 "Microsoft Azure": {},
                 "Azure DevOps": {},
-                "Software Architecture": {
-                    "description": "Established the initial Blazor application structure, including component organization and CSS isolation."
-                },
-                "Frontend development": {
-                    "description": "Established the Blazor frontend and translated the supplied UI design into reusable components."
-                },
-                "Backend development": {
-                    "description": "Developed and integrated ASP.NET Core APIs supporting customer self-service functionality."
-                },
                 "Full-Stack Development": {
                     "description": "Worked across the customer-facing application, backend APIs and service integrations.",
                     "keySkill": true
-                },
-                "System Integration": {
-                    "description": "Integrated the customer self-service application with the client's existing BankID service."
-                },
-                "Authentication": {
-                    "description": "Implemented secure customer authentication using BankID."
                 },
                 "JavaScript": {}
             },
@@ -103,7 +71,9 @@
                     ],
                     "skills": {
                         ".NET": {},
-                        "C#": {},
+                        "C#": {
+                            "keySkill": true
+                        },
                         "ASP.NET Core": {
                             "keySkill": true
                         },
@@ -130,9 +100,6 @@
                         },
                         "Backend development": {
                             "description": "Developed and integrated ASP.NET Core APIs supporting customer self-service functionality."
-                        },
-                        "Full-Stack Development": {
-                            "description": "Worked across the customer-facing application, backend APIs and service integrations."
                         },
                         "System Integration": {
                             "description": "Integrated the customer self-service application with the client's existing BankID service.",
@@ -202,39 +169,13 @@
                 "Java": {
                     "keySkill": true
                 },
-                "MySQL": {},
-                "SQL": {},
-                "RabbitMQ": {
-                    "keySkill": true
-                },
-                "Docker": {
-                    "description": "Containerized the main telecommunications application as a proof of concept."
-                },
-                "Kubernetes": {
-                    "description": "Ran the containerized application in Kubernetes as a proof of concept."
-                },
                 "GitHub": {},
-                "Distributed Systems": {},
                 "JSP": {},
                 "JavaScript": {},
-                "Software Architecture": {
-                    "description": "Mapped the monolith architecture and published diagrams in Confluence.",
-                    "keySkill": true
-                },
-                "Backend development": {
-                    "description": "Worked on customer, account and provisioning functionality.",
-                    "keySkill": true
-                },
-                "Monolithic Architecture": {
-                    "description": "Mapped the central Java monolith."
-                },
                 "Jira": {},
                 "Confluent": {},
                 "Serilog": {},
-                "Grafana": {},
-                "Kotlin": {
-                    "description": "Evaluated Kotlin for use in data retention service."
-                }
+                "Grafana": {}
             },
             "projects": [
                 {
@@ -287,6 +228,9 @@
                     ],
                     "skills": {
                         "Java": {},
+                        "Kotlin": {
+                            "description": "Evaluated Kotlin for use in data retention service."
+                        },
                         "RabbitMQ": {
                             "description": "Designed a messaging-based approach to notify downstream systems of user data requiring deletion.",
                             "keySkill": true
@@ -334,33 +278,8 @@
             "departureNote": "CDON made my position redundant in January 2023.",
             "description": "I developed product pages for CDON’s Nordic marketplace and worked on how new product information reached those pages.",
             "skills": {
-                ".NET": {},
-                "C#": {
-                    "keySkill": true
-                },
-                "ASP.NET Core": {
-                    "keySkill": true
-                },
-                "Razor Pages": {
-                    "keySkill": true
-                },
-                "Azure Functions": {
-                    "description": "Extended the product-data processing pipeline to propagate new product information to product pages.",
-                    "keySkill": true
-                },
-                "Microsoft Azure": {},
-                "Azure DevOps": {},
-                "CI/CD": {
-                    "description": "Used Azure DevOps pipelines to release improvements to CDON’s product pages as they were ready."
-                },
                 "Full-Stack Development": {
                     "description": "Developed product pages and supporting data processing."
-                },
-                "Frontend development": {
-                    "description": "Developed the product-page experience."
-                },
-                "Backend development": {
-                    "description": "Extended the product-data pipeline."
                 },
                 "Software Testing": {}
             },
@@ -395,10 +314,7 @@
                         "Microsoft Azure": {},
                         "Azure DevOps": {},
                         "CI/CD": {
-                            "description": "Used CI/CD to ship improvements to individual product-page components."
-                        },
-                        "Full-Stack Development": {
-                            "description": "Developed product pages and supporting data processing."
+                            "description": "I used Azure DevOps pipelines to release improvements to individual product-page components as they were ready."
                         },
                         "Frontend development": {
                             "description": "Developed the product-page experience."
@@ -459,30 +375,15 @@
             "endDate": "2022-09-12",
             "description": "I worked in a small team developing the services behind HSB’s new process for transferring apartment ownership. We coordinated with other teams in the modernization programme.",
             "skills": {
-                ".NET": {},
-                "C#": {
-                    "keySkill": true
-                },
-                "ASP.NET Core": {
-                    "keySkill": true
-                },
                 "Entity Framework Core": {},
                 "Angular": {},
                 "Microsoft Azure": {},
-                "System Integration": {
-                    "description": "Worked on legacy database imports and service integrations for apartment ownership transfer.",
-                    "keySkill": true
-                },
-                "SQL Server": {},
                 "Azure Service Bus": {
                     "description": "Helped colleagues debug local services interacting with shared messaging infrastructure.",
                     "keySkill": true
                 },
                 "Azure DevOps": {},
-                "MassTransit": {},
-                "Backend development": {
-                    "description": "Contributed to backend services for apartment ownership transfer."
-                }
+                "MassTransit": {}
             },
             "projects": [
                 {
@@ -568,30 +469,7 @@
             "startDate": "2022-01-11",
             "endDate": "2022-03-20",
             "description": "I investigated how to handle pet insurance claims in Trygg-Hansa’s existing claims management system.",
-            "skills": {
-                ".NET": {},
-                "C#": {
-                    "keySkill": true
-                },
-                "WPF": {
-                    "description": "Investigated the questionnaire-driven claims workflow in an established WPF and WCF application.",
-                    "keySkill": true
-                },
-                "SQL": {
-                    "keySkill": true
-                },
-                "Batch Processing": {
-                    "description": "Investigated the implications of claims workflow changes for batch processing.",
-                    "keySkill": true
-                },
-                "WCF": {},
-                "Desktop application development": {
-                    "description": "Investigated an established WPF claims-management application."
-                },
-                "Layered Architecture": {
-                    "description": "Investigated business logic across a layered WPF and WCF application."
-                }
-            },
+            "skills": {},
             "projects": [
                 {
                     "id": "0:Claims management",
@@ -602,7 +480,9 @@
                     "description": "I traced how answers to a claims questionnaire affected processing across the desktop application and its services. I also examined how adding pet insurance would affect the databases and batch jobs.",
                     "skills": {
                         ".NET": {},
-                        "C#": {},
+                        "C#": {
+                            "keySkill": true
+                        },
                         "WPF": {
                             "description": "Investigated the questionnaire-driven claims workflow in an established WPF and WCF application.",
                             "keySkill": true
@@ -649,42 +529,14 @@
             "endDate": "2021-09-20",
             "description": "I worked directly with the business owner on a platform for managing orders, subscriptions and invoicing. As the sole developer, I was responsible for its design and implementation, from the data model to the customer websites.",
             "skills": {
-                ".NET": {},
-                "C#": {
-                    "keySkill": true
-                },
-                "ASP.NET Core": {
-                    "keySkill": true
-                },
-                "Blazor": {},
-                "SQL Server": {},
-                "SQL": {},
-                "REST APIs": {},
-                "BankID": {},
-                "Software Architecture": {
-                    "description": "As the sole developer, I drew on the architecture of Showroom when designing Nordengren AI’s e-commerce and business platform.",
-                    "keySkill": true
-                },
-                "Distributed Monolith": {},
-                "Domain Modelling": {
-                    "description": "Designed customer, order and subscription models, including recurrence and delivery generation.",
-                    "keySkill": true
-                },
                 "Product Engineering": {
                     "description": "Translated evolving business needs into software while working directly with the business owner.",
                     "keySkill": true
                 },
-                "Entity Framework Core": {},
                 "TypeScript": {},
                 "Bootstrap": {},
                 "Full-Stack Development": {
                     "description": "Built the commerce platform across UI, APIs and persistence."
-                },
-                "Backend development": {
-                    "description": "Implemented business logic, persistence and APIs."
-                },
-                "Frontend development": {
-                    "description": "Developed customer-facing applications."
                 },
                 "Git": {
                     "description": "Introduced Git into the development workflow."
@@ -737,7 +589,9 @@
                     ],
                     "skills": {
                         ".NET": {},
-                        "C#": {},
+                        "C#": {
+                            "keySkill": true
+                        },
                         "ASP.NET Core": {
                             "keySkill": true
                         },
@@ -751,7 +605,7 @@
                         "NSwag": {},
                         "BankID": {},
                         "Software Architecture": {
-                            "description": "I designed the customer-facing applications, APIs and data model for the commerce platform.",
+                            "description": "As the sole developer, I drew on Showroom’s architecture when designing the customer-facing applications, APIs and data model for Nordengren AI’s commerce platform.",
                             "keySkill": true
                         },
                         "Clean Architecture": {
@@ -762,13 +616,7 @@
                             "description": "Designed customer, order and subscription models, including recurrence and delivery generation.",
                             "keySkill": true
                         },
-                        "Product Engineering": {
-                            "description": "Translated evolving business needs into software while working directly with the business owner."
-                        },
                         "Entity Framework Core": {},
-                        "Full-Stack Development": {
-                            "description": "Built the commerce platform across UI, APIs and persistence."
-                        },
                         "Backend development": {
                             "description": "Implemented business logic, persistence and APIs."
                         },
@@ -812,25 +660,8 @@
             "endDate": "2020-05-01",
             "description": "I worked directly with the business owner on how customers signed up for insurance online. I continued developing the platform when I moved from consulting to a full-time role.",
             "skills": {
-                ".NET": {},
-                "C#": {
-                    "keySkill": true
-                },
-                "ASP.NET Core": {
-                    "keySkill": true
-                },
-                "Blazor": {
-                    "keySkill": true
-                },
-                "BankID": {
-                    "description": "Implemented customer onboarding and authentication using BankID.",
-                    "keySkill": true
-                },
                 "Full-Stack Development": {
                     "description": "Developed the insurance commerce solution across frontend and backend."
-                },
-                "Authentication": {
-                    "description": "Implemented BankID onboarding."
                 }
             },
             "projects": [
@@ -860,9 +691,6 @@
                         "BankID": {
                             "description": "Implemented customer onboarding and authentication using BankID.",
                             "keySkill": true
-                        },
-                        "Full-Stack Development": {
-                            "description": "Developed the insurance commerce solution across frontend and backend."
                         },
                         "Authentication": {
                             "description": "Implemented BankID onboarding."
@@ -925,39 +753,8 @@
             "endDate": "2019-12-30",
             "description": "I worked on a new release of PlantMaster, the software used to manage production in processing and packaging plants. A major part of my work was bringing two versions of the codebase back together.",
             "skills": {
-                ".NET": {},
-                "C#": {
-                    "keySkill": true
-                },
-                "ASP.NET": {
-                    "keySkill": true
-                },
-                "WPF": {
-                    "description": "Assisted in developing a database migration tool.",
-                    "keySkill": true
-                },
-                "XAML": {},
-                "React": {},
-                "SQL": {},
-                "Refactoring": {
-                    "description": "Played a central role in consolidating two diverged repositories and restructuring duplicated projects.",
-                    "keySkill": true
-                },
                 "Azure DevOps": {},
-                "Software Architecture": {},
-                "REST APIs": {},
-                "MVVM": {},
-                "Full-Stack Development": {},
-                "Frontend development": {},
-                "Backend development": {},
-                "Desktop application development": {
-                    "description": "Assisted with a WPF database migration tool."
-                },
-                "ASP.NET Web API": {},
-                "Automated UI Testing": {
-                    "title": "Automated UI testing evaluation",
-                    "description": "Explored automated UI testing approaches for WPF-based tools."
-                }
+                "Full-Stack Development": {}
             },
             "projects": [
                 {
@@ -987,7 +784,9 @@
                         "C#": {
                             "keySkill": true
                         },
-                        "ASP.NET": {},
+                        "ASP.NET": {
+                            "keySkill": true
+                        },
                         "WPF": {
                             "description": "Assisted in developing a database migration tool.",
                             "keySkill": true
@@ -1004,7 +803,6 @@
                         "Software Architecture": {},
                         "REST APIs": {},
                         "MVVM": {},
-                        "Full-Stack Development": {},
                         "Frontend development": {},
                         "Backend development": {},
                         "Desktop application development": {
@@ -1043,31 +841,8 @@
             "endDate": "2018-11-30",
             "description": "I developed features for managing Axis camera systems. The team was restructuring the desktop application to make it easier to maintain and test and to support future cloud services.",
             "skills": {
-                ".NET": {},
-                "C#": {
-                    "keySkill": true
-                },
-                "WPF": {
-                    "keySkill": true
-                },
-                "XAML": {},
                 "SOLID Design": {},
-                "Automated testing": {
-                    "keySkill": true
-                },
-                "Contract testing": {
-                    "keySkill": true
-                },
-                "Pact": {
-                    "description": "Investigated Pact for contract testing of service integrations."
-                },
-                "Frontend development": {},
-                "Desktop application development": {
-                    "description": "Developed functionality for the Windows camera management application."
-                },
-                "Software Testing": {
-                    "description": "Contributed in an environment restructuring for automated testing and investigated contract testing."
-                }
+                "Frontend development": {}
             },
             "projects": [
                 {
@@ -1144,18 +919,11 @@
                 "JavaScript": {
                     "keySkill": true
                 },
-                "Ractive.js": {},
-                "React": {
-                    "description": "Contributed to the Door Station installer interface.",
-                    "keySkill": true
-                },
-                "Redux": {},
                 "REST APIs": {
                     "keySkill": true
                 },
                 "Product Engineering": {},
                 "Hardware Integration": {
-                    "description": "Implemented the user-interface integration for SimonsVoss smart locks.",
                     "keySkill": true
                 },
                 "Frontend development": {}
@@ -1264,29 +1032,7 @@
             "startDate": "2017-02-01",
             "endDate": "2017-05-01",
             "description": "I built the search feature for Skanska’s new intranet as the company moved away from SharePoint.",
-            "skills": {
-                ".NET": {},
-                "C#": {
-                    "keySkill": true
-                },
-                "JavaScript": {
-                    "keySkill": true
-                },
-                "Web development": {},
-                "ASP.NET": {},
-                "ASP.NET Web API": {
-                    "keySkill": true
-                },
-                "Episerver": {},
-                "System Integration": {
-                    "description": "Connected the intranet to an external search platform through authenticated APIs.",
-                    "keySkill": true
-                },
-                "Frontend development": {},
-                "Authentication": {
-                    "description": "Implemented authenticated access to protected search content."
-                }
-            },
+            "skills": {},
             "projects": [
                 {
                     "title": "Enterprise search integration",
@@ -1351,24 +1097,6 @@
                 "C#": {
                     "keySkill": true
                 },
-                "C++": {
-                    "keySkill": true
-                },
-                "MFC": {},
-                "WCF": {
-                    "keySkill": true
-                },
-                "SQL Server": {},
-                "Desktop application development": {
-                    "description": "Worked within a mixed native and managed medical-device application."
-                },
-                "HTML": {},
-                "CSS": {},
-                "REST APIs": {},
-                "TypeScript": {
-                    "description": "Built a web application for uploading files through a web API."
-                },
-                "Web development": {},
                 "Full-Stack Development": {}
             },
             "projects": [
@@ -1425,7 +1153,8 @@
                     "description": "I built a web interface that let users select a file and upload it through a web API.",
                     "skills": {
                         "TypeScript": {
-                            "keySkill": true
+                            "keySkill": true,
+                            "description": "Built a web application for uploading files through a web API."
                         },
                         "HTML": {},
                         "CSS": {},
@@ -1459,27 +1188,7 @@
             "startDate": "2016-05-01",
             "endDate": "2016-07-01",
             "description": "I maintained the system staff used to quote and book charter flights. I also explored how to update the interface while keeping the existing business logic.",
-            "skills": {
-                ".NET": {},
-                "C#": {
-                    "keySkill": true
-                },
-                "ASP.NET": {},
-                "Knockout.js": {},
-                "SQL Server": {
-                    "keySkill": true
-                },
-                "ASP.NET Web Forms": {
-                    "description": "Maintained an existing charter-flight quotation and booking application.",
-                    "keySkill": true
-                },
-                "Legacy Modernization": {
-                    "description": "Explored incremental modernization of the charter booking application."
-                },
-                "Stored Procedures": {
-                    "description": "Used existing stored procedures in a modernization prototype."
-                }
-            },
+            "skills": {},
             "projects": [
                 {
                     "title": "Charter flight quotation and booking",
@@ -1548,16 +1257,12 @@
                 "C#": {
                     "keySkill": true
                 },
-                "WPF": {},
                 "MVVM": {},
                 "Serial Communication": {},
                 "PHP": {},
                 "JavaScript": {},
-                "jQuery": {},
                 "Node.js": {},
                 "MySQL": {},
-                "SQL": {},
-                "SQL Server": {},
                 "ASP.NET MVC": {},
                 "System Integration": {
                     "description": "Integrated customer registers and ticketing systems with internal applications for provisioning and incident handling.",
@@ -1581,9 +1286,6 @@
                     "description": "Developed early practical understanding of testing."
                 },
                 "C++": {},
-                "Knockout.js": {
-                    "description": "Introduced Knockout.js to add interactivity to the BLIS alarm monitoring interface."
-                },
                 "Git": {}
             },
             "projects": [
@@ -1683,7 +1385,7 @@
                         "JavaScript": {},
                         "Knockout.js": {
                             "keySkill": true,
-                            "description": "Introduced Knockout.js for interactivity in the monitoring interface."
+                            "description": "Introduced Knockout.js to add interactivity to the BLIS alarm monitoring interface."
                         }
                     }
                 },

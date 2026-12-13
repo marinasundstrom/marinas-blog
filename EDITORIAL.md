@@ -38,6 +38,14 @@ feature or investigation, name the task and the system it involved, such as
 “Installer interface for Axis Door Station”. Keep the product name on its own
 when the project covered the product itself.
 
+Record a skill where the work happened. If a single project explains it,
+put the skill and its note on that project. For example, BankID belongs on
+My Pages. Reserve role entries for shared skills, responsibilities outside
+the listed projects and broad descriptions of the role, such as software
+development. Keep a project-level example of a shared skill when it explains
+how you applied it there. Avoid copying a project's list onto its parent
+role, since each registration can appear separately in search results.
+
 Choose key skills by reading the entry with Additional skills collapsed.
 Which skills explain the main task and my contribution? Three to five often
 tell the story, and a narrow task may need only one. Choose independently

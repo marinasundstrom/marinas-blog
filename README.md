@@ -155,6 +155,8 @@ Adding a link here leaves Portfolio selection and CV work samples unchanged.
 
 Choose previews in display order in `content/pages/portfolio.json`. Use CV graph project IDs in `featuredProjects` and `moreProjects` and keys from `work-samples.json` in `featuredSamples` and `moreSamples`. Only featured entries appear on the Selected tab. Project previews open their Interactive CV articles. Work sample titles and images open the sample directly. A secondary link opens the first linked project or, for skill-only samples, the first linked skill.
 
+A work sample can set `portfolioTitle` in `work-samples.json` to override its Portfolio heading, for example when videos cover the same exploration in different languages. The CV retains the original project and video titles.
+
 Projects supply the short description, key skills and optional `screenshots` (each with `src` under `/assets/` and descriptive `alt` text). Portfolio displays the screenshots together. The article shows the gallery and individual work sample links.
 
 ## CV work samples

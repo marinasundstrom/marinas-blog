@@ -7,9 +7,10 @@ namespace PersonalSite.Pages.Portfolio;
 
 public record PortfolioEntry(GraphNode Project, GraphNode[] Skills, WorkSample? Sample = null)
 {
-    public string Title => Sample is null || Project.ProjectTypeLabel == ExperienceProjectType.Exploration.Label()
-        ? Project.Label
-        : Sample.Title;
+    public string Title => Sample?.PortfolioTitle ??
+        (Sample is null || Project.ProjectTypeLabel == ExperienceProjectType.Exploration.Label()
+            ? Project.Label
+            : Sample.Title);
 
     public string Destination => Sample is null ? Project.ArticlePath
         : Sample.Url.StartsWith(SiteMetadata.SiteUrl + "/articles/", StringComparison.Ordinal)

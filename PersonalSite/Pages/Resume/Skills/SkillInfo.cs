@@ -9,6 +9,8 @@ public class SkillInfo
     /// </summary>
     public int Level { get; set; }
 
+    public string[]? Aliases { get; set; }
+
     public int? FirstDocumentedYear { get; set; }
 
     public int? LastDocumentedYear { get; set; }

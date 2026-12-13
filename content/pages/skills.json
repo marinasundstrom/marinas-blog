@@ -1196,6 +1196,7 @@
             ]
         },
         "System Design": {
+            "Aliases": ["System Architecture"],
             "Level": 4,
             "Comment": "Experience connecting application components, data, integrations and infrastructure into working systems.",
             "RelatedSkills": {},

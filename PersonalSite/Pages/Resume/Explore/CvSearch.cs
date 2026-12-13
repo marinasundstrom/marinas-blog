@@ -29,6 +29,7 @@ internal sealed class CvSearch
 {
     private readonly CvEntry[] entries;
     private readonly Dictionary<string, GraphNode> skills;
+    private readonly Dictionary<string, GraphNode> skillAliases;
     private readonly Dictionary<string, GraphNode> contexts;
 
     public GraphNode? Context(string term) => contexts.GetValueOrDefault(term);
@@ -49,14 +50,15 @@ internal sealed class CvSearch
 
     public IReadOnlyDictionary<string, string[]> SkillsByCategory { get; }
 
-    public GraphNode? Skill(string term) => skills.GetValueOrDefault(term);
+    public GraphNode? Skill(string term) => skills.GetValueOrDefault(term) ?? skillAliases.GetValueOrDefault(term);
 
-    public IEnumerable<GraphNode> Complete(string fragment) => skills.Keys.Concat(contexts.Keys)
+    public IEnumerable<GraphNode> Complete(string fragment) => skills.Keys.Concat(skillAliases.Keys).Concat(contexts.Keys)
         .Where(name => name.Contains(fragment, StringComparison.OrdinalIgnoreCase))
         .OrderByDescending(name => name == "Microsoft Azure" && "Azure".StartsWith(fragment, StringComparison.OrdinalIgnoreCase))
         .ThenByDescending(name => name.StartsWith(fragment, StringComparison.OrdinalIgnoreCase))
         .ThenBy(name => name, StringComparer.OrdinalIgnoreCase)
-        .Select(name => Skill(name) ?? contexts[name]);
+        .Select(name => Skill(name) ?? contexts[name])
+        .DistinctBy(node => node.Id);
 
     public CvSearch(ResumeData data)
     {
@@ -65,6 +67,9 @@ internal sealed class CvSearch
         var nodes = graph.Nodes.ToDictionary(n => n.Id);
         skills = graph.Nodes.Where(n => n.Type == "skill")
             .ToDictionary(n => n.Label, StringComparer.OrdinalIgnoreCase);
+        skillAliases = skills.Values.SelectMany(skill => (skill.Article?.SkillAliases ?? [])
+                .Select(alias => (alias, skill)))
+            .ToDictionary(pair => pair.alias, pair => pair.skill, StringComparer.OrdinalIgnoreCase);
         // Match the same descendants as the skill article, without adding inferred
         // fields to entries or changing the notes and levels of the applied skills.
         evidenceLabels = skills.Values.ToDictionary(skill => skill.Label,
@@ -126,14 +131,14 @@ internal sealed class CvSearch
             .ToLookup(pair => pair.Item1, pair => nodes[pair.Item2]);
     }
 
-    public static string[] Parse(string input) => input.Split([',', ';', '\n'],
+    public string[] Parse(string input) => input.Split([',', ';', '\n'],
             StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
         .Select(term => term.ToLowerInvariant() switch
         {
             "csharp" => "C#",
             "dotnet" => ".NET",
             "azure" => "Microsoft Azure",
-            _ => term
+            _ => Skill(term)?.Label ?? term
         }).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
 
     public CvMatch[] Find(string[] terms, IReadOnlyDictionary<string, int>? minimums = null)

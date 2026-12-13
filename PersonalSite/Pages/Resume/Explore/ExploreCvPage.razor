@@ -7,7 +7,7 @@
 
 <ResumeContainer Title="Explore CV" CurrentPath="/cv/explore">
     <article class="explore-cv">
-        @{ var entered = CvSearch.Parse(input); }
+        @{ var entered = search?.Parse(input) ?? []; }
         <div class="d-print-none">
             @if (failed)
             {
@@ -41,7 +41,7 @@
                     <div role="search">
                         <label class="fw-semibold" for="interests">@(tailor ? "Skills, interests or work contexts" : "Skills, work contexts, industries, companies or projects")</label>
                         <div class="search-row">
-                            <SkillInput @bind-Value="input" @bind-Value:after="ClearResults" Complete="search.Complete" Submit="Run" />
+                            <SkillInput @bind-Value="input" @bind-Value:after="ClearResults" Complete="search.Complete" Parse="search.Parse" Submit="Run" />
                             <button class="action" disabled="@(entered.Length == 0)" @onclick="Run">@(tailor ? "Preview CV" : "Check matches")</button>
                         </div>
                         <small id="hint">Separate terms with commas. Your search stays in this browser.</small>
@@ -460,7 +460,7 @@
         matches = [];
         included.Clear();
         printFailed = false;
-        foreach (var key in minimums.Keys.Except(CvSearch.Parse(input), StringComparer.OrdinalIgnoreCase).ToArray())
+        foreach (var key in minimums.Keys.Except(search!.Parse(input), StringComparer.OrdinalIgnoreCase).ToArray())
             minimums.Remove(key);
     }
 
@@ -472,7 +472,7 @@
     private void Reset() { input = ""; ClearResults(); }
     private void Toggle(string term)
     {
-        var items = CvSearch.Parse(input).ToList();
+        var items = search!.Parse(input).ToList();
         if (items.RemoveAll(item => item.Equals(term, StringComparison.OrdinalIgnoreCase)) == 0)
             items.Add(term);
         input = string.Join(", ", items);
@@ -481,7 +481,7 @@
 
     private void Run()
     {
-        terms = CvSearch.Parse(input);
+        terms = search!.Parse(input);
         input = string.Join(", ", terms);
         matches = search!.Find(terms, tailor ? null : minimums);
         if (tailor) Suggest();

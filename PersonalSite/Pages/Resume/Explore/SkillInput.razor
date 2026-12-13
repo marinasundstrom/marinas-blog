@@ -22,6 +22,7 @@
     [Parameter, EditorRequired] public string Value { get; set; } = "";
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
     [Parameter, EditorRequired] public Func<string, IEnumerable<GraphNode>> Complete { get; set; } = null!;
+    [Parameter, EditorRequired] public Func<string, string[]> Parse { get; set; } = null!;
     [Parameter] public EventCallback Submit { get; set; }
 
     private ElementReference field;
@@ -35,7 +36,7 @@
         var start = value.LastIndexOfAny([',', ';']) + 1;
         prefix = value[..start].TrimEnd();
         var fragment = value[start..].Trim();
-        var existing = CvSearch.Parse(prefix);
+        var existing = Parse(prefix);
         active = -1;
         options = fragment.Length == 0 ? [] : Complete(fragment)
             .Where(s => !existing.Contains(s.Label, StringComparer.OrdinalIgnoreCase))

@@ -249,7 +249,9 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     const aliases = new Map(Object.entries(data.companyAliases));
     for (const node of allNodes) {
         const companies = node.type === "company" ? [node.label] : [node.company, node.employer, node.projectCompany];
-        node.aliases = companies.flatMap(name => aliases.get(name?.trim()) ?? []);
+        node.aliases = node.type === "skill"
+            ? (node.article?.skillAliases ?? []).map(name => ({ name }))
+            : companies.flatMap(name => aliases.get(name?.trim()) ?? []);
     }
 
     // Include the period when the same role or project occurs more than once.
@@ -1027,13 +1029,14 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         const rank = node => {
             // Assignments inherit aliases for discovery, but only the company owns the name.
             const names = [node.label.toLowerCase()];
-            if (node.type === "company") names.push(...node.aliases.map(alias => alias.name.toLowerCase()));
+            if (node.type === "company" || node.type === "skill") names.push(...node.aliases.map(alias => alias.name.toLowerCase()));
             if (names.includes(fragment)) return 0;
             if (names.some(name => name.startsWith(fragment))) return 1;
             return 2;
         };
         const items = matchingNodes([fragment])
-            .filter(node => !existing.has(completionLabel(node).toLowerCase()))
+            .filter(node => !existing.has(completionLabel(node).toLowerCase()) &&
+                !node.article?.skillAliases?.some(alias => existing.has(alias.toLowerCase())))
             .map(node => ({ node, rank: rank(node) }))
             .sort((a, b) => a.rank - b.rank).map(item => item.node);
         matchCount.text(items.length ? `${items.length} ${items.length === 1 ? "match" : "matches"}` : "No matches");

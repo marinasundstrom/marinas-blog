@@ -178,6 +178,13 @@ Run `dotnet run --project Processor -- --skill-coverage` for a read-only report 
 `content/pages/resume.json`. It counts each use of a skill separately and lists missing
 notes for roles, projects within roles and standalone projects. Key skills appear first.
 
+## Skill aliases
+
+Add alternate search terms to a skill in `content/pages/skills.json` using
+`"Aliases": ["System Architecture"]` as on System Design. Use unique names.
+Interactive CV and Explore CV resolve these to the same skill. Keep the
+canonical name in project notes, skill registrations and relationships.
+
 ## Company aliases
 
 In `content/pages/resume.json`, use the exact company or consulting employer name

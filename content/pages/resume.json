@@ -2116,6 +2116,18 @@
                     "keySkill": true,
                     "description": "Integrated domain-specific user interfaces into a shared portal."
                 },
+                "MudBlazor": {
+                    "description": "I used MudBlazor as the shared component framework for the portal and its modules, including the consultant profiles from Showroom."
+                },
+                "Bootstrap": {
+                    "description": "I used Bootstrap for the customer-facing storefront."
+                },
+                "MediatR": {
+                    "description": "I used MediatR to route requests from API endpoints to application handlers."
+                },
+                "CQRS": {
+                    "description": "In the product catalog, I used separate handlers for creating products and querying the product list."
+                },
                 "Product Engineering": {
                     "keySkill": true
                 },
@@ -2804,7 +2816,7 @@
             "contexts": {
                 "Business systems": {}
             },
-            "description": "I started Showroom between consulting assignments at ESSIQ and used ESSIQ’s branding for the first version. Consultants could maintain their profiles, managers could present them to prospective customers and customers could respond. I continued developing Showroom independently and later brought parts of it into YourBrand.",
+            "description": "I started Showroom between consulting assignments at ESSIQ and used ESSIQ’s branding for the first version. Consultants could maintain their profiles, managers could present them to prospective customers and customers could respond. I continued developing Showroom independently and later migrated it into YourBrand.",
             "skills": {
                 "Software Architecture": {
                     "keySkill": true,
@@ -2813,6 +2825,18 @@
                 "Blazor": {
                     "keySkill": true,
                     "description": "I built the web interface for presenting consultant profiles."
+                },
+                "Bootstrap": {
+                    "description": "I styled the first Blazor interface with Bootstrap, using ESSIQ’s branding."
+                },
+                "MudBlazor": {
+                    "description": "I rewrote the consultant profile and presentation interface with MudBlazor as I moved Showroom into YourBrand."
+                },
+                "MediatR": {
+                    "description": "Showroom was my first project using MediatR. I used it to dispatch requests to handlers for tasks such as retrieving or updating a consultant profile."
+                },
+                "CQRS": {
+                    "description": "I separated queries for viewing consultant profiles from commands for creating or updating them."
                 },
                 "Domain Modelling": {
                     "description": "I modelled how consultants, customers and presentations related to one another."

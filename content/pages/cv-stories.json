@@ -128,5 +128,18 @@
                 ]
             }
         ]
+    },
+    "independent:showroom": {
+        "title": "From Showroom to YourBrand",
+        "sections": [
+            {
+                "heading": "From Showroom to YourBrand",
+                "paragraphs": [
+                    "I built the first version of Showroom in Blazor and styled it with Bootstrap. It was also my first time using MediatR. Viewing a consultant’s profile and editing it were two separate tasks, each with its own request and handler.",
+                    "When I moved Showroom into YourBrand, I rewrote the interface with MudBlazor. The consultant profiles now used the same components as the other modules in the portal."
+                ]
+            }
+        ],
+        "next": "independent:yourbrand"
     }
 }

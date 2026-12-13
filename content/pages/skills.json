@@ -375,6 +375,42 @@
                 "dotnet-fullstack"
             ]
         },
+        "MudBlazor": {
+            "Comment": "I used MudBlazor to build a consistent interface across the modules in YourBrand’s Blazor portal.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Blazor": {
+                    "Type": "DependsOn"
+                },
+                "Frontend development": {
+                    "Type": "UsedFor"
+                }
+            },
+            "stacks": [
+                "dotnet-fullstack",
+                "web-frontend"
+            ]
+        },
+        "MediatR": {
+            "Comment": "I first used MediatR in Showroom and later used it in YourBrand to dispatch requests within application services.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                ".NET": {
+                    "Type": "DependsOn"
+                },
+                "CQRS": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
+                "dotnet-backend",
+                "dotnet-fullstack"
+            ]
+        },
         "WPF": {
             "Level": 4,
             "Link": {
@@ -639,9 +675,10 @@
         },
         "Bootstrap": {
             "Level": 3,
-            "Comment": "Used Bootstrap to implement web interfaces, including the customer portal our Itm8 team built for Solid Försäkring.",
+            "Comment": "I used Bootstrap in the original Showroom interface, the YourBrand storefront and the portal our Itm8 team built for Solid Försäkring.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
             "RelatedSkills": {
                 "Frontend development": {
@@ -1111,6 +1148,20 @@
             "stacks": [
                 "compiler-tooling",
                 "ai-engineering"
+            ]
+        },
+        "CQRS": {
+            "Comment": "I used Command Query Responsibility Segregation (CQRS) to separate operations that change application data from those that read it.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Software Architecture": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
+                "dotnet-backend"
             ]
         },
         "System Design": {

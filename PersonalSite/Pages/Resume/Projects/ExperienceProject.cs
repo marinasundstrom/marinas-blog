@@ -55,6 +55,9 @@ public class ExperienceProject
     [JsonPropertyName("highlight")]
     public bool Highlight { get; set; }
 
+    [JsonPropertyName("timelineHighlight")]
+    public bool TimelineHighlight { get; set; }
+
     [JsonPropertyName("link")]
     public string? Link { get; set; }
 

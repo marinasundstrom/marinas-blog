@@ -175,3 +175,16 @@ The full CV defaults to **Concrete experiences**. Set `"employerOnly": true` on
 an employment record that simply summarizes work described in separate assignments.
 Direct roles remain visible even without a project list. **Employments** excludes
 client assignments marked `"consultant": true`. **All** includes every record.
+
+## Timeline projects
+
+The [CV timeline](PersonalSite/Pages/Resume/Timeline/TimelinePage.razor) reads
+dated standalone projects from [resume.json](content/pages/resume.json). Set
+`timelineHighlight` to `true` for milestones that help explain how my interests
+or responsibilities developed. This is separate from `highlight`, which marks a
+featured project on the Full CV.
+
+Leave `timelineHighlight` out for other projects. Readers can select **Show all
+projects** or visit `/cv/timeline?projects=all` to include them. The filter
+applies to both project tracks. Other activities and other CV views are unaffected.
+Use year precision for approximate dates and omit an unknown end date.

@@ -21,6 +21,16 @@
 .filters select { margin-top: .3rem; min-height: 2.75rem; }
 .filters button { text-decoration: none; min-height: 2.75rem; }
 
+.filters .project-filter {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+}
+
+.project-filter input { margin: 0; }
+
 .overview { display: none; }
 
 @media (min-width: 1200px) {

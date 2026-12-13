@@ -8,7 +8,7 @@ namespace PersonalSite.Pages.Resume.Timeline;
 internal enum Track { Employment, Assignments, Projects, OpenSource, Articles, Education }
 
 internal record TimelineEntry(Track Track, DateTime Start, int LastYear, string Period,
-    string Title, string? Detail, string Url)
+    string Title, string? Detail, string Url, bool ShowByDefault = true)
 {
     public bool Includes(int year) => Start.Year <= year && year <= LastYear;
 
@@ -36,7 +36,8 @@ internal record TimelineEntry(Track Track, DateTime Start, int LastYear, string 
             var period = !hasEnd && !project.Current ? $"Started {project.StartDate}" : project.FormatPeriod()!;
             yield return new(project.OpenSource ? Track.OpenSource : Track.Projects, start,
                 project.Current ? today.Year : hasEnd ? end.Year : start.Year,
-                period, project.Title, project.Type.Label(), Article(CompetencyGraphBuilder.StandaloneProjectId(project)));
+                period, project.Title, project.Type.Label(), Article(CompetencyGraphBuilder.StandaloneProjectId(project)),
+                project.TimelineHighlight);
         }
 
         foreach (var post in posts)

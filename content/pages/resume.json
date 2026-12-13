@@ -2039,6 +2039,7 @@
         },
         {
             "id": "raven",
+            "timelineHighlight": true,
             "title": "Raven",
             "contexts": {
                 "Developer tooling": {},
@@ -2087,6 +2088,7 @@
         },
         {
             "id": "yourbrand",
+            "timelineHighlight": true,
             "title": "YourBrand",
             "contexts": {
                 "Business systems": {},
@@ -2187,6 +2189,7 @@
         },
         {
             "id": "cloudshell",
+            "timelineHighlight": true,
             "title": "CloudShell",
             "contexts": {
                 "Developer tooling": {},
@@ -2362,6 +2365,7 @@
         },
         {
             "id": "access-control",
+            "timelineHighlight": true,
             "title": "Access Control",
             "contexts": {
                 "Device management": {},
@@ -2647,6 +2651,7 @@
         },
         {
             "id": "vb-lite",
+            "timelineHighlight": true,
             "title": "VB Lite",
             "contexts": {
                 "Developer tooling": {}

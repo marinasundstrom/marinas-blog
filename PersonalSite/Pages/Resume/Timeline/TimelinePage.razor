@@ -8,7 +8,7 @@
 <PageMetadata Title="CV timeline" Canonical="@CanonicalPath" Description="Explore Marina Sundström’s roles, consulting assignments, projects, articles and education by year." />
 
 <ResumeContainer Title="CV timeline" CurrentPath="@CanonicalPath">
-    <p class="text-body-secondary">See how my work, personal projects and writing overlap. Project dates describe the span of a project. Activity may vary within that period.</p>
+    <p class="text-body-secondary">See how my work, selected projects and writing overlap. Project dates describe the span of a project. Activity may vary within that period.</p>
     @if (failed)
     {
         <p role="alert">Unable to load the timeline. <button class="btn btn-link" @onclick="LoadAsync">Retry</button></p>
@@ -19,6 +19,7 @@
     }
     else
     {
+        var visible = showAllProjects ? entries : entries.Where(e => e.ShowByDefault).ToArray();
         <div class="filters d-print-none">
             <label>Activity
                 <select class="form-select" @bind="track" @bind:after="UpdateUrl">
@@ -38,7 +39,11 @@
                     }
                 </select>
             </label>
-            @if (year.HasValue || track.HasValue)
+            <label class="project-filter">
+                <input type="checkbox" class="form-check-input" @bind="showAllProjects" @bind:after="UpdateUrl" />
+                Show all projects
+            </label>
+            @if (year.HasValue || track.HasValue || showAllProjects)
             {
                 <button class="btn btn-link" @onclick="Reset">Clear filters</button>
             }
@@ -54,12 +59,13 @@
             </div>
             @foreach (var date in years)
             {
+                var counts = visible.Where(e => e.Includes(date)).CountBy(e => e.Track).ToDictionary();
                 <button type="button" aria-label="@date" aria-pressed="@(date == year ? "true" : "false")"
                         @onclick="() => SelectYear(date)">
                     <span>@date</span>
                     @foreach (var item in tracks)
                     {
-                        var count = counts.GetValueOrDefault((date, item));
+                        var count = counts.GetValueOrDefault(item);
                         <span class="@item @(count > 0 ? "active" : null) @(track != null && item != track ? "muted" : null)"
                               title="@($"{Label(item)} in {date} · {count}")">@(count > 0 ? count.ToString() : "")</span>
                     }
@@ -67,7 +73,7 @@
             }
         </div>
 
-        var results = entries.Where(e => (track is null || e.Track == track) && (year is null || e.Includes(year.Value))).ToArray();
+        var results = visible.Where(e => (track is null || e.Track == track) && (year is null || e.Includes(year.Value))).ToArray();
         <p role="status" class="small text-body-secondary mt-3">
             @if (results.Length == 0)
             {
@@ -108,7 +114,7 @@
     private static readonly Track[] tracks = Enum.GetValues<Track>();
     private TimelineEntry[]? entries;
     private int[] years = [];
-    private Dictionary<(int, Track), int> counts = [];
+    private bool showAllProjects;
     private Track? track;
     private int? year;
     private bool failed;
@@ -123,16 +129,24 @@
     [SupplyParameterFromQuery(Name = "year")] private string? SelectedYear { get; set; }
     [SupplyParameterFromQuery(Name = "activity")] private string? Activity { get; set; }
 
+    [SupplyParameterFromQuery(Name = "projects")] private string? Projects { get; set; }
+
     protected override void OnParametersSet() => ReadFilters();
 
     private void ReadFilters()
     {
+        showAllProjects = Projects == "all";
         year = int.TryParse(SelectedYear, out var value) && years.Contains(value) ? value : null;
         track = Enum.TryParse<Track>(Activity, out var item) && Enum.IsDefined(item) ? item : null;
     }
 
     private void UpdateUrl() => Navigation.NavigateTo(Navigation.GetUriWithQueryParameters(
-        new Dictionary<string, object?> { ["year"] = year, ["activity"] = track?.ToString() }), replace: true);
+        new Dictionary<string, object?>
+        {
+            ["year"] = year,
+            ["activity"] = track?.ToString(),
+            ["projects"] = showAllProjects ? "all" : null
+        }), replace: true);
 
     private void SelectYear(int date)
     {
@@ -144,6 +158,7 @@
     {
         year = null;
         track = null;
+        showAllProjects = false;
         UpdateUrl();
     }
 
@@ -163,9 +178,6 @@
             var first = entries.Min(e => e.Start.Year);
             years = Enumerable.Range(first, entries.Max(e => e.LastYear) - first + 1).ToArray();
             ReadFilters();
-            foreach (var date in years)
-                foreach (var group in entries.Where(e => e.Includes(date)).CountBy(e => e.Track))
-                    counts[(date, group.Key)] = group.Value;
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
         {

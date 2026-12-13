@@ -3352,14 +3352,14 @@
         {
             "id": "eshop",
             "title": "eShop",
-            "subtitle": "A dedicated storefront built from YourBrand",
+            "subtitle": "Online store and administration portal",
             "type": "Independent",
             "startDate": "2022-10",
             "endDate": "2024-03",
             "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/eShop",
             "integratedInto": "independent:yourbrand",
-            "description": "I took the catalogue, ordering and inventory modules from YourBrand and built a dedicated online store. One practical problem was moving a catalogue between stores without losing the connection between product variants and their images.",
+            "description": "I built an online store and an administration portal in a fork of YourBrand. I added sales and order handling to bring the existing product catalogue and finance modules together. I later merged the work back into YourBrand.",
             "skills": {
                 "ASP.NET Core": {
                     "keySkill": true
@@ -3371,7 +3371,7 @@
                 },
                 "System Integration": {
                     "keySkill": true,
-                    "description": "I built an import and export format that bundled CSV records and product images in a single archive."
+                    "description": "To move a catalogue between stores without losing the links between product variants and their images, I bundled CSV records and images in a single archive."
                 },
                 "Docker Compose": {
                     "description": "I used Compose to run dependencies locally."
@@ -3393,7 +3393,7 @@
             "repositorySkills": ["Blazor", "ASP.NET Core", "Microsoft Azure", "Azure Container Apps", "Azure Service Bus", "Azure Entra", "Azure Key Vault", "Azure Container Registry", "Bicep", "GitHub Actions"],
             "repository": "https://github.com/marinasundstrom/yourbrand_new_old",
             "integratedInto": "independent:yourbrand",
-            "description": "I rewrote parts of the YourBrand store for .NET 8 to explore how Azure services fit together. I wanted to set up the infrastructure myself, from deploying the storefront and APIs on Azure Container Apps to deciding which resources each service could access. In 2024 I brought application modules back into YourBrand and kept the Azure deployment separate.",
+            "description": "I rewrote parts of eShop for .NET 8 to explore how Azure services fit together. I wanted to set up the infrastructure myself, from deploying the storefront and APIs on Azure Container Apps to deciding which resources each service could access. In 2024 I brought application modules back into YourBrand and kept the Azure deployment separate.",
             "skills": {
                 "Microsoft Azure": {
                     "keySkill": true,

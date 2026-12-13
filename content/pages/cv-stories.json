@@ -271,7 +271,18 @@
         "paragraphs": [
             "Finance App gave me a starting point for two more applications. First came Product Catalog, then TimeReport. I used Blazor and ASP.NET Core for all three.",
             "At Skymill, I saw a group of interns working on a business system. It made me think about how my own applications could fit together. I already had Showroom for presenting consultants, TimeReport for recording their hours and Finance App for bookkeeping and invoicing.",
-            "I brought those applications together in YourBrand. Product Catalog became part of the commerce side of the system, and the modules shared a portal."
+            "I brought Showroom, TimeReport and Finance App together in YourBrand behind a shared portal. Later, I forked YourBrand to see how parts of it, including Product Catalog and Finance, could work together in an online store."
+        ]
+    },
+    "forking-eshop": {
+        "title": "Why I forked YourBrand and later merged eShop back in",
+        "topics": ["E-commerce", "Domain modelling"],
+        "projects": ["independent:eshop", "independent:yourbrand"],
+        "skills": ["Domain Modelling"],
+        "paragraphs": [
+            "I forked YourBrand to focus on running an online store. I called the fork eShop and left out the parts I didn’t need. I already had Product Catalog and Finance. Building the new modules for handling sales and orders gave me a way to bring those parts together around a purchase.",
+            "I built the storefront for customers and the administration portal for managing the store. A pizza was a useful example. I’d already explored how to define product options in Product Catalog. Now I had to work out how a customer’s choice of toppings changed the price and how those choices would appear on the order.",
+            "By 2024, I wanted to keep developing the store and the rest of YourBrand in one place. Bringing the work back took some effort. I had to fit the changes I’d made in eShop back into the original modules and make them work consistently with the rest of YourBrand."
         ]
     },
     "showroom-to-yourbrand": {

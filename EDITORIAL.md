@@ -33,6 +33,11 @@ Start with what we were building, maintaining or investigating. If the purpose
 is known, explain who needed it and why. A well-defined task is enough when
 the wider goal is unknown.
 
+Use the project title to show the scope of my work. For an integration,
+feature or investigation, name the task and the system it involved, such as
+“Installer interface for Axis Door Station”. Keep the product name on its own
+when the project covered the product itself.
+
 | Layer | What belongs here |
 | --- | --- |
 | Experience | The work, my role and the people I worked with. Keep enough detail to stand alone, especially when there are no project entries. |

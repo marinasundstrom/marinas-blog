@@ -78,7 +78,8 @@
             },
             "projects": [
                 {
-                    "title": "My Pages",
+                    "id": "0:My Pages",
+                    "title": "Customer self-service features for My Pages",
                     "contexts": {
                         "Knowledge sharing": { "comment": "Helped the team get started with Blazor." },
                         "Product development": {}
@@ -235,7 +236,8 @@
             },
             "projects": [
                 {
-                    "title": "Telecommunications platform",
+                    "id": "0:Telecommunications platform",
+                    "title": "Customer accounts and telecom service provisioning",
                     "contexts": {
                         "Business systems": {},
                         "Modernization": {}
@@ -268,7 +270,8 @@
                     }
                 },
                 {
-                    "title": "GDPR data retention service",
+                    "id": "1:GDPR data retention service",
+                    "title": "Designing cross-system data deletion for GDPR compliance",
                     "contexts": {
                         "Regulatory requirements": {}
                     },
@@ -592,7 +595,8 @@
             },
             "projects": [
                 {
-                    "title": "Claims management",
+                    "id": "0:Claims management",
+                    "title": "How questionnaire answers affect claims processing",
                     "contexts": {
                         "Business systems": {}
                     },
@@ -968,7 +972,8 @@
             },
             "projects": [
                 {
-                    "title": "PlantMaster",
+                    "id": "0:PlantMaster",
+                    "title": "Consolidating two versions of PlantMaster",
                     "contexts": {
                         "Industrial systems": {},
                         "Established product": {}
@@ -1081,7 +1086,8 @@
             },
             "projects": [
                 {
-                    "title": "Camera management software",
+                    "id": "0:Camera management software",
+                    "title": "Portability and contract testing for camera management software",
                     "contexts": {
                         "Device management": {}
                     },
@@ -1171,7 +1177,8 @@
             },
             "projects": [
                 {
-                    "title": "Physical access control",
+                    "id": "0:Physical access control",
+                    "title": "Lock and authentication settings for access controllers",
                     "contexts": {
                         "Device management": {},
                         "Hardware–software integration": { "comment": "Integrated support for SimonsVoss smart locks in the embedded web interface." }
@@ -1205,7 +1212,8 @@
                     "businessArea": "Access Control"
                 },
                 {
-                    "title": "Door Station",
+                    "id": "1:Door Station",
+                    "title": "Installer interface for Axis Door Station",
                     "description": "I helped build the interface for installers setting up Axis Door Station devices.",
                     "skills": {
                         "JavaScript": {
@@ -1698,7 +1706,7 @@
                 },
                 {
                     "id": "ticketing-and-incidents",
-                    "title": "Ticketing and incident system",
+                    "title": "Live support ticket and incident dashboard",
                     "contexts": {
                         "Internal systems": {}
                     },
@@ -2665,12 +2673,12 @@
         },
         {
             "id": "audio-player",
-            "title": "Audio Player",
+            "title": "Mobile remote for Axis network speakers",
             "contexts": {
                 "Device management": {}
             },
             "type": "Independent",
-            "subtitle": "Cross-platform network audio control application",
+            "subtitle": "Playback, media libraries and speaker zones",
             "startDate": "2017",
             "endDate": "2018",
             "current": false,
@@ -2889,8 +2897,8 @@
         },
         {
             "id": "http-listener",
-            "title": "HttpListener",
-            "subtitle": "Remote control for a Windows IoT application",
+            "title": "HTTP listener for Windows 10 IoT",
+            "subtitle": "Controlling an RGB LED on a Raspberry Pi",
             "type": "Independent",
             "startDate": "2016",
             "openSource": true,
@@ -3105,8 +3113,8 @@
         },
         {
             "id": "tplink-smarthome",
-            "title": "TP-Link Smart Home",
-            "subtitle": "A .NET client for smart bulbs and plugs",
+            "title": "Integration with TP-Link smart bulbs and plugs",
+            "subtitle": "An unofficial .NET client and command-line tool",
             "type": "Independent",
             "startDate": "2017",
             "endDate": "2018",

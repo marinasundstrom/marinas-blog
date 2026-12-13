@@ -140,10 +140,10 @@
                                                   Evidence="@application.Evidence" />
                             }
                         }
-                        @if (standaloneProjects.Count > 0)
+                        @foreach (var group in standaloneProjects.GroupBy(item => item.Entry.Project.Type == ExperienceProjectType.Exploration).OrderBy(group => group.Key))
                         {
-                            <h6 class="skill-applications-heading mt-3">Standalone projects</h6>
-                            @foreach (var application in standaloneProjects)
+                            <h6 class="skill-applications-heading mt-3">@(group.Key ? "Explorations" : "Standalone projects")</h6>
+                            @foreach (var application in group)
                             {
                                 var entry = application.Entry;
                                 <SkillApplication NodeId="@CompetencyGraphBuilder.StandaloneProjectId(entry.Project)"

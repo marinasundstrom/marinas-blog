@@ -235,6 +235,12 @@ Use year precision for approximate dates and omit an unknown end date.
 
 ## Project origins
 
+Use `Exploration` when the main purpose was to learn a technique or test an idea.
+For example, the MVC framework explored how to dispatch HTTP requests using
+reflection. An unpublished app can still be an independent project if its main
+purpose was to solve a practical problem. Keep coursework and hiring assessments
+in their own categories. Choose Full CV and timeline highlights separately.
+
 For a standalone `HiringAssessment`, use `assessmentFor` with a `company` and
 optional `comment`. The Interactive CV shows the note on both the project and
 company articles. The assessment stays separate from employment.

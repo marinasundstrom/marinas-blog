@@ -1,10 +1,13 @@
 @{
-    var ordered = Items.InResumeOrder(HighlightedFirst);
+    var groups = Items.InResumeOrder(HighlightedFirst)
+        .GroupBy(project => GroupByType || project.Type == ExperienceProjectType.Exploration
+            ? project.Type : ExperienceProjectType.Unspecified)
+        .OrderBy(group => group.Key == ExperienceProjectType.Exploration);
 }
 
-@foreach (var group in ordered.GroupBy(project => GroupByType ? project.Type : ExperienceProjectType.Unspecified))
+@foreach (var group in groups)
 {
-    @if (GroupByType)
+    @if (GroupByType || group.Key == ExperienceProjectType.Exploration)
     {
         var heading = group.Key.Label() is { } label ? $"{label}s" : "Other projects";
         <h3 class="h5 mt-4">@heading <span class="text-body-secondary">(@group.Count())</span></h3>
@@ -12,7 +15,7 @@
 
     @foreach (var project in group)
     {
-        <ResumeProjectView @key="project" Model="@project" Role="@Role" ShowType="@(!GroupByType)" />
+        <ResumeProjectView @key="project" Model="@project" Role="@Role" ShowType="@(!GroupByType && group.Key != ExperienceProjectType.Exploration)" />
     }
 }
 

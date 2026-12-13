@@ -14,7 +14,14 @@
     RenderFragment heading = @<text>
         <span class="skill-heading">
             <span class="skill-name">
-                @Name
+                @if (hasDetails)
+                {
+                    <ArticleTitle Text="@Name" NodeId="@Catalog.SkillId(Name)" />
+                }
+                else
+                {
+                    @Name
+                }
             </span>
 
             @if (!string.IsNullOrWhiteSpace(Info.ExperienceSummary))
@@ -80,9 +87,9 @@
             @if (courses.Count > 0)
             {
                 <h6 class="skill-applications-heading mt-3">Studied in</h6>
-                @foreach (var (school, period, titles) in courses)
+                @foreach (var (id, school, period, titles) in courses)
                 {
-                    <SkillApplication Title="@school" Period="@period" Subtitle="@titles" />
+                    <SkillApplication NodeId="@CompetencyGraphBuilder.EducationId(id)" Title="@school" Period="@period" Subtitle="@titles" />
                 }
             }
 
@@ -104,8 +111,9 @@
                             @foreach (var application in relatedExperiences)
                             {
                                 var role = application.Experience;
-                                <SkillApplication Title="@role.Company" Subtitle="@role.Title"
-                                                  Period="@role.StartDate.Year.ToString()" Project="@application.ProjectTitle"
+                                <SkillApplication NodeId="@CompetencyGraphBuilder.ExperienceId(role)" Title="@role.Company" Subtitle="@role.Title"
+                                                  Period="@role.StartDate.Year.ToString()" Project="@application.Project?.Title"
+                                                  ProjectId="@(application.Project is { } project ? CompetencyGraphBuilder.WorkProjectId(role, project) : null)"
                                                   Description="@application.Application.Description" />
                             }
                         }
@@ -115,7 +123,8 @@
                             @foreach (var application in standaloneProjects)
                             {
                                 var entry = application.Entry;
-                                <SkillApplication Title="@entry.Title" Subtitle="@entry.Project.Subtitle"
+                                <SkillApplication NodeId="@CompetencyGraphBuilder.StandaloneProjectId(entry.Project)"
+                                                  Title="@entry.Title" Subtitle="@entry.Project.Subtitle"
                                                   Period="@entry.Period"
                                                   KeySkill="@application.Application.KeySkill"
                                                   Description="@application.Application.Description" />
@@ -130,12 +139,10 @@
 else
 {
     <div class="skill-item">
-        <div class="skill-row skill-row-static">
+        <a class="skill-row" href="@InteractiveCvPage.ArticleUrl(Catalog.SkillId(Name))">
             @heading
-
-            <span class="skill-chevron invisible"
-                  aria-hidden="true"></span>
-        </div>
+            <span aria-hidden="true">→</span>
+        </a>
     </div>
 }
 

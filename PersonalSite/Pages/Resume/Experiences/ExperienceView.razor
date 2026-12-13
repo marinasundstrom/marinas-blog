@@ -1,5 +1,4 @@
 @using PersonalSite.Markdown
-@using PersonalSite.Pages.Resume.Graph
 
 @{
     var experience = Model;
@@ -23,14 +22,14 @@
             <span class="resume-meta">
                 @if (!IsGrouped)
                 {
-                    <text>@experience.Company · </text>
+                    <ArticleTitle Text="@experience.Company" NodeId="@CompetencyGraphBuilder.CompanyId(experience.Company)" /><text> · </text>
                 }
 
                 @experience.EmploymentType
 
                 @if (experience.Consultant && experience.For is not null)
                 {
-                    <text> · via @experience.For</text>
+                    <text> · via </text><ArticleTitle Text="@experience.For" NodeId="@CompetencyGraphBuilder.CompanyId(experience.For)" />
                 }
             </span>
 
@@ -88,7 +87,7 @@
             <section class="experience-detail-section">
                 <h6 class="detail-heading">Products &amp; projects</h6>
 
-                <ExperienceProjectList Items="@experience.Projects" />
+                <ExperienceProjectList Items="@experience.Projects" Role="@experience" />
             </section>
         }
 

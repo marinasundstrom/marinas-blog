@@ -165,6 +165,29 @@
     margin-bottom: 1.25rem;
 }
 
+/* A closed summary has one action. Its title becomes a link only when open. */
+.resume-page ::deep details:not([open]) > summary .open-title,
+.resume-page ::deep details[open] > summary .closed-title {
+    display: none;
+}
+
+.resume-page ::deep :is(.resume-name, .skill-name) .open-title::after {
+    content: " →" / "";
+    font-size: .85em;
+    color: var(--site-accent);
+}
+
+.resume-page ::deep .cv-reference {
+    color: inherit;
+    text-decoration: underline dotted color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: .2em;
+}
+
+.resume-page ::deep .cv-reference:is(:hover, :focus-visible) {
+    color: var(--site-accent);
+    text-decoration: underline;
+}
+
 .resume-page ::deep .resume-tags {
     display: flex;
     flex-wrap: wrap;

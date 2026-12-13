@@ -1,6 +1,6 @@
 <div class="py-2">
     <div class="d-flex flex-wrap justify-content-between gap-2">
-        <strong>@Title</strong>
+        <strong><a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(NodeId)">@Title</a></strong>
         @if (Period is not null)
         {
             <span>@Period</span>
@@ -10,9 +10,9 @@
     {
         <div>@Subtitle</div>
     }
-    @if (!string.IsNullOrWhiteSpace(Project))
+    @if (ProjectId is not null)
     {
-        <div>@Project</div>
+        <div><a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(ProjectId)">@Project</a></div>
     }
     @if (KeySkill)
     {
@@ -25,6 +25,8 @@
 </div>
 
 @code {
+    [Parameter, EditorRequired] public string NodeId { get; set; } = null!;
+    [Parameter] public string? ProjectId { get; set; }
     [Parameter, EditorRequired] public string Title { get; set; } = null!;
     [Parameter, EditorRequired] public string? Period { get; set; }
     [Parameter] public string? Subtitle { get; set; }

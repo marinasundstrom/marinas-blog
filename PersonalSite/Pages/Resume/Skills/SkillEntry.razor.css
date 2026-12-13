@@ -120,15 +120,6 @@
     margin-bottom: 0;
 }
 
-/* Skills without additional details */
-.skill-row-static {
-    cursor: default;
-}
-
-.skill-row-static:hover {
-    background-color: transparent;
-}
-
 /* The first detail already has space below the summary. */
 .skill-description > * + :is(.skill-related, .skill-applications) {
     margin-top: 1rem;

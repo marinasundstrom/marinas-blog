@@ -12,11 +12,13 @@
 
     @foreach (var project in group)
     {
-        <ResumeProjectView @key="project" Model="@project" ShowType="@(!GroupByType)" />
+        <ResumeProjectView @key="project" Model="@project" Role="@Role" ShowType="@(!GroupByType)" />
     }
 }
 
 @code {
+    [Parameter] public Experience? Role { get; set; }
+
     [Parameter, EditorRequired]
     public ExperienceProject[] Items { get; set; } = [];
 

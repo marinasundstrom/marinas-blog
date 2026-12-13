@@ -1,5 +1,6 @@
 using PersonalSite.Pages.Resume.Experiences;
 using PersonalSite.Pages.Resume.Projects;
+using PersonalSite.Pages.Resume.Graph;
 
 namespace PersonalSite.Pages.Resume.Skills;
 
@@ -11,7 +12,7 @@ internal sealed class SkillCatalog
     private readonly ILookup<string, SkillExperience> experiences;
     private readonly ILookup<string, SkillProject> projects;
 
-    private readonly Dictionary<string, string> previews = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, (string Name, string Preview)> previews = new(StringComparer.OrdinalIgnoreCase);
 
     public bool HasStacks => data.Stacks.Count > 0;
 
@@ -33,31 +34,34 @@ internal sealed class SkillCatalog
         {
             var lines = new[] { $"{area} · {info.ProficiencyLabel()}", info.ExperienceSummary,
                 info.Comment, ApplicationSummary(name) };
-            previews[name] = string.Join("\n\n", lines.Where(line => !string.IsNullOrWhiteSpace(line)));
+            previews[name] = (name, string.Join("\n\n", lines.Where(line => !string.IsNullOrWhiteSpace(line))));
         }
     }
 
+    public string SkillId(string name) =>
+        CompetencyGraphBuilder.SkillId(previews.TryGetValue(name, out var skill) ? skill.Name : name);
+
     public string? GetPreview(string name)
     {
-        if (previews.TryGetValue(name, out var preview)) return preview;
+        if (previews.TryGetValue(name, out var preview)) return preview.Preview;
 
         // A role can mention a skill that has no catalogue entry yet.
-        var examples = experiences[name].Select(x => x.ProjectTitle ?? x.Experience.Company)
+        var examples = experiences[name].Select(x => x.Project?.Title ?? x.Experience.Company)
             .Concat(projects[name].Select(x => x.Entry.Title)).Distinct().ToArray();
         return examples.Length == 0 ? null : $"Applied in {string.Join(", ", examples)}";
     }
 
     private string? ApplicationSummary(string name)
     {
-        var roles = experiences[name].Count(x => x.ProjectTitle is null);
-        var projectCount = experiences[name].Count(x => x.ProjectTitle is not null) + projects[name].Count();
+        var roles = experiences[name].Count(x => x.Project is null);
+        var projectCount = experiences[name].Count(x => x.Project is not null) + projects[name].Count();
         var counts = new List<string>();
         if (roles > 0) counts.Add(roles == 1 ? "1 role" : $"{roles} roles");
         if (projectCount > 0) counts.Add(projectCount == 1 ? "1 project" : $"{projectCount} projects");
         return counts.Count == 0 ? null : $"Applied in {string.Join(" and ", counts)}";
     }
 
-    public record SkillExperience(Experience Experience, ExperienceSkill Application, string? ProjectTitle = null);
+    public record SkillExperience(Experience Experience, ExperienceSkill Application, ExperienceProject? Project = null);
     public record SkillProject(StandaloneEntry Entry, ExperienceSkill Application);
 
     private static IEnumerable<(string Name, SkillExperience Application)> GetApplications(IEnumerable<Experience> roles)
@@ -69,16 +73,16 @@ internal sealed class SkillCatalog
 
             foreach (var project in role.Projects ?? [])
             foreach (var (name, skill) in project.Skills ?? [])
-                yield return (name, new(role, skill, project.Title));
+                yield return (name, new(role, skill, project));
         }
     }
 
-    public IEnumerable<(string School, string Period, string Courses)> GetCourses(string name) =>
+    public IEnumerable<(string Id, string School, string Period, string Courses)> GetCourses(string name) =>
         from study in data.Resume.Document.Education
         let courses = study.Courses.Where(course => course.Skills?.Contains(name) == true).Select(course => course.Title)
         let titles = string.Join(" · ", courses)
         where titles.Length > 0
-        select (study.School, $"{study.StartDate:yyyy} – {study.EndDate?.ToString("yyyy") ?? "Present"}", titles);
+        select (study.Id, study.School, $"{study.StartDate:yyyy} – {study.EndDate?.ToString("yyyy") ?? "Present"}", titles);
 
     public IEnumerable<SkillExperience> GetSkillExperiences(string name) => experiences[name];
     public IEnumerable<SkillProject> GetSkillProjects(string name) => projects[name];
@@ -115,27 +119,27 @@ internal sealed class SkillCatalog
         }
     }
 
-    public record StackEvidence(string Title, string Period, string[] Skills);
+    public record StackEvidence(string NodeId, string Title, string Period, string[] Skills);
 
     public IEnumerable<StackEvidence> GetStackEvidence(IEnumerable<string> names)
     {
         var members = names.ToHashSet(StringComparer.OrdinalIgnoreCase);
         var evidence = new List<StackEvidence>();
-        void Add(string title, string period, Dictionary<string, ExperienceSkill>? skills)
+        void Add(string nodeId, string title, string period, Dictionary<string, ExperienceSkill>? skills)
         {
             if (skills is null) return;
             var matches = skills.Keys.Where(members.Contains).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
-            if (matches.Length >= 2) evidence.Add(new(title, period, matches));
+            if (matches.Length >= 2) evidence.Add(new(nodeId, title, period, matches));
         }
         foreach (var experience in data.Resume.Document.Experience)
         {
             var period = $"{experience.StartDate:yyyy-MM} – {(experience.Current ? "Present" : experience.EndDate?.ToString("yyyy-MM"))}";
-            Add($"{experience.Company} · {experience.Title}", period, experience.Skills);
+            Add(CompetencyGraphBuilder.ExperienceId(experience), $"{experience.Company} · {experience.Title}", period, experience.Skills);
             foreach (var project in experience.Projects ?? [])
-                Add($"{experience.Company} · {project.Title}", project.FormatPeriod() ?? period, project.Skills);
+                Add(CompetencyGraphBuilder.WorkProjectId(experience, project), $"{experience.Company} · {project.Title}", project.FormatPeriod() ?? period, project.Skills);
         }
         foreach (var entry in data.Resume.Document.StandaloneEntries())
-            Add(entry.Title, entry.Period ?? string.Empty, entry.Project.Skills);
+            Add(CompetencyGraphBuilder.StandaloneProjectId(entry.Project), entry.Title, entry.Period ?? string.Empty, entry.Project.Skills);
         foreach (var entry in evidence.OrderByDescending(x => x.Skills.Length).ThenByDescending(x => x.Period, StringComparer.Ordinal))
             yield return entry;
     }

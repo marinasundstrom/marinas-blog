@@ -12,15 +12,16 @@ export function attachBadgeNotes(container) {
     }
 
     function show(event) {
-        const tag = event.target.closest("[data-skill], [data-context-note]");
+        const tag = event.target.closest("[data-skill], [data-context-note], [data-skill-info]");
         if (!tag || tag === active) return;
         hide();
         active = tag;
+        const data = (tag.hasAttribute("data-skill-info") ? tag.previousElementSibling : tag).dataset;
         popover = new bootstrap.Popover(tag, {
-            title: tag.dataset.context ?? tag.dataset.skill,
-            content: tag.dataset.contextNote ?? tag.dataset.skillNote ?? tag.dataset.skillPreview,
+            title: data.context ?? data.skill,
+            content: data.contextNote ?? data.skillNote ?? data.skillPreview,
             container,
-            customClass: tag.dataset.skillPreview ? "skill-preview" : "",
+            customClass: data.skillPreview ? "skill-preview" : "",
             trigger: "manual",
             placement: "auto",
             animation: false
@@ -41,7 +42,7 @@ export function attachBadgeNotes(container) {
         if (event.key === "Escape") hide();
     }, options);
     container.addEventListener("click", event => {
-        if (event.target.closest("span[data-skill], button[data-context-note]")) show(event);
+        if (event.target.closest("[data-skill-info], button[data-context-note]")) show(event);
         else hide();
     }, options);
     window.addEventListener("popstate", hide, options);

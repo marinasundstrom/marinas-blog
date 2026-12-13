@@ -1,0 +1,34 @@
+.skill-badge {
+    display: inline-flex;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+button { display: none; }
+
+@media screen and (any-pointer: coarse) {
+    .skill-badge a.resume-tag {
+        display: block;
+        align-content: center;
+        min-height: 2.75rem;
+    }
+
+    .skill-badge a[data-skill-note]::after {
+        content: none;
+    }
+
+    .skill-badge a:has(+ button) {
+        border-end-end-radius: 0;
+        border-start-end-radius: 0;
+    }
+
+    button {
+        display: block;
+        min-width: 2.75rem;
+        border: 0;
+        border-inline-start: 1px solid var(--site-rule);
+        border-radius: 0 4px 4px 0;
+        background: var(--bs-secondary-bg);
+        color: var(--bs-secondary-color);
+    }
+}

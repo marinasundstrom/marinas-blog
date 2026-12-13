@@ -1,4 +1,3 @@
-@using PersonalSite.Pages.Resume.Graph
 @using System.Linq
 
 <section class="resume-section skills-section">
@@ -62,7 +61,7 @@
                                 @foreach (var entry in evidence)
                                 {
                                     <div class="stack-evidence-item">
-                                        <strong>@entry.Title</strong>
+                                        <strong><a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(entry.NodeId)">@entry.Title</a></strong>
                                         <div class="text-muted">@entry.Period</div>
                                         <div>@string.Join(" · ", entry.Skills)</div>
                                     </div>

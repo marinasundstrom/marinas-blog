@@ -57,7 +57,7 @@
         @foreach (var name in items)
         {
             <li>
-                <a href="/cv/interactive?node=@(Uri.EscapeDataString($"context:{name}"))#article"
+                <a href="@InteractiveCvPage.ArticleUrl(CompetencyGraphBuilder.ContextId(name))"
                    data-context="@name" data-context-note="@Resume.ContextCatalog[name].Description">@name</a>
             </li>
         }

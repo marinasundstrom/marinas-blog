@@ -1,4 +1,3 @@
-@using PersonalSite.Pages.Resume.Graph
 
 @foreach (var (name, language) in Resume.SpokenLanguages)
 {
@@ -34,7 +33,7 @@
                     @foreach (var role in roles)
                     {
                         <li>
-                            <a href="@InteractiveCvPage.ArticleUrl(CompetencyGraphBuilder.ExperienceId(role))">@role.Company</a>
+                            <a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(CompetencyGraphBuilder.ExperienceId(role))">@role.Company</a>
                             <span class="period">@Period(role.StartDate, role.EndDate)</span>
                             <div>@role.LanguageUse[name]</div>
                         </li>
@@ -48,7 +47,7 @@
                     @foreach (var study in studies)
                     {
                         <li>
-                            <a href="@InteractiveCvPage.ArticleUrl(CompetencyGraphBuilder.EducationId(study.Id))">@study.School</a>
+                            <a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(CompetencyGraphBuilder.EducationId(study.Id))">@study.School</a>
                             <span class="period">@Period(study.StartDate, study.EndDate)</span>
                             @foreach (var course in study.Courses.Where(c => c.Language == name && c.Title != name))
                             {

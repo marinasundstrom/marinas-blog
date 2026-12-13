@@ -12,7 +12,9 @@
             <img class="resume-logo" src="@education.Logo" alt="" />
         }
         <span class="resume-heading">
-            <span class="resume-name">@education.School</span>
+            <span class="resume-name">
+                <ArticleTitle Text="@education.School" NodeId="@CompetencyGraphBuilder.EducationId(education.Id)" />
+            </span>
             <span class="resume-meta">@education.FieldOfStudy</span>
             <span class="resume-meta">@startDate.Humanize(endDate) · @startDate.Humanize2(endDate) @if (!string.IsNullOrWhiteSpace(education.Location)) { <text> · @education.Location</text> }</span>
         </span>

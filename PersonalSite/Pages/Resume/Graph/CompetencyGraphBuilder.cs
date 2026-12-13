@@ -9,6 +9,18 @@ public static class CompetencyGraphBuilder
     internal static string ExperienceId(Experience role) =>
         $"experience:{role.Company}:{role.StartDate:yyyy-MM-dd}:{role.Title}";
 
+    internal static string WorkProjectId(Experience role, ExperienceProject project)
+    {
+        // Legacy project IDs use the source position, independent of display order.
+        var suffix = project.Id ?? $"{Array.IndexOf(role.Projects, project)}:{project.Title}";
+        return $"{ExperienceId(role)}:project:{suffix}";
+    }
+
+    internal static string CompanyId(string name) => $"company:{name.Trim().ToUpperInvariant()}";
+    internal static string IndustryId(string name) => $"industry:{name}";
+    internal static string SkillId(string name) => $"skill:{name}";
+    internal static string ContextId(string name) => $"context:{name}";
+
     internal static string EducationId(string id) => $"education:{id}";
 
     internal static string StandaloneProjectId(ExperienceProject project) =>
@@ -75,7 +87,7 @@ public static class CompetencyGraphBuilder
         {
             foreach (var (name, skill) in skills)
             {
-                var id = $"skill:{name}";
+                var id = SkillId(name);
 
                 skillIds.Add(name, id);
 
@@ -120,7 +132,7 @@ public static class CompetencyGraphBuilder
                 // A role can document a skill before it has a catalogue entry.
                 if (!skillIds.TryGetValue(name, out var target))
                 {
-                    target = $"skill:{name}";
+                    target = SkillId(name);
                     skillIds.Add(name, target);
                     AddNode(new GraphNode(target, name, "skill"));
                 }
@@ -140,7 +152,7 @@ public static class CompetencyGraphBuilder
             foreach (var (name, use) in contexts)
             {
                 var definition = resume.ContextCatalog[name];
-                var id = $"context:{name}";
+                var id = ContextId(name);
                 AddNode(new GraphNode(id, name, "context", definition.Category, definition.Description));
                 AddEdge(source, id, "context", description: use.Comment);
             }
@@ -185,7 +197,7 @@ public static class CompetencyGraphBuilder
         // Canonical company nodes, shared by employment and client assignments.
         string AddCompany(string name)
         {
-            var companyId = $"company:{name.Trim().ToUpperInvariant()}";
+            var companyId = CompanyId(name);
             AddNode(new GraphNode(companyId, name.Trim(), "company"));
             return companyId;
         }
@@ -231,21 +243,12 @@ public static class CompetencyGraphBuilder
             AddContexts(id, experience.Contexts);
             AddSkillApplications(id, experience.Skills);
 
-            for (var i = 0; i < experience.Projects.Length; i++)
-            {
-                var project = experience.Projects[i];
-
-                AddProject(
-                    project,
-                    $"{id}:project:{project.Id ?? $"{i}:{project.Title}"}",
-                    id,
-                    experience.StartDate
-                );
-            }
+            foreach (var project in experience.Projects)
+                AddProject(project, WorkProjectId(experience, project), id, experience.StartDate);
 
             foreach (var industry in experience.Industries)
             {
-                var industryId = $"industry:{industry}";
+                var industryId = IndustryId(industry);
 
                 AddNode(new GraphNode(
                     Id: industryId,

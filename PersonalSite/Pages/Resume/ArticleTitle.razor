@@ -1,0 +1,8 @@
+<span class="closed-title">@Text</span>
+<a class="open-title cv-reference" href="@InteractiveCvPage.ArticleUrl(NodeId)"
+   title="Explore @Text in Interactive CV">@Text</a>
+
+@code {
+    [Parameter, EditorRequired] public string Text { get; set; } = null!;
+    [Parameter, EditorRequired] public string NodeId { get; set; } = null!;
+}

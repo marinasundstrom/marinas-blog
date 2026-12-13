@@ -4,6 +4,7 @@
 }
 
 .role-article {
+    color: var(--site-accent);
     display: inline-block;
     padding-block: .5rem;
     font-weight: 500;

@@ -10,7 +10,7 @@
         }
         <span class="resume-heading">
             <span class="resume-name">
-                @Model.Title
+                <ArticleTitle Text="@Model.Title" NodeId="@NodeId" />
                 @if (Model.Highlight)
                 {
                     <span class="project-highlight" title="Featured project" role="img" aria-label="Featured project">
@@ -88,6 +88,11 @@
 </details>
 
 @code {
+    [Parameter] public Experience? Role { get; set; }
+
+    private string NodeId => Role is null ? CompetencyGraphBuilder.StandaloneProjectId(Model)
+        : CompetencyGraphBuilder.WorkProjectId(Role, Model);
+
     [Parameter] public bool ShowType { get; set; } = true;
 
     [Parameter, EditorRequired]

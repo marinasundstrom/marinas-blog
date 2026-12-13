@@ -1,0 +1,110 @@
+# Editorial direction for sundstrom.dev
+
+I’m a software developer who enjoys getting to know unfamiliar domains and
+working through interesting technical problems. I want readers to understand
+what I can contribute by seeing how I’ve applied my skills in different settings.
+
+**Lead with the work.** A technician configuring an alarm controller, a driver
+using a charging prototype and a developer tracing exceptions through a C#
+method give readers three different ways into my work. The technology matters
+when it helps explain what I did, why a decision mattered or what made the
+problem difficult.
+
+The site should be worth exploring even for someone who has no intention of
+hiring me. My interests, independent projects and writing give the site its
+identity. My employment history provides examples of my work.
+
+## What each page is for
+
+| Page | What the reader should discover |
+| --- | --- |
+| About me | What interests me, what I build and the questions I keep coming back to. |
+| Working with me | How I approach problems and collaboration, and the conditions I prefer. Link to examples when they help. A preference can stand on its own. |
+| Articles | Ideas, investigations and technical explanations that are useful to other people. Leave room for uncertainty and changes of mind. |
+| Portfolio | What I create, why I chose to work on it and what someone can try or inspect. Make my degree of ownership clear. |
+| Full CV | A concise account of the work, responsibilities and range of experience. Each role should make sense with its projects collapsed. |
+| Interactive CV | How a skill, project or work environment connects to specific examples. A reader should be able to start with a skill and see how I used it in different settings. |
+| Timeline | How employment, assignments and independent work fit together over time. |
+| Explore CV | Evidence for a reader’s criteria or a tailored CV they can share. A match count should lead to examples. The printable version must make sense without hover text or the graph. |
+
+## Writing a CV entry
+
+Start with what we were building, maintaining or investigating. If the purpose
+is known, explain who needed it and why. A well-defined task is enough when
+the wider goal is unknown.
+
+| Layer | What belongs here |
+| --- | --- |
+| Experience | The work, my role and the people I worked with. Keep enough detail to stand alone, especially when there are no project entries. |
+| Project | What the application did or what we investigated. Include implementation details that explain the approach or a constraint. |
+| Contribution | An action I took, a decision I helped make or a concrete result. Say what the team or users gained when that is known. |
+| Skills | The technologies and disciplines I applied. Keep lists of frameworks out of the summary. |
+| Skill note | How I used this skill on this particular task. Prefer a specific example over a restatement of the skill name or proficiency. |
+| Work context | Documented conditions such as a small team, cross-team work or a regulated environment. Experience in a setting does not imply a preference for it. |
+| Story | An optional account of a decision, test, trade-off or difficulty that adds something to the summary. |
+
+A technology can belong in the summary when it explains the responsibility.
+Helping colleagues get started with Blazor is a good example. A list of every
+library used on the portal belongs in the skills section.
+
+Keep stories that span projects on the experience article so readers can find
+them without opening each project. Use a project article for a detail specific
+to that application. A skill story can connect examples across roles. Keep the
+standard description above the story and skip the story if it repeats the
+description.
+
+## Example from Teleservice
+
+- **Experience** — During my internship, I was the sole developer of two
+  applications for emergency messaging and automation. I tested them with
+  the product specialist.
+- **Project** — Technicians used BLIS Programmer to configure the BLIS BOSS
+  controller when installing or updating automation systems.
+- **Contribution** — I built a Windows interface that generated the same
+  configuration instructions as the Excel worksheet it replaced.
+- **Hardware integration note** — I tested the generated instructions on the
+  controller. We usually transferred them over a serial connection.
+- **Experience story** — We configured the controller with BLIS Programmer,
+  then triggered actions from BLIS Messenger and checked how the devices
+  responded. That test explains why the two applications belonged together.
+
+The same skill can tell a different story elsewhere. For hardware integration
+at Axis, the useful detail is how I worked with platform developers on the
+device APIs behind the door-lock configuration screens.
+
+## Voice and evidence
+
+Write as one developer explaining the work to another. Use plain language so
+someone unfamiliar with the domain can still follow the example. Use “I” for
+my contribution and “we” for shared work. Name the consulting team and the
+client separately. For example, I worked on Itm8’s external team building a
+portal for Solid Försäkring.
+
+Let the tone reflect the responsibility I actually had.
+
+- **Independent projects** can express enthusiasm, motivation and ambitions.
+  Distinguish plans from working features.
+- **Products I helped shape** can include personal decisions, shared work and
+  changes in responsibility. I was the sole developer of the two BLIS
+  applications during my internship and later worked on them with colleagues.
+- **Assignments** should state the task, my contribution and any known outcome.
+  An investigation may end with an open question. A proof of concept can
+  demonstrate feasibility without reaching production.
+
+Leave unknown goals, benefits, ownership and release status unstated. A useful
+result can be a diagram colleagues could consult or a limitation we identified.
+Avoid attributing business success to technical work without evidence. Keep
+reflections grounded in my own account. Treat the professional profile as
+read-only background and keep private circumstances and assessments out of
+public files.
+
+## Reviewing changes
+
+Read the summary on its own, then read it alongside the project, contributions
+and story. Can someone explain what the work involved and what I did? Does
+each additional layer answer a new question? When a summary already does its
+job, improve a concrete contribution or skill note before adding more prose.
+
+See the README for [work contexts](README.md#cv-work-contexts),
+[story data](README.md#interactive-cv-stories) and the
+[skill note coverage report](README.md#cv-skill-notes).

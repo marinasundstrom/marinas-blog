@@ -2,6 +2,10 @@
 
 The actual site can be found at this address: [sundstrom.dev](https://sundstrom.dev)
 
+The [website editorial guide](EDITORIAL.md) describes how to present my work,
+technical interests and contributions across the site. Lead with the problem
+or application and show how I used my skills in that setting.
+
 Published files are hosted in the [marinasundstrom.github.io](https://github.com/marinasundstrom/marinasundstrom.github.io) repo.
 
 ```sh
@@ -142,42 +146,9 @@ the key. Set `title` for the index and add one or more `sections`, each with a
 related node ID. The article opens with the standard CV description. Use the story below it
 to explain a decision or a challenge without repeating the overview.
 
-Lead the role summary with the work people needed to do and my part in it.
-Make it understandable on its own in a tailored CV. Mention a technology when
-it explains a responsibility or constraint. Leave the stack to the skills list.
-
-Use each project description to explain how the application worked or what
-I investigated. Check the contribution list before repeating details. When
-there is no project entry, keep the useful specifics in the role summary.
-Keep investigations, prototypes and released features distinct.
-
-Put stories that explain the experience as a
-whole or connect several projects on the experience article, where readers
-can find them directly. For example, testing BLIS Messenger also involved
-configuring the controller with BLIS Programmer. Keep project descriptions
-specific to each application. Use a project article for a story that only
-makes sense in that project's details.
-
-Choose the voice for each example according to the responsibility I had.
-Employment type alone does not determine that responsibility.
-
-- For my own projects, explain what interests me, what I tried and where I
-  want to take the work. Distinguish plans from working features.
-- For products I helped shape, describe the decisions I made, what we did
-  together and how responsibility changed over time. BLIS is one example.
-- For assignments, state the task, my contribution and any known outcome.
-  Include the reason when documented. An investigation can end with an open
-  question. Leave unknown goals, benefits and release status unstated.
-
-Use “I” for my contribution and “we” for shared work. Identify the consulting
-team and client separately. Keep personal reflections about the work grounded
-in my own account.
-
-Use the full CV for scope and responsibilities, the interactive article for a
-specific example and Working with me for preferences with links to examples.
-Leave a story out if it only restates the summary. Treat the professional profile
-as read-only background. Keep personal circumstances and private assessments
-out of public files.
+See [Writing a CV entry](EDITORIAL.md#writing-a-cv-entry) for how to divide
+material between role summaries, projects, contributions, skills and stories,
+including a [Teleservice example](EDITORIAL.md#example-from-teleservice).
 
 Run
 `python3 Processor/tests/cv_stories.py` after editing stories or renaming nodes.

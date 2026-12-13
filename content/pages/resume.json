@@ -2330,6 +2330,7 @@
             "id": "myservicebus",
             "title": "MyServiceBus",
             "contexts": {
+                "Messaging middleware": { "comment": "I built a common messaging API for .NET and Java applications to send and receive messages through different brokers." },
                 "AI-assisted development": { "comment": "Used AI to help implement and test the messaging framework." },
                 "AI-integrated development": { "comment": "Incorporated agents into implementation and integration testing." },
                 "Agentic development": { "comment": "Used coding agents to help verify the framework against cloud messaging infrastructure." }

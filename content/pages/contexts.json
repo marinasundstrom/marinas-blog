@@ -115,6 +115,10 @@
         "category": "Software domain",
         "description": "Software for delivering messages, alerts or voice communications to people."
     },
+    "Messaging middleware": {
+        "category": "Software domain",
+        "description": "Software that helps applications and services exchange messages through queues, topics or message brokers."
+    },
     "Developer tooling": {
         "category": "Software domain",
         "description": "Software that helps developers build, analyze or manage other software."

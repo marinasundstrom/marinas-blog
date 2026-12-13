@@ -134,6 +134,23 @@ skills from their displayed roles and projects.
 Run `python3 Processor/tests/contexts.py` to validate references and search names,
 then sync the content using the Processor.
 
+## Linking articles to the Interactive CV
+
+Add an optional `cv` mapping to a post’s YAML frontmatter. Each key is the
+reader-facing label and each value is the exact CV graph node ID. For example,
+
+```yaml
+cv:
+  Raven: "independent:raven"
+  BLIS Messenger: "experience:Teleservice Skåne AB:2014-01-01:Software Developer:project:0:BLIS Messenger"
+  Software Developer at Teleservice: "experience:Teleservice Skåne AB:2014-01-01:Software Developer"
+```
+
+The article header displays these links under **In my CV**. Use the original
+node IDs from the graph, including the project suffix for work projects.
+Keep IDs in sync when changing a role or reordering projects without stable IDs.
+Adding a link here leaves Portfolio selection and CV work samples unchanged.
+
 ## Portfolio
 
 Choose previews in display order in `content/pages/portfolio.json`. Use CV graph project IDs in `featuredProjects` and `moreProjects` and keys from `work-samples.json` in `featuredSamples` and `moreSamples`. Only featured entries appear on the Selected tab. Project previews open their Interactive CV articles. Work sample titles and images open the sample directly. A secondary link opens the first linked project or, for skill-only samples, the first linked skill.

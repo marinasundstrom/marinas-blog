@@ -2,6 +2,7 @@
 @page "/{*slug}"
 @implements IDisposable
 @using PersonalSite.Disqus
+@using PersonalSite.Pages.Resume.Graph
 @using PersonalSite.Pages.About
 @using PersonalSite.Markdown
 @inject NavigationManager NavigationManager
@@ -56,6 +57,17 @@ else if (post is not null)
             {
                 <PostHeader Title="@post.Title" Subtitle="@post.Subtitle" Author="@post.Author" Published="@post.Published"
                             Topics="@post.Topics" EstimatedTime="@(isArticle ? post.EstimatedTime : null)" CommentUrl="@CommentUrl" />
+            }
+
+            @if (isArticle && post.CvLinks.Count > 0)
+            {
+                <nav class="cv-links" aria-label="In my CV">
+                    <span><i class="fas fa-briefcase" aria-hidden="true"></i> In my CV</span>
+                    @foreach (var (label, nodeId) in post.CvLinks)
+                    {
+                        <a itemprop="mentions" href="@InteractiveCvPage.ArticleUrl(nodeId)">@label<span aria-hidden="true">&nbsp;➞</span></a>
+                    }
+                </nav>
             }
 
             @if (post.Image is not null)

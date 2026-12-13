@@ -10,6 +10,9 @@ public class BlogFrontMatter
     [YamlMember(Alias = "topics")]
     public string[]? Topics { get; set; }
 
+    [YamlMember(Alias = "cv")]
+    public Dictionary<string, string>? Cv { get; set; }
+
     [YamlMember(Alias = "language")]
     public string Language { get; set; } = "en";
 

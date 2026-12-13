@@ -64,3 +64,27 @@
 @media screen and (max-width: 575.98px) {
     .main { gap: 1rem; }
 }
+
+.cv-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1rem;
+    margin-top: .65rem;
+    font-size: .9rem;
+    color: var(--bs-secondary-color);
+}
+
+.cv-links i { margin-right: .25rem; }
+.cv-links a {
+    padding-block: .35rem;
+    color: var(--site-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+.cv-links a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+
+@media (max-width: 575px) {
+    .cv-links { flex-direction: column; }
+    .cv-links a { padding-block: .65rem; }
+}

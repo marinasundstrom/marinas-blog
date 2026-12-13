@@ -8,6 +8,8 @@ public sealed class Post
 
     public string? Summary { get; init; }
 
+    public IReadOnlyDictionary<string, string> CvLinks { get; init; } = new Dictionary<string, string>();
+
     public required string Slug { get; init; }
 
     public required string[] Topics { get; init; }

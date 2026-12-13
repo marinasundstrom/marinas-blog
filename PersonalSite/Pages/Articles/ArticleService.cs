@@ -66,6 +66,11 @@ public sealed class ArticleService(HttpClient http)
             Image = frontmatter.Image,
             ImageAlt = frontmatter.ImageAlt,
             ImageCredit = frontmatter.ImageCreditName,
+            CvLinks = (frontmatter.Cv ?? [])
+                .Where(pair => !string.IsNullOrWhiteSpace(pair.Key) && pair.Value is not null &&
+                    pair.Value.Split(':', 2) is ["experience" or "independent", var name] &&
+                    !string.IsNullOrWhiteSpace(name))
+                .ToDictionary(pair => pair.Key, pair => pair.Value),
             Topics = frontmatter.ArticleTopics,
             Tags = frontmatter.ArticleTags,
             Language = frontmatter.Language,

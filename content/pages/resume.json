@@ -691,6 +691,9 @@
             "projects": [
                 {
                     "title": "Commerce and business platform",
+                    "influencedBy": {
+                        "independent:showroom": "I drew on Showroom’s architecture when designing Nordengren AI’s commerce and business platform."
+                    },
                     "contexts": {
                         "Business systems": {},
                         "Commerce platforms": {},
@@ -1633,6 +1636,7 @@
                 },
                 {
                     "title": "BLIS Messenger",
+                    "productId": "blis-messenger",
                     "contexts": {
                         "Communication systems": {},
                         "Product development": {}
@@ -1642,6 +1646,7 @@
                 },
                 {
                     "title": "BLIS Programmer",
+                    "productId": "blis-programmer",
                     "contexts": {
                         "Device management": {},
                         "Product development": {}
@@ -1652,6 +1657,7 @@
                 {
                     "id": "blis-alarm-monitoring",
                     "title": "BLIS alarm monitoring system",
+                    "productId": "blis-alarm-monitoring",
                     "contexts": {
                         "Device management": {}
                     },
@@ -1765,6 +1771,7 @@
             "projects": [
                 {
                     "title": "BLIS Messenger",
+                    "productId": "blis-messenger",
                     "contexts": {
                         "Product development": {},
                         "Sole developer": { "comment": "I was the sole developer during my internship. Development continued with other developers in my subsequent role." },
@@ -1804,6 +1811,7 @@
                 },
                 {
                     "title": "BLIS Programmer",
+                    "productId": "blis-programmer",
                     "contexts": {
                         "Product development": {},
                         "Sole developer": { "comment": "I was the sole developer during my internship. Development continued with other developers in my subsequent role." },
@@ -2809,6 +2817,7 @@
         },
         {
             "id": "showroom",
+            "integratedInto": "independent:yourbrand",
             "title": "Showroom",
             "subtitle": "Presenting consultants to prospective customers",
             "type": "SideProject",

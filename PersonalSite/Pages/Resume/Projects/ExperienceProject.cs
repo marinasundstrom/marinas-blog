@@ -6,6 +6,15 @@ namespace PersonalSite.Pages.Resume.Projects;
 
 public class ExperienceProject
 {
+    [JsonPropertyName("productId")]
+    public string? ProductId { get; set; }
+
+    [JsonPropertyName("influencedBy")]
+    public Dictionary<string, string?> InfluencedBy { get; set; } = [];
+
+    [JsonPropertyName("integratedInto")]
+    public string? IntegratedInto { get; set; }
+
     [JsonPropertyName("contexts")]
     public Dictionary<string, ContextUse> Contexts { get; set; } = [];
 

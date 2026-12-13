@@ -199,3 +199,19 @@ origin is searchable and does not establish a client assignment or ownership.
 Showroom is a `SideProject` that started between assignments at ESSIQ AB and
 continued independently. Keep the original branding in the description. Keep
 one project entry and preserve its ID as the project evolves.
+
+### Project continuity in the Interactive CV
+
+Give projects that continue work on the same product a shared `productId`,
+such as `blis-messenger`. The graph links successive entries by project start
+date, falling back to the role start date. Titles can change. Each entry keeps
+its own skills, context and description. Omit the ID for ordinary projects.
+
+For distinct projects, record each link once using the referenced project's
+graph ID. The Interactive CV shows both directions.
+
+- Showroom has `"integratedInto": "independent:yourbrand"` because its
+  functionality became part of YourBrand.
+- The Nordengren AI commerce platform has an `influencedBy` map keyed by
+  `independent:showroom`. The value is a short note explaining the technical
+  influence, or `null` to show just the link.

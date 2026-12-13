@@ -13,14 +13,23 @@ resume = read("resume")
 stories = read("cv-stories")
 nodes = {f"skill:{name}" for group in read("skills").values() for name in group}
 nodes.update(f"context:{name}" for name in read("contexts"))
+projects = {}
 for role in resume["experience"]:
     key = f"experience:{role['company']}:{role['startDate']}:{role['title']}"
     nodes.add(key)
     for index, project in enumerate(role.get("projects", [])):
         suffix = project.get("id") or f"{index}:{project['title']}"
-        nodes.add(f"{key}:project:{suffix}")
+        projects[f"{key}:project:{suffix}"] = project
 for project in resume["projects"]:
-    nodes.add(f"independent:{project.get('id') or project['title']}")
+    projects[f"independent:{project.get('id') or project['title']}"] = project
+nodes.update(projects)
+
+for key, project in projects.items():
+    references = list(project.get("influencedBy", {}))
+    if "integratedInto" in project:
+        references.append(project["integratedInto"])
+    for target in references:
+        assert target in projects and target != key, (key, target)
 
 for key, story in stories.items():
     assert key in nodes, key

@@ -144,10 +144,13 @@ public static class CompetencyGraphBuilder
             }
         }
 
+        var projects = new List<(string Id, ExperienceProject Project, string? Start)>();
+
         void AddProject(
             ExperienceProject project,
             string id,
-            string? parentId = null)
+            string? parentId = null,
+            DateTime? roleStart = null)
         {
             AddNode(new GraphNode(
                 Id: id,
@@ -168,6 +171,7 @@ public static class CompetencyGraphBuilder
                 Article: new ArticleDetails(Achievements: project.Achievements)
             ));
 
+            projects.Add((id, project, project.StartDate ?? roleStart?.ToString("yyyy-MM-dd")));
             if (parentId is not null)
                 AddEdge(parentId, id, "contains");
 
@@ -230,7 +234,8 @@ public static class CompetencyGraphBuilder
                 AddProject(
                     project,
                     $"{id}:project:{project.Id ?? $"{i}:{project.Title}"}",
-                    id
+                    id,
+                    experience.StartDate
                 );
             }
 
@@ -256,6 +261,28 @@ public static class CompetencyGraphBuilder
             AddProject(project, id);
             if (!string.IsNullOrWhiteSpace(project.OriginCompany))
                 AddEdge(id, AddCompany(project.OriginCompany), "origin");
+        }
+
+        // Keep each role's dates, skills and notes on its own project.
+        foreach (var (id, project, _) in projects)
+        {
+            foreach (var (source, note) in project.InfluencedBy)
+                AddEdge(source, id, "influenced", description: note);
+            if (project.IntegratedInto is { } target)
+                AddEdge(id, target, "integratedInto");
+        }
+
+        var products = projects.Where(p => !string.IsNullOrWhiteSpace(p.Project.ProductId))
+            .GroupBy(p => p.Project.ProductId);
+        foreach (var product in products)
+        {
+            string? previous = null;
+            foreach (var entry in product.OrderBy(p => p.Start, StringComparer.Ordinal))
+            {
+                if (previous is not null)
+                    AddEdge(previous, entry.Id, "continued");
+                previous = entry.Id;
+            }
         }
 
         return new CompetencyGraph(

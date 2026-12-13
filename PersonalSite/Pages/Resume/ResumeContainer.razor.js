@@ -2,7 +2,7 @@
 export function attachBadgeNotes(container) {
     const controller = new AbortController();
     const options = { signal: controller.signal, capture: true };
-    const trigger = "[data-preview] > a, [data-preview] > button, [data-skill-note]";
+    const trigger = "[data-preview] > a, [data-preview] > button";
     let active;
     let popover;
     let pinned = false;
@@ -22,11 +22,11 @@ export function attachBadgeNotes(container) {
         clearTimeout(timer);
         if (active !== tag) {
             hide();
-            const data = tag.matches("[data-skill-note]") ? tag.dataset : tag.parentElement.dataset;
+            const data = tag.parentElement.dataset;
             active = tag;
             popover = new bootstrap.Popover(tag, {
-                title: data.previewTitle ?? data.skill,
-                content: data.preview ?? data.skillNote,
+                title: data.previewTitle,
+                content: data.preview,
                 container,
                 customClass: "skill-preview",
                 trigger: "manual",

@@ -249,14 +249,14 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         if (selectedId) enabledTypes.add(allNodes.find(n => n.id === selectedId).type);
         return p.get("q") ?? "";
     }
-    function stateUrl(path = location.pathname, articleView = readingArticle) {
+    function stateUrl(path = location.pathname, articleView = readingArticle, nodeId = selectedId) {
         const url = new URL(location.href);
         url.pathname = path;
-        if (articleView && selectedId) url.hash = "article";
+        if (articleView && nodeId) url.hash = "article";
         else if (url.hash === "#article") url.hash = "";
         const p = url.searchParams;
         for (const key of ["node", "mode", "key", "types", "relations", "q"]) p.delete(key);
-        if (selectedId) p.set("node", selectedId);
+        if (nodeId) p.set("node", nodeId);
         if (displayMode !== "selected") p.set("mode", displayMode);
         if (keySkillsOnly) p.set("key", "1");
         if (enabledTypes.size !== defaultTypes.length || enabledTypes.has("context"))
@@ -601,6 +601,26 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         appendPreviewFacts(body, d);
     }
 
+    // Article badges and graph previews use the same unfiltered application counts.
+    const applicationCounts = new Map();
+    for (const edge of allEdges) {
+        if (edge.type !== "applied") continue;
+        const counts = applicationCounts.get(edge.target) ?? { roles: 0, projects: 0 };
+        if (nodesById.get(edge.source).type === "experience") counts.roles++;
+        else counts.projects++;
+        applicationCounts.set(edge.target, counts);
+    }
+
+    function applicationSummary(id) {
+        const counts = applicationCounts.get(id);
+        if (!counts) return null;
+        const { roles, projects } = counts;
+        return "Applied in " + [
+            roles && `${roles} ${roles === 1 ? "role" : "roles"}`,
+            projects && `${projects} ${projects === 1 ? "project" : "projects"}`
+        ].filter(Boolean).join(" and ");
+    }
+
     // Summarize the full CV even when graph filters hide some connections.
     function appendPreviewFacts(body, node) {
         const connections = allEdges.filter(e => e.source === node.id || e.target === node.id);
@@ -609,13 +629,8 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         const fact = text => body.append("div").attr("class", "graph-preview-fact").text(text);
 
         if (node.type === "skill") {
-            const roles = applications.filter(e => other(e).type === "experience").length;
-            const projects = applications.length - roles;
-            const counts = [
-                roles && `${roles} ${roles === 1 ? "role" : "roles"}`,
-                projects && `${projects} ${projects === 1 ? "project" : "projects"}`
-            ].filter(Boolean);
-            if (counts.length) fact(`Applied in ${counts.join(" and ")}`);
+            const summary = applicationSummary(node.id);
+            if (summary) fact(summary);
             else list("Related skills", connections.filter(e => e.type === "related").map(e => other(e).label));
         } else if (node.type === "education") {
             list("School projects", connections.filter(e => e.type === "coursework").map(e => other(e).label));
@@ -1050,32 +1065,36 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             if (group[0].type === "contains" && group[0].source.id === selectedId) return 0;
             return group[0].type === "applied" ? 1 : 2;
         }
+        function nodeLink(parent, node) {
+            return parent.append("a").attr("href", stateUrl(canonicalPath, true, node.id))
+                .attr("data-node-type", node.type)
+                .on("click", event => {
+                    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    openArticle(node.id);
+                });
+        }
+
         function tag(parent, edge) {
             const other = otherNode(edge);
-            const button = parent.append("button").attr("type", "button").attr("class", "graph-tag")
-                .attr("data-node-type", other.type)
-                .text(edge.type === "influenced" && other.company ? `${other.label} · ${other.company}` : experienceLabel(other))
-                .on("click", () => openArticle(other.id));
-
-            if (other.type !== "skill") return;
-            if (edge.description) {
-                button.attr("data-skill", other.label).attr("data-skill-note", edge.description);
+            if (other.type !== "skill" && other.type !== "context") {
+                nodeLink(parent, other).attr("class", "graph-tag")
+                    .text(edge.type === "influenced" && other.company ? `${other.label} · ${other.company}` : experienceLabel(other));
                 return;
             }
-            // Scrolling to a focused link can move another tag under a stationary pointer.
-            button.on("pointermove", event => {
-                if (event.pointerType !== "touch" && previewAnchor !== button.node())
-                    queuePreview(button.node(), other);
-            }).on("pointerleave", () => {
-                if (!previewAnchor || previewAnchor === button.node()) hidePreview();
-            })
-                .on("focus", () => {
-                    if (button.node().matches(":focus-visible")) showPreview(button.node(), other);
-                })
-                .on("blur", hidePreview)
-                .on("keydown", event => {
-                    if (event.key === "Escape") hidePreview();
-                });
+
+            // Match BadgeLink.razor so the shared preview handler works for dynamic articles.
+            const kind = other.type === "context" ? "context" : edge.description ? "skill-note" : "skill";
+            const preview = edge.description || [
+                [other.category, other.proficiencyLabel].filter(Boolean).join(" · "),
+                other.article?.experienceSummary, other.description, applicationSummary(other.id)
+            ].filter(Boolean).join("\n\n");
+            const badge = parent.append("span").attr("class", `cv-badge ${kind}`);
+            nodeLink(badge, other).text(other.label);
+            if (!preview) return;
+            badge.attr("data-preview", preview).attr("data-preview-title", other.label);
+            badge.append("button").attr("type", "button").attr("aria-expanded", "false")
+                .attr("aria-label", `Show details for ${other.label}`).text("ⓘ");
         }
         // Course skills are shown alongside each course, separate from applied work.
         const courseSkills = new Map((groups.get("Course skills") ?? []).map(edge => [edge.target.label, edge]));
@@ -1274,8 +1293,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                     const grid = content.append("div").attr("class", "graph-evidence-grid graph-notes");
                     for (const edge of described) {
                         const other = otherNode(edge);
-                        const card = grid.append("button").attr("type", "button").attr("class", "graph-note")
-                            .on("click", () => openArticle(other.id));
+                        const card = nodeLink(grid, other).attr("class", "graph-note");
                         card.append("strong").text(experienceLabel(other));
                         card.append("span").text(edge.description);
                     }

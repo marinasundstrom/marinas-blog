@@ -107,28 +107,77 @@
     .resume-container:has(.explore-cv) { max-width: none; padding: 0; }
 }
 
-.resume-container ::deep [data-skill-note][data-skill] {
-    background-color: var(--skill-tag-bg);
+/* Shared by BadgeLink and badges rendered inside the interactive article. */
+.resume-container ::deep .cv-badge {
+    display: inline-flex;
+    max-width: 100%;
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--bs-secondary-color);
+    background: var(--bs-secondary-bg);
+    border-radius: .3rem;
+}
+
+.resume-container ::deep .cv-badge.skill-note {
+    background: var(--skill-tag-bg);
     color: var(--skill-tag-text);
-    border-color: transparent;
     box-shadow: inset 0 0 0 1px var(--skill-tag-border);
 }
 
-.resume-container ::deep [data-skill-note][data-skill]:is(:hover, :focus-visible) {
-    background-color: var(--skill-tag-hover);
-    color: var(--skill-tag-hover-text);
+.resume-container ::deep .cv-badge.context { background: #d9efec; color: #155e58; }
+[data-bs-theme="dark"] .resume-container ::deep .cv-badge.context { background: #214643; color: #a4e3db; }
+.resume-container ::deep .cv-badge.overview { background: var(--site-tint); color: var(--site-accent); font-size: .85rem; }
+.resume-container ::deep .cv-badge.overview a { padding: .3rem .65rem; }
+
+.resume-container ::deep .cv-badge a, .resume-container ::deep .cv-badge button {
+    min-height: 1.625rem;
+    min-width: 1.625rem;
+    padding: .15rem .5rem;
+    color: inherit;
+    border-radius: inherit;
 }
 
-.resume-container ::deep [data-skill]:focus-visible {
-    outline: 2px solid var(--bs-primary);
+.resume-container ::deep .cv-badge a {
+    display: block;
+    align-content: center;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+.resume-container ::deep .cv-badge button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.75rem;
+    padding-inline: .35rem;
+    font-size: .85rem;
+    background: transparent;
+    border: 0;
+    border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    border-radius: 0 .3rem .3rem 0;
+}
+
+.resume-container ::deep .cv-badge a:focus-visible, .resume-container ::deep .cv-badge button:focus-visible {
+    outline: 2px solid var(--site-accent);
     outline-offset: 2px;
 }
 
-.resume-container ::deep [data-skill-note]::after {
-    content: "\24D8" / "";
-    margin-left: .35rem;
-    font-size: .75rem;
-    opacity: .8;
+@media (any-hover: hover) {
+    .resume-container ::deep .cv-badge a:hover { text-decoration: underline; }
+    .resume-container ::deep .cv-badge button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+}
+
+.resume-container ::deep .cv-badge button[aria-expanded="true"] { background: color-mix(in srgb, currentColor 16%, transparent); }
+
+@media screen and (any-pointer: coarse) {
+    .resume-container ::deep .cv-badge { font-size: .8125rem; }
+    .resume-container ::deep .cv-badge a, .resume-container ::deep .cv-badge button { min-height: 2.75rem; min-width: 2.75rem; }
+    .resume-container ::deep .cv-badge button { font-size: 1rem; }
+}
+
+@media print {
+    .resume-container ::deep .cv-badge button { display: none; }
 }
 
 .resume-container ::deep .skill-preview .popover-body {

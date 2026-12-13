@@ -259,7 +259,20 @@
     gap: .35rem;
 }
 
+.skill-graph ::deep .cv-badge {
+    font-size: .875rem;
+}
+
+.skill-graph ::deep .cv-badge a {
+    padding: .35rem .65rem;
+}
+
+.skill-graph ::deep :is(.graph-tag, .graph-note) {
+    text-decoration: none;
+}
+
 .skill-graph ::deep .graph-tag {
+    display: inline-block;
     max-width: 100%;
     white-space: normal;
     overflow-wrap: anywhere;

@@ -1408,6 +1408,7 @@
                     },
                     "description": "I contributed to the browser-based tool for practising blood-cell classification while CellaVision was preparing software for regulatory certification.",
                     "skills": {
+                        ".NET": {},
                         "Silverlight": {
                             "keySkill": true
                         },
@@ -1622,6 +1623,7 @@
                     },
                     "description": "I built a desktop tool that queried the existing FDT database directly. I used WPF for the item register view and T-SQL to retrieve the records.",
                     "skills": {
+                        ".NET": {},
                         "C#": {
                             "keySkill": true
                         },
@@ -1642,7 +1644,11 @@
                         "Product development": {}
                     },
                     "businessArea": "Radiocommunications",
-                    "description": "I worked with other developers on BLIS Messenger, a Windows application for emergency messaging and automation, and helped prepare it for commercial release."
+                    "description": "I worked with other developers on BLIS Messenger, a Windows application for emergency messaging and automation, and helped prepare it for commercial release.",
+                    "skills": {
+                        "C#": {},
+                        ".NET": {}
+                    }
                 },
                 {
                     "title": "BLIS Programmer",
@@ -1652,7 +1658,11 @@
                         "Product development": {}
                     },
                     "businessArea": "Radiocommunications",
-                    "description": "We continued developing the Windows tool technicians used to configure BLIS BOSS when installing or updating automation systems."
+                    "description": "We continued developing the Windows tool technicians used to configure BLIS BOSS when installing or updating automation systems.",
+                    "skills": {
+                        "C#": {},
+                        ".NET": {}
+                    }
                 },
                 {
                     "id": "blis-alarm-monitoring",
@@ -1782,6 +1792,7 @@
                     "businessArea": "Radiocommunications",
                     "description": "I built BLIS Messenger for Teleservice’s BLIS platform. Through the BLIS BOSS controller, operators could send messages to TETRA radio terminals and POCSAG pagers, trigger relays, open doors and play voice announcements.",
                     "skills": {
+                        ".NET": {},
                         "C#": {
                             "keySkill": true
                         },
@@ -1822,6 +1833,7 @@
                     "businessArea": "Radiocommunications",
                     "description": "I built BLIS Programmer, a Windows tool that technicians used to configure BLIS BOSS when installing new automation systems or updating existing ones. It replaced an Excel worksheet and generated the same configuration instructions from the settings technicians entered. We usually sent them to the device over a serial connection.",
                     "skills": {
+                        ".NET": {},
                         "C#": {
                             "keySkill": true
                         },
@@ -1900,6 +1912,10 @@
             "endDate": "2012-06-01",
             "description": "As part of a university project with Ericsson, I worked on a proof of concept for electric vehicle charging. I explored ways to build the mobile client for Windows Phone.",
             "skills": {
+                "C#": {
+                    "description": "I used C# for the native Windows Phone prototype alongside the Cordova client."
+                },
+                ".NET": {},
                 "Software development": {},
                 "Mobile development": {
                     "keySkill": true
@@ -2686,6 +2702,10 @@
             "repository": "https://github.com/marinasundstrom/vb-lite-compiler",
             "description": "A partial Visual Basic compiler developed during a compiler construction course at Blekinge Institute of Technology in 2011. Written in C# and targeting .NET Framework 4.0, the compiler supports executable modules and functions, expression parsing, selected object-oriented language constructs and source-level error diagnostics.",
             "skills": {
+                ".NET": {
+                    "keySkill": true,
+                    "description": "I used runtime reflection through System.Reflection.Emit to generate .NET assemblies from Visual Basic source code."
+                },
                 "C#": {
                     "keySkill": true
                 },
@@ -2754,7 +2774,7 @@
                 },
                 ".NET": {
                     "keySkill": true,
-                    "description": "I used .NET’s Reflection Emit API to generate IL instructions and build executable assemblies."
+                    "description": "I used runtime reflection through System.Reflection.Emit to turn parsed C Micro programs into executable .NET assemblies by emitting IL instructions."
                 },
                 ".NET Framework": {}
             }
@@ -2821,6 +2841,8 @@
                     },
                     "description": "I started an experimental rewrite of Österlentracker to explore how the site could feel more like a community. I tried an early version of ASP.NET Core, but it wasn’t ready for what we needed, so we never shipped the rewrite.",
                     "skills": {
+                        "C#": {},
+                        ".NET": {},
                         "ASP.NET Core": {
                             "keySkill": true,
                             "description": "I used an early build of ASP.NET Core to prototype the new site."
@@ -2852,6 +2874,7 @@
             },
             "description": "I built a Windows 10 IoT app on a Raspberry Pi to adjust the colour of an RGB LED. I wanted to control it remotely, so I built an HTTP listener using the underlying Windows APIs.",
             "skills": {
+                "C#": {},
                 "API Design": {
                     "keySkill": true,
                     "description": "I modelled the interface on the .NET HttpListener API so the application could receive HTTP requests."
@@ -2907,7 +2930,9 @@
                 },
                 "C#": {},
                 ".NET": {},
-                "ASP.NET Core": {},
+                "ASP.NET Core": {
+                    "keySkill": true
+                },
                 "JavaScript": {}
             }
         },
@@ -2920,6 +2945,7 @@
             "endDate": "2006",
             "description": "I built a website for a local parish. It was one of my first attempts at writing software for other people. I worked on the pages people saw and the database behind them.",
             "skills": {
+                ".NET": {},
                 "ASP.NET Web Forms": {
                     "keySkill": true,
                     "description": "I built the pages and wrote the application logic in C#."
@@ -3031,6 +3057,8 @@
             "endDate": "2013",
             "description": "I built a tour guide for Windows Phone to explore how an app could respond to a visitor’s location. It used geofencing and connected to a service I hosted on Windows Azure.",
             "skills": {
+                "C#": {},
+                ".NET": {},
                 "Mobile development": {
                     "keySkill": true,
                     "description": "I used geofencing to detect when the phone entered a defined area."
@@ -3085,6 +3113,10 @@
             "integratedInto": "independent:yourbrand",
             "description": "I started with a bookkeeping view to explore how to record transactions using the Swedish BAS chart of accounts. I later added invoicing. The application became the basis for the finance module in YourBrand.",
             "skills": {
+                "ASP.NET Core": {
+                    "keySkill": true
+                },
+                "C#": {},
                 "Domain Modelling": {
                     "keySkill": true,
                     "description": "I modelled accounts, vouchers and the entries that record a transaction."
@@ -3109,6 +3141,11 @@
             "integratedInto": "independent:yourbrand",
             "description": "When should an offer price replace a product’s regular price? I built a separate catalogue to explore pricing rules and how customers could configure a product by choosing among options.",
             "skills": {
+                "ASP.NET Core": {
+                    "keySkill": true
+                },
+                "C#": {},
+                ".NET": {},
                 "Domain Modelling": {
                     "keySkill": true,
                     "description": "I modelled product options, groups of options and the variants they described."
@@ -3136,6 +3173,10 @@
             "integratedInto": "independent:yourbrand",
             "description": "I built a time reporting application where people could record hours against activities on a project. It brought project membership, timesheets and expense reporting together.",
             "skills": {
+                "ASP.NET Core": {
+                    "keySkill": true
+                },
+                ".NET": {},
                 "Blazor": {
                     "keySkill": true,
                     "description": "I built the project and timesheet views in Blazor WebAssembly."
@@ -3162,6 +3203,10 @@
             "integratedInto": "independent:yourbrand",
             "description": "I took the catalogue, ordering and inventory modules from YourBrand and built a dedicated online store. One practical problem was moving a catalogue between stores without losing the connection between product variants and their images.",
             "skills": {
+                "ASP.NET Core": {
+                    "keySkill": true
+                },
+                "C#": {},
                 "Domain Modelling": {
                     "keySkill": true,
                     "description": "I used a custom pizza to model how selected toppings change the price and appear on the order."
@@ -3189,6 +3234,10 @@
             "integratedInto": "independent:yourbrand",
             "description": "I wanted to learn what it took to run the store on Azure. I moved the existing storefront to server-side rendering and rewrote selected services for .NET 8. I later brought application modules back into YourBrand and kept the Azure deployment separate.",
             "skills": {
+                "ASP.NET Core": {
+                    "keySkill": true
+                },
+                "C#": {},
                 "Blazor": {
                     "keySkill": true,
                     "description": "I migrated the storefront from Blazor WebAssembly to server-side rendering."

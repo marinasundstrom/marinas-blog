@@ -2746,10 +2746,15 @@
                 },
                 "Compiler Architecture": {
                     "keySkill": true,
-                    "description": "I parsed the source code and used Reflection Emit to generate intermediate language instructions."
+                    "description": "I wrote the parser that read C Micro source code."
                 },
                 "C#": {
+                    "keySkill": true,
                     "description": "I implemented the compiler in C#."
+                },
+                ".NET": {
+                    "keySkill": true,
+                    "description": "I used .NET’s Reflection Emit API to generate IL instructions and build executable assemblies."
                 },
                 ".NET Framework": {}
             }

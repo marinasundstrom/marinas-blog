@@ -15,12 +15,12 @@
     margin-block: 1.5rem;
 }
 
-.filters label {
+.filters label, #category-label {
     font-size: .875rem;
     font-weight: 600;
 }
 
-.filters select { margin-top: .3rem; min-height: 2.75rem; }
+.filters .form-select { margin-top: .3rem; min-height: 2.75rem; }
 .filters button { text-decoration: none; min-height: 2.75rem; }
 
 .filters .project-filter {
@@ -33,6 +33,29 @@
 
 .project-filter input { margin: 0; }
 
+.categories { min-width: 13rem; }
+.categories .dropdown-menu {
+    min-width: 100%;
+    max-height: min(30rem, 65dvh);
+    overflow-y: auto;
+}
+.filters .category-option {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding-inline: .5rem;
+    min-height: 2.75rem;
+    border-radius: .25rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+.category-option:is(:hover, :focus-within) { background: var(--bs-tertiary-bg); }
+.dot {
+    width: .75rem;
+    height: .75rem;
+    background: var(--accent);
+    border-radius: 50%;
+}
 .overview { display: none; }
 
 @media (min-width: 1200px) {
@@ -131,5 +154,5 @@
     .year a { grid-template-columns: auto 1fr; font-size: .825rem; gap: .2rem .6rem; }
     .period { grid-area: 1 / 2; text-align: right; }
     .title, .detail { grid-column: 1 / -1; }
-    .filters label { flex: 1 1 auto; }
+    .filters > label, .categories { flex: 1 1 auto; }
 }

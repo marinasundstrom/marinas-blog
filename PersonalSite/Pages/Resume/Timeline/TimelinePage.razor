@@ -21,15 +21,28 @@
     {
         var visible = showAllProjects ? entries : entries.Where(e => e.ShowByDefault).ToArray();
         <div class="filters d-print-none">
-            <label>Category
-                <select class="form-select" @bind="track" @bind:after="UpdateUrl">
-                    <option value="">All categories</option>
+            <div class="dropdown categories">
+                <span id="category-label">Categories</span>
+                <button class="form-select text-start" type="button" data-bs-toggle="dropdown"
+                        data-bs-auto-close="outside" aria-expanded="false" aria-labelledby="category-label category-value">
+                    <span id="category-value">@CategorySummary</span>
+                </button>
+                <div class="dropdown-menu p-2" role="group" aria-labelledby="category-label">
+                    <div class="d-flex justify-content-between border-bottom">
+                        <button type="button" class="btn btn-link btn-sm" @onclick="() => SelectCategories(true)">Select all</button>
+                        <button type="button" class="btn btn-link btn-sm" @onclick="() => SelectCategories(false)">Select none</button>
+                    </div>
                     @foreach (var item in tracks)
                     {
-                        <option value="@item">@Label(item)</option>
+                        <label class="category-option @item">
+                            <span class="dot" aria-hidden="true"></span>
+                            @Label(item)
+                            <input type="checkbox" class="form-check-input m-0 ms-auto" checked="@selected.Contains(item)"
+                                   @onchange="e => ToggleCategory(item, e.Value is true)" />
+                        </label>
                     }
-                </select>
-            </label>
+                </div>
+            </div>
             <label>Year
                 <select class="form-select" @bind="year" @bind:after="UpdateUrl">
                     <option value="">All years</option>
@@ -43,7 +56,7 @@
                 <input type="checkbox" class="form-check-input" @bind="showAllProjects" @bind:after="UpdateUrl" />
                 Show all projects
             </label>
-            @if (year.HasValue || track.HasValue || showAllProjects)
+            @if (year.HasValue || !IsDefault || showAllProjects)
             {
                 <button class="btn btn-link" @onclick="Reset">Clear filters</button>
             }
@@ -66,18 +79,18 @@
                     @foreach (var item in tracks)
                     {
                         var count = counts.GetValueOrDefault(item);
-                        <span class="@item @(count > 0 ? "active" : null) @(track != null && item != track ? "muted" : null)"
+                        <span class="@item @(count > 0 ? "active" : null) @(!selected.Contains(item) ? "muted" : null)"
                               title="@($"{Label(item)} in {date} · {count}")">@(count > 0 ? count.ToString() : "")</span>
                     }
                 </button>
             }
         </div>
 
-        var results = visible.Where(e => (track is null || e.Track == track) && (year is null || e.Includes(year.Value))).ToArray();
+        var results = visible.Where(e => selected.Contains(e.Track) && (year is null || e.Includes(year.Value))).ToArray();
         <p role="status" class="small text-body-secondary mt-3">
             @if (results.Length == 0)
             {
-                <span>No entries for this selection. Try another year or category.</span>
+                <span>@(selected.Count == 0 ? "Select at least one category to see entries." : "No entries for this selection. Try another year or category.")</span>
             }
             else
             {
@@ -115,7 +128,31 @@
     private TimelineEntry[]? entries;
     private int[] years = [];
     private bool showAllProjects;
-    private Track? track;
+    private static readonly Track[] defaults = tracks;
+    private readonly HashSet<Track> selected = new(defaults);
+    private bool IsDefault => selected.SetEquals(defaults);
+    private string CategorySummary => selected.Count switch
+    {
+        0 => "No categories",
+        1 => Label(selected.Single()),
+        _ when selected.Count == tracks.Length => "All categories",
+        _ => $"{selected.Count} of {tracks.Length} selected"
+    };
+
+    private void SelectCategories(bool all)
+    {
+        selected.Clear();
+        if (all) selected.UnionWith(tracks);
+        UpdateUrl();
+    }
+
+    private void ToggleCategory(Track item, bool enabled)
+    {
+        if (enabled) selected.Add(item);
+        else selected.Remove(item);
+        UpdateUrl();
+    }
+
     private int? year;
     private bool failed;
 
@@ -137,14 +174,19 @@
     {
         showAllProjects = Projects == "all";
         year = int.TryParse(SelectedYear, out var value) && years.Contains(value) ? value : null;
-        track = Enum.TryParse<Track>(Activity, out var item) && Enum.IsDefined(item) ? item : null;
+        selected.Clear();
+        if (Activity == "none") return;
+        foreach (var token in Activity?.Split(',', StringSplitOptions.TrimEntries) ?? [])
+            if (Enum.TryParse<Track>(token, true, out var item) && Enum.IsDefined(item))
+                selected.Add(item);
+        if (selected.Count == 0) selected.UnionWith(defaults);
     }
 
     private void UpdateUrl() => Navigation.NavigateTo(Navigation.GetUriWithQueryParameters(
         new Dictionary<string, object?>
         {
             ["year"] = year,
-            ["activity"] = track?.ToString(),
+            ["activity"] = IsDefault ? null : selected.Count == 0 ? "none" : string.Join(",", tracks.Where(selected.Contains)),
             ["projects"] = showAllProjects ? "all" : null
         }), replace: true);
 
@@ -157,7 +199,8 @@
     private void Reset()
     {
         year = null;
-        track = null;
+        selected.Clear();
+        selected.UnionWith(defaults);
         showAllProjects = false;
         UpdateUrl();
     }

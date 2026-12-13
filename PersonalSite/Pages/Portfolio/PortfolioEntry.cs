@@ -1,3 +1,4 @@
+using PersonalSite.Shared;
 using PersonalSite.Pages.Resume;
 using PersonalSite.Pages.Resume.Graph;
 using PersonalSite.Pages.Resume.Projects;
@@ -9,6 +10,11 @@ public record PortfolioEntry(GraphNode Project, GraphNode[] Skills, WorkSample? 
     public string Title => Sample is null || Project.ProjectTypeLabel == ExperienceProjectType.Exploration.Label()
         ? Project.Label
         : Sample.Title;
+
+    public string Destination => Sample is null ? Project.ArticlePath
+        : Sample.Url.StartsWith(SiteMetadata.SiteUrl + "/articles/", StringComparison.Ordinal)
+            ? Sample.Url[SiteMetadata.SiteUrl.Length..]
+            : Sample.Url;
 
     public string Metadata
     {

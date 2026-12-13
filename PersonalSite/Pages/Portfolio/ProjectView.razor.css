@@ -6,7 +6,20 @@ article {
 }
 .project-meta { color: var(--bs-secondary-color); font-size: .875rem; margin-bottom: .25rem; }
 h3 { font-size: 1.5rem; margin-bottom: .875rem; }
-a { color: inherit; text-decoration: none; }
+a { text-decoration: none; }
+.preview { display: block; color: inherit; }
+.preview:hover img, .preview:focus-visible img { border-color: var(--site-accent); }
+.related {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    color: var(--site-accent);
+    font-size: .9rem;
+    font-weight: 500;
+    min-height: 2.75rem;
+    margin-top: .35rem;
+}
+.related:hover { text-decoration: underline; }
 .arrow, a:hover, a:focus-visible { color: var(--site-accent); }
 .arrow { white-space: pre; margin-inline-start: .1em; font-size: .8em; }
 .screenshots {

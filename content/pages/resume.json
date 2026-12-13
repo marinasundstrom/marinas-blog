@@ -2988,19 +2988,33 @@
         {
             "id": "local-news-reader",
             "title": "Local news reader",
-            "subtitle": "An unpublished Windows 8 app",
+            "subtitle": "An unpublished app for Windows 8 and Windows Phone",
             "type": "Independent",
             "startDate": "2013",
             "endDate": "2013",
-            "description": "I built a Windows 8 app that collected articles from a local news website and displayed them in a reader. I kept it as a personal experiment.",
+            "description": "I built a reader for a local news website, focusing on how people would read articles on a phone. The app used web scraping to extract the articles and present them in its own reading view.",
             "skills": {
-                "Windows": {
+                "User Experience": {
                     "keySkill": true,
-                    "description": "I built the article reader as a Windows 8 application."
+                    "description": "I focused on making the article text easy to read on a small screen."
                 },
-                "System Integration": {
-                    "description": "I extracted articles from the website’s pages to display them in the app."
-                }
+                "Web scraping": {
+                    "keySkill": true,
+                    "description": "I extracted article content from the pages of a local news website."
+                },
+                "Mobile development": {
+                    "keySkill": true,
+                    "description": "I built the mobile reader for Windows Phone."
+                },
+                "C#": {
+                    "keySkill": true
+                },
+                ".NET": {},
+                "Windows Phone": {},
+                "Windows": {
+                    "description": "I also built the reader for Windows 8."
+                },
+                "System Integration": {}
             }
         },
         {

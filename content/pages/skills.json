@@ -822,7 +822,7 @@
         },
         "Windows Phone": {
             "Level": 2,
-            "Comment": "I worked on the electric vehicle charging prototype at Ericsson and built an independent tour guide using geofencing.",
+            "Comment": "I worked on the electric vehicle charging prototype at Ericsson and built two independent apps, a local news reader and a location-based tour guide.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -904,6 +904,20 @@
         }
     },
     "System integration and messaging": {
+        "Web scraping": {
+            "Level": 2,
+            "Comment": "I used web scraping to turn articles from a local news website into content for a Windows 8 and Windows Phone reader.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2013,
+            "LastDocumentedYear": 2013,
+            "RelatedSkills": {
+                "System Integration": {
+                    "Type": "UsedFor"
+                }
+            }
+        },
         "System Integration": {
             "Level": 4,
             "Comment": "Connected business applications, external APIs, hardware and legacy systems across several professional domains.",

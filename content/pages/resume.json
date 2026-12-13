@@ -3137,6 +3137,12 @@
                     "keySkill": true,
                     "description": "I implemented commands for discovering devices, switching power and setting brightness."
                 },
+                "Refactoring": {
+                    "description": "I refactored the TP-Link integration, but I accidentally discarded the changes in Git. The published repository doesn’t include that work."
+                },
+                "SOLID Design": {
+                    "description": "I applied SOLID principles during the refactor. I think the way Axis structured its camera management software influenced my approach."
+                },
                 ".NET": {}
             }
         },
@@ -3198,7 +3204,7 @@
                     "description": "I built forms for editing products, options and variants."
                 },
                 "Bootstrap": {
-                    "description": "I used Bootstrap for the first version of the catalogue."
+                    "description": "I built the first version of the catalogue interface with Bootstrap before switching to MudBlazor."
                 },
                 "MudBlazor": {
                     "description": "I later moved the catalogue interface to MudBlazor while keeping its own data model."

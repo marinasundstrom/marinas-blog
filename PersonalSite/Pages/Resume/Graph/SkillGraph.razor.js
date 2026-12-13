@@ -123,7 +123,8 @@ const sectionIcons = {
     "Work in this domain": "briefcase", "Projects": "code", "Sub-projects": "code",
     "School projects": "code", "Key contributions": "task",
     "Work context": "people", "Software domain": "grid-three-up", "Industries": "globe",
-    "Courses": "book", "Studied in": "book", "Education": "book"
+    "Courses": "book", "Studied in": "book", "Education": "book",
+    "Activities": "list", "Parent project": "code", "Role": "briefcase"
 };
 
 function sectionHeading(parent, title) {
@@ -304,7 +305,6 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         const graphView = {
             scrollY,
             transform: { ...d3.zoomTransform(svg.node()) },
-            moreMatches: moreMatches.property("open"),
             exampleFacet: article.select("select.graph-example-facet").node()?.value,
             exampleFilters: article.selectAll("[data-example-filter]:checked").nodes()
                 .map(el => el.dataset.exampleFilter),
@@ -334,20 +334,18 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     const initialQuery = readState();
 
     const toolbar = controls.append("div").attr("class", "graph-toolbar");
-    const search = toolbar.append("input").attr("aria-label", "Find a skill, company, role, project, industry or work context")
-        .attr("type", "search")
+    const field = toolbar.append("div").attr("class", "graph-search");
+    const listId = markerId + "-suggestions";
+    const search = field.append("input").attr("aria-label", "Find a skill, company, role, project, industry or work context")
+        .attr("type", "search").attr("role", "combobox").attr("autocomplete", "off")
+        .attr("aria-autocomplete", "list").attr("aria-controls", listId).attr("aria-expanded", "false")
         .attr("class", "form-control form-control-sm")
-        .attr("placeholder", "Search nodes (separate terms with commas)...").property("value", initialQuery);
-
-    const matches = controls.append("div").attr("class", "graph-matches");
+        .attr("placeholder", "Search the CV…").property("value", initialQuery);
+    const matches = field.append("div").attr("class", "graph-matches").property("hidden", true);
     const matchCount = matches.append("small").attr("role", "status");
-    const results = matches.append("div").attr("class", "graph-tags");
-    const moreMatches = matches.append("details").attr("class", "graph-application-details");
-    const moreSummary = moreMatches.append("summary");
-    moreMatches.on("toggle", () => {
-        if (!matches.property("hidden")) saveView();
-    });
-    const otherResults = moreMatches.append("div").attr("class", "graph-tags");
+    const results = matches.append("div").attr("role", "listbox").attr("id", listId)
+        .attr("aria-label", "CV suggestions");
+    let activeIndex = -1;
 
     const mode = toolbar.append("select")
         .attr("class", "form-select form-select-sm graph-mode")
@@ -516,6 +514,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     }
 
     function selectMatch(id) {
+        closeSuggestions();
         search.property("value", "");
         selectNode(id);
         pendingCenter = simulation.alpha() > simulation.alphaMin();
@@ -712,11 +711,6 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     function experienceLabel(d) {
         if (d.type !== "experience" || !d.company) return d.label;
         return `${d.label} · ${d.company}`;
-    }
-
-    function appendTagLabel(element, node, label = experienceLabel(node)) {
-        if (node.type === "experience") appendLogo(element, node.logo);
-        append(element, "span", label);
     }
 
     function updateNodeLabels(focused, neighbors, active) {
@@ -926,22 +920,11 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         syncUrl();
         shareStatus.text("");
         shareLink.style("display", "none");
-        const terms = [...new Set(search.property("value")
-            .split(/[,;|]+/)
-            .map(term => term.trim().toLowerCase())
-            .filter(Boolean))];
-
+        const terms = searchTerms();
         const focused = new Set();
-
-        if (selectedId) {
-            focused.add(selectedId);
-        } else if (terms.length) {
-            for (const node of allNodes) {
-                if (node.type !== "context" && !enabledTypes.has(node.type)) continue;
-                if ([node.label, node.projectCompany ?? "", ...metadata(node), ...node.aliases.map(alias => alias.name)].some(value =>
-                    terms.some(term => String(value).toLowerCase().includes(term))))
-                    focused.add(node.id);
-            }
+        if (selectedId) focused.add(selectedId);
+        else if (terms.length) {
+            for (const node of matchingNodes(terms)) focused.add(node.id);
         }
 
         const active = selectedId !== null || terms.length > 0;
@@ -974,37 +957,92 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             .attr("stroke-width", d =>
                 focused.has(d.id) ? 3 : 1.5);
 
-        renderMatches(terms.length ? allNodes.filter(n => focused.has(n.id)) : [], terms);
         nodeSelection.attr("aria-pressed", d => String(d.id === selectedId));
         renderSelection(nodesById.get(selectedId), neighbors.size - 1);
     }
 
-    function renderMatches(matching, terms) {
-        matches.property("hidden", !terms.length);
-        if (!terms.length) {
-            moreMatches.property("open", false);
+    function searchTerms() {
+        return search.property("value").toLowerCase().split(/[,;|]+/).map(term => term.trim()).filter(Boolean);
+    }
+
+    function matchingNodes(terms) {
+        return allNodes.filter(node => {
+            if (node.type !== "context" && !enabledTypes.has(node.type)) return false;
+            const fields = [node.label, node.projectCompany, ...metadata(node), ...node.aliases.map(alias => alias.name)];
+            return fields.some(value => value && terms.some(term => value.toLowerCase().includes(term)));
+        });
+    }
+
+    function closeSuggestions() {
+        activeIndex = -1;
+        matches.property("hidden", true);
+        search.attr("aria-expanded", "false").attr("aria-activedescendant", null);
+    }
+
+    function suggest() {
+        const terms = searchTerms();
+        closeSuggestions();
+        if (!terms.length) return;
+        const rank = node => {
+            // Assignments inherit aliases for discovery, but only the company owns the name.
+            const names = [node.label.toLowerCase()];
+            if (node.type === "company") names.push(...node.aliases.map(alias => alias.name.toLowerCase()));
+            if (names.some(name => terms.includes(name))) return 0;
+            if (names.some(name => terms.some(term => name.startsWith(term)))) return 1;
+            return 2;
+        };
+        const items = matchingNodes(terms).map(node => ({ node, rank: rank(node) }))
+            .sort((a, b) => a.rank - b.rank).map(item => item.node);
+        matchCount.text(items.length ? `${items.length} ${items.length === 1 ? "match" : "matches"}` : "No matches");
+        results.selectAll("button").data(items, d => d.id).join(enter =>
+            enter.append("button").attr("type", "button").attr("class", "graph-result")
+                .attr("role", "option").attr("tabindex", -1)
+                .attr("data-node-type", d => d.type)
+                .each(function (node) {
+                    if (node.logo) appendLogo(this, node.logo);
+                    else append(this, "span").className = "graph-legend-dot";
+                    this.style.setProperty("--node-color", colors[node.type]);
+                    const text = append(this, "span");
+                    append(text, "strong", experienceLabel(node));
+                    const detail = node.type === "project" ? node.company : null;
+                    const meta = append(text, "small", [nodeKind(node), detail].filter(Boolean).join(" · "));
+                    if (node.period) append(meta, "span", node.period).className = "result-period";
+                })
+                .on("mousedown", event => event.preventDefault())
+                .on("click", (_, d) => selectMatch(d.id))
+        ).attr("id", (_, i) => `${listId}-${i}`).attr("aria-selected", "false");
+        matches.property("hidden", false).property("scrollTop", 0);
+        search.attr("aria-expanded", "true");
+    }
+
+    function suggestionKey(event) {
+        if (event.isComposing) return;
+        const { key } = event;
+        if (key === "Escape" && !matches.property("hidden")) {
+            event.preventDefault();
+            closeSuggestions();
             return;
         }
-
-        const exact = node => terms.includes(node.label.toLowerCase()) ||
-            (node.type === "company" && node.aliases.some(alias => terms.includes(alias.name.toLowerCase())));
-        matching.sort((a, b) => Number(exact(b)) - Number(exact(a)));
-        matchCount.text(matching.length ? `${matching.length} ${matching.length === 1 ? "match" : "matches"}` : "No matches");
-        function buttons(parent, items) {
-            parent.selectAll("button").data(items, d => d.id).join(enter =>
-                enter.append("button").attr("type", "button").attr("class", "graph-tag")
-                    .attr("data-node-type", d => d.type)
-                    .each(function (node) { appendTagLabel(this, node); })
-                    .on("click", (_, d) => selectMatch(d.id))
-            );
+        const arrow = key === "ArrowDown" || key === "ArrowUp";
+        if (!arrow && key !== "Enter") return;
+        if (matches.property("hidden")) {
+            if (!arrow) return;
+            suggest();
         }
-        buttons(results, matching.slice(0, 6));
-        moreMatches.property("hidden", matching.length <= 6)
-            .property("open", matching.length > 6 && (restoring
-                ? history.state?.graphView?.moreMatches === true
-                : moreMatches.property("open")));
-        if (matching.length > 6) moreSummary.text(`More matches (${matching.length - 6})`);
-        buttons(otherResults, matching.slice(6));
+        const options = results.selectAll("button");
+        const count = options.size();
+        if (!count || matches.property("hidden")) return;
+        event.preventDefault();
+        if (key === "Enter") {
+            selectMatch(options.data()[Math.max(0, activeIndex)].id);
+            return;
+        }
+        if (key === "ArrowDown") activeIndex = (activeIndex + 1) % count;
+        else activeIndex = activeIndex <= 0 ? count - 1 : activeIndex - 1;
+        options.attr("aria-selected", (_, i) => String(i === activeIndex));
+        const active = options.nodes()[activeIndex];
+        search.attr("aria-activedescendant", active.id);
+        active.scrollIntoView({ block: "nearest", behavior: "instant" });
     }
 
     function appendMetadata(parent, node, { includeProjectType = true, showLevel = false } = {}) {
@@ -1119,8 +1157,11 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         function reference(parent, edge) {
             const other = otherNode(edge);
             const link = nodeLink(parent, other).attr("class", "graph-reference");
-            const label = edge.type === "influenced" && other.company ? `${other.label} · ${other.company}` : experienceLabel(other);
-            appendTagLabel(link.node(), other, label);
+            const sameCompany = selected.type === "company" && other.companyId === selected.id;
+            if (other.type === "experience") appendLogo(link.node(), other.logo);
+            const label = edge.type === "influenced" && other.company ? `${other.label} · ${other.company}`
+                : sameCompany ? other.label : experienceLabel(other);
+            link.append("span").text(label);
         }
 
         function entryHeading(item, edge) {
@@ -1244,8 +1285,9 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                 });
 
                 const filters = [];
+                const filterBar = section.append("div").attr("class", "graph-example-controls");
                 if (facets.size && (applications || selected.type === "context")) {
-                    const field = section.append("label").attr("class", "graph-facet-label");
+                    const field = filterBar.append("label").attr("class", "graph-facet-label");
                     field.append("span").text(applications ? "Filter by work context" : "Filter by skill");
                     facet = field.append("select").attr("class", "graph-example-facet form-select");
                     facet.append("option").attr("value", "").text(applications ? "All contexts" : "All skills");
@@ -1268,7 +1310,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                         ["key", "Key skills only", edge => edge.keySkill]
                     ].filter(([, , test]) => group.some(test) && !group.every(test));
                     if (choices.length) {
-                        const controls = section.append("div").attr("class", "graph-filters graph-example-filters")
+                        const controls = filterBar.append("div").attr("class", "graph-filters graph-example-filters")
                             .attr("role", "group").attr("aria-label", "Filter skill examples");
                         for (const [name, label, test] of choices) {
                             const field = controls.append("label");
@@ -1397,7 +1439,9 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     search.on("input", () => {
         selectedId = null;
         highlight();
-    });
+        suggest();
+    }).on("focus", suggest).on("click", suggest).on("blur", closeSuggestions)
+        .on("keydown", suggestionKey);
 
     svg.on("click", () => {
         selectedId = null;
@@ -1405,6 +1449,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     });
 
     function applyControls(params) {
+        closeSuggestions();
         search.property("value", readState(params));
         mode.property("value", displayMode);
         keyInput.property("checked", keySkillsOnly);

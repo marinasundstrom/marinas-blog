@@ -25,7 +25,8 @@
     align-items: center;
 }
 
-.skill-graph ::deep .graph-toolbar input {
+.skill-graph ::deep .graph-search {
+    position: relative;
     flex: 1 1 200px;
     width: auto;
     min-width: 0;
@@ -123,7 +124,7 @@
     display: none;
 }
 
-.skill-graph ::deep .graph-matches small {
+.skill-graph ::deep .graph-matches > small {
     display: block;
     margin-bottom: .5rem;
     color: var(--bs-secondary-color);
@@ -246,7 +247,7 @@
     margin-top: 2rem;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem 2rem;
+    gap: clamp(1.75rem, 4vw, 2.5rem) 2rem;
     margin-bottom: 1.5rem;
 }
 
@@ -260,11 +261,11 @@
     justify-content: space-between;
     align-items: center;
     gap: .25rem .5rem;
-    margin-bottom: .65rem;
+    margin-bottom: .75rem;
 }
 
 .skill-graph ::deep .graph-group-heading h3 {
-    font-size: 1rem;
+    font-size: clamp(1.075rem, 2vw, 1.2rem);
     font-weight: 600;
     margin: 0;
 }
@@ -272,7 +273,7 @@
 .skill-graph ::deep .graph-subheading {
     font-size: .875rem;
     color: var(--bs-secondary-color);
-    margin: .85rem 0 .4rem;
+    margin: 1rem 0 .45rem;
 }
 
 .skill-graph ::deep .graph-tags {
@@ -290,43 +291,72 @@
     padding: .35rem .65rem;
 }
 
-.skill-graph ::deep :is(.graph-tag, .graph-note) {
-    text-decoration: none;
+.skill-graph ::deep .graph-matches {
+    position: absolute;
+    z-index: 3;
+    inset: calc(100% + .35rem) 0 auto;
+    max-height: min(20rem, 42dvh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: .6rem .75rem .25rem;
+    border-radius: .6rem;
+    background: var(--bs-body-bg);
+    border: 1px solid var(--site-rule);
+    box-shadow: 0 .4rem 1rem rgb(0 0 0 / 10%);
 }
 
-.skill-graph ::deep .graph-tag {
-    display: inline-block;
-    max-width: 100%;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    border: 1px solid var(--skill-border, var(--bs-border-color));
-    background: var(--skill-bg, var(--bs-secondary-bg));
+.skill-graph ::deep .graph-result {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: .65rem;
+    align-items: center;
+    padding: .6rem .25rem;
+    border: 0;
+    border-top: 1px solid var(--site-rule);
+    background: transparent;
     color: var(--bs-body-color);
-    border-radius: 4px;
-    padding: .35rem .65rem;
-    font-size: .875rem;
-    font-weight: 500;
     text-align: left;
-    line-height: 1.5;
+    overflow-wrap: anywhere;
+    font-size: .9rem;
 }
 
-.skill-graph ::deep .graph-tag:has(.article-logo),
+.skill-graph ::deep .graph-result .graph-legend-dot {
+    justify-self: center;
+    background: var(--node-color);
+}
+
+.skill-graph ::deep .graph-result strong { font-weight: 600; }
+
+.skill-graph ::deep .graph-result small {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: .65rem;
+    margin-top: .1rem;
+    color: var(--bs-secondary-color);
+}
+
+.skill-graph ::deep .graph-result .result-period {
+    font-variant-numeric: tabular-nums;
+}
+
+.skill-graph ::deep .graph-result:is(:hover, [aria-selected="true"]) {
+    background: var(--site-tint);
+    color: var(--site-accent);
+}
+
 .skill-graph ::deep .graph-reference {
     display: inline-flex;
     align-items: center;
     gap: .5rem;
 }
 
-.skill-graph ::deep :is(.graph-tag, .graph-reference) .article-logo {
+.skill-graph ::deep :is(.graph-result, .graph-reference) .article-logo {
     width: 1.5rem;
     height: 1.5rem;
 }
 
-.skill-graph ::deep .graph-tag:hover {
-    background: var(--skill-hover-bg, var(--bs-tertiary-bg));
-}
-
-.skill-graph ::deep :is(.graph-tag, .graph-note, .graph-reference, summary):focus-visible {
+.skill-graph ::deep :is(.graph-result, .graph-note, .graph-reference, summary):focus-visible {
     outline: 2px solid var(--brand-color, var(--bs-primary));
     outline-offset: 2px;
 }
@@ -336,6 +366,7 @@
 }
 
 .skill-graph ::deep .graph-note {
+    text-decoration: none;
     display: flex;
     flex-direction: column;
     gap: .45rem;
@@ -414,6 +445,7 @@
 
 @media (any-pointer: coarse) {
     .skill-graph ::deep .graph-reference {
+        margin-block: -.3rem;
         min-height: 2.75rem;
     }
 }
@@ -484,26 +516,6 @@
     margin-bottom: .5rem;
 }
 
-.skill-graph ::deep .graph-tag[data-node-type="experience"] {
-    border-left: 3px solid #389782;
-}
-
-.skill-graph ::deep .graph-tag[data-node-type="project"] {
-    border-left: 3px solid #9575bd;
-}
-
-.skill-graph ::deep .graph-tag[data-node-type="independent-project"] {
-    border-left: 3px solid #c276a0;
-}
-
-.skill-graph ::deep .graph-tag[data-node-type="education"] {
-    border-left: 3px solid #72849e;
-}
-
-.skill-graph ::deep .graph-tag[data-node-type="industry"] {
-    border-left: 3px solid #b48c42;
-}
-
 @media (max-width: 767.98px) {
     .skill-graph ::deep .graph-svg {
         height: clamp(320px, 52svh, 480px);
@@ -549,7 +561,7 @@
         display: none;
     }
 
-    .skill-graph ::deep :is(.graph-tag, .graph-return, summary, .btn) {
+    .skill-graph ::deep :is(.graph-return, summary, .btn) {
         min-height: 44px;
         align-content: center;
     }
@@ -566,7 +578,7 @@
 }
 
 @media (max-width: 480px) {
-    .skill-graph ::deep .graph-toolbar input, .skill-graph ::deep .graph-mode {
+    .skill-graph ::deep .graph-search, .skill-graph ::deep .graph-mode {
         flex: 1 1 100%;
         width: 100%;
     }
@@ -580,12 +592,8 @@
     display: flex;
     flex-wrap: wrap;
     gap: .35rem .75rem;
-    margin: .65rem 0;
+    margin-top: .65rem;
     font-size: .9rem;
-}
-
-.skill-graph ::deep .graph-tag[data-node-type="company"] {
-    border-left: 3px solid #64748b;
 }
 
 /* Let circles remain reachable through overlapping labels in the overview. */
@@ -679,6 +687,14 @@
     align-content: center;
 }
 
+.skill-graph ::deep .graph-example-controls:not(:empty) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: .25rem 1.5rem;
+    margin-bottom: .65rem;
+}
+
 .skill-graph ::deep .graph-example-filters label {
     min-height: 2.75rem;
     font-size: .875rem;
@@ -697,15 +713,12 @@
     .skill-graph ::deep .graph-info header p { margin-top: .875rem; line-height: 1.6; }
 }
 
-.skill-graph ::deep .graph-tag[data-node-type="context"] {
-    border-left: 3px solid #328899;
-}
-
 .skill-graph ::deep .graph-facet-label {
     display: grid;
     gap: .35rem;
+    flex: 1 1 17rem;
+    min-width: 0;
     max-width: 25rem;
-    margin-bottom: .75rem;
     color: var(--bs-secondary-color);
     font-size: .875rem;
     font-weight: 600;

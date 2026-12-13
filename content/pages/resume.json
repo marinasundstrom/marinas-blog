@@ -1060,6 +1060,8 @@
                 {
                     "id": "0:Physical access control",
                     "title": "Lock and authentication settings for access controllers",
+                    "startDate": "2017-05",
+                    "endDate": "2018-04",
                     "contexts": {
                         "Device management": {},
                         "Hardware–software integration": { "comment": "Integrated support for SimonsVoss smart locks in the embedded web interface." }
@@ -1095,6 +1097,8 @@
                 {
                     "id": "1:Door Station",
                     "title": "Installer interface for Axis Door Station",
+                    "startDate": "2017-05",
+                    "endDate": "2018-04",
                     "description": "I helped build the interface for installers setting up Axis Door Station devices.",
                     "skills": {
                         "JavaScript": {

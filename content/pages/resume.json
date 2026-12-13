@@ -824,6 +824,31 @@
                         }
                     },
                     "businessArea": "Insurance Distribution"
+                },
+                {
+                    "id": "commerce-modernization",
+                    "title": "New storefront for an existing commerce system",
+                    "description": "Alongside the insurance website, I worked on modernizing a system from an earlier client project. I adapted parts of my Coffee Shop app to build a new storefront and connected it to the existing database through SQL queries and stored procedures.",
+                    "influencedBy": {
+                        "independent:coffee-shop": "I adapted parts of Coffee Shop for the new storefront."
+                    },
+                    "contexts": {
+                        "Modernization": {},
+                        "Commerce platforms": {}
+                    },
+                    "skills": {
+                        "Blazor": { "keySkill": true },
+                        "Bootstrap": {},
+                        "ASP.NET Core": { "keySkill": true },
+                        "SQL": {
+                            "keySkill": true,
+                            "description": "I queried the existing database and called stored procedures from the new application."
+                        },
+                        "Stored Procedures": {},
+                        "Legacy Modernization": {
+                            "description": "I built a new web interface on top of the existing database."
+                        }
+                    }
                 }
             ],
             "industries": [
@@ -2400,6 +2425,28 @@
                     "description": "Integrated the mobile client with candidate data from a service API and later added a replacement API using sample data."
                 }
             ]
+        },
+        {
+            "id": "coffee-shop",
+            "title": "Coffee Shop",
+            "type": "Exploration",
+            "subtitle": "Exploring e-commerce with Blazor",
+            "description": "I became interested in e-commerce during my Nordengren AI assignment and built a coffee shop as a side project. I used coffee and pastries to explore how to present product variants and discounts, then built a shopping basket and checkout in Blazor.",
+            "startDate": "2020",
+            "repository": "https://github.com/marinasundstrom/coffee-shop",
+            "repositorySkills": ["Blazor", "ASP.NET Core", "C#", ".NET"],
+            "contexts": {
+                "Commerce platforms": {}
+            },
+            "skills": {
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "I built the shopping basket and checkout as Blazor components."
+                },
+                "ASP.NET Core": { "keySkill": true },
+                "C#": {},
+                ".NET": {}
+            }
         },
         {
             "id": "point-of-sale",

@@ -6,6 +6,8 @@ using PersonalSite.Pages.Resume.Projects;
 
 namespace PersonalSite.Pages.Resume;
 
+public record CompanyProfile(string Description, string? WebsiteTitle = null);
+
 public record CompanyAlias(string Name, string? Relationship = null);
 
 public record Language(string? Proficiency = null, string? Comment = null, bool IncludeInCv = true);
@@ -23,6 +25,9 @@ public class ResumeDocument
 
     [JsonPropertyName("highlightedSkills")]
     public string[] HighlightedSkills { get; set; } = [];
+
+    [JsonPropertyName("companyProfiles")]
+    public Dictionary<string, CompanyProfile> CompanyProfiles { get; set; } = [];
 
     [JsonPropertyName("companyContexts")]
     public Dictionary<string, Dictionary<string, ContextUse>> CompanyContexts { get; set; } = [];

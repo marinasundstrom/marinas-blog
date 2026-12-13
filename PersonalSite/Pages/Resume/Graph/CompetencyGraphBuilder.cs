@@ -208,9 +208,14 @@ public static class CompetencyGraphBuilder
             var companyId = CompanyId(name);
             if (!nodes.ContainsKey(companyId))
             {
-                var logo = resume.Experience.FirstOrDefault(role =>
-                    CompanyId(role.Company) == companyId && !string.IsNullOrWhiteSpace(role.CompanyLogo))?.CompanyLogo;
-                AddNode(new GraphNode(companyId, name.Trim(), "company", Logo: logo));
+                var roles = resume.Experience.Where(role => CompanyId(role.Company) == companyId);
+                var logo = roles.Select(role => role.CompanyLogo).FirstOrDefault(value => !string.IsNullOrWhiteSpace(value));
+                var website = roles.Select(role => role.Link).FirstOrDefault(value => !string.IsNullOrWhiteSpace(value));
+                var profile = resume.CompanyProfiles.GetValueOrDefault(name.Trim());
+                AddNode(new GraphNode(companyId, name.Trim(), "company", Logo: logo,
+                    Description: profile?.Description,
+                    Article: website is null ? null : new ArticleDetails(
+                        Reference: new LinkInfo { Title = profile?.WebsiteTitle ?? "Company website", Href = website })));
             }
             return companyId;
         }

@@ -8,6 +8,67 @@
         "Product Engineering",
         "Programming language design"
     ],
+    "companyProfiles": {
+        "Solid Försäkring": {
+            "description": "Solid Försäkring provides insurance through retail and other business partners. Customers can manage their policies through the Mina sidor portal."
+        },
+        "Itm8": {
+            "description": "Itm8 provides IT services and software development consulting to businesses."
+        },
+        "Telavox": {
+            "description": "Telavox brings business telephony, messaging and contact centre services together in a cloud platform."
+        },
+        "CDON": {
+            "description": "CDON operates a Nordic online marketplace where retailers sell products to consumers."
+        },
+        "Nexer Group": {
+            "description": "Nexer Group is a technology consultancy working in software development, business systems and digital services."
+        },
+        "HSB": {
+            "description": "HSB is a Swedish cooperative housing organisation that develops housing and provides services to housing associations."
+        },
+        "Skymill": {
+            "description": "Skymill is a software consultancy that works with clients on software engineering and product development."
+        },
+        "Trygg Hansa": {
+            "description": "Trygg-Hansa provides insurance for individuals and businesses in Sweden, including cover for pets."
+        },
+        "Nordengren AI": {
+            "description": "Nordengren AI developed online sales and business systems for service providers, including insurance sales and subscription management."
+        },
+        "ESSIQ AB": {
+            "description": "ESSIQ is an engineering consultancy whose work includes software development for industrial systems and connected products."
+        },
+        "Tetra Pak": {
+            "description": "Tetra Pak supplies food processing and packaging systems, including software for managing production in plants."
+        },
+        "AXIS Communications": {
+            "description": "Axis Communications develops network cameras, access controllers and software for physical security."
+        },
+        "Tedsys AB": {
+            "description": "Tedsys was a software consultancy in southern Sweden. Its consultants worked on client projects in fields including physical security, healthcare and construction.",
+            "websiteTitle": "Company website (now redirects to Knightec Group)"
+        },
+        "Skanska AB": {
+            "description": "Skanska develops and builds infrastructure, homes and commercial properties."
+        },
+        "CellaVision": {
+            "description": "CellaVision develops instruments and software that medical laboratories use to examine and classify blood cells."
+        },
+        "BRA - Braathens Regional Airlines": {
+            "description": "Braathens Regional Airlines operated regional and charter flights in Sweden and abroad."
+        },
+        "Teleservice Skåne AB": {
+            "description": "Teleservice provides broadband, fibre networks and IT services in southern Sweden. It also developed the BLIS alarm and automation platform."
+        },
+        "Ericsson": {
+            "description": "Ericsson develops telecommunications networks and software for mobile operators."
+        },
+        "BTH Innovation": {
+            "description": "BTH Innovation supported students and researchers at Blekinge Institute of Technology in developing and testing new ideas.",
+            "websiteTitle": "Blekinge Institute of Technology website"
+        }
+    },
     "companyAliases": {
         "Tedsys AB": [
             { "name": "Tedkomp", "relationship": "Parent group and trademark" }
@@ -345,7 +406,7 @@
             "company": "Nexer Group",
             "employerOnly": true,
             "companyLogo": "/assets/logos/nexer.jpg",
-            "link": "https://www.nexergroup.com/",
+            "link": "https://nexergroup.com/",
             "location": "Malmö, Sweden",
             "current": false,
             "startDate": "2022-04-04",

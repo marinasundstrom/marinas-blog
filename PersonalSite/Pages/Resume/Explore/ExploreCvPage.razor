@@ -231,7 +231,7 @@
                             @foreach (var filter in filters)
                             {
                                 var context = search!.Context(filter)!;
-                                <a href="/cv/interactive?node=@(Uri.EscapeDataString(context.Id))#article">@context.Label</a>
+                                <a href="@InteractiveCvPage.ArticleUrl(context.Id)">@context.Label</a>
                             }
                         </div>
                     }
@@ -272,7 +272,7 @@
                                             @if (skill != null)
                                             {
                                                 <div class="skill-name">
-                                                    <a href="/cv/interactive?node=@(Uri.EscapeDataString(skill.Id))#article">@skill.Label</a>
+                                                    <a href="@InteractiveCvPage.ArticleUrl(skill.Id)">@skill.Label</a>
                                                     <SkillCategory Name="@skill.Category" />
                                                 </div>
                                                 <small>@(skill.ProficiencyLabel ?? "Unrated")@(minimum > 0 ? $" · Minimum {SkillLabels.ProficiencyLabel(minimum)}" : "")</small>

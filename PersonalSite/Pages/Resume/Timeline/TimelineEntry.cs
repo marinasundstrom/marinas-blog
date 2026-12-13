@@ -14,7 +14,7 @@ internal record TimelineEntry(Track Track, DateTime Start, int LastYear, string 
 
     public static IEnumerable<TimelineEntry> Build(ResumeDocument resume, IEnumerable<PostInfo> posts, DateTime today)
     {
-        static string Article(string id) => $"{InteractiveCvPage.CanonicalPath}?node={Uri.EscapeDataString(id)}#article";
+        static string Article(string id) => InteractiveCvPage.ArticleUrl(id);
         static string Month(DateTime date) => date.ToString("MMM yyyy", CultureInfo.InvariantCulture);
         static string Period(DateTime start, DateTime? end, bool current) =>
             current ? $"{Month(start)} – Present" :

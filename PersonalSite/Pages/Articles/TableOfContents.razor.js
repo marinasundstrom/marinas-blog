@@ -132,7 +132,7 @@ function createTable(toc, content, dynamic, minimumSections) {
     toc.replaceChildren();
     if (!content) return [];
 
-    const headings = content.querySelectorAll(dynamic ? "h3" : "section[id] > h2, section[id] > h3");
+    const headings = content.querySelectorAll(dynamic ? "h2" : "section[id] > h2, section[id] > h3");
     if (headings.length < minimumSections) return [];
 
     if (!dynamic) {
@@ -169,7 +169,7 @@ function createTable(toc, content, dynamic, minimumSections) {
         const li = document.createElement("li");
         const link = document.createElement(dynamic ? "button" : "a");
         if (dynamic) {
-            // The article owns the URL fragment. Jump without changing its route.
+            // Keep section jumps within the current article history entry.
             link.type = "button";
             link.addEventListener("click", () => {
                 heading.tabIndex = -1;

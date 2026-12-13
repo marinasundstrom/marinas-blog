@@ -1,13 +1,15 @@
 @page "/cv/interactive"
+@page "/cv/interactive/{Kind}/{Slug}"
+@using System.Text.RegularExpressions
 @page "/cv/competency-graph"
 @using System.Text.Json
 @inject ResumeService Resumes
 
-<PageMetadata Title="Interactive CV" Description="@Description" Canonical="@CanonicalPath" />
+<PageMetadata Title="@(articleTitle ?? "Interactive CV")" Description="@Description" Canonical="@(articlePath ?? CanonicalPath)" />
 
-<ResumeContainer Title="Interactive CV" CurrentPath="@CanonicalPath">
+<ResumeContainer Title="Interactive CV" CurrentPath="@CanonicalPath" HideTitle="@(articleTitle is not null)">
     <article class="sections resume-page">
-        <p class="text-muted mb-4">
+        <p class="text-muted mb-4" hidden="@(articleTitle is not null)">
             Explore how my skills connect to my education, roles, projects and industries.
             Select a node to highlight its connections, then choose Read article for details.
         </p>
@@ -23,7 +25,7 @@
         }
         else
         {
-            <SkillGraph Model="@data" />
+            <SkillGraph @ref="graph" Model="@data" ArticleChanged="OnArticleChanged" />
             <a class="btn btn-sm btn-outline-secondary mt-3" href="/cv#skills">Back to CV skills</a>
         }
     </article>
@@ -32,8 +34,29 @@
 @code {
     public const string CanonicalPath = "/cv/interactive";
 
-    internal static string ArticleUrl(string nodeId) =>
-        $"{CanonicalPath}?node={Uri.EscapeDataString(nodeId)}#article";
+    [Parameter] public string? Kind { get; set; }
+    [Parameter] public string? Slug { get; set; }
+
+    private SkillGraph? graph;
+
+    // Blazor links within this page change the route without a browser popstate.
+    protected override Task OnParametersSetAsync() => graph?.SyncRouteAsync() ?? Task.CompletedTask;
+
+    private string? articleTitle;
+    private string? articlePath;
+
+    private void OnArticleChanged((string? Title, string? Path) article)
+        => (articleTitle, articlePath) = article;
+
+    internal static string ArticleUrl(string nodeId)
+    {
+        var separator = nodeId.IndexOf(':');
+        var kind = nodeId[..separator];
+        var name = nodeId[(separator + 1)..].ToLowerInvariant()
+            .Replace("#", "-sharp").Replace("+", "-plus");
+        var slug = Regex.Replace(name, @"[^\p{L}\p{N}]+", "-").Trim('-');
+        return $"{CanonicalPath}/{kind}/{Uri.EscapeDataString(slug)}";
+    }
 
     private const string Description = "Explore Marina Sundström's technical competencies, professional experience and projects through an interactive knowledge graph.";
 

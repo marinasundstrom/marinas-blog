@@ -168,7 +168,7 @@
     text-decoration: underline;
 }
 
-.skill-graph ::deep .graph-info h2 {
+.skill-graph ::deep .graph-info h1 {
     display: flex;
     align-items: center;
     gap: .4em;
@@ -186,13 +186,13 @@
     border-radius: .18em;
 }
 
-.skill-graph ::deep .graph-info h3:has(> .oi) {
+.skill-graph ::deep .graph-info h2:has(> .oi) {
     display: flex;
     align-items: baseline;
     gap: .55em;
 }
 
-.skill-graph ::deep .graph-info h3 > .oi {
+.skill-graph ::deep .graph-info h2 > .oi {
     color: var(--site-accent);
     font-size: .85em;
     flex: none;
@@ -220,7 +220,7 @@
     white-space: pre-line;
 }
 
-.skill-graph ::deep .graph-contributions h3 {
+.skill-graph ::deep .graph-contributions h2 {
     margin: 2rem 0 1.25rem;
     font-size: 1.25rem;
     font-weight: 650;
@@ -263,7 +263,7 @@
     margin-bottom: .75rem;
 }
 
-.skill-graph ::deep .graph-group-heading h3 {
+.skill-graph ::deep .graph-group-heading h2 {
     font-size: clamp(1.075rem, 2vw, 1.2rem);
     font-weight: 600;
     margin: 0;
@@ -427,7 +427,7 @@
     gap: .35rem;
 }
 
-.skill-graph ::deep .graph-connection-header h4 {
+.skill-graph ::deep .graph-connection-header h3 {
     margin: 0;
     font-size: 1rem;
     font-weight: 600;
@@ -829,7 +829,7 @@
 }
 
 @media screen and (max-width: 991.98px) {
-    .skill-graph:has(.toc nav li) ::deep :is(.graph-info, .graph-info h3) {
+    .skill-graph:has(.toc nav li) ::deep :is(.graph-info, .graph-info h2) {
         scroll-margin-top: 2.9rem;
     }
 }

@@ -17,7 +17,7 @@ internal sealed record CvEntry(GraphNode Node, string Title, string? Period, Evi
         _ => Node.ProjectTypeLabel ?? "Standalone project"
     };
 
-    public string Link => $"/cv/interactive?node={Uri.EscapeDataString(Node.Id)}#article";
+    public string Link => Node.ArticlePath;
 }
 
 internal sealed record CvMatch(CvEntry Entry, Dictionary<string, Evidence[]> ByTerm)

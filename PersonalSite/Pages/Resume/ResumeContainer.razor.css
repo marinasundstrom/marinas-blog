@@ -18,6 +18,7 @@
 .cv-header h1 { margin: 0; }
 
 .cv-header nav {
+    margin-inline-start: auto;
     display: flex;
     gap: .25rem;
     flex-wrap: wrap;

@@ -32,7 +32,10 @@ public record GraphNode(
     ArticleDetails? Article = null,
     string? Logo = null,
     bool EmployerOnly = false
-);
+)
+{
+    public string ArticlePath => InteractiveCvPage.ArticleUrl(Id);
+}
 
 public record ArticleDetails(
     Achievement[]? Achievements = null,

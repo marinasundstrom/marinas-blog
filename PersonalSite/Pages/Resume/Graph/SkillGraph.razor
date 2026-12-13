@@ -12,6 +12,12 @@
     [Parameter, EditorRequired]
     public InteractiveCvData Model { get; set; } = null!;
 
+    [Parameter] public EventCallback<(string? Title, string? Path)> ArticleChanged { get; set; }
+    private DotNetObjectReference<SkillGraph>? reference;
+
+    [JSInvokable]
+    public Task SetArticle(string? title, string? path) => ArticleChanged.InvokeAsync((title, path));
+
     private ElementReference container;
     private IJSObjectReference? module;
     private IJSObjectReference? graph;
@@ -36,7 +42,14 @@
             Model.Resume.Document, Model.Resume.SkillAreas);
 
         graph = await module.InvokeAsync<IJSObjectReference>(
-            "createGraph", container, data, InteractiveCvPage.CanonicalPath, Model.Stories);
+            "createGraph", container, data, InteractiveCvPage.CanonicalPath, Model.Stories,
+            reference ??= DotNetObjectReference.Create(this));
+    }
+
+    internal async Task SyncRouteAsync()
+    {
+        if (graph is not null)
+            await graph.InvokeVoidAsync("syncRoute");
     }
 
     public async ValueTask DisposeAsync()
@@ -49,5 +62,6 @@
 
         if (module is not null)
             await module.DisposeAsync();
+        reference?.Dispose();
     }
 }

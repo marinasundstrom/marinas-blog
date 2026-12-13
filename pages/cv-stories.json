@@ -145,6 +145,7 @@
         "topics": ["Document generation"],
         "period": "2020–2021",
         "sortDate": "2021",
+        "timelinePeriods": [{"start": 2020, "end": 2021}],
         "projects": [
             "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform"
         ],
@@ -162,6 +163,7 @@
         "topics": ["Language design"],
         "period": "Since late 2024",
         "sortDate": "2024-11",
+        "timelinePeriods": [{"start": 2024}],
         "projects": [
             "independent:raven"
         ],
@@ -178,6 +180,7 @@
         "topics": ["AI-assisted development"],
         "period": "Since 2025",
         "sortDate": "2025",
+        "timelinePeriods": [{"start": 2025}],
         "projects": [
             "independent:raven"
         ],
@@ -229,6 +232,7 @@
         "topics": ["Modernization", "Code reuse"],
         "period": "2018–2022",
         "sortDate": "2022",
+        "timelinePeriods": [{"start": 2018, "end": 2022}],
         "projects": [
             "independent:showroom",
             "independent:yourbrand"
@@ -249,6 +253,7 @@
         "topics": ["Domain modelling"],
         "period": "2020–2021 and 2024–2025",
         "sortDate": "2025",
+        "timelinePeriods": [{"start": 2020, "end": 2021}, {"start": 2024, "end": 2025}],
         "projects": [
             "independent:yourbrand",
             "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform"

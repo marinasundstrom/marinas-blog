@@ -3485,6 +3485,7 @@ dd[b-lvxu40bb8g] {
 .Articles[b-goy7j40t9a] { --accent: #bc567d; }
 .Education[b-goy7j40t9a] { --accent: #72849e; }
 .Activities[b-goy7j40t9a] { --accent: #b08a24; }
+.Stories[b-goy7j40t9a] { --accent: #168798; }
 .Awards[b-goy7j40t9a] { --accent: #ad632b; }
 
 .filters[b-goy7j40t9a] {
@@ -3495,12 +3496,12 @@ dd[b-lvxu40bb8g] {
     margin-block: 1.5rem;
 }
 
-.filters label[b-goy7j40t9a] {
+.filters label[b-goy7j40t9a], #category-label[b-goy7j40t9a] {
     font-size: .875rem;
     font-weight: 600;
 }
 
-.filters select[b-goy7j40t9a] { margin-top: .3rem; min-height: 2.75rem; }
+.filters .form-select[b-goy7j40t9a] { margin-top: .3rem; min-height: 2.75rem; }
 .filters button[b-goy7j40t9a] { text-decoration: none; min-height: 2.75rem; }
 
 .filters .project-filter[b-goy7j40t9a] {
@@ -3513,6 +3514,29 @@ dd[b-lvxu40bb8g] {
 
 .project-filter input[b-goy7j40t9a] { margin: 0; }
 
+.categories[b-goy7j40t9a] { min-width: 16rem; }
+.categories .dropdown-menu[b-goy7j40t9a] {
+    min-width: 100%;
+    max-height: min(30rem, 65dvh);
+    overflow-y: auto;
+}
+.filters .category-option[b-goy7j40t9a] {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding-inline: .5rem;
+    min-height: 2.75rem;
+    border-radius: .25rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+.category-option:is(:hover, :focus-within)[b-goy7j40t9a] { background: var(--bs-tertiary-bg); }
+.dot[b-goy7j40t9a] {
+    width: .75rem;
+    height: .75rem;
+    background: var(--accent);
+    border-radius: 50%;
+}
 .overview[b-goy7j40t9a] { display: none; }
 
 @media (min-width: 1200px) {
@@ -3611,7 +3635,7 @@ dd[b-lvxu40bb8g] {
     .year a[b-goy7j40t9a] { grid-template-columns: auto 1fr; font-size: .825rem; gap: .2rem .6rem; }
     .period[b-goy7j40t9a] { grid-area: 1 / 2; text-align: right; }
     .title[b-goy7j40t9a], .detail[b-goy7j40t9a] { grid-column: 1 / -1; }
-    .filters label[b-goy7j40t9a] { flex: 1 1 auto; }
+    .filters > label[b-goy7j40t9a], .categories[b-goy7j40t9a] { flex: 1 1 auto; }
 }
 /* /Shared/Footer.razor.rz.scp.css */
 .footer[b-ywfu9uiv25] {

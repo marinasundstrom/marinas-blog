@@ -16,7 +16,7 @@
                 }
                 else if (!ShowLogos)
                 {
-                    <span class="experience-dot" aria-hidden="true"></span>
+                    <span class="experience-dot @(experiences.All(role => role.EmployerOnly) ? "employer" : null)" aria-hidden="true"></span>
                 }
                 <span class="resume-heading">
                     <span class="resume-name"><a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(CompetencyGraphBuilder.CompanyId(group.Key))">@group.Key</a></span>

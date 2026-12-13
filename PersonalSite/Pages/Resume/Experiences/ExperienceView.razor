@@ -15,7 +15,7 @@
         }
         else if (!ShowLogo && !IsGrouped)
         {
-            <span class="experience-dot" aria-hidden="true"></span>
+            <span class="experience-dot @(experience.EmployerOnly ? "employer" : null)" aria-hidden="true"></span>
         }
 
         <span class="resume-heading">

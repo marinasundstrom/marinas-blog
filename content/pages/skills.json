@@ -808,9 +808,10 @@
         },
         "Windows Phone": {
             "Level": 2,
-            "Comment": "Evaluated and developed mobile application approaches at Ericsson.",
+            "Comment": "I worked on the electric vehicle charging prototype at Ericsson and built an independent tour guide using geofencing.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
             "RelatedSkills": {
                 "Mobile development": {
@@ -1387,7 +1388,7 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2017,
+            "FirstDocumentedYear": 2010,
             "ExperienceSummary": "Experience with cloud-based applications and service integration",
             "RelatedSkills": {},
             "stacks": [

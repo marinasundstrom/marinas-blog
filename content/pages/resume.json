@@ -2790,7 +2790,7 @@
             "contexts": {
                 "Developer tooling": {}
             },
-            "description": "I wanted to control an RGB LED on a Raspberry Pi over HTTP. The Windows IoT application lacked the listener API I needed, so I built one using the underlying Windows APIs.",
+            "description": "I built a Windows 10 IoT app on a Raspberry Pi to adjust the colour of an RGB LED. I wanted to control it remotely, so I built an HTTP listener using the underlying Windows APIs.",
             "skills": {
                 "API Design": {
                     "keySkill": true,
@@ -2799,6 +2799,9 @@
                 "Internet of things (IoT)": {
                     "keySkill": true,
                     "description": "I used the listener to control the LED application remotely."
+                },
+                "Hardware Integration": {
+                    "description": "I connected the app’s colour controls to an RGB LED and made it fade between colours."
                 },
                 ".NET": {},
                 "Windows": {}
@@ -2923,6 +2926,76 @@
                 },
                 ".NET": {},
                 "Desktop application development": {}
+            }
+        },
+        {
+            "id": "local-news-reader",
+            "title": "Local news reader",
+            "subtitle": "An unpublished Windows 8 app",
+            "type": "Independent",
+            "startDate": "2013",
+            "endDate": "2013",
+            "description": "I built a Windows 8 app that collected articles from a local news website and displayed them in a reader. I kept it as a personal experiment.",
+            "skills": {
+                "Windows": {
+                    "keySkill": true,
+                    "description": "I built the article reader as a Windows 8 application."
+                },
+                "System Integration": {
+                    "description": "I extracted articles from the website’s pages to display them in the app."
+                }
+            }
+        },
+        {
+            "id": "tour-guide",
+            "title": "Location-based tour guide",
+            "subtitle": "An unpublished Windows Phone app",
+            "type": "Independent",
+            "startDate": "2013",
+            "endDate": "2013",
+            "description": "I built a tour guide for Windows Phone to explore how an app could respond to a visitor’s location. It used geofencing and connected to a service I hosted on Windows Azure.",
+            "skills": {
+                "Mobile development": {
+                    "keySkill": true,
+                    "description": "I used geofencing to detect when the phone entered a defined area."
+                },
+                "Windows Phone": {
+                    "keySkill": true,
+                    "description": "I built the mobile client for the tour guide on Windows Phone."
+                },
+                "Microsoft Azure": {
+                    "keySkill": true,
+                    "description": "I hosted the service behind the tour guide on Windows Azure."
+                }
+            }
+        },
+        {
+            "id": "tplink-smarthome",
+            "title": "TP-Link Smart Home",
+            "subtitle": "A .NET client for smart bulbs and plugs",
+            "type": "Independent",
+            "startDate": "2017",
+            "endDate": "2018",
+            "openSource": true,
+            "repository": "https://github.com/marinasundstrom/tplink-smarthome",
+            "contexts": {
+                "Device management": {}
+            },
+            "description": "I wanted to control my lights from the command line. I built an unofficial .NET client library and a command-line tool that could discover TP-Link devices, adjust bulb brightness and switch smart plugs on or off.",
+            "skills": {
+                "Internet of things (IoT)": {
+                    "keySkill": true,
+                    "description": "I added discovery and control of smart bulbs and plugs on the local network."
+                },
+                "API Design": {
+                    "keySkill": true,
+                    "description": "I put device discovery and control in a client library so other applications could use the same operations as the command-line tool."
+                },
+                "C#": {
+                    "keySkill": true,
+                    "description": "I implemented commands for discovering devices, switching power and setting brightness."
+                },
+                ".NET": {}
             }
         }
     ]

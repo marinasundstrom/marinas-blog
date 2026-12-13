@@ -414,6 +414,9 @@
             "description": "I worked as a software consultant with Nexer Group in Malmö, primarily on HSB’s modernization programme.",
             "skills": {
                 "Software development": {},
+                "Azure Functions": {
+                    "description": "I tried Azure Functions in an introductory workshop before Nexer’s internal hackathon."
+                },
                 ".NET": {
                     "keySkill": true
                 },
@@ -421,6 +424,41 @@
                     "keySkill": true
                 }
             },
+            "projects": [
+                {
+                    "id": "bornholm-hackathon",
+                    "title": "Building a web app for Nexer’s Azure hackathon",
+                    "startDate": "2022-04",
+                    "endDate": "2022-04",
+                    "contexts": { "Prototyping": {} },
+                    "description": "At Nexer’s internal hackathon on Bornholm, our team had two days to turn a business case into a working application. I adapted the Blazor structure from YourBrand, then worked on the backend, sign-in and deployment while a teammate built out the interface. We demonstrated the complete flow and won the hackathon.",
+                    "skills": {
+                        "Microsoft Azure": {
+                            "description": "I configured the application resources in the Azure environment Nexer had prepared for the teams."
+                        },
+                        "Azure App Service": {
+                            "keySkill": true,
+                            "description": "I deployed our ASP.NET Core application to an Azure Web App."
+                        },
+                        "Azure SQL Database": {
+                            "keySkill": true,
+                            "description": "I connected the application to Azure SQL Database to save and retrieve the team’s case data."
+                        },
+                        "Azure Entra": {
+                            "keySkill": true,
+                            "description": "I integrated sign-in using Azure Active Directory, now Microsoft Entra ID."
+                        },
+                        "Azure DevOps": {
+                            "description": "We used Azure DevOps for source control during the hackathon."
+                        },
+                        "Blazor": { "keySkill": true },
+                        "MudBlazor": {},
+                        "ASP.NET Core": { "keySkill": true },
+                        "C#": {},
+                        ".NET": {}
+                    }
+                }
+            ],
             "industries": [
                 "IT Consulting"
             ]

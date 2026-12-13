@@ -385,6 +385,7 @@
         "MudBlazor": {
             "Comment": "I used MudBlazor to build a consistent interface across the modules in YourBrand’s Blazor portal.",
             "Contexts": [
+                "Professional",
                 "Independent"
             ],
             "RelatedSkills": {
@@ -1540,10 +1541,11 @@
             ]
         },
         "Azure Entra": {
-            "Aliases": ["Microsoft Entra ID", "Entra ID"],
+            "Aliases": ["Microsoft Entra ID", "Entra ID", "Azure Active Directory", "Azure AD"],
             "Level": 2,
-            "Comment": "Practical exposure to cloud identity configuration in independent application development.",
+            "Comment": "I integrated sign-in at Nexer’s hackathon and configured managed identities for YourBrand’s Azure services.",
             "Contexts": [
+                "Professional",
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
@@ -1582,7 +1584,7 @@
             "stacks": ["azure"]
         },
         "Azure SQL Database": {
-            "Contexts": ["Independent"],
+            "Contexts": ["Professional", "Independent"],
             "RelatedSkills": {
                 "Microsoft Azure": { "Type": "PartOf" }
             },
@@ -1817,13 +1819,15 @@
             ]
         },
         "Azure App Service": {
+            "Aliases": ["Azure Web Apps", "Azure Web App"],
             "Level": 2,
-            "Comment": "Hosted backend application services supporting access management in Access Control.",
+            "Comment": "I hosted the Access Control web interface and API and deployed a web app for Nexer’s hackathon.",
             "Contexts": [
+                "Professional",
                 "Independent"
             ],
             "FirstDocumentedYear": 2017,
-            "LastDocumentedYear": 2018,
+            "LastDocumentedYear": 2022,
             "RelatedSkills": {
                 "Microsoft Azure": {
                     "Type": "PartOf"

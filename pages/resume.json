@@ -415,6 +415,7 @@
             "activities": [
                 {
                     "title": "Introduction to Azure Functions",
+                    "role": "Participant",
                     "period": "2022",
                     "note": "I tried Azure Functions in a workshop before Nexer’s internal hackathon.",
                     "skills": ["Azure Functions"]
@@ -1836,10 +1837,65 @@
         "English": { "proficiency": "Professional" },
         "Spanish": {
             "proficiency": "Intermediate",
-            "comment": "After a year of Spanish at school, I kept learning through music and song lyrics. I had a chance to use Spanish during a study trip to Jerez de la Frontera in 2008."
+            "comment": "After a year of Spanish at school, I kept learning through music and song lyrics."
         },
         "German": { "includeInCv": false }
     },
+    "awards": [
+        {
+            "title": "IT Student of the Year",
+            "period": "2009-06",
+            "note": "For my interest in computer science and programming.",
+            "nodes": ["education:john-bauergymnasiet-it"]
+        },
+        {
+            "title": "Project of the Year",
+            "period": "2009-06",
+            "note": "For C Micro, my first compiler, which I built from scratch in .NET for a C-like language.",
+            "nodes": ["independent:c-micro", "education:john-bauergymnasiet-it"]
+        }
+    ],
+    "independentActivityGroups": [
+        {
+            "title": "European Rural Youth Forum",
+            "educationId": "john-bauergymnasiet-it",
+            "activities": [
+                {
+                    "title": "Forum membership",
+                    "role": "Member",
+                    "period": "2007 – 2009",
+                    "languageUse": {
+                        "English": "We used English to communicate with one another during the forum."
+                    },
+                    "note": "Each year during the summer holidays, young people from across Europe met for a week of discussions, group activities and excursions."
+                },
+                {
+                    "title": "Novi Sad, Serbia",
+                    "role": "Participant",
+                    "period": "2007",
+                    "note": "We took part in discussions and activities in Novi Sad and visited Belgrade and Subotica."
+                },
+                {
+                    "title": "Kecskemét, Hungary",
+                    "role": "Participant",
+                    "period": "2008",
+                    "note": "We met for discussions and activities in Kecskemét and visited Budapest."
+                },
+                {
+                    "title": "Lublin, Poland",
+                    "role": "Participant",
+                    "period": "2009",
+                    "note": "We took part in discussions and activities in Lublin and visited Warsaw, Kraków and the site of the former Majdanek concentration camp."
+                },
+                {
+                    "title": "Ystad, Sweden",
+                    "role": "Hosting team member",
+                    "period": "2011",
+                    "note": "After leaving school, I returned to the forum as part of the team hosting the event in Ystad. We stayed at a hostel and took trips to Malmö, Copenhagen and Österlen."
+                }
+            ]
+        }
+    ],
     "education": [
         {
             "id": "bth-software-engineering",
@@ -1870,8 +1926,15 @@
             "startDate": "2006-08-01",
             "endDate": "2009-05-01",
             "activities": [
-                { "title": "European Rural Youth Forum" },
-                { "title": "JB Abroad" }
+                {
+                    "title": "JB Abroad",
+                    "role": "Participant",
+                    "period": "2008-08 – 2008-10",
+                    "languageUse": {
+                        "Spanish": "I studied and used Spanish during a stay in Jerez de la Frontera, Spain."
+                    },
+                    "note": "I was in the first group of students from John Bauer schools across Sweden to go to Jerez de la Frontera, Spain. We studied Spanish and worked on group projects. Outside class we went to the cinema and to nightclubs together. We also took a two-day trip to Tangier, Morocco."
+                }
             ],
             "description": "Upper-secondary IT studies focused on programming, web development, computer networks, Windows Server, Linux, and project entrepreneurship. Final project: a compiler implemented in C#.",
             "courses": [
@@ -2680,7 +2743,7 @@
             },
             "type": "Independent",
             "subtitle": "Playback, media libraries and speaker zones",
-            "startDate": "2017",
+            "startDate": "2018",
             "endDate": "2018",
             "current": false,
             "highlight": false,
@@ -2690,6 +2753,8 @@
             "activities": [
                 {
                     "title": "Demo for the Axis team",
+                    "role": "Speaker",
+                    "period": "2018",
                     "note": "I gave a talk to the team and demonstrated how the app controlled the speaker."
                 }
             ],

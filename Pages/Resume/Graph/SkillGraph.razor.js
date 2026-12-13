@@ -338,7 +338,7 @@ const sectionIcons = {
     "School projects": "code", "Key contributions": "task",
     "Work context": "people", "Software domain": "grid-three-up", "Industries": "globe",
     "Stories": "book", "Courses": "book", "Studied in": "book", "Education": "book",
-    "Activities": "list", "Parent project": "code", "Role": "briefcase"
+    "Honors & awards": "star", "Activities": "list", "Parent project": "code", "Role": "briefcase"
 };
 
 function workBreakdown(examples) {
@@ -1679,10 +1679,11 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 for (const edge of group) {
                     const item = section.append("div").attr("class", "graph-connection");
                     entryHeading(item, edge);
-                    for (const activity of edge.source.article.activities) {
+                    const { activities = [], relatedActivities = [] } = edge.source.article;
+                    for (const activity of [...activities, ...(relatedActivities ?? []).flatMap(g => g.activities)]) {
                         if (activity.skills?.includes(selected.label))
                             item.append("div").attr("class", "graph-meta")
-                                .text([activity.title, activity.period].filter(Boolean).join(" · "));
+                                .text([activity.title, activity.role, activity.period].filter(Boolean).join(" · "));
                     }
                 }
                 continue;
@@ -1906,8 +1907,11 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             }
         }
         for (const [title, entries, skillsByName] of [
+            ["Honors & awards", articleData?.awards],
             ["Courses", articleData?.courses, courseSkills],
-            ["Activities", articleData?.activities, activitySkills]
+            ["Activities", articleData?.activities, activitySkills],
+            ...(articleData?.relatedActivities ?? []).map(group =>
+                [`${group.title} · Independent`, group.activities, activitySkills])
         ]) {
             if (!entries?.length) continue;
             const section = body.append("section").attr("class", "graph-wide");
@@ -1916,10 +1920,16 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             for (const entry of entries) {
                 const item = list.append("li");
                 item.append("strong").text(entry.title);
+                if (entry.role) item.append("span").attr("class", "graph-meta").text(` · ${entry.role}`);
                 if (entry.period) item.append("span").attr("class", "graph-meta").text(` · ${entry.period}`);
                 if (entry.currentProficiency)
                     item.append("span").attr("class", "graph-meta").text(` · ${entry.currentProficiency} today`);
                 if (entry.note) item.append("p").attr("class", "graph-connection-description").text(entry.note);
+                for (const id of entry.nodes ?? []) {
+                    const related = nodesById.get(id);
+                    if (related && id !== selectedId)
+                        nodeLink(item.append("div"), related).attr("class", "graph-reference").append("span").text(related.label);
+                }
                 const skills = (entry.skills ?? []).map(name => skillsByName.get(name)).filter(Boolean);
                 if (skills.length) {
                     const tags = item.append("div").attr("class", "graph-tags mt-1");

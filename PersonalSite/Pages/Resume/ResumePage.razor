@@ -48,6 +48,18 @@
 
                         <PersonalSite.Markdown.MarkdownView Content="@data.Summary" />
                         <a class="working-profile-link" href="/about-me/working-with-me">Working with me <span aria-hidden="true">→</span></a>
+                        @if (resume.HighlightedSkills.Length > 0)
+                        {
+                            <section class="highlighted-skills" aria-labelledby="highlighted-skills-heading">
+                                <h3 id="highlighted-skills-heading">Highlighted skills</h3>
+                                <div class="resume-tags">
+                                    @foreach (var name in resume.HighlightedSkills)
+                                    {
+                                        <ResumeSkillTag Name="@name" />
+                                    }
+                                </div>
+                            </section>
+                        }
                         <ContextOverview Resume="@resume" />
 
                     </section>

@@ -264,6 +264,8 @@
     font-weight: 600;
 }
 
+.highlighted-skills { margin-top: 1.25rem; }
+
 .working-profile-link {
     display: inline-flex;
     align-items: center;

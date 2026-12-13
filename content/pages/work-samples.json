@@ -1,4 +1,22 @@
 {
+    "point-of-sale-checkout": {
+        "title": "Using the point-of-sale checkout",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=wDP1ShXDgY8",
+        "projects": ["point-of-sale"]
+    },
+    "point-of-sale-discounts": {
+        "title": "Applying a discount automatically at checkout",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=5MCQMhSh_gg",
+        "projects": ["point-of-sale"]
+    },
+    "point-of-sale-hypermedia": {
+        "title": "Exploring the point-of-sale hypermedia API",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=LbCUFEter_A",
+        "projects": ["point-of-sale"]
+    },
     "solid-mina-sidor": {
         "title": "Mina sidor · Solid Försäkring",
         "type": "Website",

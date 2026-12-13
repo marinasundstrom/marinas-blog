@@ -1927,6 +1927,9 @@
         },
         {
             "id": "yourbrand",
+            "influencedBy": {
+                "independent:point-of-sale": "Exploring how checkout services exchanged messages helped me decide to start the projects that became YourBrand."
+            },
             "screenshots": [{"src": "/assets/yourbrand.png", "alt": "YourBrand"}, {"src": "/assets/eshop.png", "alt": "YourBrand storefront"}],
             "timelineHighlight": true,
             "title": "YourBrand",
@@ -2346,6 +2349,42 @@
                     "description": "Integrated the mobile client with candidate data from a service API and later added a replacement API using sample data."
                 }
             ]
+        },
+        {
+            "id": "point-of-sale",
+            "title": "Exploring microservices with a point-of-sale app",
+            "type": "Exploration",
+            "subtitle": "Checkout, discounts and receipts",
+            "description": "I started with a checkout screen where a cashier could add products to a cart. As I added customer records, discounts and receipts, I used the checkout flow to explore how separate services could work together. This was my first experiment with microservices and asynchronous messaging.",
+            "startDate": "2021",
+            "repository": "https://github.com/marinasundstrom/PointOfSale",
+            "repositorySkills": ["Microservices", "Message-Driven Architecture", "MassTransit", "RabbitMQ", "Blazor", "ASP.NET Core", "C#", ".NET", "Docker"],
+            "contexts": {
+                "Business systems": {},
+                "Prototyping": {}
+            },
+            "skills": {
+                "Microservices": {
+                    "keySkill": true,
+                    "description": "I split the checkout flow across services for the product catalog, carts, customers and billing."
+                },
+                "Message-Driven Architecture": {
+                    "keySkill": true,
+                    "description": "The billing service handled a command to create a receipt and published an event once the receipt was created."
+                },
+                "MassTransit": {
+                    "description": "I used MassTransit to handle messages in the services and configured RabbitMQ as the transport."
+                },
+                "RabbitMQ": { "keySkill": true },
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "I built the checkout screen in Blazor, including the cart and the discounts applied to individual items."
+                },
+                "ASP.NET Core": {},
+                "C#": {},
+                ".NET": {},
+                "Docker": {}
+            }
         },
         {
             "id": "service-discovery-demo",

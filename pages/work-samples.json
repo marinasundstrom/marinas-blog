@@ -1,20 +1,4 @@
 {
-    "office-weather-contract": {
-        "title": "Office Weather API contract",
-        "type": "SourceCode",
-        "url": "https://github.com/marinasundstrom/RecruitmentTest-June2024/blob/ca358a0ade9ac566202f79e399d9bd7f4f9e3a8e/FullstackTest/Itm8OfficeWeather.Client/OpenAPIs/OpenAPI.yaml",
-        "projects": ["itm8-office-weather"],
-        "skills": ["OpenAPI"],
-        "description": "The OpenAPI document describes the weather endpoint, the data returned for each office and the error response."
-    },
-    "office-weather-client": {
-        "title": "Generating a C# client for Office Weather",
-        "type": "SourceCode",
-        "url": "https://github.com/marinasundstrom/RecruitmentTest-June2024/blob/ca358a0ade9ac566202f79e399d9bd7f4f9e3a8e/FullstackTest/Itm8OfficeWeather.Client/Itm8OfficeWeather.Client.csproj#L21-L41",
-        "projects": ["itm8-office-weather"],
-        "skills": ["NSwag"],
-        "description": "I configured NSwag to generate a typed client and interfaces from the OpenAPI document when building the Blazor app."
-    },
     "service-discovery-en": {
         "language": "English",
         "portfolioTitle": "Service discovery in .NET with Steeltoe",
@@ -22,7 +6,7 @@
         "type": "TechnicalVideo",
         "url": "https://www.youtube.com/watch?v=FxrMKdSiIlg",
         "projects": ["service-discovery-demo"],
-        "skills": ["Service Discovery", "Distributed Systems", "ASP.NET Core"],
+        "skills": ["Service Discovery", "Distributed Systems"],
         "description": "How two ASP.NET Core APIs register with Consul and a client finds them by name."
     },
     "service-discovery-sv": {
@@ -32,7 +16,7 @@
         "type": "TechnicalVideo",
         "url": "https://www.youtube.com/watch?v=ZGOn-SDGQ4k",
         "projects": ["service-discovery-demo"],
-        "skills": ["Service Discovery", "Distributed Systems", "ASP.NET Core"]
+        "skills": ["Service Discovery", "Distributed Systems"]
     },
     "maui-blazor-walkthrough": {
         "title": ".NET MAUI Blazor Hybrid walkthrough",
@@ -47,14 +31,14 @@
         "type": "TechnicalVideo",
         "url": "https://www.youtube.com/watch?v=ldJjMrqB8X4",
         "projects": ["checkedexceptions"],
-        "skills": ["Roslyn", "Static Analysis"]
+        "skills": ["Static Analysis", "C#"]
     },
     "checkedexceptions-refactoring": {
         "title": "Surrounding code with try/catch in CheckedExceptions",
         "type": "TechnicalVideo",
         "url": "https://www.youtube.com/watch?v=6jPBXdMWjRs",
         "projects": ["checkedexceptions"],
-        "skills": ["Roslyn"]
+        "skills": ["C#"]
     },
     "yourbrand-v4": {
         "title": "YourBrand v4",
@@ -73,7 +57,6 @@
         "type": "TechnicalVideo",
         "url": "https://www.youtube.com/watch?v=9nb2P9FmH2Y",
         "projects": ["access-control"],
-        "skills": ["Azure Notification Hubs"],
         "description": "A demonstration of access events triggering notifications on a phone."
     },
     "access-control-web": {
@@ -87,13 +70,14 @@
         "type": "TechnicalVideo",
         "url": "https://www.youtube.com/watch?v=WcQDYZiyFVw",
         "projects": ["audio-player"],
-        "skills": ["Xamarin.Forms", "Mobile development"]
+        "skills": ["Mobile development", "Hardware Integration"]
     },
     "blis-story": {
         "title": "Building software for emergency response",
         "type": "Article",
         "url": "https://www.sundstrom.dev/articles/building-software-for-emergency-response",
         "projects": ["experience:Teleservice Skåne AB:2014-01-01:Software Developer:project:0:BLIS Messenger"],
+        "skills": ["Hardware Integration", "Desktop application development"],
         "description": "How I tested a Windows messaging application with a BLIS BOSS controller and pagers."
     }
 }

@@ -1808,6 +1808,7 @@
                     "description": "Used conversational AI to research Roslyn APIs, explore analysis algorithms and debug implementation issues. Later introduced coding agents for selected solution-wide changes, including configuration presets."
                 }
             },
+            "repositorySkills": ["Roslyn", "Static Analysis", "C#"],
             "repository": "https://github.com/marinasundstrom/CheckedExceptions"
         },
         {
@@ -1980,6 +1981,7 @@
                     "description": "I briefly used Nginx as a reverse proxy to expose several services under one address. I later switched to YARP."
                 }
             },
+            "repositorySkills": ["Blazor", "ASP.NET Core", "REST APIs"],
             "repository": "https://github.com/marinasundstrom/YourBrand"
         },
         {
@@ -2040,6 +2042,7 @@
                     "keySkill": true,
                     "description": "Used container technology as a foundation for self-hosted application deployment and infrastructure provisioning."
                 },
+                "Blazor": {},
                 "ASP.NET Core": {
                     "description": "Used for implementing backend services and platform APIs."
                 },
@@ -2069,6 +2072,7 @@
                     "description": "Integrated AI agents into the platform's design and development process, including collaborative UX exploration, architectural reasoning, iterative implementation, structured task delegation and verification of UI behaviour. Guided design decisions through continuous dialogue, feedback and evaluation of implemented solutions."
                 }
             },
+            "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/CloudShell"
         },
         {
@@ -2221,6 +2225,7 @@
                 "Docker": {},
                 "MassTransit": {}
             },
+            "repositorySkills": ["Blazor", "ASP.NET Core", "Azure Notification Hubs", "SignalR"],
             "repository": "https://github.com/marinasundstrom/AccessControl"
         },
         {
@@ -2282,6 +2287,7 @@
             "description": "I wanted to understand how one application could call two APIs without knowing their addresses in advance. I built a small example and kept separate branches so I could compare the original setup with service discovery.",
             "startDate": "2024-02",
             "endDate": "2024-02",
+            "repositorySkills": ["Blazor", "ASP.NET Core", "Service Discovery", "Distributed Systems"],
             "repository": "https://github.com/marinasundstrom/service-discovery-demo",
             "skills": {
                 "Service Discovery": {
@@ -2292,6 +2298,7 @@
                     "keySkill": true,
                     "description": "I explored how a service registry lets a client find other services as their addresses change."
                 },
+                "Blazor": {},
                 "ASP.NET Core": {
                     "keySkill": true,
                     "description": "I configured named HTTP clients for the two APIs and added service discovery to each client."
@@ -2311,6 +2318,7 @@
             "description": "I built a sample app to explore how a Blazor interface could work alongside native mobile features. The app included QR code scanning, image uploads and a paginated list of people.",
             "startDate": "2024-02",
             "endDate": "2025-01",
+            "repositorySkills": ["Blazor", "ASP.NET Core", ".NET MAUI", "Mobile development"],
             "repository": "https://github.com/marinasundstrom/MyMauiBlazorApp",
             "skills": {
                 ".NET MAUI": {
@@ -2347,6 +2355,7 @@
             "endDate": "2024-06",
             "current": false,
             "highlight": false,
+            "repositorySkills": ["Blazor", "ASP.NET Core", "OpenAPI", "NSwag", "Software Testing"],
             "repository": "https://github.com/marinasundstrom/RecruitmentTest-June2024",
             "skills": {
                 "C#": {},
@@ -2444,6 +2453,7 @@
         },
         {
             "id": "audio-player",
+            "originCompany": "AXIS Communications",
             "screenshots": [{"src": "/assets/audioplayer.png", "alt": "Audio Player app"}],
             "title": "Mobile remote for Axis network speakers",
             "contexts": {
@@ -2455,8 +2465,9 @@
             "endDate": "2018",
             "current": false,
             "highlight": false,
+            "repositorySkills": ["Xamarin.Forms", "MVVM"],
             "repository": "https://github.com/marinasundstrom/AudioPlayer-18",
-            "description": "An independent cross-platform mobile application for controlling Axis network speakers, developed to explore mobile application development and software design in .NET. Supports audio playback control, browsing on-device music libraries, automatic speaker discovery and management of speaker zones. Built using Xamarin.Forms, a custom MVVM library and Reactive Extensions. The project is not affiliated with Axis Communications.",
+            "description": "I built a cross-platform mobile app to discover Axis network speakers, control playback, browse music libraries and manage speaker zones. I started it as an independent side project during my web development assignment at Axis. Axis lent me a speaker so I could develop and test the app at home. I later gave a talk to the team and demonstrated the app.",
             "skills": {
                 "C#": {},
                 ".NET": {},
@@ -2701,6 +2712,7 @@
             "originCompany": "ESSIQ AB",
             "startDate": "2018",
             "timelineHighlight": true,
+            "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/showroom",
             "contexts": {
                 "Business systems": {}
@@ -2921,6 +2933,7 @@
             "type": "Independent",
             "startDate": "2021-10",
             "endDate": "2022-05",
+            "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/finance-app",
             "integratedInto": "independent:yourbrand",
             "description": "I started with a bookkeeping view to explore how to record transactions using the Swedish BAS chart of accounts. I later added invoicing. The application became the basis for the finance module in YourBrand.",
@@ -2954,6 +2967,7 @@
             "type": "Independent",
             "startDate": "2021-12",
             "endDate": "2022-01",
+            "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/product-catalog",
             "integratedInto": "independent:yourbrand",
             "description": "When should an offer price replace a product’s regular price? I built a separate catalogue to explore pricing rules and how customers could configure a product by choosing among options.",
@@ -2988,6 +3002,7 @@
             "type": "Independent",
             "startDate": "2021-12",
             "endDate": "2022-02",
+            "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/TimeReport",
             "integratedInto": "independent:yourbrand",
             "description": "I built a time reporting application where people could record hours against activities on a project. It brought project membership, timesheets and expense reporting together.",
@@ -3023,6 +3038,7 @@
             "type": "Independent",
             "startDate": "2022-10",
             "endDate": "2024-03",
+            "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/eShop",
             "integratedInto": "independent:yourbrand",
             "description": "I took the catalogue, ordering and inventory modules from YourBrand and built a dedicated online store. One practical problem was moving a catalogue between stores without losing the connection between product variants and their images.",
@@ -3056,6 +3072,7 @@
             "type": "Independent",
             "startDate": "2023-07",
             "endDate": "2024-03",
+            "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/yourbrand_new_old",
             "integratedInto": "independent:yourbrand",
             "description": "I wanted to learn what it took to run the store on Azure. I moved the existing storefront to server-side rendering and rewrote selected services for .NET 8. I later brought application modules back into YourBrand and kept the Azure deployment separate.",

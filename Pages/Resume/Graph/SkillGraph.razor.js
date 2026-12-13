@@ -84,6 +84,23 @@ const sampleTypes = {
     Presentation: ["Presentation", "monitor"]
 };
 
+function relatedSamples(node, nodes) {
+    if (node.type !== "skill") return [];
+    const seen = new Set(node.samples.map(sample => sample.url));
+    const related = [];
+    for (const id of [node.id, ...(node.article?.specializations ?? [])]) {
+        for (const project of nodes.get(id)?.sampleProjects ?? []) {
+            for (const sample of project.samples) {
+                // Repository evidence is opt-in per skill.
+                if (sample.url === project.repository || !sample.projects?.length || seen.has(sample.url)) continue;
+                seen.add(sample.url);
+                related.push(sample);
+            }
+        }
+    }
+    return related;
+}
+
 function appendWorkSamples(article, node, nodes, open) {
     if (node.screenshots?.length) {
         const gallery = append(article, "div");
@@ -99,12 +116,49 @@ function appendWorkSamples(article, node, nodes, open) {
             image.alt = shot.alt;
         }
     }
-    if (!node.samples.length) return;
+    const related = relatedSamples(node, nodes);
+    if (!node.samples.length && !related.length) return;
     const section = append(article, "section");
     section.className = "graph-work-samples";
-    append(section, "h2", "Work samples");
-    const list = append(section, "ul");
-    for (const sample of node.samples) {
+    if (node.samples.length) {
+        append(section, "h2", "Work samples");
+        const repositories = new Map();
+        const primary = [];
+        for (const sample of node.samples) {
+            const project = node.type === "skill" && sample.type === "SourceCode"
+                ? sampleProjects(sample, nodes).find(p => p.repository === sample.url) : null;
+            if (project) repositories.set(sample.url, project.label);
+            else primary.push(sample);
+        }
+        if (primary.length) appendSampleList(section, primary, node, nodes, open);
+        if (repositories.size) {
+            const row = append(section, "div");
+            row.className = "sample-repositories";
+            append(row, "span", "Repositories");
+            for (const [url, title] of repositories) {
+                const link = append(row, "a", title);
+                link.href = url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+            }
+        }
+    }
+    if (related.length) {
+        const details = append(section, "details");
+        append(details, "summary", `Related work samples (${related.length})`);
+        append(details, "p", "These samples come from projects where I used this skill or a specialization. They may focus on other parts of the work.");
+        appendSampleList(details, related, node, nodes, open);
+    }
+}
+
+function sampleProjects(sample, nodes) {
+    return (sample.projects ?? []).map(id =>
+        nodes.get(id.startsWith("experience:") ? id : `independent:${id}`)).filter(Boolean);
+}
+
+function appendSampleList(parent, samples, node, nodes, open) {
+    const list = append(parent, "ul");
+    for (const sample of samples) {
         const [label, icon] = sampleTypes[sample.type] ?? ["Link", "link-intact"];
         const item = append(list, "li");
         const kind = append(item, "span");
@@ -119,9 +173,7 @@ function appendWorkSamples(article, node, nodes, open) {
         link.rel = "noopener noreferrer";
         if (sample.description) append(body, "p", sample.description);
         if (node.type === "skill") {
-            for (const id of sample.projects ?? []) {
-                const project = nodes.get(id.startsWith("experience:") ? id : `independent:${id}`);
-                if (!project) continue;
+            for (const project of sampleProjects(sample, nodes)) {
                 const context = append(body, "div");
                 context.className = "sample-project";
                 context.append("Project · ");
@@ -255,6 +307,14 @@ function articleReader(container, nodes, stories, routes) {
 export async function createGraph(container, data, canonicalPath, storyCatalog, samples, owner) {
     for (const node of data.nodes) node.samples = samples[node.id] ?? [];
     const nodes = new Map(data.nodes.map(node => [node.id, node]));
+    // Keep sample discovery independent of canvas filters and the availability of D3.
+    for (const edge of data.edges) {
+        if (edge.type !== "applied") continue;
+        const project = nodes.get(edge.source);
+        if (!project?.samples.length || !["project", "independent-project"].includes(project.type)) continue;
+        const skill = nodes.get(edge.target);
+        (skill.sampleProjects ??= []).push(project);
+    }
     const byPath = new Map(data.nodes.map(node => [node.articlePath, node]));
     const routes = {
         current: () => byPath.get(location.pathname.replace(/\/$/, "")),

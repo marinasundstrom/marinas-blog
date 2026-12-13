@@ -2195,6 +2195,16 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     font-weight: 600;
 }
 
+.skill-graph[b-jidc5tlazw]  .graph-work-samples details { margin-top: 1.25rem; }
+.skill-graph[b-jidc5tlazw]  .graph-work-samples summary {
+    color: var(--site-accent);
+    font-weight: 600;
+    cursor: pointer;
+    padding-block: .625rem;
+}
+.skill-graph[b-jidc5tlazw]  .graph-work-samples details > p { color: var(--bs-secondary-color); }
+.skill-graph[b-jidc5tlazw]  .graph-work-samples details ul { margin-top: 1rem; }
+
 .skill-graph[b-jidc5tlazw]  .graph-work-samples ul {
     list-style: none;
     padding: 0;
@@ -2248,6 +2258,16 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     border-radius: .35rem;
     border: 1px solid var(--site-rule);
 }
+
+.skill-graph[b-jidc5tlazw]  .sample-repositories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    align-items: baseline;
+    font-size: .925rem;
+}
+.skill-graph[b-jidc5tlazw]  .sample-repositories span { color: var(--bs-secondary-color); }
+.skill-graph[b-jidc5tlazw]  .sample-repositories a { padding-block: .35rem; }
 /* /Pages/Resume/LanguageList.razor.rz.scp.css */
 .level[b-si16pkfqm4], .period[b-si16pkfqm4] {
     color: var(--bs-secondary-color);

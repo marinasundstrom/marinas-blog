@@ -14,6 +14,7 @@ const structural = {
     influenced: ["Influenced", "Influenced by"],
     integratedInto: ["Integrated into", "Incorporates"],
     continued: ["Continued in", "Continued from"],
+    studied: ["Course skills", "Studied in"],
     coursework: ["School projects", "Education"],
     origin: ["Started at", "Projects started here"],
     contains: ["Contains project", "Part of experience"],
@@ -616,7 +617,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             if (counts.length) fact(`Applied in ${counts.join(" and ")}`);
             else list("Related skills", connections.filter(e => e.type === "related").map(e => other(e).label));
         } else if (node.type === "education") {
-            list("School projects", connections.map(e => other(e).label));
+            list("School projects", connections.filter(e => e.type === "coursework").map(e => other(e).label));
         } else if (node.type === "company") {
             for (const edge of connections.slice(0, 3)) {
                 const role = other(edge);
@@ -974,6 +975,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         appendMetadata(header, selected, { includeProjectType: selected.type !== "independent-project", showLevel: true });
         const articleData = selected.article;
         if (articleData?.location) header.append("div").attr("class", "graph-meta").text(articleData.location);
+        if (articleData?.languageSummary) header.append("div").attr("class", "graph-meta").text(articleData.languageSummary);
         if (articleData?.experienceSummary) header.append("div").attr("class", "graph-summary").text(articleData.experienceSummary);
         appendNarrative(header.node(), selected, stories, nodesById, openArticle);
         if (articleData?.departureNote?.trim()) header.append("p").attr("class", "small text-body-secondary").text(articleData.departureNote);
@@ -1047,39 +1049,42 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             if (group[0].type === "contains" && group[0].source.id === selectedId) return 0;
             return group[0].type === "applied" ? 1 : 2;
         }
+        function tag(parent, edge) {
+            const other = otherNode(edge);
+            const button = parent.append("button").attr("type", "button").attr("class", "graph-tag")
+                .attr("data-node-type", other.type)
+                .text(edge.type === "influenced" && other.company ? `${other.label} · ${other.company}` : experienceLabel(other))
+                .on("click", () => openArticle(other.id));
+
+            if (other.type !== "skill") return;
+            if (edge.description) {
+                button.attr("data-skill", other.label).attr("data-skill-note", edge.description);
+                return;
+            }
+            // Scrolling to a focused link can move another tag under a stationary pointer.
+            button.on("pointermove", event => {
+                if (event.pointerType !== "touch" && previewAnchor !== button.node())
+                    queuePreview(button.node(), other);
+            }).on("pointerleave", () => {
+                if (!previewAnchor || previewAnchor === button.node()) hidePreview();
+            })
+                .on("focus", () => {
+                    if (button.node().matches(":focus-visible")) showPreview(button.node(), other);
+                })
+                .on("blur", hidePreview)
+                .on("keydown", event => {
+                    if (event.key === "Escape") hidePreview();
+                });
+        }
+        // Course skills are shown alongside each course, separate from applied work.
+        const courseSkills = new Map((groups.get("Course skills") ?? []).map(edge => [edge.target.label, edge]));
+        groups.delete("Course skills");
         for (const [heading, group] of [...groups].sort((a, b) => priority(a) - priority(b))) {
             const section = body.append("section").attr("class", "graph-connection-group");
             const title = titles[heading] ?? heading;
             const groupHeader = section.append("div").attr("class", "graph-group-heading");
             groupHeader.append("h3").text(title);
             const expanded = history.state?.graphView?.groups?.includes(heading) === true;
-            function tag(parent, edge) {
-                const other = otherNode(edge);
-                const button = parent.append("button").attr("type", "button").attr("class", "graph-tag")
-                    .attr("data-node-type", other.type)
-                    .text(edge.type === "influenced" && other.company ? `${other.label} · ${other.company}` : experienceLabel(other))
-                    .on("click", () => openArticle(other.id));
-
-                if (other.type !== "skill") return;
-                if (edge.description) {
-                    button.attr("data-skill", other.label).attr("data-skill-note", edge.description);
-                    return;
-                }
-                // Scrolling to a focused link can move another tag under a stationary pointer.
-                button.on("pointermove", event => {
-                    if (event.pointerType !== "touch" && previewAnchor !== button.node())
-                        queuePreview(button.node(), other);
-                }).on("pointerleave", () => {
-                    if (!previewAnchor || previewAnchor === button.node()) hidePreview();
-                })
-                    .on("focus", () => {
-                        if (button.node().matches(":focus-visible")) showPreview(button.node(), other);
-                    })
-                    .on("blur", hidePreview)
-                    .on("keydown", event => {
-                        if (event.key === "Escape") hidePreview();
-                    });
-            }
             const childProjects = group[0].type === "contains" && group[0].source.id === selectedId;
             const applications = selected.type === "skill" && group[0].type === "applied";
             const hasSkillNote = edge => Boolean(edge.description?.trim());
@@ -1130,6 +1135,17 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                     }
                     appendLinks(item, other);
                 }
+            }
+            if (group[0].type === "studied") {
+                for (const edge of group) {
+                    const school = otherNode(edge);
+                    const item = section.append("div").attr("class", "graph-connection");
+                    tag(item, edge);
+                    const courses = school.article.courses.filter(course => course.skills?.includes(selected.label));
+                    const details = item.append("div").attr("class", "graph-meta").text(courses.map(c => c.title).join(" · "));
+                    details.append("span").attr("class", "graph-period").text(school.period);
+                }
+                continue;
             }
             if (group[0].type === "influenced") {
                 for (const edge of group) {
@@ -1283,11 +1299,27 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                 renderSkills(false);
             }
         }
-        for (const [heading, items] of [["Courses", articleData?.courses], ["Activities", articleData?.activities]]) {
-            if (!items?.length) continue;
+        if (articleData?.courses?.length) {
+            const section = body.append("section").attr("class", "graph-wide");
+            section.append("div").attr("class", "graph-group-heading").append("h3").text("Courses");
+            const list = section.append("ul").attr("class", "list-unstyled graph-role-list");
+            for (const course of articleData.courses) {
+                const item = list.append("li");
+                item.append("strong").text(course.title);
+                if (course.currentProficiency)
+                    item.append("span").attr("class", "graph-meta").text(` · ${course.currentProficiency} today`);
+                if (course.note) item.append("div").attr("class", "graph-connection-description").text(course.note);
+                const skills = (course.skills ?? []).map(name => courseSkills.get(name)).filter(Boolean);
+                if (skills.length) {
+                    const tags = item.append("div").attr("class", "graph-tags mt-1");
+                    for (const edge of skills) tag(tags, edge);
+                }
+            }
+        }
+        if (articleData?.activities?.length) {
             const section = body.append("section");
-            section.append("div").attr("class", "graph-group-heading").append("h3").text(heading);
-            section.append("ul").attr("class", "ps-3 mb-0").selectAll("li").data(items).join("li").text(item => item);
+            section.append("div").attr("class", "graph-group-heading").append("h3").text("Activities");
+            section.append("ul").attr("class", "ps-3 mb-0").selectAll("li").data(articleData.activities).join("li").text(item => item);
         }
         backToGraph(article);
     }

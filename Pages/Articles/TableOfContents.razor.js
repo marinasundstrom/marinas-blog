@@ -8,27 +8,42 @@ export function init() {
 
     if (items.length === 0) return;
 
-    const toggle = toc.parentElement.querySelector('button[aria-controls="TableOfContents"]');
+    const panel = toc.parentElement;
+    const toggle = panel.querySelector('button[aria-controls="TableOfContents"]');
+
     function toggleContents() {
-        toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+        const opening = toggle.getAttribute("aria-expanded") !== "true";
+        toggle.setAttribute("aria-expanded", String(opening));
+        if (opening && activeItem) revealLink(toc, activeItem.link);
     }
 
-    function closeContents(event) {
-        if (event.target.closest("a")) toggle.setAttribute("aria-expanded", "false");
+    function closeContents() {
+        toggle.setAttribute("aria-expanded", "false");
+    }
+
+    function dismissOutside(event) {
+        if (!panel.contains(event.target)) closeContents();
+    }
+
+    function onKeyDown(event) {
+        if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+            closeContents();
+            toggle.focus({ preventScroll: true });
+        }
     }
 
     toggle.addEventListener("click", toggleContents);
     toc.addEventListener("click", closeContents);
+    panel.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
 
     let activeItem = null;
     let frame = null;
 
     function update() {
-        const offset =
-            parseFloat(
-                getComputedStyle(document.documentElement)
-                    .scrollPaddingTop
-            ) || 0;
+        const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const offset = padding + toggle.offsetHeight;
 
         let current = items[0];
 
@@ -52,14 +67,7 @@ export function init() {
         activeItem.link.classList.add("active");
         activeItem.link.setAttribute("aria-current", "location");
 
-        // Follow the current section within the sticky list without scrolling the article.
-        const panel = toc.parentElement;
-        if (panel.scrollHeight > panel.clientHeight) {
-            const link = current.link.getBoundingClientRect();
-            const bounds = panel.getBoundingClientRect();
-            if (link.top < bounds.top) panel.scrollTop += link.top - bounds.top;
-            if (link.bottom > bounds.bottom) panel.scrollTop += link.bottom - bounds.bottom;
-        }
+        revealLink(toggle.offsetHeight ? toc : panel, current.link);
     }
 
     function scheduleUpdate() {
@@ -81,6 +89,9 @@ export function init() {
     function dispose() {
         toggle.removeEventListener("click", toggleContents);
         toc.removeEventListener("click", closeContents);
+        panel.removeEventListener("keydown", onKeyDown);
+        document.removeEventListener("pointerdown", dismissOutside);
+        document.removeEventListener("focusin", dismissOutside);
         window.removeEventListener("scroll", scheduleUpdate);
         window.removeEventListener("resize", scheduleUpdate);
         window.removeEventListener("hashchange", scheduleUpdate);
@@ -92,6 +103,15 @@ export function init() {
 
     update();
     return { dispose };
+}
+
+// Only scroll the list, never the article behind it.
+function revealLink(container, link) {
+    if (container.scrollHeight <= container.clientHeight) return;
+    const bounds = container.getBoundingClientRect();
+    const item = link.getBoundingClientRect();
+    if (item.top < bounds.top) container.scrollTop += item.top - bounds.top;
+    if (item.bottom > bounds.bottom) container.scrollTop += item.bottom - bounds.bottom;
 }
 
 function createTable(toc, content) {

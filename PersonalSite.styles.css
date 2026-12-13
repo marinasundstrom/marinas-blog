@@ -352,6 +352,21 @@ header .post-subtitle[b-9mdl8v1xx2] {
     display: none;
 }
 
+@media screen and (max-width: 991.98px) {
+    .main[b-rzf0b107fz] { --toc-height: 2.9rem; }
+
+    .toc[b-rzf0b107fz] {
+        position: sticky;
+        top: var(--header-height);
+        z-index: 20;
+        background: var(--bs-body-bg);
+    }
+
+    .main:has(.toc nav a) .page-content[b-rzf0b107fz]  section[id] {
+        scroll-margin-top: var(--toc-height);
+    }
+}
+
 @media (min-width: 992px) {
     .main[b-rzf0b107fz] {
         gap: 2rem clamp(2.5rem, 5vw, 5rem);
@@ -537,7 +552,7 @@ nav[b-ge6ftnqfbm]  a:focus-visible {
         align-items: center;
         justify-content: space-between;
         width: 100%;
-        min-height: 2.9rem;
+        min-height: var(--toc-height);
         padding: 0;
         border: 0;
         border-block: 1px solid var(--site-rule);
@@ -552,7 +567,15 @@ nav[b-ge6ftnqfbm]  a:focus-visible {
     }
 
     nav[b-ge6ftnqfbm] {
-        margin-top: .75rem;
+        position: absolute;
+        inset: 100% 0 auto;
+        max-height: min(60dvh, 100dvh - var(--header-offset) - var(--toc-height));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-block: .5rem;
+        background: var(--bs-body-bg);
+        border-bottom: 1px solid var(--site-rule);
+        box-shadow: 0 .5rem 1rem rgb(0 0 0 / 8%);
     }
 
     nav[b-ge6ftnqfbm]  a {
@@ -1059,6 +1082,8 @@ button:hover[b-cjua6tlysx], button:focus-visible[b-cjua6tlysx] {
 }
 
 .contact a[b-97p3xsqvl0] { color: var(--site-accent); }
+.cv-languages[b-97p3xsqvl0] { margin-block: 1rem; break-inside: avoid; }
+.cv-languages h3[b-97p3xsqvl0] { font-size: 1rem; }
 .cv-identity p[b-97p3xsqvl0] { max-width: 76ch; margin-top: 1rem; }
 
 @media screen {
@@ -1981,6 +2006,28 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
 }
 
 .skill-graph[b-jidc5tlazw]  .story-title + p { margin-top: .65rem; }
+/* /Pages/Resume/LanguageList.razor.rz.scp.css */
+.level[b-si16pkfqm4], .period[b-si16pkfqm4] {
+    color: var(--bs-secondary-color);
+    font-size: .85rem;
+}
+
+.period[b-si16pkfqm4] {
+    margin-inline-start: .45rem;
+    white-space: nowrap;
+}
+
+.resume-detail > .detail-heading:first-child[b-si16pkfqm4] { margin-top: 0; }
+.resume-detail > :last-child[b-si16pkfqm4] { margin-bottom: 0; }
+
+ul[b-si16pkfqm4] {
+    padding: 0;
+    list-style: none;
+    margin: 0;
+}
+
+li + li[b-si16pkfqm4] { margin-top: .65rem; }
+li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
 /* /Pages/Resume/Projects/ResumeProjectView.razor.rz.scp.css */
 .resume-project-item[b-wn7wq9f9m3] {
     min-width: 0;
@@ -2538,15 +2585,28 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     }
 }
 
-/* Mobile navigation */
-@media (max-width: 767.98px) {
-    .resume-navigation-grid[b-duje4fbsg8] {
-        grid-template-columns: 1fr;
-        gap: .35rem;
+/* Keep section jumps within reach while reading long lists. */
+.mobile-sections[b-duje4fbsg8] { display: none; }
+
+@media screen and (max-width: 767.98px) {
+    .resume-navigation[b-duje4fbsg8] { display: none; }
+
+    .mobile-sections[b-duje4fbsg8] {
+        display: block;
+        position: sticky;
+        top: var(--header-height);
+        z-index: 20;
+        padding-block: .375rem;
+        background: var(--bs-body-bg);
     }
 
-    .resume-navigation-link[b-duje4fbsg8] {
-        padding: .75rem;
+    .mobile-sections select[b-duje4fbsg8] {
+        min-height: 2.75rem;
+        font-size: 1rem;
+    }
+
+    .resume-page[b-duje4fbsg8]  :is(#summary, #experience, #education, #languages, #projects, #skills) {
+        scroll-margin-top: 3.5rem;
     }
 
     .resume-intro[b-duje4fbsg8] {
@@ -2585,6 +2645,22 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     gap: .4rem;
 }
 /* /Pages/Resume/Skills/ResumeSkillsView.razor.rz.scp.css */
+.skills-toggle[b-13wos3sre4] {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+}
+
+.skills-toggle[aria-expanded="true"] .resume-chevron[b-13wos3sre4] {
+    transform: rotate(225deg);
+}
+
 @media print {
     .skills-section[b-13wos3sre4] {
         break-inside: avoid;
@@ -2894,6 +2970,35 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     .skill-expertise[b-3cudz3z09g] { grid-column: 1; max-width: none; text-align: left; }
     .skill-expertise[b-3cudz3z09g], .skill-experience[b-3cudz3z09g], .skill-experience-summary[b-3cudz3z09g] { font-size: .8125rem; }
     .skill-description[b-3cudz3z09g] { font-size: .9375rem; }
+}
+/* /Pages/Resume/SpokenLanguages.razor.rz.scp.css */
+.spoken-languages[b-lvxu40bb8g] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.75rem;
+    margin: .75rem 0 0;
+    break-inside: avoid;
+}
+
+dd[b-lvxu40bb8g] {
+    margin: 0;
+    color: var(--bs-secondary-color);
+}
+
+@media (max-width: 35.99rem) {
+    .spoken-languages[b-lvxu40bb8g] { display: block; }
+    dd[b-lvxu40bb8g] { text-align: end; }
+    .spoken-languages > div[b-lvxu40bb8g] {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0 .75rem;
+        padding-block: .2rem;
+    }
+}
+
+@media print {
+    dd[b-lvxu40bb8g] { color: inherit; }
 }
 /* /Pages/Resume/Timeline/TimelinePage.razor.rz.scp.css */
 .Employment[b-goy7j40t9a] { --accent: #259479; }

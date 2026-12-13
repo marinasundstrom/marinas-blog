@@ -1,6 +1,7 @@
 {
     "service-discovery-en": {
         "language": "English",
+        "portfolioTitle": "Service discovery in .NET with Steeltoe",
         "title": "Service discovery in .NET with Steeltoe (English)",
         "type": "TechnicalVideo",
         "url": "https://www.youtube.com/watch?v=FxrMKdSiIlg",
@@ -10,6 +11,7 @@
     },
     "service-discovery-sv": {
         "language": "Swedish",
+        "portfolioTitle": "Service discovery i .NET-applikationer med Steeltoe",
         "title": "Service discovery i .NET-applikationer (på svenska)",
         "type": "TechnicalVideo",
         "url": "https://www.youtube.com/watch?v=ZGOn-SDGQ4k",

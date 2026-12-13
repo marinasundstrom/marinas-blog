@@ -343,10 +343,11 @@
             "Level": 3,
             "Comment": "Earlier experience building server-rendered web applications and business systems.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
             "LastDocumentedYear": 2016,
-            "FirstDocumentedYear": 2014,
+            "FirstDocumentedYear": 2013,
             "RelatedSkills": {
                 "ASP.NET": {
                     "Type": "PartOf"
@@ -385,6 +386,7 @@
         "MudBlazor": {
             "Comment": "I used MudBlazor to build a consistent interface across the modules in YourBrand’s Blazor portal.",
             "Contexts": [
+                "Professional",
                 "Independent"
             ],
             "RelatedSkills": {
@@ -1483,13 +1485,13 @@
     "Cloud and containers": {
         "Microsoft Azure": {
             "Level": 3,
-            "Comment": "Used Azure services in professional development and independent cloud application projects.",
+            "Comment": "I first explored Windows Azure around 2012–2013 with Mobile Services and Web Sites. I later configured cloud resources for my own applications and developed against existing Azure environments in client projects.",
             "Contexts": [
                 "Professional",
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2010,
+            "FirstDocumentedYear": 2012,
             "ExperienceSummary": "Experience with cloud-based applications and service integration",
             "RelatedSkills": {},
             "stacks": [
@@ -1540,9 +1542,11 @@
             ]
         },
         "Azure Entra": {
+            "Aliases": ["Microsoft Entra ID", "Entra ID", "Azure Active Directory", "Azure AD"],
             "Level": 2,
-            "Comment": "Practical exposure to cloud identity configuration in independent application development.",
+            "Comment": "I integrated sign-in at Nexer’s hackathon and configured managed identities for YourBrand’s Azure services.",
             "Contexts": [
+                "Professional",
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
@@ -1558,6 +1562,34 @@
             "stacks": [
                 "azure"
             ]
+        },
+        "Azure Key Vault": {
+            "Contexts": ["Independent"],
+            "RelatedSkills": {
+                "Microsoft Azure": { "Type": "PartOf" }
+            },
+            "stacks": ["azure"]
+        },
+        "Azure App Configuration": {
+            "Contexts": ["Independent"],
+            "RelatedSkills": {
+                "Microsoft Azure": { "Type": "PartOf" }
+            },
+            "stacks": ["azure"]
+        },
+        "Azure Container Registry": {
+            "Contexts": ["Independent"],
+            "RelatedSkills": {
+                "Microsoft Azure": { "Type": "PartOf" }
+            },
+            "stacks": ["azure"]
+        },
+        "Azure SQL Database": {
+            "Contexts": ["Professional", "Independent"],
+            "RelatedSkills": {
+                "Microsoft Azure": { "Type": "PartOf" }
+            },
+            "stacks": ["azure"]
         },
         "Azure Blob Storage": {
             "Level": 2,
@@ -1788,13 +1820,15 @@
             ]
         },
         "Azure App Service": {
+            "Aliases": ["Azure Web Apps", "Azure Web App"],
             "Level": 2,
-            "Comment": "Hosted backend application services supporting access management in Access Control.",
+            "Comment": "I hosted the Access Control web interface and API and deployed a web app for Nexer’s hackathon.",
             "Contexts": [
+                "Professional",
                 "Independent"
             ],
             "FirstDocumentedYear": 2017,
-            "LastDocumentedYear": 2018,
+            "LastDocumentedYear": 2022,
             "RelatedSkills": {
                 "Microsoft Azure": {
                     "Type": "PartOf"

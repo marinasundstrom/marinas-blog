@@ -10,6 +10,8 @@ author: "Marina Sundström"
 topics: [Software architecture, Distributed systems]
 tags: [Azure, Cloud]
 language: sv
+cv:
+  YourBrand cloud rewrite: "independent:yourbrand-cloud"
 ---
 
 Jag är systemutvecklare och har under många år arbetat med Azure, både i yrkeslivet och genom egna projekt. Mitt intresse ligger framför allt i att bygga system och förstå hur molntjänster kan nyttjas som delar av en systemarkitektur.

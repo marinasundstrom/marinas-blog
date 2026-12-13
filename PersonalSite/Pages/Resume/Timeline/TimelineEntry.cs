@@ -5,7 +5,7 @@ using PersonalSite.Pages.Resume.Projects;
 
 namespace PersonalSite.Pages.Resume.Timeline;
 
-internal enum Track { Employment, Assignments, Projects, OpenSource, Articles, Education, Activities, Awards, Stories }
+internal enum Track { Employment, Assignments, Projects, OpenSource, Articles, Education, Activities, Awards, Stories, WorkProjects }
 
 internal record TimelineEntry(Track Track, DateTime? Start, int? LastYear, string Period,
     string Title, string? Detail, string Url, bool ShowByDefault = true, StoryPeriod[]? Periods = null)
@@ -70,6 +70,10 @@ internal record TimelineEntry(Track Track, DateTime? Start, int? LastYear, strin
                 var id = CompetencyGraphBuilder.WorkProjectId(role, project);
                 var label = $"{project.Title} · {role.Company}";
                 AddProject(id, project, label, roleId);
+                var source = sources[id];
+                var projectPeriod = project.StartDate is null ? $"Role dates · {period}" : source.Period;
+                yield return new(Track.WorkProjects, source.Start, source.LastYear, projectPeriod,
+                    project.Title, $"{role.Company} · {role.Title}{via}", Article(id));
                 foreach (var entry in Activities(project.Activities, label, Article(id), project.FormatPeriod() ?? period))
                     yield return entry;
             }

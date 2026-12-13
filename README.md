@@ -345,8 +345,13 @@ in both list and grouped views. **Show all projects** includes the remaining
 standalone projects. If none are featured, the Full CV shows the whole list.
 
 Leave `timelineHighlight` out for other projects. Readers can select **Show all
-projects** or visit `/cv/timeline?projects=all` to include them. The filter
-applies to both project tracks. Other activities and other CV views are unaffected.
+standalone projects** or visit `/cv/timeline?projects=all` to include them. The filter
+applies to the Open source and Other projects categories.
+
+Work projects and Stories are off by default. Choose **Work projects** in the
+category menu or open `/cv/timeline?activity=WorkProjects` to see projects
+listed under roles. Each links to its own article. When project dates are
+missing, the timeline uses the role period and labels it **Role dates**.
 Use year precision for approximate dates and omit an unknown end date.
 
 ## Project origins

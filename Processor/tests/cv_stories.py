@@ -11,7 +11,8 @@ def read(name):
 
 resume = read("resume")
 stories = read("cv-stories")
-nodes = {f"skill:{name}" for group in read("skills").values() for name in group}
+skills = {name: info for group in read("skills").values() for name, info in group.items()}
+nodes = {f"skill:{name}" for name in skills}
 nodes.update(f"context:{name}" for name in read("contexts"))
 projects = {}
 for role in resume["experience"]:
@@ -33,6 +34,13 @@ education_ids = {entry["id"] for entry in resume["education"]}
 assert len(education_ids) == len(resume["education"]) and all(education_ids), "Missing or duplicate education ID"
 
 nodes.update(f"education:{key}" for key in education_ids)
+for study in resume["education"]:
+    for course in study.get("courses", []):
+        assert course["title"].strip(), study["id"]
+        names = course.get("skills", [])
+        assert len(set(names)) == len(names), course
+        for name in names:
+            assert name in skills and "Education" in skills[name].get("Contexts", []), (study["id"], course["title"], name)
 
 for key, project in projects.items():
     if "educationId" in project:

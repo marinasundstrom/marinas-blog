@@ -273,6 +273,10 @@ public static class CompetencyGraphBuilder
                     Reference: string.IsNullOrWhiteSpace(study.Link) ? null
                         : new LinkInfo { Title = "School website", Href = study.Link })
             ));
+
+            foreach (var name in study.Courses.SelectMany(course => course.Skills ?? []).Distinct())
+                if (skillIds.TryGetValue(name, out var skillId))
+                    AddEdge(EducationId(study.Id), skillId, "studied");
         }
 
         // Standalone projects (retain legacy IDs and node type).

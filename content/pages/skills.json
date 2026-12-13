@@ -139,10 +139,10 @@
             "Comment": "Earlier professional experience developing web applications and operational systems at Teleservice.",
             "Contexts": [
                 "Professional",
-                "Independent"
+                "Independent",
+                "Education"
             ],
             "LastDocumentedYear": 2024,
-            "FirstDocumentedYear": 2014,
             "RelatedSkills": {
                 "Web development": {
                     "Type": "UsedFor"
@@ -153,17 +153,19 @@
             "Level": 2,
             "Comment": "Experience working within a mixed native and managed medical-device software environment at CellaVision.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Education"
             ],
             "LastDocumentedYear": 2017,
-            "FirstDocumentedYear": 2016,
+            "FirstDocumentedYear": 2009,
             "RelatedSkills": {}
         },
         "HTML": {
             "Level": 3,
             "Comment": "Used in web and mobile application development.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Education"
             ],
             "RelatedSkills": {
                 "Web development": {
@@ -2421,7 +2423,8 @@
             "Comment": "Developed web applications and interfaces for independent projects and professional assignments.",
             "Contexts": [
                 "Professional",
-                "Independent"
+                "Independent",
+                "Education"
             ],
             "RelatedSkills": {},
             "stacks": [
@@ -2565,10 +2568,10 @@
         "Linux": {
             "Level": 3,
             "Comment": "Used Linux environments for development, containers and hosting experiments.",
-            "FirstDocumentedYear": 2015,
             "LastDocumentedYear": 2018,
             "Contexts": [
-                "Independent"
+                "Independent",
+                "Education"
             ],
             "RelatedSkills": {},
             "stacks": [

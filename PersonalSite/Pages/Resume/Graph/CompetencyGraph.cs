@@ -1,3 +1,4 @@
+using PersonalSite.Pages.Resume.Education;
 using PersonalSite.Pages.Resume.Skills;
 
 namespace PersonalSite.Pages.Resume.Graph;
@@ -38,7 +39,7 @@ public record ArticleDetails(
     string? Location = null,
     LinkInfo? Reference = null,
     string? DepartureNote = null,
-    string[]? Courses = null,
+    EducationCourse[]? Courses = null,
     string[]? Activities = null
 );
 

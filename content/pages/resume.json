@@ -1980,12 +1980,12 @@
             "endDate": "2012-05-01",
             "description": "Industry-oriented Software Engineering studies covering programming, operating systems, computer networks, compiler construction, software design, and team projects; internship at Ericsson.",
             "courses": [
-                "Programming",
-                "Operating Systems",
-                "Computer Networking",
-                "Compiler Construction",
-                "Software Design",
-                "Project courses"
+                {"title": "Programming", "skills": ["C++", "Java", "Desktop application development"], "note": "I started with C++ and later used Java to build a desktop application with Swing."},
+                {"title": "Operating Systems", "skills": ["C#"], "note": "I used C# for a file-system exercise."},
+                {"title": "Computer Networking", "note": "We studied how TCP and UDP differ and how to implement reliable delivery over UDP."},
+                {"title": "Compiler Construction", "skills": ["Compiler Architecture", "C#", ".NET"], "note": "I built VB Lite and used .NET reflection to generate executable code."},
+                {"title": "Software Design"},
+                {"title": "Project courses"}
             ],
             "link": "https://www.bth.se/"
         },
@@ -2004,16 +2004,16 @@
             ],
             "description": "Upper-secondary IT studies focused on programming, web development, computer networks, Windows Server, Linux, and project entrepreneurship. Final project: a compiler implemented in C#.",
             "courses": [
-                "Computer Management",
-                "Computer Networking",
-                "Programming",
-                "Project and Entrepreneurship",
-                "Web Design",
-                "Windows Server",
-                "Linux",
-                "English",
-                "German",
-                "Spanish"
+                {"title": "Computer Management"},
+                {"title": "Computer Networking", "note": "I learned to configure subnets and calculate address ranges."},
+                {"title": "Programming", "skills": ["C#", ".NET", "PHP", "Web development", "WPF", "Desktop application development"], "note": "I learned C# fundamentals, used PHP for web development and built a Sudoku solver with a WPF interface."},
+                {"title": "Project and Entrepreneurship"},
+                {"title": "Web Design", "skills": ["HTML"], "note": "I learned to write and validate HTML and XHTML."},
+                {"title": "Windows Server", "note": "I configured Windows Server 2003 and Active Directory in a lab."},
+                {"title": "Linux", "skills": ["Linux"], "note": "I installed Linux alongside Windows and learned to use the shell."},
+                {"title": "English"},
+                {"title": "German"},
+                {"title": "Spanish"}
             ],
             "link": null
         }

@@ -30,9 +30,27 @@
         @if (education.Courses?.Any() ?? false)
         {
             <h6 class="detail-heading">Courses</h6>
-            <div class="resume-tags">
-                @foreach (var course in education.Courses) { <span class="resume-tag">@course</span> }
-            </div>
+            <ul class="list-unstyled">
+                @foreach (var course in education.Courses)
+                {
+                    <li class="mb-2">
+                        <span class="fw-semibold">@course.Title</span>
+                        @if (course.Note is not null)
+                        {
+                            <div>@course.Note</div>
+                        }
+                        @if (course.Skills is { Length: > 0 })
+                        {
+                            <div class="resume-tags mt-1">
+                                @foreach (var skill in course.Skills)
+                                {
+                                    <ResumeSkillTag Name="@skill" />
+                                }
+                            </div>
+                        }
+                    </li>
+                }
+            </ul>
         }
         @if (!string.IsNullOrWhiteSpace(education.Link))
         {

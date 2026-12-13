@@ -202,6 +202,14 @@ Showroom is a `SideProject` that started between assignments at ESSIQ AB and
 continued independently. Keep the original branding in the description. Keep
 one project entry and preserve its ID as the project evolves.
 
+### Education and course skills
+
+Each education entry lists courses with a `title`, optional `skills` and an
+optional `note` about what was learned. Use exact skill names from the catalogue
+and include `Education` in their contexts. Leave out skills when uncertain.
+Course links appear under **Studied in** and are separate from work and project
+evidence in Explore CV.
+
 For coursework, set the project's optional `educationId` to the `id` of the
 education entry for that programme. The project keeps its standalone listing,
 timeline visibility and article URL. The Interactive CV links the project and

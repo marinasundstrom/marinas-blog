@@ -2,6 +2,8 @@ using System.Text.Json.Serialization;
 
 namespace PersonalSite.Pages.Resume.Education;
 
+public record EducationCourse(string Title, string[]? Skills = null, string? Note = null);
+
 public class EducationEntry
 {
     [JsonPropertyName("id")]
@@ -35,7 +37,7 @@ public class EducationEntry
     public string Description { get; set; } = null!;
 
     [JsonPropertyName("courses")]
-    public string[] Courses { get; set; } = [];
+    public EducationCourse[] Courses { get; set; } = [];
 
     [JsonPropertyName("link")]
     public string? Link { get; set; }  = null!;

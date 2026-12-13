@@ -1,10 +1,12 @@
 @{
     var relatedExperiences = Catalog.GetSkillExperiences(Name).ToList();
     var standaloneProjects = Catalog.GetSkillProjects(Name).ToList();
+    var courses = Catalog.GetCourses(Name).ToList();
     var relatedSkills = Catalog.GetRelatedSkills(Name);
     var hasDetails =
         !string.IsNullOrWhiteSpace(Info.Comment)
         || Info.Link is not null
+        || courses.Count > 0
         || relatedSkills.Count > 0
         || relatedExperiences.Count > 0
         || standaloneProjects.Count > 0;
@@ -73,6 +75,15 @@
                         }
                     </div>
                 </div>
+            }
+
+            @if (courses.Count > 0)
+            {
+                <h6 class="skill-applications-heading mt-3">Studied in</h6>
+                @foreach (var (school, period, titles) in courses)
+                {
+                    <SkillApplication Title="@school" Period="@period" Subtitle="@titles" />
+                }
             }
 
             @if (relatedExperiences.Count > 0 || standaloneProjects.Count > 0)

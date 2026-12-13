@@ -73,6 +73,13 @@ internal sealed class SkillCatalog
         }
     }
 
+    public IEnumerable<(string School, string Period, string Courses)> GetCourses(string name) =>
+        from study in data.Resume.Document.Education
+        let courses = study.Courses.Where(course => course.Skills?.Contains(name) == true).Select(course => course.Title)
+        let titles = string.Join(" · ", courses)
+        where titles.Length > 0
+        select (study.School, $"{study.StartDate:yyyy} – {study.EndDate?.ToString("yyyy") ?? "Present"}", titles);
+
     public IEnumerable<SkillExperience> GetSkillExperiences(string name) => experiences[name];
     public IEnumerable<SkillProject> GetSkillProjects(string name) => projects[name];
 

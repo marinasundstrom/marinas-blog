@@ -2,14 +2,14 @@
 @inject IJSRuntime JS
 @inject ILogger<ResumeContainer> Logger
 
-<div @ref="container" class="container resume-container @(CurrentPath is "/cv" or Graph.InteractiveCvPage.CanonicalPath or Timeline.TimelinePage.CanonicalPath ? "wide" : null)">
+<div @ref="container" class="container resume-container @(NavigationItems is not null || CurrentPath is "/cv" or Graph.InteractiveCvPage.CanonicalPath or Timeline.TimelinePage.CanonicalPath ? "wide" : null)">
     <header class="cv-header d-print-none">
         @if (!HideTitle)
         {
             <h1>@Title</h1>
         }
-        <nav aria-label="CV navigation">
-            @foreach (var (path, label) in Views)
+        <nav aria-label="@NavigationLabel">
+            @foreach (var (path, label) in NavigationItems ?? Views)
             {
                 <a href="@path" aria-current="@(CurrentPath == path ? "page" : null)">@label</a>
             }
@@ -29,6 +29,9 @@
     public string Title { get; set; } = null!;
 
     [Parameter] public bool HideTitle { get; set; }
+
+    [Parameter] public (string Path, string Label)[]? NavigationItems { get; set; }
+    [Parameter] public string NavigationLabel { get; set; } = "CV navigation";
 
     private static readonly (string Path, string Label)[] Views =
         [("/cv", "Full CV"), (Graph.InteractiveCvPage.CanonicalPath, "Interactive"),

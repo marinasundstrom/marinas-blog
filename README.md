@@ -136,9 +136,9 @@ then sync the content using the Processor.
 
 ## Portfolio
 
-Choose previews in display order in `content/pages/portfolio.json`. Use CV graph project IDs in `featuredProjects` and keys from `work-samples.json` in `featuredSamples`. Each preview opens the project article. A sample uses its first linked project or, for skill-only samples, its first linked skill.
+Choose previews in display order in `content/pages/portfolio.json`. Use CV graph project IDs in `featuredProjects` and `moreProjects` and keys from `work-samples.json` in `featuredSamples` and `moreSamples`. Only featured entries appear on the Selected tab. Each preview opens the project article. A sample uses its first linked project or, for skill-only samples, its first linked skill.
 
-Projects supply the subtitle, key skills and optional `screenshots` (each with `src` under `/assets/` and descriptive `alt` text). Portfolio uses the first screenshot. The article shows the gallery and individual work sample links.
+Projects supply the short description, key skills and optional `screenshots` (each with `src` under `/assets/` and descriptive `alt` text). Portfolio displays the screenshots together. The article shows the gallery and individual work sample links.
 
 ## CV work samples
 

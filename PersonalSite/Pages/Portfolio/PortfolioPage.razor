@@ -8,14 +8,14 @@
 
 <PageMetadata Title="Portfolio" Description="@Description" Canonical="/portfolio" />
 
-<div class="container portfolio" itemscope itemtype="https://schema.org/CollectionPage">
+<ResumeContainer Title="Portfolio" CurrentPath="@CurrentPath" NavigationItems="Views" NavigationLabel="Portfolio navigation">
+<div class="portfolio" itemscope itemtype="https://schema.org/CollectionPage">
     <meta itemprop="author" content="@SiteMetadata.Name" />
     <meta itemprop="description" content="@Description" />
     <link itemprop="url" href="@SiteMetadata.AbsoluteUrl("/portfolio")" />
-    <h1 itemprop="name">Portfolio</h1>
     <p class="portfolio-intro">
-        Explore more on <a href="https://github.com/marinasundstrom">GitHub</a>
-        or watch <a href="https://youtube.com/playlist?list=PLLBU--06ftFqPiAwkg3VKa2fIEhNu7J4L">project demos on YouTube</a>.
+        I build developer tools, business applications and software that connects to hardware.
+        Open a project to see how I built it, or browse the code and walkthroughs.
     </p>
     @if (failed)
     {
@@ -28,12 +28,33 @@
     }
     else
     {
-        @Section("Selected projects", portfolio.Projects)
-        @Section("Work samples", portfolio.Samples)
+        @if (View == "projects")
+        {
+            @Section("Projects", [.. portfolio.Projects, .. portfolio.MoreProjects])
+        }
+        else if (View == "samples")
+        {
+            @Section("Walkthroughs and articles", portfolio.Samples)
+        }
+        else
+        {
+            @Section("Selected projects", portfolio.Projects)
+            @Section("Selected work samples", portfolio.Samples.Take(portfolio.FeaturedCount).ToArray())
+        }
     }
+    <p class="more">
+        Explore more on <a href="https://github.com/marinasundstrom">GitHub</a>
+        or watch <a href="https://youtube.com/playlist?list=PLLBU--06ftFqPiAwkg3VKa2fIEhNu7J4L">project demos on YouTube</a>.
+    </p>
 </div>
+</ResumeContainer>
 
 @code {
+    [SupplyParameterFromQuery(Name = "view")] public string? View { get; set; }
+    private static readonly (string Path, string Label)[] Views =
+        [("/portfolio", "Selected"), ("/portfolio?view=projects", "Projects"), ("/portfolio?view=samples", "Work samples")];
+    private string CurrentPath => View is "projects" or "samples" ? $"/portfolio?view={View}" : "/portfolio";
+
     private const string Description = "Software projects, source code and technical walkthroughs by Marina Sundström.";
     private Portfolio? portfolio;
     private bool failed;

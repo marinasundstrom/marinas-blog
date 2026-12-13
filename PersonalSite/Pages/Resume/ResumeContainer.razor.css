@@ -101,7 +101,7 @@
 }
 
 @media (max-width: 359px) {
-    .cv-header nav { display: grid; grid-template-columns: repeat(2, 1fr); }
+    .cv-header nav:has(> a:nth-child(4)) { display: grid; grid-template-columns: repeat(2, 1fr); }
 }
 
 @media print {

@@ -47,8 +47,8 @@ for key, sample in samples.items():
 
 
 portfolio = read("portfolio")
-for field, catalog in [("featuredProjects", projects), ("featuredSamples", samples)]:
-    selection = portfolio[field]
+for field, catalog in [("Projects", projects), ("Samples", samples)]:
+    selection = portfolio["featured" + field] + portfolio["more" + field]
     assert len(selection) == len(set(selection)), (field, "duplicate selection")
     assert not set(selection).difference(catalog), (field, set(selection).difference(catalog))
 

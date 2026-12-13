@@ -1,6 +1,5 @@
-using PersonalSite.Pages.Resume.Projects;
+using PersonalSite.Pages.Resume.Graph;
 
 namespace PersonalSite.Pages.Portfolio;
 
-public record PortfolioEntry(string Title, string ArticlePath, string? Description,
-    ProjectScreenshot? Preview, string[] Skills);
+public record PortfolioEntry(GraphNode Project, GraphNode[] Skills, string? SampleTitle = null, string? Summary = null);

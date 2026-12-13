@@ -12,5 +12,22 @@
         "blis-story",
         "maui-blazor-walkthrough",
         "service-discovery-en"
+    ],
+    "moreProjects": [
+        "independent:access-control",
+        "independent:commuter",
+        "independent:audio-player",
+        "experience:Teleservice Skåne AB:2014-01-01:Software Developer:project:0:BLIS Messenger",
+        "independent:service-discovery-demo",
+        "independent:maui-blazor-hybrid"
+    ],
+    "moreSamples": [
+        "service-discovery-sv",
+        "checkedexceptions-handling",
+        "checkedexceptions-refactoring",
+        "yourbrand-v4",
+        "yourbrand-storefront",
+        "access-control-web",
+        "audio-player-demo"
     ]
 }

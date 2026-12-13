@@ -714,6 +714,11 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         return `${d.label} · ${d.company}`;
     }
 
+    function appendTagLabel(element, node, label = experienceLabel(node)) {
+        if (node.type === "experience") appendLogo(element, node.logo);
+        append(element, "span", label);
+    }
+
     function updateNodeLabels(focused, neighbors, active) {
         // Keep search hits and the selected node legible in a narrow overview.
         nodeSelection.classed("graph-priority", d => active
@@ -986,10 +991,12 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         matching.sort((a, b) => Number(exact(b)) - Number(exact(a)));
         matchCount.text(matching.length ? `${matching.length} ${matching.length === 1 ? "match" : "matches"}` : "No matches");
         function buttons(parent, items) {
-            parent.selectAll("button").data(items, d => d.id).join("button")
-                .attr("type", "button").attr("class", "graph-tag")
-                .attr("data-node-type", d => d.type).text(experienceLabel)
-                .on("click", (_, d) => selectMatch(d.id));
+            parent.selectAll("button").data(items, d => d.id).join(enter =>
+                enter.append("button").attr("type", "button").attr("class", "graph-tag")
+                    .attr("data-node-type", d => d.type)
+                    .each(function (node) { appendTagLabel(this, node); })
+                    .on("click", (_, d) => selectMatch(d.id))
+            );
         }
         buttons(results, matching.slice(0, 6));
         moreMatches.property("hidden", matching.length <= 6)
@@ -1113,9 +1120,8 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             const other = otherNode(edge);
             if (other.type !== "skill" && other.type !== "context") {
                 const link = nodeLink(parent, other).attr("class", "graph-tag");
-                if (selected.type === "skill" && other.type === "experience")
-                    appendLogo(link.node(), other.logo);
-                link.append("span").text(edge.type === "influenced" && other.company ? `${other.label} · ${other.company}` : experienceLabel(other));
+                const label = edge.type === "influenced" && other.company ? `${other.label} · ${other.company}` : experienceLabel(other);
+                appendTagLabel(link.node(), other, label);
                 return;
             }
 

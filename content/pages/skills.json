@@ -297,7 +297,7 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2017,
+            "FirstDocumentedYear": 2015,
             "ExperienceSummary": "Experience building commercial applications and backend services",
             "RelatedSkills": {
                 ".NET": {
@@ -693,6 +693,20 @@
                 "web-frontend"
             ]
         },
+        "Entity Framework": {
+            "Level": 1,
+            "Comment": "I used Entity Framework for data access in the Österlentracker community prototype.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2015,
+            "LastDocumentedYear": 2016,
+            "RelatedSkills": {
+                "SQL": {
+                    "Type": "Related"
+                }
+            }
+        },
         "Entity Framework Core": {
             "Level": 3,
             "Comment": "Used in commerce and business platform development at Nordengren AI.",
@@ -845,7 +859,7 @@
             "Contexts": [
                 "Independent"
             ],
-            "FirstDocumentedYear": 2017,
+            "FirstDocumentedYear": 2015,
             "LastDocumentedYear": 2026,
             "RelatedSkills": {
                 "ASP.NET Core": {
@@ -1717,6 +1731,20 @@
                 "dotnet-fullstack",
                 "dotnet-legacy"
             ]
+        },
+        "PostgreSQL": {
+            "Level": 1,
+            "Comment": "I used PostgreSQL in an experimental rewrite of Österlentracker.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2015,
+            "LastDocumentedYear": 2016,
+            "RelatedSkills": {
+                "SQL": {
+                    "Type": "Related"
+                }
+            }
         },
         "MySQL": {
             "Level": 2,

@@ -2805,6 +2805,37 @@
             }
         },
         {
+            "id": "osterlentracker-community",
+            "title": "Österlentracker community prototype",
+            "subtitle": "An experimental rewrite of the lightning map website",
+            "type": "Independent",
+            "startDate": "2015",
+            "endDate": "2016",
+            "contexts": {
+                "Prototyping": {}
+            },
+            "influencedBy": {
+                "independent:osterlentracker": "The existing lightning map was the starting point for the community site."
+            },
+            "description": "I started an experimental rewrite of Österlentracker to explore how the site could feel more like a community. I tried an early version of ASP.NET Core, but it wasn’t ready for what we needed, so we never shipped the rewrite.",
+            "skills": {
+                "ASP.NET Core": {
+                    "keySkill": true,
+                    "description": "I used an early build of ASP.NET Core to prototype the new site."
+                },
+                "SignalR": {
+                    "keySkill": true,
+                    "description": "I explored real-time updates for the site with SignalR."
+                },
+                "Entity Framework": {
+                    "description": "I used Entity Framework for data access in the prototype."
+                },
+                "PostgreSQL": {
+                    "description": "I used PostgreSQL as the database for the experimental site."
+                }
+            }
+        },
+        {
             "id": "http-listener",
             "title": "HttpListener",
             "subtitle": "Remote control for a Windows IoT application",

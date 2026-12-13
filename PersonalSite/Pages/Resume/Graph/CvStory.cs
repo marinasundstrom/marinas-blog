@@ -1,5 +1,7 @@
 namespace PersonalSite.Pages.Resume.Graph;
 
+public sealed record StoryPeriod(int Start, int? End = null);
+
 public sealed record CvStory(
     string Title,
     string[] Paragraphs,
@@ -9,7 +11,8 @@ public sealed record CvStory(
     string? Experience = null,
     string[]? Projects = null,
     string[]? Skills = null,
-    string? Next = null);
+    string? Next = null,
+    StoryPeriod[]? TimelinePeriods = null);
 
 public sealed record InteractiveCvData(
     ResumeData Resume,

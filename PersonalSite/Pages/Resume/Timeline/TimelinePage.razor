@@ -8,7 +8,7 @@
 <PageMetadata Title="CV timeline" Canonical="@CanonicalPath" Description="Explore Marina Sundström’s roles, consulting assignments, projects, activities, articles and education by year." />
 
 <ResumeContainer Title="CV timeline" CurrentPath="@CanonicalPath">
-    <p class="text-body-secondary">See how my work, selected projects, writing and other activities overlap. Project dates cover the full span of each project.</p>
+    <p class="text-body-secondary">See how my work, selected projects, writing and other activities overlap. Select Stories to read about the work behind them. Project dates cover the full span of each project.</p>
     @if (failed)
     {
         <p role="alert">Unable to load the timeline. <button class="btn btn-link" @onclick="LoadAsync">Retry</button></p>
@@ -128,13 +128,14 @@
     private TimelineEntry[]? entries;
     private int[] years = [];
     private bool showAllProjects;
-    private static readonly Track[] defaults = tracks;
+    private static readonly Track[] defaults = tracks.Where(item => item != Track.Stories).ToArray();
     private readonly HashSet<Track> selected = new(defaults);
     private bool IsDefault => selected.SetEquals(defaults);
     private string CategorySummary => selected.Count switch
     {
         0 => "No categories",
         1 => Label(selected.Single()),
+        _ when IsDefault => "All except Stories",
         _ when selected.Count == tracks.Length => "All categories",
         _ => $"{selected.Count} of {tracks.Length} selected"
     };
@@ -214,8 +215,9 @@
         {
             var resume = Resumes.LoadDocumentAsync();
             var posts = Articles.GetCatalogAsync(CancellationToken.None);
-            await Task.WhenAll(resume, posts);
-            entries = TimelineEntry.Build(await resume, await posts, DateTime.Today)
+            var stories = Resumes.LoadStoriesAsync();
+            await Task.WhenAll(resume, posts, stories);
+            entries = TimelineEntry.Build(await resume, await posts, await stories, DateTime.Today)
                 .OrderByDescending(e => e.Start).ToArray();
             if (entries.Min(e => e.Start?.Year) is int first && entries.Max(e => e.LastYear) is int last)
                 years = Enumerable.Range(first, last - first + 1).ToArray();

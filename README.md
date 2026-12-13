@@ -235,6 +235,14 @@ timeline destination. Each linked entry shows the award in both CV views.
 
 ## Interactive CV stories
 
+Choose **Stories** in the timeline category menu to include stories alongside
+other entries, or use `/cv/timeline?activity=Stories` for stories alone.
+Each story appears once and links to the same heading as the story index.
+For multi-year stories, set `timelinePeriods` to an array of year ranges
+such as `[{"start": 2020, "end": 2021}, {"start": 2024}]`. Omit the end
+for ongoing work. Without ranges, the timeline uses the story’s sort date
+or falls back to the linked project or role dates.
+
 [cv-stories.json](content/pages/cv-stories.json) adds first-person narratives to
 selected Interactive CV articles. Only the interactive view loads this file, as a
 dictionary of [CvStory](PersonalSite/Pages/Resume/Graph/CvStory.cs) records.

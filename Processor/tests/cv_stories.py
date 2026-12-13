@@ -153,6 +153,8 @@ for key, story in stories.items():
         assert isinstance(story["period"], str) and story["period"].strip(), key
     if "sortDate" in story:
         assert re.fullmatch(r"[0-9]{4}(?:-(?:0[1-9]|1[0-2]))?", story["sortDate"]), key
+    for span in story.get("timelinePeriods", []):
+        assert isinstance(span["start"], int) and 1 <= span["start"] <= span.get("end", 9999) <= 9999, key
     assert "project" not in story, (key, "Use projects")
     role = story.get("experience")
     linked = story.get("projects", [])

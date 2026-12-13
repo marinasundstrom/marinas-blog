@@ -5,6 +5,7 @@
 .Articles { --accent: #bc567d; }
 .Education { --accent: #72849e; }
 .Activities { --accent: #b08a24; }
+.Stories { --accent: #168798; }
 .Awards { --accent: #ad632b; }
 
 .filters {
@@ -33,7 +34,7 @@
 
 .project-filter input { margin: 0; }
 
-.categories { min-width: 13rem; }
+.categories { min-width: 16rem; }
 .categories .dropdown-menu {
     min-width: 100%;
     max-height: min(30rem, 65dvh);

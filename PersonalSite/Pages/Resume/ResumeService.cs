@@ -87,18 +87,21 @@ public sealed class ResumeService(HttpClient http, ILogger<ResumeService> logger
     public async Task<InteractiveCvData> LoadInteractiveAsync()
     {
         var resume = LoadWithSamplesAsync();
-        Dictionary<string, CvStory> stories;
+        var stories = await LoadStoriesAsync();
+        return new(await resume, stories);
+    }
+
+    public async Task<Dictionary<string, CvStory>> LoadStoriesAsync()
+    {
         try
         {
-            stories = await ReadAsync<Dictionary<string, CvStory>>("cv-stories");
+            return await ReadAsync<Dictionary<string, CvStory>>("cv-stories");
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
         {
             logger.LogWarning(ex, "CV stories unavailable. Showing standard descriptions.");
-            stories = [];
+            return [];
         }
-
-        return new(await resume, stories);
     }
 
     public Task<string> LoadSummaryAsync() => http.GetStringAsync("/pages/resume.md");

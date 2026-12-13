@@ -5,14 +5,16 @@ using PersonalSite.Pages.Resume.Projects;
 
 namespace PersonalSite.Pages.Resume.Timeline;
 
-internal enum Track { Employment, Assignments, Projects, OpenSource, Articles, Education, Activities, Awards }
+internal enum Track { Employment, Assignments, Projects, OpenSource, Articles, Education, Activities, Awards, Stories }
 
 internal record TimelineEntry(Track Track, DateTime? Start, int? LastYear, string Period,
-    string Title, string? Detail, string Url, bool ShowByDefault = true)
+    string Title, string? Detail, string Url, bool ShowByDefault = true, StoryPeriod[]? Periods = null)
 {
-    public bool Includes(int year) => Start?.Year <= year && year <= LastYear;
+    public bool Includes(int year) => Start?.Year <= year && year <= LastYear
+        && (Periods is null || Periods.Any(span => span.Start <= year && (span.End is null || year <= span.End)));
 
-    public static IEnumerable<TimelineEntry> Build(ResumeDocument resume, IEnumerable<PostInfo> posts, DateTime today)
+    public static IEnumerable<TimelineEntry> Build(ResumeDocument resume, IEnumerable<PostInfo> posts,
+        IReadOnlyDictionary<string, CvStory> stories, DateTime today)
     {
         static string Article(string id) => InteractiveCvPage.ArticleUrl(id);
         static string Month(DateTime date) => date.ToString("MMM yyyy", CultureInfo.InvariantCulture);
@@ -40,20 +42,37 @@ internal record TimelineEntry(Track Track, DateTime? Start, int? LastYear, strin
             }
         }
 
+        var sources = new Dictionary<string, (DateTime? Start, int? LastYear, string Period, string Label)>();
+        void AddProject(string id, ExperienceProject project, string label, string? fallbackId = null)
+        {
+            if (TryTimelineDate(project.StartDate, out var start))
+                sources[id] = (start, project.Current ? today.Year : TryTimelineDate(project.EndDate, out var end)
+                    ? end.Year : start.Year, project.FormatPeriod()!, label);
+            else if (fallbackId != null && sources.TryGetValue(fallbackId, out var parent))
+                sources[id] = (parent.Start, parent.LastYear, parent.Period, label);
+        }
+
         foreach (var role in resume.Experience)
         {
             var via = role.Consultant && !string.IsNullOrEmpty(role.For) ? $" · via {role.For}" : "";
-            var url = Article(CompetencyGraphBuilder.ExperienceId(role));
+            var roleId = CompetencyGraphBuilder.ExperienceId(role);
+            var url = Article(roleId);
             var period = Period(role.StartDate, role.EndDate, role.Current);
             yield return new(role.Consultant ? Track.Assignments : Track.Employment, role.StartDate,
                 role.Current ? today.Year : role.EndDate?.Year ?? role.StartDate.Year,
                 period, role.Company, role.Title + via, url);
             foreach (var entry in Activities(role.Activities, role.Company, url, period))
                 yield return entry;
+            sources[roleId] = (role.StartDate, role.Current ? today.Year : role.EndDate?.Year ?? role.StartDate.Year,
+                period, $"{role.Title} · {role.Company}");
             foreach (var project in role.Projects)
-            foreach (var entry in Activities(project.Activities, $"{project.Title} · {role.Company}",
-                Article(CompetencyGraphBuilder.WorkProjectId(role, project)), project.FormatPeriod() ?? period))
-                yield return entry;
+            {
+                var id = CompetencyGraphBuilder.WorkProjectId(role, project);
+                var label = $"{project.Title} · {role.Company}";
+                AddProject(id, project, label, roleId);
+                foreach (var entry in Activities(project.Activities, label, Article(id), project.FormatPeriod() ?? period))
+                    yield return entry;
+            }
         }
 
         foreach (var project in resume.Projects)
@@ -71,9 +90,37 @@ internal record TimelineEntry(Track Track, DateTime? Start, int? LastYear, strin
         }
 
         foreach (var standalone in resume.StandaloneEntries())
-        foreach (var entry in Activities(standalone.Project.Activities, standalone.Project.Title,
-            Article(CompetencyGraphBuilder.StandaloneProjectId(standalone.Project)), standalone.Period))
-            yield return entry;
+        {
+            var id = CompetencyGraphBuilder.StandaloneProjectId(standalone.Project);
+            AddProject(id, standalone.Project, standalone.Title, standalone.Parent is null ? null
+                : CompetencyGraphBuilder.StandaloneProjectId(standalone.Parent));
+            foreach (var entry in Activities(standalone.Project.Activities, standalone.Project.Title,
+                Article(id), standalone.Period))
+                yield return entry;
+        }
+
+        foreach (var (key, story) in stories)
+        {
+            var target = story.Projects?.FirstOrDefault() ?? story.Experience
+                ?? (story.Skills?.FirstOrDefault() is { } skill ? CompetencyGraphBuilder.SkillId(skill) : null);
+            if (target is null) continue;
+            var (start, lastYear, period, label) = sources.GetValueOrDefault(target);
+            if (TryTimelineDate(story.SortDate, out var date))
+            {
+                start = date;
+                lastYear = date.Year;
+                period = story.SortDate!;
+            }
+            if (story.TimelinePeriods is { Length: > 0 } spans)
+            {
+                var first = spans.Min(span => span.Start);
+                if (start?.Year != first) start = new DateTime(first, 1, 1);
+                lastYear = spans.Max(span => span.End ?? today.Year);
+            }
+            yield return new(Track.Stories, start, lastYear, story.Period ?? period ?? "", story.Title,
+                label ?? string.Join(" · ", story.Topics ?? []), $"{Article(target)}#story-{key}",
+                Periods: story.TimelinePeriods);
+        }
 
         foreach (var award in resume.Awards)
             if (TryTimelineDate(award.Period, out var date))

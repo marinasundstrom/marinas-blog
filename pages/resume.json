@@ -658,7 +658,7 @@
                 "REST APIs": {},
                 "BankID": {},
                 "Software Architecture": {
-                    "description": "Designed the overall commerce and business platform as the sole developer.",
+                    "description": "As the sole developer, I drew on the architecture of Showroom when designing Nordengren AI’s e-commerce and business platform.",
                     "keySkill": true
                 },
                 "Distributed Monolith": {},
@@ -691,6 +691,9 @@
             "projects": [
                 {
                     "title": "Commerce and business platform",
+                    "influencedBy": {
+                        "independent:showroom": "I drew on Showroom’s architecture when designing Nordengren AI’s commerce and business platform."
+                    },
                     "contexts": {
                         "Business systems": {},
                         "Commerce platforms": {},
@@ -746,7 +749,7 @@
                         "REST APIs": {},
                         "BankID": {},
                         "Software Architecture": {
-                            "description": "Designed the overall commerce and business platform as the sole developer.",
+                            "description": "I designed the customer-facing applications, APIs and data model for the commerce platform.",
                             "keySkill": true
                         },
                         "Distributed Monolith": {},
@@ -1633,6 +1636,7 @@
                 },
                 {
                     "title": "BLIS Messenger",
+                    "productId": "blis-messenger",
                     "contexts": {
                         "Communication systems": {},
                         "Product development": {}
@@ -1642,6 +1646,7 @@
                 },
                 {
                     "title": "BLIS Programmer",
+                    "productId": "blis-programmer",
                     "contexts": {
                         "Device management": {},
                         "Product development": {}
@@ -1652,6 +1657,7 @@
                 {
                     "id": "blis-alarm-monitoring",
                     "title": "BLIS alarm monitoring system",
+                    "productId": "blis-alarm-monitoring",
                     "contexts": {
                         "Device management": {}
                     },
@@ -1765,6 +1771,7 @@
             "projects": [
                 {
                     "title": "BLIS Messenger",
+                    "productId": "blis-messenger",
                     "contexts": {
                         "Product development": {},
                         "Sole developer": { "comment": "I was the sole developer during my internship. Development continued with other developers in my subsequent role." },
@@ -1804,6 +1811,7 @@
                 },
                 {
                     "title": "BLIS Programmer",
+                    "productId": "blis-programmer",
                     "contexts": {
                         "Product development": {},
                         "Sole developer": { "comment": "I was the sole developer during my internship. Development continued with other developers in my subsequent role." },
@@ -1947,6 +1955,7 @@
     ],
     "education": [
         {
+            "id": "bth-software-engineering",
             "school": "Blekinge Institute of Technology",
             "logo": "/assets/logos/bth.jpg",
             "location": "Karlskrona, Sweden",
@@ -1965,6 +1974,7 @@
             "link": "https://www.bth.se/"
         },
         {
+            "id": "john-bauergymnasiet-it",
             "school": "John Bauergymnasiet",
             "logo": "/assets/logos/jb-gymnasiet.jpg",
             "location": "Ystad, Sweden",
@@ -2039,6 +2049,7 @@
         },
         {
             "id": "raven",
+            "timelineHighlight": true,
             "title": "Raven",
             "contexts": {
                 "Developer tooling": {},
@@ -2087,6 +2098,7 @@
         },
         {
             "id": "yourbrand",
+            "timelineHighlight": true,
             "title": "YourBrand",
             "contexts": {
                 "Business systems": {},
@@ -2113,6 +2125,18 @@
                 "Blazor": {
                     "keySkill": true,
                     "description": "Integrated domain-specific user interfaces into a shared portal."
+                },
+                "MudBlazor": {
+                    "description": "I used MudBlazor as the shared component framework for the portal and its modules, including the consultant profiles from Showroom."
+                },
+                "Bootstrap": {
+                    "description": "I used Bootstrap for the customer-facing storefront."
+                },
+                "MediatR": {
+                    "description": "I used MediatR to route requests from API endpoints to application handlers."
+                },
+                "CQRS": {
+                    "description": "In the product catalog, I used separate handlers for creating products and querying the product list."
                 },
                 "Product Engineering": {
                     "keySkill": true
@@ -2187,6 +2211,7 @@
         },
         {
             "id": "cloudshell",
+            "timelineHighlight": true,
             "title": "CloudShell",
             "contexts": {
                 "Developer tooling": {},
@@ -2362,6 +2387,7 @@
         },
         {
             "id": "access-control",
+            "timelineHighlight": true,
             "title": "Access Control",
             "contexts": {
                 "Device management": {},
@@ -2438,7 +2464,6 @@
             "id": "agent-recruiter",
             "title": "Agent Recruiter",
             "type": "HiringAssessment",
-            "openSource": true,
             "subtitle": "Cross-platform recruitment matching application",
             "description": "A technical recruitment assessment completed in January 2020. Developed a cross-platform mobile application for matching candidates against selected technologies and experience requirements, with a swipe-based interface for accepting or rejecting candidates. The application included locally persisted search criteria and candidate decisions. The published repository also includes later updates and a replacement API with sample data.",
             "startDate": "2020-01",
@@ -2490,7 +2515,6 @@
             "id": "itm8-office-weather",
             "title": "Office Weather",
             "type": "HiringAssessment",
-            "openSource": true,
             "subtitle": "Full-stack weather forecast application",
             "description": "A technical recruitment assessment completed in June 2024. Built a .NET 8 application that retrieves weather forecasts from SMHI for itm8 offices in Sweden and Denmark and presents temperatures in a sortable Blazor interface. Implemented an ASP.NET Core API, documented its contract with OpenAPI, generated a typed client with NSwag, and added automated endpoint tests.",
             "startDate": "2024-06",
@@ -2647,12 +2671,13 @@
         },
         {
             "id": "vb-lite",
+            "educationId": "bth-software-engineering",
+            "timelineHighlight": true,
             "title": "VB Lite",
             "contexts": {
                 "Developer tooling": {}
             },
             "type": "Educational",
-            "openSource": true,
             "subtitle": "Visual Basic compiler for .NET",
             "startDate": "2011",
             "endDate": "2011",
@@ -2678,6 +2703,514 @@
                     "description": "Structured the compiler around language processing, code generation and diagnostics."
                 }
             }
+        },
+        {
+            "id": "virtual-computer",
+            "title": "Virtual Computer",
+            "subtitle": "An instruction set simulator",
+            "type": "Independent",
+            "startDate": "2008",
+            "endDate": "2008",
+            "description": "I built a desktop application that let me watch a virtual computer execute instructions. I could see how each instruction changed the values in its registers.",
+            "skills": {
+                "C#": {
+                    "keySkill": true,
+                    "description": "I wrote the code that read and executed my own instruction set."
+                },
+                "WPF": {
+                    "keySkill": true,
+                    "description": "I displayed the register values as the instructions ran."
+                },
+                ".NET": {},
+                "Desktop application development": {}
+            }
+        },
+        {
+            "id": "c-micro",
+            "educationId": "john-bauergymnasiet-it",
+            "title": "C Micro",
+            "subtitle": "My first compiler",
+            "type": "Educational",
+            "startDate": "2008",
+            "endDate": "2009",
+            "timelineHighlight": true,
+            "repository": "https://github.com/marinasundstrom/cmicro-compiler",
+            "contexts": {
+                "Developer tooling": {}
+            },
+            "description": "For my final school project, I designed a small language inspired by C and C#. I wrote a compiler that turned programs in that language into executable .NET code.",
+            "skills": {
+                "Programming language design": {
+                    "keySkill": true,
+                    "description": "I drew on C and C# when designing the syntax of C Micro."
+                },
+                "Compiler Architecture": {
+                    "keySkill": true,
+                    "description": "I wrote the parser that read C Micro source code."
+                },
+                "C#": {
+                    "keySkill": true,
+                    "description": "I implemented the compiler in C#."
+                },
+                ".NET": {
+                    "keySkill": true,
+                    "description": "I used .NET’s Reflection Emit API to generate IL instructions and build executable assemblies."
+                },
+                ".NET Framework": {}
+            }
+        },
+        {
+            "id": "osterlentracker",
+            "title": "Österlentracker",
+            "subtitle": "Community lightning tracking service",
+            "type": "Independent",
+            "startDate": "2015",
+            "endDate": "2016",
+            "timelineHighlight": true,
+            "contexts": {
+                "Communication systems": {}
+            },
+            "description": "I worked with friends and colleagues on a website where people could follow local lightning activity on a live map and sign up for SMS alerts.",
+            "projects": [
+                {
+                    "id": "osterlentracker-map",
+                    "title": "Live lightning map",
+                    "description": "We built a map that showed local lightning activity as new data arrived from Blitzortung.",
+                    "skills": {
+                        "System Integration": {
+                            "keySkill": true,
+                            "description": "We initially extracted lightning activity from the Blitzortung website and later started working with the underlying data directly."
+                        },
+                        "Node.js": {
+                            "keySkill": true,
+                            "description": "We used Node.js for the backend that supplied the live map."
+                        }
+                    }
+                },
+                {
+                    "id": "osterlentracker-sms",
+                    "title": "SMS notification service",
+                    "contexts": {
+                        "Communication systems": {}
+                    },
+                    "description": "I rewrote the SMS alert service in C# and ran it on a Raspberry Pi at home. The service queued outgoing alerts and sent them through a GSM modem.",
+                    "skills": {
+                        "C#": {
+                            "keySkill": true,
+                            "description": "I ported a task queue from JavaScript to C# to queue outgoing alerts."
+                        },
+                        "Hardware Integration": {
+                            "keySkill": true,
+                            "description": "I connected the SMS service to a GSM modem on a Raspberry Pi."
+                        },
+                        "Serial Communication": {
+                            "description": "I used AT commands to communicate with the modem."
+                        },
+                        "Linux": {
+                            "keySkill": true,
+                            "description": "I used Mono to run the .NET service on Linux on the Raspberry Pi."
+                        },
+                        ".NET": {}
+                    }
+                },
+                {
+                    "id": "osterlentracker-community",
+                    "title": "Experimental community website",
+                    "contexts": {
+                        "Prototyping": {}
+                    },
+                    "description": "I started an experimental rewrite of Österlentracker to explore how the site could feel more like a community. I tried an early version of ASP.NET Core, but it wasn’t ready for what we needed, so we never shipped the rewrite.",
+                    "skills": {
+                        "ASP.NET Core": {
+                            "keySkill": true,
+                            "description": "I used an early build of ASP.NET Core to prototype the new site."
+                        },
+                        "SignalR": {
+                            "keySkill": true,
+                            "description": "I explored real-time updates for the site with SignalR."
+                        },
+                        "Entity Framework": {
+                            "description": "I used Entity Framework for data access in the prototype."
+                        },
+                        "PostgreSQL": {
+                            "description": "I used PostgreSQL as the database for the experimental site."
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "id": "http-listener",
+            "title": "HttpListener",
+            "subtitle": "Remote control for a Windows IoT application",
+            "type": "Independent",
+            "startDate": "2016",
+            "openSource": true,
+            "repository": "https://github.com/marinasundstrom/HttpListener",
+            "contexts": {
+                "Developer tooling": {}
+            },
+            "description": "I built a Windows 10 IoT app on a Raspberry Pi to adjust the colour of an RGB LED. I wanted to control it remotely, so I built an HTTP listener using the underlying Windows APIs.",
+            "skills": {
+                "API Design": {
+                    "keySkill": true,
+                    "description": "I modelled the interface on the .NET HttpListener API so the application could receive HTTP requests."
+                },
+                "Internet of things (IoT)": {
+                    "keySkill": true,
+                    "description": "I used the listener to control the LED application remotely."
+                },
+                "Hardware Integration": {
+                    "description": "I connected the app’s colour controls to an RGB LED and made it fade between colours."
+                },
+                ".NET": {},
+                "Windows": {}
+            }
+        },
+        {
+            "id": "showroom",
+            "integratedInto": "independent:yourbrand",
+            "title": "Showroom",
+            "subtitle": "Presenting consultants to prospective customers",
+            "type": "SideProject",
+            "originCompany": "ESSIQ AB",
+            "startDate": "2018",
+            "timelineHighlight": true,
+            "repository": "https://github.com/marinasundstrom/showroom",
+            "contexts": {
+                "Business systems": {}
+            },
+            "description": "I started Showroom between consulting assignments at ESSIQ and used ESSIQ’s branding for the first version. Consultants could maintain their profiles, managers could present them to prospective customers and customers could respond. I continued developing Showroom independently and later migrated it into YourBrand.",
+            "skills": {
+                "Software Architecture": {
+                    "keySkill": true,
+                    "description": "I organized the code by feature around the tasks each user needed to perform."
+                },
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "I built the web interface for presenting consultant profiles."
+                },
+                "Bootstrap": {
+                    "description": "I styled the first Blazor interface with Bootstrap, using ESSIQ’s branding."
+                },
+                "MudBlazor": {
+                    "description": "I rewrote the consultant profile and presentation interface with MudBlazor as I moved Showroom into YourBrand."
+                },
+                "MediatR": {
+                    "description": "Showroom was my first project using MediatR. I used it to dispatch requests to handlers for tasks such as retrieving or updating a consultant profile."
+                },
+                "CQRS": {
+                    "description": "I separated queries for viewing consultant profiles from commands for creating or updating them."
+                },
+                "Domain Modelling": {
+                    "description": "I modelled how consultants, customers and presentations related to one another."
+                },
+                "C#": {},
+                ".NET": {},
+                "ASP.NET Core": {},
+                "JavaScript": {}
+            }
+        },
+        {
+            "id": "parish-website",
+            "title": "Local parish website",
+            "subtitle": "An early web application for a local congregation",
+            "type": "Independent",
+            "startDate": "2006",
+            "endDate": "2006",
+            "description": "I built a website for a local parish. It was one of my first attempts at writing software for other people. I worked on the pages people saw and the database behind them.",
+            "skills": {
+                "ASP.NET Web Forms": {
+                    "keySkill": true,
+                    "description": "I built the pages and wrote the application logic in C#."
+                },
+                "SQL Server": {
+                    "keySkill": true,
+                    "description": "I used SQL Server to store the website’s data."
+                },
+                "C#": {},
+                "Web development": {}
+            }
+        },
+        {
+            "id": "json-parser",
+            "title": "JSON parser",
+            "subtitle": "Learning how to parse structured text",
+            "type": "Independent",
+            "startDate": "2008",
+            "endDate": "2008",
+            "description": "My first attempt at writing a parser was a small C# project. I wanted to understand how a program could read JSON text and turn it into data I could work with in .NET.",
+            "skills": {
+                "C#": {
+                    "keySkill": true,
+                    "description": "I wrote the code that read the JSON input and interpreted its structure."
+                },
+                ".NET": {}
+            }
+        },
+        {
+            "id": "mvc-framework",
+            "title": "MVC framework",
+            "subtitle": "Mapping web requests to controller actions",
+            "type": "Independent",
+            "startDate": "2008",
+            "endDate": "2008",
+            "description": "I built a small web framework to explore how an HTTP request reaches the code that handles it. I used reflection to find and call the controller action mapped to each request.",
+            "skills": {
+                "C#": {
+                    "keySkill": true,
+                    "description": "I used reflection to invoke controller methods at runtime."
+                },
+                "Web development": {
+                    "keySkill": true,
+                    "description": "I mapped HTTP requests to actions in my own MVC framework."
+                },
+                ".NET": {}
+            }
+        },
+        {
+            "id": "sudoku-solver",
+            "educationId": "john-bauergymnasiet-it",
+            "title": "Sudoku solver",
+            "subtitle": "A desktop puzzle solver",
+            "type": "Educational",
+            "startDate": "2008",
+            "endDate": "2008",
+            "description": "For a school assignment, I wrote an algorithm to solve Sudoku puzzles and built a desktop interface to display the solution.",
+            "skills": {
+                "C#": {
+                    "keySkill": true,
+                    "description": "I implemented the puzzle-solving algorithm in C#."
+                },
+                "WPF": {
+                    "keySkill": true,
+                    "description": "I built the interface that displayed the solved puzzle."
+                },
+                ".NET": {},
+                "Desktop application development": {}
+            }
+        },
+        {
+            "id": "local-news-reader",
+            "title": "Local news reader",
+            "subtitle": "An unpublished app for Windows 8 and Windows Phone",
+            "type": "Independent",
+            "startDate": "2013",
+            "endDate": "2013",
+            "description": "I built a reader for a local news website, focusing on how people would read articles on a phone. The app used web scraping to extract the articles and present them in its own reading view.",
+            "skills": {
+                "User Experience": {
+                    "keySkill": true,
+                    "description": "I focused on making the article text easy to read on a small screen."
+                },
+                "Web scraping": {
+                    "keySkill": true,
+                    "description": "I extracted article content from the pages of a local news website."
+                },
+                "Mobile development": {
+                    "keySkill": true,
+                    "description": "I built the mobile reader for Windows Phone."
+                },
+                "C#": {
+                    "keySkill": true
+                },
+                ".NET": {},
+                "Windows Phone": {},
+                "Windows": {
+                    "description": "I also built the reader for Windows 8."
+                },
+                "System Integration": {}
+            }
+        },
+        {
+            "id": "tour-guide",
+            "title": "Location-based tour guide",
+            "subtitle": "An unpublished Windows Phone app",
+            "type": "Independent",
+            "startDate": "2013",
+            "endDate": "2013",
+            "description": "I built a tour guide for Windows Phone to explore how an app could respond to a visitor’s location. It used geofencing and connected to a service I hosted on Windows Azure.",
+            "skills": {
+                "Mobile development": {
+                    "keySkill": true,
+                    "description": "I used geofencing to detect when the phone entered a defined area."
+                },
+                "Windows Phone": {
+                    "keySkill": true,
+                    "description": "I built the mobile client for the tour guide on Windows Phone."
+                },
+                "Microsoft Azure": {
+                    "keySkill": true,
+                    "description": "I hosted the service behind the tour guide on Windows Azure."
+                }
+            }
+        },
+        {
+            "id": "tplink-smarthome",
+            "title": "TP-Link Smart Home",
+            "subtitle": "A .NET client for smart bulbs and plugs",
+            "type": "Independent",
+            "startDate": "2017",
+            "endDate": "2018",
+            "openSource": true,
+            "repository": "https://github.com/marinasundstrom/tplink-smarthome",
+            "contexts": {
+                "Device management": {}
+            },
+            "description": "I wanted to control my lights from the command line. I built an unofficial .NET client library and a command-line tool that could discover TP-Link devices, adjust bulb brightness and switch smart plugs on or off.",
+            "skills": {
+                "Internet of things (IoT)": {
+                    "keySkill": true,
+                    "description": "I added discovery and control of smart bulbs and plugs on the local network."
+                },
+                "API Design": {
+                    "keySkill": true,
+                    "description": "I put device discovery and control in a client library so other applications could use the same operations as the command-line tool."
+                },
+                "C#": {
+                    "keySkill": true,
+                    "description": "I implemented commands for discovering devices, switching power and setting brightness."
+                },
+                ".NET": {}
+            }
+        },
+        {
+            "id": "finance-app",
+            "title": "Finance App",
+            "subtitle": "Bookkeeping and invoicing",
+            "type": "Independent",
+            "startDate": "2021-10",
+            "endDate": "2022-05",
+            "repository": "https://github.com/marinasundstrom/finance-app",
+            "integratedInto": "independent:yourbrand",
+            "description": "I started with a bookkeeping view to explore how to record transactions using the Swedish BAS chart of accounts. I later added invoicing. The application became the basis for the finance module in YourBrand.",
+            "skills": {
+                "Domain Modelling": {
+                    "keySkill": true,
+                    "description": "I modelled accounts, vouchers and the entries that record a transaction."
+                },
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "I built the bookkeeping and invoice views with MudBlazor."
+                },
+                "MudBlazor": {},
+                ".NET": {}
+            },
+            "openSource": true
+        },
+        {
+            "id": "product-catalog",
+            "title": "Product Catalog",
+            "subtitle": "Configurable products and pricing",
+            "type": "Independent",
+            "startDate": "2021-12",
+            "endDate": "2022-01",
+            "repository": "https://github.com/marinasundstrom/product-catalog",
+            "integratedInto": "independent:yourbrand",
+            "description": "When should an offer price replace a product’s regular price? I built a separate catalogue to explore pricing rules and how customers could configure a product by choosing among options.",
+            "skills": {
+                "Domain Modelling": {
+                    "keySkill": true,
+                    "description": "I modelled product options, groups of options and the variants they described."
+                },
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "I built forms for editing products, options and variants."
+                },
+                "Bootstrap": {
+                    "description": "I used Bootstrap for the first version of the catalogue."
+                },
+                "MudBlazor": {
+                    "description": "I later moved the catalogue interface to MudBlazor while keeping its own data model."
+                }
+            }
+        },
+        {
+            "id": "time-report",
+            "title": "TimeReport",
+            "subtitle": "Project activities and timesheets",
+            "type": "Independent",
+            "startDate": "2021-12",
+            "endDate": "2022-02",
+            "repository": "https://github.com/marinasundstrom/TimeReport",
+            "integratedInto": "independent:yourbrand",
+            "description": "I built a time reporting application where people could record hours against activities on a project. It brought project membership, timesheets and expense reporting together.",
+            "skills": {
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "I built the project and timesheet views in Blazor WebAssembly."
+                },
+                "MudBlazor": {
+                    "description": "I used dialogs to add activities and expenses."
+                },
+                "Domain Modelling": {
+                    "keySkill": true,
+                    "description": "I linked timesheet entries to project activities so hours could be reported by activity."
+                },
+                "C#": {}
+            },
+            "openSource": true
+        },
+        {
+            "id": "eshop",
+            "title": "eShop",
+            "subtitle": "A dedicated storefront built from YourBrand",
+            "type": "Independent",
+            "startDate": "2022-10",
+            "endDate": "2024-03",
+            "repository": "https://github.com/marinasundstrom/eShop",
+            "integratedInto": "independent:yourbrand",
+            "description": "I took the catalogue, ordering and inventory modules from YourBrand and built a dedicated online store. One practical problem was moving a catalogue between stores without losing the connection between product variants and their images.",
+            "skills": {
+                "Domain Modelling": {
+                    "keySkill": true,
+                    "description": "I used a custom pizza to model how selected toppings change the price and appear on the order."
+                },
+                "System Integration": {
+                    "keySkill": true,
+                    "description": "I built an import and export format that bundled CSV records and product images in a single archive."
+                },
+                "Docker Compose": {
+                    "description": "I used Compose to run dependencies locally."
+                },
+                "Blazor": {},
+                ".NET": {}
+            },
+            "openSource": true
+        },
+        {
+            "id": "yourbrand-cloud",
+            "title": "YourBrand cloud rewrite",
+            "subtitle": "Running the storefront and services on Azure",
+            "type": "Independent",
+            "startDate": "2023-07",
+            "endDate": "2024-03",
+            "repository": "https://github.com/marinasundstrom/yourbrand_new_old",
+            "integratedInto": "independent:yourbrand",
+            "description": "I wanted to learn what it took to run the store on Azure. I moved the existing storefront to server-side rendering and rewrote selected services for .NET 8. I later brought application modules back into YourBrand and kept the Azure deployment separate.",
+            "skills": {
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "I migrated the storefront from Blazor WebAssembly to server-side rendering."
+                },
+                "Azure Container Apps": {
+                    "keySkill": true,
+                    "description": "I deployed the containerized services to Azure."
+                },
+                "GitHub Actions": {
+                    "keySkill": true,
+                    "description": "I set up workflows to build, test and deploy services and run database migrations."
+                },
+                "Event-Driven Architecture": {
+                    "description": "The cart service listened for catalogue changes to keep its local prices, VAT and product details up to date."
+                },
+                "Bicep": {
+                    "description": "I defined the Azure resources for the services, messaging and storage in Bicep."
+                },
+                "Microsoft Azure": {},
+                ".NET": {}
+            },
+            "openSource": true
         }
     ]
 }

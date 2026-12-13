@@ -2,14 +2,14 @@
     "Fields": {
         "Software development": {
             "Level": 4,
-            "Comment": "Programming since 2007; professional software development since 2014, across product development, consultancy and independent projects.",
+            "Comment": "I built a parish website around 2006 and began studying C# systematically in 2007. I have worked professionally in software development since 2014.",
             "Contexts": [
                 "Professional",
                 "Independent"
             ],
-            "FirstDocumentedYear": 2007,
+            "FirstDocumentedYear": 2006,
             "LastDocumentedYear": 2026,
-            "ExperienceSummary": "Programming since 2007; professional software development since 2014",
+            "ExperienceSummary": "Professional software development since 2014",
             "RelatedSkills": {}
         }
     },
@@ -28,7 +28,7 @@
                 "Education"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2009,
+            "FirstDocumentedYear": 2006,
             "RelatedSkills": {},
             "stacks": [
                 "dotnet-backend",
@@ -235,10 +235,11 @@
             "Comment": "My primary development platform, spanning desktop, web, distributed applications and language tooling.",
             "Contexts": [
                 "Professional",
-                "Independent"
+                "Independent",
+                "Education"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2014,
+            "FirstDocumentedYear": 2006,
             "RelatedSkills": {
                 ".NET Framework": {
                     "Type": "Related"
@@ -266,10 +267,11 @@
             "Comment": "Extensive earlier experience building and maintaining Windows applications and enterprise systems.",
             "Contexts": [
                 "Professional",
-                "Independent"
+                "Independent",
+                "Education"
             ],
             "LastDocumentedYear": 2016,
-            "FirstDocumentedYear": 2014,
+            "FirstDocumentedYear": 2006,
             "RelatedSkills": {
                 "Silverlight": {
                     "Type": "Related"
@@ -295,7 +297,7 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2017,
+            "FirstDocumentedYear": 2015,
             "ExperienceSummary": "Experience building commercial applications and backend services",
             "RelatedSkills": {
                 ".NET": {
@@ -373,6 +375,42 @@
                 "dotnet-fullstack"
             ]
         },
+        "MudBlazor": {
+            "Comment": "I used MudBlazor to build a consistent interface across the modules in YourBrand’s Blazor portal.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Blazor": {
+                    "Type": "DependsOn"
+                },
+                "Frontend development": {
+                    "Type": "UsedFor"
+                }
+            },
+            "stacks": [
+                "dotnet-fullstack",
+                "web-frontend"
+            ]
+        },
+        "MediatR": {
+            "Comment": "I first used MediatR in Showroom and later used it in YourBrand to dispatch requests within application services.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                ".NET": {
+                    "Type": "DependsOn"
+                },
+                "CQRS": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
+                "dotnet-backend",
+                "dotnet-fullstack"
+            ]
+        },
         "WPF": {
             "Level": 4,
             "Link": {
@@ -382,10 +420,11 @@
             "Comment": "Extensive desktop application experience, including emergency response, camera management and insurance systems.",
             "Contexts": [
                 "Professional",
-                "Independent"
+                "Independent",
+                "Education"
             ],
             "LastDocumentedYear": 2022,
-            "FirstDocumentedYear": 2014,
+            "FirstDocumentedYear": 2008,
             "ExperienceSummary": "Experience across industrial and commercial desktop applications",
             "RelatedSkills": {
                 ".NET": {
@@ -513,7 +552,8 @@
             },
             "Comment": "Earlier experience with JavaScript-based services and operational applications at Teleservice.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
             "LastDocumentedYear": 2016,
             "FirstDocumentedYear": 2014,
@@ -593,7 +633,7 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2019,
-            "FirstDocumentedYear": 2016,
+            "FirstDocumentedYear": 2006,
             "RelatedSkills": {
                 "ASP.NET": {
                     "Type": "PartOf"
@@ -635,9 +675,10 @@
         },
         "Bootstrap": {
             "Level": 3,
-            "Comment": "Used Bootstrap to implement web interfaces, including the customer portal our Itm8 team built for Solid Försäkring.",
+            "Comment": "I used Bootstrap in the original Showroom interface, the YourBrand storefront and the portal our Itm8 team built for Solid Försäkring.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
             "RelatedSkills": {
                 "Frontend development": {
@@ -651,6 +692,20 @@
                 "dotnet-fullstack",
                 "web-frontend"
             ]
+        },
+        "Entity Framework": {
+            "Level": 1,
+            "Comment": "I used Entity Framework for data access in the Österlentracker community prototype.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2015,
+            "LastDocumentedYear": 2016,
+            "RelatedSkills": {
+                "SQL": {
+                    "Type": "Related"
+                }
+            }
         },
         "Entity Framework Core": {
             "Level": 3,
@@ -767,9 +822,10 @@
         },
         "Windows Phone": {
             "Level": 2,
-            "Comment": "Evaluated and developed mobile application approaches at Ericsson.",
+            "Comment": "I worked on the electric vehicle charging prototype at Ericsson and built two independent apps, a local news reader and a location-based tour guide.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
             "RelatedSkills": {
                 "Mobile development": {
@@ -803,7 +859,7 @@
             "Contexts": [
                 "Independent"
             ],
-            "FirstDocumentedYear": 2017,
+            "FirstDocumentedYear": 2015,
             "LastDocumentedYear": 2026,
             "RelatedSkills": {
                 "ASP.NET Core": {
@@ -848,6 +904,20 @@
         }
     },
     "System integration and messaging": {
+        "Web scraping": {
+            "Level": 2,
+            "Comment": "I used web scraping to turn articles from a local news website into content for a Windows 8 and Windows Phone reader.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2013,
+            "LastDocumentedYear": 2013,
+            "RelatedSkills": {
+                "System Integration": {
+                    "Type": "UsedFor"
+                }
+            }
+        },
         "System Integration": {
             "Level": 4,
             "Comment": "Connected business applications, external APIs, hardware and legacy systems across several professional domains.",
@@ -1109,6 +1179,20 @@
                 "ai-engineering"
             ]
         },
+        "CQRS": {
+            "Comment": "I used Command Query Responsibility Segregation (CQRS) to separate operations that change application data from those that read it.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Software Architecture": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
+                "dotnet-backend"
+            ]
+        },
         "System Design": {
             "Level": 4,
             "Comment": "Experience connecting application components, data, integrations and infrastructure into working systems.",
@@ -1332,7 +1416,7 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2017,
+            "FirstDocumentedYear": 2010,
             "ExperienceSummary": "Experience with cloud-based applications and service integration",
             "RelatedSkills": {},
             "stacks": [
@@ -1649,7 +1733,7 @@
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2016,
+            "FirstDocumentedYear": 2006,
             "ExperienceSummary": "Experience with relational persistence across commercial and independent projects",
             "RelatedSkills": {
                 "SQL": {
@@ -1661,6 +1745,20 @@
                 "dotnet-fullstack",
                 "dotnet-legacy"
             ]
+        },
+        "PostgreSQL": {
+            "Level": 1,
+            "Comment": "I used PostgreSQL in an experimental rewrite of Österlentracker.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2015,
+            "LastDocumentedYear": 2016,
+            "RelatedSkills": {
+                "SQL": {
+                    "Type": "Related"
+                }
+            }
         },
         "MySQL": {
             "Level": 2,
@@ -2086,7 +2184,7 @@
                 "Education"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2009,
+            "FirstDocumentedYear": 2008,
             "RelatedSkills": {},
             "stacks": [
                 "compiler-tooling"
@@ -2100,7 +2198,7 @@
                 "Education"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2009,
+            "FirstDocumentedYear": 2008,
             "RelatedSkills": {
                 "Developer Experience": {
                     "Type": "Related"
@@ -2229,7 +2327,8 @@
             "Comment": "Designed, developed and maintained desktop applications, primarily for Windows using C# and WPF. Experience includes industrial software, device configuration tools, emergency messaging systems and enterprise applications, with an emphasis on maintainable application architecture, user interfaces and system integration.",
             "Contexts": [
                 "Professional",
-                "Independent"
+                "Independent",
+                "Education"
             ],
             "RelatedSkills": {
                 "Software development": {
@@ -2306,9 +2405,10 @@
         },
         "Web development": {
             "Level": 4,
-            "Comment": "Developed web applications and interfaces across professional assignments.",
+            "Comment": "Developed web applications and interfaces for independent projects and professional assignments.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
             "RelatedSkills": {},
             "stacks": [
@@ -2452,7 +2552,7 @@
         "Linux": {
             "Level": 3,
             "Comment": "Used Linux environments for development, containers and hosting experiments.",
-            "FirstDocumentedYear": 2017,
+            "FirstDocumentedYear": 2015,
             "LastDocumentedYear": 2018,
             "Contexts": [
                 "Independent"

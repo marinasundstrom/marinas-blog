@@ -1712,6 +1712,10 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     border-left: 3px solid #c276a0;
 }
 
+.skill-graph[b-jidc5tlazw]  .graph-tag[data-node-type="education"] {
+    border-left: 3px solid #72849e;
+}
+
 .skill-graph[b-jidc5tlazw]  .graph-tag[data-node-type="industry"] {
     border-left: 3px solid #b48c42;
 }
@@ -2914,6 +2918,16 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
 
 .filters select[b-goy7j40t9a] { margin-top: .3rem; min-height: 2.75rem; }
 .filters button[b-goy7j40t9a] { text-decoration: none; min-height: 2.75rem; }
+
+.filters .project-filter[b-goy7j40t9a] {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+}
+
+.project-filter input[b-goy7j40t9a] { margin: 0; }
 
 .overview[b-goy7j40t9a] { display: none; }
 

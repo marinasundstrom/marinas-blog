@@ -2,6 +2,7 @@ const colors = {
     skill: "#5286c1",
     experience: "#389782",
     company: "#64748b",
+    education: "#72849e",
     project: "#9575bd",
     "independent-project": "#c276a0",
     context: "#328899",
@@ -10,6 +11,11 @@ const colors = {
 
 const structural = {
     applied: ["Demonstrated skill", "Demonstrated in"],
+    influenced: ["Influenced", "Influenced by"],
+    integratedInto: ["Integrated into", "Incorporates"],
+    continued: ["Continued in", "Continued from"],
+    coursework: ["School projects", "Education"],
+    origin: ["Started at", "Projects started here"],
     contains: ["Contains project", "Part of experience"],
     employment: ["Employment experience", "Employer"],
     assignment: ["Client assignment", "Client company"],
@@ -22,12 +28,12 @@ const endpoint = n => typeof n === "object" ? n.id : n;
 const edgeKey = e => JSON.stringify([endpoint(e.source), endpoint(e.target), e.type, e.relationshipType]);
 let graphSequence = 0;
 const contextFields = (n, includeKind = true) => [
-    n.company, n.employer && `Via ${n.employer}`, n.category,
+    n.parentProject, n.company, n.employer && `Via ${n.employer}`, n.category,
     includeKind && n.projectTypeLabel, n.businessArea, n.openSource && "Open source"
 ].filter(Boolean);
 const metadata = n => [...contextFields(n), n.period].filter(Boolean);
 const nodeKind = d => d.type === "independent-project" ? d.projectTypeLabel || "Standalone project" :
-    ({skill: "Skill", experience: "Professional experience", company: "Company", project: "Work project", industry: "Industry", context: "Work context"})[d.type];
+    ({skill: "Skill", experience: "Professional experience", company: "Company", education: "Education", project: "Work project", industry: "Industry", context: "Work context"})[d.type];
 
 // Quote only a sentence that names the skill, preserving the original wording.
 function skillExcerpt(description, skill) {
@@ -163,15 +169,25 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         relationLabels[type] = [forward, reverse];
 
     const names = e => relationLabels[relation(e)] ?? relationLabels.Related;
-    const directional = e => e.type === "related" && data.relationships[e.relationshipType]?.directional;
+    const directional = e => e.type === "related" ? data.relationships[e.relationshipType]?.directional
+        : ["influenced", "integratedInto", "continued"].includes(e.type);
 
     // Resolve work-project context from the complete graph, before filtering.
     const nodesById = new Map(allNodes.map(n => [n.id, n]));
     for (const edge of allEdges) {
+        if (edge.type === "origin") {
+            nodesById.get(endpoint(edge.source)).originCompany = nodesById.get(endpoint(edge.target)).label;
+            continue;
+        }
         if (edge.type !== "contains") continue;
         const parent = nodesById.get(endpoint(edge.source));
         const project = nodesById.get(endpoint(edge.target));
+        if (parent?.type === "independent-project") {
+            project.parentProject = parent.label;
+            continue;
+        }
         if (parent?.type !== "experience" || project?.type !== "project") continue;
+        project.role = experienceLabel(parent);
         project.company ||= parent.company;
         project.employer ||= parent.employer;
         project.ownPeriod = project.period;
@@ -185,7 +201,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     // Resolve aliases after projects inherit the role's company and consulting employer.
     const aliases = new Map(Object.entries(data.companyAliases));
     for (const node of allNodes) {
-        const companies = node.type === "company" ? [node.label] : [node.company, node.employer];
+        const companies = node.type === "company" ? [node.label] : [node.company, node.employer, node.originCompany];
         node.aliases = companies.flatMap(name => aliases.get(name?.trim()) ?? []);
     }
 
@@ -311,6 +327,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         skill: "Skills",
         experience: "Experience",
         company: "Companies",
+        education: "Education",
         project: "Work projects",
         "independent-project": "Standalone projects",
         context: "Work contexts",
@@ -598,6 +615,8 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             ].filter(Boolean);
             if (counts.length) fact(`Applied in ${counts.join(" and ")}`);
             else list("Related skills", connections.filter(e => e.type === "related").map(e => other(e).label));
+        } else if (node.type === "education") {
+            list("School projects", connections.map(e => other(e).label));
         } else if (node.type === "company") {
             for (const edge of connections.slice(0, 3)) {
                 const role = other(edge);
@@ -665,7 +684,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                 lines.push(d.company || "Work project");
                 if (d.period) lines.push(d.period);
             } else if (d.type === "independent-project") {
-                lines.push(d.projectTypeLabel || "Standalone project");
+                lines.push(d.parentProject || d.projectTypeLabel || "Standalone project");
                 if (d.period) lines.push(d.period);
             }
             label.attr("dy", null).selectAll("tspan").data(lines).join("tspan")
@@ -863,7 +882,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         } else if (terms.length) {
             for (const node of allNodes) {
                 if (node.type !== "context" && !enabledTypes.has(node.type)) continue;
-                if ([node.label, ...metadata(node), ...node.aliases.map(alias => alias.name)].some(value =>
+                if ([node.label, node.originCompany ?? "", ...metadata(node), ...node.aliases.map(alias => alias.name)].some(value =>
                     terms.some(term => String(value).toLowerCase().includes(term))))
                     focused.add(node.id);
             }
@@ -981,6 +1000,8 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         const body = article.append("div").attr("class", "graph-groups");
         const otherNode = e => e.source.id === selectedId ? e.target : e.source;
         const groups = d3.group(connections, edge => {
+            if (edge.type === "contains" && edge.source.type === "independent-project")
+                return edge.source.id === selectedId ? "Sub-projects" : "Parent project";
             if (edge.type === "context" && edge.target.category === "Software domain")
                 return edge.source.id === selectedId ? "Software domain" : "Work in this domain";
             return names(edge)[edge.source.id === selectedId ? 0 : 1];
@@ -1023,7 +1044,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             "Experience in industry": "Roles in this industry"
         };
         function priority([, group]) {
-            if (selected.type === "experience" && group[0].type === "contains") return 0;
+            if (group[0].type === "contains" && group[0].source.id === selectedId) return 0;
             return group[0].type === "applied" ? 1 : 2;
         }
         for (const [heading, group] of [...groups].sort((a, b) => priority(a) - priority(b))) {
@@ -1036,7 +1057,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                 const other = otherNode(edge);
                 const button = parent.append("button").attr("type", "button").attr("class", "graph-tag")
                     .attr("data-node-type", other.type)
-                    .text(experienceLabel(other))
+                    .text(edge.type === "influenced" && other.company ? `${other.label} · ${other.company}` : experienceLabel(other))
                     .on("click", () => openArticle(other.id));
 
                 if (other.type !== "skill") return;
@@ -1059,7 +1080,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                         if (event.key === "Escape") hidePreview();
                     });
             }
-            const workProjects = selected.type === "experience" && group[0].type === "contains";
+            const childProjects = group[0].type === "contains" && group[0].source.id === selectedId;
             const applications = selected.type === "skill" && group[0].type === "applied";
             const hasSkillNote = edge => Boolean(edge.description?.trim());
             const hasNotes = applications && group.some(hasSkillNote);
@@ -1077,9 +1098,13 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                     // Experience links already include the company name.
                     let context = other;
                     if (other.type === "experience") context = { ...other, company: null };
-                    if (workProjects) {
-                        // The role header already supplies the employer and inherited dates.
-                        context = { ...other, company: null, employer: null, period: other.ownPeriod };
+                    if (edge.type === "continued" && other.role) {
+                        context = { ...other, company: other.role };
+                    }
+                    if (childProjects) {
+                        // The parent header already supplies the shared context.
+                        context = { ...other, parentProject: null, company: null, employer: null,
+                            projectTypeLabel: null, period: other.parentProject && other.period !== selected.period ? other.period : other.ownPeriod };
                     }
                     appendMetadata(item, context);
                     if (selected.type === "context" && edge.description) {
@@ -1106,7 +1131,15 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                     appendLinks(item, other);
                 }
             }
-            if (workProjects) {
+            if (group[0].type === "influenced") {
+                for (const edge of group) {
+                    const item = section.append("div").attr("class", "graph-connection");
+                    tag(item, edge);
+                    if (edge.description) item.append("div").attr("class", "graph-connection-description").text(edge.description);
+                }
+                continue;
+            }
+            if (childProjects || selected.type === "education" || group[0].type === "continued") {
                 section.classed("graph-wide", true);
                 cards(section, group);
                 continue;
@@ -1249,6 +1282,12 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             } else {
                 renderSkills(false);
             }
+        }
+        for (const [heading, items] of [["Courses", articleData?.courses], ["Activities", articleData?.activities]]) {
+            if (!items?.length) continue;
+            const section = body.append("section");
+            section.append("div").attr("class", "graph-group-heading").append("h3").text(heading);
+            section.append("ul").attr("class", "ps-3 mb-0").selectAll("li").data(items).join("li").text(item => item);
         }
         backToGraph(article);
     }

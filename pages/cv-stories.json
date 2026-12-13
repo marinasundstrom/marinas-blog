@@ -128,5 +128,32 @@
                 ]
             }
         ]
+    },
+    "independent:showroom": {
+        "title": "From Showroom to YourBrand",
+        "sections": [
+            {
+                "heading": "From Showroom to YourBrand",
+                "paragraphs": [
+                    "I built the first version of Showroom in Blazor and styled it with Bootstrap. It was also my first time using MediatR. Viewing a consultant’s profile and editing it were two separate tasks, each with its own request and handler.",
+                    "Showroom taught me to organize code around the tasks people needed to perform and to keep the interface separate from the logic behind each task. I drew on that experience when I designed the e-commerce and business platform for Nordengren AI.",
+                    "When I moved Showroom into YourBrand, I rewrote the interface with MudBlazor. The consultant profiles now used the same components as the other modules in the portal."
+                ]
+            }
+        ],
+        "next": "independent:yourbrand"
+    },
+    "independent:yourbrand": {
+        "title": "Modelling recurring orders",
+        "sections": [
+            {
+                "heading": "Modelling recurring orders",
+                "paragraphs": [
+                    "At Nordengren AI, I attached a subscription to an order. Each time the subscription came due, the system generated a delivery for that order.",
+                    "I revisited that decision in YourBrand. This time, each occurrence generated a new order with details copied from the original."
+                ]
+            }
+        ],
+        "next": "experience:Nordengren AI:2020-05-01:Senior Software Developer"
     }
 }

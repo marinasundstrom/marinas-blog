@@ -8,6 +8,9 @@ summary: >
   the product owner, rapid feedback loops and the rewarding experience
   of developing software that helps save lives.
 published: 2022-10-06
+cv:
+  BLIS Messenger: "experience:Teleservice Skåne AB:2014-01-01:Software Developer:project:0:BLIS Messenger"
+  Software Developer at Teleservice: "experience:Teleservice Skåne AB:2014-01-01:Software Developer"
 topics: [Career and personal experiences, Projects]
 ---
 

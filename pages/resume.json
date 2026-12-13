@@ -1776,6 +1776,8 @@
             "projects": [
                 {
                     "title": "BLIS Messenger",
+                    "screenshots": [{"src": "/assets/blis.png", "alt": "BLIS Messenger"}],
+                    "link": "https://www.addsecure.se/product/blis-boss/",
                     "productId": "blis-messenger",
                     "contexts": {
                         "Product development": {},
@@ -2018,7 +2020,24 @@
     ],
     "projects": [
         {
+            "id": "neoclr",
+            "link": "https://marinasundstrom.github.io/neoCLR/",
+            "title": "neoCLR",
+            "type": "Independent",
+            "subtitle": "An experimental managed runtime written in Rust",
+            "startDate": "2026-09",
+            "current": true,
+            "description": "An experimental managed runtime inspired by .NET, implemented in Rust. It includes an IL-style interpreter, typed bytecode verification, garbage collection, generics, reflection and native interoperability. The project explores runtime and type-system design and provides an experimental compilation target for Raven.",
+            "repository": "https://github.com/marinasundstrom/neoCLR",
+            "skills": {
+                "Rust": { "keySkill": true, "description": "I used Rust to implement the runtime and its interpreter." },
+                "Virtual machines": { "keySkill": true, "description": "I explored instruction execution, typed bytecode verification and garbage collection." },
+                "AI-assisted Software Engineering": {}
+            }
+        },
+        {
             "id": "checkedexceptions",
+            "screenshots": [{"src": "/assets/checkedexceptions.png", "alt": "Checked exceptions analyzer for C#"}],
             "title": "CheckedExceptions",
             "contexts": {
                 "Developer tooling": {},
@@ -2062,6 +2081,8 @@
         },
         {
             "id": "raven",
+            "screenshots": [{"src": "/assets/raven.png", "alt": "Raven"}],
+            "link": "https://marinasundstrom.github.io/raven/",
             "timelineHighlight": true,
             "title": "Raven",
             "contexts": {
@@ -2108,6 +2129,7 @@
         },
         {
             "id": "yourbrand",
+            "screenshots": [{"src": "/assets/yourbrand.png", "alt": "YourBrand"}, {"src": "/assets/eshop.png", "alt": "YourBrand storefront"}],
             "timelineHighlight": true,
             "title": "YourBrand",
             "contexts": {
@@ -2231,6 +2253,7 @@
         },
         {
             "id": "cloudshell",
+            "link": "https://marinasundstrom.github.io/CloudShell/",
             "timelineHighlight": true,
             "title": "CloudShell",
             "contexts": {
@@ -2319,6 +2342,8 @@
         },
         {
             "id": "myservicebus",
+            "screenshots": [{"src": "/assets/myservicebus.png", "alt": "MyServiceBus"}],
+            "link": "https://marinasundstrom.github.io/MyServiceBus/",
             "title": "MyServiceBus",
             "contexts": {
                 "Messaging middleware": { "comment": "I built a common messaging API for .NET and Java applications to send and receive messages through different brokers." },
@@ -2399,6 +2424,7 @@
         },
         {
             "id": "access-control",
+            "screenshots": [{"src": "/assets/accesscontrol.jpg", "alt": "Access Control"}],
             "timelineHighlight": true,
             "title": "Access Control",
             "contexts": {
@@ -2518,6 +2544,65 @@
             ]
         },
         {
+            "id": "service-discovery-demo",
+            "title": "Service discovery in .NET with Steeltoe",
+            "type": "Exploration",
+            "subtitle": "Finding ASP.NET Core services by name",
+            "description": "I wanted to understand how one application could call two APIs without knowing their addresses in advance. I built a small example and kept separate branches so I could compare the original setup with service discovery.",
+            "startDate": "2024-02",
+            "endDate": "2024-02",
+            "repository": "https://github.com/marinasundstrom/service-discovery-demo",
+            "skills": {
+                "Service Discovery": {
+                    "keySkill": true,
+                    "description": "I registered two APIs with Consul and used Steeltoe to resolve their names when making HTTP requests."
+                },
+                "Distributed Systems": {
+                    "keySkill": true,
+                    "description": "I explored how a service registry lets a client find other services as their addresses change."
+                },
+                "ASP.NET Core": {
+                    "keySkill": true,
+                    "description": "I configured named HTTP clients for the two APIs and added service discovery to each client."
+                },
+                ".NET": {},
+                "C#": {},
+                "Docker Compose": {
+                    "description": "I ran Consul locally with Docker Compose."
+                }
+            }
+        },
+        {
+            "id": "maui-blazor-hybrid",
+            "title": "Building a mobile app with .NET MAUI and Blazor",
+            "type": "Exploration",
+            "subtitle": "Cross-platform app and Web API",
+            "description": "I built a sample app to explore how a Blazor interface could work alongside native mobile features. The app included QR code scanning, image uploads and a paginated list of people.",
+            "startDate": "2024-02",
+            "endDate": "2025-01",
+            "repository": "https://github.com/marinasundstrom/MyMauiBlazorApp",
+            "skills": {
+                ".NET MAUI": {
+                    "keySkill": true,
+                    "description": "I used .NET MAUI to host Blazor components in a native app for iPhone, Android and Mac Catalyst."
+                },
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "I used Fluent UI components to display a paginated list of people and a dialog for adding a person."
+                },
+                "Mobile development": {
+                    "keySkill": true,
+                    "description": "I added QR code scanning and image uploads to the mobile app."
+                },
+                "C#": {},
+                ".NET": {},
+                "ASP.NET Core": {},
+                "NSwag": {},
+                "OpenAPI": {},
+                "PostgreSQL": {}
+            }
+        },
+        {
             "id": "itm8-office-weather",
             "title": "Office Weather",
             "assessmentFor": {
@@ -2588,6 +2673,7 @@
         },
         {
             "id": "commuter",
+            "screenshots": [{"src": "/assets/commuter.jpg", "alt": "Commuter"}],
             "title": "Commuter",
             "type": "Independent",
             "openSource": true,
@@ -2627,6 +2713,7 @@
         },
         {
             "id": "audio-player",
+            "screenshots": [{"src": "/assets/audioplayer.png", "alt": "Audio Player app"}],
             "title": "Mobile remote for Axis network speakers",
             "contexts": {
                 "Device management": {}
@@ -2710,9 +2797,9 @@
         },
         {
             "id": "virtual-computer",
-            "title": "Virtual Computer",
+            "title": "Simulating CPU instructions and register changes",
             "subtitle": "An instruction set simulator",
-            "type": "Independent",
+            "type": "Exploration",
             "startDate": "2008",
             "endDate": "2008",
             "description": "I built a desktop application that let me watch a virtual computer execute instructions. I could see how each instruction changed the values in its registers.",
@@ -2767,7 +2854,7 @@
             "id": "osterlentracker",
             "title": "Österlentracker",
             "subtitle": "Community lightning tracking service",
-            "type": "Independent",
+            "type": "Community",
             "startDate": "2015",
             "endDate": "2016",
             "timelineHighlight": true,
@@ -2879,7 +2966,7 @@
             "integratedInto": "independent:yourbrand",
             "title": "Showroom",
             "subtitle": "Presenting consultants to prospective customers",
-            "type": "SideProject",
+            "type": "Independent",
             "originCompany": "ESSIQ AB",
             "startDate": "2018",
             "timelineHighlight": true,
@@ -2948,9 +3035,9 @@
         },
         {
             "id": "json-parser",
-            "title": "JSON parser",
+            "title": "Writing a JSON parser in C#",
             "subtitle": "Learning how to parse structured text",
-            "type": "Independent",
+            "type": "Exploration",
             "startDate": "2008",
             "endDate": "2008",
             "description": "My first attempt at writing a parser was a small C# project. I wanted to understand how a program could read JSON text and turn it into data I could work with in .NET.",
@@ -2964,9 +3051,9 @@
         },
         {
             "id": "mvc-framework",
-            "title": "MVC framework",
+            "title": "Routing HTTP requests to MVC actions with reflection",
             "subtitle": "Mapping web requests to controller actions",
-            "type": "Independent",
+            "type": "Exploration",
             "startDate": "2008",
             "endDate": "2008",
             "description": "I built a small web framework to explore how an HTTP request reaches the code that handles it. I used reflection to find and call the controller action mapped to each request.",
@@ -3038,9 +3125,9 @@
         },
         {
             "id": "tour-guide",
-            "title": "Location-based tour guide",
+            "title": "A location-based tour guide for Windows Phone",
             "subtitle": "An unpublished Windows Phone app",
-            "type": "Independent",
+            "type": "Exploration",
             "startDate": "2013",
             "endDate": "2013",
             "description": "I built a tour guide for Windows Phone to explore how an app could respond to a visitor’s location. It used geofencing and connected to a service I hosted on Windows Azure.",

@@ -16,8 +16,8 @@
         "description": "Established .NET Framework applications, service integrations and incremental modernization."
     },
     "dotnet-mobile": {
-        "title": ".NET Mobile (Xamarin)",
-        "description": "Cross-platform mobile applications using Xamarin.Forms and XAML."
+        "title": ".NET Mobile",
+        "description": "Cross-platform apps built with .NET MAUI and Blazor Hybrid or Xamarin.Forms and XAML."
     },
     "java-backend": {
         "title": "Java Backend",

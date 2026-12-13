@@ -75,6 +75,52 @@ function append(parent, element, text) {
     return child;
 }
 
+const sampleTypes = {
+    TechnicalVideo: ["Video", "media-play"],
+    SourceCode: ["Source code", "code"],
+    Article: ["Article", "document"],
+    LiveDemo: ["Live demo", "browser"],
+    Package: ["Package", "box"],
+    Presentation: ["Presentation", "monitor"]
+};
+
+function appendWorkSamples(article, node) {
+    if (node.screenshots?.length) {
+        const gallery = append(article, "div");
+        gallery.className = "project-screenshots";
+        for (const shot of node.screenshots) {
+            const link = append(gallery, "a");
+            link.href = shot.src;
+            link.target = "_blank";
+            link.rel = "noopener";
+            const image = append(link, "img");
+            image.loading = "lazy";
+            image.src = shot.src;
+            image.alt = shot.alt;
+        }
+    }
+    if (!node.samples.length) return;
+    const section = append(article, "section");
+    section.className = "graph-work-samples";
+    append(section, "h2", "Work samples");
+    const list = append(section, "ul");
+    for (const sample of node.samples) {
+        const [label, icon] = sampleTypes[sample.type] ?? ["Link", "link-intact"];
+        const item = append(list, "li");
+        const kind = append(item, "span");
+        const symbol = append(kind, "span");
+        symbol.className = `oi oi-${icon}`;
+        symbol.setAttribute("aria-hidden", "true");
+        kind.append(label);
+        const body = append(item, "div");
+        const link = append(body, "a", sample.title);
+        link.href = sample.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        if (sample.description) append(body, "p", sample.description);
+    }
+}
+
 function articleLink(parent, node, label, open) {
     const link = append(parent, "a", label);
     link.href = node.articlePath;
@@ -184,6 +230,7 @@ function articleReader(container, nodes, stories, routes) {
         append(header, "div", metadata(node).join(" · ")).className = "graph-meta";
         appendNarrative(header, node, stories, nodes, open);
         if (node.article?.departureNote) append(header, "p", node.article.departureNote);
+        appendWorkSamples(article, node);
         title.focus({ preventScroll: true });
         article.scrollIntoView({ block: "start" });
     }
@@ -195,7 +242,8 @@ function articleReader(container, nodes, stories, routes) {
     }};
 }
 
-export async function createGraph(container, data, canonicalPath, storyCatalog, owner) {
+export async function createGraph(container, data, canonicalPath, storyCatalog, samples, owner) {
+    for (const node of data.nodes) node.samples = samples[node.id] ?? [];
     const nodes = new Map(data.nodes.map(node => [node.id, node]));
     const byPath = new Map(data.nodes.map(node => [node.articlePath, node]));
     const routes = {
@@ -1146,7 +1194,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         if (articleData?.experienceSummary) header.append("div").attr("class", "graph-summary").text(articleData.experienceSummary);
         appendNarrative(header.node(), selected, stories, nodesById, openArticle);
         if (articleData?.departureNote?.trim()) header.append("p").attr("class", "small text-body-secondary").text(articleData.departureNote);
-        appendLinks(header, selected, articleData?.reference);
+        appendLinks(header, { ...selected, repository: null }, articleData?.reference);
+        appendWorkSamples(article.node(), selected);
 
         if (articleData?.achievements?.length) {
             const contributions = article.append("section").attr("class", "graph-contributions");

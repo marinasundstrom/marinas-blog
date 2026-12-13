@@ -486,13 +486,7 @@
             "skills": {
                 "Entity Framework Core": {},
                 "Angular": {},
-                "Microsoft Azure": {},
-                "Azure Service Bus": {
-                    "description": "Helped colleagues debug local services interacting with shared messaging infrastructure.",
-                    "keySkill": true
-                },
-                "Azure DevOps": {},
-                "MassTransit": {}
+                "Azure DevOps": {}
             },
             "projects": [
                 {
@@ -504,7 +498,7 @@
                         "Business process automation": {},
                         "Business systems": {}
                     },
-                    "description": "I developed ASP.NET Core services that integrated with HSB’s existing systems. I also helped colleagues debug locally running services that communicated through shared Azure Service Bus infrastructure.",
+                    "description": "I worked on the service for transferring apartment ownership. It needed data from HSB’s existing systems and exchanged messages with other services in the modernization programme.",
                     "achievements": [
                         {
                             "title": "Legacy data integration",
@@ -518,6 +512,16 @@
                         },
                         "ASP.NET Core": {
                             "keySkill": true
+                        },
+                        "Microsoft Azure": {
+                            "description": "I developed against an existing Azure environment that hosted our Angular frontend and ASP.NET Core backend."
+                        },
+                        "Azure Service Bus": {
+                            "keySkill": true,
+                            "description": "I helped colleagues debug locally running services that exchanged messages with other teams’ services through the shared test environment’s Service Bus."
+                        },
+                        "MassTransit": {
+                            "description": "I used MassTransit in the application code to send and receive messages over Azure Service Bus."
                         },
                         "System Integration": {
                             "description": "Worked on legacy database imports and service integrations for apartment ownership transfer.",

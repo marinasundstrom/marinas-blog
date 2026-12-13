@@ -75,23 +75,23 @@ function append(parent, element, text) {
     return child;
 }
 
-function articleLink(parent, id, label, open) {
+function articleLink(parent, node, label, open) {
     const link = append(parent, "a", label);
-    link.href = `/cv/interactive?node=${encodeURIComponent(id)}#article`;
+    link.href = node.articlePath;
     link.addEventListener("click", event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
         event.preventDefault();
-        open(id);
+        open(node.id);
     });
 }
 
-function storyIndex(parent, stories, open) {
+function storyIndex(parent, stories, nodes, open) {
     if (!stories.size) return;
     const menu = append(parent, "details");
     menu.className = "story-index";
     append(menu, "summary", "Stories from my work");
     for (const [id, story] of stories)
-        articleLink(menu, id, story.title, node => {
+        articleLink(menu, nodes.get(id), story.title, node => {
             menu.open = false;
             open(node);
         });
@@ -108,7 +108,7 @@ function appendLogo(parent, src) {
 }
 
 function appendArticleTitle(header, node) {
-    const title = append(header, "h2");
+    const title = append(header, "h1");
     title.tabIndex = -1;
     appendLogo(title, node.logo);
     append(title, "span", node.label);
@@ -138,7 +138,7 @@ function workBreakdown(examples) {
 }
 
 function sectionHeading(parent, title) {
-    const heading = parent.append("h3");
+    const heading = parent.append("h2");
     const icon = sectionIcons[title];
     if (icon) heading.append("span").attr("class", `oi oi-${icon}`).attr("aria-hidden", "true");
     heading.append("span").text(title);
@@ -149,33 +149,33 @@ function appendNarrative(header, node, stories, nodes, open) {
     const story = stories.get(node.id);
     if (!story) return;
     for (const section of story.sections) {
-        append(header, "h3", section.heading).className = "story-title";
+        append(header, "h2", section.heading).className = "story-title";
         for (const paragraph of section.paragraphs) append(header, "p", paragraph);
     }
     const next = nodes.get(story.next);
     if (next) {
         const label = stories.get(next.id)?.title ?? `Explore ${next.label}`;
-        articleLink(header, next.id, `${label} →`, open);
+        articleLink(header, next, `${label} →`, open);
     }
 }
 
 // Keep direct article links readable when the external visualization is unavailable.
-function articleReader(container, nodes, stories) {
-    const path = location.pathname;
+function articleReader(container, nodes, stories, routes) {
     const message = append(container, "p", "The graph is unavailable. You can still read the stories below.");
     message.className = "text-body-secondary";
-    const menu = storyIndex(container, stories, open);
+    const menu = storyIndex(container, stories, nodes, open);
     const article = append(container, "article");
     article.id = "article";
     article.className = "graph-info";
     function open(id) {
-        history.pushState({ ...history.state, graphView: null }, "", `${path}?node=${encodeURIComponent(id)}#article`);
+        history.pushState({ ...history.state, graphView: null }, "", nodes.get(id).articlePath);
         render();
     }
     function render() {
-        if (location.pathname !== path) return;
+        if (!routes.includesPage()) return;
         article.replaceChildren();
-        const node = nodes.get(new URL(location.href).searchParams.get("node"));
+        const node = routes.current() ?? nodes.get(new URL(location.href).searchParams.get("node"));
+        routes.notify(node);
         if (menu) menu.open = !node;
         if (!node) return;
         const header = append(article, "header");
@@ -189,26 +189,36 @@ function articleReader(container, nodes, stories) {
     }
     window.addEventListener("popstate", render);
     render();
-    return { dispose() {
+    return { syncRoute: render, dispose() {
         window.removeEventListener("popstate", render);
         container.replaceChildren();
     }};
 }
 
-export async function createGraph(container, data, canonicalPath, storyCatalog) {
+export async function createGraph(container, data, canonicalPath, storyCatalog, owner) {
     const nodes = new Map(data.nodes.map(node => [node.id, node]));
+    const byPath = new Map(data.nodes.map(node => [node.articlePath, node]));
+    const routes = {
+        current: () => byPath.get(location.pathname.replace(/\/$/, "")),
+        includesPage: () => [canonicalPath, "/cv/competency-graph"].includes(location.pathname) || !!routes.current(),
+        notify(node) {
+            const title = node?.type === "experience" && node.company ? node.label + " · " + node.company : node?.label;
+            owner.invokeMethodAsync("SetArticle", title ?? null, node?.articlePath ?? null);
+            container.dispatchEvent(new Event("toc-refresh", { bubbles: true }));
+        }
+    };
     const stories = new Map(Object.entries(storyCatalog).filter(([id]) => nodes.has(id)));
     try {
         // The official D3 browser bundle exposes its API on globalThis.
         await import("/js/d3/d3-7.9.0.min.js");
     } catch (error) {
         console.warn("Could not load the CV graph", error);
-        return articleReader(container, nodes, stories);
+        return articleReader(container, nodes, stories, routes);
     }
-    return renderGraph(container, data, canonicalPath, globalThis.d3, stories);
+    return renderGraph(container, data, canonicalPath, globalThis.d3, stories, routes);
 }
 
-function renderGraph(container, data, canonicalPath, d3, stories) {
+function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     const allNodes = data.nodes.map(n => ({ ...n }));
     const allEdges = data.edges.map(e => ({ ...e }));
     const relationLabels = { ...structural };
@@ -268,7 +278,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     const root = d3.select(container);
     root.selectAll("*").remove();
 
-    storyIndex(container, stories, openArticle);
+    const storyMenu = storyIndex(container, stories, nodesById, openArticle);
     const markerId = `skill-graph-arrow-${++graphSequence}`;
     const frame = root.append("div").attr("class", "graph-frame").attr("id", markerId + "-frame");
     const controls = frame.append("div")
@@ -288,12 +298,13 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     const typeKeys = Object.keys(colors);
     const defaultTypes = typeKeys.filter(type => type !== "context");
     const typeInputs = new Map();
-    const graphPath = location.pathname;
+    const graphPath = location.pathname === "/cv/competency-graph" ? location.pathname : canonicalPath;
     let scrollFrame;
 
     function readState(p = new URL(location.href).searchParams) {
-        selectedId = allNodes.find(n => n.id === p.get("node"))?.id ?? null;
-        readingArticle = !!selectedId && location.hash === "#article";
+        const route = routes.current();
+        selectedId = route?.id ?? nodesById.get(p.get("node"))?.id ?? null;
+        readingArticle = !!route || (!!selectedId && location.hash === "#article");
         displayMode = ["simple", "selected", "all"].includes(p.get("mode")) ? p.get("mode") : "selected";
         keySkillsOnly = p.get("key") === "1";
         for (const [set, keys, param] of [[enabledTypes, typeKeys, "types"], [enabledRelations, relationKeys, "relations"]]) {
@@ -304,14 +315,13 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         if (selectedId) enabledTypes.add(allNodes.find(n => n.id === selectedId).type);
         return p.get("q") ?? "";
     }
-    function stateUrl(path = location.pathname, articleView = readingArticle, nodeId = selectedId) {
+    function stateUrl(path = graphPath, articleView = readingArticle, nodeId = selectedId) {
         const url = new URL(location.href);
-        url.pathname = path;
-        if (articleView && nodeId) url.hash = "article";
-        else if (url.hash === "#article") url.hash = "";
+        url.pathname = articleView && nodeId ? nodesById.get(nodeId).articlePath : path;
+        url.hash = "";
         const p = url.searchParams;
         for (const key of ["node", "mode", "key", "types", "relations", "q"]) p.delete(key);
-        if (nodeId) p.set("node", nodeId);
+        if (nodeId && !articleView) p.set("node", nodeId);
         if (displayMode !== "selected") p.set("mode", displayMode);
         if (keySkillsOnly) p.set("key", "1");
         if (enabledTypes.size !== defaultTypes.length || enabledTypes.has("context"))
@@ -343,9 +353,9 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
 
         // Opening an article is a navigation even when the node stays the same.
         const current = new URL(location.href);
-        if (current.searchParams.get("node") !== selectedId || current.hash !== new URL(url).hash) {
+        const sameNode = (routes.current()?.id ?? current.searchParams.get("node")) === selectedId;
+        if (!sameNode || current.pathname !== new URL(url).pathname || current.hash !== new URL(url).hash) {
             saveView(window.scrollY);
-            const sameNode = current.searchParams.get("node") === selectedId;
             const graphView = sameNode ? { transform: history.state.graphView.transform } : null;
             history.pushState({ ...history.state, graphView }, "", url);
         } else {
@@ -556,7 +566,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             pendingCenter = simulation.alpha() > simulation.alphaMin();
             centerSelected();
         }
-        reveal(article, article.select("h2"));
+        reveal(article, article.select("h1"));
     }
 
     function reveal(target, focus = target) {
@@ -573,7 +583,10 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
 
     function renderSelection(selected, connectionCount) {
         frame.property("hidden", readingArticle);
-        renderDetails(readingArticle ? selected : null);
+        if (storyMenu) storyMenu.hidden = readingArticle;
+        const page = readingArticle ? selected : null;
+        renderDetails(page);
+        routes.notify(page);
         if (readingArticle) return;
 
         selectionTitle.text(selected ? experienceLabel(selected) : "Select a node");
@@ -588,7 +601,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     function revealLinkedArticle() {
         if (!readingArticle) return;
         scrollFrame = requestAnimationFrame(() => {
-            if (readingArticle) reveal(article, article.select("h2"));
+            if (readingArticle) reveal(article, article.select("h1"));
         });
     }
 
@@ -1248,7 +1261,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
 
         function entryHeading(item, edge) {
             const row = item.append("div").attr("class", "graph-connection-header");
-            reference(row.append("h4"), edge);
+            reference(row.append("h3"), edge);
             if (edge.keySkill) keySkillMarker(row);
         }
 
@@ -1642,7 +1655,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
 
     function restore() {
         cancelAnimationFrame(scrollFrame);
-        if (location.pathname !== graphPath) return;
+        if (!routes.includesPage()) return;
 
         restoring = true;
         const previousFilters = layoutFilters();
@@ -1675,6 +1688,12 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     revealLinkedArticle();
 
     return {
+        syncRoute() {
+            const route = routes.current();
+            const id = route?.id ?? new URL(location.href).searchParams.get("node");
+            const articleView = !!route || (id && location.hash === "#article");
+            if (id !== selectedId || !!articleView !== readingArticle) restore();
+        },
         dispose() {
             cancelAnimationFrame(scrollFrame);
             hidePreview();

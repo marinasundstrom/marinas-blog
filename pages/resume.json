@@ -1,4 +1,13 @@
 {
+    "highlightedSkills": [
+        "C#",
+        ".NET",
+        "Backend development",
+        "System Integration",
+        "Software Architecture",
+        "Product Engineering",
+        "Programming language design"
+    ],
     "companyAliases": {
         "Tedsys AB": [
             { "name": "Tedkomp", "relationship": "Parent group and trademark" }

@@ -1,15 +1,17 @@
-export function init() {
-    const toc = document.getElementById("TableOfContents");
-    const content = document.querySelector(".main > .page-content");
+export function init(panel, dynamicSelector, minimumSections) {
+    const toc = panel.querySelector("nav");
+    const toggle = panel.querySelector("button");
+    const layout = panel.parentElement;
+    let items = [];
 
-    if (!toc || !content) return;
-
-    const items = createTable(toc, content);
-
-    if (items.length === 0) return;
-
-    const panel = toc.parentElement;
-    const toggle = panel.querySelector('button[aria-controls="TableOfContents"]');
+    function refresh() {
+        closeContents();
+        activeItem = null;
+        const content = layout.querySelector(dynamicSelector || ".page-content");
+        items = createTable(toc, content, !!dynamicSelector, minimumSections);
+        panel.scrollTop = toc.scrollTop = 0;
+        update();
+    }
 
     function toggleContents() {
         const opening = toggle.getAttribute("aria-expanded") !== "true";
@@ -42,13 +44,20 @@ export function init() {
     let frame = null;
 
     function update() {
+        if (!items.length) return;
         const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
         const offset = padding + toggle.offsetHeight;
 
         let current = items[0];
 
         for (const item of items) {
-            if (item.heading.getBoundingClientRect().top <= offset + 2) {
+            const top = item.heading.getBoundingClientRect().top;
+            // Adjacent CV sections can share a row or be too near the end to reach the top.
+            if (dynamicSelector && item.heading === document.activeElement && top >= offset - 2 && top < innerHeight) {
+                current = item;
+                break;
+            }
+            if (top <= offset + 2) {
                 current = item;
             } else {
                 break;
@@ -83,16 +92,21 @@ export function init() {
         passive: true
     });
 
+    layout.addEventListener("focusin", scheduleUpdate);
     window.addEventListener("resize", scheduleUpdate);
     window.addEventListener("hashchange", scheduleUpdate);
 
+    if (dynamicSelector) layout.addEventListener("toc-refresh", refresh);
+
     function dispose() {
+        layout.removeEventListener("toc-refresh", refresh);
         toggle.removeEventListener("click", toggleContents);
         toc.removeEventListener("click", closeContents);
         panel.removeEventListener("keydown", onKeyDown);
         document.removeEventListener("pointerdown", dismissOutside);
         document.removeEventListener("focusin", dismissOutside);
         window.removeEventListener("scroll", scheduleUpdate);
+        layout.removeEventListener("focusin", scheduleUpdate);
         window.removeEventListener("resize", scheduleUpdate);
         window.removeEventListener("hashchange", scheduleUpdate);
 
@@ -101,7 +115,7 @@ export function init() {
         }
     }
 
-    update();
+    refresh();
     return { dispose };
 }
 
@@ -114,22 +128,19 @@ function revealLink(container, link) {
     if (item.bottom > bounds.bottom) container.scrollTop += item.bottom - bounds.bottom;
 }
 
-function createTable(toc, content) {
+function createTable(toc, content, dynamic, minimumSections) {
     toc.replaceChildren();
+    if (!content) return [];
 
-    const headings = content.querySelectorAll(
-        "section[id] > h2, section[id] > h3"
-    );
+    const headings = content.querySelectorAll(dynamic ? "h2" : "section[id] > h2, section[id] > h3");
+    if (headings.length < minimumSections) return [];
 
-    if (headings.length === 0) return [];
-
-    const name = document.createElement("meta");
-    name.setAttribute("itemprop", "name");
-    name.content =
-        document.getElementById("TableOfContentsTitle")
-            ?.textContent.trim() || "Table of contents";
-
-    toc.appendChild(name);
+    if (!dynamic) {
+        const name = document.createElement("meta");
+        name.setAttribute("itemprop", "name");
+        name.content = toc.getAttribute("aria-label");
+        toc.appendChild(name);
+    }
 
     const rootList = document.createElement("ul");
     const lists = [rootList];
@@ -137,7 +148,7 @@ function createTable(toc, content) {
 
     for (const heading of headings) {
         const section = heading.parentElement;
-        const level = Number(heading.tagName.substring(1)) - 2;
+        const level = dynamic ? 0 : Number(heading.tagName.substring(1)) - 2;
 
         while (lists.length > level + 1) {
             lists.pop();
@@ -156,15 +167,20 @@ function createTable(toc, content) {
         }
 
         const li = document.createElement("li");
-        const link = document.createElement("a");
-
-        link.href =
-            window.location.pathname +
-            window.location.search +
-            "#" + encodeURIComponent(section.id);
-
+        const link = document.createElement(dynamic ? "button" : "a");
+        if (dynamic) {
+            // Keep section jumps within the current article history entry.
+            link.type = "button";
+            link.addEventListener("click", () => {
+                heading.tabIndex = -1;
+                heading.focus({ preventScroll: true });
+                heading.scrollIntoView({ block: "start" });
+            });
+        } else {
+            link.href = window.location.pathname + window.location.search + "#" + encodeURIComponent(section.id);
+            link.setAttribute("itemprop", "url");
+        }
         link.textContent = heading.textContent.trim();
-        link.setAttribute("itemprop", "url");
 
         li.appendChild(link);
         lists[lists.length - 1].appendChild(li);

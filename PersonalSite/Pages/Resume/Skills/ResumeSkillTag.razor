@@ -1,23 +1,9 @@
 @{
     var note = string.IsNullOrWhiteSpace(Description) ? null : Description;
-    var preview = note is null ? Catalog.GetPreview(Name) : null;
-    var hasContent = note is not null || preview is not null;
 }
 
-<span class="skill-badge">
-    <a class="resume-tag" href="@InteractiveCvPage.ArticleUrl(Catalog.SkillId(Name))"
-       data-skill="@(hasContent ? Name : null)" data-skill-note="@note" data-skill-preview="@preview">
-        @Name
-        @if (Relationship is not null)
-        {
-            <small class="text-muted"> · @Relationship</small>
-        }
-    </a>
-    @if (hasContent)
-    {
-        <button type="button" aria-label="Show details for @Name" data-skill-info>ⓘ</button>
-    }
-</span>
+<BadgeLink Name="@Name" NodeId="@Catalog.SkillId(Name)" Relationship="@Relationship"
+           Kind="@(note is null ? "skill" : "skill-note")" Preview="@(note ?? Catalog.GetPreview(Name))" />
 
 @code {
     [CascadingParameter]

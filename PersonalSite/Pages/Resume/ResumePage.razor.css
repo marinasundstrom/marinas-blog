@@ -383,6 +383,18 @@
     }
 }
 
+.resume-page ::deep :is(summary, button, a):focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 2px;
+}
+
+@media screen and (any-pointer: coarse) {
+    .resume-page ::deep :is(summary, .btn, .skills-toggle, .form-check, .role-article) {
+        min-height: 2.75rem;
+        align-content: center;
+    }
+}
+
 /* Keep section jumps within reach while reading long lists. */
 .mobile-sections { display: none; }
 
@@ -403,7 +415,7 @@
         font-size: 1rem;
     }
 
-    .resume-page ::deep :is(#summary, #experience, #education, #languages, #projects, #skills) {
+    .resume-page ::deep :is(#summary, #experience, #education, #languages, #projects, #skills, summary, a, button, input, select) {
         scroll-margin-top: 3.5rem;
     }
 

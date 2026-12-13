@@ -1,49 +1,86 @@
-// Both Razor and the interactive article replace their badges as the reader navigates.
+// Both Razor and the interactive article replace badges while the reader navigates.
 export function attachBadgeNotes(container) {
     const controller = new AbortController();
     const options = { signal: controller.signal, capture: true };
+    const trigger = "[data-preview] > a, [data-preview] > button, [data-skill-note]";
     let active;
     let popover;
+    let pinned = false;
+    let timer;
 
     function hide() {
-        popover?.dispose();
-        active?.removeAttribute("aria-describedby");
+        clearTimeout(timer);
+        if (!active) return;
+        popover.dispose();
+        active.removeAttribute("aria-describedby");
+        if (pinned) active.setAttribute("aria-expanded", "false");
+        pinned = false;
         popover = active = null;
     }
 
-    function show(event) {
-        const tag = event.target.closest("[data-skill], [data-context-note], [data-skill-info]");
-        if (!tag || tag === active) return;
-        hide();
-        active = tag;
-        const data = (tag.hasAttribute("data-skill-info") ? tag.previousElementSibling : tag).dataset;
-        popover = new bootstrap.Popover(tag, {
-            title: data.context ?? data.skill,
-            content: data.contextNote ?? data.skillNote ?? data.skillPreview,
-            container,
-            customClass: data.skillPreview ? "skill-preview" : "",
-            trigger: "manual",
-            placement: "auto",
-            animation: false
-        });
-        popover.show();
+    function show(tag, pin = false) {
+        clearTimeout(timer);
+        if (active !== tag) {
+            hide();
+            const data = tag.matches("[data-skill-note]") ? tag.dataset : tag.parentElement.dataset;
+            active = tag;
+            popover = new bootstrap.Popover(tag, {
+                title: data.previewTitle ?? data.skill,
+                content: data.preview ?? data.skillNote,
+                container,
+                customClass: "skill-preview",
+                trigger: "manual",
+                placement: "top",
+                fallbackPlacements: ["bottom", "right", "left"],
+                animation: false
+            });
+            popover.show();
+        }
+        if (pin) {
+            pinned = true;
+            tag.setAttribute("aria-expanded", "true");
+        }
     }
 
     container.addEventListener("pointerover", event => {
-        if (event.pointerType !== "touch" && !active?.matches(":focus-visible")) show(event);
+        if (event.pointerType === "touch" || pinned || active?.matches(":focus-visible")) return;
+        if (event.target.closest(".skill-preview")) {
+            clearTimeout(timer);
+            return;
+        }
+        const tag = event.target.closest(trigger);
+        if (!tag) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            if (tag.matches(":hover")) show(tag);
+        }, 180);
     }, options);
-    container.addEventListener("focusin", show, options);
-    for (const type of ["pointerleave", "focusout"]) {
-        container.addEventListener(type, event => {
-            if (event.target === active) hide();
-        }, options);
-    }
-    container.addEventListener("keydown", event => {
-        if (event.key === "Escape") hide();
+
+    container.addEventListener("pointerout", event => {
+        if (pinned || active?.matches(":focus-visible")) return;
+        if (!event.target.closest(trigger + ", .skill-preview")) return;
+        clearTimeout(timer);
+        timer = setTimeout(hide, 120);
     }, options);
+
+    container.addEventListener("focusin", event => {
+        const tag = event.target.closest(trigger);
+        if (tag?.matches(":focus-visible") && !tag.matches("[data-preview] > button")) show(tag);
+    }, options);
+    container.addEventListener("focusout", event => {
+        if (event.target === active) hide();
+    }, options);
+
     container.addEventListener("click", event => {
-        if (event.target.closest("[data-skill-info], button[data-context-note]")) show(event);
-        else hide();
+        const button = event.target.closest("[data-preview] > button");
+        if (button && !(pinned && active === button)) show(button, true);
+        else if (!event.target.closest(".skill-preview")) hide();
+    }, options);
+    document.addEventListener("pointerdown", event => {
+        if (!active?.contains(event.target) && !event.target.closest(".skill-preview")) hide();
+    }, options);
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") hide();
     }, options);
     window.addEventListener("popstate", hide, options);
 

@@ -1,0 +1,71 @@
+.cv-badge {
+    display: inline-flex;
+    max-width: 100%;
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--bs-secondary-color);
+    background: var(--bs-secondary-bg);
+    border-radius: .3rem;
+}
+
+.skill-note {
+    background: var(--skill-tag-bg);
+    color: var(--skill-tag-text);
+    box-shadow: inset 0 0 0 1px var(--skill-tag-border);
+}
+
+.context { background: #d9efec; color: #155e58; }
+[data-bs-theme="dark"] .context { background: #214643; color: #a4e3db; }
+.overview { background: var(--site-tint); color: var(--site-accent); font-size: .85rem; }
+.overview a { padding: .3rem .65rem; }
+
+a, button {
+    min-height: 1.625rem;
+    min-width: 1.625rem;
+    padding: .15rem .5rem;
+    color: inherit;
+    border-radius: inherit;
+}
+
+a {
+    display: block;
+    align-content: center;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.75rem;
+    padding-inline: .35rem;
+    font-size: .85rem;
+    background: transparent;
+    border: 0;
+    border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    border-radius: 0 .3rem .3rem 0;
+}
+
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 2px;
+}
+
+@media (any-hover: hover) {
+    a:hover { text-decoration: underline; }
+    button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+}
+
+button[aria-expanded="true"] { background: color-mix(in srgb, currentColor 16%, transparent); }
+
+@media screen and (any-pointer: coarse) {
+    .cv-badge { font-size: .8125rem; }
+    a, button { min-height: 2.75rem; min-width: 2.75rem; }
+    button { font-size: 1rem; }
+}
+
+@media print {
+    button { display: none; }
+}

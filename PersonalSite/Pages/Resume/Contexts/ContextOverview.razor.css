@@ -24,7 +24,7 @@ h4 {
 ul { margin: 0; padding: 0; list-style: none; }
 li { min-width: 0; }
 
-button, a {
+button {
     display: inline-flex;
     align-items: center;
     color: var(--site-accent);
@@ -36,18 +36,12 @@ button, a {
 }
 
 button { border: 0; background: transparent; }
-a {
-    background: var(--site-tint);
-    padding-inline: .65rem;
-    border-radius: .4rem;
-    text-decoration: none;
-}
 
-a:hover, button:hover { text-decoration: underline; }
-a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+button:hover { text-decoration: underline; }
+button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 @media (max-width: 767.98px), (any-pointer: coarse) {
-    button, a { min-height: 44px; }
+    button { min-height: 44px; }
 }
 
 @media print {

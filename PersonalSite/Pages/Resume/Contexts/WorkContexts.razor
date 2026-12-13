@@ -18,15 +18,7 @@
                 @foreach (var (name, use) in group)
                 {
                     var note = string.IsNullOrWhiteSpace(use.Comment) ? null : use.Comment;
-                    <span class="context">
-                        <a href="@InteractiveCvPage.ArticleUrl(CompetencyGraphBuilder.ContextId(name))"
-                           data-context="@name" data-context-note="@note">@name</a>
-                        @if (note != null)
-                        {
-                            <button type="button" aria-label="Show note for @name"
-                                    data-context="@name" data-context-note="@note">ⓘ</button>
-                        }
-                    </span>
+                    <BadgeLink Kind="context" Name="@name" Preview="@note" NodeId="@CompetencyGraphBuilder.ContextId(name)" />
                 }
             </dd>
         }

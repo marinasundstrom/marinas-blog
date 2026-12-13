@@ -1,0 +1,22 @@
+<span class="cv-badge @Kind" data-preview="@Preview" data-preview-title="@(Preview is null ? null : Name)">
+    <a href="@InteractiveCvPage.ArticleUrl(NodeId)">
+        @Name
+        @if (Relationship is not null)
+        {
+            <small> · @Relationship</small>
+        }
+        <span class="visually-hidden"> in Interactive CV</span>
+    </a>
+    @if (Preview is not null)
+    {
+        <button type="button" aria-label="Show details for @Name" aria-expanded="false">ⓘ</button>
+    }
+</span>
+
+@code {
+    [Parameter, EditorRequired] public string Name { get; set; } = null!;
+    [Parameter, EditorRequired] public string NodeId { get; set; } = null!;
+    [Parameter, EditorRequired] public string Kind { get; set; } = null!;
+    [Parameter] public string? Preview { get; set; }
+    [Parameter] public string? Relationship { get; set; }
+}

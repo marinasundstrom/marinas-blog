@@ -135,13 +135,6 @@
     margin: 0 0 .5rem;
 }
 
-.skill-related ::deep .resume-tag {
-    background-color: color-mix(in srgb,
-        var(--bs-body-color) 9%,
-    transparent);
-    color: var(--bs-body-color);
-}
-
 .skill-applications-toggle {
     display: flex;
     align-items: center;

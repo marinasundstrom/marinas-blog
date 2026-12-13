@@ -2221,6 +2221,13 @@
                 "AI-integrated Software Engineering": {
                     "keySkill": true,
                     "description": "Directed coding agents in cross-cutting changes across the business platform, including database-per-tenant support, with review and verification of the resulting implementation."
+                },
+                "OpenAPI": {},
+                "NSwag": {
+                    "description": "I generated typed C# clients from the services’ OpenAPI specifications so callers could use the service contracts directly."
+                },
+                "Nginx": {
+                    "description": "I briefly used Nginx as a reverse proxy to expose several services under one address. I later switched to YARP."
                 }
             },
             "repository": "https://github.com/marinasundstrom/YourBrand"
@@ -2933,7 +2940,11 @@
                 "ASP.NET Core": {
                     "keySkill": true
                 },
-                "JavaScript": {}
+                "JavaScript": {},
+                "OpenAPI": {},
+                "NSwag": {
+                    "description": "I used NSwag to generate a C# client from the OpenAPI definition of the Showroom server."
+                }
             }
         },
         {
@@ -3126,7 +3137,12 @@
                     "description": "I built the bookkeeping and invoice views with MudBlazor."
                 },
                 "MudBlazor": {},
-                ".NET": {}
+                ".NET": {},
+                "OpenAPI": {},
+                "NSwag": {},
+                "Nginx": {
+                    "description": "I configured Nginx to route accounting, transaction, invoice and document requests to separate services."
+                }
             },
             "openSource": true
         },
@@ -3159,7 +3175,9 @@
                 },
                 "MudBlazor": {
                     "description": "I later moved the catalogue interface to MudBlazor while keeping its own data model."
-                }
+                },
+                "OpenAPI": {},
+                "NSwag": {}
             }
         },
         {
@@ -3188,7 +3206,12 @@
                     "keySkill": true,
                     "description": "I linked timesheet entries to project activities so hours could be reported by activity."
                 },
-                "C#": {}
+                "C#": {},
+                "OpenAPI": {},
+                "NSwag": {},
+                "Nginx": {
+                    "description": "I configured Nginx to send requests under /api/ to the API and other requests to the web application."
+                }
             },
             "openSource": true
         },
@@ -3219,7 +3242,9 @@
                     "description": "I used Compose to run dependencies locally."
                 },
                 "Blazor": {},
-                ".NET": {}
+                ".NET": {},
+                "OpenAPI": {},
+                "NSwag": {}
             },
             "openSource": true
         },
@@ -3257,7 +3282,9 @@
                     "description": "I defined the Azure resources for the services, messaging and storage in Bicep."
                 },
                 "Microsoft Azure": {},
-                ".NET": {}
+                ".NET": {},
+                "OpenAPI": {},
+                "NSwag": {}
             },
             "openSource": true
         }

@@ -1119,12 +1119,12 @@
         },
         "OpenAPI": {
             "Level": 3,
-            "Comment": "Defined an API contract for the itm8 Office Weather technical assessment and used it for typed client generation.",
+            "Comment": "I used OpenAPI to describe service contracts and generate typed clients across the YourBrand projects and in Office Weather.",
             "Contexts": [
                 "Independent"
             ],
-            "FirstDocumentedYear": 2024,
-            "LastDocumentedYear": 2024,
+            "FirstDocumentedYear": 2020,
+            "LastDocumentedYear": 2026,
             "RelatedSkills": {
                 "API Design": {
                     "Type": "UsedFor"
@@ -1594,6 +1594,19 @@
             "stacks": [
                 "cloud-native",
                 "developer-platforms"
+            ]
+        },
+        "Nginx": {
+            "Level": 2,
+            "Comment": "I configured Nginx as a reverse proxy to route requests by path to web applications and backend services.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2021,
+            "LastDocumentedYear": 2022,
+            "RelatedSkills": {},
+            "stacks": [
+                "cloud-native"
             ]
         },
         "Kubernetes": {
@@ -2515,12 +2528,12 @@
         },
         "NSwag": {
             "Level": 2,
-            "Comment": "Generated a typed API client from an OpenAPI specification in the itm8 Office Weather assessment.",
+            "Comment": "I used NSwag to generate typed C# clients from OpenAPI specifications in Showroom, YourBrand and related projects, as well as Office Weather.",
             "Contexts": [
                 "Independent"
             ],
-            "FirstDocumentedYear": 2024,
-            "LastDocumentedYear": 2024,
+            "FirstDocumentedYear": 2020,
+            "LastDocumentedYear": 2026,
             "RelatedSkills": {
                 "OpenAPI": {
                     "Type": "Related"

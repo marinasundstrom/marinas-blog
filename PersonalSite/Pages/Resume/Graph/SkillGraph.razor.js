@@ -1305,6 +1305,8 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             for (const course of articleData.courses) {
                 const item = list.append("li");
                 item.append("strong").text(course.title);
+                if (course.currentProficiency)
+                    item.append("span").attr("class", "graph-meta").text(` · ${course.currentProficiency} today`);
                 if (course.note) item.append("div").attr("class", "graph-connection-description").text(course.note);
                 const skills = (course.skills ?? []).map(name => courseSkills.get(name)).filter(Boolean);
                 if (skills.length) {

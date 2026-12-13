@@ -79,6 +79,8 @@
 }
 
 .contact a { color: var(--site-accent); }
+.cv-languages { margin-block: 1rem; break-inside: avoid; }
+.cv-languages h3 { font-size: 1rem; }
 .cv-identity p { max-width: 76ch; margin-top: 1rem; }
 
 @media screen {

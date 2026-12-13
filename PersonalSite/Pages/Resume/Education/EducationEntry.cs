@@ -2,7 +2,10 @@ using System.Text.Json.Serialization;
 
 namespace PersonalSite.Pages.Resume.Education;
 
-public record EducationCourse(string Title, string[]? Skills = null, string? Note = null);
+public record EducationCourse(string Title, string[]? Skills = null, string? Note = null, string? Language = null)
+{
+    public string? CurrentProficiency { get; internal set; }
+}
 
 public class EducationEntry
 {

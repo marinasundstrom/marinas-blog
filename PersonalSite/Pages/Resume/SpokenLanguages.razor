@@ -1,0 +1,26 @@
+@using PersonalSite.Pages.Resume.Graph
+
+<dl class="spoken-languages">
+    @foreach (var (name, language) in Items)
+    {
+        <div>
+            <dt>@name</dt>
+            <dd>
+                @language.Proficiency
+                @foreach (var study in Studies.Where(s => s.Courses.Any(c => c.Language == name)))
+                {
+                    <a class="d-print-none" href="@($"{InteractiveCvPage.CanonicalPath}?node={Uri.EscapeDataString(CompetencyGraphBuilder.EducationId(study.Id))}#article")"
+                       aria-label="@($"{name} studies at {study.School}")">@study.School</a>
+                }
+            </dd>
+        </div>
+    }
+</dl>
+
+@code {
+    [Parameter] public EducationEntry[] Studies { get; set; } = [];
+
+
+    [Parameter, EditorRequired]
+    public IEnumerable<KeyValuePair<string, Language>> Items { get; set; } = [];
+}

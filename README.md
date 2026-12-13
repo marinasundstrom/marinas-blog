@@ -210,6 +210,13 @@ and include `Education` in their contexts. Leave out skills when uncertain.
 Course links appear under **Studied in** and are separate from work and project
 evidence in Explore CV.
 
+For a language course, set `language` to a key in the résumé's `languages` map.
+Record current, self-assessed `proficiency` once on the language. A course
+does not establish a level. An empty record such as `"German": {}` keeps the
+course without listing German as a spoken language. The Full CV shows languages
+with proficiency, and **Include languages in CV** adds them to the tailored
+preview and printout. Language levels do not affect skill matching.
+
 For coursework, set the project's optional `educationId` to the `id` of the
 education entry for that programme. The project keeps its standalone listing,
 timeline visibility and article URL. The Interactive CV links the project and

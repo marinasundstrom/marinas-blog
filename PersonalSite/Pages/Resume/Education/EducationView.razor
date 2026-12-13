@@ -35,6 +35,10 @@
                 {
                     <li class="mb-2">
                         <span class="fw-semibold">@course.Title</span>
+                        @if (course.CurrentProficiency is { } level)
+                        {
+                            <span class="text-body-secondary"> · @level today</span>
+                        }
                         @if (course.Note is not null)
                         {
                             <div>@course.Note</div>

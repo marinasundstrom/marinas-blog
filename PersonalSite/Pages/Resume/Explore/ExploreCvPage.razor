@@ -291,6 +291,13 @@
                 }
                 else
                 {
+                    @if (languages.Length > 0)
+                    {
+                        <label class="form-check d-print-none my-3">
+                            <input type="checkbox" class="form-check-input" @bind="includeLanguages" />
+                            Include languages in CV
+                        </label>
+                    }
                     <details class="picker d-print-none">
                         <summary>Choose roles and projects</summary>
                         <div class="examples">
@@ -318,6 +325,13 @@
                                 <a href="@SiteMetadata.LinkedInUrl">linkedin.com/in/marinasundstrom</a>
                             </div>
                             <p>@profile</p>
+                            @if (includeLanguages && languages.Length > 0)
+                            {
+                                <div class="cv-languages">
+                                    <h3>Languages</h3>
+                                    <SpokenLanguages Items="@languages" />
+                                </div>
+                            }
                         </header>
                         <p class="focus">@string.Join(" · ", selected.SelectMany(m => m.Evidence).Select(e => e.Label).Distinct(StringComparer.OrdinalIgnoreCase))</p>
                     }
@@ -348,7 +362,8 @@
 @code {
     private const int Limit = 6;
     private CvSearch? search;
-    private bool failed, tailor, printFailed;
+    private bool failed, tailor, printFailed, includeLanguages;
+    private KeyValuePair<string, Language>[] languages = [];
     private string profile = "";
     private HashSet<string> included = [];
 
@@ -418,7 +433,9 @@
             await Task.WhenAll(resume, summary);
             profile = (await summary).ReplaceLineEndings("\n").Split("\n\n", StringSplitOptions.TrimEntries)
                 .FirstOrDefault(p => p.Length > 0 && !p.StartsWith('#')) ?? "";
-            search = new(await resume);
+            var data = await resume;
+            languages = data.Document.SpokenLanguages.ToArray();
+            search = new(data);
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
         {

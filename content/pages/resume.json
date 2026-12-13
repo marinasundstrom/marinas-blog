@@ -1969,6 +1969,12 @@
             ]
         }
     ],
+    "languages": {
+        "Swedish": { "proficiency": "Native" },
+        "English": { "proficiency": "Professional" },
+        "Spanish": { "proficiency": "Intermediate" },
+        "German": {}
+    },
     "education": [
         {
             "id": "bth-software-engineering",
@@ -2011,9 +2017,9 @@
                 {"title": "Web Design", "skills": ["HTML"], "note": "I learned to write and validate HTML and XHTML."},
                 {"title": "Windows Server", "note": "I configured Windows Server 2003 and Active Directory in a lab."},
                 {"title": "Linux", "skills": ["Linux"], "note": "I installed Linux alongside Windows and learned to use the shell."},
-                {"title": "English"},
-                {"title": "German"},
-                {"title": "Spanish"}
+                {"title": "English", "language": "English"},
+                {"title": "German", "language": "German"},
+                {"title": "Spanish", "language": "Spanish"}
             ],
             "link": null
         }

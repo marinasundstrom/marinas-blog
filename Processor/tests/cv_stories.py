@@ -34,9 +34,17 @@ education_ids = {entry["id"] for entry in resume["education"]}
 assert len(education_ids) == len(resume["education"]) and all(education_ids), "Missing or duplicate education ID"
 
 nodes.update(f"education:{key}" for key in education_ids)
+languages = resume.get("languages", {})
+for name, language in languages.items():
+    assert name.strip(), name
+    if "proficiency" in language:
+        assert language["proficiency"].strip(), name
+
 for study in resume["education"]:
     for course in study.get("courses", []):
         assert course["title"].strip(), study["id"]
+        if "language" in course:
+            assert course["language"] in languages, course
         names = course.get("skills", [])
         assert len(set(names)) == len(names), course
         for name in names:

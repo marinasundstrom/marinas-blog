@@ -67,7 +67,7 @@
                                         Education
                                     </span>
                                     <span class="resume-navigation-description">
-                                        Studies &amp; courses
+                                        Studies &amp; languages
                                     </span>
                                 </span>
 
@@ -146,6 +146,13 @@
                                 <EducationView Model="education" />
                             }
                         </section>
+                        @if (resume.SpokenLanguages.Any())
+                        {
+                            <section class="resume-section" id="languages">
+                                <h2>Languages</h2>
+                                <SpokenLanguages Items="@resume.SpokenLanguages" Studies="@resume.Education" />
+                            </section>
+                        }
                     </div>
 
                     @if (resume.Projects is { Length: > 0 })

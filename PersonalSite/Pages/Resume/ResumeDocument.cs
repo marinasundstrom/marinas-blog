@@ -8,6 +8,8 @@ namespace PersonalSite.Pages.Resume;
 
 public record CompanyAlias(string Name, string? Relationship = null);
 
+public record Language(string? Proficiency = null);
+
 public class ResumeDocument
 {
     [JsonIgnore]
@@ -21,6 +23,13 @@ public class ResumeDocument
 
     [JsonPropertyName("experience")]
     public Experience[] Experience { get; set; } = null!;
+
+    [JsonPropertyName("languages")]
+    public Dictionary<string, Language> Languages { get; set; } = [];
+
+    [JsonIgnore]
+    public IEnumerable<KeyValuePair<string, Language>> SpokenLanguages =>
+        Languages.Where(pair => !string.IsNullOrWhiteSpace(pair.Value.Proficiency));
 
     [JsonPropertyName("education")]
     public EducationEntry[] Education { get; set; } = null!;

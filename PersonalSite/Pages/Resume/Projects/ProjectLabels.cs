@@ -9,7 +9,7 @@ internal static class ProjectLabels
         ExperienceProjectType.Educational => "Educational project",
         ExperienceProjectType.Freelance => "Freelance project",
         ExperienceProjectType.HiringAssessment => "Technical assessment",
-        ExperienceProjectType.SideProject => "Side project",
+        ExperienceProjectType.Community => "Community project",
         ExperienceProjectType.Exploration => "Exploration",
         _ => null
     };

@@ -250,9 +250,13 @@ company name in the CV so the Interactive CV can link the existing company and
 project in both directions. The project keeps its own dates and skills. The
 origin is searchable and does not establish a client assignment or ownership.
 
-Showroom is a `SideProject` that started between assignments at ESSIQ AB and
+Showroom is an `Independent` project that started between assignments at ESSIQ AB and
 continued independently. Keep the original branding in the description. Keep
 one project entry and preserve its ID as the project evolves.
+
+Use `Community` for collaborative projects serving a community outside employment.
+Österlentracker groups the lightning map, SMS service and experimental website
+under one community project. Each sub-project keeps its own skills.
 
 ### Education and course skills
 

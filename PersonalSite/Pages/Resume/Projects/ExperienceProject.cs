@@ -109,6 +109,6 @@ public enum ExperienceProjectType
     Educational,
     Freelance,
     HiringAssessment,
-    SideProject,
+    Community,
     Exploration
 }

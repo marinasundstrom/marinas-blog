@@ -4,6 +4,9 @@ namespace PersonalSite.Pages.Resume.Education;
 
 public class EducationEntry
 {
+    [JsonPropertyName("id")]
+    public string Id { get; set; } = null!;
+
     [JsonPropertyName("school")]
     public string School { get; set; } = null!;
 

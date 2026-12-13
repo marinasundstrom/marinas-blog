@@ -202,6 +202,10 @@ Showroom is a `SideProject` that started between assignments at ESSIQ AB and
 continued independently. Keep the original branding in the description. Keep
 one project entry and preserve its ID as the project evolves.
 
+For coursework, set the project's optional `educationId` to the `id` of the
+education entry for that programme. The project keeps its standalone listing,
+timeline visibility and article URL. C Micro is an example.
+
 ### Standalone projects with sub-projects
 
 Use a standalone project's optional `projects` array for distinct pieces of work

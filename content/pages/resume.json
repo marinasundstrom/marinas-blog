@@ -1955,6 +1955,7 @@
     ],
     "education": [
         {
+            "id": "bth-software-engineering",
             "school": "Blekinge Institute of Technology",
             "logo": "/assets/logos/bth.jpg",
             "location": "Karlskrona, Sweden",
@@ -1973,6 +1974,7 @@
             "link": "https://www.bth.se/"
         },
         {
+            "id": "john-bauergymnasiet-it",
             "school": "John Bauergymnasiet",
             "logo": "/assets/logos/jb-gymnasiet.jpg",
             "location": "Ystad, Sweden",
@@ -2669,6 +2671,7 @@
         },
         {
             "id": "vb-lite",
+            "educationId": "bth-software-engineering",
             "timelineHighlight": true,
             "title": "VB Lite",
             "contexts": {
@@ -2724,6 +2727,7 @@
         },
         {
             "id": "c-micro",
+            "educationId": "john-bauergymnasiet-it",
             "title": "C Micro",
             "subtitle": "My first compiler",
             "type": "Educational",
@@ -2961,6 +2965,7 @@
         },
         {
             "id": "sudoku-solver",
+            "educationId": "john-bauergymnasiet-it",
             "title": "Sudoku solver",
             "subtitle": "A desktop puzzle solver",
             "type": "Educational",

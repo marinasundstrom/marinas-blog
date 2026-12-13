@@ -18,6 +18,9 @@ internal record StandaloneEntry(ExperienceProject Project, StandaloneProject? Pa
 
 public class ExperienceProject
 {
+    [JsonPropertyName("educationId")]
+    public string? EducationId { get; set; }
+
     [JsonPropertyName("productId")]
     public string? ProductId { get; set; }
 

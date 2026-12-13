@@ -29,7 +29,12 @@ for project in resume["projects"]:
         projects[key] = entry
 nodes.update(projects)
 
+education_ids = {entry["id"] for entry in resume["education"]}
+assert len(education_ids) == len(resume["education"]) and all(education_ids), "Missing or duplicate education ID"
+
 for key, project in projects.items():
+    if "educationId" in project:
+        assert project["educationId"] in education_ids, (key, project["educationId"])
     references = list(project.get("influencedBy", {}))
     if "integratedInto" in project:
         references.append(project["integratedInto"])

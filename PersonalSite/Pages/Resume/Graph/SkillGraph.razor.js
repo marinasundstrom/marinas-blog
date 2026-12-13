@@ -1158,7 +1158,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
             const other = otherNode(edge);
             const link = nodeLink(parent, other).attr("class", "graph-reference");
             const sameCompany = selected.type === "company" && other.companyId === selected.id;
-            if (other.type === "experience" || other.type === "company") appendLogo(link.node(), other.logo);
+            if (other.type === "company") appendLogo(link.node(), other.logo);
             const label = edge.type === "influenced" && other.company ? `${other.label} · ${other.company}`
                 : sameCompany ? other.label : experienceLabel(other);
             link.append("span").text(label);

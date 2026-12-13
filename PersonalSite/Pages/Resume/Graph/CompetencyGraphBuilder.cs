@@ -220,7 +220,6 @@ public static class CompetencyGraphBuilder
             AddNode(new GraphNode(
                 Id: id,
                 Label: experience.Title,
-                Logo: experience.CompanyLogo,
                 Type: "experience",
                 Category: experience.EmploymentType,
                 Description: experience.Description,

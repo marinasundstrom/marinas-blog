@@ -84,6 +84,23 @@ const sampleTypes = {
     Presentation: ["Presentation", "monitor"]
 };
 
+function relatedSamples(node, nodes) {
+    if (node.type !== "skill") return [];
+    const seen = new Set(node.samples.map(sample => sample.url));
+    const related = [];
+    for (const id of [node.id, ...(node.article?.specializations ?? [])]) {
+        for (const project of nodes.get(id)?.sampleProjects ?? []) {
+            for (const sample of project.samples) {
+                // Automatically generated repository links have no curated project targets.
+                if (!sample.projects?.length || seen.has(sample.url)) continue;
+                seen.add(sample.url);
+                related.push(sample);
+            }
+        }
+    }
+    return related;
+}
+
 function appendWorkSamples(article, node, nodes, open) {
     if (node.screenshots?.length) {
         const gallery = append(article, "div");
@@ -99,12 +116,25 @@ function appendWorkSamples(article, node, nodes, open) {
             image.alt = shot.alt;
         }
     }
-    if (!node.samples.length) return;
+    const related = relatedSamples(node, nodes);
+    if (!node.samples.length && !related.length) return;
     const section = append(article, "section");
     section.className = "graph-work-samples";
-    append(section, "h2", "Work samples");
-    const list = append(section, "ul");
-    for (const sample of node.samples) {
+    if (node.samples.length) {
+        append(section, "h2", "Work samples");
+        appendSampleList(section, node.samples, node, nodes, open);
+    }
+    if (related.length) {
+        const details = append(section, "details");
+        append(details, "summary", `Related work samples (${related.length})`);
+        append(details, "p", "These samples come from projects where I used this skill or a specialization. They may focus on other parts of the work.");
+        appendSampleList(details, related, node, nodes, open);
+    }
+}
+
+function appendSampleList(parent, samples, node, nodes, open) {
+    const list = append(parent, "ul");
+    for (const sample of samples) {
         const [label, icon] = sampleTypes[sample.type] ?? ["Link", "link-intact"];
         const item = append(list, "li");
         const kind = append(item, "span");
@@ -255,6 +285,14 @@ function articleReader(container, nodes, stories, routes) {
 export async function createGraph(container, data, canonicalPath, storyCatalog, samples, owner) {
     for (const node of data.nodes) node.samples = samples[node.id] ?? [];
     const nodes = new Map(data.nodes.map(node => [node.id, node]));
+    // Keep sample discovery independent of canvas filters and the availability of D3.
+    for (const edge of data.edges) {
+        if (edge.type !== "applied") continue;
+        const project = nodes.get(edge.source);
+        if (!project?.samples.length || !["project", "independent-project"].includes(project.type)) continue;
+        const skill = nodes.get(edge.target);
+        (skill.sampleProjects ??= []).push(project);
+    }
     const byPath = new Map(data.nodes.map(node => [node.articlePath, node]));
     const routes = {
         current: () => byPath.get(location.pathname.replace(/\/$/, "")),

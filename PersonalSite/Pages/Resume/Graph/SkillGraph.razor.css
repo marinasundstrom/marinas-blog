@@ -840,6 +840,16 @@
     font-weight: 600;
 }
 
+.skill-graph ::deep .graph-work-samples details { margin-top: 1.25rem; }
+.skill-graph ::deep .graph-work-samples summary {
+    color: var(--site-accent);
+    font-weight: 600;
+    cursor: pointer;
+    padding-block: .625rem;
+}
+.skill-graph ::deep .graph-work-samples details > p { color: var(--bs-secondary-color); }
+.skill-graph ::deep .graph-work-samples details ul { margin-top: 1rem; }
+
 .skill-graph ::deep .graph-work-samples ul {
     list-style: none;
     padding: 0;

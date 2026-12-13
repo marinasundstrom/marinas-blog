@@ -171,6 +171,11 @@ Use `projects` for standalone project IDs or full work-project node IDs
 List only the skills demonstrated by the sample. Linking a project does not
 automatically link its skills or their specializations.
 
+Interactive CV skill articles show explicitly tagged samples first. **Related work
+samples** starts collapsed and lists other curated samples from projects using
+that skill or a specialization. Each URL appears once. This excludes automatic
+repository links and does not create additional skill evidence.
+
 Explore CV lists relevant samples in the match report. Skill queries require
 an explicit sample skill that appears in the filtered evidence, including
 specializations. For project, company or context searches, samples follow

@@ -42,9 +42,43 @@ public sealed class ResumeService(HttpClient http, ILogger<ResumeService> logger
         return new(resume, await skills);
     }
 
-    public async Task<InteractiveCvData> LoadInteractiveAsync()
+    private async Task<ResumeData> LoadWithSamplesAsync()
     {
         var resume = LoadAsync();
+        Dictionary<string, WorkSample> samples;
+        try
+        {
+            samples = await ReadAsync<Dictionary<string, WorkSample>>("work-samples");
+        }
+        catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
+        {
+            logger.LogWarning(ex, "Work samples unavailable. Showing existing project links.");
+            samples = [];
+        }
+
+        var data = await resume;
+        // The existing repository field is already explicit project evidence.
+        var repositories = data.Document.StandaloneEntries()
+            .Select(entry => entry.Project)
+            .Select(p => (id: CompetencyGraphBuilder.StandaloneProjectId(p), project: p))
+            .Concat(data.Document.Experience.SelectMany(role => role.Projects.Select(p =>
+                (id: CompetencyGraphBuilder.WorkProjectId(role, p), project: p))))
+            .Where(pair => !string.IsNullOrWhiteSpace(pair.project.Repository))
+            .Select(pair => (pair.id, sample: new WorkSample("Source repository", WorkSampleType.SourceCode,
+                pair.project.Repository!)));
+
+        data.Document.WorkSamples = samples.Values
+            .SelectMany(sample => sample.Targets().Select(id => (id, sample)))
+            .Concat(repositories)
+            .Where(pair => Uri.TryCreate(pair.sample.Url, UriKind.Absolute, out var url) && url.Scheme is "https" or "http")
+            .GroupBy(pair => pair.id)
+            .ToDictionary(g => g.Key, g => g.Select(pair => pair.sample).DistinctBy(s => s.Url).ToArray());
+        return data;
+    }
+
+    public async Task<InteractiveCvData> LoadInteractiveAsync()
+    {
+        var resume = LoadWithSamplesAsync();
         Dictionary<string, CvStory> stories;
         try
         {
@@ -63,7 +97,7 @@ public sealed class ResumeService(HttpClient http, ILogger<ResumeService> logger
 
     public async Task<ResumePageData> LoadPageAsync()
     {
-        var resume = LoadAsync();
+        var resume = LoadWithSamplesAsync();
         var summary = LoadSummaryAsync();
         var stacks = ReadAsync<Dictionary<string, StackInfo>>("stacks");
         await Task.WhenAll(resume, summary, stacks);

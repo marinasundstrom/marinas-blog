@@ -2522,11 +2522,9 @@
             "title": ".NET MAUI Blazor Hybrid sample",
             "type": "Independent",
             "subtitle": "Cross-platform app and Web API",
-            "description": "I built a sample app to explore how a Blazor interface could work alongside native mobile features. The app included QR code scanning, image uploads and a paginated list of people. I recorded a walkthrough showing the Fluent UI interface and the Web API behind it.",
+            "description": "I built a sample app to explore how a Blazor interface could work alongside native mobile features. The app included QR code scanning, image uploads and a paginated list of people.",
             "startDate": "2024-02",
             "endDate": "2025-01",
-            "link": "https://www.youtube.com/watch?v=_8OOA4wmUKE",
-            "linkLabel": "Watch the walkthrough on YouTube",
             "repository": "https://github.com/marinasundstrom/MyMauiBlazorApp",
             "skills": {
                 ".NET MAUI": {

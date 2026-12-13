@@ -93,9 +93,6 @@ public class ExperienceProject
     [JsonPropertyName("link")]
     public string? Link { get; set; }
 
-    [JsonPropertyName("linkLabel")]
-    public string? LinkLabel { get; set; }
-
     [JsonPropertyName("repository")]
     public string? Repository { get; set; }
 

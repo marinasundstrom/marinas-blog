@@ -23,6 +23,7 @@
         {
             var resume = data.Resume.Document;
             <CascadingValue Value="@resume.ContextCatalog" IsFixed="true" @key="resume">
+            <CascadingValue Value="@resume.WorkSamples" IsFixed="true">
             <CascadingValue Value="@catalog" IsFixed="true" @key="catalog">
                 <nav class="mobile-sections" aria-label="CV sections">
                     <select class="form-select form-select-sm" aria-label="Jump to CV section"
@@ -220,6 +221,7 @@
                 </div>
 
                 <ResumeSkillsView />
+            </CascadingValue>
             </CascadingValue>
             </CascadingValue>
         }

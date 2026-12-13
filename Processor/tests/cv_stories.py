@@ -1,5 +1,6 @@
 """Check story references and keep the working profile's examples readable."""
 import json
+from urllib.parse import urlsplit
 from pathlib import Path
 
 pages = Path(__file__).resolve().parents[2] / "content" / "pages"
@@ -29,6 +30,21 @@ for project in resume["projects"]:
         assert key not in projects, key
         projects[key] = entry
 nodes.update(projects)
+
+samples = read("work-samples")
+for key, sample in samples.items():
+    assert key.strip() and sample["title"].strip(), key
+    assert sample["type"] in {"SourceCode", "TechnicalVideo", "Article", "LiveDemo", "Package", "Presentation"}, key
+    url = urlsplit(sample["url"])
+    assert url.scheme in {"http", "https"} and url.hostname, key
+    assert sample.get("projects") or sample.get("skills"), key
+    for target in sample.get("projects", []):
+        project_id = target if target.startswith("experience:") else f"independent:{target}"
+        assert project_id in projects, (key, target)
+        assert sample["url"] != projects[project_id].get("link"), (key, "duplicate project website")
+    for name in sample.get("skills", []):
+        assert name in skills, (key, name)
+
 
 education_ids = {entry["id"] for entry in resume["education"]}
 assert len(education_ids) == len(resume["education"]) and all(education_ids), "Missing or duplicate education ID"

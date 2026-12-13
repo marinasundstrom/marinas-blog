@@ -42,7 +42,7 @@
             Model.Resume.Document, Model.Resume.SkillAreas);
 
         graph = await module.InvokeAsync<IJSObjectReference>(
-            "createGraph", container, data, InteractiveCvPage.CanonicalPath, Model.Stories,
+            "createGraph", container, data, InteractiveCvPage.CanonicalPath, Model.Stories, Model.Resume.Document.WorkSamples,
             reference ??= DotNetObjectReference.Create(this));
     }
 

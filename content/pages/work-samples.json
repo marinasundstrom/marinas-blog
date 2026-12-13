@@ -1,0 +1,10 @@
+{
+    "maui-blazor-walkthrough": {
+        "title": ".NET MAUI Blazor Hybrid walkthrough",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=_8OOA4wmUKE",
+        "description": "I show how the app’s Fluent UI interface works with its Web API.",
+        "projects": ["maui-blazor-hybrid"],
+        "skills": [".NET MAUI", "Blazor", "Mobile development"]
+    }
+}

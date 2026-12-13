@@ -134,6 +134,22 @@ skills from their displayed roles and projects.
 Run `python3 Processor/tests/contexts.py` to validate references and search names,
 then sync the content using the Processor.
 
+## CV work samples
+
+[work-samples.json](content/pages/work-samples.json) stores one entry per artifact.
+Give each sample a stable key, a title, an HTTP or HTTPS URL, a type and an optional
+description. Supported types are `TechnicalVideo`, `SourceCode`, `Article`,
+`LiveDemo`, `Package` and `Presentation`.
+
+Use `projects` for standalone project IDs or full work-project node IDs
+(`experience:…:project:…`). Use `skills` for exact names from the skills catalog.
+List only the skills demonstrated by the sample. Linking a project does not
+automatically link its skills or their specializations.
+
+Existing project `repository` URLs already appear as source code samples on project
+articles. Keep `link` for project websites. Run `python3 Processor/tests/cv_stories.py`
+to check references and sync the content using the Processor.
+
 ## Interactive CV stories
 
 [cv-stories.json](content/pages/cv-stories.json) adds first-person narratives to

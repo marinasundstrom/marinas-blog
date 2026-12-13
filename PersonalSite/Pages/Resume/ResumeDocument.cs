@@ -15,6 +15,9 @@ public class ResumeDocument
     [JsonIgnore]
     public Dictionary<string, WorkContext> ContextCatalog { get; set; } = [];
 
+    [JsonIgnore]
+    public Dictionary<string, WorkSample[]> WorkSamples { get; set; } = [];
+
     [JsonPropertyName("highlightedSkills")]
     public string[] HighlightedSkills { get; set; } = [];
 

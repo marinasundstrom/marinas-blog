@@ -47,22 +47,23 @@
         <span class="resume-chevron" aria-hidden="true"></span>
     </summary>
     <div class="resume-detail">
+        @{ var samples = Samples.GetValueOrDefault(NodeId) ?? []; }
         <WorkContexts Items="@Model.Contexts" />
 
         @if (!string.IsNullOrWhiteSpace(Model.Description))
         {
             <div class="experience-description"><MarkdownView Content="@Model.Description" /></div>
         }
-        @if (!string.IsNullOrWhiteSpace(Model.Link) || !string.IsNullOrWhiteSpace(Model.Repository))
+        @if (samples.Length > 0 || !string.IsNullOrWhiteSpace(Model.Link))
         {
             <div class="project-links mb-3">
                 @if (!string.IsNullOrWhiteSpace(Model.Link))
                 {
-                    <a href="@Model.Link" target="_blank" rel="noopener noreferrer">@(Model.LinkLabel ?? "Project website")</a>
+                    <a href="@Model.Link" target="_blank" rel="noopener noreferrer">Project website</a>
                 }
-                @if (!string.IsNullOrWhiteSpace(Model.Repository))
+                @foreach (var sample in samples)
                 {
-                    <a href="@Model.Repository" target="_blank" rel="noopener noreferrer">Source repository</a>
+                    <a href="@sample.Url" target="_blank" rel="noopener noreferrer">@sample.Title</a>
                 }
             </div>
         }
@@ -88,6 +89,7 @@
 </details>
 
 @code {
+    [CascadingParameter] private Dictionary<string, WorkSample[]> Samples { get; set; } = [];
     [Parameter] public Experience? Role { get; set; }
 
     private string NodeId => Role is null ? CompetencyGraphBuilder.StandaloneProjectId(Model)

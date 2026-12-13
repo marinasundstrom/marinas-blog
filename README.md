@@ -142,7 +142,16 @@ the key. Set `title` for the index and add one or more `sections`, each with a
 related node ID. The article opens with the standard CV description. Use the story below it
 to explain a decision or a challenge without repeating the overview.
 
-Keep the role summary short. Put stories that explain the experience as a
+Lead the role summary with the work people needed to do and my part in it.
+Make it understandable on its own in a tailored CV. Mention a technology when
+it explains a responsibility or constraint. Leave the stack to the skills list.
+
+Use each project description to explain how the application worked or what
+I investigated. Check the contribution list before repeating details. When
+there is no project entry, keep the useful specifics in the role summary.
+Keep investigations, prototypes and released features distinct.
+
+Put stories that explain the experience as a
 whole or connect several projects on the experience article, where readers
 can find them directly. For example, testing BLIS Messenger also involved
 configuring the controller with BLIS Programmer. Keep project descriptions

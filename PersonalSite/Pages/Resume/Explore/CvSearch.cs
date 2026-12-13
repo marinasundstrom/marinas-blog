@@ -89,7 +89,9 @@ internal sealed class CvSearch
                 foreach (var edge in outgoing[parent?.Id ?? node.Id].Where(e => e.Type == "industry"))
                     fields.Add(new(nodes[edge.Target].Label));
 
-                foreach (var name in new[] { company, node.Employer ?? parent?.Employer })
+                var origin = outgoing[node.Id].FirstOrDefault(edge => edge.Type == "origin");
+                var originCompany = origin is null ? null : nodes[origin.Target].Label;
+                foreach (var name in new[] { company, node.Employer ?? parent?.Employer, originCompany })
                     if (!string.IsNullOrWhiteSpace(name))
                         fields.Add(new(name, Aliases: graph.CompanyAliases.GetValueOrDefault(name.Trim())));
 

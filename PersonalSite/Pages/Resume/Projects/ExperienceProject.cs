@@ -24,6 +24,9 @@ public class ExperienceProject
     [JsonPropertyName("description")]
     public string? Description { get; set; }
 
+    [JsonPropertyName("originCompany")]
+    public string? OriginCompany { get; set; }
+
     [JsonPropertyName("businessArea")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? BusinessArea { get; set; }
@@ -76,5 +79,6 @@ public enum ExperienceProjectType
     Independent,
     Educational,
     Freelance,
-    HiringAssessment
+    HiringAssessment,
+    SideProject
 }

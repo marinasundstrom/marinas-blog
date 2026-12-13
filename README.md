@@ -188,3 +188,14 @@ Leave `timelineHighlight` out for other projects. Readers can select **Show all
 projects** or visit `/cv/timeline?projects=all` to include them. The filter
 applies to both project tracks. Other activities and other CV views are unaffected.
 Use year precision for approximate dates and omit an unknown end date.
+
+## Project origins
+
+Use `originCompany` on a standalone project to record where it began. Match the
+company name in the CV so the Interactive CV can link the existing company and
+project in both directions. The project keeps its own dates and skills. The
+origin is searchable and does not establish a client assignment or ownership.
+
+Showroom is a `SideProject` that started between assignments at ESSIQ AB and
+continued independently. Keep the original branding in the description. Keep
+one project entry and preserve its ID as the project evolves.

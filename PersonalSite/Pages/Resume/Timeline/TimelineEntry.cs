@@ -34,9 +34,12 @@ internal record TimelineEntry(Track Track, DateTime Start, int LastYear, string 
             if (!TryProjectDate(project.StartDate, out var start)) continue;
             var hasEnd = TryProjectDate(project.EndDate, out var end);
             var period = !hasEnd && !project.Current ? $"Started {project.StartDate}" : project.FormatPeriod()!;
+            var detail = project.Type.Label();
+            if (!string.IsNullOrWhiteSpace(project.OriginCompany))
+                detail = $"{detail ?? "Project"} · Started at {project.OriginCompany}";
             yield return new(project.OpenSource ? Track.OpenSource : Track.Projects, start,
                 project.Current ? today.Year : hasEnd ? end.Year : start.Year,
-                period, project.Title, project.Type.Label(), Article(CompetencyGraphBuilder.StandaloneProjectId(project)),
+                period, project.Title, detail, Article(CompetencyGraphBuilder.StandaloneProjectId(project)),
                 project.TimelineHighlight);
         }
 

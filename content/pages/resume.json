@@ -2799,14 +2799,15 @@
             "id": "showroom",
             "title": "Showroom",
             "subtitle": "Presenting consultants to prospective customers",
-            "type": "Independent",
+            "type": "SideProject",
+            "originCompany": "ESSIQ AB",
             "startDate": "2018",
             "timelineHighlight": true,
             "repository": "https://github.com/marinasundstrom/showroom",
             "contexts": {
                 "Business systems": {}
             },
-            "description": "I explored how consultants could maintain their profiles, managers could present them to customers and customers could respond. I later brought parts of Showroom into YourBrand.",
+            "description": "I started Showroom between consulting assignments at ESSIQ and used ESSIQ’s branding for the first version. Consultants could maintain their profiles, managers could present them to prospective customers and customers could respond. I continued developing Showroom independently and later brought parts of it into YourBrand.",
             "skills": {
                 "Software Architecture": {
                     "keySkill": true,

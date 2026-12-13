@@ -252,10 +252,10 @@ public static class CompetencyGraphBuilder
 
         foreach (var project in resume.Projects)
         {
-            AddProject(
-                project,
-                StandaloneProjectId(project)
-            );
+            var id = StandaloneProjectId(project);
+            AddProject(project, id);
+            if (!string.IsNullOrWhiteSpace(project.OriginCompany))
+                AddEdge(id, AddCompany(project.OriginCompany), "origin");
         }
 
         return new CompetencyGraph(

@@ -10,6 +10,7 @@ const colors = {
 
 const structural = {
     applied: ["Demonstrated skill", "Demonstrated in"],
+    origin: ["Started at", "Projects started here"],
     contains: ["Contains project", "Part of experience"],
     employment: ["Employment experience", "Employer"],
     assignment: ["Client assignment", "Client company"],
@@ -168,6 +169,10 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     // Resolve work-project context from the complete graph, before filtering.
     const nodesById = new Map(allNodes.map(n => [n.id, n]));
     for (const edge of allEdges) {
+        if (edge.type === "origin") {
+            nodesById.get(endpoint(edge.source)).originCompany = nodesById.get(endpoint(edge.target)).label;
+            continue;
+        }
         if (edge.type !== "contains") continue;
         const parent = nodesById.get(endpoint(edge.source));
         const project = nodesById.get(endpoint(edge.target));
@@ -185,7 +190,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     // Resolve aliases after projects inherit the role's company and consulting employer.
     const aliases = new Map(Object.entries(data.companyAliases));
     for (const node of allNodes) {
-        const companies = node.type === "company" ? [node.label] : [node.company, node.employer];
+        const companies = node.type === "company" ? [node.label] : [node.company, node.employer, node.originCompany];
         node.aliases = companies.flatMap(name => aliases.get(name?.trim()) ?? []);
     }
 
@@ -863,7 +868,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         } else if (terms.length) {
             for (const node of allNodes) {
                 if (node.type !== "context" && !enabledTypes.has(node.type)) continue;
-                if ([node.label, ...metadata(node), ...node.aliases.map(alias => alias.name)].some(value =>
+                if ([node.label, node.originCompany ?? "", ...metadata(node), ...node.aliases.map(alias => alias.name)].some(value =>
                     terms.some(term => String(value).toLowerCase().includes(term))))
                     focused.add(node.id);
             }

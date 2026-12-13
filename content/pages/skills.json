@@ -343,10 +343,11 @@
             "Level": 3,
             "Comment": "Earlier experience building server-rendered web applications and business systems.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
             "LastDocumentedYear": 2016,
-            "FirstDocumentedYear": 2014,
+            "FirstDocumentedYear": 2013,
             "RelatedSkills": {
                 "ASP.NET": {
                     "Type": "PartOf"
@@ -1484,13 +1485,13 @@
     "Cloud and containers": {
         "Microsoft Azure": {
             "Level": 3,
-            "Comment": "Used Azure services in professional development and independent cloud application projects.",
+            "Comment": "I first explored Windows Azure around 2012–2013 with Mobile Services and Web Sites. I later configured cloud resources for my own applications and developed against existing Azure environments in client projects.",
             "Contexts": [
                 "Professional",
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2010,
+            "FirstDocumentedYear": 2012,
             "ExperienceSummary": "Experience with cloud-based applications and service integration",
             "RelatedSkills": {},
             "stacks": [

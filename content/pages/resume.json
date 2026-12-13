@@ -3040,8 +3040,12 @@
                 },
                 "Microsoft Azure": {
                     "keySkill": true,
-                    "description": "I hosted the service behind the tour guide on Windows Azure."
-                }
+                    "description": "I hosted the backend for the Windows Phone app on Windows Azure."
+                },
+                "ASP.NET MVC": {
+                    "description": "I built the backend for the tour guide in ASP.NET MVC."
+                },
+                "SQL Server": {}
             }
         },
         {

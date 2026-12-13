@@ -2150,16 +2150,6 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     text-wrap: balance;
 }
 
-.skill-graph[b-jidc5tlazw]  .story-title[data-project]::before {
-    content: attr(data-project);
-    display: block;
-    margin-bottom: .35rem;
-    color: var(--bs-secondary-color);
-    font-size: .875rem;
-    font-weight: 500;
-    letter-spacing: normal;
-}
-
 .skill-graph[b-jidc5tlazw]  .story-title a { color: inherit; }
 .skill-graph[b-jidc5tlazw]  .story-title a::after {
     content: "\a0→" / "";

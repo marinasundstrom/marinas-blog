@@ -1,69 +1,74 @@
 @page "/portfolio"
+@using System.Net.Http.Json
+@using System.Text.Json
+@using PersonalSite.Pages.Resume
 @inject HttpClient Http
+@inject ResumeService Resumes
+@inject ILogger<PortfolioPage> Logger
 
-@using PersonalSite.Markdown
+<PageMetadata Title="Portfolio" Description="@Description" Canonical="/portfolio" />
 
-<PageMetadata Title="Portfolio" Description="@Description" Canonical="@CanonicalUrl" />
-
-<div class="container" itemscope itemtype="https://schema.org/CollectionPage" itemid="@CanonicalUrl">
-
-    <link itemprop="url" href="@CanonicalUrl" />
-
-    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="@($"{SiteUrl}/#person")">
-
-        <meta itemprop="name" content="Marina Sundström" />
-        <link itemprop="url" href="@($"{SiteUrl}/about-me")" />
-
-    </span>
-
-    @if (projects is null)
+<div class="container portfolio" itemscope itemtype="https://schema.org/CollectionPage">
+    <meta itemprop="author" content="@SiteMetadata.Name" />
+    <meta itemprop="description" content="@Description" />
+    <link itemprop="url" href="@SiteMetadata.AbsoluteUrl("/portfolio")" />
+    <h1 itemprop="name">Portfolio</h1>
+    <p class="portfolio-intro">
+        Explore more on <a href="https://github.com/marinasundstrom">GitHub</a>
+        or watch <a href="https://youtube.com/playlist?list=PLLBU--06ftFqPiAwkg3VKa2fIEhNu7J4L">project demos on YouTube</a>.
+    </p>
+    @if (failed)
     {
-        <text>Loading portfolio...</text>
+        <p role="alert">Unable to load the portfolio.</p>
+        <button class="btn btn-outline-secondary" @onclick="LoadAsync">Retry</button>
+    }
+    else if (portfolio is null)
+    {
+        <p role="status">Loading portfolio…</p>
     }
     else
     {
-        <section>
-            <h1 itemprop="name">Portfolio</h1>
-
-            <p class="portfolio-intro" itemprop="description">
-                A selection of my software projects, most of them open source.
-                Explore more on <a href="https://github.com/marinasundstrom">GitHub</a>
-                or watch <a href="https://youtube.com/playlist?list=PLLBU--06ftFqPiAwkg3VKa2fIEhNu7J4L">project demos on YouTube</a>.
-            </p>
-
-            <div class="project-grid" itemprop="mainEntity" itemscope
-                 itemtype="https://schema.org/ItemList">
-
-                <meta itemprop="name" content="Software projects" />
-
-                @foreach (var project in projects)
-                {
-                    <ProjectView Project="project" />
-                }
-            </div>
-        </section>
+        @Section("Selected projects", portfolio.Projects)
+        @Section("Work samples", portfolio.Samples)
     }
 </div>
 
 @code {
-    private const string SiteUrl = SiteMetadata.SiteUrl;
+    private const string Description = "Software projects, source code and technical walkthroughs by Marina Sundström.";
+    private Portfolio? portfolio;
+    private bool failed;
 
-    private const string CanonicalUrl = $"{SiteUrl}/portfolio";
+    protected override Task OnInitializedAsync() => LoadAsync();
 
-    private const string Description =
-        "A portfolio of software projects by Marina Sundström, " +
-        "including open-source software, programming languages, " +
-        "developer tooling and distributed systems.";
-
-    IEnumerable<Project>? projects;
-
-    protected override async Task OnInitializedAsync()
+    private async Task LoadAsync()
     {
-        var json = await Http.GetStringAsync("/pages/portfolio.json");
-        var portfolio = PortfolioDocument.FromJson(json);
-
-        projects = portfolio.Projects
-            .OrderByDescending(p => p.Ongoing)
-            .ThenByDescending(p => p.EndDate);
+        failed = false;
+        try
+        {
+            var selection = Http.GetFromJsonAsync<PortfolioDocument>("/pages/portfolio.json");
+            var data = Resumes.LoadWithSamplesAsync();
+            await Task.WhenAll(selection, data);
+            portfolio = (await selection ?? throw new JsonException("Missing portfolio selection.")).Build(await data);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
+        {
+            Logger.LogWarning(ex, "Portfolio unavailable.");
+            failed = true;
+        }
     }
+
+    private RenderFragment Section(string title, PortfolioEntry[] entries) => @<text>
+        @if (entries.Length > 0)
+        {
+            <section>
+                <h2>@title</h2>
+                <div class="project-grid" itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList">
+                    @foreach (var entry in entries)
+                    {
+                        <ProjectView Entry="entry" />
+                    }
+                </div>
+            </section>
+        }
+    </text>;
 }

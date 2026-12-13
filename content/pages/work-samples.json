@@ -4,7 +4,8 @@
         "type": "TechnicalVideo",
         "url": "https://www.youtube.com/watch?v=FxrMKdSiIlg",
         "projects": ["service-discovery-demo"],
-        "skills": ["Service Discovery", "Distributed Systems", "ASP.NET Core"]
+        "skills": ["Service Discovery", "Distributed Systems", "ASP.NET Core"],
+        "description": "How two ASP.NET Core APIs register with Consul and a client finds them by name."
     },
     "service-discovery-sv": {
         "title": "Service discovery i .NET-applikationer (på svenska)",
@@ -20,5 +21,59 @@
         "description": "I show how the app’s Fluent UI interface works with its Web API.",
         "projects": ["maui-blazor-hybrid"],
         "skills": [".NET MAUI", "Blazor", "Mobile development"]
+    },
+    "checkedexceptions-handling": {
+        "title": "Handling checked exceptions in C#",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=ldJjMrqB8X4",
+        "projects": ["checkedexceptions"],
+        "skills": ["Roslyn", "Static Analysis"]
+    },
+    "checkedexceptions-refactoring": {
+        "title": "Surrounding code with try/catch in CheckedExceptions",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=6jPBXdMWjRs",
+        "projects": ["checkedexceptions"],
+        "skills": ["Roslyn"]
+    },
+    "yourbrand-v4": {
+        "title": "YourBrand v4",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=k6SftNnsILo",
+        "projects": ["yourbrand"]
+    },
+    "yourbrand-storefront": {
+        "title": "YourBrand storefront walkthrough",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=LJtzuaxEjA0",
+        "projects": ["yourbrand"]
+    },
+    "access-control-push": {
+        "title": "Access Control · Push notifications",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=9nb2P9FmH2Y",
+        "projects": ["access-control"],
+        "skills": ["Azure Notification Hubs"],
+        "description": "A demonstration of access events triggering notifications on a phone."
+    },
+    "access-control-web": {
+        "title": "Access Control · Web app",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=VlSKTeJASYc",
+        "projects": ["access-control"]
+    },
+    "audio-player-demo": {
+        "title": "Controlling network speakers with Xamarin.Forms",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=WcQDYZiyFVw",
+        "projects": ["audio-player"],
+        "skills": ["Xamarin.Forms", "Mobile development"]
+    },
+    "blis-story": {
+        "title": "Building software for emergency response",
+        "type": "Article",
+        "url": "https://www.sundstrom.dev/articles/building-software-for-emergency-response",
+        "projects": ["experience:Teleservice Skåne AB:2014-01-01:Software Developer:project:0:BLIS Messenger"],
+        "description": "How I tested a Windows messaging application with a BLIS BOSS controller and pagers."
     }
 }

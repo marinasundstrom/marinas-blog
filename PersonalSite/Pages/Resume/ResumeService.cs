@@ -42,7 +42,7 @@ public sealed class ResumeService(HttpClient http, ILogger<ResumeService> logger
         return new(resume, await skills);
     }
 
-    private async Task<ResumeData> LoadWithSamplesAsync()
+    internal async Task<ResumeData> LoadWithSamplesAsync()
     {
         var resume = LoadAsync();
         Dictionary<string, WorkSample> samples;
@@ -67,13 +67,18 @@ public sealed class ResumeService(HttpClient http, ILogger<ResumeService> logger
             .Select(pair => (pair.id, sample: new WorkSample("Source repository", WorkSampleType.SourceCode,
                 pair.project.Repository!)));
 
-        data.Document.WorkSamples = samples.Values
+        data.Document.SampleCatalog = samples.Where(pair => ValidUrl(pair.Value.Url))
+            .ToDictionary(pair => pair.Key, pair => pair.Value);
+        data.Document.WorkSamples = data.Document.SampleCatalog.Values
             .SelectMany(sample => sample.Targets().Select(id => (id, sample)))
             .Concat(repositories)
-            .Where(pair => Uri.TryCreate(pair.sample.Url, UriKind.Absolute, out var url) && url.Scheme is "https" or "http")
+            .Where(pair => ValidUrl(pair.sample.Url))
             .GroupBy(pair => pair.id)
             .ToDictionary(g => g.Key, g => g.Select(pair => pair.sample).DistinctBy(s => s.Url).ToArray());
         return data;
+
+        static bool ValidUrl(string value) =>
+            Uri.TryCreate(value, UriKind.Absolute, out var url) && url.Scheme is "https" or "http";
     }
 
     public async Task<InteractiveCvData> LoadInteractiveAsync()

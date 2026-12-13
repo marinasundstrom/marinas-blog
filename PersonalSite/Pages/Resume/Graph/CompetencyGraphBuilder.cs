@@ -177,6 +177,7 @@ public static class CompetencyGraphBuilder
                 Id: id,
                 Label: project.Title,
                 Logo: project.Logo,
+                Screenshots: project.Screenshots,
                 Type: parentId is null
                     ? "independent-project"
                     : "project",

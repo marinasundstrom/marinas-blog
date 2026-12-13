@@ -85,6 +85,20 @@ const sampleTypes = {
 };
 
 function appendWorkSamples(article, node) {
+    if (node.screenshots?.length) {
+        const gallery = append(article, "div");
+        gallery.className = "project-screenshots";
+        for (const shot of node.screenshots) {
+            const link = append(gallery, "a");
+            link.href = shot.src;
+            link.target = "_blank";
+            link.rel = "noopener";
+            const image = append(link, "img");
+            image.loading = "lazy";
+            image.src = shot.src;
+            image.alt = shot.alt;
+        }
+    }
     if (!node.samples.length) return;
     const section = append(article, "section");
     section.className = "graph-work-samples";

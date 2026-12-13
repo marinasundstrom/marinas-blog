@@ -1,4 +1,5 @@
 using PersonalSite.Pages.Resume.Education;
+using PersonalSite.Pages.Resume.Projects;
 using PersonalSite.Pages.Resume.Skills;
 
 namespace PersonalSite.Pages.Resume.Graph;
@@ -31,7 +32,8 @@ public record GraphNode(
     string? Employer = null,
     ArticleDetails? Article = null,
     string? Logo = null,
-    bool EmployerOnly = false
+    bool EmployerOnly = false,
+    ProjectScreenshot[]? Screenshots = null
 )
 {
     public string ArticlePath => InteractiveCvPage.ArticleUrl(Id);

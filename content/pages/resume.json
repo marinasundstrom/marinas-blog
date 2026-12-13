@@ -1776,6 +1776,8 @@
             "projects": [
                 {
                     "title": "BLIS Messenger",
+                    "screenshots": [{"src": "/assets/blis.png", "alt": "BLIS Messenger"}],
+                    "link": "https://www.addsecure.se/product/blis-boss/",
                     "productId": "blis-messenger",
                     "contexts": {
                         "Product development": {},
@@ -2018,7 +2020,24 @@
     ],
     "projects": [
         {
+            "id": "neoclr",
+            "link": "https://marinasundstrom.github.io/neoCLR/",
+            "title": "neoCLR",
+            "type": "Independent",
+            "subtitle": "An experimental managed runtime written in Rust",
+            "startDate": "2026-09",
+            "current": true,
+            "description": "An experimental managed runtime inspired by .NET, implemented in Rust. It includes an IL-style interpreter, typed bytecode verification, garbage collection, generics, reflection and native interoperability. The project explores runtime and type-system design and provides an experimental compilation target for Raven.",
+            "repository": "https://github.com/marinasundstrom/neoCLR",
+            "skills": {
+                "Rust": { "keySkill": true, "description": "I used Rust to implement the runtime and its interpreter." },
+                "Virtual machines": { "keySkill": true, "description": "I explored instruction execution, typed bytecode verification and garbage collection." },
+                "AI-assisted Software Engineering": {}
+            }
+        },
+        {
             "id": "checkedexceptions",
+            "screenshots": [{"src": "/assets/checkedexceptions.png", "alt": "Checked exceptions analyzer for C#"}],
             "title": "CheckedExceptions",
             "contexts": {
                 "Developer tooling": {},
@@ -2062,6 +2081,8 @@
         },
         {
             "id": "raven",
+            "screenshots": [{"src": "/assets/raven.png", "alt": "Raven"}],
+            "link": "https://marinasundstrom.github.io/raven/",
             "timelineHighlight": true,
             "title": "Raven",
             "contexts": {
@@ -2108,6 +2129,7 @@
         },
         {
             "id": "yourbrand",
+            "screenshots": [{"src": "/assets/yourbrand.png", "alt": "YourBrand"}, {"src": "/assets/eshop.png", "alt": "YourBrand storefront"}],
             "timelineHighlight": true,
             "title": "YourBrand",
             "contexts": {
@@ -2231,6 +2253,7 @@
         },
         {
             "id": "cloudshell",
+            "link": "https://marinasundstrom.github.io/CloudShell/",
             "timelineHighlight": true,
             "title": "CloudShell",
             "contexts": {
@@ -2319,6 +2342,8 @@
         },
         {
             "id": "myservicebus",
+            "screenshots": [{"src": "/assets/myservicebus.png", "alt": "MyServiceBus"}],
+            "link": "https://marinasundstrom.github.io/MyServiceBus/",
             "title": "MyServiceBus",
             "contexts": {
                 "Messaging middleware": { "comment": "I built a common messaging API for .NET and Java applications to send and receive messages through different brokers." },
@@ -2399,6 +2424,7 @@
         },
         {
             "id": "access-control",
+            "screenshots": [{"src": "/assets/accesscontrol.jpg", "alt": "Access Control"}],
             "timelineHighlight": true,
             "title": "Access Control",
             "contexts": {
@@ -2647,6 +2673,7 @@
         },
         {
             "id": "commuter",
+            "screenshots": [{"src": "/assets/commuter.jpg", "alt": "Commuter"}],
             "title": "Commuter",
             "type": "Independent",
             "openSource": true,
@@ -2686,6 +2713,7 @@
         },
         {
             "id": "audio-player",
+            "screenshots": [{"src": "/assets/audioplayer.png", "alt": "Audio Player app"}],
             "title": "Mobile remote for Axis network speakers",
             "contexts": {
                 "Device management": {}

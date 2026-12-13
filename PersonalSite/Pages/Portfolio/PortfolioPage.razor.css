@@ -1,16 +1,8 @@
-.portfolio-intro {
-    max-width: 65ch;
-    margin-block: 1rem 2rem;
-    color: var(--bs-secondary-color);
-}
+section { margin-top: clamp(1.75rem, 4vw, 3rem); }
+h2 { font-size: clamp(1.3rem, 2vw, 1.55rem); margin-bottom: 1.25rem; }
 
 .project-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
-    gap: 2rem clamp(2rem, 5vw, 4rem);
-}
-
-@media screen and (max-width: 575.98px) {
-    .portfolio-intro { margin-block: .75rem 1.25rem; }
-    .project-grid { row-gap: 1.25rem; }
+    gap: clamp(2rem, 4vw, 3rem);
 }

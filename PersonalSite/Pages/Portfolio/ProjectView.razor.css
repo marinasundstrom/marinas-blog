@@ -1,89 +1,35 @@
-article {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    border-top: 1px solid var(--site-rule);
-    padding-top: 1.5rem;
+article { min-width: 0; overflow-wrap: anywhere; }
+a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
 }
-
-h2 {
-    font-size: 1.4rem;
-    margin-bottom: .35rem;
-}
-
-.project-meta, .technologies {
-    color: var(--bs-secondary-color);
-    font-size: .85rem;
-}
-
-.project-description {
-    display: flow-root;
-}
-
-.preview {
-    float: right;
-    width: 35%;
-    margin: .25rem 0 .75rem 1rem;
-}
-
+a:focus-visible { outline: 2px solid var(--site-accent); outline-offset: .4rem; }
+a:hover h3, a:focus-visible h3 { color: var(--site-accent); }
 img {
+    display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: clamp(12rem, 22vw, 17rem);
     object-fit: contain;
     border-radius: .4rem;
     background: var(--bs-tertiary-bg);
-    border: 1px solid var(--site-rule);
+    margin-bottom: 1rem;
 }
-
-.preview:hover img {
-    border-color: var(--site-accent);
-}
-
-.project-links {
+h3 { font-size: clamp(1.2rem, 1.7vw, 1.4rem); margin-bottom: .35rem; }
+p { line-height: 1.55; margin-bottom: .75rem; }
+ul {
     display: flex;
     flex-wrap: wrap;
-    gap: .25rem 1rem;
-}
-
-.technologies {
+    gap: .35rem;
+    margin: 0;
     padding: 0;
     list-style: none;
-    margin: .75rem 0 .25rem;
+}
+li {
+    font-size: .8rem;
     font-weight: 500;
-}
-
-.technologies li {
-    display: inline;
-}
-
-.technologies li:not(:last-child)::after {
-    content: ", ";
-}
-
-.project-links a {
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    color: var(--site-accent);
-    min-height: 2.75rem;
-    font-weight: 600;
-    font-size: .9rem;
-}
-
-@media (max-width: 479.98px) {
-    .preview {
-        float: none;
-        display: block;
-        width: 100%;
-        margin: 0 0 1rem;
-    }
-
-    img {
-        aspect-ratio: 2 / 1;
-    }
-}
-
-@media screen and (max-width: 575.98px) {
-    article { padding-top: 1.125rem; }
-    h2 { font-size: var(--text-h2); }
-    .project-meta, .technologies { font-size: var(--text-sm); }
+    padding: .18rem .5rem;
+    border-radius: .3rem;
+    background: var(--skill-bg);
+    color: var(--bs-secondary-color);
 }

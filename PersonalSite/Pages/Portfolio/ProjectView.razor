@@ -1,74 +1,23 @@
-@using PersonalSite.Markdown
-
-<article itemprop="itemListElement" itemscope itemtype="@SchemaType">
-    <h2 itemprop="name">@Project.Name</h2>
-    <p class="project-meta">
-        @(Project.For ?? Project.Type)
-        @if (Project.StartDate is { } start)
+<article itemprop="itemListElement" itemscope itemtype="https://schema.org/CreativeWork">
+    <a itemprop="url" href="@Entry.ArticlePath" aria-label="@Entry.Title">
+        @if (Entry.Preview is { } image)
         {
-            <text> · </text><time datetime="@start.ToString("yyyy-MM")">@start.ToString("MMM yyyy")</time>
+            <img src="@image.Src" alt="@image.Alt" itemprop="image" loading="lazy" />
         }
-        @if (Project.Ongoing)
+        <h3 itemprop="name">@Entry.Title</h3>
+        <p itemprop="description">@Entry.Description</p>
+        @if (Entry.Skills.Length > 0)
         {
-            <text> – Present</text>
+            <ul aria-label="Key skills">
+                @foreach (var skill in Entry.Skills)
+                {
+                    <li itemprop="keywords">@skill</li>
+                }
+            </ul>
         }
-        else if (Project.EndDate is { } end)
-        {
-            <text> – </text><time datetime="@end.ToString("yyyy-MM")">@end.ToString("MMM yyyy")</time>
-        }
-    </p>
-
-    <div class="project-description" itemprop="description">
-        @if (Project.Image is not null)
-        {
-            <a class="preview" href="@Project.Image" target="_blank" rel="noopener" aria-label="View @Project.Name screenshot">
-                <img src="@Project.Image" alt="@Project.Name" itemprop="image" loading="lazy" />
-            </a>
-        }
-        <MarkdownView Content="@(Project.Description.Split('\n').First())" Truncate="true" />
-    </div>
-
-    @if (Project.Skills is { } skills)
-    {
-        <ul class="technologies" aria-label="Technologies">
-            @foreach (var skill in skills.Platforms ?? [])
-            {
-                <li itemprop="keywords">@skill</li>
-            }
-            @foreach (var language in skills.ProgrammingLanguages ?? [])
-            {
-                <li itemprop="@(IsSourceCode ? "programmingLanguage" : "keywords")">@language</li>
-            }
-            @foreach (var skill in (skills.Frameworks ?? []).Concat(skills.Applications ?? []).Concat(skills.Technologies ?? []))
-            {
-                <li itemprop="keywords">@skill</li>
-            }
-        </ul>
-    }
-
-    <div class="project-links">
-        @foreach (var link in Project.Links)
-        {
-            var (icon, property) = link.Type switch
-            {
-                var type when type.Contains("YouTube") => ("fab fa-youtube", "subjectOf"),
-                var type when type.Contains("GitHub") => ("fab fa-github", IsSourceCode ? "codeRepository" : "url"),
-                var type when type.Contains("Website") => ("fas fa-globe", "url"),
-                _ => ("fas fa-link", null)
-            };
-            <a href="@link.Url" target="_blank" rel="noopener" itemprop="@property">
-                <i class="@icon" aria-hidden="true"></i> @link.Name
-            </a>
-        }
-    </div>
+    </a>
 </article>
 
 @code {
-    [Parameter, EditorRequired]
-    public Project Project { get; set; } = null!;
-
-    [Parameter]
-    public string SchemaType { get; set; } = "https://schema.org/CreativeWork";
-
-    private bool IsSourceCode => SchemaType.Split(' ').Contains("https://schema.org/SoftwareSourceCode");
+    [Parameter, EditorRequired] public PortfolioEntry Entry { get; set; } = null!;
 }

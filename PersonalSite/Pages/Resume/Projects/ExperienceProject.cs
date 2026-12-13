@@ -18,6 +18,8 @@ internal record StandaloneEntry(ExperienceProject Project, StandaloneProject? Pa
 
 public record HiringAssessment(string Company, string? Comment = null);
 
+public record ProjectScreenshot(string Src, string Alt);
+
 public class ExperienceProject
 {
     [JsonPropertyName("assessmentFor")]
@@ -66,8 +68,8 @@ public class ExperienceProject
     [JsonPropertyName("achievements")]
     public Achievement[] Achievements { get; set; } = [];
 
-    [JsonPropertyName("portfolioId")]
-    public string? PortfolioId { get; set; }
+    [JsonPropertyName("screenshots")]
+    public ProjectScreenshot[] Screenshots { get; set; } = [];
 
     [JsonPropertyName("id")]
     public string? Id { get; set; }

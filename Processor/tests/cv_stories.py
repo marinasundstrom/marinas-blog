@@ -46,6 +46,18 @@ for key, sample in samples.items():
         assert name in skills, (key, name)
 
 
+portfolio = read("portfolio")
+for field, catalog in [("featuredProjects", projects), ("featuredSamples", samples)]:
+    selection = portfolio[field]
+    assert len(selection) == len(set(selection)), (field, "duplicate selection")
+    assert not set(selection).difference(catalog), (field, set(selection).difference(catalog))
+
+for key, project in projects.items():
+    for image in project.get("screenshots", []):
+        assert image["alt"].strip() and image["src"].startswith("/assets/"), key
+        assert (pages.parents[1] / "PersonalSite" / "wwwroot" / image["src"].lstrip("/")).is_file(), image
+
+
 education_ids = {entry["id"] for entry in resume["education"]}
 assert len(education_ids) == len(resume["education"]) and all(education_ids), "Missing or duplicate education ID"
 

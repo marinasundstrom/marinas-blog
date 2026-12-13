@@ -872,3 +872,18 @@
 @media (max-width: 575px) {
     .skill-graph ::deep .graph-work-samples li { grid-template-columns: minmax(0, 1fr); }
 }
+
+.skill-graph ::deep .project-screenshots {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.skill-graph ::deep .project-screenshots a { min-width: 0; }
+.skill-graph ::deep .project-screenshots img {
+    width: min(100%, 22rem);
+    max-height: 14rem;
+    object-fit: contain;
+    border-radius: .35rem;
+    border: 1px solid var(--site-rule);
+}

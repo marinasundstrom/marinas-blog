@@ -134,6 +134,12 @@ skills from their displayed roles and projects.
 Run `python3 Processor/tests/contexts.py` to validate references and search names,
 then sync the content using the Processor.
 
+## Portfolio
+
+Choose previews in display order in `content/pages/portfolio.json`. Use CV graph project IDs in `featuredProjects` and keys from `work-samples.json` in `featuredSamples`. Each preview opens the project article. A sample uses its first linked project or, for skill-only samples, its first linked skill.
+
+Projects supply the subtitle, key skills and optional `screenshots` (each with `src` under `/assets/` and descriptive `alt` text). Portfolio uses the first screenshot. The article shows the gallery and individual work sample links.
+
 ## CV work samples
 
 [work-samples.json](content/pages/work-samples.json) stores one entry per artifact.

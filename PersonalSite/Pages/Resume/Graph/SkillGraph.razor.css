@@ -795,16 +795,6 @@
     text-wrap: balance;
 }
 
-.skill-graph ::deep .story-title[data-project]::before {
-    content: attr(data-project);
-    display: block;
-    margin-bottom: .35rem;
-    color: var(--bs-secondary-color);
-    font-size: .875rem;
-    font-weight: 500;
-    letter-spacing: normal;
-}
-
 .skill-graph ::deep .story-title a { color: inherit; }
 .skill-graph ::deep .story-title a::after {
     content: "\a0→" / "";

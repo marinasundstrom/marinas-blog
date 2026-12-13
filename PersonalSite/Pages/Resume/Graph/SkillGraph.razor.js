@@ -397,8 +397,6 @@ function appendStories(header, node, nodes, open) {
         heading.className = "story-title";
         heading.id = `story-${story.id}`;
         heading.tabIndex = -1;
-        if (location.hash === "#" + heading.id && ["project", "independent-project"].includes(node.type))
-            heading.dataset.project = node.label;
         const projects = (story.projects ?? []).map(id => nodes.get(id)).filter(Boolean);
         const project = projects[0];
         const role = nodes.get(story.roleId);

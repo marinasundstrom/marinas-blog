@@ -36,12 +36,13 @@ internal sealed class CvSearch
         contexts.Values.OrderBy(node => node.Label).GroupBy(node => node.Category).OrderBy(group => group.Key);
 
     private readonly ILookup<string, GraphNode> relatedSkills;
+    private readonly Dictionary<string, HashSet<string>> evidenceLabels;
 
     public IEnumerable<GraphNode> Suggestions(string[] terms) => terms.Select(Skill)
         .Where(skill => skill?.Category is "Fields" or "Competence areas")
         .SelectMany(skill => relatedSkills[skill!.Id])
         .DistinctBy(skill => skill.Id)
-        .Where(skill => !terms.Contains(skill.Label, StringComparer.OrdinalIgnoreCase))
+        .Where(skill => !terms.Any(term => evidenceLabels.GetValueOrDefault(term)?.Contains(skill.Label) == true))
         .OrderByDescending(skill => skill.Level)
         .ThenBy(skill => skill.Label, StringComparer.OrdinalIgnoreCase)
         .Take(6);
@@ -64,6 +65,12 @@ internal sealed class CvSearch
         var nodes = graph.Nodes.ToDictionary(n => n.Id);
         skills = graph.Nodes.Where(n => n.Type == "skill")
             .ToDictionary(n => n.Label, StringComparer.OrdinalIgnoreCase);
+        // Match the same descendants as the skill article, without adding inferred
+        // fields to entries or changing the notes and levels of the applied skills.
+        evidenceLabels = skills.Values.ToDictionary(skill => skill.Label,
+            skill => (skill.Article?.Specializations ?? []).Select(id => nodes[id].Label)
+                .Append(skill.Label).ToHashSet(StringComparer.OrdinalIgnoreCase),
+            StringComparer.OrdinalIgnoreCase);
         contexts = graph.Nodes.Where(n => n.Type == "context")
             .ToDictionary(n => n.Label, StringComparer.OrdinalIgnoreCase);
         var outgoing = graph.Edges.ToLookup(e => e.Source);
@@ -105,7 +112,9 @@ internal sealed class CvSearch
 
         var documented = entries.SelectMany(entry => entry.Fields)
             .Where(field => field.IsSkill).Select(field => field.Label).ToHashSet();
-        SkillsByCategory = skills.Values.Where(skill => documented.Contains(skill.Label))
+        var searchable = skills.Values.Where(skill => evidenceLabels[skill.Label].Overlaps(documented))
+            .Select(skill => skill.Label).ToHashSet();
+        SkillsByCategory = skills.Values.Where(skill => searchable.Contains(skill.Label))
             .GroupBy(skill => skill.Category ?? "Other")
             .OrderBy(group => group.Key, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(group => group.Key, group => group.Select(skill => skill.Label)
@@ -113,7 +122,7 @@ internal sealed class CvSearch
 
         relatedSkills = graph.Edges.Where(edge => edge.Type == "related")
             .SelectMany(edge => new[] { (edge.Source, edge.Target), (edge.Target, edge.Source) })
-            .Where(pair => documented.Contains(nodes[pair.Item2].Label))
+            .Where(pair => searchable.Contains(nodes[pair.Item2].Label))
             .ToLookup(pair => pair.Item1, pair => nodes[pair.Item2]);
     }
 
@@ -153,8 +162,10 @@ internal sealed class CvSearch
             {
                 if ((skill?.Level ?? 0) < minimum) continue;
                 // A related product or project title cannot establish a named skill's proficiency.
-                var fields = entry.Fields.Where(f => skill is null ? !f.IsContext && f.Matches(pattern)
-                    : f.IsSkill && f.Label == skill.Label).ToArray();
+                var fields = skill is null
+                    ? entry.Fields.Where(f => !f.IsContext && f.Matches(pattern)).ToArray()
+                    : entry.Fields.Where(f => f.IsSkill && evidenceLabels[skill.Label].Contains(f.Label))
+                        .OrderByDescending(f => f.Label == skill.Label).ToArray();
                 if (fields.Length > 0) found.Add(term, fields);
             }
             if (found.Count > filters.Length || (filters.Length > 0 && criteria.Length == 0))

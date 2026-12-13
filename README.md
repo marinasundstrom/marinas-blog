@@ -168,6 +168,12 @@ doesn't establish full-stack experience. A tool such as Xamarin.Forms is
 `UsedFor` mobile development. Keep specialization links to immediate parents
 and avoid cycles.
 
+Full CV, Interactive CV and Explore CV follow `SpecializationOf` through all
+levels. A search for Software development includes Mobile development work.
+The reverse search stays specific to mobile work. Each role or project appears
+once, with notes attributed to the skills actually recorded. A minimum level
+applies to the selected skill's own assessment.
+
 Run `dotnet run --project Processor -- --skill-coverage` for a read-only report on
 `content/pages/resume.json`. It counts each use of a skill separately and lists missing
 notes for roles, projects within roles and standalone projects. Key skills appear first.

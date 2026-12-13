@@ -110,6 +110,10 @@
                             }
                         </div>
                     }
+                    @if (entered.Any(t => search.Skill(t)?.Article?.Specializations is { Length: > 0 }))
+                    {
+                        <small class="d-block mt-2">Results include work that uses a specialization of a selected skill.</small>
+                    }
                     @if (tailor && entered.Any(t => search.Skill(t) != null))
                     {
                         <ul class="selected-skills">
@@ -311,7 +315,13 @@
                             <label>
                                 <input type="checkbox" checked="@included.Contains(entry.Node.Id)"
                                        @onchange="e => SetIncluded(entry.Node.Id, e.Value is true)" />
-                                <span>@entry.Title <small>@entry.Kind · @entry.Period</small></span>
+                                <span>
+                                    @entry.Title <small>@entry.Kind · @entry.Period</small>
+                                    @if (match.Evidence.Any(e => e.IsSkill && !terms.Contains(e.Label, StringComparer.OrdinalIgnoreCase)))
+                                    {
+                                        <small>@string.Join(" · ", match.Evidence.Where(e => e.IsSkill).Select(e => e.Label))</small>
+                                    }
+                                </span>
                             </label>
                         }
                     </details>

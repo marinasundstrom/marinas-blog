@@ -3239,7 +3239,10 @@
             "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/finance-app",
             "integratedInto": "independent:yourbrand",
-            "description": "I started with a bookkeeping view to explore how to record transactions using the Swedish BAS chart of accounts. I later added invoicing. The application became the basis for the finance module in YourBrand.",
+            "influencedBy": {
+                "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I had worked on accounting and invoicing as part of Nordengren AI’s commerce platform."
+            },
+            "description": "I built a bookkeeping application using the Swedish BAS chart of accounts. I later added invoicing, and the application became the basis for YourBrand’s finance module.",
             "skills": {
                 "ASP.NET Core": {
                     "keySkill": true
@@ -3252,6 +3255,9 @@
                 "Blazor": {
                     "keySkill": true,
                     "description": "I built the bookkeeping and invoice views with MudBlazor."
+                },
+                "User Experience": {
+                    "description": "I studied how Bokio and Fortnox presented bookkeeping tasks when designing the interface."
                 },
                 "MudBlazor": {},
                 ".NET": {},
@@ -3273,9 +3279,15 @@
             "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/product-catalog",
             "integratedInto": "independent:yourbrand",
-            "description": "When should an offer price replace a product’s regular price? I built a separate catalogue to explore pricing rules and how customers could configure a product by choosing among options.",
+            "influencedBy": {
+                "independent:finance-app": "Working on Finance App prompted me to try building a product configurator with the same technologies.",
+                "independent:coffee-shop": "I had explored product variants and discounts in Coffee Shop.",
+                "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I drew on my experience modelling products for Nordengren AI’s commerce platform."
+            },
+            "description": "I built a product configurator where customers could choose options and see how their choices affected the price. I also explored when an offer price should replace the regular price.",
             "skills": {
                 "ASP.NET Core": {
+                    "description": "I built the APIs that supplied product data to the configurator.",
                     "keySkill": true
                 },
                 "C#": {},
@@ -3286,7 +3298,7 @@
                 },
                 "Blazor": {
                     "keySkill": true,
-                    "description": "I built forms for editing products, options and variants."
+                    "description": "I built the configurator views and their selection logic in Blazor WebAssembly, along with forms for editing products, options and variants."
                 },
                 "Bootstrap": {
                     "description": "I built the first version of the catalogue interface with Bootstrap before switching to MudBlazor."
@@ -3308,7 +3320,10 @@
             "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/TimeReport",
             "integratedInto": "independent:yourbrand",
-            "description": "I built a time reporting application where people could record hours against activities on a project. It brought project membership, timesheets and expense reporting together.",
+            "influencedBy": {
+                "independent:finance-app": "I followed up Finance App and Product Catalog with a time reporting application using the same technologies."
+            },
+            "description": "I built a time reporting application for recording hours against project activities. It brought project membership, timesheets and expense reporting together.",
             "skills": {
                 "ASP.NET Core": {
                     "keySkill": true

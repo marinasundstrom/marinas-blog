@@ -114,7 +114,8 @@
                     @SectionToggle("Activities", activities.Count)
                     @foreach (var (nodeId, parent, activity) in activities)
                     {
-                        <SkillApplication NodeId="@nodeId" Title="@activity.Title" Period="@activity.Period" Subtitle="@parent" />
+                        <SkillApplication NodeId="@nodeId" Title="@activity.Title" Period="@activity.Period"
+                                          Subtitle="@(activity.Role is null ? parent : $"{activity.Role} · {parent}")" />
                     }
                 </details>
             }

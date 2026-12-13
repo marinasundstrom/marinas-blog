@@ -118,7 +118,7 @@ for owner in [*experiences.values(), *projects.values(), *resume["education"]]:
     assert isinstance(activities, list)
     for activity in activities:
         assert isinstance(activity, dict) and activity["title"].strip(), activity
-        for field in ("period", "note"):
+        for field in ("period", "note", "role"):
             if field in activity:
                 assert isinstance(activity[field], str) and activity[field].strip(), activity
         names = activity.get("skills", [])

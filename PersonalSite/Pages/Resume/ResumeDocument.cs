@@ -6,7 +6,7 @@ using PersonalSite.Pages.Resume.Projects;
 
 namespace PersonalSite.Pages.Resume;
 
-public record CvActivity(string Title, string? Note = null, string? Period = null, string[]? Skills = null);
+public record CvActivity(string Title, string? Note = null, string? Period = null, string[]? Skills = null, string? Role = null);
 
 public record CompanyProfile(string Description, string? WebsiteTitle = null);
 

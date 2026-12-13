@@ -138,12 +138,16 @@ then sync the content using the Processor.
 
 An experience, project (including a sub-project) or education entry can list
 side activities such as workshops, talks and student exchanges in `resume.json`.
-Only the title is required. Use the existing skill names from `skills.json`.
+Only the title is required. Use `role` for the capacity in which you took part
+(such as Participant, Member or Speaker). Record individual events separately
+when their dates or roles differ from the membership period.
+Use the existing skill names from `skills.json`.
 
 ```json
 "activities": [
     {
         "title": "Introduction to Azure Functions",
+        "role": "Participant",
         "period": "2022",
         "note": "I tried Azure Functions in a workshop before Nexer’s internal hackathon.",
         "skills": ["Azure Functions"]

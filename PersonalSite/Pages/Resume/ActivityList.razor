@@ -7,6 +7,10 @@
             {
                 <li>
                     <strong>@activity.Title</strong>
+                    @if (activity.Role is { } role)
+                    {
+                        <span class="text-body-secondary"> · @role</span>
+                    }
                     @if (activity.Period is { } period)
                     {
                         <span class="text-body-secondary"> · @period</span>

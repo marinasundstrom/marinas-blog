@@ -1682,7 +1682,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                     for (const activity of edge.source.article.activities) {
                         if (activity.skills?.includes(selected.label))
                             item.append("div").attr("class", "graph-meta")
-                                .text([activity.title, activity.period].filter(Boolean).join(" · "));
+                                .text([activity.title, activity.role, activity.period].filter(Boolean).join(" · "));
                     }
                 }
                 continue;
@@ -1916,6 +1916,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             for (const entry of entries) {
                 const item = list.append("li");
                 item.append("strong").text(entry.title);
+                if (entry.role) item.append("span").attr("class", "graph-meta").text(` · ${entry.role}`);
                 if (entry.period) item.append("span").attr("class", "graph-meta").text(` · ${entry.period}`);
                 if (entry.currentProficiency)
                     item.append("span").attr("class", "graph-meta").text(` · ${entry.currentProficiency} today`);

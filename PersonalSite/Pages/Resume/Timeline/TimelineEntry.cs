@@ -36,7 +36,7 @@ internal record TimelineEntry(Track Track, DateTime? Start, int? LastYear, strin
 
                 var detail = start is null && ownerPeriod is not null ? $"{owner} ({ownerPeriod})" : owner;
                 yield return new(Track.Activities, start, lastYear, activity.Period ?? "",
-                    activity.Title, detail, url);
+                    activity.Title, activity.Role is null ? detail : $"{activity.Role} · {detail}", url);
             }
         }
 

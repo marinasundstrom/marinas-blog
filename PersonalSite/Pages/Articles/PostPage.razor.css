@@ -16,6 +16,21 @@
     display: none;
 }
 
+@media screen and (max-width: 991.98px) {
+    .main { --toc-height: 2.9rem; }
+
+    .toc {
+        position: sticky;
+        top: var(--header-height);
+        z-index: 20;
+        background: var(--bs-body-bg);
+    }
+
+    .main:has(.toc nav a) .page-content ::deep section[id] {
+        scroll-margin-top: var(--toc-height);
+    }
+}
+
 @media (min-width: 992px) {
     .main {
         gap: 2rem clamp(2.5rem, 5vw, 5rem);

@@ -62,7 +62,7 @@ nav ::deep a:focus-visible {
         align-items: center;
         justify-content: space-between;
         width: 100%;
-        min-height: 2.9rem;
+        min-height: var(--toc-height);
         padding: 0;
         border: 0;
         border-block: 1px solid var(--site-rule);
@@ -77,7 +77,15 @@ nav ::deep a:focus-visible {
     }
 
     nav {
-        margin-top: .75rem;
+        position: absolute;
+        inset: 100% 0 auto;
+        max-height: min(60dvh, 100dvh - var(--header-offset) - var(--toc-height));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-block: .5rem;
+        background: var(--bs-body-bg);
+        border-bottom: 1px solid var(--site-rule);
+        box-shadow: 0 .5rem 1rem rgb(0 0 0 / 8%);
     }
 
     nav ::deep a {

@@ -11,7 +11,7 @@
     },
     "service-discovery-sv": {
         "language": "Swedish",
-        "portfolioTitle": "Så hittar .NET-tjänster varandra med Steeltoe",
+        "portfolioTitle": "Service discovery i .NET-applikationer med Steeltoe",
         "title": "Service discovery i .NET-applikationer (på svenska)",
         "type": "TechnicalVideo",
         "url": "https://www.youtube.com/watch?v=ZGOn-SDGQ4k",

@@ -115,6 +115,11 @@
                 {
                     "id": "0:My Pages",
                     "title": "Mina sidor – Customer self-service portal",
+                    "influencedBy": {
+                        "independent:yourbrand": "I drew on YourBrand’s application structure when setting up the portal.",
+                        "independent:yourbrand-cloud": "I first worked with static server-side rendering in Blazor during the storefront rewrite.",
+                        "experience:Nordengren AI:2020-02-01:Software Developer:project:0:Insurance commerce website": "I drew on my earlier BankID integration when connecting the Blazor sign-in screens to Solid Försäkring’s service."
+                    },
                     "contexts": {
                         "Small team": {},
                         "Greenfield development": {},
@@ -3421,7 +3426,7 @@
                 "ASP.NET Core": {},
                 "C#": {},
                 "Blazor": {
-                    "description": "I migrated the storefront from Blazor WebAssembly to server-side rendering."
+                    "description": "I moved the storefront from Blazor WebAssembly to static server-side rendering (SSR). The server rendered Blazor components as HTML. Interactivity was opt-in."
                 },
                 "Event-Driven Architecture": {
                     "description": "The cart service listened for catalogue changes to keep its local prices, VAT and product details up to date."

@@ -3070,6 +3070,19 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     overflow-wrap: anywhere;
 }
 
+.skill-paths[b-3cudz3z09g] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .1rem .5rem;
+    margin-bottom: .5rem;
+    line-height: 1.9;
+}
+
+.skill-paths a[b-3cudz3z09g] {
+    display: inline-block;
+    font-weight: 600;
+}
+
 .skill-description p[b-3cudz3z09g] {
     margin: .25rem 0 .5rem;
 }

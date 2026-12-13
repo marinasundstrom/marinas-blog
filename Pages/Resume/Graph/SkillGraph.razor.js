@@ -252,6 +252,14 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         node.aliases = companies.flatMap(name => aliases.get(name?.trim()) ?? []);
     }
 
+    // Include the period when the same role or project occurs more than once.
+    const labelCounts = d3.rollup(allNodes, group => group.length, experienceLabel);
+    function completionLabel(node) {
+        const name = experienceLabel(node);
+        return node.period && labelCounts.get(name) > 1 ? `${name} · ${node.period}` : name;
+    }
+    const completions = new Map(allNodes.map(node => [completionLabel(node).toLowerCase(), node]));
+
     const width = Math.max(container.clientWidth, 300);
     const height = 650;
 
@@ -351,7 +359,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         .attr("type", "search").attr("role", "combobox").attr("autocomplete", "off")
         .attr("aria-autocomplete", "list").attr("aria-controls", listId).attr("aria-expanded", "false")
         .attr("class", "form-control form-control-sm")
-        .attr("placeholder", "Search the CV…").property("value", initialQuery);
+        .attr("placeholder", "Search the CV, separated by commas…").property("value", initialQuery);
     const matches = field.append("div").attr("class", "graph-matches").property("hidden", true);
     const matchCount = matches.append("small").attr("role", "status");
     const results = matches.append("div").attr("role", "listbox").attr("id", listId)
@@ -524,13 +532,17 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         showSelection();
     }
 
-    function selectMatch(id) {
-        closeSuggestions();
-        search.property("value", "");
-        selectNode(id);
+    function selectMatch(node) {
+        const { before, after } = currentTerm();
+        const prefix = [...before, completionLabel(node)].join(", ") + ", ";
+        search.property("value", prefix + (after.length ? after.join(", ") + ", " : ""));
+        selectNode(node.id);
         pendingCenter = simulation.alpha() > simulation.alphaMin();
         centerSelected();
-        reveal(selection, readArticle);
+        const input = search.node();
+        input.focus({ preventScroll: true });
+        input.setSelectionRange(prefix.length, prefix.length);
+        closeSuggestions();
     }
 
     function openArticle(id) {
@@ -927,17 +939,31 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         syncUrl();
         shareStatus.text("");
         shareLink.style("display", "none");
-        const terms = searchTerms();
+        const terms = search.property("value").toLowerCase().split(/[,;|]/).map(term => term.trim());
+        const fragment = terms.pop();
         const focused = new Set();
-        if (selectedId) focused.add(selectedId);
-        else if (terms.length) {
-            for (const node of matchingNodes(terms)) focused.add(node.id);
+        const partial = fragment ? [fragment] : [];
+        for (const term of terms.filter(Boolean)) {
+            const node = completions.get(term);
+            if (node) focused.add(node.id);
+            else partial.push(term);
+        }
+        if (partial.length) {
+            for (const node of matchingNodes(partial)) focused.add(node.id);
+        }
+        // A separate canvas selection takes precedence over the search.
+        if (selectedId && !focused.has(selectedId)) {
+            focused.clear();
+            focused.add(selectedId);
         }
 
-        const active = selectedId !== null || terms.length > 0;
+        const active = selectedId !== null || terms.some(Boolean) || !!fragment;
         const neighbors = new Set(focused);
+        const selectedNeighbors = new Set();
 
         for (const edge of links) {
+            if (edge.source.id === selectedId) selectedNeighbors.add(edge.target.id);
+            if (edge.target.id === selectedId) selectedNeighbors.add(edge.source.id);
             if (focused.has(edge.source.id))
                 neighbors.add(edge.target.id);
 
@@ -965,17 +991,24 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                 focused.has(d.id) ? 3 : 1.5);
 
         nodeSelection.attr("aria-pressed", d => String(d.id === selectedId));
-        renderSelection(nodesById.get(selectedId), neighbors.size - 1);
+        renderSelection(nodesById.get(selectedId), selectedNeighbors.size);
     }
 
-    function searchTerms() {
-        return search.property("value").toLowerCase().split(/[,;|]+/).map(term => term.trim()).filter(Boolean);
+    function currentTerm() {
+        const input = search.node();
+        const terms = input.value.split(/[,;|]/).map(term => term.trim());
+        const index = input.value.slice(0, input.selectionStart).split(/[,;|]/).length - 1;
+        return {
+            before: terms.slice(0, index).filter(Boolean),
+            fragment: terms[index].toLowerCase(),
+            after: terms.slice(index + 1).filter(Boolean)
+        };
     }
 
     function matchingNodes(terms) {
         return allNodes.filter(node => {
             if (node.type !== "context" && !enabledTypes.has(node.type)) return false;
-            const fields = [node.label, node.projectCompany, ...metadata(node), ...node.aliases.map(alias => alias.name)];
+            const fields = [completionLabel(node), node.projectCompany, ...metadata(node), ...node.aliases.map(alias => alias.name)];
             return fields.some(value => value && terms.some(term => value.toLowerCase().includes(term)));
         });
     }
@@ -987,18 +1020,21 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
     }
 
     function suggest() {
-        const terms = searchTerms();
+        const { before, fragment, after } = currentTerm();
         closeSuggestions();
-        if (!terms.length) return;
+        if (!fragment) return;
+        const existing = new Set([...before, ...after].map(term => term.toLowerCase()));
         const rank = node => {
             // Assignments inherit aliases for discovery, but only the company owns the name.
             const names = [node.label.toLowerCase()];
             if (node.type === "company") names.push(...node.aliases.map(alias => alias.name.toLowerCase()));
-            if (names.some(name => terms.includes(name))) return 0;
-            if (names.some(name => terms.some(term => name.startsWith(term)))) return 1;
+            if (names.includes(fragment)) return 0;
+            if (names.some(name => name.startsWith(fragment))) return 1;
             return 2;
         };
-        const items = matchingNodes(terms).map(node => ({ node, rank: rank(node) }))
+        const items = matchingNodes([fragment])
+            .filter(node => !existing.has(completionLabel(node).toLowerCase()))
+            .map(node => ({ node, rank: rank(node) }))
             .sort((a, b) => a.rank - b.rank).map(item => item.node);
         matchCount.text(items.length ? `${items.length} ${items.length === 1 ? "match" : "matches"}` : "No matches");
         results.selectAll("button").data(items, d => d.id).join(enter =>
@@ -1016,7 +1052,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                     if (node.period) append(meta, "span", node.period).className = "result-period";
                 })
                 .on("mousedown", event => event.preventDefault())
-                .on("click", (_, d) => selectMatch(d.id))
+                .on("click", (_, d) => selectMatch(d))
         ).attr("id", (_, i) => `${listId}-${i}`).attr("aria-selected", "false");
         matches.property("hidden", false).property("scrollTop", 0);
         search.attr("aria-expanded", "true");
@@ -1041,7 +1077,7 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         if (!count || matches.property("hidden")) return;
         event.preventDefault();
         if (key === "Enter") {
-            selectMatch(options.data()[Math.max(0, activeIndex)].id);
+            selectMatch(options.data()[Math.max(0, activeIndex)]);
             return;
         }
         if (key === "ArrowDown") activeIndex = (activeIndex + 1) % count;

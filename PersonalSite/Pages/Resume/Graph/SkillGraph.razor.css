@@ -588,6 +588,23 @@
     font-size: .9rem;
 }
 
+.skill-graph ::deep .example-samples {
+    align-items: baseline;
+    color: var(--bs-secondary-color);
+    font-size: .875rem;
+}
+
+.skill-graph ::deep .example-samples a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .35rem;
+    color: var(--site-accent);
+    font-weight: 600;
+    padding-block: .25rem;
+}
+
+.skill-graph ::deep .example-samples .oi { font-size: .8em; }
+
 /* Let circles remain reachable through overlapping labels in the overview. */
 .skill-graph ::deep .graph-label-link text {
     pointer-events: bounding-box;
@@ -727,13 +744,41 @@
     color: var(--site-accent);
 }
 
+.skill-graph ::deep .story-order {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+    color: var(--bs-secondary-color);
+    font-size: .875rem;
+}
+
+.skill-graph ::deep .story-order select { width: auto; }
+
+.skill-graph ::deep .story-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 2rem;
+    max-width: 74ch;
+}
+
+.skill-graph ::deep .story-heading h2 { margin: 0; font-size: 1.25rem; }
+.skill-graph ::deep .story-heading .story-order { margin: 0; }
+.skill-graph ::deep .story-list h3.story-title { font-size: 1.1rem; }
+.skill-graph ::deep .story-list h3.story-title:first-child { margin-top: 1rem; }
+
 .skill-graph ::deep .story-index summary {
     font-weight: 600;
     padding-block: .6rem;
 }
 
 .skill-graph ::deep .story-index a,
-.skill-graph ::deep .graph-info header > a {
+.skill-graph ::deep .graph-info header > a,
+.skill-graph ::deep .graph-info header .story-list > a {
     display: block;
     width: fit-content;
     padding-block: .6rem;
@@ -741,7 +786,8 @@
     font-weight: 500;
 }
 
-.skill-graph ::deep .graph-info header > a { margin-top: .65rem; }
+.skill-graph ::deep .graph-info header > a,
+.skill-graph ::deep .graph-info header .story-list > a { margin-top: .65rem; }
 .skill-graph ::deep .story-title {
     margin: 1.75rem 0 0;
     font-size: clamp(1.15rem, 3vw, 1.4rem);
@@ -749,7 +795,39 @@
     text-wrap: balance;
 }
 
-.skill-graph ::deep .story-title + p { margin-top: .65rem; }
+.skill-graph ::deep .story-title[data-project]::before {
+    content: attr(data-project);
+    display: block;
+    margin-bottom: .35rem;
+    color: var(--bs-secondary-color);
+    font-size: .875rem;
+    font-weight: 500;
+    letter-spacing: normal;
+}
+
+.skill-graph ::deep .story-title a { color: inherit; }
+.skill-graph ::deep .story-title a::after {
+    content: "\a0→" / "";
+    color: var(--site-accent);
+    font-size: .85em;
+}
+
+.skill-graph ::deep .story-meta a {
+    color: var(--site-accent);
+    font-weight: 500;
+}
+
+.skill-graph ::deep .story-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .15rem 1rem;
+    margin-top: .35rem;
+    color: var(--bs-secondary-color);
+    font-size: .9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.skill-graph ::deep .graph-info header :is(.story-title, .story-meta) + p { margin-top: .65rem; }
 
 .skill-graph ::deep .graph-specialty {
     margin-top: .35rem;
@@ -840,6 +918,9 @@
     font-weight: 600;
 }
 
+.skill-graph ::deep .graph-groups > .graph-work-samples { grid-column: 1 / -1; }
+.skill-graph ::deep .graph-groups > .graph-work-samples h2 { margin-top: 0; }
+
 .skill-graph ::deep .graph-work-samples details { margin-top: 1.25rem; }
 .skill-graph ::deep .graph-work-samples summary {
     color: var(--site-accent);
@@ -905,11 +986,27 @@
 }
 
 .skill-graph ::deep .sample-repositories {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .25rem 1rem;
-    align-items: baseline;
+    max-width: 36rem;
     font-size: .925rem;
 }
-.skill-graph ::deep .sample-repositories span { color: var(--bs-secondary-color); }
-.skill-graph ::deep .sample-repositories a { padding-block: .35rem; }
+
+.skill-graph ::deep .sample-repositories h3 {
+    font-size: inherit;
+    color: var(--bs-secondary-color);
+    margin-bottom: .25rem;
+}
+
+.skill-graph ::deep .sample-repositories details { margin-top: .5rem; }
+
+.skill-graph ::deep .repository-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: baseline;
+    border-bottom: 1px solid var(--site-rule);
+}
+
+.skill-graph ::deep .repository-row a {
+    padding-block: .6rem;
+    overflow-wrap: anywhere;
+}

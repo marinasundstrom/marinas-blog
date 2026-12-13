@@ -92,6 +92,16 @@ The same skill can tell a different story elsewhere. For hardware integration
 at Axis, the useful detail is how I worked with platform developers on the
 device APIs behind the door-lock configuration screens.
 
+## Where a story belongs
+
+Choose the page that best explains the work. For a focused assignment such
+as Mina sidor, the role introduces the team and client. The project carries
+the stories about setting up Blazor and testing BankID. Link each story to
+the skills it illustrates. The role still appears as context on skill pages.
+
+Use the experience page when the story explains the wider role or connects
+work across projects, as with testing the two BLIS applications together.
+
 ## Voice and evidence
 
 Write as one developer explaining the work to another. Use plain language so

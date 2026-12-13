@@ -1,5 +1,6 @@
 """Check story references and keep the working profile's examples readable."""
 import json
+import re
 from urllib.parse import urlsplit
 from pathlib import Path
 
@@ -15,10 +16,12 @@ stories = read("cv-stories")
 skills = {name: info for group in read("skills").values() for name, info in group.items()}
 nodes = {f"skill:{name}" for name in skills}
 nodes.update(f"context:{name}" for name in read("contexts"))
+experiences = {}
 projects = {}
 for role in resume["experience"]:
     key = f"experience:{role['company']}:{role['startDate']}:{role['title']}"
     nodes.add(key)
+    experiences[key] = role
     for index, project in enumerate(role.get("projects", [])):
         suffix = project.get("id") or f"{index}:{project['title']}"
         projects[f"{key}:project:{suffix}"] = project
@@ -31,10 +34,14 @@ for project in resume["projects"]:
         projects[key] = entry
 nodes.update(projects)
 
+companies = {role["company"] for role in experiences.values()}
+for company, profile in resume.get("companyProfiles", {}).items():
+    assert company in companies and profile["description"].strip(), company
+
 samples = read("work-samples")
 for key, sample in samples.items():
     assert key.strip() and sample["title"].strip(), key
-    assert sample["type"] in {"SourceCode", "TechnicalVideo", "Article", "LiveDemo", "Package", "Presentation"}, key
+    assert sample["type"] in {"SourceCode", "TechnicalVideo", "Article", "LiveDemo", "Package", "Presentation", "Website"}, key
     url = urlsplit(sample["url"])
     assert url.scheme in {"http", "https"} and url.hostname, key
     assert sample.get("projects") or sample.get("skills"), key
@@ -107,16 +114,38 @@ for key, project in projects.items():
         assert target in projects and target != key, (key, target)
 
 for key, story in stories.items():
-    assert key in nodes, key
-    if "next" in story:
-        assert story["next"] in nodes and story["next"] != key, key
+    assert re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key), key
     assert story["title"].strip(), key
-    assert isinstance(story["sections"], list) and story["sections"], key
-    for section in story["sections"]:
-        assert section["heading"].strip(), key
-        assert isinstance(section["paragraphs"], list) and section["paragraphs"], key
-        assert all(text.strip() for text in section["paragraphs"]), key
+    assert isinstance(story["paragraphs"], list) and story["paragraphs"], key
+    assert all(text.strip() for text in story["paragraphs"]), key
+    if "period" in story:
+        assert isinstance(story["period"], str) and story["period"].strip(), key
+    if "sortDate" in story:
+        assert re.fullmatch(r"[0-9]{4}(?:-(?:0[1-9]|1[0-2]))?", story["sortDate"]), key
+    assert "project" not in story, (key, "Use projects")
+    role = story.get("experience")
+    linked = story.get("projects", [])
+    assert isinstance(linked, list) and len(linked) == len(set(linked)), key
+    evidence = set()
+    if role:
+        assert role in experiences, (key, role)
+        evidence.update(experiences[role].get("skills", {}))
+    for project in linked:
+        assert project in projects, (key, project)
+        if role and project.startswith("experience:"):
+            assert project.startswith(role + ":project:"), (key, project)
+        evidence.update(projects[project].get("skills", {}))
+    tags = story.get("skills", [])
+    assert role or linked or tags, key
+    assert isinstance(tags, list) and len(tags) == len(set(tags)), key
+    for skill in tags:
+        assert skill in skills, (key, skill)
+        if role or linked:
+            assert skill in evidence, (key, skill, "missing from linked role or projects")
+    if "next" in story:
+        assert story["next"] in nodes, key
 
 for strength in read("working-profile")["strengths"]:
-    assert strength["node"] in stories, strength["node"]
+    story = stories[strength["story"]]
+    assert strength["node"] in [story.get("experience"), *story.get("projects", [])], strength["node"]
 print(f"{len(stories)} CV stories with valid references.")

@@ -62,9 +62,14 @@ function appendLinks(parent, node, reference) {
             catch { return false; }
         });
     if (!links.length) return;
-    const row = parent.append("div").attr("class", "graph-project-links");
-    for (const [label, url] of links) row.append("a").attr("href", url)
-        .attr("target", "_blank").attr("rel", "noopener noreferrer").text(label);
+    const row = append(parent, "div");
+    row.className = "graph-project-links";
+    for (const [label, url] of links) {
+        const link = append(row, "a", label);
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+    }
 }
 
 
@@ -80,6 +85,7 @@ const sampleTypes = {
     SourceCode: ["Source code", "code"],
     Article: ["Article", "document"],
     LiveDemo: ["Live demo", "browser"],
+    Website: ["Website", "browser"],
     Package: ["Package", "box"],
     Presentation: ["Presentation", "monitor"]
 };
@@ -127,21 +133,11 @@ function appendWorkSamples(article, node, nodes, open) {
         for (const sample of node.samples) {
             const project = node.type === "skill" && sample.type === "SourceCode"
                 ? sampleProjects(sample, nodes).find(p => p.repository === sample.url) : null;
-            if (project) repositories.set(sample.url, project.label);
+            if (project) repositories.set(sample.url, project);
             else primary.push(sample);
         }
         if (primary.length) appendSampleList(section, primary, node, nodes, open);
-        if (repositories.size) {
-            const row = append(section, "div");
-            row.className = "sample-repositories";
-            append(row, "span", "Repositories");
-            for (const [url, title] of repositories) {
-                const link = append(row, "a", title);
-                link.href = url;
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-            }
-        }
+        if (repositories.size) appendRepositories(section, repositories, open);
     }
     if (related.length) {
         const details = append(section, "details");
@@ -151,9 +147,50 @@ function appendWorkSamples(article, node, nodes, open) {
     }
 }
 
+function appendRepositories(section, repositories, open) {
+    const group = append(section, "div");
+    group.className = "sample-repositories";
+    append(group, "h3", `Repositories (${repositories.size})`);
+    const previewCount = 3;
+    let parent = group;
+    let count = 0;
+    for (const [url, project] of repositories) {
+        if (count === previewCount) {
+            parent = append(group, "details");
+            append(parent, "summary", `More repositories (${repositories.size - previewCount})`);
+        }
+        const row = append(parent, "div");
+        row.className = "repository-row";
+        articleLink(row, project, `${project.label} →`, open);
+        const host = new URL(url).hostname === "github.com" ? "GitHub" : "Source";
+        const link = append(row, "a", `${host} ↗`);
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", `${host} repository for ${project.label}`);
+        count++;
+    }
+}
+
 function sampleProjects(sample, nodes) {
     return (sample.projects ?? []).map(id =>
         nodes.get(id.startsWith("experience:") ? id : `independent:${id}`)).filter(Boolean);
+}
+
+function appendExampleSamples(item, project, samples) {
+    const row = item.append("div").attr("class", "graph-project-links example-samples");
+    row.append("span").text(samples.length === 1 ? "Work sample" : "Work samples");
+    for (const sample of samples) {
+        const [kind, icon] = sampleTypes[sample.type] ?? ["Link", "link-intact"];
+        const label = sample.url === project.repository ? "Repository"
+            : sample.language ? `${kind} (${sample.language})`
+            : samples.some(other => other !== sample && other.type === sample.type) ? sample.title : kind;
+        const link = row.append("a").attr("href", sample.url)
+            .attr("target", "_blank").attr("rel", "noopener noreferrer")
+            .attr("title", sample.title).attr("aria-label", `${label} · ${sample.title}`);
+        link.append("span").attr("class", `oi oi-${icon}`).attr("aria-hidden", "true");
+        link.append("span").text(label);
+    }
 }
 
 function appendSampleList(parent, samples, node, nodes, open) {
@@ -183,26 +220,83 @@ function appendSampleList(parent, samples, node, nodes, open) {
     }
 }
 
-function articleLink(parent, node, label, open) {
+function focusStory() {
+    if (!location.hash.startsWith("#story-")) return false;
+    const heading = document.getElementById(location.hash.slice(1));
+    if (!heading) return false;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "start", behavior: "instant" });
+    return true;
+}
+
+function articleLink(parent, node, label, open, storyId) {
     const link = append(parent, "a", label);
-    link.href = node.articlePath;
+    const hash = storyId ? `#story-${storyId}` : "";
+    link.href = node.articlePath + hash;
     link.addEventListener("click", event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
         event.preventDefault();
-        open(node.id);
+        open(node.id, hash);
     });
 }
 
-function storyIndex(parent, stories, nodes, open) {
-    if (!stories.size) return;
+function collectStories(catalog, nodes) {
+    const stories = [];
+    for (const [id, story] of Object.entries(catalog)) {
+        const targets = new Set([...(story.projects ?? []), story.experience, ...(story.skills ?? []).map(name => `skill:${name}`)]);
+        const articles = [...targets].map(key => nodes.get(key)).filter(Boolean);
+        if (!articles.length) continue;
+        // Period labels can be approximate or cover multiple phases. Sort on dates only.
+        const project = nodes.get(story.projects?.[0]);
+        const roleId = story.experience ?? articles.find(article => article.experienceId)?.experienceId;
+        const role = nodes.get(roleId);
+        const source = project?.lastDate ? project : role;
+        const date = story.sortDate || source?.lastDate || "";
+        const current = !story.sortDate && source?.current === true;
+        const entry = { story: { ...story, id, roleId }, date, current };
+        stories.push({ ...entry, destination: articles[0] });
+        for (const article of articles) (article.stories ??= []).push(entry);
+    }
+    return stories;
+}
+
+function renderStories(parent, entries, controls, render) {
+    if (!entries?.length) return;
+    let order;
+    if (controls && entries.length > 1) {
+        const label = append(controls, "label", "Story order");
+        label.className = "story-order";
+        order = append(label, "select");
+        order.className = "form-select form-select-sm";
+        order.add(new Option("Newest first", "newest"));
+        order.add(new Option("Oldest first", "oldest"));
+        order.addEventListener("change", draw);
+    }
+
+    const list = append(parent, "div");
+    list.className = "story-list";
+    function draw() {
+        // Keep ties in catalog order in both directions.
+        const direction = order?.value === "newest" ? -1 : 1;
+        const sorted = [...entries].sort((a, b) => direction * (
+            Number(a.current) - Number(b.current) || a.date.localeCompare(b.date)));
+        list.replaceChildren();
+        for (const entry of sorted) render(list, entry);
+    }
+    draw();
+}
+
+function storyIndex(parent, stories, open) {
+    if (!stories.length) return;
     const menu = append(parent, "details");
     menu.className = "story-index";
     append(menu, "summary", "Stories from my work");
-    for (const [id, story] of stories)
-        articleLink(menu, nodes.get(id), story.title, node => {
+    renderStories(menu, stories, menu, (list, { story, destination }) => {
+        articleLink(list, destination, story.title, (node, hash) => {
             menu.open = false;
-            open(node);
-        });
+            open(node, hash);
+        }, story.id);
+    });
     return menu;
 }
 
@@ -231,7 +325,7 @@ const sectionIcons = {
     "Work in this domain": "briefcase", "Projects": "code", "Sub-projects": "code",
     "School projects": "code", "Key contributions": "task",
     "Work context": "people", "Software domain": "grid-three-up", "Industries": "globe",
-    "Courses": "book", "Studied in": "book", "Education": "book",
+    "Stories": "book", "Courses": "book", "Studied in": "book", "Education": "book",
     "Activities": "list", "Parent project": "code", "Role": "briefcase"
 };
 
@@ -246,37 +340,92 @@ function workBreakdown(examples) {
 }
 
 function sectionHeading(parent, title) {
-    const heading = parent.append("h2");
+    const heading = append(parent, "h2");
     const icon = sectionIcons[title];
-    if (icon) heading.append("span").attr("class", `oi oi-${icon}`).attr("aria-hidden", "true");
-    heading.append("span").text(title);
+    if (icon) {
+        const symbol = append(heading, "span");
+        symbol.className = `oi oi-${icon}`;
+        symbol.setAttribute("aria-hidden", "true");
+    }
+    append(heading, "span", title);
 }
 
-function appendNarrative(header, node, stories, nodes, open) {
+function appendEvidence(article, node, nodes, open) {
+    if (node.article?.achievements?.length) {
+        const contributions = append(article, "section");
+        contributions.className = "graph-contributions";
+        sectionHeading(contributions, "Key contributions");
+        const list = append(contributions, "ul");
+        for (const achievement of node.article.achievements) {
+            const item = append(list, "li");
+            append(item, "strong", achievement.title);
+            if (achievement.description) append(item, "div", achievement.description);
+        }
+    }
+    appendWorkSamples(article, node, nodes, open);
+}
+
+function appendNarrative(header, node, nodes, open) {
     if (node.description) append(header, "p", node.description);
-    const story = stories.get(node.id);
-    if (!story) return;
-    for (const section of story.sections) {
-        append(header, "h2", section.heading).className = "story-title";
-        for (const paragraph of section.paragraphs) append(header, "p", paragraph);
+    if (node.article?.departureNote?.trim())
+        append(header, "p", node.article.departureNote).className = "small text-body-secondary";
+    appendLinks(header, { ...node, repository: null }, node.article?.reference);
+    if (node.stories?.length) appendStories(header, node, nodes, open);
+}
+
+function appendStories(header, node, nodes, open) {
+    const isSkill = node.type === "skill";
+    const controls = isSkill ? append(header, "div") : null;
+    if (controls) {
+        controls.className = "story-heading";
+        sectionHeading(controls, "Stories");
     }
-    const next = nodes.get(story.next);
-    if (next) {
-        const label = stories.get(next.id)?.title ?? `Explore ${next.label}`;
-        articleLink(header, next, `${label} →`, open);
-    }
+    renderStories(header, node.stories, controls, (list, { story }) => {
+        const heading = append(list, isSkill ? "h3" : "h2");
+        heading.className = "story-title";
+        heading.id = `story-${story.id}`;
+        heading.tabIndex = -1;
+        if (location.hash === "#" + heading.id && ["project", "independent-project"].includes(node.type))
+            heading.dataset.project = node.label;
+        const projects = (story.projects ?? []).map(id => nodes.get(id)).filter(Boolean);
+        const project = projects[0];
+        const role = nodes.get(story.roleId);
+        if (project && !projects.includes(node)) articleLink(heading, project, story.title, open, story.id);
+        else heading.textContent = story.title;
+
+        const period = story.period?.trim() || project?.period || role?.period;
+        const showRole = isSkill && role?.type === "experience";
+        if (showRole || period) {
+            const meta = append(list, "div");
+            meta.className = "story-meta";
+            if (showRole) {
+                const label = [role.label, role.company].filter(Boolean).join(" · ");
+                articleLink(meta, role, `${label} →`, open, story.experience ? story.id : null);
+            }
+            if (period) append(meta, "span", period);
+        }
+        for (const paragraph of story.paragraphs) append(list, "p", paragraph);
+        if (projects.includes(node)) {
+            for (const other of projects) {
+                if (other !== node) articleLink(list, other, `${other.label} →`, open, story.id);
+            }
+        }
+        const next = nodes.get(story.next);
+        if (next && next.id !== node.id && !projects.includes(next) && next !== role)
+            articleLink(list, next, `Explore ${next.label} →`, open);
+    });
 }
 
 // Keep direct article links readable when the external visualization is unavailable.
 function articleReader(container, nodes, stories, routes) {
     const message = append(container, "p", "The graph is unavailable. You can still read the stories below.");
     message.className = "text-body-secondary";
-    const menu = storyIndex(container, stories, nodes, open);
+    const menu = storyIndex(container, stories, open);
     const article = append(container, "article");
     article.id = "article";
     article.className = "graph-info";
-    function open(id) {
-        history.pushState({ ...history.state, graphView: null }, "", nodes.get(id).articlePath);
+    function open(id, hash = "") {
+        history.pushState({ ...history.state, graphView: null }, "", nodes.get(id).articlePath + hash);
         render();
     }
     function render() {
@@ -290,9 +439,9 @@ function articleReader(container, nodes, stories, routes) {
         append(header, "div", nodeKind(node)).className = "graph-kind";
         const title = appendArticleTitle(header, node);
         append(header, "div", metadata(node).join(" · ")).className = "graph-meta";
-        appendNarrative(header, node, stories, nodes, open);
-        if (node.article?.departureNote) append(header, "p", node.article.departureNote);
-        appendWorkSamples(article, node, nodes, open);
+        appendNarrative(header, node, nodes, open);
+        appendEvidence(article, node, nodes, open);
+        if (focusStory()) return;
         title.focus({ preventScroll: true });
         article.scrollIntoView({ block: "start" });
     }
@@ -307,8 +456,12 @@ function articleReader(container, nodes, stories, routes) {
 export async function createGraph(container, data, canonicalPath, storyCatalog, samples, owner) {
     for (const node of data.nodes) node.samples = samples[node.id] ?? [];
     const nodes = new Map(data.nodes.map(node => [node.id, node]));
-    // Keep sample discovery independent of canvas filters and the availability of D3.
+    // Resolve article context independently of canvas filters and the availability of D3.
     for (const edge of data.edges) {
+        if (edge.type === "contains" && nodes.get(edge.source)?.type === "experience") {
+            nodes.get(edge.target).experienceId = edge.source;
+            continue;
+        }
         if (edge.type !== "applied") continue;
         const project = nodes.get(edge.source);
         if (!project?.samples.length || !["project", "independent-project"].includes(project.type)) continue;
@@ -325,7 +478,7 @@ export async function createGraph(container, data, canonicalPath, storyCatalog, 
             container.dispatchEvent(new Event("toc-refresh", { bubbles: true }));
         }
     };
-    const stories = new Map(Object.entries(storyCatalog).filter(([id]) => nodes.has(id)));
+    const stories = collectStories(storyCatalog, nodes);
     try {
         // The official D3 browser bundle exposes its API on globalThis.
         await import("/js/d3/d3-7.9.0.min.js");
@@ -396,7 +549,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     const root = d3.select(container);
     root.selectAll("*").remove();
 
-    const storyMenu = storyIndex(container, stories, nodesById, openArticle);
+    const storyMenu = storyIndex(container, stories, openArticle);
     const markerId = `skill-graph-arrow-${++graphSequence}`;
     const frame = root.append("div").attr("class", "graph-frame").attr("id", markerId + "-frame");
     const controls = frame.append("div")
@@ -410,6 +563,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     const enabledRelations = new Set(relationKeys);
     let selectedId = null;
     let readingArticle = false;
+    let storyHash = "";
     let simulation;
     let restoring = true;
     let pendingCenter = false;
@@ -422,6 +576,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     function readState(p = new URL(location.href).searchParams) {
         const route = routes.current();
         selectedId = route?.id ?? nodesById.get(p.get("node"))?.id ?? null;
+        storyHash = route && location.hash.startsWith("#story-") ? location.hash : "";
         readingArticle = !!route || (!!selectedId && location.hash === "#article");
         displayMode = ["simple", "selected", "all"].includes(p.get("mode")) ? p.get("mode") : "selected";
         keySkillsOnly = p.get("key") === "1";
@@ -433,10 +588,10 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         if (selectedId) enabledTypes.add(allNodes.find(n => n.id === selectedId).type);
         return p.get("q") ?? "";
     }
-    function stateUrl(path = graphPath, articleView = readingArticle, nodeId = selectedId) {
+    function stateUrl(path = graphPath, articleView = readingArticle, nodeId = selectedId, hash = "") {
         const url = new URL(location.href);
         url.pathname = articleView && nodeId ? nodesById.get(nodeId).articlePath : path;
-        url.hash = "";
+        url.hash = articleView ? hash : "";
         const p = url.searchParams;
         for (const key of ["node", "mode", "key", "types", "relations", "q"]) p.delete(key);
         if (nodeId && !articleView) p.set("node", nodeId);
@@ -466,7 +621,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     function syncUrl() {
         if (restoring) return;
 
-        const url = stateUrl();
+        const url = stateUrl(graphPath, readingArticle, selectedId, storyHash);
         if (url === location.href) return;
 
         // Opening an article is a navigation even when the node stays the same.
@@ -675,7 +830,9 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         closeSuggestions();
     }
 
-    function openArticle(id) {
+    function openArticle(id, hash = "") {
+        cancelAnimationFrame(scrollFrame);
+        storyHash = hash;
         const changed = selectedId !== id;
         selectedId = id;
         readingArticle = true;
@@ -684,7 +841,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             pendingCenter = simulation.alpha() > simulation.alphaMin();
             centerSelected();
         }
-        reveal(article, article.select("h1"));
+        if (!focusStory()) reveal(article, article.select("h1"));
     }
 
     function reveal(target, focus = target) {
@@ -719,7 +876,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     function revealLinkedArticle() {
         if (!readingArticle) return;
         scrollFrame = requestAnimationFrame(() => {
-            if (readingArticle) reveal(article, article.select("h1"));
+            if (readingArticle && !focusStory()) reveal(article, article.select("h1"));
         });
     }
 
@@ -1262,21 +1419,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         if (articleData?.location) header.append("div").attr("class", "graph-meta").text(articleData.location);
         if (articleData?.languageSummary) header.append("div").attr("class", "graph-meta").text(articleData.languageSummary);
         if (articleData?.experienceSummary) header.append("div").attr("class", "graph-summary").text(articleData.experienceSummary);
-        appendNarrative(header.node(), selected, stories, nodesById, openArticle);
-        if (articleData?.departureNote?.trim()) header.append("p").attr("class", "small text-body-secondary").text(articleData.departureNote);
-        appendLinks(header, { ...selected, repository: null }, articleData?.reference);
-        appendWorkSamples(article.node(), selected, nodesById, openArticle);
-
-        if (articleData?.achievements?.length) {
-            const contributions = article.append("section").attr("class", "graph-contributions");
-            sectionHeading(contributions, "Key contributions");
-            const list = contributions.append("ul");
-            for (const achievement of articleData.achievements) {
-                const item = list.append("li");
-                item.append("strong").text(achievement.title);
-                if (achievement.description) item.append("div").text(achievement.description);
-            }
-        }
+        appendNarrative(header.node(), selected, nodesById, openArticle);
 
         const connections = links.filter(e => e.source.id === selectedId ||
             (e.target.id === selectedId && e.type !== "applied"));
@@ -1300,6 +1443,9 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             for (const sources of d3.group(applied, e => e.source.id).values())
                 connections.push(skillExample(sources));
         }
+        // Skills with examples show the work first, followed by its supporting samples.
+        if (selected.type !== "skill" || !connections.some(edge => edge.type === "applied"))
+            appendEvidence(article.node(), selected, nodesById, openArticle);
         const body = article.append("div").attr("class", "graph-groups");
         const otherNode = e => e.source.id === selectedId ? e.target : e.source;
         const groups = d3.group(connections, edge => {
@@ -1420,7 +1566,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
             if (branches.length) {
                 const overview = body.append("section").attr("class", "graph-wide");
-                sectionHeading(overview.append("div").attr("class", "graph-group-heading"), "Specializations");
+                sectionHeading(overview.append("div").attr("class", "graph-group-heading").node(), "Specializations");
                 overview.append("p").attr("class", "graph-work-summary").text(workBreakdown(examples));
                 const list = overview.append("ul").attr("class", "graph-specializations");
                 for (const { node, matches, ids } of branches) {
@@ -1446,7 +1592,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             const section = body.append("section").attr("class", "graph-connection-group");
             const title = titles[heading] ?? heading;
             const groupHeader = section.append("div").attr("class", "graph-group-heading");
-            sectionHeading(groupHeader, title);
+            sectionHeading(groupHeader.node(), title);
             const expanded = history.state?.graphView?.groups?.includes(heading) === true;
             const childProjects = group[0].type === "contains" && group[0].source.id === selectedId;
             const applications = selected.type === "skill" && group[0].type === "applied";
@@ -1501,7 +1647,13 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                         note.append("strong").text(nodesById.get(endpoint(shared.target)).label);
                         note.append("p").text(shared.description);
                     }
-                    appendLinks(item, other);
+                    // Only samples explicitly linked to both this skill and this project qualify.
+                    const samples = applications
+                        ? selected.samples.filter(sample => sampleProjects(sample, nodesById).includes(other))
+                        : [];
+                    if (samples.length) appendExampleSamples(item, other, samples);
+                    const hasRepository = samples.some(sample => sample.url === other.repository);
+                    appendLinks(item.node(), hasRepository ? { ...other, repository: null } : other);
                 }
             }
             if (group[0].type === "studied") {
@@ -1654,6 +1806,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                     renderEntries(more, remaining);
                 }
                 renderExamples();
+                if (applications) appendWorkSamples(body.node(), selected, nodesById, openArticle);
                 continue;
             }
             if (heading === "Demonstrated skill") section.classed("graph-wide", true);
@@ -1723,7 +1876,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         }
         if (articleData?.courses?.length) {
             const section = body.append("section").attr("class", "graph-wide");
-            sectionHeading(section.append("div").attr("class", "graph-group-heading"), "Courses");
+            sectionHeading(section.append("div").attr("class", "graph-group-heading").node(), "Courses");
             const list = section.append("ul").attr("class", "list-unstyled graph-role-list");
             for (const course of articleData.courses) {
                 const item = list.append("li");
@@ -1740,7 +1893,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         }
         if (articleData?.activities?.length) {
             const section = body.append("section");
-            sectionHeading(section.append("div").attr("class", "graph-group-heading"), "Activities");
+            sectionHeading(section.append("div").attr("class", "graph-group-heading").node(), "Activities");
             section.append("ul").attr("class", "ps-3 mb-0").selectAll("li").data(articleData.activities).join("li").text(item => item);
         }
         backToGraph(article);
@@ -1811,7 +1964,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             const route = routes.current();
             const id = route?.id ?? new URL(location.href).searchParams.get("node");
             const articleView = !!route || (id && location.hash === "#article");
-            if (id !== selectedId || !!articleView !== readingArticle) restore();
+            const hash = route && location.hash.startsWith("#story-") ? location.hash : "";
+            if (id !== selectedId || !!articleView !== readingArticle || hash !== storyHash) restore();
         },
         dispose() {
             cancelAnimationFrame(scrollFrame);

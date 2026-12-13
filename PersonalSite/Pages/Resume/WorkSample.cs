@@ -4,7 +4,7 @@ using PersonalSite.Pages.Resume.Graph;
 namespace PersonalSite.Pages.Resume;
 
 [JsonConverter(typeof(JsonStringEnumConverter))]
-public enum WorkSampleType { SourceCode, TechnicalVideo, Article, LiveDemo, Package, Presentation }
+public enum WorkSampleType { SourceCode, TechnicalVideo, Article, LiveDemo, Package, Presentation, Website }
 
 public sealed record WorkSample(string Title, WorkSampleType Type, string Url, string? Description = null,
     string[]? Projects = null, string[]? Skills = null, string? Language = null, string? PortfolioTitle = null)

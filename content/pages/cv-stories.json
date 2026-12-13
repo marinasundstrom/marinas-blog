@@ -1,159 +1,222 @@
 {
-    "experience:Teleservice Skåne AB:2014-01-01:Software Developer": {
+    "testing-blis-messenger": {
         "title": "Testing BLIS Messenger from desktop to pager",
-        "sections": [
-            {
-                "heading": "Testing BLIS Messenger from desktop to pager",
-                "paragraphs": [
-                    "When the product specialist and I tested BLIS Messenger, we could follow a message from the Windows application through the BLIS BOSS controller to a device in our hands. We used both TETRA radio terminals on the Rakel network and POCSAG pagers. We could compare the text I sent from the desktop with what appeared on the receiving device.",
-                    "The two applications I wrote came together in those tests. We used BLIS Programmer to configure how the controller should respond. Then we could trigger a function from Messenger and check whether a relay switched or a voice announcement played."
-                ]
-            }
+        "period": "2014",
+        "sortDate": "2014",
+        "experience": "experience:Teleservice Skåne AB:2014-01-01:Software Developer",
+        "skills": [
+            "Hardware Integration",
+            "Desktop application development"
         ],
-        "next": "skill:Hardware Integration"
+        "paragraphs": [
+            "When the product specialist and I tested BLIS Messenger, we could follow a message from the Windows application through the BLIS BOSS controller to a device in our hands. We used both TETRA radio terminals on the Rakel network and POCSAG pagers. We could compare the text I sent from the desktop with what appeared on the receiving device.",
+            "The two applications I wrote came together in those tests. We used BLIS Programmer to configure how the controller should respond. Then we could trigger a function from Messenger and check whether a relay switched or a voice announcement played."
+        ]
     },
-    "skill:Hardware Integration": {
-        "title": "Configuring devices through software",
-        "sections": [
-            {
-                "heading": "From an Excel worksheet to BLIS Programmer",
-                "paragraphs": [
-                    "Teleservice developed the BLIS automation platform and its hardware. When technicians installed or updated an automation system, they needed to configure the BLIS BOSS controller. Originally, they used an Excel worksheet. They entered settings in cells, and formulas turned those settings into instructions for the device. I wrote BLIS Programmer to give technicians a Windows interface for the same task. We had no plans to sell it to customers.",
-                    "Sending the instructions to the controller was a separate step. We usually used a serial connection, although there were other ways to transfer them."
-                ]
-            },
-            {
-                "heading": "Door locks at Axis",
-                "paragraphs": [
-                    "At Axis I worked on the web screens for configuring door locks and authentication methods. I worked with the platform developers on what the device APIs needed to expose to those screens. We also had product specialists and dedicated testers on the team."
-                ]
-            }
+    "blis-programmer": {
+        "title": "From an Excel worksheet to BLIS Programmer",
+        "projects": [
+            "experience:Teleservice Skåne AB:2014-01-01:Software Developer:project:1:BLIS Programmer"
         ],
-        "next": "experience:Teleservice Skåne AB:2014-01-01:Software Developer"
+        "skills": [
+            "Hardware Integration",
+            "Serial Communication"
+        ],
+        "paragraphs": [
+            "Technicians used an Excel worksheet when they installed or updated a BLIS automation system. They entered the settings in cells, and formulas turned those values into instructions for the BLIS BOSS controller.",
+            "I built BLIS Programmer as a Windows tool for those technicians. It took over the worksheet’s job of generating the instructions. Sending them to the controller was a separate step, usually over a serial connection."
+        ]
     },
-    "experience:Solid Försäkring:2025-01-20:Software Developer": {
+    "axis-door-locks": {
+        "title": "Configuring smart locks at Axis",
+        "projects": [
+            "experience:AXIS Communications:2017-05-01:Web Developer:project:0:Physical access control"
+        ],
+        "skills": [
+            "Hardware Integration",
+            "Frontend development"
+        ],
+        "paragraphs": [
+            "For installers to configure SimonsVoss smart locks, the web interface had to offer the settings supported by the access controller. I worked with the platform developers on what the device APIs needed to expose and implemented the controls in the web interface.",
+            "I worked with product specialists and dedicated testers as we added support for more lock configurations and authentication methods."
+        ]
+    },
+    "blazor-application-structure": {
         "title": "Establishing the Blazor application structure",
-        "sections": [
-            {
-                "heading": "Establishing the Blazor application structure",
-                "paragraphs": [
-                    "Solid Försäkring supplied a Blazor template and a design for My Pages. Before the other developers on our Itm8 team joined the project, I used the template to set up the frontend and backend. I adapted some of the code and patterns from my own e-commerce projects to fit the portal.",
-                    "As we built the first screens, I helped colleagues who were new to Blazor get started with the application. We used Bootstrap for shared styles and Blazor’s CSS isolation to keep each component’s custom styles alongside its markup."
-                ]
-            }
+        "period": "Early 2025",
+        "sortDate": "2025",
+        "projects": [
+            "experience:Solid Försäkring:2025-01-20:Software Developer:project:0:My Pages"
         ],
-        "next": "skill:Blazor"
-    },
-    "skill:Blazor": {
-        "title": "Blazor in two insurance applications",
-        "sections": [
-            {
-                "heading": "Customer onboarding at Nordengren AI",
-                "paragraphs": [
-                    "I worked directly with the business owner on the insurance site. My part included building the screens a new customer went through and connecting them to BankID for identification."
-                ]
-            },
-            {
-                "heading": "My Pages for Solid Försäkring",
-                "paragraphs": [
-                    "Our external team at Itm8 used Blazor for the self-service portal. I set up the application, helped colleagues get started with Blazor and implemented BankID authentication."
-                ]
-            }
+        "skills": [
+            "Blazor",
+            "Software Architecture",
+            "Frontend development"
         ],
-        "next": "experience:Solid Försäkring:2025-01-20:Software Developer"
+        "paragraphs": [
+            "Solid Försäkring supplied a Blazor template and a design for My Pages. Before the other developers on our Itm8 team joined the project, I used the template to set up the frontend and backend. I adapted some of the code and patterns from my own e-commerce projects to fit the portal.",
+            "As we built the first screens, I helped colleagues who were new to Blazor get started with the application. We used Bootstrap for shared styles and Blazor’s CSS isolation to keep each component’s custom styles alongside its markup."
+        ]
     },
-    "experience:Telavox:2023-03-27:Software Developer": {
+    "nordengren-customer-onboarding": {
+        "title": "Customer onboarding at Nordengren AI",
+        "projects": [
+            "experience:Nordengren AI:2020-02-01:Software Developer:project:0:Insurance commerce website"
+        ],
+        "skills": [
+            "Blazor",
+            "BankID",
+            "Authentication"
+        ],
+        "paragraphs": [
+            "I worked directly with the business owner on the steps a new customer went through to sign up for insurance. I built the screens in Blazor and integrated BankID at the point where the customer needed to identify themselves. Returning customers could use BankID to sign in again."
+        ]
+    },
+    "solid-my-pages": {
+        "title": "Testing BankID sign-in for My Pages",
+        "projects": [
+            "experience:Solid Försäkring:2025-01-20:Software Developer:project:0:My Pages"
+        ],
+        "skills": [
+            "Blazor",
+            "BankID",
+            "Authentication",
+            "Software Testing",
+            "System Integration"
+        ],
+        "paragraphs": [
+            "Our team at Itm8 connected the My Pages portal to Solid Försäkring’s existing BankID service. I implemented the sign-in flow and helped write unit tests for the services that handled authentication in the Blazor application.",
+            "When we changed the code, we could run the tests to check the application’s behaviour without having to sign in with BankID each time."
+        ]
+    },
+    "mapping-telavox": {
         "title": "Mapping the Telavox application",
-        "sections": [
-            {
-                "heading": "Mapping the Telavox application",
-                "paragraphs": [
-                    "I drew diagrams of the main application as I traced how the parts of the monolith connected. I published the diagrams in Confluence, as a shared reference for the team."
-                ]
-            }
+        "period": "2023",
+        "sortDate": "2023",
+        "projects": [
+            "experience:Telavox:2023-03-27:Software Developer:project:0:Telecommunications platform"
+        ],
+        "skills": [
+            "Monolithic Architecture",
+            "Software Architecture"
+        ],
+        "paragraphs": [
+            "As I worked on customer accounts and service provisioning, I traced how the different parts of the Telavox monolith connected. I drew diagrams as I went and shared them in Confluence so the team could follow those connections too."
         ],
         "next": "context:Modernization"
     },
-    "experience:Nordengren AI:2020-05-01:Senior Software Developer": {
-        "title": "Generating customer invoices",
-        "sections": [
-            {
-                "heading": "Generating customer invoices",
-                "paragraphs": [
-                    "I built the invoice generator using Razor templates. We could change the layout in a CSHTML file. For each invoice, the application filled in the customer and billing details, rendered the template as HTML and converted it to PDF.",
-                    "We used it for customer invoices. Generating a large batch took time because each document went through both rendering steps separately."
-                ]
-            }
+    "customer-invoices": {
+        "title": "Generating PDF invoices with Razor",
+        "period": "2020–2021",
+        "sortDate": "2021",
+        "projects": [
+            "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform"
+        ],
+        "skills": [
+            "Backend development"
+        ],
+        "paragraphs": [
+            "I used Razor templates to generate customer invoices. We could edit the layout in a CSHTML file. For each invoice, the application filled in the customer and billing details, rendered the template as HTML and converted the result to PDF.",
+            "Generating a large batch took time because we had to render and convert each invoice separately."
         ],
         "next": "context:Business systems"
     },
-    "independent:raven": {
+    "raven-language-design": {
         "title": "Trying out language ideas in Raven",
-        "sections": [
-            {
-                "heading": "Trying out language ideas in Raven",
-                "paragraphs": [
-                    "One of my favourite things about working on Raven is that I get to be both the language designer and the person writing code in it. I can try a feature in a small program, change the compiler and try the same program again."
-                ]
-            },
-            {
-                "heading": "Working with coding agents",
-                "paragraphs": [
-                    "I started out using conversational AI to look up algorithms. These days I also give coding agents implementation, refactoring and testing tasks. I make the language design decisions and review the changes."
-                ]
-            }
+        "period": "Since late 2024",
+        "sortDate": "2024-11",
+        "projects": [
+            "independent:raven"
+        ],
+        "skills": [
+            "Programming language design"
+        ],
+        "paragraphs": [
+            "Raven started with a C-like syntax. When I wrote small programs in it, I found that I preferred to see the name of a variable before its type. I changed the syntax to put the type annotation after the name.",
+            "That’s one of the things I enjoy about working on Raven. I can try an idea in a program, change the compiler and run the same program again."
+        ]
+    },
+    "raven-coding-agents": {
+        "title": "Working with coding agents on the Raven compiler",
+        "period": "Since 2025",
+        "sortDate": "2025",
+        "projects": [
+            "independent:raven"
+        ],
+        "skills": [
+            "AI-integrated Software Engineering",
+            "AI-assisted Software Engineering"
+        ],
+        "paragraphs": [
+            "When I started writing the Raven compiler, I used conversational AI to look up algorithms and discuss how Roslyn worked. I brought the suggestions back into the code myself.",
+            "In 2025 I started giving coding agents tasks directly in the repository. I decide how a language feature should behave, then use agents to implement changes, refactor code and write tests. I review the changes against the language design."
         ],
         "next": "context:Agentic development"
     },
-    "experience:Ericsson:2012-01-01:Software Developer": {
+    "charging-prototype": {
         "title": "The mobile side of a charging prototype",
-        "sections": [
-            {
-                "heading": "The mobile side of a charging prototype",
-                "paragraphs": [
-                    "Our university team worked with Ericsson on a prototype for charging electric vehicles. Some of the team worked on connecting the charging post to the existing system. I worked on the part a driver would use on a phone.",
-                    "One thing we explored in the app was how a driver could top up an account and use the balance to pay for charging. I focused on Windows Phone and tried out HTML, JavaScript and Cordova for the mobile client."
-                ]
-            }
+        "period": "Spring 2012",
+        "sortDate": "2012",
+        "experience": "experience:Ericsson:2012-01-01:Software Developer",
+        "skills": [
+            "Mobile development",
+            "Windows Phone",
+            "Apache Cordova"
+        ],
+        "paragraphs": [
+            "Our university team worked with Ericsson on a prototype for charging electric vehicles. Some of the team worked on connecting the charging post to the existing system. I worked on the part a driver would use on a phone.",
+            "One thing we explored in the app was how a driver could top up an account and use the balance to pay for charging. I focused on Windows Phone and tried out HTML, JavaScript and Cordova for the mobile client."
         ]
     },
-    "independent:checkedexceptions": {
+    "checked-exceptions": {
         "title": "Checking exceptions without changing C#",
-        "sections": [
-            {
-                "heading": "Checking exceptions without changing C#",
-                "paragraphs": [
-                    "I wanted to see how far I could get with a C# attribute and a Roslyn analyzer. The attribute lists the exceptions a method can throw. The interesting part was working out which exceptions could actually reach the caller.",
-                    "For example, a method might call another method that throws an exception and then catch it locally. I had to follow the control flow through the method to distinguish that case from one where the caller still needs to handle the exception."
-                ]
-            }
+        "period": "November 2024",
+        "sortDate": "2024-11",
+        "projects": [
+            "independent:checkedexceptions"
+        ],
+        "skills": [
+            "Static Analysis",
+            "Roslyn"
+        ],
+        "paragraphs": [
+            "I wanted to see how far I could get with a C# attribute and a Roslyn analyzer. The attribute lists the exceptions a method can throw. The interesting part was working out which exceptions could actually reach the caller.",
+            "For example, a method might call another method that throws an exception and then catch it locally. I had to follow the control flow through the method to distinguish that case from one where the caller still needs to handle the exception."
         ]
     },
-    "independent:showroom": {
+    "showroom-to-yourbrand": {
         "title": "From Showroom to YourBrand",
-        "sections": [
-            {
-                "heading": "From Showroom to YourBrand",
-                "paragraphs": [
-                    "I built the first version of Showroom in Blazor and styled it with Bootstrap. It was also my first time using MediatR. Viewing a consultant’s profile and editing it were two separate tasks, each with its own request and handler.",
-                    "Showroom taught me to organize code around the tasks people needed to perform and to keep the interface separate from the logic behind each task. I drew on that experience when I designed the e-commerce and business platform for Nordengren AI.",
-                    "When I moved Showroom into YourBrand, I rewrote the interface with MudBlazor. The consultant profiles now used the same components as the other modules in the portal."
-                ]
-            }
+        "period": "2018–2022",
+        "sortDate": "2022",
+        "projects": [
+            "independent:showroom",
+            "independent:yourbrand"
         ],
-        "next": "independent:yourbrand"
+        "skills": [
+            "MediatR",
+            "CQRS",
+            "MudBlazor"
+        ],
+        "paragraphs": [
+            "I built the first version of Showroom in Blazor and styled it with Bootstrap. It was also my first time using MediatR. Viewing a consultant’s profile and editing it were two separate tasks, each with its own request and handler.",
+            "Showroom taught me to organize code around the tasks people needed to perform and to keep the interface separate from the logic behind each task. I drew on that experience when I designed the e-commerce and business platform for Nordengren AI.",
+            "When I moved Showroom into YourBrand, I rewrote the interface with MudBlazor. The consultant profiles now used the same components as the other modules in the portal."
+        ]
     },
-    "independent:yourbrand": {
+    "recurring-orders": {
         "title": "Modelling recurring orders",
-        "sections": [
-            {
-                "heading": "Modelling recurring orders",
-                "paragraphs": [
-                    "At Nordengren AI, I attached a subscription to an order. Each time the subscription came due, the system generated a delivery for that order.",
-                    "I revisited that decision in YourBrand. This time, each occurrence generated a new order with details copied from the original."
-                ]
-            }
+        "period": "2020–2021 and 2024–2025",
+        "sortDate": "2025",
+        "projects": [
+            "independent:yourbrand",
+            "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform"
         ],
-        "next": "experience:Nordengren AI:2020-05-01:Senior Software Developer"
+        "skills": [
+            "Domain Modelling"
+        ],
+        "paragraphs": [
+            "At Nordengren AI, I attached a subscription to an order. Each time the subscription came due, the system generated a delivery for that order. Several deliveries could therefore belong to the same order.",
+            "When I revisited subscriptions in YourBrand, I changed what the system created each time. It copied the relevant details from the original order into a new one. Each occurrence then had its own order."
+        ]
     }
 }

@@ -10,6 +10,11 @@ nodes = {
     f"experience:{role['company']}:{role['startDate']}:{role['title']}"
     for role in resume["experience"]
 }
+for role in resume["experience"]:
+    key = f"experience:{role['company']}:{role['startDate']}:{role['title']}"
+    for index, project in enumerate(role.get("projects", [])):
+        suffix = project.get("id") or f"{index}:{project['title']}"
+        nodes.add(f"{key}:project:{suffix}")
 nodes.update(f"independent:{project.get('id') or project['title']}" for project in resume["projects"])
 
 for strength in profile["strengths"]:

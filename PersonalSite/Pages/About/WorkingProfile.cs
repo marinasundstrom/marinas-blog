@@ -11,4 +11,5 @@ internal sealed record ProfessionalStrength(
     string Reflection,
     string Example,
     string Node,
+    string Story,
     string? SelfAssessment = null);

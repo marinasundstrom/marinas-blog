@@ -198,11 +198,31 @@ to check references and sync the content using the Processor.
 selected Interactive CV articles. Only the interactive view loads this file, as a
 dictionary of [CvStory](PersonalSite/Pages/Resume/Graph/CvStory.cs) records.
 If stories are unavailable, articles still show the standard descriptions.
-Use the decoded `node` value from an article URL as
-the key. Set `title` for the index and add one or more `sections`, each with a
-`heading` and a list of plain-text `paragraphs`. Optionally set `next` to a
-related node ID. The article opens with the standard CV description. Use the story below it
-to explain a decision or a challenge without repeating the overview.
+
+Give each story a stable lowercase ID such as `solid-my-pages`, a `title`
+and a list of plain-text `paragraphs`. Link it to one or more articles using
+`experience` (one role ID), `projects` (an ordered array of project IDs)
+and `skills` (an array of skill names). Choose skills the story actually
+illustrates and register them on the relevant role or project. The site displays the
+same text on each linked article. It never imports all the skills from a project.
+
+Experience and project articles show stories oldest first. Skill articles and
+the story index default to newest first and offer a choice of order when there
+are multiple stories. Use `sortDate`
+(`YYYY` or `YYYY-MM`) for a story with its own period. For a range, use the
+latest known date. Otherwise the first project or its role supplies the date.
+Ongoing work sorts as most recent. Ties keep catalog order.
+
+For a story about a specific work project, omit `experience` unless the role
+article should also include the full story. Skill pages still show the role
+and dates from the first linked work project’s parent experience.
+
+The story index links to the first project, falling back to the experience or
+first skill. The fragment `#story-solid-my-pages` identifies the same heading
+on each linked page. A story may supply a `period` such as `Early 2025`.
+Otherwise the project or experience supplies the dates. On skill pages the
+role link appears beside the dates. An optional `next` node ID points readers
+to further reading without adding the story to that article.
 
 See [Writing a CV entry](EDITORIAL.md#writing-a-cv-entry) for how to divide
 material between role summaries, projects, contributions, skills and stories,

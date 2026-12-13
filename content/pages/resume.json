@@ -550,6 +550,9 @@
             "consultant": true,
             "for": "Skymill",
             "company": "Trygg Hansa",
+            "languageUse": {
+                "English": "spoken with an offshore team of consultants in India"
+            },
             "companyLogo": "/assets/logos/trygghansa.jpg",
             "link": "https://www.trygghansa.se/",
             "location": "Malmö, Sweden",
@@ -910,7 +913,7 @@
             "for": "ESSIQ AB",
             "company": "Tetra Pak",
             "languageUse": {
-                "English": "working language",
+                "English": "working language, including communication with the team based in China",
                 "Swedish": "most often spoken"
             },
             "companyLogo": "/assets/logos/tetrapak.jpg",

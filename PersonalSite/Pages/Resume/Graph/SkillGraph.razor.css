@@ -794,3 +794,24 @@
     margin-top: .15rem;
     font-weight: 400;
 }
+
+.skill-graph ::deep .graph-skill-paths {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .1rem .5rem;
+    margin-top: .5rem;
+    font-size: .9rem;
+    line-height: 1.9;
+    color: var(--bs-secondary-color);
+}
+
+.skill-graph ::deep .graph-skill-paths a {
+    display: inline-block;
+    color: var(--site-accent);
+    font-weight: 600;
+    text-underline-offset: .2em;
+}
+
+.skill-graph ::deep .graph-skill-paths a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+}

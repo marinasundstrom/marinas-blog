@@ -101,6 +101,8 @@ public static class CompetencyGraphBuilder
                     Level: skill.Level,
                     ProficiencyLabel: skill.ProficiencyLabel(),
                     Article: new ArticleDetails(ExperienceSummary: skill.ExperienceSummary, Reference: skill.Link,
+                        SpecializationPaths: evidence.SpecializationPaths(name)?
+                            .Select(path => path.Select(SkillId).ToArray()).ToArray(),
                         SpecializationHint: evidence.SpecializationHint(name),
                         Specializations: evidence.Specializations(name).Select(SkillId).ToArray())
                 ));

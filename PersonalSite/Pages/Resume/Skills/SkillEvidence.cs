@@ -8,25 +8,35 @@ internal sealed class SkillEvidenceResolver
 {
     private readonly Dictionary<string, HashSet<string>> descendants = new(StringComparer.OrdinalIgnoreCase);
 
-    private readonly Dictionary<string, string> specializationHints = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, string[][]> specializationPaths = new(StringComparer.OrdinalIgnoreCase);
 
-    public string? SpecializationHint(string name) => specializationHints.GetValueOrDefault(name);
+    // Each path runs from the broadest skill to the immediate parent.
+    public string[][]? SpecializationPaths(string name) => specializationPaths.GetValueOrDefault(name);
+
+    public string? SpecializationHint(string name)
+    {
+        if (SpecializationPaths(name) is not { } paths) return null;
+        var labels = paths.Select(path => path.Length == 1 ? path[0]
+            : $"{path[^1]} (within {string.Join(" › ", path.SkipLast(1))})");
+        return $"Specialization of {string.Join(" and ", labels)}";
+    }
 
     public SkillEvidenceResolver(IEnumerable<KeyValuePair<string, SkillInfo>> skills)
     {
-        var catalogue = skills.ToDictionary(x => x.Key, x => x.Value, StringComparer.OrdinalIgnoreCase);
+        var catalogue = skills.ToDictionary(x => x.Key, StringComparer.OrdinalIgnoreCase);
         foreach (var name in catalogue.Keys)
         {
-            var paths = new List<string>();
+            var paths = new List<string[]>();
             var path = new List<string>();
             var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { name };
             void Visit(string child)
             {
                 var hasParent = false;
-                foreach (var (parent, relationship) in catalogue[child].RelatedSkills ?? [])
+                foreach (var (related, relationship) in catalogue[child].Value.RelatedSkills ?? [])
                 {
                     if (relationship.Type != SkillRelationshipType.SpecializationOf ||
-                        !catalogue.ContainsKey(parent)) continue;
+                        !catalogue.TryGetValue(related, out var entry)) continue;
+                    var parent = entry.Key;
                     hasParent = true;
                     if (!visited.Add(parent)) continue;
 
@@ -40,11 +50,11 @@ internal sealed class SkillEvidenceResolver
                 }
 
                 if (path.Count > 0 && !hasParent)
-                    paths.Add(path.Count == 1 ? path[0] : $"{path[0]} (within {string.Join(" › ", path.Skip(1).Reverse())})");
+                    paths.Add(path.AsEnumerable().Reverse().ToArray());
             }
             Visit(name);
             if (paths.Count > 0)
-                specializationHints[name] = $"Specialization of {string.Join(" and ", paths)}";
+                specializationPaths[name] = paths.ToArray();
         }
     }
 

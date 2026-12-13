@@ -1076,6 +1076,19 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
         appendArticleTitle(header.node(), selected).id = markerId + "-title";
         appendMetadata(header, selected, { includeProjectType: selected.type !== "independent-project", showLevel: true });
         const articleData = selected.article;
+        if (articleData?.specializationPaths?.length) {
+            const nav = header.append("nav").attr("class", "graph-skill-paths").attr("aria-label", "Broader skills");
+            nav.append("span").text("Specialization of");
+            const paths = nav.append("div");
+            for (const path of articleData.specializationPaths) {
+                const row = paths.append("div");
+                for (const [index, id] of path.entries()) {
+                    if (index) row.append("span").attr("aria-hidden", "true").text(" › ");
+                    const parent = nodesById.get(id);
+                    nodeLink(row, parent).text(parent.label);
+                }
+            }
+        }
         if (articleData?.location) header.append("div").attr("class", "graph-meta").text(articleData.location);
         if (articleData?.languageSummary) header.append("div").attr("class", "graph-meta").text(articleData.languageSummary);
         if (articleData?.experienceSummary) header.append("div").attr("class", "graph-summary").text(articleData.experienceSummary);
@@ -1125,6 +1138,8 @@ function renderGraph(container, data, canonicalPath, d3, stories) {
                 return edge.source.id === selectedId ? "Software domain" : "Work in this domain";
             return names(edge)[edge.source.id === selectedId ? 0 : 1];
         });
+        // Parent links already appear in the article header.
+        if (articleData?.specializationPaths?.length) groups.delete(relationLabels.SpecializationOf[0]);
         // A shared role or project is evidence of overlap, not a direct skill-context edge.
         // Contexts are hidden on the canvas by default but remain available in skill articles.
         const examples = connections.filter(edge => selected.type === "skill"

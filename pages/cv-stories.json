@@ -227,6 +227,77 @@
             "For example, a method might call another method that throws an exception and then catch it locally. I had to follow the control flow through the method to distinguish that case from one where the caller still needs to handle the exception."
         ]
     },
+    "accounting-app-to-finance-app": {
+        "title": "Why I built my own bookkeeping app",
+        "topics": ["Bookkeeping", "Interface design"],
+        "projects": ["independent:finance-app"],
+        "skills": ["Domain Modelling", "User Experience"],
+        "paragraphs": [
+            "A friend had compared bookkeeping tools including Bokio and wanted to build his own. I’d worked on accounting and invoicing at Nordengren AI, and I wondered how far I could get if I started from scratch.",
+            "I read up on bookkeeping and looked at how Bokio and Fortnox presented it to the person entering a transaction. As I modelled accounts, vouchers and entries, I used those examples to decide what to show on the bookkeeping screen.",
+            "I called it Accounting App until I added invoicing. That was when I changed the name to Finance App. The work later became the basis for the finance module in YourBrand."
+        ],
+        "next": "independent:yourbrand"
+    },
+    "point-of-sale-receipts": {
+        "title": "What goes on a receipt?",
+        "topics": ["Point of sale", "Information design"],
+        "period": "Summer 2021",
+        "sortDate": "2021",
+        "projects": ["independent:point-of-sale"],
+        "skills": ["User Experience"],
+        "paragraphs": [
+            "I spent a surprising amount of time looking at receipts that summer. I was working on my point-of-sale app, and I wanted the receipt it produced to look like one I might actually get at a till.",
+            "Whenever I went shopping, I’d look at what that particular shop had put on the receipt. Comparing receipts from different shops around Sweden helped me decide which details to include on mine."
+        ]
+    },
+    "configuring-products": {
+        "title": "When is a product choice a variant?",
+        "topics": ["Product configuration", "Domain modelling"],
+        "projects": ["independent:product-catalog"],
+        "skills": ["Domain Modelling", "User Experience", "Blazor", "ASP.NET Core"],
+        "paragraphs": [
+            "I often went out to eat on my own. I’d sit there thinking about whatever I was building at the time. When I could order on my phone, I’d find myself looking at the restaurant’s app or website and thinking about how I’d build the same screen.",
+            "I’d wanted to build a product configurator for a long time. Those ordering screens gave me ideas for Product Catalog that I later carried into eShop and YourBrand.",
+            "The question was how to describe what a customer could buy. Should I list each variant as a separate choice, let the customer pick from groups of options, or combine the two approaches?",
+            "I built the views and the logic for handling those choices in Blazor WebAssembly. The configurator got its product data from APIs I wrote in ASP.NET Core."
+        ]
+    },
+    "reporting-time-as-a-subcontractor": {
+        "title": "Reporting the same hours to several companies",
+        "topics": ["Consulting", "Time reporting"],
+        "projects": ["independent:time-report"],
+        "skills": ["Domain Modelling"],
+        "paragraphs": [
+            "As a subcontractor, I sometimes had to report the same hours to several companies involved in an assignment. That got me interested in how a timesheet works from the point of view of the person filling it in.",
+            "In TimeReport, I started with the projects a person belonged to and the activities they could report time against. Each entry linked the hours to an activity. I also brought expense reporting into the application."
+        ]
+    },
+    "bringing-apps-together": {
+        "title": "How the separate applications became YourBrand",
+        "topics": ["Business systems", "Application integration"],
+        "period": "2021–2022",
+        "sortDate": "2022",
+        "timelinePeriods": [{"start": 2021, "end": 2022}],
+        "projects": ["independent:yourbrand"],
+        "skills": ["System Design"],
+        "paragraphs": [
+            "Finance App gave me a starting point for two more applications. First came Product Catalog, then TimeReport. I used Blazor and ASP.NET Core for all three.",
+            "At Skymill, I saw a group of interns working on a business system. It made me think about how my own applications could fit together. I already had Showroom for presenting consultants, TimeReport for recording their hours and Finance App for bookkeeping and invoicing.",
+            "I brought Showroom, TimeReport and Finance App together in YourBrand behind a shared portal. Later, I forked YourBrand to see how parts of it, including Product Catalog and Finance, could work together in an online store."
+        ]
+    },
+    "forking-eshop": {
+        "title": "Why I forked YourBrand and later merged eShop back in",
+        "topics": ["E-commerce", "Domain modelling"],
+        "projects": ["independent:eshop", "independent:yourbrand"],
+        "skills": ["Domain Modelling"],
+        "paragraphs": [
+            "I forked YourBrand to focus on running an online store. I called the fork eShop and left out the parts I didn’t need. I already had Product Catalog and Finance. Building the new modules for handling sales and orders gave me a way to bring those parts together around a purchase.",
+            "I built the storefront for customers and the administration portal for managing the store. I thought back to the restaurant ordering apps I’d used. A pizza was a useful example. I’d already explored how to define product options in Product Catalog. Now I had to work out how a customer’s choice of toppings changed the price and how those choices would appear on the order.",
+            "By 2024, I wanted to keep developing the store and the rest of YourBrand in one place. Bringing the work back took some effort. I had to fit the changes I’d made in eShop back into the original modules and make them work consistently with the rest of YourBrand."
+        ]
+    },
     "showroom-to-yourbrand": {
         "title": "From Showroom to YourBrand",
         "topics": ["Modernization", "Code reuse"],

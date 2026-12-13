@@ -2543,6 +2543,7 @@
                 "Prototyping": {}
             },
             "skills": {
+                "User Experience": {},
                 "Microservices": {
                     "keySkill": true,
                     "description": "I split the checkout flow across services for the product catalog, carts, customers and billing."
@@ -3239,7 +3240,10 @@
             "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/finance-app",
             "integratedInto": "independent:yourbrand",
-            "description": "I started with a bookkeeping view to explore how to record transactions using the Swedish BAS chart of accounts. I later added invoicing. The application became the basis for the finance module in YourBrand.",
+            "influencedBy": {
+                "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I had worked on accounting and invoicing as part of Nordengren AI’s commerce platform."
+            },
+            "description": "I built a bookkeeping application using the Swedish BAS chart of accounts. I later added invoicing, and the application became the basis for YourBrand’s finance module.",
             "skills": {
                 "ASP.NET Core": {
                     "keySkill": true
@@ -3252,6 +3256,9 @@
                 "Blazor": {
                     "keySkill": true,
                     "description": "I built the bookkeeping and invoice views with MudBlazor."
+                },
+                "User Experience": {
+                    "description": "I studied how Bokio and Fortnox presented bookkeeping tasks when designing the interface."
                 },
                 "MudBlazor": {},
                 ".NET": {},
@@ -3273,9 +3280,16 @@
             "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/product-catalog",
             "integratedInto": "independent:yourbrand",
-            "description": "When should an offer price replace a product’s regular price? I built a separate catalogue to explore pricing rules and how customers could configure a product by choosing among options.",
+            "influencedBy": {
+                "independent:finance-app": "Working on Finance App prompted me to try building a product configurator with the same technologies.",
+                "independent:coffee-shop": "I had explored product variants and discounts in Coffee Shop.",
+                "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I drew on my experience modelling products for Nordengren AI’s commerce platform."
+            },
+            "description": "I built a product configurator to explore how customers could choose among product options and variants. I also explored when an offer price should replace the regular price.",
             "skills": {
+                "User Experience": {},
                 "ASP.NET Core": {
+                    "description": "I built the APIs that supplied product data to the configurator.",
                     "keySkill": true
                 },
                 "C#": {},
@@ -3286,7 +3300,7 @@
                 },
                 "Blazor": {
                     "keySkill": true,
-                    "description": "I built forms for editing products, options and variants."
+                    "description": "I built the configurator views and their selection logic in Blazor WebAssembly, along with forms for editing products, options and variants."
                 },
                 "Bootstrap": {
                     "description": "I built the first version of the catalogue interface with Bootstrap before switching to MudBlazor."
@@ -3308,7 +3322,10 @@
             "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/TimeReport",
             "integratedInto": "independent:yourbrand",
-            "description": "I built a time reporting application where people could record hours against activities on a project. It brought project membership, timesheets and expense reporting together.",
+            "influencedBy": {
+                "independent:finance-app": "I followed up Finance App and Product Catalog with a time reporting application using the same technologies."
+            },
+            "description": "I built a time reporting application for recording hours against project activities. It brought project membership, timesheets and expense reporting together.",
             "skills": {
                 "ASP.NET Core": {
                     "keySkill": true
@@ -3337,14 +3354,14 @@
         {
             "id": "eshop",
             "title": "eShop",
-            "subtitle": "A dedicated storefront built from YourBrand",
+            "subtitle": "Online store and administration portal",
             "type": "Independent",
             "startDate": "2022-10",
             "endDate": "2024-03",
             "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/eShop",
             "integratedInto": "independent:yourbrand",
-            "description": "I took the catalogue, ordering and inventory modules from YourBrand and built a dedicated online store. One practical problem was moving a catalogue between stores without losing the connection between product variants and their images.",
+            "description": "I built an online store and an administration portal in a fork of YourBrand. I added sales and order handling to bring the existing product catalogue and finance modules together. I later merged the work back into YourBrand.",
             "skills": {
                 "ASP.NET Core": {
                     "keySkill": true
@@ -3356,7 +3373,7 @@
                 },
                 "System Integration": {
                     "keySkill": true,
-                    "description": "I built an import and export format that bundled CSV records and product images in a single archive."
+                    "description": "To move a catalogue between stores without losing the links between product variants and their images, I bundled CSV records and images in a single archive."
                 },
                 "Docker Compose": {
                     "description": "I used Compose to run dependencies locally."
@@ -3378,7 +3395,7 @@
             "repositorySkills": ["Blazor", "ASP.NET Core", "Microsoft Azure", "Azure Container Apps", "Azure Service Bus", "Azure Entra", "Azure Key Vault", "Azure Container Registry", "Bicep", "GitHub Actions"],
             "repository": "https://github.com/marinasundstrom/yourbrand_new_old",
             "integratedInto": "independent:yourbrand",
-            "description": "I rewrote parts of the YourBrand store for .NET 8 to explore how Azure services fit together. I wanted to set up the infrastructure myself, from deploying the storefront and APIs on Azure Container Apps to deciding which resources each service could access. In 2024 I brought application modules back into YourBrand and kept the Azure deployment separate.",
+            "description": "I rewrote parts of eShop for .NET 8 to explore how Azure services fit together. I wanted to set up the infrastructure myself, from deploying the storefront and APIs on Azure Container Apps to deciding which resources each service could access. In 2024 I brought application modules back into YourBrand and kept the Azure deployment separate.",
             "skills": {
                 "Microsoft Azure": {
                     "keySkill": true,

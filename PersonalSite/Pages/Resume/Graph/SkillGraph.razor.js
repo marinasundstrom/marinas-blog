@@ -16,6 +16,7 @@ const structural = {
     integratesWith: ["Integrates with", "Integrates with"],
     forkedFrom: ["Forked from", "Forks"],
     mergedBackInto: ["Merged back into", "Merged forks"],
+    partiallyMergedBackInto: ["Partially merged back into", "Partial merges"],
     integratedInto: ["Integrated into", "Incorporates"],
     rewriteOf: ["Rewrites parts of", "Reworked in"],
     continued: ["Continued in", "Continued from"],
@@ -525,7 +526,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
     const names = e => relationLabels[relation(e)] ?? relationLabels.Related;
     const directional = e => e.type === "related" ? data.relationships[e.relationshipType]?.directional
-        : ["influenced", "forkedFrom", "mergedBackInto", "integratedInto", "rewriteOf", "continued", "ledToRole", "clientCaseFor"].includes(e.type);
+        : ["influenced", "forkedFrom", "mergedBackInto", "partiallyMergedBackInto", "integratedInto", "rewriteOf", "continued", "ledToRole", "clientCaseFor"].includes(e.type);
 
     // Resolve work-project context from the complete graph, before filtering.
     const nodesById = new Map(allNodes.map(n => [n.id, n]));
@@ -1721,7 +1722,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 }
                 continue;
             }
-            if (["influenced", "mergedBackInto", "integratedInto", "assessment", "ledToRole"].includes(group[0].type)) {
+            if (["influenced", "forkedFrom", "mergedBackInto", "partiallyMergedBackInto", "integratedInto", "assessment", "ledToRole"].includes(group[0].type)) {
                 for (const edge of group) {
                     const item = section.append("div").attr("class", "graph-connection");
                     entryHeading(item, edge);

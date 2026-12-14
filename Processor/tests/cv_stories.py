@@ -119,6 +119,13 @@ for key, project in projects.items():
     for target, note in modules.items():
         assert note is None or (isinstance(note, str) and note.strip()), (key, target)
         references.append(target)
+    if "forkReason" in project:
+        assert project.get("forkedFrom") and project["forkReason"].strip(), key
+    partial = project.get("partiallyMergedBackInto", {})
+    assert isinstance(partial, dict) and modules.keys().isdisjoint(partial), key
+    for target, note in partial.items():
+        assert isinstance(note, str) and note.strip(), (key, target)
+        references.append(target)
     for field in ("forkedFrom", "rewriteOf", "clientCaseFor"):
         if field in project:
             references.append(project[field])

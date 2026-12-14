@@ -458,13 +458,16 @@ graph ID. The Interactive CV shows both directions.
 - Use `forkedFrom` on a fork to identify its original project. When the same
   project also appears in `integratedInto`, the graph labels that relationship
   **Merged back into** on the fork and **Merged forks** on the original.
-  For example, eShop was forked from YourBrand and later merged back into it.
+  Add `forkReason` to explain the purpose of the fork on both pages.
 - Use `integratedInto` for functionality that became part of another project.
   Map destination IDs to short notes about what each project incorporated,
   or `null` for a bare link. Finance App lists both YourBrand and eShop.
 - Use `rewriteOf` for the original project when rewriting its functionality.
-  The cloud rewrite references eShop here and lists YourBrand separately
-  under `integratedInto` for the modules that went back into the main project.
+  The cloud rewrite references eShop here.
+- Use `partiallyMergedBackInto` to map a destination ID to a note explaining
+  what returned and what stayed separate. For example, the cloud rewrite’s
+  application modules returned to YourBrand while the Azure deployment stayed
+  separate. Omit that destination from `integratedInto` to avoid duplicate links.
 - The Nordengren AI commerce platform has an `influencedBy` map keyed by
   `independent:showroom`. The value is a short note explaining the technical
   influence, or `null` to show just the link.

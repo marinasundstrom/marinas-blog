@@ -340,7 +340,9 @@ public static class CompetencyGraphBuilder
             foreach (var otherId in project.IntegratesWith)
                 AddEdge(id, otherId, "integratesWith");
             if (project.ForkedFrom is { } sourceProject)
-                AddEdge(id, sourceProject, "forkedFrom");
+                AddEdge(id, sourceProject, "forkedFrom", description: project.ForkReason);
+            foreach (var (target, note) in project.PartiallyMergedBackInto)
+                AddEdge(id, target, "partiallyMergedBackInto", description: note);
             foreach (var (target, note) in project.IntegratedInto)
             {
                 var relationship = string.Equals(target, project.ForkedFrom, StringComparison.OrdinalIgnoreCase)

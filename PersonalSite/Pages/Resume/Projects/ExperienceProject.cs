@@ -49,6 +49,12 @@ public class ExperienceProject
     [JsonPropertyName("forkedFrom")]
     public string? ForkedFrom { get; set; }
 
+    [JsonPropertyName("forkReason")]
+    public string? ForkReason { get; set; }
+
+    [JsonPropertyName("partiallyMergedBackInto")]
+    public Dictionary<string, string> PartiallyMergedBackInto { get; set; } = [];
+
     [JsonPropertyName("rewriteOf")]
     public string? RewriteOf { get; set; }
 

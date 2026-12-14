@@ -3,12 +3,25 @@
 @inject ILogger<ResumeContainer> Logger
 
 <div @ref="container" class="container resume-container @(NavigationItems is not null || CurrentPath is "/cv" or Graph.InteractiveCvPage.CanonicalPath or Timeline.TimelinePage.CanonicalPath ? "wide" : null)">
-    <header class="cv-header d-print-none">
+    <header class="cv-header @(Profile is null ? "d-print-none" : null)">
         @if (!HideTitle)
         {
-            <h1>@Title</h1>
+            <div>
+                <h1>@Title</h1>
+                @if (Profile is not null)
+                {
+                    <div class="cv-contact">
+                        <ResumeSectionLabel Icon="map-marker">@Profile.Location</ResumeSectionLabel>
+                        <a href="mailto:@Profile.Email"><ResumeSectionLabel Icon="envelope-closed">@Profile.Email</ResumeSectionLabel></a>
+                    </div>
+                    @if (Profile.JobSearch is { Active: true } search)
+                    {
+                        <p class="mt-2 mb-0">@search.Preferences</p>
+                    }
+                }
+            </div>
         }
-        <nav aria-label="@NavigationLabel">
+        <nav class="d-print-none" aria-label="@NavigationLabel">
             @foreach (var (path, label) in NavigationItems ?? Views)
             {
                 <a href="@path" aria-current="@(CurrentPath == path ? "page" : null)">@label</a>
@@ -28,6 +41,7 @@
     [Parameter, EditorRequired]
     public string Title { get; set; } = null!;
 
+    [Parameter] public CvProfile? Profile { get; set; }
     [Parameter] public bool HideTitle { get; set; }
 
     [Parameter] public (string Path, string Label)[]? NavigationItems { get; set; }

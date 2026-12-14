@@ -1,4 +1,12 @@
 {
+    "profile": {
+        "location": "Skåne, Sweden",
+        "email": "marna.li@outlook.com",
+        "jobSearch": {
+            "active": true,
+            "preferences": "Open to on-site or hybrid roles in Skåne and remote work within Sweden."
+        }
+    },
     "highlightedSkills": [
         "C#",
         ".NET",

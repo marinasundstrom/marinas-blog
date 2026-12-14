@@ -5,9 +5,9 @@
 @inject ResumeService Resumes
 @inject NavigationManager Navigation
 
-<PageMetadata Title="CV" Description="@Description" Canonical="@CanonicalUrl" />
+<PageMetadata Title="CV: Marina Sundström" IncludeSiteName="false" Description="@Description" Canonical="@CanonicalUrl" />
 
-<ResumeContainer Title="CV" CurrentPath="/cv">
+<ResumeContainer Title="CV: Marina Sundström" Profile="@data?.Resume.Document.Profile" CurrentPath="/cv">
     <article class="sections resume-page">
 
         @if (loadFailed)

@@ -143,6 +143,9 @@ public class ExperienceProject
     [JsonPropertyName("link")]
     public string? Link { get; set; }
 
+    [JsonPropertyName("linkTitle")]
+    public string LinkTitle { get; set; } = "Project website";
+
     [JsonPropertyName("repository")]
     public string? Repository { get; set; }
 

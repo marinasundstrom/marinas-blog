@@ -195,6 +195,7 @@ public static class CompetencyGraphBuilder
                 BusinessArea: project.BusinessArea,
                 OpenSource: project.OpenSource,
                 Link: project.Link,
+                LinkTitle: project.LinkTitle,
                 Repository: project.Repository,
                 Article: new ArticleDetails(Achievements: project.Achievements, Activities: project.Activities,
                     LongDescription: project.LongDescription,

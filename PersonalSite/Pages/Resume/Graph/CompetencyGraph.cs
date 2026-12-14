@@ -27,6 +27,7 @@ public record GraphNode(
     string? BusinessArea = null,
     bool OpenSource = false,
     string? Link = null,
+    string? LinkTitle = null,
     string? Repository = null,
     string? Company = null,
     string? CompanyId = null,

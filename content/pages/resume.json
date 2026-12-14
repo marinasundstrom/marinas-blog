@@ -1807,6 +1807,7 @@
                     "title": "BLIS Messenger",
                     "screenshots": [{"src": "/assets/blis.png", "alt": "BLIS Messenger"}],
                     "link": "https://www.addsecure.se/product/blis-boss/",
+                    "linkTitle": "BLIS BOSS product page at AddSecure",
                     "productId": "blis-messenger",
                     "contexts": {
                         "Product development": {},

@@ -3,7 +3,7 @@
 @inject HttpClient Http
 
 <PageMetadata Title="Working with me" Canonical="/about-me/working-with-me"
-              Description="How Marina Sundström approaches software development and collaboration, with examples from her work." />
+              Description="What draws Marina Sundström to software development, how she works with others and what helps her do her best work." />
 
 <article class="container working-profile">
     <a class="back" href="/about-me"><span aria-hidden="true">←</span> About me</a>
@@ -19,7 +19,7 @@
     {
         <AboutHeader Title="Working with me" Summary="@profile.Introduction" ShowWorkingProfile="false" />
         <section>
-            <h2>How I approach problems</h2>
+            <h2>What drives me</h2>
             <div>
                 @foreach (var strength in profile.Strengths)
                 {
@@ -38,7 +38,7 @@
             </div>
         </section>
         <section>
-            <h2>In practice</h2>
+            <h2>Working together</h2>
             <div>
                 @foreach (var paragraph in profile.Approach)
                 {

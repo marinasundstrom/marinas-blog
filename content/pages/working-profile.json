@@ -1,41 +1,42 @@
 {
-    "introduction": "I like to understand what people use the software for. When I’m working on a product, that shapes the questions I ask about the design, from what someone sees on screen to how the services behind it fit together.",
+    "introduction": "For me, software development is creative work. I’m curious about how things work and how they affect the people who use them. My favourite part is working with someone who sees things differently and coming up with an idea neither of us would have had alone.",
     "strengths": [
         {
-            "name": "Understanding a system",
-            "reflection": "When I’m new to a codebase, I often draw a map as I go. It helps me see where data comes from and gives me something to discuss with colleagues.",
+            "name": "Looking at both sides of the screen",
+            "reflection": "Sometimes I’m halfway through ordering a pizza on my phone and I’m already thinking about the software. If I change a topping, what does the person in the kitchen see? Questions like that found their way into the online store I built.",
+            "example": "How I designed ordering in eShop",
+            "node": "independent:eshop",
+            "story": "forking-eshop"
+        },
+        {
+            "name": "Finding my way around a system",
+            "reflection": "When I’m new to a codebase, I often draw a map as I go. A diagram gives me something to share with colleagues. It’s much easier to point to a connection and ask “Have I understood this part correctly?”",
             "example": "Mapping a monolith",
             "node": "experience:Telavox:2023-03-27:Software Developer:project:0:Telecommunications platform",
             "story": "mapping-telavox"
         },
         {
-            "name": "Understanding the work behind the software",
-            "reflection": "I find it helpful to follow a familiar task, like creating an invoice, from the information someone enters to the document a customer receives.",
-            "example": "Generating PDF invoices",
-            "node": "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform",
-            "story": "customer-invoices"
-        },
-        {
             "name": "Learning by building",
-            "reflection": "I learn a lot from trying to use something I’ve built. A short example program can tell me quite a bit about a language feature.",
+            "reflection": "One of my favourite parts of writing a compiler is getting to use the language myself. Sometimes a few lines of code are enough to make me reconsider a design I was quite happy with on paper.",
             "example": "Trying out language ideas in Raven",
             "node": "independent:raven",
             "story": "raven-language-design"
         },
         {
-            "name": "Sharing what we know",
-            "reflection": "When a colleague is getting started with a framework I know, I like to work through an example from the application we’re building together.",
-            "example": "Establishing the Blazor application structure",
+            "name": "Making room for other people’s ideas",
+            "reflection": "When a colleague is new to a framework I know, I like to work through a feature we actually need. Explaining why I’ve put something together a certain way gives them a chance to question it, too.",
+            "example": "Getting started with Blazor as a team",
             "node": "experience:Solid Försäkring:2025-01-20:Software Developer:project:0:My Pages",
             "story": "blazor-application-structure"
         }
     ],
     "approach": [
-        "The product specialist and I tested BLIS Messenger together. I could trace the message my code sent to the BLIS BOSS controller, and the specialist knew what should appear on the pager.",
-        "On this site, I wanted someone reading my CV to be able to judge the work for themselves. When you check a set of requirements, you can follow the results back to examples of where I used a skill."
+        "I like it when someone who knows the work can show me how they do it. There’s usually a point where I find myself asking, “What happens next?” That’s often where we start sketching out ideas together.",
+        "At Teleservice, the product specialist and I tested BLIS Messenger with a pager in hand. I could trace a message through my code. The specialist knew what the person carrying the pager needed to see. We could send a message, look at what arrived and talk about it there and then."
     ],
     "preferences": [
-        "I like us to agree on the problem, what I’m responsible for and which decisions I can make myself. I appreciate direct feedback while there’s still time to change the approach.",
-        "When priorities change, it helps me to talk through what that means for the work in progress. I also like to stay involved long enough to see how people use what we built."
+        "Bring me in while there’s still room to shape the idea. I like to get a first version in front of you early enough that we can try it together and change our minds.",
+        "Once we’ve agreed on what we want to achieve, I like to know what I’m responsible for and which decisions I can make myself. I appreciate direct feedback along the way.",
+        "When priorities shift, I’d like us to talk about what to put aside. And I like to stay involved long enough to see how people use what we built."
     ]
 }

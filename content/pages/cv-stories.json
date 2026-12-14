@@ -311,8 +311,9 @@
         "projects": ["independent:yourbrand"],
         "skills": ["System Design"],
         "paragraphs": [
-            "I built Finance App, Product Catalog and TimeReport as separate projects using Blazor and ASP.NET Core. It was while I was consulting at Skymill that I started thinking about how they might fit together.",
-            "I saw a group of interns working on a business system. Three of my own projects covered different parts of a consultant’s work. Showroom could present consultants to customers, TimeReport could record their hours and Finance App could handle invoicing.",
+            "Building the commerce platform at Nordengren AI left me with ideas I hadn’t had time to try. With YourBrand, I could take the time to think through my own designs and put them to the test in code. I wanted to learn how to organise a large business system by building one myself.",
+            "I’d built Finance App, Product Catalog and TimeReport as separate applications using Blazor and ASP.NET Core. While consulting at Skymill, I saw a group of interns working on a business system. It got me thinking about how my own applications could work together.",
+            "A consulting business gave me a concrete example. Showroom could present consultants to customers, TimeReport could record their hours and Finance App could handle invoicing.",
             "I brought those three applications together behind a shared portal in YourBrand. Later, I forked YourBrand to explore another business case in eShop, this time bringing Product Catalog and Finance together around an online purchase."
         ]
     },

@@ -2118,6 +2118,7 @@
         {
             "id": "yourbrand",
             "influencedBy": {
+                "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "What I learned about orders, subscriptions and invoicing at Nordengren AI shaped how I designed the sales and finance modules in YourBrand.",
                 "independent:point-of-sale": "Exploring how checkout services exchanged messages helped me decide to start the projects that became YourBrand."
             },
             "screenshots": [{"src": "/assets/yourbrand.png", "alt": "YourBrand"}, {"src": "/assets/eshop.png", "alt": "YourBrand storefront"}],

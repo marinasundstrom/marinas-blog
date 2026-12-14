@@ -1543,11 +1543,20 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             "rewriteOf", "assessment", "ledToRole", "clientCaseFor", "integratesWith", "origin"
         ];
         if (selected.type !== "education") projectLinks.push("coursework");
+        // An explicit highlight list also sets the reading order within the section.
+        const highlights = articleData?.highlightedRelationships;
+        function highlightRank(edge) {
+            if (!highlights) return edge.type === "influenced" ? 0 : -1;
+            const reverse = edge.target.id === selectedId && edge.type !== "integratesWith";
+            return highlights.indexOf(reverse ? `${edge.type}:reverse` : edge.type);
+        }
         function priority([, group]) {
             if (group[0].type === "contains" && group[0].source.id === selectedId) return 0;
             if (group[0].type === "applied") return 1;
             if (group[0].type === "activity") return 2;
-            return wideGroup(group) ? 3 : 4;
+            const rank = highlightRank(group[0]);
+            if (highlights && rank >= 0) return 3 + rank;
+            return (highlights?.length ?? 0) + (wideGroup(group) ? 3 : 4);
         }
         function nodeLink(parent, node) {
             return parent.append("a").attr("href", stateUrl(canonicalPath, true, node.id))
@@ -1649,13 +1658,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         function wideGroup(group) {
             return projectLinks.includes(group[0].type) && group.length > 1;
         }
-        // Each project controls its own view, including the direction of a link.
-        const highlights = articleData?.highlightedRelationships;
-        const featured = new Set(relationships.filter(([, [edge]]) => {
-            if (!highlights) return edge.type === "influenced";
-            const reverse = edge.target.id === selectedId && edge.type !== "integratesWith";
-            return highlights.includes(reverse ? `${edge.type}:reverse` : edge.type);
-        }));
+        const featured = new Set(relationships.filter(([, [edge]]) => highlightRank(edge) >= 0));
         function relationshipLists() {
             let parent = body;
             let visible;

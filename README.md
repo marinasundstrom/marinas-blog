@@ -447,7 +447,7 @@ date, falling back to the role start date. Titles can change. Each entry keeps
 its own skills, context and description. Omit the ID for ordinary projects.
 
 Use `highlightedRelationships` to choose which relationship groups are visible
-on a project article. For example, eShop uses `["forkedFrom", "mergedBackInto"]`.
+on a project article, in display order. For example, eShop uses `["forkedFrom", "mergedBackInto"]`.
 Use the graph edge type for an outgoing link and append `:reverse` for the
 other end (for example, `forkedFrom:reverse` shows **Forks**). The symmetric
 `integratesWith` uses the same key on both pages. An empty list collapses

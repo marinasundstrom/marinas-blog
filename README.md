@@ -329,7 +329,7 @@ The company preview and article explain the relationship. Keep the original name
 
 ## CV experience views
 
-The full CV defaults to **Concrete experiences**. Set `"employerOnly": true` on
+The full CV defaults to **Concrete roles**. Set `"employerOnly": true` on
 an employment record that simply summarizes work described in separate assignments.
 Direct roles remain visible even without a project list. **Employments** excludes
 client assignments marked `"consultant": true`. **All** includes every record.

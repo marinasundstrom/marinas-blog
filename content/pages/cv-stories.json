@@ -378,13 +378,13 @@
             "experience:Ericsson:2012-06-01:Software Developer:project:ev-charging": {
                 "title": "From the phone to the web portal",
                 "paragraphs": [
-                    "During the university project, I’d concentrated on how a driver could top up an account and pay for charging from a phone. Over the summer I continued working on the mobile clients and took on some of the web work as well.",
-                    "The prototype already had a portal with Ericsson’s own visual language. A car and a charging post were among the icons used to represent the equipment on screen."
+                    "During the university project, I worked on the mobile payment app. My teammates used Ericsson’s internal software components to work on the portal and connect the charging station to the device manager.",
+                    "Over the summer I continued developing the mobile clients and began contributing to the portal as well. It gave users an overview of the charging system and let them control it from a browser."
                 ]
             }
         },
         "paragraphs": [
-            "How could a driver pay to charge an electric vehicle from a phone? That was my part of a university project with Ericsson. Other members of the team worked on connecting the charging post to the existing system.",
+            "How could a driver pay to charge an electric vehicle from a phone? That was the question I took on in a university project at Ericsson. While I built the payment app, my teammates worked on the web portal and connected the charging station to the device manager using Ericsson’s internal software components.",
             "We tried a flow where the driver could top up an account and use the balance to pay for charging. I built a native Windows Phone prototype in C# and explored a second approach using HTML, JavaScript and Cordova.",
             "When the university project ended in June, I stayed on at Ericsson for the summer. I continued building the mobile clients and also contributed to the web portal for the same prototype."
         ]

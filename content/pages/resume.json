@@ -1978,7 +1978,7 @@
                     "startDate": "2012-01",
                     "endDate": "2012-06",
                     "description": "I explored how drivers could top up an account and use the balance to pay for charging from a phone.",
-                    "longDescription": "Our university team at Ericsson had a charging post in the office and an existing web portal to work with. While other team members connected the post to the system, I took on the mobile applications.",
+                    "longDescription": "Our university team worked with an electric vehicle charging station in Ericsson’s office. I built the mobile payment app while my teammates used Ericsson’s internal software components to develop the web portal and connect the charging station to the device manager.",
                     "contexts": {
                         "Prototyping": {},
                         "Scrum trial": {},

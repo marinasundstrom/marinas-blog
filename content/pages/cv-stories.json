@@ -87,10 +87,11 @@
         ],
         "skills": ["Blazor", "Legacy Modernization", "Full-Stack Development"],
         "paragraphs": [
-            "Showroom was an application I built to help consulting firms present their consultants to prospective customers. It ended up doing that for me. The owner of Nordengren AI saw potential in my work on Showroom and hired me through ESSIQ to work on an insurance website.",
-            "At first, he saw me as a “web designer”. I wanted to show him I could build what happened behind the screens, too. In my spare time, I was building Coffee Shop, a Blazor app where I experimented with product options, discounts and checkout using coffee and pastries.",
+            "Showroom was an application I built to help consulting firms present their consultants to prospective customers. It ended up doing that for me. The owner of Nordengren AI saw potential in my work on Showroom.",
+            "When I interviewed for the Software Developer assignment at Nordengren AI, the owner told me about a system he had used to manage sales and campaigns for his clients. The system was no longer in use. One example he particularly emphasised was selling subscriptions to weekly magazines.",
+            "He hired me through ESSIQ to work on an insurance website. At first, he saw me as a “web designer”. I wanted to show him I could build what happened behind the screens, too. In my spare time, I was building Coffee Shop, a Blazor app where I experimented with product options, discounts and checkout using coffee and pastries.",
             "Alongside the insurance work, I adapted parts of Coffee Shop into a storefront for one of his earlier client systems. I connected it to the existing database myself using SQL queries and stored procedures.",
-            "That side project showed him I could handle the integration and help him rebuild his business. In May 2020, he hired me full time. We went on to build a platform for orders, subscriptions and invoicing."
+            "That side project showed him I could handle the integration and help him rebuild his business. In May 2020, he hired me full time. Subscriptions came up again when I designed how the new commerce platform would handle recurring deliveries and invoicing."
         ]
     },
     "nordengren-good-enough": {

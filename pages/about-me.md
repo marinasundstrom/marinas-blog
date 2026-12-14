@@ -8,9 +8,9 @@ I started exploring programming in my teens and worked through a C# textbook dur
 
 ## Projects and interests
 
-One question I keep coming back to is what I'd like a programming language to feel like to use. With [Raven](/cv/interactive?node=independent%3Araven#article), I get to explore that question by designing a language for .NET and writing its compiler.
+One question I keep coming back to is what I'd like a programming language to feel like to use. With [Raven](/cv/graph/independent/raven), I get to explore that question by designing a language for .NET and writing its compiler.
 
-I also enjoy exploring what I can do with the tools we already have. In [CheckedExceptions](/cv/interactive?node=independent%3Acheckedexceptions#article), I used Roslyn to see how far I could take checked exceptions in C# without changing the language.
+I also enjoy exploring what I can do with the tools we already have. In [CheckedExceptions](/cv/graph/independent/checkedexceptions), I used Roslyn to see how far I could take checked exceptions in C# without changing the language.
 
 You can find more of my projects in my [portfolio](/portfolio). I write [articles](/articles) about programming and how our work as software developers is changing, including my own experience with AI-assisted development.
 

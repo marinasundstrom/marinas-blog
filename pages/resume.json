@@ -1,4 +1,12 @@
 {
+    "profile": {
+        "location": "Malmö, Skåne, Sweden",
+        "email": "marna.li@outlook.com",
+        "jobSearch": {
+            "active": true,
+            "preferences": "I’m looking for hybrid roles in Skåne or remote roles worldwide. I’m open to relocating."
+        }
+    },
     "highlightedSkills": [
         "C#",
         ".NET",
@@ -116,7 +124,8 @@
             "company": "Solid Försäkring",
             "companyLogo": "/assets/logos/solid-forsakringar.jpg",
             "link": "https://www.solidab.se/",
-            "location": "Remote",
+            "workArrangement": "Hybrid",
+            "location": "Malmö, Sweden",
             "current": false,
             "startDate": "2025-01-20",
             "endDate": "2025-05-05",
@@ -211,13 +220,14 @@
             "employerOnly": true,
             "companyLogo": "/assets/logos/itm8.jpg",
             "link": "https://www.itm8.se/",
+            "workArrangement": "Hybrid",
             "location": "Malmö, Sweden",
             "current": false,
             "startDate": "2025-01-01",
             "endDate": "2025-05-05",
             "description": "I worked as a software consultant at Itm8 in Malmö. My main assignment was building a self-service portal for Solid Försäkring.",
             "hiringContext": {
-                "summary": "I built Office Weather for Itm8’s technical assessment. One of my references was my former engineering manager at Telavox, who had since become an engineering director.",
+                "summary": "For Itm8’s technical assessment, I built Office Weather from the company’s brief. I chose the technology and added unit tests to show how I test my code. One of my references was my former engineering manager at Telavox, who had since become an engineering director.",
                 "personId": "person-01",
                 "involvement": "reference",
                 "previousExperience": "experience:Telavox:2023-03-27:Software Developer",
@@ -255,6 +265,7 @@
             "company": "Telavox",
             "companyLogo": "/assets/logos/telavox.jpg",
             "link": "https://www.telavox.com/",
+            "workArrangement": "On-site",
             "location": "Malmö, Sweden",
             "current": false,
             "startDate": "2023-03-27",
@@ -374,6 +385,7 @@
             },
             "companyLogo": "/assets/logos/cdon.jpg",
             "link": "https://www.cdon.com/",
+            "workArrangement": "On-site",
             "location": "Malmö, Sweden",
             "current": false,
             "startDate": "2022-11-14",
@@ -474,7 +486,8 @@
                     "startDate": "2022-04",
                     "endDate": "2022-04",
                     "contexts": { "Prototyping": {} },
-                    "description": "At Nexer’s internal hackathon on Bornholm, our team had two days to turn a business case into a working application. I adapted the Blazor structure from YourBrand, then worked on the backend, sign-in and deployment while a teammate built out the interface. We demonstrated the complete flow and won the hackathon.",
+                    "description": "I adapted YourBrand’s Blazor structure and built the backend and sign-in for our winning hackathon entry.",
+                    "longDescription": "At Nexer’s internal hackathon on Bornholm, our team had two days to turn a business case into a working application. I adapted the Blazor structure from YourBrand, then worked on the backend, sign-in and deployment while a teammate built out the interface. We demonstrated the complete flow and won the hackathon.",
                     "skills": {
                         "Microsoft Azure": {
                             "description": "I configured the application resources in the Azure environment Nexer had prepared for the teams."
@@ -521,6 +534,7 @@
             "company": "HSB",
             "companyLogo": "/assets/logos/hsb.jpeg",
             "link": "https://www.hsb.se/",
+            "workArrangement": "Remote",
             "location": "Malmö, Sweden",
             "current": false,
             "startDate": "2022-04-20",
@@ -624,6 +638,7 @@
             },
             "companyLogo": "/assets/logos/trygghansa.jpg",
             "link": "https://www.trygghansa.se/",
+            "workArrangement": "Hybrid",
             "location": "Malmö, Sweden",
             "current": false,
             "startDate": "2022-01-11",
@@ -685,6 +700,7 @@
             "company": "Nordengren AI",
             "companyLogo": null,
             "link": null,
+            "workArrangement": "Hybrid",
             "location": "Malmö, Sweden",
             "current": false,
             "startDate": "2020-05-01",
@@ -868,6 +884,7 @@
             "company": "Nordengren AI",
             "companyLogo": null,
             "link": null,
+            "workArrangement": "Hybrid",
             "location": "Malmö, Sweden",
             "current": false,
             "startDate": "2020-02-01",
@@ -1007,6 +1024,7 @@
             },
             "companyLogo": "/assets/logos/tetrapak.jpg",
             "link": "https://www.tetrapak.com/",
+            "workArrangement": "On-site",
             "location": "Lund, Sweden",
             "current": false,
             "startDate": "2019-01-01",
@@ -1096,6 +1114,7 @@
             "company": "AXIS Communications",
             "companyLogo": "/assets/logos/axis.jpg",
             "link": "https://www.axis.com/",
+            "workArrangement": "On-site",
             "location": "Lund, Sweden",
             "current": false,
             "startDate": "2018-04-01",
@@ -1193,6 +1212,7 @@
             "company": "AXIS Communications",
             "companyLogo": "/assets/logos/axis.jpg",
             "link": "https://www.axis.com/",
+            "workArrangement": "On-site",
             "location": "Lund, Sweden",
             "current": false,
             "startDate": "2017-05-01",
@@ -1319,6 +1339,7 @@
             "company": "Skanska AB",
             "companyLogo": "/assets/logos/skanska.jpg",
             "link": "https://www.skanska.com/",
+            "workArrangement": "On-site",
             "location": "Malmö, Sweden",
             "current": false,
             "startDate": "2017-02-01",
@@ -1383,6 +1404,7 @@
             "company": "CellaVision",
             "companyLogo": "/assets/logos/cellavision.jpg",
             "link": "https://www.cellavision.com/",
+            "workArrangement": "On-site",
             "location": "Lund, Sweden",
             "current": false,
             "startDate": "2016-08-01",
@@ -1544,11 +1566,13 @@
             "company": "Teleservice Skåne AB",
             "companyLogo": "/assets/logos/teleservice.jpg",
             "link": "https://www.teleservice.net/",
+            "workArrangement": "On-site",
             "location": "Sjöbo, Sweden",
             "current": false,
             "startDate": "2014-08-01",
             "endDate": "2016-03-01",
-            "description": "I continued developing the BLIS alarm and automation applications with colleagues and worked on broadband provisioning and IT support systems. For one customer, I built a desktop tool that queried FDT’s SQL Server database directly to show a specialized view of the item register.",
+            "description": "I worked on BLIS alarm and automation applications, broadband provisioning and IT support tools.",
+            "longDescription": "I continued developing the BLIS alarm and automation applications with colleagues and worked on broadband provisioning and IT support systems. For one customer, I built a desktop tool that queried FDT’s SQL Server database directly to show a specialized view of the item register.",
             "skills": {
                 ".NET": {},
                 "C#": {
@@ -1731,6 +1755,7 @@
             "company": "Teleservice Skåne AB",
             "companyLogo": "/assets/logos/teleservice.jpg",
             "link": "https://www.teleservice.net/",
+            "workArrangement": "On-site",
             "location": "Sjöbo, Sweden",
             "current": false,
             "startDate": "2014-01-01",
@@ -1829,7 +1854,8 @@
                         "Joint testing with product specialists": { "comment": "Tested BLIS BOSS configuration with the product specialist." }
                     },
                     "businessArea": "Radiocommunications",
-                    "description": "I built BLIS Programmer, a Windows tool that technicians used to configure BLIS BOSS when installing new automation systems or updating existing ones. It replaced an Excel worksheet and generated the same configuration instructions from the settings technicians entered. We usually sent them to the device over a serial connection.",
+                    "description": "I replaced an Excel worksheet with a Windows tool for configuring BLIS BOSS devices.",
+                    "longDescription": "I built BLIS Programmer, a Windows tool that technicians used to configure BLIS BOSS when installing new automation systems or updating existing ones. It replaced an Excel worksheet and generated the same configuration instructions from the settings technicians entered. We usually sent them to the device over a serial connection.",
                     "skills": {
                         ".NET": {},
                         "C#": {
@@ -1874,21 +1900,37 @@
             "current": false,
             "startDate": "2012-06-01",
             "endDate": "2012-08-01",
-            "description": "I continued working on Ericsson’s electric vehicle charging proof of concept after the university project. I built the mobile applications and contributed to the web portal.",
-            "skills": {
-                "Mobile development": {
-                    "keySkill": true
-                },
-                "Apache Cordova": {
-                    "keySkill": true
-                },
-                "JavaScript": {
-                    "keySkill": true
-                },
-                "Web development": {
-                    "description": "Contributed to the supporting web portal."
+            "description": "Ericsson hired me for the summer to continue the charging project after my university placement ended.",
+            "projects": [
+                {
+                    "id": "ev-charging",
+                    "title": "Electric vehicle charging – Mobile clients and web portal",
+                    "productId": "ericsson-ev-charging",
+                    "startDate": "2012-06",
+                    "endDate": "2012-08",
+                    "description": "I continued developing the mobile payment clients and contributed to the web portal for the charging prototype.",
+                    "contexts": {
+                        "Prototyping": {},
+                        "Scrum trial": {},
+                        "University–industry collaboration": {}
+                    },
+                    "skills": {
+                        "Mobile development": {
+                            "keySkill": true,
+                            "description": "I continued building the mobile clients that let drivers pay for charging from their phones."
+                        },
+                        "Apache Cordova": {
+                            "keySkill": true
+                        },
+                        "JavaScript": {
+                            "keySkill": true
+                        },
+                        "Web development": {
+                            "description": "I contributed to the web portal for the same charging prototype."
+                        }
+                    }
                 }
-            },
+            ],
             "industries": [
                 "Telecommunications"
             ]
@@ -1908,28 +1950,52 @@
             "current": false,
             "startDate": "2012-01-01",
             "endDate": "2012-06-01",
-            "description": "As part of a university project with Ericsson, I worked on a proof of concept for electric vehicle charging. I explored ways to build the mobile client for Windows Phone.",
-            "skills": {
-                "C#": {
-                    "description": "I used C# for the native Windows Phone prototype alongside the Cordova client."
-                },
-                ".NET": {},
-                "Mobile development": {
-                    "keySkill": true
-                },
-                "JavaScript": {
-                    "keySkill": true
-                },
-                "Apache Cordova": {
-                    "keySkill": true
-                },
-                "Windows Phone": {
-                    "keySkill": true
-                },
-                "HTML": {
-                    "description": "Evaluated HTML-based mobile client approaches."
+            "description": "During my internship at Ericsson, I worked on the mobile side of a university project on electric vehicle charging.",
+            "projects": [
+                {
+                    "id": "ev-charging",
+                    "title": "Electric vehicle charging – Mobile payment prototypes",
+                    "productId": "ericsson-ev-charging",
+                    "startDate": "2012-01",
+                    "endDate": "2012-06",
+                    "description": "I explored how drivers could top up an account and use the balance to pay for charging from a phone.",
+                    "contexts": {
+                        "Prototyping": {},
+                        "Scrum trial": {},
+                        "University–industry collaboration": {}
+                    },
+                    "skills": {
+                        "C#": {
+                            "description": "I used C# for the native Windows Phone prototype alongside the Cordova client."
+                        },
+                        ".NET": {},
+                        "Mobile development": {
+                            "keySkill": true,
+                            "description": "I compared a native Windows Phone client with a cross-platform approach for the same charging payment flow."
+                        },
+                        "JavaScript": {
+                            "keySkill": true
+                        },
+                        "Apache Cordova": {
+                            "keySkill": true,
+                            "description": "I used Cordova to explore an alternative client built with HTML and JavaScript."
+                        },
+                        "Windows Phone": {
+                            "keySkill": true,
+                            "description": "I built the native payment prototype in C# for Windows Phone."
+                        },
+                        "HTML": {
+                            "description": "Evaluated HTML-based mobile client approaches."
+                        }
+                    },
+                    "educationId": "bth-software-engineering",
+                    "courseworkReason": "I worked on the charging prototype with Ericsson as part of my Software Engineering studies at Blekinge Institute of Technology.",
+                    "highlightedRelationships": [
+                        "continued",
+                        "coursework:reverse"
+                    ]
                 }
-            },
+            ],
             "industries": [
                 "Telecommunications"
             ]
@@ -1949,7 +2015,8 @@
             "current": false,
             "startDate": "2011-06-01",
             "endDate": "2012-01-01",
-            "description": "I worked part-time on a healthcare proof of concept exploring how game mechanics could support cardiac care. I developed the web component and worked with colleagues from software development and healthcare. Other team members developed the mobile application.",
+            "description": "I built the web component of a prototype exploring how game mechanics could support cardiac care.",
+            "longDescription": "I worked part-time on a healthcare proof of concept exploring how game mechanics could support cardiac care. I developed the web component and worked with colleagues from software development and healthcare. Other team members developed the mobile application.",
             "skills": {
                 "Web development": {
                     "keySkill": true
@@ -2765,12 +2832,13 @@
             "id": "itm8-office-weather",
             "title": "Office Weather",
             "assessmentFor": {
-                "company": "Itm8",
+                "experience": "experience:Itm8:2025-01-01:Software Developer",
                 "comment": "This project led to my role at Itm8. The consultant manager was impressed that I’d included unit tests."
             },
             "type": "HiringAssessment",
             "subtitle": "Full-stack weather forecast application",
-            "description": "A technical recruitment assessment completed in June 2024. Built a .NET 8 application that retrieves weather forecasts from SMHI for Itm8 offices in Sweden and Denmark and presents temperatures in a sortable Blazor interface. Implemented an ASP.NET Core API, documented its contract with OpenAPI, generated a typed client with NSwag, and added automated endpoint tests.",
+            "description": "I built a Blazor app that compares weather forecasts for Itm8 offices in Sweden and Denmark.",
+            "longDescription": "Itm8 gave me a brief for a weather app as part of its technical assessment. I was free to decide how to build it, including which frontend framework to use.\n\nI chose Blazor WebAssembly for the frontend and built a sortable table to compare temperatures at Itm8 offices in Sweden and Denmark. I built an ASP.NET Core API on .NET 8 to fetch forecasts from SMHI and used NSwag to generate a typed client from the OpenAPI specification.\n\nI added unit tests on my own initiative because I wanted to show how I test my code. I also tested how the API handled failures when fetching office and weather data.",
             "startDate": "2024-06",
             "endDate": "2024-06",
             "current": false,
@@ -2786,7 +2854,7 @@
                 },
                 "Blazor": {
                     "keySkill": true,
-                    "description": "Developed an interactive Blazor WebAssembly interface with sortable weather data."
+                    "description": "I chose Blazor WebAssembly for the frontend and built a table that users could sort by temperature."
                 },
                 "REST APIs": {
                     "keySkill": true,
@@ -2805,7 +2873,7 @@
                     "description": "Used Task.WhenAll to retrieve weather forecasts concurrently for multiple office locations."
                 },
                 "Software Testing": {
-                    "description": "I wrote unit tests and covered endpoint failures when retrieving office and weather data.",
+                    "description": "I added unit tests to show how I test my code. I also tested the API’s behaviour when requests for office or weather data failed.",
                     "keySkill": true
                 },
                 "Full-Stack Development": {
@@ -2826,8 +2894,8 @@
                     "description": "Improved retrieval of multiple office forecasts using Task.WhenAll rather than sequential requests."
                 },
                 {
-                    "title": "Automated endpoint testing",
-                    "description": "Added tests covering API endpoints and failure scenarios."
+                    "title": "Unit and endpoint tests",
+                    "description": "I wrote unit tests and tested how the API endpoints handled failed requests."
                 }
             ]
         },
@@ -2844,7 +2912,8 @@
             "highlight": false,
             "repositorySkills": ["C#", ".NET", "Xamarin.Forms", "MVVM", "Mobile development", "Asynchronous Programming", "System Integration"],
             "repository": "https://github.com/marinasundstrom/commuter",
-            "description": "A cross-platform mobile application for daily commuters in the Skåne region of Sweden. Uses the user's location to identify nearby public transport stops and display upcoming departures through integration with Skånetrafiken's public API. Designed around the everyday needs of commuters, with automatically refreshed departure information and an interface inspired by physical departure boards.",
+            "description": "I built a mobile app that shows upcoming departures from nearby stops in Skåne using Skånetrafiken’s API.",
+            "longDescription": "A cross-platform mobile application for daily commuters in the Skåne region of Sweden. Uses the user's location to identify nearby public transport stops and display upcoming departures through integration with Skånetrafiken's public API. Designed around the everyday needs of commuters, with automatically refreshed departure information and an interface inspired by physical departure boards.",
             "skills": {
                 "C#": {},
                 ".NET": {},

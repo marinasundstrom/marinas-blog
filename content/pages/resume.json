@@ -3422,6 +3422,8 @@
         {
             "id": "eshop",
             "forkedFrom": "independent:yourbrand",
+            "forkYear": 2022,
+            "mergeYears": { "independent:yourbrand": 2024 },
             "forkReason": "I forked YourBrand to focus on running an online store. I kept Product Catalog and Finance so I could build the storefront, ordering flow and administration portal without the unrelated business modules.",
             "influencedBy": {
                 "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "At Nordengren AI, I modelled how an order led to a delivery and an invoice. I drew on that experience when I built the sales and ordering modules that connected Product Catalog and Finance in eShop."
@@ -3471,8 +3473,9 @@
             "repository": "https://github.com/marinasundstrom/yourbrand_new_old",
             "rewriteOf": "independent:eshop",
             "rewriteReason": "I rewrote parts of eShop to explore what I could build with .NET 8 and learn how to run the storefront and its services on Azure.",
+            "mergeYears": { "independent:yourbrand": 2024 },
             "partiallyMergedBackInto": {
-                "independent:yourbrand": "I merged the rewritten application modules back into YourBrand in 2024. The Azure deployment stayed separate."
+                "independent:yourbrand": "I merged the rewritten application modules back into YourBrand. The Azure deployment stayed separate."
             },
             "description": "I rewrote parts of eShop for .NET 8 to explore how Azure services fit together. I wanted to set up the infrastructure myself, from deploying the storefront and APIs on Azure Container Apps to deciding which resources each service could access. In 2024 I brought application modules back into YourBrand and kept the Azure deployment separate.",
             "skills": {

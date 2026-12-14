@@ -462,6 +462,10 @@ graph ID. The Interactive CV shows both directions.
   project also appears in `integratedInto`, the graph labels that relationship
   **Merged back into** on the fork and **Merged forks** on the original.
   Add `forkReason` to explain the purpose of the fork on both pages.
+  Set `forkYear` when known. In `mergeYears`, map each full or partial
+  merge destination ID to its year. Both pages show the event year and
+  the linked project's period when available. A project that inherits its
+  dates from a role displays those dates as the role period.
 - Use `integratedInto` for functionality that became part of another project.
   Map destination IDs to short notes about what each project incorporated,
   or `null` for a bare link. Finance App lists both YourBrand and eShop.

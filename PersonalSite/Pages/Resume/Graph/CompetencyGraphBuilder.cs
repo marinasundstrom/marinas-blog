@@ -55,7 +55,8 @@ public static class CompetencyGraphBuilder
             string type,
             bool keySkill = false,
             string? description = null,
-            SkillRelationshipType? relationshipType = null)
+            SkillRelationshipType? relationshipType = null,
+            int? year = null)
         {
             if (!nodes.ContainsKey(source) ||
                 !nodes.ContainsKey(target))
@@ -80,7 +81,7 @@ public static class CompetencyGraphBuilder
                 return;
 
             edges.Add(new GraphEdge(
-                source, target, type, keySkill, description, relationshipKey));
+                source, target, type, keySkill, description, relationshipKey, year));
         }
 
         // Create all canonical skill nodes first.
@@ -340,15 +341,18 @@ public static class CompetencyGraphBuilder
             foreach (var (otherId, note) in project.IntegratesWith)
                 AddEdge(id, otherId, "integratesWith", description: note);
             if (project.ForkedFrom is { } sourceProject)
-                AddEdge(id, sourceProject, "forkedFrom", description: project.ForkReason);
+                AddEdge(id, sourceProject, "forkedFrom", description: project.ForkReason, year: project.ForkYear);
+            int? MergeYear(string destination) =>
+                project.MergeYears.TryGetValue(destination, out var year) ? year : null;
+
             foreach (var (target, note) in project.PartiallyMergedBackInto)
-                AddEdge(id, target, "partiallyMergedBackInto", description: note);
+                AddEdge(id, target, "partiallyMergedBackInto", description: note, year: MergeYear(target));
             foreach (var (target, note) in project.IntegratedInto)
             {
                 var relationship = string.Equals(target, project.ForkedFrom, StringComparison.OrdinalIgnoreCase)
                     ? "mergedBackInto"
                     : "integratedInto";
-                AddEdge(id, target, relationship, description: note);
+                AddEdge(id, target, relationship, description: note, year: MergeYear(target));
             }
             if (project.RewriteOf is { } original)
                 AddEdge(id, original, "rewriteOf", description: project.RewriteReason);

@@ -129,6 +129,14 @@ for key, project in projects.items():
     for target, note in partial.items():
         assert isinstance(note, str) and note.strip(), (key, target)
         references.append(target)
+    fork_year = project.get("forkYear")
+    if fork_year is not None:
+        assert project.get("forkedFrom") and isinstance(fork_year, int) and 1000 <= fork_year <= 9999, key
+    for target, year in project.get("mergeYears", {}).items():
+        assert isinstance(year, int) and 1000 <= year <= 9999, key
+        assert target in partial or (target == project.get("forkedFrom") and target in project.get("integratedInto", {})), key
+        if target == project.get("forkedFrom") and fork_year is not None:
+            assert year >= fork_year, key
     for field in ("forkedFrom", "rewriteOf", "clientCaseFor"):
         if field in project:
             references.append(project[field])

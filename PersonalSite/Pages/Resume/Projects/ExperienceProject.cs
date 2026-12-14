@@ -55,6 +55,12 @@ public class ExperienceProject
     [JsonPropertyName("forkedFrom")]
     public string? ForkedFrom { get; set; }
 
+    [JsonPropertyName("forkYear")]
+    public int? ForkYear { get; set; }
+
+    [JsonPropertyName("mergeYears")]
+    public Dictionary<string, int> MergeYears { get; set; } = [];
+
     [JsonPropertyName("forkReason")]
     public string? ForkReason { get; set; }
 

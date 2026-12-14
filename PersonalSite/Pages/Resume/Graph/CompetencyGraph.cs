@@ -62,5 +62,6 @@ public record GraphEdge(
     string Type,
     bool KeySkill = false,
     string? Description = null,
-    string? RelationshipType = null
+    string? RelationshipType = null,
+    int? Year = null
 );

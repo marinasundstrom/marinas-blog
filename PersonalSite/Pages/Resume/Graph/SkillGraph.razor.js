@@ -9,6 +9,12 @@ const colors = {
     industry: "#b48c42"
 };
 
+const eventLabels = {
+    forkedFrom: "Forked in",
+    mergedBackInto: "Merged in",
+    partiallyMergedBackInto: "Partially merged in"
+};
+
 const structural = {
     applied: ["Demonstrated skill", "Demonstrated in"],
     influenced: ["Influenced", "Influenced by"],
@@ -1728,6 +1734,16 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 for (const edge of group) {
                     const item = section.append("div").attr("class", "graph-connection");
                     entryHeading(item, edge);
+                    const linked = otherNode(edge);
+                    const event = edge.year && eventLabels[edge.type] ? `${eventLabels[edge.type]} ${edge.year}` : null;
+                    const rolePeriod = linked.experienceId && !linked.ownPeriod;
+                    const period = rolePeriod ? `Role · ${linked.period}`
+                        : event ? `Project · ${linked.period}` : linked.period;
+                    if (event || linked.period) {
+                        const meta = item.append("div").attr("class", "graph-meta");
+                        if (event) meta.append("span").text(event);
+                        if (linked.period) meta.append("span").attr("class", "graph-period").text(period);
+                    }
                     if (edge.description) item.append("p").attr("class", "graph-connection-description").text(edge.description);
                 }
                 continue;

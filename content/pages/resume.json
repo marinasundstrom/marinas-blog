@@ -3421,6 +3421,7 @@
         },
         {
             "id": "eshop",
+            "highlightedRelationships": ["forkedFrom", "mergedBackInto"],
             "forkedFrom": "independent:yourbrand",
             "forkYear": 2022,
             "mergeYears": { "independent:yourbrand": 2024 },

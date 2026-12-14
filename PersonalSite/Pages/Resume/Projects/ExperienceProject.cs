@@ -37,6 +37,9 @@ public class ExperienceProject
     [JsonPropertyName("productId")]
     public string? ProductId { get; set; }
 
+    [JsonPropertyName("highlightedRelationships")]
+    public string[]? HighlightedRelationships { get; set; }
+
     [JsonPropertyName("influencedBy")]
     public Dictionary<string, string?> InfluencedBy { get; set; } = [];
 

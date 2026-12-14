@@ -446,6 +446,14 @@ such as `blis-messenger`. The graph links successive entries by project start
 date, falling back to the role start date. Titles can change. Each entry keeps
 its own skills, context and description. Omit the ID for ordinary projects.
 
+Use `highlightedRelationships` to choose which relationship groups are visible
+on a project article. For example, eShop uses `["forkedFrom", "mergedBackInto"]`.
+Use the graph edge type for an outgoing link and append `:reverse` for the
+other end (for example, `forkedFrom:reverse` shows **Forks**). The symmetric
+`integratesWith` uses the same key on both pages. An empty list collapses
+all groups. Omit the field to keep **Influenced** and **Influenced by**
+visible by default, or a single group when it is the only one.
+
 For distinct projects, record each link once using the referenced project's
 graph ID. The Interactive CV shows both directions.
 

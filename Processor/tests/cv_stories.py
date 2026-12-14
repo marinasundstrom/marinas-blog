@@ -98,7 +98,17 @@ for study in resume["education"]:
         for name in names:
             assert name in skills and "Education" in skills[name].get("Contexts", []), (study["id"], course["title"], name)
 
+project_relationships = {
+    "influenced", "forkedFrom", "mergedBackInto", "partiallyMergedBackInto", "integratedInto",
+    "rewriteOf", "clientCaseFor", "continued",
+}
+highlight_keys = project_relationships | {f"{name}:reverse" for name in project_relationships}
+highlight_keys.update({"assessment", "ledToRole", "origin", "coursework:reverse", "integratesWith"})
+
 for key, project in projects.items():
+    highlights = project.get("highlightedRelationships", [])
+    assert isinstance(highlights, list) and len(highlights) == len(set(highlights)), key
+    assert not set(highlights).difference(highlight_keys), (key, highlights)
     for role, comment in project.get("ledToRole", {}).items():
         assert role in experiences, (key, role)
         assert comment is None or comment.strip(), key

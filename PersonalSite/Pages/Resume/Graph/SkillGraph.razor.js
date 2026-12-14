@@ -1649,17 +1649,23 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         function wideGroup(group) {
             return projectLinks.includes(group[0].type) && group.length > 1;
         }
+        // Each project controls its own view, including the direction of a link.
+        const highlights = articleData?.highlightedRelationships;
+        const featured = new Set(relationships.filter(([, [edge]]) => {
+            if (!highlights) return edge.type === "influenced";
+            const reverse = edge.target.id === selectedId && edge.type !== "integratesWith";
+            return highlights.includes(reverse ? `${edge.type}:reverse` : edge.type);
+        }));
         function relationshipLists() {
-            const influences = relationships.filter(([, [edge]]) => edge.type === "influenced");
             let parent = body;
             let visible;
-            if (influences.length) {
+            if (featured.size) {
                 parent = body.append("section").attr("class", "graph-wide graph-relationships");
                 sectionHeading(parent.append("div").attr("class", "graph-group-heading").node(), "Relationships");
-                visible = parent.append("div").attr("class", "graph-groups graph-influences");
+                visible = parent.append("div").attr("class", "graph-groups graph-highlighted-relationships");
             }
 
-            const remaining = relationships.filter(entry => !influences.includes(entry));
+            const remaining = relationships.filter(entry => !featured.has(entry));
             if (!remaining.length) return { visible };
             const details = parent.append("details").attr("class", "graph-wide graph-relationships")
                 .attr("data-group", "Relationships")
@@ -1681,11 +1687,11 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         let lists;
         for (const entry of sections) {
             const [heading, group] = entry;
-            const nested = relationships.length > 1 && relationships.includes(entry);
+            const nested = (relationships.length > 1 || highlights != null) && relationships.includes(entry);
             let parent = body;
             if (nested) {
                 lists ??= relationshipLists();
-                parent = group[0].type === "influenced" ? lists.visible : lists.expandable;
+                parent = featured.has(entry) ? lists.visible : lists.expandable;
             }
             const section = parent.append("section").attr("class", "graph-connection-group");
             if (nested && wideGroup(group) && parent !== lists.visible)

@@ -197,7 +197,7 @@ public static class CompetencyGraphBuilder
                 Link: project.Link,
                 Repository: project.Repository,
                 Article: new ArticleDetails(Achievements: project.Achievements, Activities: project.Activities,
-                    Awards: awards[id].ToArray())
+                    Awards: awards[id].ToArray(), HighlightedRelationships: project.HighlightedRelationships)
             ));
 
             projects.Add((id, project, project.StartDate ?? roleStart?.ToString("yyyy-MM-dd")));

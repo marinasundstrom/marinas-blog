@@ -2,14 +2,3 @@
     display: inline-block;
     margin-bottom: .5rem;
 }
-
-.role-article {
-    color: var(--site-accent);
-    display: inline-block;
-    padding-block: .5rem;
-    font-weight: 500;
-}
-
-@media print {
-    .role-article { display: none; }
-}

@@ -422,7 +422,7 @@
 }
 
 @media screen and (any-pointer: coarse) {
-    .resume-page ::deep :is(summary, .btn, .skills-toggle, .form-check, .role-article) {
+    .resume-page ::deep :is(summary, .btn, .skills-toggle, .form-check) {
         min-height: 2.75rem;
         align-content: center;
     }

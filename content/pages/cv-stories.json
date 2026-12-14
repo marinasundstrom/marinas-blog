@@ -42,7 +42,7 @@
         ]
     },
     "axis-door-locks": {
-        "title": "Configuring smart locks at Axis",
+        "title": "Building a web interface for smart lock installers",
         "topics": ["Hardware integration", "Cross-team collaboration"],
         "projects": [
             "experience:AXIS Communications:2017-05-01:Web Developer:project:0:Physical access control"
@@ -75,7 +75,7 @@
         ]
     },
     "coffee-shop-to-nordengren": {
-        "title": "How Showroom and Coffee Shop led to two roles at Nordengren AI",
+        "title": "How Showroom and Coffee Shop led to two roles",
         "topics": ["E-commerce", "Modernization"],
         "period": "2020",
         "sortDate": "2020-05",
@@ -101,13 +101,13 @@
         "experiences": ["experience:Nordengren AI:2020-05-01:Senior Software Developer"],
         "skills": ["Product Engineering"],
         "paragraphs": [
-            "As the sole developer on Nordengren AI’s commerce platform, I worked directly with the owner on everything from the customer websites to invoicing. One of the most useful things I learned in that role was how to decide when something was good enough to put into use.",
-            "For me, “good enough” means someone can use the feature to get their work done. Once it’s in their hands, I can improve it a little at a time. Building Showroom, working at Nordengren AI and applying that lesson in later projects have all shaped how I develop software today."
+            "Nordengren AI offered its commerce platform as a service. Clients were waiting to start using it. The business owner weighed what they needed against how soon they needed it and decided when the software was “good enough” to release.",
+            "I learned to separate what had to work on the day we deployed from what I could improve in later releases. That lesson, along with my experience building Showroom, still shapes how I approach new projects."
         ]
     },
     "nordengren-customer-onboarding": {
-        "title": "Customer onboarding at Nordengren AI",
-        "topics": ["Identity verification"],
+        "title": "Signing an insurance policy with BankID",
+        "topics": ["Digital signing", "Authentication"],
         "projects": [
             "experience:Nordengren AI:2020-02-01:Software Developer:project:0:Insurance commerce website"
         ],
@@ -117,7 +117,8 @@
             "Authentication"
         ],
         "paragraphs": [
-            "I worked directly with the business owner on the steps a new customer went through to sign up for insurance. I built the screens in Blazor and integrated BankID at the point where the customer needed to identify themselves. Returning customers could use BankID to sign in again."
+            "I worked with the owner of Nordengren AI on an insurance website for one of his clients. The details we needed from a customer depended on the policy they chose. For car insurance, for example, the customer had to enter the vehicle’s registration number.",
+            "I built the screens in Blazor and integrated BankID for two different tasks. Customers used it to sign the policy they chose and, later, to sign in to My Pages to view their policies."
         ]
     },
     "solid-my-pages": {
@@ -139,7 +140,7 @@
         ]
     },
     "mapping-telavox": {
-        "title": "Mapping the Telavox application",
+        "title": "Mapping a telecommunications monolith",
         "topics": ["Architecture documentation"],
         "period": "2023",
         "sortDate": "2023",

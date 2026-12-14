@@ -481,6 +481,7 @@ function articleReader(container, nodes, stories, routes) {
         append(header, "div", nodeKind(node)).className = "graph-kind";
         const title = appendArticleTitle(header, node);
         append(header, "div", metadata(node).join(" · ")).className = "graph-meta";
+        if (node.article?.location) append(header, "div", node.article.location).className = "graph-meta";
         appendNarrative(header, node, nodes, open);
         appendEvidence(article, node, nodes, open);
         if (focusStory()) return;

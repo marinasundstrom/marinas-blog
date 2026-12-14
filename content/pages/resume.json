@@ -829,7 +829,7 @@
             "current": false,
             "startDate": "2020-02-01",
             "endDate": "2020-05-01",
-            "description": "I worked directly with the owner of Nordengren AI on an insurance website for a client. Alongside that assignment, I built a new storefront for an existing commerce system.",
+            "description": "Nordengren AI hired me through ESSIQ to design a website for an insurance company. Alongside that assignment, I built a storefront as a side project to explore the owner’s idea of reusing the database from his earlier sales system.",
             "skills": {
                 "Full-Stack Development": {
                     "description": "Developed the insurance commerce solution across frontend and backend."

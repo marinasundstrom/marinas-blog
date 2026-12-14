@@ -12,6 +12,7 @@ const colors = {
 const structural = {
     applied: ["Demonstrated skill", "Demonstrated in"],
     influenced: ["Influenced", "Influenced by"],
+    integratesWith: ["Integrates with", "Integrates with"],
     integratedInto: ["Integrated into", "Incorporates"],
     continued: ["Continued in", "Continued from"],
     activity: ["Activity skills", "Activities"],

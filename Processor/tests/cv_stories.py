@@ -111,6 +111,9 @@ for key, project in projects.items():
     if "educationId" in project:
         assert project["educationId"] in education_ids, (key, project["educationId"])
     references = list(project.get("influencedBy", {}))
+    integrations = project.get("integratesWith", [])
+    assert isinstance(integrations, list) and len(integrations) == len(set(integrations)), key
+    references.extend(integrations)
     if "integratedInto" in project:
         references.append(project["integratedInto"])
     for target in references:

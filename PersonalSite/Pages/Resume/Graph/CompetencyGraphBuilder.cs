@@ -66,7 +66,8 @@ public static class CompetencyGraphBuilder
                 return;
 
             var relationshipKey = relationshipType?.ToString();
-            var symmetric = relationshipKey is not null && !relationships[relationshipKey].Directional;
+            var symmetric = type == "integratesWith" ||
+                (relationshipKey is not null && !relationships[relationshipKey].Directional);
 
             var endpoints = symmetric
                 ? string.Join("|", new[] { source, target }
@@ -334,6 +335,8 @@ public static class CompetencyGraphBuilder
                 AddEdge(id, roleId, "ledToRole", description: comment);
             foreach (var (source, note) in project.InfluencedBy)
                 AddEdge(source, id, "influenced", description: note);
+            foreach (var otherId in project.IntegratesWith)
+                AddEdge(id, otherId, "integratesWith");
             if (project.IntegratedInto is { } target)
                 AddEdge(id, target, "integratedInto");
         }

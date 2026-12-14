@@ -449,6 +449,9 @@ its own skills, context and description. Omit the ID for ordinary projects.
 For distinct projects, record each link once using the referenced project's
 graph ID. The Interactive CV shows both directions.
 
+- The cleaning businesses’ websites list the commerce platform in
+  `integratesWith`, an array of project IDs. These systems work together
+  and remain separate projects.
 - Showroom has `"integratedInto": "independent:yourbrand"` because its
   functionality became part of YourBrand.
 - The Nordengren AI commerce platform has an `influencedBy` map keyed by

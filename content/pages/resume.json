@@ -762,6 +762,9 @@
                 },
                 {
                     "id": "cleaning-service-websites",
+                    "integratesWith": [
+                        "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform"
+                    ],
                     "title": "Websites for two cleaning businesses",
                     "description": "I designed customer-facing pages for two cleaning businesses, one specialising in window cleaning. I integrated both sites with our commerce platform and added features to the platform to support the two businesses.",
                     "skills": {

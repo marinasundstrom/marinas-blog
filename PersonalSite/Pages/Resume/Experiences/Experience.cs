@@ -5,8 +5,20 @@ using PersonalSite.Pages.Resume.Skills;
 
 namespace PersonalSite.Pages.Resume.Experiences;
 
+public record HiringContext(string Summary, string? PersonId = null, string? Involvement = null,
+    string? PreviousExperience = null, string? Project = null);
+
+public record HiringNote(string Heading, string Summary);
+
 public class Experience
 {
+    [JsonPropertyName("hiringContext")]
+    public HiringContext? HiringContext { get; set; }
+
+    [JsonIgnore]
+    public HiringNote? HiringNote => string.IsNullOrWhiteSpace(HiringContext?.Summary) ? null :
+        new(Consultant ? "How I got the assignment" : "How I got hired", HiringContext.Summary);
+
     [JsonPropertyName("languageUse")]
     public Dictionary<string, string> LanguageUse { get; set; } = [];
 

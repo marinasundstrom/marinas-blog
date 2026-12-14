@@ -258,6 +258,7 @@ public static class CompetencyGraphBuilder
                     Location: experience.Location,
                     LanguageSummary: experience.LanguageSummary,
                     DepartureNote: experience.DepartureNote,
+                    HiringNote: experience.HiringNote,
                     Reference: string.IsNullOrWhiteSpace(experience.Link) ? null
                         : new LinkInfo { Title = "Company website", Href = experience.Link })
             ));

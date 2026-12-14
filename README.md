@@ -233,6 +233,19 @@ a `period` (`YYYY` or `YYYY-MM`), a short `note` and a list of `nodes` for the
 related education, experience or project articles. The first node is the
 timeline destination. Each linked entry shows the award in both CV views.
 
+## Hiring context
+
+An experience can include a `hiringContext` with a short first-person `summary`.
+The Interactive CV and expanded Full CV show this only when present. Use
+`previousExperience` and `project` for relevant CV node IDs.
+
+When the same person connects roles, reuse a neutral `personId` such as
+`person-01`. The `people` dictionary maps each ID to a `roles` dictionary
+of experience IDs and professional titles. Record the person's involvement
+in each hiring decision as `reference`, `recruiter` or `hiring-manager`.
+Only the summary appears in the UI. The JSON is public, so keep names,
+contact information and private notes out of every field.
+
 ## Interactive CV stories
 
 Choose **Stories** in the timeline category menu to include stories alongside

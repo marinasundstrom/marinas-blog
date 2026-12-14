@@ -1,3 +1,4 @@
+using PersonalSite.Pages.Resume.Experiences;
 using PersonalSite.Pages.Resume.Education;
 using PersonalSite.Pages.Resume.Projects;
 using PersonalSite.Pages.Resume.Skills;
@@ -45,6 +46,7 @@ public record ArticleDetails(
     string? Location = null,
     LinkInfo? Reference = null,
     string? DepartureNote = null,
+    HiringNote? HiringNote = null,
     string? LanguageSummary = null,
     EducationCourse[]? Courses = null,
     string[]? SkillAliases = null,

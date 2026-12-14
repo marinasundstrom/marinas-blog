@@ -397,6 +397,13 @@ function appendNarrative(header, node, nodes, open) {
     if (node.article?.departureNote?.trim())
         append(header, "p", node.article.departureNote).className = "small text-body-secondary";
     appendLinks(header, { ...node, repository: null }, node.article?.reference);
+    const hiring = node.article?.hiringNote;
+    if (hiring) {
+        const section = append(header, "section");
+        section.className = "graph-hiring";
+        append(section, "h2", hiring.heading);
+        append(section, "p", hiring.summary);
+    }
     if (node.stories?.length) appendStories(header, node, nodes, open);
 }
 

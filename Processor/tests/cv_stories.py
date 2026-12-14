@@ -34,6 +34,30 @@ for project in resume["projects"]:
         projects[key] = entry
 nodes.update(projects)
 
+# These records ship with the public CV. Keep the schema limited to professional links.
+people = resume.get("people", {})
+for person_id, person in people.items():
+    assert re.fullmatch(r"person-[0-9]+", person_id), person_id
+    assert set(person) == {"roles"} and person["roles"], person_id
+    for role, position in person["roles"].items():
+        assert role in experiences and isinstance(position, str) and position.strip(), (person_id, role)
+for role_id, role in experiences.items():
+    if "hiringContext" not in role:
+        continue
+    hiring = role["hiringContext"]
+    assert set(hiring) <= {"summary", "personId", "involvement", "previousExperience", "project"}, role_id
+    assert isinstance(hiring["summary"], str) and hiring["summary"].strip(), role_id
+    if "personId" in hiring or "involvement" in hiring:
+        assert hiring["personId"] in people, role_id
+        assert hiring["involvement"] in {"reference", "recruiter", "hiring-manager"}, role_id
+    if "previousExperience" in hiring:
+        previous = hiring["previousExperience"]
+        assert experiences[previous]["startDate"] < role["startDate"], role_id
+        if "personId" in hiring:
+            assert previous in people[hiring["personId"]]["roles"], role_id
+    if "project" in hiring:
+        assert hiring["project"] in projects, role_id
+
 companies = {role["company"] for role in experiences.values()}
 for company, profile in resume.get("companyProfiles", {}).items():
     assert company in companies and profile["description"].strip(), company

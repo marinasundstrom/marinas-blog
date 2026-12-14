@@ -22,8 +22,14 @@ public record CompanyAlias(string Name, string? Relationship = null);
 
 public record Language(string? Proficiency = null, string? Comment = null, bool IncludeInCv = true);
 
+// Public data. Store only professional roles, keyed by the experience where we worked together.
+public record CvPerson(Dictionary<string, string> Roles);
+
 public class ResumeDocument
 {
+    [JsonPropertyName("people")]
+    public Dictionary<string, CvPerson> People { get; set; } = [];
+
     [JsonIgnore]
     public Dictionary<string, WorkContext> ContextCatalog { get; set; } = [];
 

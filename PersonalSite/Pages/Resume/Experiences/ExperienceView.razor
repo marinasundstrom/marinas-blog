@@ -77,6 +77,14 @@
             </a>
         </div>
 
+        @if (experience.HiringNote is { } hiring)
+        {
+            <section class="experience-detail-section">
+                <h6 class="detail-heading">@hiring.Heading</h6>
+                <p class="mb-0">@hiring.Summary</p>
+            </section>
+        }
+
         @if (experience.Achievements?.Any() ?? false)
         {
             <section class="experience-detail-section">

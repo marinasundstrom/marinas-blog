@@ -245,6 +245,16 @@
     white-space: pre-line;
 }
 
+.skill-graph ::deep .graph-info .graph-hiring h2 {
+    margin: 1.5rem 0 0;
+    font-size: 1.1rem;
+    font-weight: 650;
+}
+
+.skill-graph ::deep .graph-info header .graph-hiring p {
+    margin-top: .4rem;
+}
+
 .skill-graph ::deep .graph-contributions h2 {
     margin: 2rem 0 1.25rem;
     font-size: 1.25rem;

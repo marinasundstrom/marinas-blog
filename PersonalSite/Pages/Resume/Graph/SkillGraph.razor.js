@@ -551,34 +551,53 @@ export function canvasEdges(edges, visible, relations, keySkillsOnly) {
     const eligible = edges.filter(e => relations.has(relation(e)) &&
         (!keySkillsOnly || e.type !== "applied" || e.keySkill));
     const parents = new Map();
+    const facets = new Map();
     const result = new Map();
     for (const edge of eligible) {
         if (visible.has(edge.source) && visible.has(edge.target))
             result.set(edgeKey(edge), { ...edge });
+        if (visible.has(edge.target) && ["context", "industry"].includes(edge.type)) {
+            if (!facets.has(edge.source)) facets.set(edge.source, []);
+            facets.get(edge.source).push(edge);
+        }
         if (ownership.has(edge.type)) {
             if (!parents.has(edge.target)) parents.set(edge.target, []);
             parents.get(edge.target).push(edge.source);
         }
     }
 
+    function infer(source, target, type, keySkill, via) {
+        if (source === target) return;
+        const link = { source, target, type, keySkill, via };
+        const key = edgeKey(link);
+        const existing = result.get(key);
+        if (!existing) result.set(key, link);
+        else if (existing.via) {
+            existing.via = [...new Set([...existing.via, ...via])];
+            existing.keySkill ||= keySkill;
+        }
+    }
+
     function connect(edge, side, hidden, path = []) {
         if (path.includes(hidden)) return;
         const via = [...path, hidden];
+        // Join only within this work item or its hidden ancestors. Never walk
+        // down into a sibling project or across to another role at the company.
+        for (const facet of facets.get(hidden) ?? []) {
+            if (edge.type === "applied" || edge.type === "activity")
+                infer(facet.target, edge.target, edge.type, edge.keySkill, via);
+            else if (edge.type === "context" && facet.type === "industry")
+                infer(facet.target, edge.target, "context", false, via);
+            else if (edge.type === "contains")
+                infer(edge.target, facet.target, facet.type, false, via);
+        }
         for (const parent of parents.get(hidden) ?? []) {
-            if (!visible.has(parent)) {
+            if (!visible.has(parent))
                 connect(edge, side, parent, via);
-                continue;
-            }
-            const link = { type: edge.type, source: edge.source, target: edge.target,
-                [side]: parent, keySkill: edge.keySkill, via };
-            if (link.source === link.target) continue;
-            const key = edgeKey(link);
-            const existing = result.get(key);
-            if (!existing) result.set(key, link);
-            else if (existing.via) {
-                existing.via = [...new Set([...existing.via, ...via])];
-                existing.keySkill ||= edge.keySkill;
-            }
+            else if (side === "target")
+                infer(edge.source, parent, edge.type, edge.keySkill, via);
+            else
+                infer(parent, edge.target, edge.type, edge.keySkill, via);
         }
     }
 
@@ -1350,9 +1369,13 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         for (const link of links) {
             if (!link.via) continue;
             const via = link.via.map(id => nodesById.get(id));
-            link.description = via.map(experienceLabel).join(" · ");
-            link.viaLabel = via.every(node => node.type === "project")
-                ? "Via project" : via.every(node => node.type === "experience") ? "Via role" : "Indirect";
+            const kinds = new Set(via.map(node => node.type));
+            const label = node => node.type === "experience" ? "Role"
+                : node.type === "project" ? "Project" : nodeKind(node);
+            link.description = via.map(node => label(node) + " · " + experienceLabel(node)).join("\n");
+            link.viaLabel = kinds.size === 1 ? "Via " + label(via[0]).toLowerCase()
+                : kinds.size === 2 && kinds.has("experience") && kinds.has("project")
+                    ? "Via role & project" : "Indirect";
         }
 
         if (!readingArticle && !ids.has(selectedId))

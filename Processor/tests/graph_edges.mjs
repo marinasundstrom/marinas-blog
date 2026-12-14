@@ -59,3 +59,45 @@ test("company articles list role projects for clients and employers, excluding h
     assert.deepEqual(projects(employer), [["employee", "internal"], ["consultant", "portal"]]);
     assert.deepEqual(projects({ id: "unrelated" }), []);
 });
+
+test("clients and consulting employers share project evidence only through enabled roles", () => {
+    const data = [...edges, edge("employer", "role", "consultancy")];
+    const types = new Set([...relations, "consultancy"]);
+    const visible = new Set(["company", "employer", "Blazor"]);
+    const links = () => canvasEdges(data, visible, types, true);
+    assert.deepEqual(links(), ["company", "employer"].map(id =>
+        ({ ...edge(id, "Blazor", "applied", true), via: ["store", "role"] })));
+    types.delete("assignment");
+    assert.deepEqual(links().map(e => e.source), ["employer"]);
+    visible.add("store");
+    assert.deepEqual(links().map(e => [e.source, e.target]), [["store", "Blazor"], ["employer", "store"]]);
+});
+
+test("skills connect to contexts and industries through the same hidden work only", () => {
+    const data = [...edges, edge("role", "industry", "industry"),
+        edge("role", "team", "context"), edge("portal", "migration", "context"),
+        edge("store", "SQL", "applied"), edge("other", "unrelated", "context")];
+    const types = new Set([...relations, "industry", "context"]);
+    const visible = new Set(["industry", "team", "migration", "unrelated", "Blazor", "SQL"]);
+    const pairs = () => canvasEdges(data, visible, types, false).map(e => e.source + "/" + e.target).sort();
+    assert.deepEqual(pairs(), ["industry/Blazor", "industry/SQL", "industry/migration", "industry/team",
+        "migration/Blazor", "team/Blazor", "team/SQL"]);
+    types.delete("contains");
+    assert.deepEqual(pairs(), ["industry/team", "migration/Blazor"]);
+    types.add("contains");
+    visible.add("role");
+    assert.deepEqual(pairs(), ["migration/Blazor", "role/Blazor", "role/SQL", "role/industry", "role/migration", "role/team"]);
+});
+
+test("visible projects show the hidden role's industry and preserve explicit project context", () => {
+    const direct = edge("portal", "team", "context");
+    const data = [...edges, edge("role", "industry", "industry"), edge("role", "team", "context"), direct];
+    const visible = new Set(["portal", "team", "industry"]);
+    const types = new Set([...relations, "industry", "context"]);
+    const links = canvasEdges(data, visible, types, false);
+    assert.deepEqual(links.find(e => e.target === "team" && e.source === "portal"), direct);
+    assert.deepEqual(links.find(e => e.target === "industry"),
+        { ...edge("portal", "industry", "industry"), via: ["role"] });
+    visible.add("role");
+    assert.ok(canvasEdges(data, visible, types, false).every(e => !e.via));
+});

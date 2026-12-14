@@ -25,7 +25,7 @@ public record Language(string? Proficiency = null, string? Comment = null, bool 
 // Public data. Store only professional roles, keyed by the experience where we worked together.
 public record CvPerson(Dictionary<string, string> Roles);
 
-public record CvProfile(string Location, string Email, JobSearch? JobSearch = null);
+public record CvProfile(string Location, string Email, JobSearch? JobSearch = null, string? Headline = null);
 public record JobSearch(bool Active, string Preferences);
 
 public class ResumeDocument

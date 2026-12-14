@@ -10,6 +10,10 @@
                 <h1>@Title</h1>
                 @if (Profile is not null)
                 {
+                    @if (!string.IsNullOrWhiteSpace(Profile.Headline))
+                    {
+                        <p class="cv-headline">@Profile.Headline</p>
+                    }
                     <div class="cv-contact">
                         <ResumeSectionLabel Icon="map-marker">@Profile.Location</ResumeSectionLabel>
                         <a href="mailto:@Profile.Email"><ResumeSectionLabel Icon="envelope-closed">@Profile.Email</ResumeSectionLabel></a>

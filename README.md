@@ -80,7 +80,7 @@ under `/cv/interactive` and bookmarks for `/cv/competency-graph` and `/cv/explor
 redirect in the browser, preserving query parameters and fragments.
 
 Edit `profile` in [resume.json](content/pages/resume.json) to update the CV
-location and email. Match uses the same location in the printable CV.
+headline, location and email. Match uses the same location in the printable CV.
 Set `profile.jobSearch.active` to `false` to hide the preferences line while
 keeping the contact details visible. The JSON remains public.
 

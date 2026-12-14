@@ -109,6 +109,12 @@ story explains how a side project during a consulting assignment led to a
 job at Nordengren AI. If a company only inspired the work, mention it in
 the story and keep the story on the project.
 
+When the same story answers different questions on different pages, write
+a general version for readers browsing skills. Add a perspective only where
+the emphasis changes. On a consulting role, explain how the work led to a
+job offer. On the project, show how you connected the storefront to the old
+database. Keep the facts consistent and skip details the page already gives.
+
 ## Voice and evidence
 
 Write as one developer explaining the work to another. Use plain language so

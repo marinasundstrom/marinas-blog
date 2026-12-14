@@ -252,8 +252,26 @@ Give each story a stable lowercase ID such as `solid-my-pages`, a `title`
 and a list of plain-text `paragraphs`. Link it to one or more articles using
 `experiences` (an ordered array of role or employment IDs), `projects` (an ordered array of project IDs)
 and `skills` (an array of skill names). Choose skills the story actually
-illustrates and register them on the relevant role or project. The site displays the
-same text on each linked article. It never imports all the skills from a project.
+illustrates and register them on the relevant role or project. Only the skills listed on the story appear as its skill connections.
+
+For a shared story, use `perspectives` to tailor the wording on a linked
+project or experience. Key each entry by the exact ID in `projects` or
+`experiences`. This example changes just the heading on the cloud rewrite.
+
+```json
+{
+    "perspectives": {
+        "independent:yourbrand-cloud": {
+            "title": "Keeping the store runnable without Azure"
+        }
+    }
+}
+```
+
+Each entry can replace the `title`, the complete `paragraphs` array, or both.
+Omitted fields use the original text. Skill pages, graph previews, the story
+index and the timeline use the general version. All versions share the same
+anchor, dates, topics and connections.
 
 Use optional `"topics": ["Modernization", "Code reuse"]` to give readers a
 hint about the story’s theme. Prefer one or two short phrases. These labels

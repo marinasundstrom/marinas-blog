@@ -414,9 +414,11 @@ function appendStories(header, node, nodes, open) {
         heading.tabIndex = -1;
         const projects = owners.filter(owner => owner.type !== "experience");
         const project = projects[0];
+        const perspective = story.perspectives?.[node.id];
         const onProject = projects.some(owner => owner.id === node.id);
-        if (project && !onProject) articleLink(heading, project, story.title, open, story.id);
-        else heading.textContent = story.title;
+        const title = perspective?.title ?? story.title;
+        if (project && !onProject && !perspective) articleLink(heading, project, title, open, story.id);
+        else heading.textContent = title;
 
         const period = story.period?.trim() || owners[0]?.period;
         const showRole = isSkill && roles.length > 0;
@@ -433,8 +435,8 @@ function appendStories(header, node, nodes, open) {
             if (period) append(meta, "span", period);
             appendStoryTopics(meta, story);
         }
-        for (const paragraph of story.paragraphs) append(list, "p", paragraph);
-        if (onProject) {
+        for (const paragraph of perspective?.paragraphs ?? story.paragraphs) append(list, "p", paragraph);
+        if (onProject || perspective) {
             for (const other of projects) {
                 if (other.id !== node.id) articleLink(list, other, `${other.label} →`, open, story.id);
             }

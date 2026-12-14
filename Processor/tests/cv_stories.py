@@ -203,6 +203,17 @@ for key, story in stories.items():
         assert story.get("period") and story.get("sortDate"), key
     linked = story.get("projects", [])
     assert isinstance(linked, list) and len(linked) == len(set(linked)), key
+    perspectives = story.get("perspectives", {})
+    assert isinstance(perspectives, dict), key
+    for owner, version in perspectives.items():
+        assert owner in roles or owner in linked, (key, owner, "perspective needs a linked role or project")
+        assert isinstance(version, dict) and version and version.keys() <= {"title", "paragraphs"}, (key, owner)
+        if "title" in version:
+            assert isinstance(version["title"], str) and version["title"].strip(), (key, owner)
+        if "paragraphs" in version:
+            paragraphs = version["paragraphs"]
+            assert isinstance(paragraphs, list) and paragraphs, (key, owner)
+            assert all(isinstance(text, str) and text.strip() for text in paragraphs), (key, owner)
     evidence = set()
     for role in roles:
         assert role in experiences, (key, role)

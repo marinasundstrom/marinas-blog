@@ -48,12 +48,13 @@
 
                     <section class="resume-summary" aria-label="Professional summary">
 
+                        <h2 id="summary"><ResumeSectionLabel Icon="person">Summary</ResumeSectionLabel></h2>
                         <PersonalSite.Markdown.MarkdownView Content="@data.Summary" />
                         <a class="working-profile-link" href="/about-me/working-with-me">Working with me <span aria-hidden="true">→</span></a>
                         @if (resume.HighlightedSkills.Length > 0)
                         {
                             <section class="highlighted-skills" aria-labelledby="highlighted-skills-heading">
-                                <h3 id="highlighted-skills-heading">Highlighted skills</h3>
+                                <h3 id="highlighted-skills-heading"><ResumeSectionLabel Icon="star">Highlighted skills</ResumeSectionLabel></h3>
                                 <div class="resume-tags">
                                     @foreach (var name in resume.HighlightedSkills)
                                     {
@@ -144,7 +145,7 @@
                     <div class="career">
                         <section class="resume-section">
                             <div class="d-flex align-items-center justify-content-between mb-3">
-                                <h2 class="mb-0" id="experience">Experience</h2>
+                                <h2 class="mb-0" id="experience"><ResumeSectionLabel Icon="briefcase">Experience</ResumeSectionLabel></h2>
                                 <div>
                                     <a class="btn btn-sm btn-outline-secondary" href="/pages/resume.json" target="_blank">
                                         <i class="oi oi-data-transfer-download"></i> JSON
@@ -171,7 +172,7 @@
                         </section>
 
                         <section class="resume-section">
-                            <h2 id="education">Education</h2>
+                            <h2 id="education"><ResumeSectionLabel Icon="book">Education</ResumeSectionLabel></h2>
                             <p class="resume-hint">Select an education entry to view courses and details.</p>
 
                             @foreach (var education in resume.Education)
@@ -182,7 +183,7 @@
                         @if (resume.SpokenLanguages.Any())
                         {
                             <section class="resume-section" id="languages">
-                                <h2>Languages</h2>
+                                <h2><ResumeSectionLabel Icon="globe">Languages</ResumeSectionLabel></h2>
                                 <LanguageList Resume="@resume" />
                             </section>
                         }
@@ -194,7 +195,7 @@
                         var canShowAll = featured.Length > 0 && featured.Length < resume.Projects.Length;
                         var projects = canShowAll && !showAllProjects ? featured : resume.Projects;
                         <section class="resume-section">
-                            <h2 class="mb-3" id="projects">Standalone projects</h2>
+                            <h2 class="mb-3" id="projects"><ResumeSectionLabel Icon="code">Standalone projects</ResumeSectionLabel></h2>
                             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 d-print-none">
                                 <ResumeViewSwitch Label="Standalone project view" Options="ProjectViews" @bind-Value="groupProjectsByType" />
                                 @if (canShowAll)

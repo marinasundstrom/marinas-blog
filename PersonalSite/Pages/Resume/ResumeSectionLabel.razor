@@ -1,0 +1,9 @@
+<span class="section-label">
+    <i class="oi oi-@Icon" aria-hidden="true"></i>
+    <span>@ChildContent</span>
+</span>
+
+@code {
+    [Parameter, EditorRequired] public string Icon { get; set; } = null!;
+    [Parameter, EditorRequired] public RenderFragment ChildContent { get; set; } = null!;
+}

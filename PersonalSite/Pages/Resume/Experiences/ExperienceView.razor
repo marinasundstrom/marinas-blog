@@ -80,7 +80,7 @@
         @if (experience.HiringNote is { } hiring)
         {
             <section class="experience-detail-section">
-                <h6 class="detail-heading">@hiring.Heading</h6>
+                <h6 class="detail-heading"><ResumeSectionLabel Icon="people">@hiring.Heading</ResumeSectionLabel></h6>
                 <p class="mb-0">@hiring.Summary</p>
             </section>
         }
@@ -88,7 +88,7 @@
         @if (experience.Achievements?.Any() ?? false)
         {
             <section class="experience-detail-section">
-                <h6 class="detail-heading">Key contributions</h6>
+                <h6 class="detail-heading"><ResumeSectionLabel Icon="task">Key contributions</ResumeSectionLabel></h6>
 
                 <AchievementList Items="@experience.Achievements" />
             </section>
@@ -97,7 +97,7 @@
         @if (experience.Projects?.Any() ?? false)
         {
             <section class="experience-detail-section">
-                <h6 class="detail-heading">Products &amp; projects</h6>
+                <h6 class="detail-heading"><ResumeSectionLabel Icon="code">Products &amp; projects</ResumeSectionLabel></h6>
 
                 <ExperienceProjectList Items="@experience.Projects" Role="@experience" />
             </section>

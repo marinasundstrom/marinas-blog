@@ -27,8 +27,8 @@
         @foreach (var group in RelatedActivities)
         {
             <details class="education-courses">
-                <summary class="detail-heading">
-                    <span>@group.Title · Independent</span>
+                <summary class="detail-heading section-toggle">
+                    <ResumeSectionLabel Icon="list">@group.Title · Independent</ResumeSectionLabel>
                     <span class="resume-chevron" aria-hidden="true"></span>
                 </summary>
                 <ActivityList Items="@group.Activities" />
@@ -37,8 +37,8 @@
         @if (education.Courses is { Length: > 0 })
         {
             <details class="education-courses">
-                <summary class="detail-heading">
-                    <span>Courses (@education.Courses.Length)</span>
+                <summary class="detail-heading section-toggle">
+                    <ResumeSectionLabel Icon="book">Courses (@education.Courses.Length)</ResumeSectionLabel>
                     <span class="resume-chevron" aria-hidden="true"></span>
                 </summary>
                 <ul class="course-list list-unstyled">

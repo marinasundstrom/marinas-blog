@@ -96,7 +96,7 @@
             @if (relatedSkills.Count > 0)
             {
                 <details class="skill-section">
-                    @SectionToggle("Related skills", relatedSkills.Count)
+                    @SectionToggle("link-intact", "Related skills", relatedSkills.Count)
 
                     <div class="resume-tags">
                         @foreach (var relatedSkill in relatedSkills)
@@ -111,7 +111,7 @@
             @if (activities.Count > 0)
             {
                 <details class="skill-section">
-                    @SectionToggle("Activities", activities.Count)
+                    @SectionToggle("list", "Activities", activities.Count)
                     @foreach (var (nodeId, parent, activity) in activities)
                     {
                         <SkillApplication NodeId="@nodeId" Title="@activity.Title" Period="@activity.Period"
@@ -123,7 +123,7 @@
             @if (courses.Count > 0)
             {
                 <details class="skill-section">
-                    @SectionToggle("Studied in", courses.Count)
+                    @SectionToggle("book", "Studied in", courses.Count)
                     @foreach (var (id, school, period, titles) in courses)
                     {
                         <SkillApplication NodeId="@CompetencyGraphBuilder.EducationId(id)" Title="@school" Period="@period" Subtitle="@titles" />
@@ -134,7 +134,7 @@
             @if (relatedExperiences.Count > 0 || standaloneProjects.Count > 0)
             {
                 <details class="skill-section">
-                    @SectionToggle("Applied in", relatedExperiences.Count + standaloneProjects.Count)
+                    @SectionToggle("briefcase", "Applied in", relatedExperiences.Count + standaloneProjects.Count)
 
                     <div class="skill-applications-list">
                         @if (relatedExperiences.SelectMany(x => x.Evidence).Concat(standaloneProjects.SelectMany(x => x.Evidence))
@@ -183,9 +183,9 @@ else
 }
 
 @code {
-    private static RenderFragment SectionToggle(string title, int count) =>
+    private static RenderFragment SectionToggle(string icon, string title, int count) =>
         @<summary class="skill-section-toggle">
-            <span>@title (@count)</span>
+            <ResumeSectionLabel Icon="@icon">@title (@count)</ResumeSectionLabel>
             <span class="skill-chevron" aria-hidden="true"></span>
         </summary>;
 

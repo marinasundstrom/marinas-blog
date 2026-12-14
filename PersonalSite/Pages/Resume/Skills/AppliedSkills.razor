@@ -7,8 +7,7 @@
         @if (keySkills.Length > 0)
         {
             <h6 class="detail-heading">
-                <i class="oi oi-star key-skill-marker" aria-hidden="true"></i>
-                @(IsRole ? "Key skills in this role" : "Key skills")
+                <ResumeSectionLabel Icon="star">@(IsRole ? "Key skills in this role" : "Key skills")</ResumeSectionLabel>
             </h6>
             @Tags(keySkills)
         }
@@ -16,7 +15,10 @@
         @if (additionalSkills.Length > 0)
         {
             <details open="@(keySkills.Length == 0)">
-                <summary>@(keySkills.Length > 0 ? "Additional skills" : "Skills") (@additionalSkills.Length)</summary>
+                <summary class="section-toggle detail-heading">
+                    <ResumeSectionLabel Icon="layers">@(keySkills.Length > 0 ? "Additional skills" : "Skills") (@additionalSkills.Length)</ResumeSectionLabel>
+                    <span class="resume-chevron" aria-hidden="true"></span>
+                </summary>
                 @Tags(additionalSkills)
             </details>
         }

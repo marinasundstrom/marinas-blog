@@ -1,0 +1,11 @@
+.section-label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .55em;
+}
+
+.section-label > .oi {
+    flex: none;
+    color: var(--site-accent);
+    font-size: .85em;
+}

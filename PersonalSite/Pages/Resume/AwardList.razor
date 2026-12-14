@@ -1,7 +1,7 @@
 @if (Awards.Any(award => award.Nodes.Contains(NodeId)))
 {
     <section class="experience-detail-section">
-        <h6 class="detail-heading">Honors &amp; awards</h6>
+        <h6 class="detail-heading"><ResumeSectionLabel Icon="star">Honors &amp; awards</ResumeSectionLabel></h6>
         <ul class="list-unstyled mb-0 d-grid gap-2">
             @foreach (var award in Awards.Where(item => item.Nodes.Contains(NodeId)))
             {

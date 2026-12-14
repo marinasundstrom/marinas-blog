@@ -70,14 +70,14 @@
         @if (Model.Achievements?.Any() ?? false)
         {
             <section class="experience-detail-section">
-                <h6 class="detail-heading">Key contributions</h6>
+                <h6 class="detail-heading"><ResumeSectionLabel Icon="task">Key contributions</ResumeSectionLabel></h6>
                 <AchievementList Items="@Model.Achievements" />
             </section>
         }
         @if (Model is StandaloneProject { Projects.Length: > 0 } parent)
         {
             <section class="experience-detail-section">
-                <h6 class="detail-heading">Sub-projects</h6>
+                <h6 class="detail-heading"><ResumeSectionLabel Icon="code">Sub-projects</ResumeSectionLabel></h6>
                 @foreach (var child in parent.Projects)
                 {
                     <ResumeProjectView @key="child" Model="@child" ShowType="false" />

@@ -3,7 +3,7 @@
     <dl class="work-contexts">
         @if (Industries.Length > 0)
         {
-            <dt>@(Industries.Length == 1 ? "Industry" : "Industries")</dt>
+            <dt><ResumeSectionLabel Icon="globe">@(Industries.Length == 1 ? "Industry" : "Industries")</ResumeSectionLabel></dt>
             <dd>
                 @foreach (var industry in Industries)
                 {
@@ -13,7 +13,11 @@
         }
         @foreach (var group in Items.GroupBy(item => Catalog[item.Key].Category == "Software domain").OrderByDescending(g => g.Key))
         {
-            <dt>@(group.Key ? "Software domain" : "Work context")</dt>
+            <dt>
+                <ResumeSectionLabel Icon='@(group.Key ? "grid-three-up" : "people")'>
+                    @(group.Key ? "Software domain" : "Work context")
+                </ResumeSectionLabel>
+            </dt>
             <dd>
                 @foreach (var (name, use) in group)
                 {

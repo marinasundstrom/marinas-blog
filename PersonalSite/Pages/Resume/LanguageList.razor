@@ -30,7 +30,7 @@
             }
             @if (roles.Length > 0)
             {
-                <h3 class="detail-heading">At work</h3>
+                <h3 class="detail-heading"><ResumeSectionLabel Icon="briefcase">At work</ResumeSectionLabel></h3>
                 <ul>
                     @foreach (var role in roles)
                     {
@@ -44,7 +44,7 @@
             }
             @if (activities.Length > 0)
             {
-                <h3 class="detail-heading">Activities</h3>
+                <h3 class="detail-heading"><ResumeSectionLabel Icon="list">Activities</ResumeSectionLabel></h3>
                 <ul>
                     @foreach (var (nodeId, parent, activity) in activities)
                     {
@@ -62,7 +62,7 @@
             }
             @if (studies.Length > 0)
             {
-                <h3 class="detail-heading">Education</h3>
+                <h3 class="detail-heading"><ResumeSectionLabel Icon="book">Education</ResumeSectionLabel></h3>
                 <ul>
                     @foreach (var study in studies)
                     {

@@ -1476,6 +1476,10 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     pointer-events: none;
 }
 
+.skill-graph[b-jidc5tlazw]  .graph-svg:not(.graph-zoomed) .graph-node:not(:hover, :focus) .graph-crowded {
+    visibility: hidden;
+}
+
 /* Let circles remain reachable through overlapping labels in the overview. */
 .skill-graph[b-jidc5tlazw]  .graph-label-link text {
     pointer-events: bounding-box;

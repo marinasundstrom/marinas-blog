@@ -393,48 +393,39 @@ function appendStories(header, node, nodes, open) {
         sectionHeading(controls, "Stories");
     }
     renderStories(header, node.stories, controls, (list, { story, owners, roles }) => {
-        const section = append(list, "div");
-        section.className = "story-entry";
-        const heading = append(section, isSkill ? "h3" : "h2");
+        const heading = append(list, isSkill ? "h3" : "h2");
         heading.className = "story-title";
         heading.id = `story-${story.id}`;
         heading.tabIndex = -1;
-        const primary = owners[0];
-        if (isSkill && primary && primary.type !== "experience")
-            articleLink(heading, primary, story.title, open, story.id);
+        const projects = owners.filter(owner => owner.type !== "experience");
+        const project = projects[0];
+        if (project && !projects.includes(node)) articleLink(heading, project, story.title, open, story.id);
         else heading.textContent = story.title;
 
-        const period = story.period?.trim() || primary?.period;
-        const showRoles = isSkill && roles.length > 0;
-        if (showRoles || period || story.topics?.length) {
-            const meta = append(section, "div");
+        const period = story.period?.trim() || owners[0]?.period;
+        const showRole = isSkill && roles.length > 0;
+        if (showRole || period || story.topics?.length) {
+            const meta = append(list, "div");
             meta.className = "story-meta";
-            if (showRoles) {
+            if (showRole) {
                 for (const role of roles) {
-                    const label = [role.label, role.company].filter(Boolean).join(" · ");
+                    const sameTitle = roles.some(other => other !== role && other.company === role.company && other.label === role.label);
+                    const label = [role.label, role.company, sameTitle && role.category].filter(Boolean).join(" · ");
                     articleLink(meta, role, `${label} →`, open, owners.includes(role) ? story.id : null);
                 }
             }
             if (period) append(meta, "span", period);
             appendStoryTopics(meta, story);
         }
-        for (const paragraph of story.paragraphs) append(section, "p", paragraph);
-
-        const others = owners.filter(owner => owner.id !== node.id &&
-            !(isSkill && (owner === primary || roles.includes(owner))));
-        if (others.length) {
-            const links = append(section, "div");
-            links.className = "story-shared";
-            append(links, "span", "Also in");
-            for (const other of others) {
-                const company = other.company ?? nodes.get(other.experienceId)?.company;
-                const label = [other.label, company].filter(Boolean).join(" · ");
-                articleLink(links, other, `${label} →`, open, story.id);
+        for (const paragraph of story.paragraphs) append(list, "p", paragraph);
+        if (projects.includes(node)) {
+            for (const other of projects) {
+                if (other !== node) articleLink(list, other, `${other.label} →`, open, story.id);
             }
         }
         const next = nodes.get(story.next);
-        if (next && next.id !== node.id && !owners.includes(next) && !(showRoles && roles.includes(next)))
-            articleLink(section, next, `Explore ${next.label} →`, open);
+        if (next && next.id !== node.id && !owners.includes(next) && !roles.includes(next))
+            articleLink(list, next, `Explore ${next.label} →`, open);
     });
 }
 

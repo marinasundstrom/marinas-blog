@@ -526,6 +526,54 @@ export async function createGraph(container, data, canonicalPath, storyCatalog, 
     return renderGraph(container, data, canonicalPath, globalThis.d3, stories, routes);
 }
 
+// Follow ownership only. Two nodes sharing a skill or an influence are not
+// evidence of a relationship between them. Return fresh edges for D3 to mutate.
+export function canvasEdges(edges, visible, relations, keySkillsOnly) {
+    const ownership = new Set(["contains", "employment", "assignment", "consultancy", "coursework"]);
+    const eligible = edges.filter(e => relations.has(relation(e)) &&
+        (!keySkillsOnly || e.type !== "applied" || e.keySkill));
+    const parents = new Map();
+    const result = new Map();
+    for (const edge of eligible) {
+        if (visible.has(edge.source) && visible.has(edge.target))
+            result.set(edgeKey(edge), { ...edge });
+        if (ownership.has(edge.type)) {
+            if (!parents.has(edge.target)) parents.set(edge.target, []);
+            parents.get(edge.target).push(edge.source);
+        }
+    }
+
+    function connect(edge, side, hidden, path = []) {
+        if (path.includes(hidden)) return;
+        const via = [...path, hidden];
+        for (const parent of parents.get(hidden) ?? []) {
+            if (!visible.has(parent)) {
+                connect(edge, side, parent, via);
+                continue;
+            }
+            const link = { type: edge.type, source: edge.source, target: edge.target,
+                [side]: parent, keySkill: edge.keySkill, via };
+            if (link.source === link.target) continue;
+            const key = edgeKey(link);
+            const existing = result.get(key);
+            if (!existing) result.set(key, link);
+            else if (existing.via) {
+                existing.via = [...new Set([...existing.via, ...via])];
+                existing.keySkill ||= edge.keySkill;
+            }
+        }
+    }
+
+    for (const edge of eligible) {
+        if (edge.type === "story" && visible.has(edge.source) && !visible.has(edge.target))
+            connect(edge, "target", edge.target);
+        if (["applied", "activity", "context", "industry", "contains"].includes(edge.type) &&
+            visible.has(edge.target) && !visible.has(edge.source))
+            connect(edge, "source", edge.source);
+    }
+    return [...result.values()];
+}
+
 function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     const allNodes = data.nodes.map(n => ({ ...n }));
     const allEdges = data.edges.map(e => ({ ...e }));
@@ -614,8 +662,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     let restoring = true;
     let pendingCenter = false;
     const typeKeys = Object.keys(colors);
-    const optionalTypes = new Set(["context", "project", "story"]);
-    const defaultTypes = typeKeys.filter(type => !optionalTypes.has(type));
+    const defaultTypes = ["experience", "skill"];
     const typeInputs = new Map();
     const graphPath = location.pathname === "/cv/competency-graph" ? location.pathname : canonicalPath;
     let scrollFrame;
@@ -912,7 +959,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     const article = root.append("article").attr("id", "article").attr("class", "graph-info")
         .attr("aria-labelledby", markerId + "-title");
 
-    function renderSelection(selected, connectionCount) {
+    function renderSelection(selected, connectionCount, indirect) {
         controls.property("hidden", readingArticle);
         frame.property("hidden", readingArticle);
         if (storyMenu) storyMenu.hidden = readingArticle;
@@ -925,7 +972,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         selectionTitle.text(selected ? experienceLabel(selected) : "No categories selected");
         selectionContext.text(selected
             ? [nodeKind(selected), selected.proficiencyLabel ?? selected.period, selected.article?.specializationHint,
-                connectionCount === 1 ? "1 connection" : `${connectionCount} connections`].filter(Boolean).join(" · ")
+                connectionCount === 1 ? "1 connection" : `${connectionCount} connections`,
+                indirect.length && indirect.length + " via hidden nodes"].filter(Boolean).join(" · ")
             : "Choose a category to show nodes.");
         readArticle.property("hidden", !selected)
             .text(selected?.type === "story" ? "Read story" : "Read article")
@@ -1153,15 +1201,14 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
         const ids = new Set(nodes.map(n => n.id));
 
-        links = allEdges
-            .filter(e =>
-                ids.has(e.source) &&
-                ids.has(e.target) &&
-                enabledRelations.has(relation(e)) &&
-                (!keySkillsOnly ||
-                    e.type !== "applied" ||
-                    e.keySkill))
-            .map(e => ({ ...e }));
+        links = canvasEdges(allEdges, ids, enabledRelations, keySkillsOnly);
+        for (const link of links) {
+            if (!link.via) continue;
+            const via = link.via.map(id => nodesById.get(id));
+            link.description = via.map(experienceLabel).join(" · ");
+            link.viaLabel = via.every(node => node.type === "project")
+                ? "Via project" : via.every(node => node.type === "experience") ? "Via role" : "Indirect";
+        }
 
         if (!readingArticle && !ids.has(selectedId))
             selectedId = null;
@@ -1175,12 +1222,12 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             .attr("stroke-width", d =>
                 d.keySkill ? 1.8 : 0.8)
             .attr("stroke-dasharray", d =>
-                d.type === "related" ? "3 3" : null);
+                d.via ? "7 4" : d.type === "related" ? "3 3" : null);
 
         linkSelection.selectAll("title")
             .data(d => [d])
             .join("title")
-            .text(d => [names(d)[0], d.description].filter(Boolean).join(" — "));
+            .text(d => [d.viaLabel ?? names(d)[0], d.description].filter(Boolean).join(" — "));
 
         // Relationships between the same two nodes share a midpoint.
         const pairs = d3.group(links, d => JSON.stringify([d.source, d.target].sort()));
@@ -1189,7 +1236,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
         edgeLabels = labelLayer.selectAll("text").data(links, edgeKey).join("text")
             .attr("class", "graph-edge-label").attr("text-anchor", "middle")
-            .attr("dy", d => d.labelOffset).text(d => names(d)[0]);
+            .attr("dy", d => d.labelOffset).text(d => d.viaLabel ?? names(d)[0]);
 
         nodeSelection = nodeLayer
             .selectAll("g.graph-node")
@@ -1359,7 +1406,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 focused.has(d.id) ? 3 : 1.5);
 
         nodeSelection.attr("aria-pressed", d => String(d.id === selectedId));
-        renderSelection(nodesById.get(selectedId), selectedNeighbors.size);
+        const indirect = links.filter(e => e.via && (e.source.id === selectedId || e.target.id === selectedId));
+        renderSelection(nodesById.get(selectedId), selectedNeighbors.size, indirect);
     }
 
     function currentTerm() {
@@ -1375,7 +1423,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
     function matchingNodes(terms) {
         return allNodes.filter(node => {
-            if (!optionalTypes.has(node.type) && !enabledTypes.has(node.type)) return false;
+            // Search can reveal a hidden category when a completion is selected.
             const fields = [completionLabel(node), node.projectCompany, ...metadata(node), ...node.aliases.map(alias => alias.name)];
             return fields.some(value => value && terms.some(term => value.toLowerCase().includes(term)));
         });

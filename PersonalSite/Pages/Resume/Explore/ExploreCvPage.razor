@@ -27,7 +27,7 @@
                             <img src="/images/profile.jpeg" alt="" width="68" height="68" />
                             <div>
                                 <h2>@SiteMetadata.Name</h2>
-                                <span>Software engineer · Skåne, Sweden</span>
+                                <span>@headline</span>
                             </div>
                         </div>
                         <p class="lead-in">@profile</p>
@@ -349,7 +349,7 @@
                     {
                         <header class="cv-identity">
                             <h3 class="d-print-none">@SiteMetadata.Name</h3>
-                            <div>Software engineer · Skåne, Sweden</div>
+                            <div>@headline</div>
                             <div class="contact">
                                 <a href="@(SiteMetadata.SiteUrl)/cv">sundstrom.dev/cv</a>
                                 <a href="@SiteMetadata.LinkedInUrl">linkedin.com/in/marinasundstrom</a>
@@ -394,6 +394,7 @@
     private CvSearch? search;
     private bool failed, tailor, printFailed, includeLanguages;
     private KeyValuePair<string, Language>[] languages = [];
+    private string headline = "Software engineer";
     private string profile = "";
     private HashSet<string> included = [];
 
@@ -484,6 +485,8 @@
             profile = (await summary).ReplaceLineEndings("\n").Split("\n\n", StringSplitOptions.TrimEntries)
                 .FirstOrDefault(p => p.Length > 0 && !p.StartsWith('#')) ?? "";
             var data = await resume;
+            if (data.Document.Profile?.Location is { Length: > 0 } location)
+                headline = $"Software engineer · {location}";
             languages = data.Document.SpokenLanguages.ToArray();
             search = new(data);
         }

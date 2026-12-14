@@ -5,9 +5,9 @@
 @inject ResumeService Resumes
 @inject NavigationManager Navigation
 
-<PageMetadata Title="CV: Marina Sundström" IncludeSiteName="false" Description="@Description" Canonical="@CanonicalUrl" />
+<PageMetadata Title="@CvTitle" IncludeSiteName="false" Description="@Description" Canonical="@CanonicalUrl" />
 
-<ResumeContainer Title="CV: Marina Sundström" Profile="@data?.Resume.Document.Profile" CurrentPath="/cv">
+<ResumeContainer Title="@CvTitle" Profile="@data?.Resume.Document.Profile" CurrentPath="/cv">
     <article class="sections resume-page">
 
         @if (loadFailed)
@@ -233,6 +233,7 @@
 
 @code {
     private const int PreviewCount = 5;
+    private const string CvTitle = "CV: " + SiteMetadata.Name;
     private const string SiteUrl = SiteMetadata.SiteUrl;
 
     private const string CanonicalUrl = $"{SiteUrl}/cv";

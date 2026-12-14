@@ -412,7 +412,8 @@ function appendStories(header, node, nodes, open) {
         heading.tabIndex = -1;
         const projects = owners.filter(owner => owner.type !== "experience");
         const project = projects[0];
-        if (project && !projects.includes(node)) articleLink(heading, project, story.title, open, story.id);
+        const onProject = projects.some(owner => owner.id === node.id);
+        if (project && !onProject) articleLink(heading, project, story.title, open, story.id);
         else heading.textContent = story.title;
 
         const period = story.period?.trim() || owners[0]?.period;
@@ -431,13 +432,13 @@ function appendStories(header, node, nodes, open) {
             appendStoryTopics(meta, story);
         }
         for (const paragraph of story.paragraphs) append(list, "p", paragraph);
-        if (projects.includes(node)) {
+        if (onProject) {
             for (const other of projects) {
-                if (other !== node) articleLink(list, other, `${other.label} →`, open, story.id);
+                if (other.id !== node.id) articleLink(list, other, `${other.label} →`, open, story.id);
             }
         }
         const next = nodes.get(story.next);
-        if (next && next.id !== node.id && !owners.includes(next) && !roles.includes(next))
+        if (next && next.id !== node.id && !owners.some(owner => owner.id === next.id) && !roles.some(role => role.id === next.id))
             articleLink(list, next, `Explore ${next.label} →`, open);
     });
 }

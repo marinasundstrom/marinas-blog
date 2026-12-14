@@ -65,10 +65,11 @@ function skillExcerpt(description, skill) {
     }
 }
 
-function appendKind(parent, node) {
+function appendKind(parent, node, label = nodeKind(node)) {
     const kind = parent.append("span").attr("class", "graph-kind");
     kind.append("span").attr("class", "graph-legend-dot").style("background", colors[node.type]);
-    kind.append("span").text(nodeKind(node));
+    kind.append("span").text(label);
+    return kind;
 }
 
 function appendLinks(parent, node, reference) {
@@ -148,7 +149,7 @@ function appendWorkSamples(article, node, nodes, open) {
     const section = append(article, "section");
     section.className = "graph-work-samples";
     if (node.samples.length) {
-        append(section, "h2", "Work samples");
+        sectionHeading(section, "Work samples");
         const repositories = new Map();
         const primary = [];
         for (const sample of node.samples) {
@@ -350,7 +351,9 @@ function appendArticleTitle(header, node) {
 }
 
 const sectionIcons = {
-    "Skills used": "layers",
+    "Skills used": "layers", "Work samples": "folder",
+    "Employer": "briefcase", "Client company": "briefcase", "Consulting employer": "briefcase",
+    "How I got hired": "person", "How I got the assignment": "person",
     "Specializations": "layers", "Where I used this skill": "briefcase", "Roles": "briefcase",
     "Client assignments": "briefcase", "Consulting assignments": "briefcase",
     "Roles in this industry": "briefcase", "Work in this context": "briefcase",
@@ -373,6 +376,7 @@ function workBreakdown(examples) {
 
 function sectionHeading(parent, title, level = "h2") {
     const heading = append(parent, level);
+    if (level === "h2") heading.className = "graph-section-title";
     const icon = level === "h2" && sectionIcons[title];
     if (icon) {
         const symbol = append(heading, "span");
@@ -409,7 +413,7 @@ function appendNarrative(header, node, nodes, open) {
     if (hiring) {
         const section = append(header, "section");
         section.className = "graph-hiring";
-        append(section, "h2", hiring.heading);
+        sectionHeading(section, hiring.heading);
         append(section, "p", hiring.summary);
     }
     if (node.stories?.length) appendStories(header, node, nodes, open);
@@ -816,7 +820,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         .attr("type", "search").attr("role", "combobox").attr("autocomplete", "off")
         .attr("aria-autocomplete", "list").attr("aria-controls", listId).attr("aria-expanded", "false")
         .attr("class", "form-control")
-        .attr("placeholder", "Search nodes, separated by commas…").property("value", initialQuery);
+        .attr("placeholder", "Separate terms with commas…").property("value", initialQuery);
     const matches = field.append("div").attr("class", "graph-matches").property("hidden", true);
     const matchCount = matches.append("small").attr("role", "status");
     const results = matches.append("div").attr("role", "listbox").attr("id", listId)
@@ -2027,10 +2031,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         function renderSkillExample(item, edge) {
             const work = edge.source;
             const where = item.append("div").attr("class", "graph-example-where");
-            const kind = where.append("div").attr("class", "graph-example-kind");
-            kind.append("span").attr("class", "graph-legend-dot").attr("aria-hidden", "true")
-                .style("background", colors[work.type]);
-            kind.append("span").text(nodeKind(work));
+            appendKind(where, work).classed("graph-example-kind", true);
             entryHeading(where, edge);
             const role = nodesById.get(work.experienceId);
             if (role) nodeLink(where, role).attr("class", "graph-example-role").text(experienceLabel(role));
@@ -2376,19 +2377,20 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                         const grid = content.append("div").attr("class", "graph-evidence-grid");
                         for (const edge of entries) {
                             const item = grid.append("div").attr("class", "graph-connection");
-                            reference(item, edge);
+                            reference(item.append("h3").attr("class", "graph-evidence-title"), edge);
                             for (const { source, description } of edge.sources) {
-                                const meta = item.append("div").attr("class", "graph-meta");
-                                if (source.id === selectedId) meta.text(evidenceLabel(source));
-                                else {
-                                    meta.append("span").text(evidenceKind(source));
-                                    nodeLink(meta, source).text(experienceLabel(source));
+                                const block = item.append("div").attr("class", "graph-skill-source");
+                                const here = source.id === selectedId;
+                                const kind = appendKind(block, source, here ? evidenceLabel(source) : evidenceKind(source))
+                                    .classed("graph-example-kind", true);
+                                if (!here) {
+                                    if (source.period) kind.append("span").attr("class", "graph-period").text(source.period);
+                                    nodeLink(block, source).text(experienceLabel(source));
                                     const role = nodesById.get(source.experienceId);
                                     if (role && role.id !== selectedId)
-                                        nodeLink(meta, role).text(evidenceLabel(role));
-                                    if (source.period) meta.append("span").attr("class", "graph-period").text(source.period);
+                                        nodeLink(block, role).attr("class", "graph-example-role").text(experienceLabel(role));
                                 }
-                                if (description) item.append("p").attr("class", "graph-connection-description").text(description);
+                                if (description) block.append("p").attr("class", "graph-connection-description").text(description);
                             }
                         }
                         continue;
@@ -2466,7 +2468,10 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 }
             }
         }
-        backToGraph(article);
+        const footer = article.append("div").attr("class", "graph-article-nav");
+        backToGraph(footer);
+        footer.append("button").attr("class", "graph-return").attr("type", "button")
+            .text("Back to top").on("click", () => reveal(article, article.select("h1")));
     }
 
     search.on("input", () => {

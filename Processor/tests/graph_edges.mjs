@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { canvasEdges, companyProjects } from "../../PersonalSite/Pages/Resume/Graph/SkillGraph.razor.js";
+import { canvasEdges, workSummary } from "../../PersonalSite/Pages/Resume/Graph/SkillGraph.razor.js";
 
 const edge = (source, target, type, keySkill = false) => ({ source, target, type, keySkill });
 const edges = [
@@ -54,7 +54,7 @@ test("company articles list role projects for clients and employers, excluding h
         edge({ id: "assessment" }, role, "assessment"),
         edge({ id: "standalone" }, client, "origin")
     ];
-    const projects = company => companyProjects(company, links).map(e => [e.role.id, e.target.id]);
+    const projects = company => workSummary(company, links).projects.map(e => [e.role.id, e.target.id]);
     assert.deepEqual(projects(client), [["consultant", "portal"]]);
     assert.deepEqual(projects(employer), [["employee", "internal"], ["consultant", "portal"]]);
     assert.deepEqual(projects({ id: "unrelated" }), []);
@@ -100,4 +100,31 @@ test("visible projects show the hidden role's industry and preserve explicit pro
         { ...edge("portal", "industry", "industry"), via: ["role"] });
     visible.add("role");
     assert.ok(canvasEdges(data, visible, types, false).every(e => !e.via));
+});
+
+test("company skills combine role and project evidence, keeping key status and excluding assessments", () => {
+    const company = { id: "company" }, role = { id: "role" }, project = { id: "project" };
+    const assessment = { id: "test" }, skill = { id: "skill", label: "Blazor" };
+    const direct = edge(role, skill, "applied");
+    const example = { ...edge(project, skill, "applied", true), description: "Built the portal" };
+    const links = [edge(company, role, "employment"), edge(role, project, "contains"),
+        direct, example, edge(assessment, role, "assessment"), edge(assessment, skill, "applied")];
+    const { skills } = workSummary(company, links);
+    assert.equal(skills.length, 1);
+    assert.equal(skills[0].keySkill, true);
+    assert.deepEqual(skills[0].sources, [direct, example]);
+    assert.deepEqual(workSummary({ id: "elsewhere" }, links).skills, []);
+});
+
+test("role skills include its own projects without leaking skills from another role", () => {
+    const role = { id: "role", type: "experience" }, project = { id: "project" };
+    const skill = { id: "skill", label: "C#" }, other = { id: "other", label: "SQL" };
+    const direct = edge(role, skill, "applied");
+    const example = edge(project, skill, "applied", true);
+    const data = [edge(role, project, "contains"), direct, example, edge(project, other, "applied"),
+        edge({ id: "otherRole" }, { id: "unrelated" }, "applied")];
+    const { skills } = workSummary(role, data);
+    assert.deepEqual(skills.map(e => e.target.label), ["C#", "SQL"]);
+    assert.deepEqual(skills[0].sources, [direct, example]);
+    assert.equal(skills[0].keySkill, true);
 });

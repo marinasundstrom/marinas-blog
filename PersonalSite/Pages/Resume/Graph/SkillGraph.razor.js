@@ -611,14 +611,26 @@ export function canvasEdges(edges, visible, relations, keySkillsOnly) {
     return [...result.values()];
 }
 
-// Derive the company article's project list without adding ownership edges to the canvas.
-export function companyProjects(company, edges) {
-    const roles = new Set(edges
-        .filter(edge => edge.source.id === company.id && ["employment", "assignment", "consultancy"].includes(edge.type))
+// Company and role articles use their full work history regardless of canvas visibility.
+export function workSummary(owner, edges) {
+    const roles = owner.type === "experience" ? new Set([owner.id]) : new Set(edges
+        .filter(edge => edge.source.id === owner.id && ["employment", "assignment", "consultancy"].includes(edge.type))
         .map(edge => edge.target.id));
-    return edges
+    const projects = edges
         .filter(edge => edge.type === "contains" && roles.has(edge.source.id))
-        .map(({ source, target }) => ({ type: "companyProject", source: company, target, role: source }));
+        .map(({ source, target }) => ({ type: "companyProject", source: owner, target, role: source }));
+    const work = new Set([...roles, ...projects.map(project => project.target.id)]);
+    const skills = new Map();
+    for (const edge of edges) {
+        if (edge.type !== "applied" || !work.has(edge.source.id)) continue;
+        const id = edge.target.id;
+        if (!skills.has(id))
+            skills.set(id, { type: "workSkill", source: owner, target: edge.target, sources: [], keySkill: false });
+        const skill = skills.get(id);
+        skill.sources.push(edge);
+        skill.keySkill ||= edge.keySkill;
+    }
+    return { projects, skills: [...skills.values()].sort((a, b) => a.target.label.localeCompare(b.target.label)) };
 }
 
 function renderGraph(container, data, canonicalPath, d3, stories, routes) {
@@ -1755,9 +1767,10 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 return edge.source.id === selectedId ? "Software domain" : "Work in this domain";
             return names(edge)[edge.source.id === selectedId ? 0 : 1];
         });
-        if (selected.type === "company") {
-            const projects = companyProjects(selected, articleEdges);
-            if (projects.length) groups.set("Projects", projects);
+        if (selected.type === "company" || selected.type === "experience") {
+            const { projects, skills } = workSummary(selected, articleEdges);
+            if (selected.type === "company" && projects.length) groups.set("Projects", projects);
+            if (skills.length && (selected.type === "company" || projects.length)) groups.set("Demonstrated skill", skills);
         }
         // Parent links already appear in the article header.
         if (articleData?.specializationPaths?.length) groups.delete(relationLabels.SpecializationOf[0]);
@@ -1812,7 +1825,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         }
         function priority([, group]) {
             if (group[0].type === "contains" && group[0].source.id === selectedId) return 0;
-            if (group[0].type === "applied") return 1;
+            if (group[0].type === "applied" || (selected.type === "experience" && group[0].type === "workSkill")) return 1;
             if (group[0].type === "activity") return 2;
             const rank = highlightRank(group[0]);
             if (highlights && rank >= 0) return 3 + rank;
@@ -1850,6 +1863,10 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             if (edge.keySkill) keySkillMarker(row);
         }
 
+        function evidenceLabel(source) {
+            return source.id === selectedId ? "Role-wide" : experienceLabel(source);
+        }
+
         function tag(parent, edge) {
             const other = otherNode(edge);
             if (other.type !== "skill" && other.type !== "context") {
@@ -1858,9 +1875,11 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             }
 
             // Match BadgeLink.razor so the shared preview handler works for dynamic articles.
-            const kind = other.type === "context" ? "context" : edge.description ? "skill-note" : "skill";
+            const kind = other.type === "context" ? "context" : edge.description || edge.sources?.some(e => e.description) ? "skill-note" : "skill";
             const hint = other.article?.specializationHint;
-            const lines = edge.description ? [edge.description, hint] : [
+            const lines = edge.type === "workSkill"
+                ? [...edge.sources.map(({ source, description }) => [evidenceLabel(source), description].filter(Boolean).join(" — ")), hint]
+                : edge.description ? [edge.description, hint] : [
                 [other.category, other.proficiencyLabel].filter(Boolean).join(" · "),
                 hint, other.article?.experienceSummary, other.description, applicationSummary(other.id)
             ];
@@ -2128,7 +2147,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 renderEntries(section, group);
                 continue;
             }
-            if (selected.type === "company" || selected.type === "industry" || (selected.type === "context" && group[0].type === "context") || applications) {
+            const workSkills = group[0].type === "workSkill";
+            if ((selected.type === "company" && !workSkills) || selected.type === "industry" || (selected.type === "context" && group[0].type === "context") || applications) {
                 section.classed("graph-wide", true);
                 const recent = [...group].sort((a, b) => {
                     const left = otherNode(a);
@@ -2280,6 +2300,21 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             function renderSkills(notes) {
                 for (const [content, entries] of buckets) {
                     content.selectAll("*").remove();
+                    if (workSkills && notes) {
+                        const grid = content.append("div").attr("class", "graph-evidence-grid");
+                        for (const edge of entries) {
+                            const item = grid.append("div").attr("class", "graph-connection");
+                            reference(item, edge);
+                            for (const { source, description } of edge.sources) {
+                                const meta = item.append("div").attr("class", "graph-meta");
+                                if (source.id === selectedId) meta.text(evidenceLabel(source));
+                                else nodeLink(meta, source).text(evidenceLabel(source));
+                                if (source.id !== selectedId && source.period) meta.append("span").attr("class", "graph-period").text(source.period);
+                                if (description) item.append("p").attr("class", "graph-connection-description").text(description);
+                            }
+                        }
+                        continue;
+                    }
                     const compact = notes ? entries.filter(edge => !edge.description) : entries;
                     if (compact.length) {
                         const tags = content.append("div").attr("class", "graph-tags");
@@ -2299,12 +2334,12 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 }
             }
 
-            if (group.some(edge => edge.description)) {
+            if (workSkills || group.some(edge => edge.description)) {
                 const modes = groupHeader.append("div").attr("class", "cv-modes")
                     .attr("role", "group").attr("aria-label", title + " view");
                 const badges = modes.append("button").attr("type", "button").text("Badges")
                     .on("click", () => setMode(false, true));
-                const notes = modes.append("button").attr("type", "button").text("Notes")
+                const notes = modes.append("button").attr("type", "button").text(workSkills ? "Evidence" : "Notes")
                     .attr("data-group", heading).on("click", () => setMode(true, true));
                 function setMode(showNotes, remember = false) {
                     badges.attr("aria-pressed", String(!showNotes));

@@ -349,7 +349,7 @@ function appendArticleTitle(header, node) {
 }
 
 const sectionIcons = {
-    "Skills used": "layers", "Skills used in this context": "layers",
+    "Skills used": "layers",
     "Specializations": "layers", "Where I used this skill": "briefcase", "Roles": "briefcase",
     "Client assignments": "briefcase", "Consulting assignments": "briefcase",
     "Roles in this industry": "briefcase", "Work in this context": "briefcase",
@@ -611,15 +611,31 @@ export function canvasEdges(edges, visible, relations, keySkillsOnly) {
     return [...result.values()];
 }
 
-// Company and role articles use their full work history regardless of canvas visibility.
+// Start with the work explicitly linked to this article. Follow containment
+// downwards only, so a project's context never spreads to sibling projects.
 export function workSummary(owner, edges) {
-    const roles = owner.type === "experience" ? new Set([owner.id]) : new Set(edges
-        .filter(edge => edge.source.id === owner.id && ["employment", "assignment", "consultancy"].includes(edge.type))
-        .map(edge => edge.target.id));
-    const projects = edges
-        .filter(edge => edge.type === "contains" && roles.has(edge.source.id))
-        .map(({ source, target }) => ({ type: "companyProject", source: owner, target, role: source }));
-    const work = new Set([...roles, ...projects.map(project => project.target.id)]);
+    const work = new Set();
+    if (owner.type === "experience") work.add(owner.id);
+    const children = new Map();
+    for (const edge of edges) {
+        if (edge.type === "contains") {
+            if (!children.has(edge.source.id)) children.set(edge.source.id, []);
+            children.get(edge.source.id).push(edge);
+        } else if (edge.source.id === owner.id && ["employment", "assignment", "consultancy"].includes(edge.type)) {
+            work.add(edge.target.id);
+        } else if (edge.target.id === owner.id && edge.type === owner.type) {
+            work.add(edge.source.id);
+        }
+    }
+    const projects = [];
+    // Set iteration visits newly added children, including nested projects.
+    for (const id of work) {
+        for (const { source, target } of children.get(id) ?? []) {
+            if (work.has(target.id)) continue;
+            work.add(target.id);
+            projects.push({ source, target });
+        }
+    }
     const skills = new Map();
     for (const edge of edges) {
         if (edge.type !== "applied" || !work.has(edge.source.id)) continue;
@@ -1760,6 +1776,13 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             if (e.type === "clientCaseFor" && e.source.id === selectedId) return !integrations.has(e.target.id);
             return true;
         });
+        const summary = ["company", "experience", "industry", "context"].includes(selected.type)
+            ? workSummary(selected, articleEdges) : null;
+        if (selected.type === "context") {
+            // Keep the skill filter and evidence view on the same set of work.
+            for (const { source, target } of summary.projects)
+                articleLinks.push({ type: "context", source: target, target: selected, viaWork: source });
+        }
         const groups = d3.group(articleLinks, edge => {
             if (edge.type === "contains" && edge.source.type === "independent-project")
                 return edge.source.id === selectedId ? "Sub-projects" : "Parent project";
@@ -1767,16 +1790,16 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 return edge.source.id === selectedId ? "Software domain" : "Work in this domain";
             return names(edge)[edge.source.id === selectedId ? 0 : 1];
         });
-        if (selected.type === "company" || selected.type === "experience") {
-            const { projects, skills } = workSummary(selected, articleEdges);
-            if (selected.type === "company" && projects.length) groups.set("Projects", projects);
-            if (skills.length && (selected.type === "company" || projects.length)) groups.set("Demonstrated skill", skills);
-        }
+        if (selected.type === "company" && summary.projects.length)
+            groups.set("Projects", summary.projects.map(({ source, target }) =>
+                ({ type: "companyProject", source: selected, target, role: source })));
+        if (summary?.skills.length && (selected.type !== "experience" || summary.projects.length))
+            groups.set("Demonstrated skill", summary.skills);
         // Parent links already appear in the article header.
         if (articleData?.specializationPaths?.length) groups.delete(relationLabels.SpecializationOf[0]);
         // A shared role or project is evidence of overlap, not a direct skill-context edge.
         // Contexts are hidden on the canvas by default but remain available in skill articles.
-        const examples = connections.filter(edge => selected.type === "skill"
+        const examples = articleLinks.filter(edge => selected.type === "skill"
             ? edge.type === "applied" : selected.type === "context" && edge.type === "context");
         const work = new Set(examples.map(edge => edge.source.id));
         const facets = new Map();
@@ -1797,8 +1820,6 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             const projects = work.size - roles;
             header.append("div").attr("class", "graph-summary")
                 .text(`${roles} ${roles === 1 ? "role" : "roles"} · ${projects} ${projects === 1 ? "project" : "projects"}`);
-            if (facets.size) groups.set("Skills used in this context",
-                [...facets.keys()].map(id => ({ source: selected, target: nodesById.get(id) })));
         }
         const titles = {
             "Demonstrated skill": "Skills used",
@@ -2094,6 +2115,10 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                     }
                     appendMetadata(item, context);
                 }
+                if (edge.viaWork) {
+                    const via = item.append("div").attr("class", "graph-meta");
+                    nodeLink(via, edge.viaWork).text("Via " + experienceLabel(edge.viaWork));
+                }
                 if (selected.type === "context" && edge.description) {
                     item.append("p").attr("class", "graph-application-note").text(edge.description);
                 } else if (other.description) {
@@ -2148,7 +2173,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 continue;
             }
             const workSkills = group[0].type === "workSkill";
-            if ((selected.type === "company" && !workSkills) || selected.type === "industry" || (selected.type === "context" && group[0].type === "context") || applications) {
+            if ((!workSkills && ["company", "industry", "context"].includes(selected.type)) || applications) {
                 section.classed("graph-wide", true);
                 const recent = [...group].sort((a, b) => {
                     const left = otherNode(a);

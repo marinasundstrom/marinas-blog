@@ -54,7 +54,7 @@ test("company articles list role projects for clients and employers, excluding h
         edge({ id: "assessment" }, role, "assessment"),
         edge({ id: "standalone" }, client, "origin")
     ];
-    const projects = company => workSummary(company, links).projects.map(e => [e.role.id, e.target.id]);
+    const projects = company => workSummary(company, links).projects.map(e => [e.source.id, e.target.id]);
     assert.deepEqual(projects(client), [["consultant", "portal"]]);
     assert.deepEqual(projects(employer), [["employee", "internal"], ["consultant", "portal"]]);
     assert.deepEqual(projects({ id: "unrelated" }), []);
@@ -127,4 +127,22 @@ test("role skills include its own projects without leaking skills from another r
     assert.deepEqual(skills.map(e => e.target.label), ["C#", "SQL"]);
     assert.deepEqual(skills[0].sources, [direct, example]);
     assert.equal(skills[0].keySkill, true);
+});
+
+test("industries and contexts collect project skills once and never cross into siblings", () => {
+    const industry = { id: "insurance", type: "industry" }, context = { id: "small", type: "context" };
+    const role = { id: "role" }, portal = { id: "portal" }, api = { id: "api" };
+    const skill = { id: "skill", label: "Blazor" }, other = { id: "other", label: "SQL" };
+    const example = edge(portal, skill, "applied", true);
+    const data = [edge(role, industry, "industry"), edge(portal, context, "context"),
+        edge(role, portal, "contains"), edge(role, api, "contains"),
+        edge(role, skill, "applied"), example, edge(api, other, "applied")];
+    const labels = owner => workSummary(owner, data).skills.map(e => e.target.label);
+    assert.deepEqual(labels(industry), ["Blazor", "SQL"]);
+    assert.deepEqual(labels(context), ["Blazor"]);
+    assert.deepEqual(workSummary(context, data).skills[0].sources, [example]);
+    data.push(edge(role, context, "context"));
+    assert.deepEqual(labels(context), labels(industry));
+    assert.deepEqual(workSummary(context, data).skills[0].sources.length, 2);
+    assert.deepEqual(workSummary(context, data).projects.map(e => e.target.id), ["api"]);
 });

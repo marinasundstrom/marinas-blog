@@ -81,6 +81,25 @@
         "ESSIQ AB": { "Consultancy": {} },
         "Tedsys AB": { "Consultancy": {} }
     },
+    "people": {
+        "person-01": {
+            "roles": {
+                "experience:CDON:2022-11-14:Senior Developer": "Development manager",
+                "experience:Telavox:2023-03-27:Software Developer": "Engineering manager"
+            }
+        },
+        "person-02": {
+            "roles": {
+                "experience:Tedsys AB:2016-05-01:Software Developer": "Consultant manager"
+            }
+        },
+        "person-03": {
+            "roles": {
+                "experience:Nordengren AI:2020-02-01:Software Developer": "Business owner",
+                "experience:Nordengren AI:2020-05-01:Senior Software Developer": "Business owner"
+            }
+        }
+    },
     "experience": [
         {
             "title": "Software Developer",
@@ -197,6 +216,13 @@
             "startDate": "2025-01-01",
             "endDate": "2025-05-05",
             "description": "I worked as a software consultant at Itm8 in Malmö. My main assignment was building a self-service portal for Solid Försäkring.",
+            "hiringContext": {
+                "summary": "I built Office Weather for Itm8’s technical assessment. One of my references was my former engineering manager at Telavox, who had since become an engineering director.",
+                "personId": "person-01",
+                "involvement": "reference",
+                "previousExperience": "experience:Telavox:2023-03-27:Software Developer",
+                "project": "independent:itm8-office-weather"
+            },
             "skills": {
                 ".NET": {
                     "keySkill": true
@@ -234,6 +260,12 @@
             "startDate": "2023-03-27",
             "endDate": "2023-12-27",
             "description": "I worked on how Telavox managed customer accounts and provisioned telecom services. I also investigated how to remove outdated customer data across several systems.",
+            "hiringContext": {
+                "summary": "My development manager at CDON joined Telavox as an engineering manager and brought me onto the team.",
+                "personId": "person-01",
+                "involvement": "recruiter",
+                "previousExperience": "experience:CDON:2022-11-14:Senior Developer"
+            },
             "skills": {
                 "Java": {
                     "keySkill": true
@@ -658,6 +690,13 @@
             "startDate": "2020-05-01",
             "endDate": "2021-09-20",
             "description": "As the sole developer, I worked directly with the business owner on a commerce platform we offered as a service. I designed and built the platform, integrated client websites and extended the service to meet each client’s needs.",
+            "hiringContext": {
+                "summary": "During my consulting assignment, I adapted parts of Coffee Shop into a storefront for the owner’s existing sales database. After seeing the integration, he hired me full time to build the commerce platform.",
+                "personId": "person-03",
+                "involvement": "hiring-manager",
+                "previousExperience": "experience:Nordengren AI:2020-02-01:Software Developer",
+                "project": "experience:Nordengren AI:2020-02-01:Software Developer:project:commerce-modernization"
+            },
             "skills": {
                 "Product Engineering": {
                     "description": "Translated evolving business needs into software while working directly with the business owner.",
@@ -834,6 +873,12 @@
             "startDate": "2020-02-01",
             "endDate": "2020-05-01",
             "description": "Nordengren AI hired me through ESSIQ to design a website for an insurance company. Alongside that assignment, I built a storefront as a side project to explore the owner’s idea of reusing the database from his earlier sales system.",
+            "hiringContext": {
+                "summary": "The owner had seen Showroom, an application I built to help consulting firms present their consultants. That work led him to bring me in through ESSIQ to design the insurance website.",
+                "personId": "person-03",
+                "involvement": "hiring-manager",
+                "project": "independent:showroom"
+            },
             "skills": {
                 "Full-Stack Development": {
                     "description": "Developed the insurance commerce solution across frontend and backend."
@@ -925,6 +970,12 @@
             "startDate": "2018-04-01",
             "endDate": "2020-05-01",
             "description": "As a senior consultant at ESSIQ Syd, I worked on camera management at Axis Communications and industrial production systems at Tetra Pak.",
+            "hiringContext": {
+                "summary": "My former consultant manager at Tedsys recruited me to ESSIQ.",
+                "personId": "person-02",
+                "involvement": "recruiter",
+                "previousExperience": "experience:Tedsys AB:2016-05-01:Software Developer"
+            },
             "skills": {
                 "Software development": {},
                 ".NET": {
@@ -1214,6 +1265,11 @@
             "startDate": "2016-05-01",
             "endDate": "2018-04-01",
             "description": "My consulting assignments with Tedsys included physical access control at Axis Communications, laboratory software at CellaVision, intranet search at Skanska and charter bookings at BRA.",
+            "hiringContext": {
+                "summary": "When I met the consultant manager at Tedkomp, I told him about my experiments with Windows 10 IoT on a Raspberry Pi. I was excited to show him what I was learning in my spare time.",
+                "personId": "person-02",
+                "involvement": "hiring-manager"
+            },
             "skills": {
                 "Web development": {
                     "keySkill": true

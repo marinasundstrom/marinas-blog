@@ -2258,7 +2258,7 @@
             "current": true,
             "highlight": true,
             "description": "I’m building a programming language for .NET, along with its compiler, SDK and developer tools.",
-            "longDescription": "Raven gives me a way to try out a language feature from both sides. I can implement it in the compiler, then write a small program to see how it feels to use. One question I keep coming back to is how to make it clear from the code that a value might be missing or an operation might fail.",
+            "longDescription": "I’m building a language for .NET and the tools to write programs in it. One design question I keep coming back to is how to tell from the code that a value might be missing or an operation might fail.",
             "skills": {
                 "C#": {},
                 ".NET": {
@@ -2312,7 +2312,7 @@
             "current": true,
             "highlight": true,
             "description": "I’m building a business system that connects an online store with order handling, inventory and finance.",
-            "longDescription": "I started with several applications that each handled one part of running a business. With YourBrand, I wanted to see how those parts could work together. An order placed in the store, for example, has consequences for both stock and invoicing. I had to decide which part of the system should handle each step and what the others needed to know.",
+            "longDescription": "YourBrand is where I work out how to organise a business system. I started with two familiar situations. As a consultant, I reported hours that someone had to invoice. As a customer ordering food, I wondered how the choices I made on my phone reached the person preparing my order.",
             "skills": {
                 ".NET": {},
                 "ASP.NET Core": {
@@ -3264,7 +3264,7 @@
                 "Business systems": {}
             },
             "description": "I built a tool for consultants to maintain their profiles and for managers to present them to prospective clients.",
-            "longDescription": "I started Showroom between consulting assignments at ESSIQ and used ESSIQ’s branding for the first version. Consultants could maintain their profiles, managers could present them to prospective customers and customers could respond. I continued developing Showroom independently and later migrated it into YourBrand.",
+            "longDescription": "Between assignments at ESSIQ, I wanted to make it easier for a manager to show a customer who was available for a job. I built a Blazor application where consultants could update their profiles and managers could share them with customers for feedback. The first version carried ESSIQ’s branding.",
             "skills": {
                 "Software Architecture": {
                     "keySkill": true,
@@ -3497,6 +3497,7 @@
                 "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I drew on the accounting and invoicing work I’d done at Nordengren AI when I added invoicing to my bookkeeping app."
             },
             "description": "I built a bookkeeping application using the Swedish BAS chart of accounts. I later added invoicing, and the application became the basis for YourBrand’s finance module.",
+            "longDescription": "I used the Swedish BAS chart of accounts as the starting point for a bookkeeping application. My first design problem was how to show someone entering a transaction which accounts it affected.",
             "skills": {
                 "ASP.NET Core": {
                     "keySkill": true
@@ -3586,6 +3587,7 @@
                 "independent:finance-app": "I followed up Finance App and Product Catalog with a time reporting application using the same technologies."
             },
             "description": "I built a time reporting application for recording hours against project activities. It brought project membership, timesheets and expense reporting together.",
+            "longDescription": "I built TimeReport around the working week of a consultant. In the Blazor WebAssembly interface, I could record my hours against a project and add expenses for the same assignment.",
             "skills": {
                 "ASP.NET Core": {
                     "keySkill": true
@@ -3632,7 +3634,7 @@
                 "independent:yourbrand": "I merged eShop’s storefront, administration portal and new sales and ordering modules back into YourBrand."
             },
             "description": "I brought product configuration, sales, ordering and finance together in an online store and its administration portal.",
-            "longDescription": "I wanted to follow a purchase from the customer choosing a product to the business processing the order. I already had a product catalogue and a finance application. The missing piece was the work in between, and I wanted to design both the checkout and the screens staff would use afterwards.",
+            "longDescription": "I wanted to follow an online purchase from both sides. What does a customer need to see at checkout, and what information does the person processing the order need afterwards?",
             "skills": {
                 "ASP.NET Core": {
                     "keySkill": true

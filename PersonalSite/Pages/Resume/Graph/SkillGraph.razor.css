@@ -305,6 +305,21 @@
     row-gap: 1.25rem;
 }
 
+.skill-graph ::deep .graph-relationships > details {
+    margin-top: 1rem;
+    border-top: 1px solid var(--site-rule);
+}
+
+.skill-graph ::deep .graph-relationships > details > summary {
+    color: var(--site-accent);
+    font-size: .9375rem;
+}
+
+.skill-graph ::deep .graph-relationships > .graph-groups > :only-child:not(.graph-relationship-list) {
+    grid-column: 1 / -1;
+    max-width: 74ch;
+}
+
 .skill-graph ::deep .graph-relationship-list {
     display: grid;
     grid-column: 1 / -1;

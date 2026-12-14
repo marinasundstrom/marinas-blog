@@ -1649,26 +1649,47 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         function wideGroup(group) {
             return projectLinks.includes(group[0].type) && group.length > 1;
         }
+        function relationshipLists() {
+            const influences = relationships.filter(([, [edge]]) => edge.type === "influenced");
+            let parent = body;
+            let visible;
+            if (influences.length) {
+                parent = body.append("section").attr("class", "graph-wide graph-relationships");
+                sectionHeading(parent.append("div").attr("class", "graph-group-heading").node(), "Relationships");
+                visible = parent.append("div").attr("class", "graph-groups graph-influences");
+            }
+
+            const remaining = relationships.filter(entry => !influences.includes(entry));
+            if (!remaining.length) return { visible };
+            const details = parent.append("details").attr("class", "graph-wide graph-relationships")
+                .attr("data-group", "Relationships")
+                .property("open", history.state?.graphView?.groups?.includes("Relationships") === true)
+                .on("toggle", () => {
+                    if (details.node().isConnected) saveView();
+                });
+            const count = d3.sum(remaining, ([, links]) => links.length);
+            const summary = details.append("summary").attr("class", "graph-group-heading");
+            if (visible) summary.append("span").text(`Other relationships (${count})`);
+            else {
+                sectionHeading(summary.node(), "Relationships");
+                summary.select("h2").attr("data-count", count);
+            }
+            return { visible, expandable: details.append("div").attr("class", "graph-groups") };
+        }
+
         let projectSection;
-        let relationshipList;
+        let lists;
         for (const entry of sections) {
             const [heading, group] = entry;
             const nested = relationships.length > 1 && relationships.includes(entry);
-            if (nested && !relationshipList) {
-                const details = body.append("details").attr("class", "graph-wide graph-relationships")
-                    .attr("data-group", "Relationships")
-                    .property("open", history.state?.graphView?.groups?.includes("Relationships") === true)
-                    .on("toggle", () => {
-                        if (details.node().isConnected) saveView();
-                    });
-                const count = d3.sum(relationships, ([, links]) => links.length);
-                const summary = details.append("summary").attr("class", "graph-group-heading");
-                sectionHeading(summary.node(), "Relationships");
-                summary.select("h2").attr("data-count", count);
-                relationshipList = details.append("div").attr("class", "graph-groups");
+            let parent = body;
+            if (nested) {
+                lists ??= relationshipLists();
+                parent = group[0].type === "influenced" ? lists.visible : lists.expandable;
             }
-            const section = (nested ? relationshipList : body).append("section").attr("class", "graph-connection-group");
-            if (nested && wideGroup(group)) section.classed("graph-relationship-list", true);
+            const section = parent.append("section").attr("class", "graph-connection-group");
+            if (nested && wideGroup(group) && parent !== lists.visible)
+                section.classed("graph-relationship-list", true);
             const title = titles[heading] ?? heading;
             const groupHeader = section.append("div").attr("class", "graph-group-heading");
             sectionHeading(groupHeader.node(), title, nested ? "h3" : "h2");

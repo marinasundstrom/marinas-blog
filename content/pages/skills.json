@@ -307,6 +307,9 @@
             "FirstDocumentedYear": 2015,
             "ExperienceSummary": "Experience building commercial applications and backend services",
             "RelatedSkills": {
+                "ASP.NET": {
+                    "Type": "Related"
+                },
                 ".NET": {
                     "Type": "DependsOn"
                 },

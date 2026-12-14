@@ -12,12 +12,14 @@ const colors = {
 const structural = {
     applied: ["Demonstrated skill", "Demonstrated in"],
     influenced: ["Influenced", "Influenced by"],
+    integratesWith: ["Integrates with", "Integrates with"],
     integratedInto: ["Integrated into", "Incorporates"],
     continued: ["Continued in", "Continued from"],
     activity: ["Activity skills", "Activities"],
     studied: ["Course skills", "Studied in"],
     coursework: ["School projects", "Education"],
     assessment: ["Hiring assessment for", "Hiring assessments"],
+    ledToRole: ["Led to role", "Projects that led to this role"],
     origin: ["Started at", "Projects started here"],
     contains: ["Contains project", "Part of experience"],
     employment: ["Employment experience", "Employer"],
@@ -244,17 +246,17 @@ function articleLink(parent, node, label, open, storyId) {
 function collectStories(catalog, nodes) {
     const stories = [];
     for (const [id, story] of Object.entries(catalog)) {
-        const targets = new Set([...(story.projects ?? []), story.experience, ...(story.skills ?? []).map(name => `skill:${name}`)]);
-        const articles = [...targets].map(key => nodes.get(key)).filter(Boolean);
+        const owners = [...new Set([...(story.projects ?? []), ...(story.experiences ?? [])])]
+            .map(key => nodes.get(key)).filter(Boolean);
+        const articles = [...owners, ...(story.skills ?? []).map(name => nodes.get(`skill:${name}`)).filter(Boolean)];
         if (!articles.length) continue;
-        // Period labels can be approximate or cover multiple phases. Sort on dates only.
-        const project = nodes.get(story.projects?.[0]);
-        const roleId = story.experience ?? articles.find(article => article.experienceId)?.experienceId;
-        const role = nodes.get(roleId);
-        const source = project?.lastDate ? project : role;
+        // A parent role supplies context without automatically publishing the story there.
+        const roles = [...new Set(owners.map(owner =>
+            owner.type === "experience" ? owner : nodes.get(owner.experienceId)).filter(Boolean))];
+        const source = owners[0];
         const date = story.sortDate || source?.lastDate || "";
         const current = !story.sortDate && source?.current === true;
-        const entry = { story: { ...story, id, roleId }, date, current };
+        const entry = { story: { ...story, id }, owners, roles, date, current };
         stories.push({ ...entry, destination: articles[0] });
         for (const article of articles) (article.stories ??= []).push(entry);
     }
@@ -392,25 +394,27 @@ function appendStories(header, node, nodes, open) {
         controls.className = "story-heading";
         sectionHeading(controls, "Stories");
     }
-    renderStories(header, node.stories, controls, (list, { story }) => {
+    renderStories(header, node.stories, controls, (list, { story, owners, roles }) => {
         const heading = append(list, isSkill ? "h3" : "h2");
         heading.className = "story-title";
         heading.id = `story-${story.id}`;
         heading.tabIndex = -1;
-        const projects = (story.projects ?? []).map(id => nodes.get(id)).filter(Boolean);
+        const projects = owners.filter(owner => owner.type !== "experience");
         const project = projects[0];
-        const role = nodes.get(story.roleId);
         if (project && !projects.includes(node)) articleLink(heading, project, story.title, open, story.id);
         else heading.textContent = story.title;
 
-        const period = story.period?.trim() || project?.period || role?.period;
-        const showRole = isSkill && role?.type === "experience";
+        const period = story.period?.trim() || owners[0]?.period;
+        const showRole = isSkill && roles.length > 0;
         if (showRole || period || story.topics?.length) {
             const meta = append(list, "div");
             meta.className = "story-meta";
             if (showRole) {
-                const label = [role.label, role.company].filter(Boolean).join(" · ");
-                articleLink(meta, role, `${label} →`, open, story.experience ? story.id : null);
+                for (const role of roles) {
+                    const sameTitle = roles.some(other => other !== role && other.company === role.company && other.label === role.label);
+                    const label = [role.label, role.company, sameTitle && role.category].filter(Boolean).join(" · ");
+                    articleLink(meta, role, `${label} →`, open, owners.includes(role) ? story.id : null);
+                }
             }
             if (period) append(meta, "span", period);
             appendStoryTopics(meta, story);
@@ -422,7 +426,7 @@ function appendStories(header, node, nodes, open) {
             }
         }
         const next = nodes.get(story.next);
-        if (next && next.id !== node.id && !projects.includes(next) && next !== role)
+        if (next && next.id !== node.id && !owners.includes(next) && !roles.includes(next))
             articleLink(list, next, `Explore ${next.label} →`, open);
     });
 }
@@ -517,7 +521,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
     const names = e => relationLabels[relation(e)] ?? relationLabels.Related;
     const directional = e => e.type === "related" ? data.relationships[e.relationshipType]?.directional
-        : ["influenced", "integratedInto", "continued"].includes(e.type);
+        : ["influenced", "integratedInto", "continued", "ledToRole"].includes(e.type);
 
     // Resolve work-project context from the complete graph, before filtering.
     const nodesById = new Map(allNodes.map(n => [n.id, n]));
@@ -1697,7 +1701,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 }
                 continue;
             }
-            if (group[0].type === "influenced" || group[0].type === "assessment") {
+            if (["influenced", "assessment", "ledToRole"].includes(group[0].type)) {
                 for (const edge of group) {
                     const item = section.append("div").attr("class", "graph-connection");
                     entryHeading(item, edge);

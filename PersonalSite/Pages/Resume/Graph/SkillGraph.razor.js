@@ -1728,14 +1728,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         appendArticleTitle(header.node(), selected).id = markerId + "-title";
         const employment = selected.type === "experience" && articleEdges.find(edge =>
             edge.type === "clientAssignment" && edge.target.id === selected.id)?.source;
-        appendMetadata(header, employment ? { ...selected, employer: null } : selected,
-            { includeProjectType: selected.type !== "independent-project", showLevel: true });
-        if (employment) {
-            const line = header.append("div").attr("class", "graph-meta").text("Client assignment during my employment as ");
-            nodeLink(line, employment).attr("class", "graph-reference").append("span")
-                .text(employment.label + " at " + employment.company);
-            if (employment.period) line.append("span").text(" · " + employment.period);
-        }
+        appendMetadata(header, selected, { includeProjectType: selected.type !== "independent-project", showLevel: true });
         const articleData = selected.article;
         if (articleData?.specializationPaths?.length) {
             const nav = header.append("nav").attr("class", "graph-skill-paths").attr("aria-label", "Broader skills");
@@ -2138,6 +2131,13 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 } else if (other.description) {
                     item.append("p").attr("class", "graph-connection-description").text(other.description);
                 }
+            }
+            if (employment && group[0].type === "consultancy") {
+                reference(section, group[0]);
+                const role = section.append("div").attr("class", "graph-meta");
+                nodeLink(role, employment).attr("class", "graph-reference").append("span").text(employment.label);
+                if (employment.period) role.append("span").text(" · " + employment.period);
+                continue;
             }
             if (group[0].type === "activity") {
                 for (const edge of group) {

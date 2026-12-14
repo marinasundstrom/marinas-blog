@@ -58,6 +58,9 @@ public class ExperienceProject
     [JsonPropertyName("rewriteOf")]
     public string? RewriteOf { get; set; }
 
+    [JsonPropertyName("rewriteReason")]
+    public string? RewriteReason { get; set; }
+
     [JsonPropertyName("activities")]
     public CvActivity[] Activities { get; set; } = [];
 

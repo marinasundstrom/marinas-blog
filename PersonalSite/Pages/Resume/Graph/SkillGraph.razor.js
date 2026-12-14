@@ -1722,7 +1722,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 }
                 continue;
             }
-            if (["influenced", "forkedFrom", "mergedBackInto", "partiallyMergedBackInto", "integratedInto", "assessment", "ledToRole"].includes(group[0].type)) {
+            if (["influenced", "forkedFrom", "mergedBackInto", "partiallyMergedBackInto", "integratedInto", "rewriteOf", "assessment", "ledToRole"].includes(group[0].type)) {
                 for (const edge of group) {
                     const item = section.append("div").attr("class", "graph-connection");
                     entryHeading(item, edge);

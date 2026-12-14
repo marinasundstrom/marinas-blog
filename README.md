@@ -463,7 +463,8 @@ graph ID. The Interactive CV shows both directions.
   Map destination IDs to short notes about what each project incorporated,
   or `null` for a bare link. Finance App lists both YourBrand and eShop.
 - Use `rewriteOf` for the original project when rewriting its functionality.
-  The cloud rewrite references eShop here.
+  The cloud rewrite references eShop here. Add `rewriteReason` to explain
+  the motivation on both project pages.
 - Use `partiallyMergedBackInto` to map a destination ID to a note explaining
   what returned and what stayed separate. For example, the cloud rewrite’s
   application modules returned to YourBrand while the Azure deployment stayed

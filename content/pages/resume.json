@@ -3462,6 +3462,7 @@
             "repositorySkills": ["Blazor", "ASP.NET Core", "Microsoft Azure", "Azure Container Apps", "Azure Service Bus", "Azure Entra", "Azure Key Vault", "Azure Container Registry", "Bicep", "GitHub Actions"],
             "repository": "https://github.com/marinasundstrom/yourbrand_new_old",
             "rewriteOf": "independent:eshop",
+            "rewriteReason": "I rewrote parts of eShop to explore what I could build with .NET 8 and learn how to run the storefront and its services on Azure.",
             "partiallyMergedBackInto": {
                 "independent:yourbrand": "I merged the rewritten application modules back into YourBrand in 2024. The Azure deployment stayed separate."
             },

@@ -351,7 +351,7 @@ public static class CompetencyGraphBuilder
                 AddEdge(id, target, relationship, description: note);
             }
             if (project.RewriteOf is { } original)
-                AddEdge(id, original, "rewriteOf");
+                AddEdge(id, original, "rewriteOf", description: project.RewriteReason);
         }
 
         var products = projects.Where(p => !string.IsNullOrWhiteSpace(p.Project.ProductId))

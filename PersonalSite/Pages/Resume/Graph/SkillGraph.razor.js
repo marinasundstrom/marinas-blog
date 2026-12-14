@@ -717,6 +717,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             scrollY,
             transform: { ...d3.zoomTransform(svg.node()) },
             specialization: article.select("select.graph-specialization").node()?.value,
+            exampleContexts: article.selectAll("input[data-context]:checked").nodes().map(el => el.value),
             exampleFacet: article.select("select.graph-example-facet:not(.graph-specialization)").node()?.value,
             exampleFilters: article.selectAll("[data-example-filter]:checked").nodes()
                 .map(el => el.dataset.exampleFilter),
@@ -760,9 +761,9 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         .attr("aria-label", "CV suggestions");
     let activeIndex = -1;
 
-    function dropdown(title) {
-        const group = toolbar.append("div").attr("class", "dropdown graph-dropdown");
-        const id = markerId + "-" + title;
+    function dropdown(title, parent = toolbar) {
+        const group = parent.append("div").attr("class", "dropdown graph-dropdown");
+        const id = markerId + "-" + title.replaceAll(" ", "-");
         group.append("label").attr("for", id).text(title);
         const button = group.append("button").attr("id", id).attr("type", "button")
             .attr("class", "form-select text-start")
@@ -770,8 +771,41 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             .attr("aria-expanded", "false");
         const menu = group.append("div").attr("class", "dropdown-menu p-2")
             .attr("role", "group").attr("aria-label", title);
-        return { button, menu };
+        return { group, button, menu };
     }
+    function workContextFilter(parent, choices, active, onChange) {
+        const { group, button, menu } = dropdown("Filter by work context", parent);
+        group.classed("graph-facet-label", true);
+        button.classed("graph-example-facet", true);
+        const actions = menu.append("div").attr("class", "d-flex align-items-center justify-content-between border-bottom");
+        actions.append("small").attr("class", "ps-2").text("Match all selected contexts");
+        const reset = actions.append("button").attr("type", "button").attr("class", "btn btn-link btn-sm")
+            .text("Clear").on("click", () => {
+                menu.selectAll("input").property("checked", false);
+                update();
+                button.node().focus();
+            });
+        for (const { id, label, count } of choices) {
+            const row = menu.append("label").attr("class", "graph-category");
+            row.append("span").text(`${label} (${count})`);
+            row.append("input").attr("type", "checkbox").attr("class", "form-check-input m-0")
+                .attr("data-context", "").attr("value", id).property("checked", active.has(id))
+                .on("change", update);
+        }
+        function update() {
+            active.clear();
+            for (const input of menu.selectAll("input:checked").nodes()) active.add(input.value);
+            summarize();
+            onChange();
+        }
+        function summarize() {
+            const labels = choices.filter(choice => active.has(choice.id)).map(choice => choice.label);
+            button.text(labels.join(", ") || "All contexts").attr("title", labels.join(", ") || null);
+            reset.property("disabled", !active.size);
+        }
+        summarize();
+    }
+
     const { button: categories, menu: filters } = dropdown("Categories");
     const actions = filters.append("div").attr("class", "d-flex justify-content-between border-bottom");
     for (const [label, types] of [["Select all", typeKeys], ["Select none", []]]) {
@@ -1845,7 +1879,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             const hasSkillNote = edge => edge.sources.some(source => source.description?.trim());
             const hasNotes = applications && group.some(hasSkillNote);
 
-            let facet, specialization;
+            const activeFacets = new Set();
+            let specialization;
             function renderEntries(parent, entries) {
                 const grid = parent.append("div").attr("class",
                     selected.type === "skill" ? "graph-evidence-grid" : "graph-role-list");
@@ -1889,10 +1924,11 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                     } else if (other.description) {
                         item.append("p").attr("class", "graph-connection-description").text(other.description);
                     }
-                    const shared = facets.get(facet?.property("value"))?.get(other.id);
-                    if (shared?.description) {
+                    for (const id of activeFacets) {
+                        const shared = facets.get(id).get(other.id);
+                        if (!shared?.description) continue;
                         const note = item.append("div").attr("class", "graph-application-note");
-                        note.append("strong").text(nodesById.get(endpoint(shared.target)).label);
+                        note.append("strong").text(nodesById.get(id).label);
                         note.append("p").text(shared.description);
                     }
                     // Only samples explicitly linked to both this skill and this project qualify.
@@ -1966,22 +2002,36 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 const filters = [];
                 const filterBar = section.append("div").attr("class", "graph-example-controls");
                 if (facets.size && (applications || selected.type === "context")) {
-                    const field = filterBar.append("label").attr("class", "graph-facet-label");
-                    field.append("span").text(applications ? "Filter by work context" : "Filter by skill");
-                    facet = field.append("select").attr("class", "graph-example-facet form-select");
-                    facet.append("option").attr("value", "").text(applications ? "All contexts" : "All skills");
                     const choices = [...facets].map(([id, matches]) => ({
                         id, label: nodesById.get(id).label, count: matches.size
                     })).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
-                    for (const { id, label, count } of choices)
-                        facet.append("option").attr("value", id).text(`${label} (${count})`);
                     const previous = history.state?.graphView?.exampleFacet;
-                    if (facets.has(previous)) facet.property("value", previous);
-                    facet.on("change", () => {
+                    const refresh = () => {
                         renderExamples();
                         saveView();
-                    });
-                    filters.push(edge => !facet.property("value") || facets.get(facet.property("value")).has(edge.source.id));
+                    };
+                    if (applications) {
+                        for (const id of history.state?.graphView?.exampleContexts ?? [previous])
+                            if (facets.has(id)) activeFacets.add(id);
+                        workContextFilter(filterBar, choices, activeFacets, refresh);
+                    } else {
+                        const field = filterBar.append("label").attr("class", "graph-facet-label");
+                        field.append("span").text("Filter by skill");
+                        const facet = field.append("select").attr("class", "graph-example-facet form-select");
+                        facet.append("option").attr("value", "").text("All skills");
+                        for (const { id, label, count } of choices)
+                            facet.append("option").attr("value", id).text(`${label} (${count})`);
+                        if (facets.has(previous)) {
+                            facet.property("value", previous);
+                            activeFacets.add(previous);
+                        }
+                        facet.on("change", function () {
+                            activeFacets.clear();
+                            if (this.value) activeFacets.add(this.value);
+                            refresh();
+                        });
+                    }
+                    filters.push(edge => [...activeFacets].every(id => facets.get(id).has(edge.source.id)));
                 }
                 const sourceFilters = [];
                 if (applications) {
@@ -2058,7 +2108,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                             return sources.length ? [skillExample(sources)] : [];
                         });
                     }
-                    const overlap = facet?.property("value")
+                    const overlap = activeFacets.size
                         ? ". Dates cover the role or project. The skill and context may apply to different phases."
                         : "";
                     status?.text(entries.length

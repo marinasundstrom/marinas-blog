@@ -60,7 +60,7 @@ internal record TimelineEntry(Track Track, DateTime? Start, int? LastYear, strin
             var period = Period(role.StartDate, role.EndDate, role.Current);
             yield return new(role.Consultant ? Track.Assignments : Track.Employment, role.StartDate,
                 role.Current ? today.Year : role.EndDate?.Year ?? role.StartDate.Year,
-                period, role.Company, role.Title + via, url);
+                period, role.Title, role.Company + via, url);
             foreach (var entry in Activities(role.Activities, role.Company, url, period))
                 yield return entry;
             sources[roleId] = (role.StartDate, role.Current ? today.Year : role.EndDate?.Year ?? role.StartDate.Year,

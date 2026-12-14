@@ -378,14 +378,14 @@ The company preview and article explain the relationship. Keep the original name
 
 ## CV experience views
 
-The full CV defaults to **Concrete roles**. Set `"employerOnly": true` on
+The CV defaults to **Concrete roles**. Set `"employerOnly": true` on
 an employment record that simply summarizes work described in separate assignments.
 Direct roles remain visible even without a project list. **Employments** excludes
 client assignments marked `"consultant": true`. **All** includes every record.
 
 ## Timeline projects
 
-The [CV timeline](PersonalSite/Pages/Resume/Timeline/TimelinePage.razor) reads
+The [Timeline](PersonalSite/Pages/Resume/Timeline/TimelinePage.razor) reads
 dated standalone projects from [resume.json](content/pages/resume.json). Set
 `timelineHighlight` to `true` for milestones that help explain how my interests
 or responsibilities developed. This is separate from `highlight`, which marks a

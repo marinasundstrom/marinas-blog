@@ -22,10 +22,10 @@ identity. My employment history provides examples of my work.
 | Working with me | How I approach problems and collaboration, and the conditions I prefer. Link to examples when they help. A preference can stand on its own. |
 | Articles | Ideas, investigations and technical explanations that are useful to other people. Leave room for uncertainty and changes of mind. |
 | Portfolio | What I create, why I chose to work on it and what someone can try or inspect. Make my degree of ownership clear. |
-| Full CV | A concise account of the work, responsibilities and range of experience. Each role should make sense with its projects collapsed. |
-| Interactive CV | How a skill, project or work environment connects to specific examples. A reader should be able to start with a skill and see how I used it in different settings. |
+| CV | A concise account of the work, responsibilities and range of experience. Each role should make sense with its projects collapsed. |
+| Graph | How a skill, project or work environment connects to specific examples. A reader should be able to start with a skill and see how I used it in different settings. |
 | Timeline | How employment, assignments and independent work fit together over time. |
-| Explore CV | Evidence for a reader’s criteria or a tailored CV they can share. A match count should lead to examples. The printable version must make sense without hover text or the graph. |
+| Match | Evidence for a reader’s criteria or a tailored CV they can share. A match count should lead to examples. The printable version must make sense without hover text or the graph. |
 
 ## Writing a CV entry
 

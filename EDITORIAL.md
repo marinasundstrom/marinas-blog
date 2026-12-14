@@ -33,6 +33,17 @@ Start with what we were building, maintaining or investigating. If the purpose
 is known, explain who needed it and why. A well-defined task is enough when
 the wider goal is unknown.
 
+Write `description` as a short summary that stands on its own wherever the
+role or project is mentioned. Give readers enough to recognise the work
+and understand my part in it.
+
+Use `longDescription` when the article benefits from a fuller opening. What
+was already in place when I joined? What did the team need from me? For a
+personal project, what made me want to try it? Choose the starting point
+that fits the work. Read the opening alongside the stories that follow and
+save their examples and turning points for those stories. When the short
+summary already does the job, leave the longer field empty.
+
 Use the project title to show the scope of my work. For an integration,
 feature or investigation, name the task and the system it involved, such as
 “Installer interface for Axis Door Station”. Keep the product name on its own
@@ -69,9 +80,8 @@ library used on the portal belongs in the skills section.
 
 Keep stories that span projects on the experience article so readers can find
 them without opening each project. Use a project article for a detail specific
-to that application. A skill story can connect examples across roles. Keep the
-standard description above the story and skip the story if it repeats the
-description.
+to that application. A skill story can connect examples across roles. Skip a story if it
+only repeats the introduction.
 
 ## Example from Teleservice
 

@@ -929,23 +929,6 @@ dd[b-cjua6tlysx] {
     .industry[b-cjua6tlysx] { min-height: 2.75rem; }
 }
 /* /Pages/Resume/Education/EducationView.razor.rz.scp.css */
-.education-courses > summary[b-esdb1lw5qp] {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 2.75rem;
-    cursor: pointer;
-    list-style: none;
-}
-
-.education-courses > summary[b-esdb1lw5qp]::-webkit-details-marker {
-    display: none;
-}
-
-.education-courses[open] > summary .resume-chevron[b-esdb1lw5qp] {
-    transform: rotate(225deg);
-}
-
 .course-list > li[b-esdb1lw5qp] {
     padding-block: .75rem;
     line-height: 1.5;
@@ -1598,6 +1581,16 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     max-width: 74ch;
     line-height: 1.7;
     white-space: pre-line;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-info .graph-hiring h2 {
+    margin: 1.5rem 0 0;
+    font-size: 1.1rem;
+    font-weight: 650;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-info header .graph-hiring p {
+    margin-top: .4rem;
 }
 
 .skill-graph[b-jidc5tlazw]  .graph-contributions h2 {
@@ -2885,6 +2878,23 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     overflow-wrap: anywhere;
 }
 
+.resume-page[b-duje4fbsg8]  .section-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.75rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+.resume-page[b-duje4fbsg8]  .section-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.resume-page[b-duje4fbsg8]  details[open] > .section-toggle .resume-chevron {
+    transform: rotate(225deg);
+}
+
 .resume-page[b-duje4fbsg8]  .resume-chevron {
     width: 8px;
     height: 8px;
@@ -3214,6 +3224,18 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     .resume-page[b-duje4fbsg8]  :is(.resume-row, .resume-group-heading) { gap: .5rem; }
     .resume-page[b-duje4fbsg8]  :is(.resume-meta, .resume-tag) { font-size: .8125rem; }
     .resume-page[b-duje4fbsg8]  .resume-detail { font-size: .9375rem; }
+}
+/* /Pages/Resume/ResumeSectionLabel.razor.rz.scp.css */
+.section-label[b-o4cv3nw5iq] {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .55em;
+}
+
+.section-label > .oi[b-o4cv3nw5iq] {
+    flex: none;
+    color: var(--site-accent);
+    font-size: .85em;
 }
 /* /Pages/Resume/ResumeViewSwitch.razor.rz.scp.css */
 .view-switch[b-shqxjy5uhc] {

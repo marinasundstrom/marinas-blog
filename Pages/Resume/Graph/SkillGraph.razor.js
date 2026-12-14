@@ -397,6 +397,13 @@ function appendNarrative(header, node, nodes, open) {
     if (node.article?.departureNote?.trim())
         append(header, "p", node.article.departureNote).className = "small text-body-secondary";
     appendLinks(header, { ...node, repository: null }, node.article?.reference);
+    const hiring = node.article?.hiringNote;
+    if (hiring) {
+        const section = append(header, "section");
+        section.className = "graph-hiring";
+        append(section, "h2", hiring.heading);
+        append(section, "p", hiring.summary);
+    }
     if (node.stories?.length) appendStories(header, node, nodes, open);
 }
 
@@ -414,9 +421,11 @@ function appendStories(header, node, nodes, open) {
         heading.tabIndex = -1;
         const projects = owners.filter(owner => owner.type !== "experience");
         const project = projects[0];
+        const perspective = story.perspectives?.[node.id];
         const onProject = projects.some(owner => owner.id === node.id);
-        if (project && !onProject) articleLink(heading, project, story.title, open, story.id);
-        else heading.textContent = story.title;
+        const title = perspective?.title ?? story.title;
+        if (project && !onProject && !perspective) articleLink(heading, project, title, open, story.id);
+        else heading.textContent = title;
 
         const period = story.period?.trim() || owners[0]?.period;
         const showRole = isSkill && roles.length > 0;
@@ -433,8 +442,8 @@ function appendStories(header, node, nodes, open) {
             if (period) append(meta, "span", period);
             appendStoryTopics(meta, story);
         }
-        for (const paragraph of story.paragraphs) append(list, "p", paragraph);
-        if (onProject) {
+        for (const paragraph of perspective?.paragraphs ?? story.paragraphs) append(list, "p", paragraph);
+        if (onProject || perspective) {
             for (const other of projects) {
                 if (other.id !== node.id) articleLink(list, other, `${other.label} →`, open, story.id);
             }

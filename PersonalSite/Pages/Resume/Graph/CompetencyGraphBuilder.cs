@@ -255,7 +255,7 @@ public static class CompetencyGraphBuilder
                     Achievements: experience.Achievements,
                     Awards: awards[id].ToArray(),
                     Activities: experience.Activities,
-                    Location: experience.Location,
+                    Location: experience.LocationSummary,
                     LanguageSummary: experience.LanguageSummary,
                     DepartureNote: experience.DepartureNote,
                     HiringNote: experience.HiringNote,

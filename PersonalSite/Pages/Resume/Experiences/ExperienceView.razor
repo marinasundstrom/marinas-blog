@@ -40,9 +40,9 @@
             <span class="resume-meta">
                 @startDate.Humanize(endDate) · @startDate.Humanize2(endDate)
 
-                @if (!string.IsNullOrWhiteSpace(experience.Location))
+                @if (!string.IsNullOrWhiteSpace(experience.LocationSummary))
                 {
-                    <text> · @experience.Location</text>
+                    <text> · @experience.LocationSummary</text>
                 }
             </span>
         </span>

@@ -449,6 +449,9 @@ its own skills, context and description. Omit the ID for ordinary projects.
 For distinct projects, record each link once using the referenced project's
 graph ID. The Interactive CV shows both directions.
 
+- Set `clientCaseFor` to the platform project ID for a client website or
+  concept. It appears under **Client cases** on the platform page. Record
+  a technical integration separately when applicable.
 - The cleaning businesses’ websites list the commerce platform in
   `integratesWith`, an array of project IDs. These systems work together
   and remain separate projects.

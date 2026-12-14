@@ -12,6 +12,7 @@ const colors = {
 const structural = {
     applied: ["Demonstrated skill", "Demonstrated in"],
     influenced: ["Influenced", "Influenced by"],
+    clientCaseFor: ["Client case for", "Client cases"],
     integratesWith: ["Integrates with", "Integrates with"],
     integratedInto: ["Integrated into", "Incorporates"],
     continued: ["Continued in", "Continued from"],
@@ -521,7 +522,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
     const names = e => relationLabels[relation(e)] ?? relationLabels.Related;
     const directional = e => e.type === "related" ? data.relationships[e.relationshipType]?.directional
-        : ["influenced", "integratedInto", "continued", "ledToRole"].includes(e.type);
+        : ["influenced", "integratedInto", "continued", "ledToRole", "clientCaseFor"].includes(e.type);
 
     // Resolve work-project context from the complete graph, before filtering.
     const nodesById = new Map(allNodes.map(n => [n.id, n]));
@@ -1465,7 +1466,18 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             appendEvidence(article.node(), selected, nodesById, openArticle);
         const body = article.append("div").attr("class", "graph-groups");
         const otherNode = e => e.source.id === selectedId ? e.target : e.source;
-        const groups = d3.group(connections, edge => {
+        // Keep both graph relationships, but link each case once in the article.
+        // Show client cases on the platform and the integration on the client site.
+        const cases = new Set(connections.filter(e => e.type === "clientCaseFor" && e.target.id === selectedId)
+            .map(e => e.source.id));
+        const integrations = new Set(connections.filter(e => e.type === "integratesWith")
+            .map(e => otherNode(e).id));
+        const articleLinks = connections.filter(e => {
+            if (e.type === "integratesWith") return !cases.has(otherNode(e).id);
+            if (e.type === "clientCaseFor" && e.source.id === selectedId) return !integrations.has(e.target.id);
+            return true;
+        });
+        const groups = d3.group(articleLinks, edge => {
             if (edge.type === "contains" && edge.source.type === "independent-project")
                 return edge.source.id === selectedId ? "Sub-projects" : "Parent project";
             if (edge.type === "context" && edge.target.category === "Software domain")

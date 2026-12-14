@@ -335,6 +335,8 @@ public static class CompetencyGraphBuilder
                 AddEdge(id, roleId, "ledToRole", description: comment);
             foreach (var (source, note) in project.InfluencedBy)
                 AddEdge(source, id, "influenced", description: note);
+            if (project.ClientCaseFor is { } platformId)
+                AddEdge(id, platformId, "clientCaseFor");
             foreach (var otherId in project.IntegratesWith)
                 AddEdge(id, otherId, "integratesWith");
             if (project.IntegratedInto is { } target)

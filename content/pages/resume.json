@@ -762,6 +762,7 @@
                 },
                 {
                     "id": "cleaning-service-websites",
+                    "clientCaseFor": "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform",
                     "integratesWith": [
                         "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform"
                     ],
@@ -778,6 +779,7 @@
                 },
                 {
                     "id": "chef-storefront-design",
+                    "clientCaseFor": "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform",
                     "title": "Storefront concept for a chef",
                     "description": "I designed and built a prototype in Blazor and ASP.NET Core where visitors could browse a chef’s recipes and explore his products.",
                     "skills": {
@@ -836,6 +838,7 @@
             "projects": [
                 {
                     "title": "Insurance commerce website",
+                    "clientCaseFor": "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform",
                     "contexts": {
                         "Direct collaboration with business owners": {},
                         "Greenfield development": {},

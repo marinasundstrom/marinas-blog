@@ -486,7 +486,8 @@
                     "startDate": "2022-04",
                     "endDate": "2022-04",
                     "contexts": { "Prototyping": {} },
-                    "description": "At Nexer’s internal hackathon on Bornholm, our team had two days to turn a business case into a working application. I adapted the Blazor structure from YourBrand, then worked on the backend, sign-in and deployment while a teammate built out the interface. We demonstrated the complete flow and won the hackathon.",
+                    "description": "I adapted YourBrand’s Blazor structure and built the backend and sign-in for our winning hackathon entry.",
+                    "longDescription": "At Nexer’s internal hackathon on Bornholm, our team had two days to turn a business case into a working application. I adapted the Blazor structure from YourBrand, then worked on the backend, sign-in and deployment while a teammate built out the interface. We demonstrated the complete flow and won the hackathon.",
                     "skills": {
                         "Microsoft Azure": {
                             "description": "I configured the application resources in the Azure environment Nexer had prepared for the teams."
@@ -1570,7 +1571,8 @@
             "current": false,
             "startDate": "2014-08-01",
             "endDate": "2016-03-01",
-            "description": "I continued developing the BLIS alarm and automation applications with colleagues and worked on broadband provisioning and IT support systems. For one customer, I built a desktop tool that queried FDT’s SQL Server database directly to show a specialized view of the item register.",
+            "description": "I worked on BLIS alarm and automation applications, broadband provisioning and IT support tools.",
+            "longDescription": "I continued developing the BLIS alarm and automation applications with colleagues and worked on broadband provisioning and IT support systems. For one customer, I built a desktop tool that queried FDT’s SQL Server database directly to show a specialized view of the item register.",
             "skills": {
                 ".NET": {},
                 "C#": {
@@ -1852,7 +1854,8 @@
                         "Joint testing with product specialists": { "comment": "Tested BLIS BOSS configuration with the product specialist." }
                     },
                     "businessArea": "Radiocommunications",
-                    "description": "I built BLIS Programmer, a Windows tool that technicians used to configure BLIS BOSS when installing new automation systems or updating existing ones. It replaced an Excel worksheet and generated the same configuration instructions from the settings technicians entered. We usually sent them to the device over a serial connection.",
+                    "description": "I replaced an Excel worksheet with a Windows tool for configuring BLIS BOSS devices.",
+                    "longDescription": "I built BLIS Programmer, a Windows tool that technicians used to configure BLIS BOSS when installing new automation systems or updating existing ones. It replaced an Excel worksheet and generated the same configuration instructions from the settings technicians entered. We usually sent them to the device over a serial connection.",
                     "skills": {
                         ".NET": {},
                         "C#": {
@@ -1972,7 +1975,8 @@
             "current": false,
             "startDate": "2011-06-01",
             "endDate": "2012-01-01",
-            "description": "I worked part-time on a healthcare proof of concept exploring how game mechanics could support cardiac care. I developed the web component and worked with colleagues from software development and healthcare. Other team members developed the mobile application.",
+            "description": "I built the web component of a prototype exploring how game mechanics could support cardiac care.",
+            "longDescription": "I worked part-time on a healthcare proof of concept exploring how game mechanics could support cardiac care. I developed the web component and worked with colleagues from software development and healthcare. Other team members developed the mobile application.",
             "skills": {
                 "Web development": {
                     "keySkill": true
@@ -2793,7 +2797,8 @@
             },
             "type": "HiringAssessment",
             "subtitle": "Full-stack weather forecast application",
-            "description": "A technical recruitment assessment completed in June 2024. Built a .NET 8 application that retrieves weather forecasts from SMHI for Itm8 offices in Sweden and Denmark and presents temperatures in a sortable Blazor interface. Implemented an ASP.NET Core API, documented its contract with OpenAPI, generated a typed client with NSwag, and added automated endpoint tests.",
+            "description": "I built a Blazor app that compares weather forecasts for Itm8 offices in Sweden and Denmark.",
+            "longDescription": "A technical recruitment assessment completed in June 2024. Built a .NET 8 application that retrieves weather forecasts from SMHI for Itm8 offices in Sweden and Denmark and presents temperatures in a sortable Blazor interface. Implemented an ASP.NET Core API, documented its contract with OpenAPI, generated a typed client with NSwag, and added automated endpoint tests.",
             "startDate": "2024-06",
             "endDate": "2024-06",
             "current": false,
@@ -2867,7 +2872,8 @@
             "highlight": false,
             "repositorySkills": ["C#", ".NET", "Xamarin.Forms", "MVVM", "Mobile development", "Asynchronous Programming", "System Integration"],
             "repository": "https://github.com/marinasundstrom/commuter",
-            "description": "A cross-platform mobile application for daily commuters in the Skåne region of Sweden. Uses the user's location to identify nearby public transport stops and display upcoming departures through integration with Skånetrafiken's public API. Designed around the everyday needs of commuters, with automatically refreshed departure information and an interface inspired by physical departure boards.",
+            "description": "I built a mobile app that shows upcoming departures from nearby stops in Skåne using Skånetrafiken’s API.",
+            "longDescription": "A cross-platform mobile application for daily commuters in the Skåne region of Sweden. Uses the user's location to identify nearby public transport stops and display upcoming departures through integration with Skånetrafiken's public API. Designed around the everyday needs of commuters, with automatically refreshed departure information and an interface inspired by physical departure boards.",
             "skills": {
                 "C#": {},
                 ".NET": {},

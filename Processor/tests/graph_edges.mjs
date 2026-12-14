@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { canvasEdges } from "../../PersonalSite/Pages/Resume/Graph/SkillGraph.razor.js";
+import { canvasEdges, companyProjects } from "../../PersonalSite/Pages/Resume/Graph/SkillGraph.razor.js";
 
 const edge = (source, target, type, keySkill = false) => ({ source, target, type, keySkill });
 const edges = [
@@ -39,4 +39,23 @@ test("stories and skills connect to the nearest visible owner without linking pe
     assert.deepEqual(roleLinks.filter(e => e.via).map(e => [e.source, e.target]),
         [["role", "Blazor"], ["story", "role"]]);
     assert.deepEqual(canvasEdges(edges, new Set(["portal", "store"]), relations, false), []);
+});
+
+test("company articles list role projects for clients and employers, excluding hiring assessments", () => {
+    const client = { id: "client" }, employer = { id: "employer" };
+    const role = { id: "employee" }, assignment = { id: "consultant" };
+    const internal = { id: "internal" }, portal = { id: "portal" };
+    const links = [
+        edge(employer, role, "employment"),
+        edge(client, assignment, "assignment"),
+        edge(employer, assignment, "consultancy"),
+        edge(role, internal, "contains"),
+        edge(assignment, portal, "contains"),
+        edge({ id: "assessment" }, role, "assessment"),
+        edge({ id: "standalone" }, client, "origin")
+    ];
+    const projects = company => companyProjects(company, links).map(e => [e.role.id, e.target.id]);
+    assert.deepEqual(projects(client), [["consultant", "portal"]]);
+    assert.deepEqual(projects(employer), [["employee", "internal"], ["consultant", "portal"]]);
+    assert.deepEqual(projects({ id: "unrelated" }), []);
 });

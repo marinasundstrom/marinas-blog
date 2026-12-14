@@ -592,6 +592,16 @@ export function canvasEdges(edges, visible, relations, keySkillsOnly) {
     return [...result.values()];
 }
 
+// Derive the company article's project list without adding ownership edges to the canvas.
+export function companyProjects(company, edges) {
+    const roles = new Set(edges
+        .filter(edge => edge.source.id === company.id && ["employment", "assignment", "consultancy"].includes(edge.type))
+        .map(edge => edge.target.id));
+    return edges
+        .filter(edge => edge.type === "contains" && roles.has(edge.source.id))
+        .map(({ source, target }) => ({ type: "companyProject", source: company, target, role: source }));
+}
+
 function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     const allNodes = data.nodes.map(n => ({ ...n }));
     const allEdges = data.edges.map(e => ({ ...e }));
@@ -1722,6 +1732,10 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 return edge.source.id === selectedId ? "Software domain" : "Work in this domain";
             return names(edge)[edge.source.id === selectedId ? 0 : 1];
         });
+        if (selected.type === "company") {
+            const projects = companyProjects(selected, articleEdges);
+            if (projects.length) groups.set("Projects", projects);
+        }
         // Parent links already appear in the article header.
         if (articleData?.specializationPaths?.length) groups.delete(relationLabels.SpecializationOf[0]);
         // A shared role or project is evidence of overlap, not a direct skill-context edge.
@@ -2014,20 +2028,30 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             }
             function renderConnection(item, edge, other) {
                 entryHeading(item, edge);
-                // Experience links already include the company name.
-                let context = other;
-                if (other.type === "experience") context = { ...other, company: null };
-                if (edge.type === "continued" && other.role) {
-                    context = { ...other, company: other.role };
+                if (edge.type === "companyProject") {
+                    const role = edge.role;
+                    const label = role.companyId === selected.id ? role.label : experienceLabel(role);
+                    const meta = item.append("div").attr("class", "graph-meta");
+                    nodeLink(meta, role).text(label);
+                    if (role.companyId === selected.id && role.category)
+                        meta.append("span").text(role.employer ? `Via ${role.employer}` : role.category);
+                    if (other.period) meta.append("span").attr("class", "graph-period").text(other.period);
+                } else {
+                    // Experience links already include the company name.
+                    let context = other;
+                    if (other.type === "experience") context = { ...other, company: null };
+                    if (edge.type === "continued" && other.role) {
+                        context = { ...other, company: other.role };
+                    }
+                    if (childProjects) {
+                        // Only repeat the role's dates when comparing explicitly dated projects.
+                        const period = other.period !== selected.period ? other.period
+                            : group.length > 1 ? other.ownPeriod : null;
+                        context = { ...other, parentProject: null, company: null, employer: null,
+                            projectTypeLabel: null, period };
+                    }
+                    appendMetadata(item, context);
                 }
-                if (childProjects) {
-                    // Only repeat the role's dates when comparing explicitly dated projects.
-                    const period = other.period !== selected.period ? other.period
-                        : group.length > 1 ? other.ownPeriod : null;
-                    context = { ...other, parentProject: null, company: null, employer: null,
-                        projectTypeLabel: null, period };
-                }
-                appendMetadata(item, context);
                 if (selected.type === "context" && edge.description) {
                     item.append("p").attr("class", "graph-application-note").text(edge.description);
                 } else if (other.description) {
@@ -2197,7 +2221,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                     if (!remaining.length) return;
                     const notes = hasNotes ? remaining.filter(hasSkillNote).length : 0;
                     const count = notes ? ` · ${notes} more skill ${notes === 1 ? "note" : "notes"}` : "";
-                    more.append("summary").text(`More examples (${remaining.length})${count}`);
+                    const label = group[0].type === "companyProject" ? "More projects" : "More examples";
+                    more.append("summary").text(`${label} (${remaining.length})${count}`);
                     renderEntries(more, remaining);
                 }
                 renderExamples();

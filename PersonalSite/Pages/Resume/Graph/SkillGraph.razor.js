@@ -1136,13 +1136,39 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         return `${d.label} · ${d.company}`;
     }
 
+    // In a dense overview, give each label room on either side of its node.
+    // Keep all nodes accessible, even when neither side has space for text.
+    let overviewLabels = [];
+    function placeOverviewLabels() {
+        if (!overviewLabels.length) return;
+        const occupied = nodes.map(d => {
+            const r = radius(d) + 2;
+            return { left: d.x - r, right: d.x + r, top: d.y - r, bottom: d.y + r };
+        });
+        for (const { node, label, width, height } of overviewLabels) {
+            const gap = radius(node) + 5;
+            const top = node.y - height / 2 - 1, bottom = node.y + height / 2 + 1;
+            const side = [1, -1].find(direction => {
+                const left = direction === 1 ? node.x + gap : node.x - gap - width;
+                const right = left + width;
+                if (occupied.some(box => left < box.right && right > box.left &&
+                    top < box.bottom && bottom > box.top)) return false;
+                occupied.push({ left, right, top, bottom });
+                return true;
+            });
+            label.classed("graph-crowded", !side)
+                .attr("transform", side === -1 ? `translate(${-width - 2 * gap},0)` : null);
+        }
+    }
+
     function updateNodeLabels(focused, neighbors, active) {
         // Keep search hits and the selected node legible in a narrow overview.
         nodeSelection.classed("graph-priority", d => active
             ? focused.has(d.id) || (neighbors.has(d.id) && (neighbors.size <= 10 || d.type === "skill"))
             : d.type === "skill" && d.level === 5)
             .classed("graph-label-link", d => active && neighbors.has(d.id));
-        nodeSelection.select("text").each(function (d) {
+        overviewLabels = [];
+        nodeSelection.select("text").classed("graph-crowded", false).attr("transform", null).each(function (d) {
             const label = d3.select(this);
             const x = radius(d) + 5;
             const companyVisible = d.companyId && links.some(e =>
@@ -1167,6 +1193,14 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 .attr("fill", (_, i) => i === 0 ? "currentColor" : "var(--bs-secondary-color)")
                 .text(line => line);
         });
+        if (!active && nodes.length > 40) {
+            nodeSelection.select("text").each(function (node) {
+                const { width, height } = this.getBBox();
+                if (width) overviewLabels.push({ node, label: d3.select(this), width, height });
+            });
+            overviewLabels.sort((a, b) => radius(b.node) - radius(a.node));
+            placeOverviewLabels();
+        }
     }
 
     function radius(d) {
@@ -1270,6 +1304,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             .on("focus.preview", function (_, d) { showPreview(this, d); })
             .on("blur.preview", hidePreview);
 
+        let ticks = 0;
         simulation = d3.forceSimulation(nodes)
             .force("link", d3.forceLink(links)
                 .id(d => d.id)
@@ -1294,9 +1329,10 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
                 nodeSelection.attr("transform", d =>
                     `translate(${d.x},${d.y})`);
+                if (++ticks % 15 === 0) placeOverviewLabels();
                 if (pendingCenter) centerSelected();
                 else if (previewAnchor) positionPreview();
-            }).on("end", () => { pendingCenter = false; });
+            }).on("end", () => { pendingCenter = false; placeOverviewLabels(); });
 
         nodeSelection.call(d3.drag().touchable(false)
             .on("start", (event, d) => {

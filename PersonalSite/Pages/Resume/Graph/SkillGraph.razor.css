@@ -121,6 +121,10 @@
     pointer-events: none;
 }
 
+.skill-graph ::deep .graph-svg:not(.graph-zoomed) .graph-node:not(:hover, :focus) .graph-crowded {
+    visibility: hidden;
+}
+
 /* Let circles remain reachable through overlapping labels in the overview. */
 .skill-graph ::deep .graph-label-link text {
     pointer-events: bounding-box;

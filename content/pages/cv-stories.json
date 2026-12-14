@@ -317,7 +317,10 @@
         "topics": ["Prototyping"],
         "period": "January–August 2012",
         "sortDate": "2012-08",
-        "experiences": ["experience:Ericsson:2012-01-01:Software Developer", "experience:Ericsson:2012-06-01:Software Developer"],
+        "projects": [
+            "experience:Ericsson:2012-01-01:Software Developer:project:ev-charging",
+            "experience:Ericsson:2012-06-01:Software Developer:project:ev-charging"
+        ],
         "skills": [
             "Mobile development",
             "Windows Phone",

@@ -1900,21 +1900,37 @@
             "current": false,
             "startDate": "2012-06-01",
             "endDate": "2012-08-01",
-            "description": "I continued working on Ericsson’s electric vehicle charging proof of concept after the university project. I built the mobile applications and contributed to the web portal.",
-            "skills": {
-                "Mobile development": {
-                    "keySkill": true
-                },
-                "Apache Cordova": {
-                    "keySkill": true
-                },
-                "JavaScript": {
-                    "keySkill": true
-                },
-                "Web development": {
-                    "description": "Contributed to the supporting web portal."
+            "description": "Ericsson hired me for the summer to continue the charging project after my university placement ended.",
+            "projects": [
+                {
+                    "id": "ev-charging",
+                    "title": "Electric vehicle charging – Mobile clients and web portal",
+                    "productId": "ericsson-ev-charging",
+                    "startDate": "2012-06",
+                    "endDate": "2012-08",
+                    "description": "I continued developing the mobile payment clients and contributed to the web portal for the charging prototype.",
+                    "contexts": {
+                        "Prototyping": {},
+                        "Scrum trial": {},
+                        "University–industry collaboration": {}
+                    },
+                    "skills": {
+                        "Mobile development": {
+                            "keySkill": true,
+                            "description": "I continued building the mobile clients that let drivers pay for charging from their phones."
+                        },
+                        "Apache Cordova": {
+                            "keySkill": true
+                        },
+                        "JavaScript": {
+                            "keySkill": true
+                        },
+                        "Web development": {
+                            "description": "I contributed to the web portal for the same charging prototype."
+                        }
+                    }
                 }
-            },
+            ],
             "industries": [
                 "Telecommunications"
             ]
@@ -1934,28 +1950,52 @@
             "current": false,
             "startDate": "2012-01-01",
             "endDate": "2012-06-01",
-            "description": "As part of a university project with Ericsson, I worked on a proof of concept for electric vehicle charging. I explored ways to build the mobile client for Windows Phone.",
-            "skills": {
-                "C#": {
-                    "description": "I used C# for the native Windows Phone prototype alongside the Cordova client."
-                },
-                ".NET": {},
-                "Mobile development": {
-                    "keySkill": true
-                },
-                "JavaScript": {
-                    "keySkill": true
-                },
-                "Apache Cordova": {
-                    "keySkill": true
-                },
-                "Windows Phone": {
-                    "keySkill": true
-                },
-                "HTML": {
-                    "description": "Evaluated HTML-based mobile client approaches."
+            "description": "During my internship at Ericsson, I worked on the mobile side of a university project on electric vehicle charging.",
+            "projects": [
+                {
+                    "id": "ev-charging",
+                    "title": "Electric vehicle charging – Mobile payment prototypes",
+                    "productId": "ericsson-ev-charging",
+                    "startDate": "2012-01",
+                    "endDate": "2012-06",
+                    "description": "I explored how drivers could top up an account and use the balance to pay for charging from a phone.",
+                    "contexts": {
+                        "Prototyping": {},
+                        "Scrum trial": {},
+                        "University–industry collaboration": {}
+                    },
+                    "skills": {
+                        "C#": {
+                            "description": "I used C# for the native Windows Phone prototype alongside the Cordova client."
+                        },
+                        ".NET": {},
+                        "Mobile development": {
+                            "keySkill": true,
+                            "description": "I compared a native Windows Phone client with a cross-platform approach for the same charging payment flow."
+                        },
+                        "JavaScript": {
+                            "keySkill": true
+                        },
+                        "Apache Cordova": {
+                            "keySkill": true,
+                            "description": "I used Cordova to explore an alternative client built with HTML and JavaScript."
+                        },
+                        "Windows Phone": {
+                            "keySkill": true,
+                            "description": "I built the native payment prototype in C# for Windows Phone."
+                        },
+                        "HTML": {
+                            "description": "Evaluated HTML-based mobile client approaches."
+                        }
+                    },
+                    "educationId": "bth-software-engineering",
+                    "courseworkReason": "I worked on the charging prototype with Ericsson as part of my Software Engineering studies at Blekinge Institute of Technology.",
+                    "highlightedRelationships": [
+                        "continued",
+                        "coursework:reverse"
+                    ]
                 }
-            },
+            ],
             "industries": [
                 "Telecommunications"
             ]

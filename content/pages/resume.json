@@ -3403,6 +3403,9 @@
         },
         {
             "id": "eshop",
+            "influencedBy": {
+                "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "At Nordengren AI, I modelled how an order led to a delivery and an invoice. I drew on that experience when I built the sales and ordering modules that connected Product Catalog and Finance in eShop."
+            },
             "title": "eShop",
             "subtitle": "Online store and administration portal",
             "type": "Independent",

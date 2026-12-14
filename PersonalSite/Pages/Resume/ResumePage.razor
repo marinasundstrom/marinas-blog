@@ -7,7 +7,7 @@
 
 <PageMetadata Title="@CvTitle" IncludeSiteName="false" Description="@Description" Canonical="@CanonicalUrl" />
 
-<ResumeContainer Title="@CvTitle" Profile="@data?.Resume.Document.Profile" CurrentPath="/cv">
+<ResumeContainer Title="@SiteMetadata.Name" Profile="@data?.Resume.Document.Profile" CurrentPath="/cv">
     <article class="sections resume-page">
 
         @if (loadFailed)

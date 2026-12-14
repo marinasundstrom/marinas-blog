@@ -1100,25 +1100,30 @@
             "current": false,
             "startDate": "2018-04-01",
             "endDate": "2018-11-30",
-            "description": "I developed features for managing Axis camera systems. The team was restructuring the desktop application to make it easier to maintain and test and to support future cloud services.",
+            "description": "I worked on the Windows application for managing Axis cameras during the company’s transition to cloud services. Alongside the desktop work, I investigated how teams could change shared services without breaking the applications that depended on them.",
+            "achievements": [
+                {
+                    "title": "Contract testing with Pact",
+                    "description": "I investigated whether teams could use Pact to record the API requests and responses their applications relied on. The service team could then check a proposed change against those examples."
+                }
+            ],
             "skills": {
-                "SOLID Design": {},
-                "Frontend development": {}
+                "Contract testing": {
+                    "keySkill": true,
+                    "description": "I investigated consumer-driven contract testing as part of the wider move to shared cloud services."
+                },
+                "Pact": {
+                    "description": "I explored how Pact could check that a service still met the expectations of its consumers."
+                }
             },
             "projects": [
                 {
                     "id": "0:Camera management software",
-                    "title": "Portability and contract testing for camera management software",
+                    "title": "Camera management software for small businesses",
                     "contexts": {
                         "Device management": {}
                     },
-                    "description": "I helped evaluate options for running the Windows interface on other platforms and investigated how to test integrations with other services.",
-                    "achievements": [
-                        {
-                            "title": "Contract testing evaluation",
-                            "description": "Investigated Pact for testing service integrations."
-                        }
-                    ],
+                    "description": "The Windows application let customers set up cameras, watch live video and manage recordings. I added features to the WPF interface while the team was restructuring the application to make it easier to test and to support a cloud backend.",
                     "skills": {
                         ".NET": {},
                         "C#": {
@@ -1127,22 +1132,39 @@
                         "WPF": {
                             "keySkill": true
                         },
-                        "MVVM": {},
+                        "MVVM": {
+                            "keySkill": true,
+                            "description": "I worked with WPF views and view models in the camera management application."
+                        },
+                        "SOLID Design": {
+                            "keySkill": true,
+                            "description": "The application separated responsibilities across services, adapters and factories for connecting to cameras and managing them."
+                        },
                         "XAML": {},
+                        "Frontend development": {},
                         "Automated testing": {
-                            "keySkill": true
-                        },
-                        "Contract testing": {
-                            "keySkill": true
-                        },
-                        "Pact": {
-                            "description": "Investigated Pact for contract testing of service integrations."
+                            "description": "I worked on the desktop application alongside a team that maintained an extensive suite of unit tests."
                         },
                         "Desktop application development": {
-                            "description": "Developed functionality for the Windows camera management application."
-                        },
+                            "description": "I developed features for the Windows camera management application."
+                        }
+                    },
+                    "businessArea": "Video Surveillance"
+                },
+                {
+                    "id": "camera-prototype-macos",
+                    "title": "Testing a camera management prototype on macOS",
+                    "contexts": {
+                        "Device management": {}
+                    },
+                    "description": "As a side project, a colleague at Axis rewrote the camera management application using GTK+ and Mono. He had tested it on Linux and wanted to know whether it would also run on macOS. I helped him test the prototype on my Mac.",
+                    "skills": {
                         "Software Testing": {
-                            "description": "Contributed in an environment restructuring for automated testing and investigated contract testing."
+                            "keySkill": true,
+                            "description": "I tested a colleague’s GTK+ prototype on a second operating system."
+                        },
+                        "macOS": {
+                            "description": "I used my Mac to test the Mono version of the camera management application."
                         }
                     },
                     "businessArea": "Video Surveillance"

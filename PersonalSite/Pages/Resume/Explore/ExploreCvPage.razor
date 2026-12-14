@@ -140,7 +140,7 @@
                             </div>
                         }
                     }
-                    else if (!tailor && entered.Any(t => search.Skill(t) != null))
+                    @if ((!tailor || minimums.Values.Any(level => level > 0)) && entered.Any(t => search.Skill(t) != null))
                     {
                         <fieldset class="levels">
                             <legend>Minimum skill levels <small>(optional)</small></legend>
@@ -181,7 +181,11 @@
                             <span class="d-none d-print-inline">@SiteMetadata.Name</span>
                         </h2>
                     </div>
-                    @if (tailor && selected.Length > 0)
+                    @if (!tailor && matches.Length > 0)
+                    {
+                        <button class="secondary d-print-none" @onclick="() => ChangeMode(true)">Tailor CV from these matches</button>
+                    }
+                    else if (tailor && selected.Length > 0)
                     {
                         <button class="secondary d-print-none" @onclick="Print">Print / Save PDF</button>
                     }
@@ -534,9 +538,9 @@
     {
         terms = search!.Parse(input);
         input = string.Join(", ", terms);
-        matches = search!.Find(terms, tailor ? null : minimums);
-        if (tailor) Suggest();
-        else samples = search.FindSamples(matches, terms).OrderByDescending(s => s.Skills.Length).ToArray();
+        matches = search!.Find(terms, minimums);
+        Suggest();
+        samples = search.FindSamples(matches, terms).OrderByDescending(s => s.Skills.Length).ToArray();
         focusReport = terms.Length > 0;
     }
 
@@ -544,7 +548,8 @@
     {
         if (tailor == value) return;
         tailor = value;
-        ClearResults();
+        printFailed = false;
+        focusReport = terms.Length > 0;
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

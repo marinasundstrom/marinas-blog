@@ -589,6 +589,12 @@
             "RelatedSkills": {
                 "ASP.NET Core": {
                     "Type": "PartOf"
+                },
+                "ASP.NET MVC": {
+                    "Type": "Related"
+                },
+                "Blazor": {
+                    "Type": "Related"
                 }
             },
             "stacks": [
@@ -603,9 +609,24 @@
             "FirstDocumentedYear": 2024,
             "LastDocumentedYear": 2025,
             "RelatedSkills": {
-                ".NET": { "Type": "DependsOn" },
-                "Mobile development": { "Type": "UsedFor" },
-                "Blazor": { "Type": "Related" }
+                ".NET": {
+                    "Type": "DependsOn"
+                },
+                "Mobile development": {
+                    "Type": "UsedFor"
+                },
+                "Blazor": {
+                    "Type": "Related"
+                },
+                "Xamarin.Forms": {
+                    "Type": "Related"
+                },
+                "XAML": {
+                    "Type": "Related"
+                },
+                "MVVM": {
+                    "Type": "Related"
+                }
             },
             "stacks": ["dotnet-mobile"]
         },
@@ -712,6 +733,9 @@
                 },
                 "HTML": {
                     "Type": "Related"
+                },
+                "CSS": {
+                    "Type": "Related"
                 }
             },
             "stacks": [
@@ -745,6 +769,9 @@
                     "Type": "DependsOn"
                 },
                 "SQL": {
+                    "Type": "Related"
+                },
+                "Entity Framework": {
                     "Type": "Related"
                 }
             },
@@ -834,6 +861,9 @@
                 },
                 "XAML": {
                     "Type": "Related"
+                },
+                "WPF": {
+                    "Type": "Related"
                 }
             }
         },
@@ -882,6 +912,12 @@
                 },
                 "Static Analysis": {
                     "Type": "UsedFor"
+                },
+                "Compiler Architecture": {
+                    "Type": "Related"
+                },
+                "C#": {
+                    "Type": "Related"
                 }
             },
             "stacks": [
@@ -1145,6 +1181,9 @@
                 },
                 "Microsoft Azure": {
                     "Type": "PartOf"
+                },
+                "RabbitMQ": {
+                    "Type": "Related"
                 }
             },
             "stacks": [
@@ -1599,7 +1638,12 @@
         "Azure SQL Database": {
             "Contexts": ["Professional", "Independent"],
             "RelatedSkills": {
-                "Microsoft Azure": { "Type": "PartOf" }
+                "Microsoft Azure": {
+                    "Type": "PartOf"
+                },
+                "SQL Server": {
+                    "Type": "Related"
+                }
             },
             "stacks": ["azure"]
         },
@@ -1721,7 +1765,11 @@
             ],
             "FirstDocumentedYear": 2021,
             "LastDocumentedYear": 2022,
-            "RelatedSkills": {},
+            "RelatedSkills": {
+                "Backend development": {
+                    "Type": "Related"
+                }
+            },
             "stacks": [
                 "cloud-native"
             ]
@@ -1765,6 +1813,9 @@
                     "Type": "UsedFor"
                 },
                 "OpenTelemetry": {
+                    "Type": "Related"
+                },
+                "Docker Compose": {
                     "Type": "Related"
                 }
             },
@@ -1980,6 +2031,9 @@
                 },
                 "GitHub": {
                     "Type": "PartOf"
+                },
+                "Azure DevOps": {
+                    "Type": "Related"
                 }
             },
             "stacks": [
@@ -2420,7 +2474,14 @@
         "Virtual machines": {
             "Comment": "In neoCLR I explored how a virtual machine verifies and executes typed bytecode.",
             "Contexts": ["Independent"],
-            "RelatedSkills": {}
+            "RelatedSkills": {
+                "Compiler Architecture": {
+                    "Type": "Related"
+                },
+                "Rust": {
+                    "Type": "Related"
+                }
+            }
         }
     },
     "Competence areas": {
@@ -2617,6 +2678,9 @@
             "RelatedSkills": {
                 "Developer Experience": {
                     "Type": "UsedFor"
+                },
+                "Visual Studio": {
+                    "Type": "Related"
                 }
             },
             "stacks": [
@@ -2676,7 +2740,11 @@
             "Contexts": [
                 "Professional"
             ],
-            "RelatedSkills": {}
+            "RelatedSkills": {
+                "Jira": {
+                    "Type": "Related"
+                }
+            }
         },
         "NSwag": {
             "Level": 2,

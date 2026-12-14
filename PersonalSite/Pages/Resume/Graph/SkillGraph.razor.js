@@ -1540,7 +1540,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         };
         function priority([, group]) {
             if (group[0].type === "contains" && group[0].source.id === selectedId) return 0;
-            return group[0].type === "applied" ? 1 : 2;
+            if (group[0].type === "applied") return 1;
+            return group[0].type === "activity" ? 2 : 3;
         }
         function nodeLink(parent, node) {
             return parent.append("a").attr("href", stateUrl(canonicalPath, true, node.id))
@@ -1634,6 +1635,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         groups.delete("Course skills");
         const activitySkills = new Map((groups.get("Activity skills") ?? []).map(edge => [edge.target.label, edge]));
         groups.delete("Activity skills");
+        let projectSection;
         for (const [heading, group] of [...groups].sort((a, b) => priority(a) - priority(b))) {
             const section = body.append("section").attr("class", "graph-connection-group");
             const title = titles[heading] ?? heading;
@@ -1641,6 +1643,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             sectionHeading(groupHeader.node(), title);
             const expanded = history.state?.graphView?.groups?.includes(heading) === true;
             const childProjects = group[0].type === "contains" && group[0].source.id === selectedId;
+            if (childProjects) projectSection = section.node();
             const applications = selected.type === "skill" && group[0].type === "applied";
             const hasSkillNote = edge => edge.sources.some(source => source.description?.trim());
             const hasNotes = applications && group.some(hasSkillNote);
@@ -1947,6 +1950,10 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 renderSkills(false);
             }
         }
+        // Keep role and project activities after project lists, before skills.
+        // On education pages they follow courses and awards.
+        const activityBefore = selected.type === "experience" || selected.type.endsWith("project")
+            ? (projectSection ? projectSection.nextSibling : body.node().firstChild) : null;
         for (const [title, entries, skillsByName] of [
             ["Honors & awards", articleData?.awards],
             ["Courses", articleData?.courses, courseSkills],
@@ -1956,6 +1963,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         ]) {
             if (!entries?.length) continue;
             const section = body.append("section").attr("class", "graph-wide");
+            if (activityBefore && skillsByName === activitySkills) activityBefore.before(section.node());
             sectionHeading(section.append("div").attr("class", "graph-group-heading").node(), title);
             const list = section.append("ul").attr("class", "list-unstyled graph-role-list");
             for (const entry of entries) {

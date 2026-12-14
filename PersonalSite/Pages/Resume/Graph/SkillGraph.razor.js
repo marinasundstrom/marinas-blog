@@ -18,6 +18,7 @@ const structural = {
     studied: ["Course skills", "Studied in"],
     coursework: ["School projects", "Education"],
     assessment: ["Hiring assessment for", "Hiring assessments"],
+    ledToRole: ["Led to role", "Projects that led to this role"],
     origin: ["Started at", "Projects started here"],
     contains: ["Contains project", "Part of experience"],
     employment: ["Employment experience", "Employer"],
@@ -519,7 +520,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
     const names = e => relationLabels[relation(e)] ?? relationLabels.Related;
     const directional = e => e.type === "related" ? data.relationships[e.relationshipType]?.directional
-        : ["influenced", "integratedInto", "continued"].includes(e.type);
+        : ["influenced", "integratedInto", "continued", "ledToRole"].includes(e.type);
 
     // Resolve work-project context from the complete graph, before filtering.
     const nodesById = new Map(allNodes.map(n => [n.id, n]));
@@ -1699,7 +1700,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 }
                 continue;
             }
-            if (group[0].type === "influenced" || group[0].type === "assessment") {
+            if (["influenced", "assessment", "ledToRole"].includes(group[0].type)) {
                 for (const edge of group) {
                     const item = section.append("div").attr("class", "graph-connection");
                     entryHeading(item, edge);

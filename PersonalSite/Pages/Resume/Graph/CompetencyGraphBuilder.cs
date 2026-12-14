@@ -330,6 +330,8 @@ public static class CompetencyGraphBuilder
         {
             if (project.EducationId is { } educationId)
                 AddEdge(EducationId(educationId), id, "coursework");
+            foreach (var (roleId, comment) in project.LedToRole)
+                AddEdge(id, roleId, "ledToRole", description: comment);
             foreach (var (source, note) in project.InfluencedBy)
                 AddEdge(source, id, "influenced", description: note);
             if (project.IntegratedInto is { } target)

@@ -25,6 +25,9 @@ public class ExperienceProject
     [JsonPropertyName("assessmentFor")]
     public HiringAssessment? AssessmentFor { get; set; }
 
+    [JsonPropertyName("ledToRole")]
+    public Dictionary<string, string?> LedToRole { get; set; } = [];
+
     [JsonPropertyName("educationId")]
     public string? EducationId { get; set; }
 

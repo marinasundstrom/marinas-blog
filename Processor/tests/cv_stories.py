@@ -99,6 +99,9 @@ for study in resume["education"]:
             assert name in skills and "Education" in skills[name].get("Contexts", []), (study["id"], course["title"], name)
 
 for key, project in projects.items():
+    for role, comment in project.get("ledToRole", {}).items():
+        assert role in experiences, (key, role)
+        assert comment is None or comment.strip(), key
     if "assessmentFor" in project:
         assessment = project["assessmentFor"]
         assert key.startswith("independent:") and project["type"] == "HiringAssessment", key

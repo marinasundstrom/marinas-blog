@@ -3009,6 +3009,9 @@
             "subtitle": "Presenting consultants to prospective customers",
             "type": "Independent",
             "originCompany": "ESSIQ AB",
+            "ledToRole": {
+                "experience:Nordengren AI:2020-02-01:Software Developer": "After seeing Showroom, the owner of Nordengren AI hired me through ESSIQ to work on his insurance website."
+            },
             "startDate": "2018",
             "timelineHighlight": true,
             "repositorySkills": ["Blazor", "ASP.NET Core"],

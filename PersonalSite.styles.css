@@ -1593,6 +1593,11 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     margin-top: .35rem;
 }
 
+.skill-graph[b-jidc5tlazw]  .graph-meta .oi-map-marker {
+    color: var(--site-accent);
+    font-size: .85em;
+}
+
 .skill-graph[b-jidc5tlazw]  .graph-period {
     display: block;
     font-variant-numeric: tabular-nums;

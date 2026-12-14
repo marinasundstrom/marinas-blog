@@ -46,8 +46,9 @@ const relation = e => e.type === "related" ? e.relationshipType : e.type;
 const endpoint = n => typeof n === "object" ? n.id : n;
 const edgeKey = e => JSON.stringify([endpoint(e.source), endpoint(e.target), e.type, e.relationshipType]);
 let graphSequence = 0;
-const contextFields = (n, includeKind = true) => [
-    n.parentProject, n.company, n.employer && `Via ${n.employer}`, n.category,
+const contextFields = (n, includeKind = true, company = (name, id, prefix) => prefix + name) => [
+    n.parentProject, n.company && company(n.company, n.companyId, ""),
+    n.employer && company(n.employer, n.employerId, "Via "), n.category,
     includeKind && n.projectTypeLabel, n.businessArea, n.openSource && "Open source"
 ].filter(Boolean);
 const metadata = n => [...contextFields(n), n.period].filter(Boolean);
@@ -94,6 +95,42 @@ function appendLinks(parent, node, reference) {
     }
 }
 
+
+function appendMetadata(header, node, { nodes, open, includeProjectType = true } = {}) {
+    function company(name, id, prefix) {
+        const target = nodes?.get(id);
+        if (!target) return prefix + name;
+        const fragment = document.createDocumentFragment();
+        fragment.append(prefix);
+        articleLink(fragment, target, name, open);
+        return fragment;
+    }
+
+    const fields = contextFields(node, includeProjectType, company);
+    if (node.type === "company")
+        for (const alias of node.aliases ?? [])
+            fields.push(alias.relationship ? `${alias.name} (${alias.relationship})` : alias.name);
+    if (open && node.proficiencyLabel) fields.push(node.proficiencyLabel);
+    if (fields.length || node.period) {
+        const line = append(header, "div");
+        line.className = "graph-meta";
+        fields.forEach((field, index) => line.append(index ? " · " : "", field));
+        if (node.period) append(line, "span", node.period).className = "graph-period";
+    }
+
+    if (!open) return;
+    const { workArrangement, location } = node.article ?? {};
+    if (!workArrangement && !location) return;
+    const line = append(header, "div", workArrangement);
+    line.className = "graph-meta";
+    if (location) {
+        if (workArrangement) line.append(" · ");
+        const pin = append(line, "i");
+        pin.className = "oi oi-map-marker";
+        pin.setAttribute("aria-hidden", "true");
+        line.append("\u00a0" + location);
+    }
+}
 
 function append(parent, element, text) {
     const child = document.createElement(element);
@@ -488,8 +525,7 @@ function articleReader(container, nodes, stories, routes) {
         const header = append(article, "header");
         append(header, "div", nodeKind(node)).className = "graph-kind";
         const title = appendArticleTitle(header, node);
-        append(header, "div", metadata(node).join(" · ")).className = "graph-meta";
-        if (node.article?.location) append(header, "div", node.article.location).className = "graph-meta";
+        appendMetadata(header, node, { nodes, open, includeProjectType: node.type !== "independent-project" });
         appendNarrative(header, node, nodes, open);
         appendEvidence(article, node, nodes, open);
         if (focusStory()) return;
@@ -699,7 +735,9 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         if (parent?.type !== "experience" || project?.type !== "project") continue;
         project.role = experienceLabel(parent);
         project.company ||= parent.company;
+        project.companyId ||= parent.companyId;
         project.employer ||= parent.employer;
+        project.employerId ||= parent.employerId;
     }
 
     // Resolve aliases after projects inherit the role's company and consulting employer.
@@ -1152,8 +1190,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     }
 
     function backToGraph(parent) {
-        parent.append("button").attr("class", "graph-return").attr("type", "button")
-            .text("Back to graph").on("click", () => {
+        const button = parent.append("button").attr("class", "graph-return").attr("type", "button")
+            .on("click", () => {
                 readingArticle = false;
                 const storyId = storyHash.replace(/^#story-/, "story:");
                 if (enabledTypes.has("story") && nodesById.has(storyId)) selectedId = storyId;
@@ -1162,6 +1200,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 centerSelected();
                 reveal(selection, svg);
             });
+        button.append("span").attr("aria-hidden", "true").text("← ");
+        button.node().append("Back to graph");
     }
 
     let links;
@@ -1216,7 +1256,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     function appendPreviewSummary(body, d) {
         if (d.proficiencyLabel)
             body.append("span").attr("class", "graph-preview-level").text(d.proficiencyLabel);
-        appendMetadata(body, d, { includeProjectType: d.type !== "independent-project" });
+        appendMetadata(body.node(), d, { includeProjectType: d.type !== "independent-project" });
         if (d.article?.specializationHint)
             body.append("div").attr("class", "graph-preview-fact").text(d.article.specializationHint);
         if (d.description)
@@ -1709,18 +1749,6 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         active.scrollIntoView({ block: "nearest", behavior: "instant" });
     }
 
-    function appendMetadata(parent, node, { includeProjectType = true, showLevel = false } = {}) {
-        const fields = contextFields(node, includeProjectType);
-        if (node.type === "company") {
-            for (const alias of node.aliases)
-                fields.push(alias.relationship ? `${alias.name} (${alias.relationship})` : alias.name);
-        }
-        if (showLevel && node.proficiencyLabel) fields.push(node.proficiencyLabel);
-        if (!fields.length && !node.period) return;
-        const line = parent.append("div").attr("class", "graph-meta").text(fields.join(" · "));
-        if (node.period) line.append("span").attr("class", "graph-period").text(node.period);
-    }
-
     function renderDetails(selected) {
         article.selectAll("*").remove();
         article.property("hidden", !selected);
@@ -1733,7 +1761,9 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         appendArticleTitle(header.node(), selected).id = markerId + "-title";
         const employment = selected.type === "experience" && articleEdges.find(edge =>
             edge.type === "clientAssignment" && edge.target.id === selected.id)?.source;
-        appendMetadata(header, selected, { includeProjectType: selected.type !== "independent-project", showLevel: true });
+        appendMetadata(header.node(), selected, {
+            nodes: nodesById, open: openArticle, includeProjectType: selected.type !== "independent-project"
+        });
         const articleData = selected.article;
         if (articleData?.specializationPaths?.length) {
             const nav = header.append("nav").attr("class", "graph-skill-paths").attr("aria-label", "Broader skills");
@@ -1748,7 +1778,6 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 }
             }
         }
-        if (articleData?.location) header.append("div").attr("class", "graph-meta").text(articleData.location);
         if (articleData?.languageSummary) header.append("div").attr("class", "graph-meta").text(articleData.languageSummary);
         if (articleData?.experienceSummary) header.append("div").attr("class", "graph-summary").text(articleData.experienceSummary);
         appendNarrative(header.node(), selected, nodesById, openArticle);
@@ -2153,7 +2182,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                         context = { ...other, parentProject: null, company: null, employer: null,
                             projectTypeLabel: null, period };
                     }
-                    appendMetadata(item, context);
+                    appendMetadata(item.node(), context);
                 }
                 if (edge.viaWork) {
                     const via = item.append("div").attr("class", "graph-meta");

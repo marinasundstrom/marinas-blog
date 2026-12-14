@@ -750,6 +750,15 @@
                 "dotnet-fullstack"
             ]
         },
+        "WordPress": {
+            "Level": 3,
+            "Link": { "Title": "Website", "Href": "https://wordpress.org/" },
+            "Comment": "I used WordPress to build Nordengren AI’s company website and integrate client sites with its commerce platform.",
+            "Contexts": ["Professional"],
+            "RelatedSkills": {
+                "Web development": { "Type": "UsedFor" }
+            }
+        },
         "Episerver": {
             "Level": 2,
             "Comment": "Worked with an Episerver intranet integration at Skanska.",
@@ -1019,7 +1028,7 @@
         },
         "BankID": {
             "Level": 3,
-            "Comment": "Implemented BankID authentication in insurance and commerce applications.",
+            "Comment": "I integrated BankID for signing insurance policies and authenticating customers in insurance and commerce applications.",
             "Contexts": [
                 "Professional"
             ],

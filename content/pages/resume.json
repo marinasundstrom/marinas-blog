@@ -657,7 +657,7 @@
             "current": false,
             "startDate": "2020-05-01",
             "endDate": "2021-09-20",
-            "description": "I worked directly with the business owner on a platform for managing orders, subscriptions and invoicing. As the sole developer, I was responsible for its design and implementation, from the data model to the customer websites.",
+            "description": "As the sole developer, I worked directly with the business owner on a commerce platform we offered as a service. I designed and built the platform, integrated client websites and extended the service to meet each client’s needs.",
             "skills": {
                 "Product Engineering": {
                     "description": "Translated evolving business needs into software while working directly with the business owner.",
@@ -672,7 +672,7 @@
                     "description": "Introduced Git into the development workflow."
                 },
                 "PHP": {},
-                "MySql": {}
+                "MySQL": {}
             },
             "projects": [
                 {
@@ -735,6 +735,9 @@
                         "OpenAPI": {},
                         "NSwag": {},
                         "BankID": {},
+                        "WordPress": {
+                            "description": "Connected client WordPress sites to the platform’s booking and commerce features."
+                        },
                         "Software Architecture": {
                             "description": "As the sole developer, I drew on Showroom’s architecture when designing the customer-facing applications, APIs and data model for Nordengren AI’s commerce platform.",
                             "keySkill": true
@@ -756,6 +759,33 @@
                         }
                     },
                     "businessArea": "Commerce & Business Operations"
+                },
+                {
+                    "id": "cleaning-service-websites",
+                    "title": "Websites for two cleaning businesses",
+                    "description": "I designed customer-facing pages for two cleaning businesses, one specialising in window cleaning. I integrated both sites with our commerce platform and added features to the platform to support the two businesses.",
+                    "skills": {
+                        "System Integration": { "keySkill": true },
+                        "User Experience": {},
+                        "Backend development": {}
+                    }
+                },
+                {
+                    "id": "chef-storefront-design",
+                    "title": "Storefront design for a chef",
+                    "description": "I designed a sales site where visitors could browse the chef’s recipes and explore his products.",
+                    "skills": {
+                        "User Experience": { "keySkill": true }
+                    }
+                },
+                {
+                    "id": "company-website",
+                    "title": "Company website for Nordengren AI",
+                    "description": "I designed and built Nordengren AI’s own website in WordPress.",
+                    "skills": {
+                        "WordPress": { "keySkill": true },
+                        "User Experience": {}
+                    }
                 }
             ],
             "achievements": [
@@ -789,7 +819,7 @@
             "current": false,
             "startDate": "2020-02-01",
             "endDate": "2020-05-01",
-            "description": "I worked directly with the business owner on how customers signed up for insurance online. I continued developing the platform when I moved from consulting to a full-time role.",
+            "description": "I worked directly with the owner of Nordengren AI on an insurance website for a client. Alongside that assignment, I built a new storefront for an existing commerce system.",
             "skills": {
                 "Full-Stack Development": {
                     "description": "Developed the insurance commerce solution across frontend and backend."
@@ -803,11 +833,15 @@
                         "Greenfield development": {},
                         "Commerce platforms": {}
                     },
-                    "description": "I built the customer-facing insurance website and connected it to BankID so customers could identify themselves during registration and sign in again later.",
+                    "description": "I built a website where customers could browse insurance policies, choose one and sign it with BankID. They could also sign in to My Pages to view their policies.",
                     "achievements": [
                         {
-                            "title": "BankID onboarding",
-                            "description": "Implemented customer onboarding and authentication using BankID."
+                            "title": "Policy selection",
+                            "description": "Built forms that collected the details needed for each type of insurance, including the registration number for car insurance."
+                        },
+                        {
+                            "title": "Signing and sign-in",
+                            "description": "Integrated BankID for signing policies and authenticating customers on My Pages."
                         }
                     ],
                     "skills": {
@@ -822,11 +856,11 @@
                             "keySkill": true
                         },
                         "BankID": {
-                            "description": "Implemented customer onboarding and authentication using BankID.",
+                            "description": "Integrated BankID for policy signing and sign-in to My Pages.",
                             "keySkill": true
                         },
                         "Authentication": {
-                            "description": "Implemented BankID onboarding."
+                            "description": "Used BankID to authenticate customers before showing their policies."
                         }
                     },
                     "businessArea": "Insurance Distribution"

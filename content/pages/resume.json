@@ -678,6 +678,7 @@
                 {
                     "title": "Commerce and business platform",
                     "influencedBy": {
+                        "experience:Nordengren AI:2020-02-01:Software Developer:project:commerce-modernization": "I first explored the owner’s plans for rebuilding his sales system by connecting a new storefront to the old database. When I joined Nordengren AI full time, I designed the new platform around orders, subscriptions and invoicing.",
                         "independent:showroom": "I drew on Showroom’s architecture when designing Nordengren AI’s commerce and business platform."
                     },
                     "contexts": {

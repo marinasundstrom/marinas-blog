@@ -720,8 +720,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             scrollY,
             transform: { ...d3.zoomTransform(svg.node()) },
             specialization: article.select("select.graph-specialization").node()?.value,
-            exampleContexts: article.selectAll("input[data-context]:checked").nodes().map(el => el.value),
-            exampleFacet: article.select("select.graph-example-facet:not(.graph-specialization)").node()?.value,
+            exampleFacets: article.selectAll("input[data-example-facet]:checked").nodes().map(el => el.value),
             exampleFilters: article.selectAll("[data-example-filter]:checked").nodes()
                 .map(el => el.dataset.exampleFilter),
             groups: article.selectAll("details[open], button[data-group][aria-pressed=true]")
@@ -776,34 +775,55 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             .attr("role", "group").attr("aria-label", title);
         return { group, button, menu };
     }
-    function workContextFilter(parent, choices, active, onChange) {
-        const { group, button, menu } = dropdown("Filter by work context", parent);
+    function exampleFilter(parent, byContext, choices, active, onChange) {
+        const noun = byContext ? "contexts" : "skills";
+        const { group, button, menu } = dropdown(byContext ? "Filter by work context" : "Filter by skill", parent);
         group.classed("graph-facet-label", true);
         button.classed("graph-example-facet", true);
         const actions = menu.append("div").attr("class", "d-flex align-items-center justify-content-between border-bottom");
-        actions.append("small").attr("class", "ps-2").text("Match all selected contexts");
+        actions.append("small").attr("class", "ps-2").text(`Match all selected ${noun}`);
         const reset = actions.append("button").attr("type", "button").attr("class", "btn btn-link btn-sm")
             .text("Clear").on("click", () => {
-                menu.selectAll("input").property("checked", false);
+                options.selectAll("input").property("checked", false);
+                resetSearch();
                 update();
                 button.node().focus();
             });
+        const search = choices.length > 10 ? menu.append("input")
+            .attr("type", "search").attr("class", "form-control my-2")
+            .attr("aria-label", `Search ${noun}`).attr("placeholder", `Search ${noun}…`)
+            .on("input", filterOptions) : null;
+        const options = menu.append("div");
         for (const { id, label, count } of choices) {
-            const row = menu.append("label").attr("class", "graph-category");
+            const row = options.append("label").datum(label).attr("class", "graph-category");
             row.append("span").text(`${label} (${count})`);
             row.append("input").attr("type", "checkbox").attr("class", "form-check-input m-0")
-                .attr("data-context", "").attr("value", id).property("checked", active.has(id))
+                .attr("data-example-facet", "").attr("value", id).property("checked", active.has(id))
                 .on("change", update);
         }
+        const empty = options.append("small").attr("role", "status").attr("class", "d-block p-2")
+            .classed("d-none", true).text(`No matching ${noun}`);
+        function filterOptions() {
+            const query = search.property("value").trim().toLowerCase();
+            options.selectAll("label").classed("d-none", label => !label.toLowerCase().includes(query));
+            empty.classed("d-none", !options.select("label:not(.d-none)").empty());
+        }
+        function resetSearch() {
+            if (!search) return;
+            search.property("value", "");
+            filterOptions();
+        }
+        group.on("hidden.bs.dropdown", resetSearch);
         function update() {
             active.clear();
-            for (const input of menu.selectAll("input:checked").nodes()) active.add(input.value);
+            for (const input of options.selectAll("input:checked").nodes()) active.add(input.value);
             summarize();
             onChange();
         }
         function summarize() {
             const labels = choices.filter(choice => active.has(choice.id)).map(choice => choice.label);
-            button.text(labels.join(", ") || "All contexts").attr("title", labels.join(", ") || null);
+            const summary = labels.length > 2 ? `${labels.length} ${noun} selected` : labels.join(", ");
+            button.text(summary || `All ${noun}`).attr("title", labels.join(", ") || null);
             reset.property("disabled", !active.size);
         }
         summarize();
@@ -2008,32 +2028,13 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                     const choices = [...facets].map(([id, matches]) => ({
                         id, label: nodesById.get(id).label, count: matches.size
                     })).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
-                    const previous = history.state?.graphView?.exampleFacet;
-                    const refresh = () => {
+                    const view = history.state?.graphView;
+                    for (const id of view?.exampleFacets ?? view?.exampleContexts ?? [view?.exampleFacet])
+                        if (facets.has(id)) activeFacets.add(id);
+                    exampleFilter(filterBar, applications, choices, activeFacets, () => {
                         renderExamples();
                         saveView();
-                    };
-                    if (applications) {
-                        for (const id of history.state?.graphView?.exampleContexts ?? [previous])
-                            if (facets.has(id)) activeFacets.add(id);
-                        workContextFilter(filterBar, choices, activeFacets, refresh);
-                    } else {
-                        const field = filterBar.append("label").attr("class", "graph-facet-label");
-                        field.append("span").text("Filter by skill");
-                        const facet = field.append("select").attr("class", "graph-example-facet form-select");
-                        facet.append("option").attr("value", "").text("All skills");
-                        for (const { id, label, count } of choices)
-                            facet.append("option").attr("value", id).text(`${label} (${count})`);
-                        if (facets.has(previous)) {
-                            facet.property("value", previous);
-                            activeFacets.add(previous);
-                        }
-                        facet.on("change", function () {
-                            activeFacets.clear();
-                            if (this.value) activeFacets.add(this.value);
-                            refresh();
-                        });
-                    }
+                    });
                     filters.push(edge => [...activeFacets].every(id => facets.get(id).has(edge.source.id)));
                 }
                 const sourceFilters = [];
@@ -2112,7 +2113,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                         });
                     }
                     const overlap = activeFacets.size
-                        ? ". Dates cover the role or project. The skill and context may apply to different phases."
+                        ? ". Dates cover the role or project. Skills and contexts may apply to different phases."
                         : "";
                     status?.text(entries.length
                         ? `${entries.length} of ${recent.length} examples · Most recent first${overlap}`

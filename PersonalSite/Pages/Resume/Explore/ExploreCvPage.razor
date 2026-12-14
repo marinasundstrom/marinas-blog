@@ -448,7 +448,9 @@
             WorkSampleType.LiveDemo => "Live demo",
             _ => hit.Sample.Type.ToString()
         })@foreach (var skill in hit.Skills) {<span> · @skill</span>}</small>
-        <a href="@hit.Sample.Url" target="_blank" rel="noopener noreferrer">@hit.Sample.Title</a>
+        <a href="@hit.Sample.Url" target="_blank" rel="noopener noreferrer">
+            <ResumeSectionLabel Icon="@hit.Sample.Icon">@hit.Sample.Title</ResumeSectionLabel>
+        </a>
         @if (hit.Sample.Description is { } description)
         {
             <p>@description</p>

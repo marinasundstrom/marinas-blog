@@ -816,8 +816,9 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 if (names.some(n => n.startsWith(query))) return 1;
                 return names.some(n => n.includes(query)) ? 2 : 3;
             }
-            const sorted = rows.sort((a, b) => rank(a) - rank(b));
-            matches = sorted.classed("d-none", d => rank(d) === 3).filter(d => rank(d) < 3).nodes();
+            const ranks = new Map(choices.map(choice => [choice, rank(choice)]));
+            const sorted = rows.sort((a, b) => ranks.get(a) - ranks.get(b));
+            matches = sorted.classed("d-none", d => ranks.get(d) === 3).filter(d => ranks.get(d) < 3).nodes();
             options.property("scrollTop", 0);
             highlight(query && matches.length ? 0 : -1);
         }
@@ -1907,6 +1908,68 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             return { visible, expandable: details.append("div").attr("class", "graph-groups") };
         }
 
+        function renderSkillExample(item, edge) {
+            const work = edge.source;
+            const where = item.append("div").attr("class", "graph-example-where");
+            const kind = where.append("div").attr("class", "graph-example-kind");
+            kind.append("span").attr("class", "graph-legend-dot").attr("aria-hidden", "true")
+                .style("background", colors[work.type]);
+            kind.append("span").text(nodeKind(work));
+            entryHeading(where, edge);
+            const role = nodesById.get(work.experienceId);
+            if (role) nodeLink(where, role).attr("class", "graph-example-role").text(experienceLabel(role));
+            else if (work.parentProject) where.append("div").attr("class", "graph-meta").text(work.parentProject);
+            if (work.period) where.append("div").attr("class", "graph-meta graph-period").text(work.period);
+
+            const how = item.append("div").attr("class", "graph-example-how");
+            const skills = new Set(edge.sources.map(s => s.target.label));
+            const samples = work.samples.filter(sample => sample.skills?.some(skill => skills.has(skill)));
+            const stories = work.stories?.filter(({ story }) => story.skills?.some(skill => skills.has(skill))) ?? [];
+            const specialties = [];
+            const notes = [];
+            for (const source of edge.sources) {
+                const skill = source.target;
+                const direct = skill.id === selectedId;
+                const note = source.description?.trim();
+                const excerpt = !note && direct && (skillExcerpt(work.description, skill.label)
+                    || skillExcerpt(work.article?.longDescription, skill.label));
+                if (!note && !excerpt) {
+                    if (!direct) specialties.push(source);
+                    continue;
+                }
+                notes.push({ skill, direct, keySkill: source.keySkill, excerpt, text: note || excerpt });
+            }
+            for (const { skill, direct, keySkill, excerpt, text } of notes) {
+                const block = how.append("div").attr("class", "graph-example-note");
+                if (!direct) {
+                    nodeLink(block, skill).text(skill.label);
+                    if (keySkill) keySkillMarker(block);
+                } else if (excerpt) {
+                    block.append("small").text(work.type === "experience" ? "Role excerpt" : "Project excerpt");
+                }
+                block.append("p").text(text);
+            }
+            if (!notes.length && !stories.length && !samples.length && !specialties.length && work.description) {
+                const overview = how.append("div").attr("class", "graph-example-note");
+                overview.append("small").text(work.type === "experience" ? "Role overview" : "Project overview");
+                overview.append("p").text(work.description);
+            }
+            if (specialties.length) {
+                const links = how.append("div").attr("class", "graph-example-specialties");
+                for (const { target, keySkill } of specialties) {
+                    const link = nodeLink(links, target).text(target.label);
+                    if (keySkill) keySkillMarker(link);
+                }
+            }
+            for (const { story } of stories) {
+                const row = how.append("div").attr("class", "graph-example-story");
+                row.append("span").attr("class", "oi oi-book").attr("aria-hidden", "true");
+                articleLink(row.node(), work, story.perspectives?.[work.id]?.title ?? story.title, openArticle, story.id);
+            }
+            if (samples.length) appendExampleSamples(how, work, samples);
+            return how;
+        }
+
         let projectSection;
         let lists;
         for (const entry of sections) {
@@ -1932,62 +1995,42 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
             const activeFacets = new Set();
             function renderEntries(parent, entries) {
-                const grid = parent.append("div").attr("class",
-                    selected.type === "skill" ? "graph-evidence-grid" : "graph-role-list");
+                const grid = parent.append("div").attr("class", applications ? "graph-example-list" : "graph-role-list");
                 for (const edge of entries) {
                     const other = otherNode(edge);
                     const item = grid.append("div").attr("class", "graph-connection");
-                    entryHeading(item, edge);
-                    // Experience links already include the company name.
-                    let context = other;
-                    if (other.type === "experience") context = { ...other, company: null };
-                    if (edge.type === "continued" && other.role) {
-                        context = { ...other, company: other.role };
-                    }
-                    if (childProjects) {
-                        // Only repeat the role's dates when comparing explicitly dated projects.
-                        const period = other.period !== selected.period ? other.period
-                            : group.length > 1 ? other.ownPeriod : null;
-                        context = { ...other, parentProject: null, company: null, employer: null,
-                            projectTypeLabel: null, period };
-                    }
-                    appendMetadata(item, context);
-                    if (selected.type === "context" && edge.description) {
-                        item.append("p").attr("class", "graph-application-note").text(edge.description);
-                    } else if (applications) {
-                        const note = edge.description?.trim();
-                        const text = hasNotes ? note : skillExcerpt(other.description, selected.label);
-                        if (text) {
-                            const block = item.append("div").attr("class", "graph-application-note");
-                            const source = other.type === "experience" ? "Role excerpt" : "Project excerpt";
-                            block.append("strong").text(note ? "How I used it" : source);
-                            block.append("p").text(text);
-                        }
-                        for (const source of edge.sources) {
-                            if (source.target.id === selectedId) continue;
-                            const description = source.description?.trim();
-                            const line = item.append("div").attr("class", description ? "graph-application-note" : "graph-specialty");
-                            nodeLink(line, source.target).text(source.target.label);
-                            if (source.keySkill) keySkillMarker(line);
-                            if (description) line.append("p").text(description);
-                        }
-                    } else if (other.description) {
-                        item.append("p").attr("class", "graph-connection-description").text(other.description);
-                    }
+                    const details = applications ? renderSkillExample(item, edge) : item;
+                    if (!applications) renderConnection(item, edge, other);
                     for (const id of activeFacets) {
                         const shared = facets.get(id).get(other.id);
                         if (!shared?.description) continue;
-                        const note = item.append("div").attr("class", "graph-application-note");
+                        const note = details.append("div").attr("class", "graph-application-note");
                         note.append("strong").text(nodesById.get(id).label);
                         note.append("p").text(shared.description);
                     }
-                    // Only samples explicitly linked to both this skill and this project qualify.
-                    const samples = applications
-                        ? selected.samples.filter(sample => sampleProjects(sample, nodesById).includes(other))
-                        : [];
-                    if (samples.length) appendExampleSamples(item, other, samples);
-                    const hasRepository = samples.some(sample => sample.url === other.repository);
-                    appendLinks(item.node(), hasRepository ? { ...other, repository: null } : other);
+                    if (!applications) appendLinks(item.node(), other);
+                }
+            }
+            function renderConnection(item, edge, other) {
+                entryHeading(item, edge);
+                // Experience links already include the company name.
+                let context = other;
+                if (other.type === "experience") context = { ...other, company: null };
+                if (edge.type === "continued" && other.role) {
+                    context = { ...other, company: other.role };
+                }
+                if (childProjects) {
+                    // Only repeat the role's dates when comparing explicitly dated projects.
+                    const period = other.period !== selected.period ? other.period
+                        : group.length > 1 ? other.ownPeriod : null;
+                    context = { ...other, parentProject: null, company: null, employer: null,
+                        projectTypeLabel: null, period };
+                }
+                appendMetadata(item, context);
+                if (selected.type === "context" && edge.description) {
+                    item.append("p").attr("class", "graph-application-note").text(edge.description);
+                } else if (other.description) {
+                    item.append("p").attr("class", "graph-connection-description").text(other.description);
                 }
             }
             if (group[0].type === "activity") {
@@ -2114,6 +2157,11 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
                 const status = filters.length || sourceFilters.length ? section.append("small").attr("role", "status")
                     .attr("class", "graph-example-status") : null;
+                if (applications) {
+                    const columns = section.append("div").attr("class", "graph-example-columns");
+                    columns.append("span").text("Role or project");
+                    columns.append("span").text("How I used this skill");
+                }
                 const first = section.append("div");
                 const more = group.length > 6 ? section.append("details")
                     .attr("class", "graph-application-details")
@@ -2138,6 +2186,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                     status?.text(entries.length
                         ? `${entries.length} of ${recent.length} examples · Most recent first${overlap}`
                         : "No examples match these filters. Clear a filter to see more.");
+                    if (applications) section.select(".graph-example-columns").property("hidden", !entries.length);
                     first.selectAll("*").remove();
                     if (entries.length) renderEntries(first, entries.slice(0, 6));
                     if (!more) return;

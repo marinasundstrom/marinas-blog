@@ -150,7 +150,11 @@ two sets through shared entries. Dates describe the work, not the exact
 period a particular practice was used.
 
 Match and the work context filter on graph skill articles require all chosen
-contexts on the same entry. Clear the selection to see all contexts.
+contexts on the same entry. On work context pages, all selected skills must
+also occur on the same entry. Specializations work as alternatives, with
+each role or project listed once even if it matches several branches.
+Type to narrow a list, use the arrow keys to highlight a suggestion and
+press Enter to toggle it. Clear removes the selections for that filter.
 Match evaluates other requirements within those entries. The interactive graph hides context nodes
 initially, but search and articles can open them. Context articles aggregate
 skills from their displayed roles and projects.
@@ -228,6 +232,11 @@ Use `projects` for standalone project IDs or full work-project node IDs
 (`experience:…:project:…`). Use `skills` for exact names from the skills catalog.
 List only the skills demonstrated by the sample. Linking a project does not
 automatically link its skills or their specializations.
+
+In “Where I used this skill”, each role or project shows its skill notes
+alongside stories and samples linked to both the entry and one of the
+matching skills. A labelled excerpt or overview can supply context when
+a note is missing. Generic project links remain on the project page.
 
 Skill articles in Graph show explicitly tagged samples first. **Related work
 samples** starts collapsed and lists other curated samples from projects using

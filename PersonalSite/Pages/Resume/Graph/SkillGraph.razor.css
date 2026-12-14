@@ -983,14 +983,90 @@
 
 .skill-graph ::deep .graph-info header :is(.story-title, .story-meta) + p { margin-top: .65rem; }
 
-.skill-graph ::deep .graph-specialty {
-    margin-top: .35rem;
-    font-size: .875rem;
+.skill-graph ::deep .graph-example-columns,
+.skill-graph ::deep .graph-example-list .graph-connection {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    gap: .75rem 2rem;
 }
 
-.skill-graph ::deep :is(.graph-specialty, .graph-application-note) a {
+.skill-graph ::deep .graph-example-columns {
+    padding-block: .4rem .65rem;
+    color: var(--bs-secondary-color);
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.skill-graph ::deep .graph-example-list .graph-connection {
+    border-top: 1px solid var(--site-rule);
+    padding-block: 1.15rem;
+    overflow-wrap: anywhere;
+}
+
+.skill-graph ::deep .graph-example-kind,
+.skill-graph ::deep .graph-example-story {
+    display: flex;
+    align-items: baseline;
+    gap: .45rem;
+    font-size: .875rem;
+    color: var(--bs-secondary-color);
+}
+
+.skill-graph ::deep .graph-example-kind {
+    align-items: center;
+    font-size: .8125rem;
+    margin-bottom: .25rem;
+}
+
+.skill-graph ::deep .graph-example-role {
+    display: inline-block;
+    font-size: .875rem;
+    margin-top: .25rem;
+    color: var(--site-accent);
+}
+
+.skill-graph ::deep .graph-example-how {
+    display: grid;
+    align-content: start;
+    gap: .65rem;
+    font-size: .9375rem;
+    line-height: 1.6;
+}
+
+.skill-graph ::deep .graph-example-how :is(p, .graph-application-note, .example-samples) {
+    margin: 0;
+}
+
+.skill-graph ::deep .graph-example-note small {
+    color: var(--bs-secondary-color);
+}
+
+.skill-graph ::deep .graph-example-note a,
+.skill-graph ::deep .graph-application-note a {
     color: var(--skill-tag-text);
     font-weight: 600;
+}
+
+.skill-graph ::deep .graph-example-specialties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+.skill-graph ::deep .graph-example-specialties a {
+    background: var(--skill-tag-bg);
+    color: var(--skill-tag-text);
+    border-radius: .3rem;
+    padding: .18rem .55rem;
+    font-size: .85rem;
+    font-weight: 500;
+}
+
+.skill-graph ::deep .graph-example-how .key-skill-marker { margin-left: .35rem; }
+
+@media (max-width: 767.98px) {
+    .skill-graph ::deep .graph-example-columns { display: none; }
+    .skill-graph ::deep .graph-example-list .graph-connection { grid-template-columns: minmax(0, 1fr); }
 }
 
 .skill-graph ::deep .graph-work-summary {

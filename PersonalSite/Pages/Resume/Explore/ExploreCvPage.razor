@@ -30,14 +30,17 @@
                                 <span>@headline</span>
                             </div>
                         </div>
-                        <p class="lead-in">@profile</p>
+                        <p class="lead-in">
+                            <strong class="d-block">Do I have the experience you’re looking for? Let’s find out!</strong>
+                            Explore the projects and roles that match your needs. You can also print a tailored CV or save it as a PDF.
+                        </p>
                     }
                     <div role="group" aria-label="Choose a view" class="cv-modes">
                         <button aria-pressed="@Pressed(!tailor)" @onclick="() => ChangeMode(false)">Check requirements</button>
                         <button aria-pressed="@Pressed(tailor)" @onclick="() => ChangeMode(true)">Tailor CV</button>
                     </div>
-                    <p class="instructions">@(tailor ? "Choose a focus, then select the roles and projects to include in a printable CV."
-                        : "Tell me what matters for the role. Explore what I built, how I worked and where I used the skills you’re looking for.")</p>
+                    <p class="instructions">@(tailor ? "Enter the skills that matter for the role, then preview my CV and choose which roles and projects to include."
+                        : "Try a skill like Blazor to see where I’ve used it and explore examples of my work.")</p>
                     <div role="search">
                         <label class="fw-semibold" for="interests">@(tailor ? "Skills, interests or work contexts" : "Skills, work contexts, industries, companies or projects")</label>
                         <div class="search-row">

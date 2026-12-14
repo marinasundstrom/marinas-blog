@@ -117,7 +117,7 @@
                     "title": "Mina sidor – Customer self-service portal",
                     "influencedBy": {
                         "independent:yourbrand": "I drew on YourBrand’s application structure when setting up the portal.",
-                        "independent:yourbrand-cloud": "I first worked with static server-side rendering in Blazor during the storefront rewrite.",
+                        "independent:yourbrand-cloud": "I drew on what I learned about Blazor’s static server-side rendering during the storefront rewrite when I set up Mina sidor.",
                         "experience:Nordengren AI:2020-02-01:Software Developer:project:0:Insurance commerce website": "I drew on my earlier BankID integration when connecting the Blazor sign-in screens to Solid Försäkring’s service."
                     },
                     "contexts": {
@@ -679,7 +679,7 @@
                     "title": "Commerce and business platform",
                     "influencedBy": {
                         "experience:Nordengren AI:2020-02-01:Software Developer:project:commerce-modernization": "I first explored the owner’s plans for rebuilding his sales system by connecting a new storefront to the old database. When I joined Nordengren AI full time, I designed the new platform around orders, subscriptions and invoicing.",
-                        "independent:showroom": "I drew on Showroom’s architecture when designing Nordengren AI’s commerce and business platform."
+                        "independent:showroom": "In Showroom I gave each task its own request and handler. I drew on that approach when designing the commerce platform at Nordengren AI."
                     },
                     "contexts": {
                         "End-to-end responsibility": {},
@@ -763,10 +763,11 @@
                 },
                 {
                     "id": "cleaning-service-websites",
+                    "clientCaseReason": "I extended the platform to serve two cleaning businesses, each with its own customer website.",
                     "clientCaseFor": "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform",
-                    "integratesWith": [
-                        "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform"
-                    ],
+                    "integratesWith": {
+                        "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I connected both client websites to the same commerce platform so each business could have its own interface while sharing the underlying services."
+                    },
                     "title": "Websites for two cleaning businesses",
                     "description": "I designed customer-facing pages for two cleaning businesses, one specialising in window cleaning. I worked with WordPress, Blazor and ASP.NET Core on the sites and extended our commerce platform to integrate them.",
                     "skills": {
@@ -780,6 +781,7 @@
                 },
                 {
                     "id": "chef-storefront-design",
+                    "clientCaseReason": "I explored how a chef could use the platform to sell products alongside a collection of recipes. The storefront was a prototype.",
                     "clientCaseFor": "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform",
                     "title": "Storefront concept for a chef",
                     "description": "I designed and built a prototype in Blazor and ASP.NET Core where visitors could browse a chef’s recipes and explore his products.",
@@ -839,6 +841,7 @@
             "projects": [
                 {
                     "title": "Insurance commerce website",
+                    "clientCaseReason": "This client case involved selling insurance online. Customers could choose a policy, sign it with BankID and view their policies in My Pages.",
                     "clientCaseFor": "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform",
                     "contexts": {
                         "Direct collaboration with business owners": {},
@@ -882,7 +885,7 @@
                     "title": "New storefront for an existing commerce system",
                     "description": "I built a new storefront for an existing commerce system as a side project alongside the insurance website. The storefront used the original database and stored procedures.",
                     "influencedBy": {
-                        "independent:coffee-shop": "I adapted parts of Coffee Shop for the new storefront."
+                        "independent:coffee-shop": "I adapted parts of Coffee Shop to build a new storefront around the client’s existing database and stored procedures."
                     },
                     "contexts": {
                         "Modernization": {},
@@ -2788,6 +2791,7 @@
         },
         {
             "id": "audio-player",
+            "originReason": "I started the app during my web development assignment at Axis. The team lent me a network speaker so I could test it at home.",
             "originCompany": "AXIS Communications",
             "screenshots": [{"src": "/assets/audioplayer.png", "alt": "Audio Player app"}],
             "title": "Mobile remote for Axis network speakers",
@@ -2844,6 +2848,7 @@
         },
         {
             "id": "vb-lite",
+            "courseworkReason": "I built VB Lite for the Compiler Construction course, using .NET reflection to generate executable code.",
             "educationId": "bth-software-engineering",
             "timelineHighlight": true,
             "title": "VB Lite",
@@ -2904,6 +2909,7 @@
         },
         {
             "id": "c-micro",
+            "courseworkReason": "I designed the language and built my first compiler for my final school project.",
             "educationId": "john-bauergymnasiet-it",
             "title": "C Micro",
             "subtitle": "My first compiler",
@@ -3051,6 +3057,7 @@
         },
         {
             "id": "showroom",
+            "originReason": "Between assignments at ESSIQ, I built a way for managers to share consultant profiles with prospective customers.",
             "integratedInto": {
                 "independent:yourbrand": "I brought Showroom’s consultant profiles into the YourBrand portal and rebuilt the interface with MudBlazor."
             },
@@ -3165,6 +3172,7 @@
         },
         {
             "id": "sudoku-solver",
+            "courseworkReason": "For a school assignment, I combined a Sudoku solving algorithm with a desktop interface.",
             "educationId": "john-bauergymnasiet-it",
             "title": "Sudoku solver",
             "subtitle": "A desktop puzzle solver",
@@ -3296,7 +3304,7 @@
                 "independent:eshop": "I connected Finance to the new sales and ordering modules in eShop so I could follow a purchase through to invoicing."
             },
             "influencedBy": {
-                "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I had worked on accounting and invoicing as part of Nordengren AI’s commerce platform."
+                "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I drew on the accounting and invoicing work I’d done at Nordengren AI when I added invoicing to my bookkeeping app."
             },
             "description": "I built a bookkeeping application using the Swedish BAS chart of accounts. I later added invoicing, and the application became the basis for YourBrand’s finance module.",
             "skills": {
@@ -3340,7 +3348,7 @@
             },
             "influencedBy": {
                 "independent:finance-app": "Working on Finance App prompted me to try building a product configurator with the same technologies.",
-                "independent:coffee-shop": "I had explored product variants and discounts in Coffee Shop.",
+                "independent:coffee-shop": "Coffee Shop got me thinking about how to represent product choices and discounts. In Product Catalog I explored when a choice should be a separate variant.",
                 "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I drew on my experience modelling products for Nordengren AI’s commerce platform."
             },
             "description": "I built a product configurator to explore how customers could choose among product options and variants. I also explored when an offer price should replace the regular price.",

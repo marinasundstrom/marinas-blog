@@ -110,20 +110,22 @@ for key, project in projects.items():
             assert assessment["comment"].strip(), key
     if "educationId" in project:
         assert project["educationId"] in education_ids, (key, project["educationId"])
-    references = list(project.get("influencedBy", {}))
-    integrations = project.get("integratesWith", [])
-    assert isinstance(integrations, list) and len(integrations) == len(set(integrations)), key
-    references.extend(integrations)
-    modules = project.get("integratedInto", {})
-    assert isinstance(modules, dict), key
-    for target, note in modules.items():
-        assert note is None or (isinstance(note, str) and note.strip()), (key, target)
-        references.append(target)
-    for reason, source in (("forkReason", "forkedFrom"), ("rewriteReason", "rewriteOf")):
+    references = []
+    for field in ("influencedBy", "integratesWith", "integratedInto"):
+        targets = project.get(field, {})
+        assert isinstance(targets, dict), (key, field)
+        for target, note in targets.items():
+            assert note is None or (isinstance(note, str) and note.strip()), (key, target)
+            references.append(target)
+    for reason, source in (
+        ("forkReason", "forkedFrom"), ("rewriteReason", "rewriteOf"),
+        ("clientCaseReason", "clientCaseFor"), ("courseworkReason", "educationId"),
+        ("originReason", "originCompany"),
+    ):
         if reason in project:
-            assert project.get(source) and project[reason].strip(), key
+            assert project.get(source) and isinstance(project[reason], str) and project[reason].strip(), (key, reason)
     partial = project.get("partiallyMergedBackInto", {})
-    assert isinstance(partial, dict) and modules.keys().isdisjoint(partial), key
+    assert isinstance(partial, dict) and project.get("integratedInto", {}).keys().isdisjoint(partial), key
     for target, note in partial.items():
         assert isinstance(note, str) and note.strip(), (key, target)
         references.append(target)

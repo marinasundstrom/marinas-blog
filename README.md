@@ -449,12 +449,15 @@ its own skills, context and description. Omit the ID for ordinary projects.
 For distinct projects, record each link once using the referenced project's
 graph ID. The Interactive CV shows both directions.
 
+- Use `originReason` with `originCompany` to explain how a project began.
+  Use `courseworkReason` with `educationId` to identify the assignment.
 - Set `clientCaseFor` to the platform project ID for a client website or
-  concept. It appears under **Client cases** on the platform page. Record
-  a technical integration separately when applicable.
+  concept. Add `clientCaseReason` to explain the business case under
+  **Client cases**. Record a technical integration separately when applicable.
 - The cleaning businesses’ websites list the commerce platform in
-  `integratesWith`, an array of project IDs. These systems work together
-  and remain separate projects.
+  `integratesWith`, a map of project IDs to integration notes. When both
+  links exist, the website shows the integration note and the platform
+  shows the client case. Each page links to the other once.
 - Use `forkedFrom` on a fork to identify its original project. When the same
   project also appears in `integratedInto`, the graph labels that relationship
   **Merged back into** on the fork and **Merged forks** on the original.

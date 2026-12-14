@@ -321,7 +321,7 @@ public static class CompetencyGraphBuilder
             if (parent is not null)
                 AddEdge(StandaloneProjectId(parent), id, "contains");
             if (!string.IsNullOrWhiteSpace(project.OriginCompany))
-                AddEdge(id, AddCompany(project.OriginCompany), "origin");
+                AddEdge(id, AddCompany(project.OriginCompany), "origin", description: project.OriginReason);
             if (project.AssessmentFor is { } assessment)
                 AddEdge(id, AddCompany(assessment.Company), "assessment", description: assessment.Comment);
         }
@@ -330,15 +330,15 @@ public static class CompetencyGraphBuilder
         foreach (var (id, project, _) in projects)
         {
             if (project.EducationId is { } educationId)
-                AddEdge(EducationId(educationId), id, "coursework");
+                AddEdge(EducationId(educationId), id, "coursework", description: project.CourseworkReason);
             foreach (var (roleId, comment) in project.LedToRole)
                 AddEdge(id, roleId, "ledToRole", description: comment);
             foreach (var (source, note) in project.InfluencedBy)
                 AddEdge(source, id, "influenced", description: note);
             if (project.ClientCaseFor is { } platformId)
-                AddEdge(id, platformId, "clientCaseFor");
-            foreach (var otherId in project.IntegratesWith)
-                AddEdge(id, otherId, "integratesWith");
+                AddEdge(id, platformId, "clientCaseFor", description: project.ClientCaseReason);
+            foreach (var (otherId, note) in project.IntegratesWith)
+                AddEdge(id, otherId, "integratesWith", description: note);
             if (project.ForkedFrom is { } sourceProject)
                 AddEdge(id, sourceProject, "forkedFrom", description: project.ForkReason);
             foreach (var (target, note) in project.PartiallyMergedBackInto)

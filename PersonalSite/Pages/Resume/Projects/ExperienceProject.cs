@@ -31,6 +31,9 @@ public class ExperienceProject
     [JsonPropertyName("educationId")]
     public string? EducationId { get; set; }
 
+    [JsonPropertyName("courseworkReason")]
+    public string? CourseworkReason { get; set; }
+
     [JsonPropertyName("productId")]
     public string? ProductId { get; set; }
 
@@ -40,8 +43,11 @@ public class ExperienceProject
     [JsonPropertyName("clientCaseFor")]
     public string? ClientCaseFor { get; set; }
 
+    [JsonPropertyName("clientCaseReason")]
+    public string? ClientCaseReason { get; set; }
+
     [JsonPropertyName("integratesWith")]
-    public string[] IntegratesWith { get; set; } = [];
+    public Dictionary<string, string?> IntegratesWith { get; set; } = [];
 
     [JsonPropertyName("integratedInto")]
     public Dictionary<string, string?> IntegratedInto { get; set; } = [];
@@ -84,6 +90,9 @@ public class ExperienceProject
 
     [JsonPropertyName("originCompany")]
     public string? OriginCompany { get; set; }
+
+    [JsonPropertyName("originReason")]
+    public string? OriginReason { get; set; }
 
     [JsonPropertyName("businessArea")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

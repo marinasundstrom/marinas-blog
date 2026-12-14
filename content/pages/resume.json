@@ -227,7 +227,7 @@
             "endDate": "2025-05-05",
             "description": "I worked as a software consultant at Itm8 in Malmö. My main assignment was building a self-service portal for Solid Försäkring.",
             "hiringContext": {
-                "summary": "I built Office Weather for Itm8’s technical assessment. One of my references was my former engineering manager at Telavox, who had since become an engineering director.",
+                "summary": "For Itm8’s technical assessment, I built Office Weather from the company’s brief. I chose the technology and added unit tests to show how I test my code. One of my references was my former engineering manager at Telavox, who had since become an engineering director.",
                 "personId": "person-01",
                 "involvement": "reference",
                 "previousExperience": "experience:Telavox:2023-03-27:Software Developer",
@@ -2838,7 +2838,7 @@
             "type": "HiringAssessment",
             "subtitle": "Full-stack weather forecast application",
             "description": "I built a Blazor app that compares weather forecasts for Itm8 offices in Sweden and Denmark.",
-            "longDescription": "A technical recruitment assessment completed in June 2024. Built a .NET 8 application that retrieves weather forecasts from SMHI for Itm8 offices in Sweden and Denmark and presents temperatures in a sortable Blazor interface. Implemented an ASP.NET Core API, documented its contract with OpenAPI, generated a typed client with NSwag, and added automated endpoint tests.",
+            "longDescription": "Itm8 gave me a brief for a weather app as part of its technical assessment. I was free to decide how to build it, including which frontend framework to use.\n\nI chose Blazor WebAssembly for the frontend and built a sortable table to compare temperatures at Itm8 offices in Sweden and Denmark. I built an ASP.NET Core API on .NET 8 to fetch forecasts from SMHI and used NSwag to generate a typed client from the OpenAPI specification.\n\nI added unit tests on my own initiative because I wanted to show how I test my code. I also tested how the API handled failures when fetching office and weather data.",
             "startDate": "2024-06",
             "endDate": "2024-06",
             "current": false,
@@ -2854,7 +2854,7 @@
                 },
                 "Blazor": {
                     "keySkill": true,
-                    "description": "Developed an interactive Blazor WebAssembly interface with sortable weather data."
+                    "description": "I chose Blazor WebAssembly for the frontend and built a table that users could sort by temperature."
                 },
                 "REST APIs": {
                     "keySkill": true,
@@ -2873,7 +2873,7 @@
                     "description": "Used Task.WhenAll to retrieve weather forecasts concurrently for multiple office locations."
                 },
                 "Software Testing": {
-                    "description": "I wrote unit tests and covered endpoint failures when retrieving office and weather data.",
+                    "description": "I added unit tests to show how I test my code. I also tested the API’s behaviour when requests for office or weather data failed.",
                     "keySkill": true
                 },
                 "Full-Stack Development": {
@@ -2894,8 +2894,8 @@
                     "description": "Improved retrieval of multiple office forecasts using Task.WhenAll rather than sequential requests."
                 },
                 {
-                    "title": "Automated endpoint testing",
-                    "description": "Added tests covering API endpoints and failure scenarios."
+                    "title": "Unit and endpoint tests",
+                    "description": "I wrote unit tests and tested how the API endpoints handled failed requests."
                 }
             ]
         },

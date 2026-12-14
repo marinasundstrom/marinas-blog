@@ -1,13 +1,41 @@
 {
-    "yourbrand-cart-scaling": {
-        "title": "Scaling the cart service when messages arrived",
-        "topics": ["Cloud scaling", "Operating costs"],
-        "projects": ["independent:yourbrand-cloud"],
-        "skills": ["Microsoft Azure", "Azure Container Apps", "Azure Service Bus", "MassTransit"],
+    "yourbrand-local-development": {
+        "title": "How much of a distributed system can I run locally?",
+        "topics": ["Developer experience", "Local development"],
+        "period": "2022–2024",
+        "sortDate": "2024-03",
+        "projects": [
+            "independent:yourbrand-cloud",
+            "independent:yourbrand",
+            "experience:HSB:2022-04-20:Software Developer:project:0:Apartment ownership transfer"
+        ],
+        "skills": ["Developer Experience", "Docker", "Docker Compose", "MassTransit", "RabbitMQ", "Azure Service Bus"],
         "paragraphs": [
-            "I wanted to keep working on the YourBrand storefront locally without running the whole system in Azure. With MassTransit I could use RabbitMQ on my machine and Azure Service Bus in the cloud.",
-            "In Azure I could also use the queue to decide when to run the cart service. I configured Azure Container Apps to start an instance when a request to look up a cart was waiting in the queue. That way the service could scale down when the store was quiet.",
-            "Elsewhere in the application, a feature that kept polling a database ran up an unexpected bill. It made me pay closer attention to what the application was still doing when nobody was using the store."
+            "At HSB, I helped colleagues debug messages passing between our apartment ownership transfer service and services built by other teams. We could run our part on a laptop, but we still needed data from the shared test environment and a connection to its Azure Service Bus.",
+            "That got me thinking about how I could follow a message from one service to the next without leaving my laptop. In YourBrand, my own business software project, I used Docker Compose to run the services and their dependencies locally, including RabbitMQ.",
+            "Later, I rewrote the YourBrand storefront to run on Azure. With MassTransit I could use Azure Service Bus there and keep RabbitMQ locally. That meant I could debug the same message handlers on my laptop even when the Azure environment was shut down."
+        ]
+    },
+    "yourbrand-cart-scaling": {
+        "title": "Deciding when to start a service",
+        "topics": ["System design", "Cloud scaling"],
+        "projects": ["independent:yourbrand-cloud"],
+        "skills": ["System Design", "Azure Container Apps", "Azure Service Bus", "SignalR"],
+        "paragraphs": [
+            "Opening a product page in the YourBrand store didn’t necessarily mean anyone needed the cart service. I deployed each domain service as a separate Azure Container App so it could scale down to zero independently of the others.",
+            "The question was what would start it again. Some requests came directly from a client. Others arrived as messages from another service. For example, when a request to look up a shopping cart landed in an Azure Service Bus queue, Azure Container Apps started an instance of the cart service. In my setup it was usually ready in about a second.",
+            "Scaling out raised a different question. Once a SignalR client had connected, which instance should handle its next request? I enabled sticky sessions so requests from that client would go back to the same instance."
+        ]
+    },
+    "yourbrand-cloud-costs": {
+        "title": "Why the Azure bill grew while the store was idle",
+        "topics": ["Operating costs", "Database polling"],
+        "projects": ["independent:yourbrand-cloud"],
+        "skills": ["Microsoft Azure", "Azure SQL Database", "Azure Container Apps"],
+        "paragraphs": [
+            "I expected the cost of running the YourBrand store to drop when nobody was using it. But one service kept querying an Azure SQL database every few seconds. I was paying for database activity around the clock, and the container app never scaled down to zero.",
+            "It was a lot of money for a personal project. I’m still grateful to the Azure support team for waiving most of the charge.",
+            "A few seconds had seemed like a reasonable interval between checks. Now, when I design a background task, I ask what it will keep running and how much that will cost over a quiet weekend."
         ]
     },
     "testing-blis-messenger": {

@@ -2194,6 +2194,9 @@
                 "TypeScript": {},
                 "SQL Server": {},
                 "Docker": {},
+                "Developer Experience": {
+                    "description": "I used Docker Compose and service discovery so I could run YourBrand independently of a shared test environment."
+                },
                 "Docker Compose": {},
                 "RabbitMQ": {},
                 "Microsoft Azure": {
@@ -3524,6 +3527,15 @@
                 },
                 "Bicep": {
                     "description": "I experimented with templates to recreate Azure resources. I still configured much of the environment manually."
+                },
+                "Developer Experience": {
+                    "description": "I kept the store runnable locally in Docker without requiring an Azure environment."
+                },
+                "System Design": {
+                    "description": "I chose how each domain service would scale in response to requests or queued messages."
+                },
+                "SignalR": {
+                    "description": "I enabled sticky sessions to keep each SignalR client on the same instance when the application scaled out."
                 },
                 "MassTransit": {
                     "description": "I used MassTransit with RabbitMQ locally and Azure Service Bus in the cloud."

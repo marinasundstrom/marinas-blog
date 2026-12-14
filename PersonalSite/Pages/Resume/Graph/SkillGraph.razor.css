@@ -820,7 +820,18 @@
     margin-bottom: .65rem;
 }
 
+.skill-graph ::deep .graph-example-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.25rem;
+}
+
 .skill-graph ::deep .graph-example-filters label {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    cursor: pointer;
     min-height: 2.75rem;
     font-size: .875rem;
 }
@@ -852,6 +863,21 @@
 .skill-graph ::deep .graph-facet-label .dropdown-menu {
     width: min(25rem, 92vw);
     font-size: .9rem;
+}
+
+.skill-graph ::deep .graph-facet-label .dropdown-menu.show {
+    display: flex;
+    flex-direction: column;
+}
+
+.skill-graph ::deep .graph-facet-options {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.skill-graph ::deep .graph-facet-options .graph-suggestion {
+    background: var(--site-tint);
+    color: var(--site-accent);
 }
 
 .skill-graph ::deep .graph-example-facet {

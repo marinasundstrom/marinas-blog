@@ -3,9 +3,9 @@
 @inject ResumeService Resumes
 @inject IJSRuntime JS
 
-<PageMetadata Title="Explore the CV" Canonical="/cv/explore" />
+<PageMetadata Title="Match" Canonical="/cv/explore" />
 
-<ResumeContainer Title="Explore CV" CurrentPath="/cv/explore">
+<ResumeContainer Title="Match" CurrentPath="/cv/explore">
     <article class="explore-cv">
         @{ var entered = search?.Parse(input) ?? []; }
         <div class="d-print-none">

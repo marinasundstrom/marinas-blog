@@ -10,6 +10,29 @@
             "experience:HSB:2022-04-20:Software Developer:project:0:Apartment ownership transfer"
         ],
         "skills": ["Developer Experience", "Docker", "Docker Compose", "MassTransit", "RabbitMQ", "Azure Service Bus"],
+        "perspectives": {
+            "experience:HSB:2022-04-20:Software Developer:project:0:Apartment ownership transfer": {
+                "title": "Debugging a service across team boundaries",
+                "paragraphs": [
+                    "When I helped colleagues debug an ownership transfer, we could run our service on a laptop. To follow the messages it exchanged with other teams’ services, we still had to connect to Azure Service Bus in the shared test environment. We also depended on the data available there.",
+                    "That experience stayed with me. In my own YourBrand project, I wanted to be able to follow a message all the way from one service to the next on my machine."
+                ]
+            },
+            "independent:yourbrand": {
+                "title": "Running the services together on my laptop",
+                "paragraphs": [
+                    "On a consulting assignment, I’d needed access to a shared test environment to debug messages between services. In YourBrand, I wanted to do that work on my laptop.",
+                    "I used Docker Compose to start the services and their dependencies, including RabbitMQ. With service discovery, the services could find one another. I could follow a message from the code that sent it to the handler that received it, all on the same machine."
+                ]
+            },
+            "independent:yourbrand-cloud": {
+                "title": "Keeping the store runnable without Azure",
+                "paragraphs": [
+                    "I already had a local setup for YourBrand with RabbitMQ running in Docker. When I moved the storefront to Azure, I wanted to try Azure Service Bus and still be able to work on the store with the cloud environment shut down.",
+                    "MassTransit let me choose the message broker when I configured each service. I could step through a message handler locally with RabbitMQ and run the same code in Azure with Service Bus."
+                ]
+            }
+        },
         "paragraphs": [
             "At HSB, I helped colleagues debug messages passing between our apartment ownership transfer service and services built by other teams. We could run our part on a laptop, but we still needed data from the shared test environment and a connection to its Azure Service Bus.",
             "That got me thinking about how I could follow a message from one service to the next without leaving my laptop. In YourBrand, my own business software project, I used Docker Compose to run the services and their dependencies locally, including RabbitMQ.",
@@ -114,6 +137,45 @@
             "independent:showroom"
         ],
         "skills": ["Blazor", "Legacy Modernization", "Full-Stack Development"],
+        "perspectives": {
+            "experience:Nordengren AI:2020-02-01:Software Developer": {
+                "title": "Showing what I could build behind the screens",
+                "paragraphs": [
+                    "The owner had seen Showroom, an application I’d built to present consultants to prospective customers. He saw me as a “web designer”. I wanted to show him I could do the integration work too.",
+                    "During my interview, he’d told me about selling subscriptions to weekly magazines through his old sales system. He wanted to put its database back to use. I saw a chance to try that idea with parts of Coffee Shop, a Blazor app I was building in my spare time.",
+                    "I showed him a new storefront connected to his old database. In May 2020, he offered me a full-time role building the commerce platform."
+                ]
+            },
+            "experience:Nordengren AI:2020-05-01:Senior Software Developer": {
+                "title": "From a working storefront to a commerce platform",
+                "paragraphs": [
+                    "Before I joined full time, I’d shown the owner how a storefront built with parts of my Coffee Shop app could use his old sales database. That demonstration led to the job. Now I had to design the system behind the storefront.",
+                    "I remembered an example he’d given me in my first interview. He used to sell subscriptions to weekly magazines. A customer placed one order, but the business had to keep delivering and invoicing. That distinction shaped how I modelled recurring orders."
+                ]
+            },
+            "experience:Nordengren AI:2020-02-01:Software Developer:project:commerce-modernization": {
+                "title": "Connecting Coffee Shop to the old sales database",
+                "paragraphs": [
+                    "The owner wanted to revive a system he’d used to manage sales and campaigns for customers. I already had a Blazor storefront in Coffee Shop, an experiment I was working on in my spare time.",
+                    "I adapted parts of that storefront and built an ASP.NET Core backend that used SQL queries and stored procedures to read from the existing database. I could show the owner how a new interface could work with the data he already had.",
+                    "Seeing the integration helped him decide to hire me full time to build the commerce platform."
+                ]
+            },
+            "independent:coffee-shop": {
+                "title": "Taking Coffee Shop beyond coffee and pastries",
+                "paragraphs": [
+                    "While I was building Coffee Shop, the owner of Nordengren AI told me he wanted a new application for his old sales database. I wondered how much of my storefront I could reuse.",
+                    "I adapted parts of Coffee Shop and connected them to the database through an ASP.NET Core backend. What started as a way to learn about e-commerce helped me show the owner I could handle the integration myself. He hired me full time in May 2020."
+                ]
+            },
+            "independent:showroom": {
+                "title": "When Showroom helped me land an assignment",
+                "paragraphs": [
+                    "I built Showroom to help consultants present their work to prospective customers. In the end, it did that for me. The owner of Nordengren AI saw what I’d built and hired me through ESSIQ to design an insurance website.",
+                    "Another personal project, Coffee Shop, helped me show him what I could build behind the interface. I adapted parts of it into a storefront for his old sales database. That work led to a full-time job."
+                ]
+            }
+        },
         "paragraphs": [
             "Showroom was an application I built to help consulting firms present their consultants to prospective customers. It ended up doing that for me. The owner of Nordengren AI saw potential in my work on Showroom.",
             "When I interviewed for the Software Developer assignment at Nordengren AI, the owner told me about a system he had used to manage sales and campaigns for his clients. He spoke in particular about selling subscriptions to weekly magazines. The system was no longer in use, but his original plan was to build a new application around its database.",

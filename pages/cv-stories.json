@@ -71,6 +71,22 @@
             "Hardware Integration",
             "Desktop application development"
         ],
+        "perspectives": {
+            "experience:Teleservice Skåne AB:2014-01-01:Software Developer": {
+                "title": "Testing BLIS Messenger from desktop to pager",
+                "paragraphs": [
+                    "The product specialist and I tested with a radio terminal or a pager in hand. We sent a message through the BLIS BOSS controller and compared the text on screen with what arrived on a TETRA terminal on the Rakel network or a POCSAG pager.",
+                    "To test automation, we configured a function in Programmer, triggered it from Messenger and checked whether a relay switched or a voice announcement played."
+                ]
+            },
+            "experience:Teleservice Skåne AB:2014-08-01:System Developer": {
+                "title": "Preparing BLIS Messenger for release",
+                "paragraphs": [
+                    "As we prepared Messenger for commercial release, we had a concrete way to check a change. We could send a message through the BLIS BOSS controller and compare the text on the desktop with what arrived on a radio terminal or pager.",
+                    "After I left Teleservice, the company sold BLIS, including Messenger and Programmer, to AddSecure."
+                ]
+            }
+        },
         "paragraphs": [
             "During my internship at Teleservice, I wrote two Windows applications for the BLIS alarm and automation system. Testing them with the product specialist meant having a radio terminal or a pager in hand.",
             "We sent a message from BLIS Messenger through the BLIS BOSS controller and compared the text on screen with what arrived on a TETRA terminal on the Rakel network or a POCSAG pager. For automation, we used BLIS Programmer to configure the controller, then triggered a function from Messenger and checked whether a relay switched or a voice announcement played.",
@@ -87,6 +103,15 @@
             "Hardware Integration",
             "Serial Communication"
         ],
+        "perspectives": {
+            "experience:Teleservice Skåne AB:2014-01-01:Software Developer:project:1:BLIS Programmer": {
+                "title": "From an Excel worksheet to BLIS Programmer",
+                "paragraphs": [
+                    "The original tool was an Excel worksheet. Technicians entered settings in cells, and formulas generated the instructions. I had to make sure that entering the same settings in my WPF interface produced the same instructions.",
+                    "We usually sent the instructions over a serial connection and tested them on the controller."
+                ]
+            }
+        },
         "paragraphs": [
             "Technicians used an Excel worksheet when they installed or updated a BLIS automation system. They entered the settings in cells, and formulas turned those values into instructions for the BLIS BOSS controller.",
             "I built BLIS Programmer as a Windows tool for those technicians. It took over the worksheet’s job of generating the instructions. Sending them to the controller was a separate step, usually over a serial connection."
@@ -141,7 +166,7 @@
             "experience:Nordengren AI:2020-02-01:Software Developer": {
                 "title": "Showing what I could build behind the screens",
                 "paragraphs": [
-                    "The owner had seen Showroom, an application I’d built to present consultants to prospective customers. He saw me as a “web designer”. I wanted to show him I could do the integration work too.",
+                    "The owner initially thought of me as a “web designer”. I wanted to show him I could do the integration work behind the screens too.",
                     "During my interview, he’d told me about selling subscriptions to weekly magazines through his old sales system. He wanted to put its database back to use. I saw a chance to try that idea with parts of Coffee Shop, a Blazor app I was building in my spare time.",
                     "I showed him a new storefront connected to his old database. In May 2020, he offered me a full-time role building the commerce platform."
                 ]
@@ -149,14 +174,14 @@
             "experience:Nordengren AI:2020-05-01:Senior Software Developer": {
                 "title": "From a working storefront to a commerce platform",
                 "paragraphs": [
-                    "Before I joined full time, I’d shown the owner how a storefront built with parts of my Coffee Shop app could use his old sales database. That demonstration led to the job. Now I had to design the system behind the storefront.",
+                    "The storefront I’d shown the owner could read existing sales records. Now I had to decide how the new platform would record a sale and everything that followed it.",
                     "I remembered an example he’d given me in my first interview. He used to sell subscriptions to weekly magazines. A customer placed one order, but the business had to keep delivering and invoicing. That distinction shaped how I modelled recurring orders."
                 ]
             },
             "experience:Nordengren AI:2020-02-01:Software Developer:project:commerce-modernization": {
                 "title": "Connecting Coffee Shop to the old sales database",
                 "paragraphs": [
-                    "The owner wanted to revive a system he’d used to manage sales and campaigns for customers. I already had a Blazor storefront in Coffee Shop, an experiment I was working on in my spare time.",
+                    "I had a head start. In my spare time I’d been building Coffee Shop, a small Blazor shop for selling coffee and pastries.",
                     "I adapted parts of that storefront and built an ASP.NET Core backend that used SQL queries and stored procedures to read from the existing database. I could show the owner how a new interface could work with the data he already had.",
                     "Seeing the integration helped him decide to hire me full time to build the commerce platform."
                 ]
@@ -171,7 +196,7 @@
             "independent:showroom": {
                 "title": "When Showroom helped me land an assignment",
                 "paragraphs": [
-                    "I built Showroom to help consultants present their work to prospective customers. In the end, it did that for me. The owner of Nordengren AI saw what I’d built and hired me through ESSIQ to design an insurance website.",
+                    "It turned out that the best example of my own work was Showroom itself. After seeing it, the owner of Nordengren AI hired me through ESSIQ to design an insurance website.",
                     "Another personal project, Coffee Shop, helped me show him what I could build behind the interface. I adapted parts of it into a storefront for his old sales database. That work led to a full-time job."
                 ]
             }
@@ -192,7 +217,7 @@
         "experiences": ["experience:Nordengren AI:2020-05-01:Senior Software Developer"],
         "skills": ["Product Engineering"],
         "paragraphs": [
-            "Working directly with the owner of Nordengren AI was both rewarding and demanding. I enjoyed taking part in business decisions and turning his ideas into working software. As the sole developer, I had a heavy workload, and priorities could change quickly.",
+            "I enjoyed being part of business decisions and turning the owner’s ideas into working software. The workload was heavy, though, and priorities could change quickly.",
             "We offered our commerce platform as a service, and clients were waiting to start using it. The business owner weighed what they needed against how soon they needed it and decided when the software was “good enough” to release.",
             "I learned to balance my technical ambitions with what clients needed on the day we deployed. Once they could use the service, I could improve it one release at a time. That lesson, along with my experience building Showroom, still shapes how I approach new projects."
         ]
@@ -218,6 +243,15 @@
             "BankID",
             "Authentication"
         ],
+        "perspectives": {
+            "experience:Nordengren AI:2020-02-01:Software Developer:project:0:Insurance commerce website": {
+                "title": "Signing an insurance policy with BankID",
+                "paragraphs": [
+                    "The policy a customer chose determined which questions I needed to ask on the next screen. For car insurance, for example, I needed the vehicle’s registration number.",
+                    "I built the forms in Blazor and connected them to BankID so the customer could sign the policy. I used BankID again in My Pages, this time to verify the customer’s identity before showing their policies."
+                ]
+            }
+        },
         "paragraphs": [
             "I worked with the owner of Nordengren AI on an insurance website for one of his clients. The details we needed from a customer depended on the policy they chose. For car insurance, for example, the customer had to enter the vehicle’s registration number.",
             "I built the screens in Blazor and integrated BankID for two different tasks. Customers used it to sign the policy they chose and, later, to sign in to My Pages to view their policies."
@@ -253,6 +287,14 @@
             "Monolithic Architecture",
             "Software Architecture"
         ],
+        "perspectives": {
+            "experience:Telavox:2023-03-27:Software Developer:project:0:Telecommunications platform": {
+                "title": "Mapping a telecommunications monolith",
+                "paragraphs": [
+                    "To understand how a change in one part of the application affected another, I traced the connections through the code. I drew diagrams as I went and shared them in Confluence so the team could follow the same paths."
+                ]
+            }
+        },
         "paragraphs": [
             "As I worked on customer accounts and service provisioning, I traced how the different parts of the Telavox monolith connected. I drew diagrams as I went and shared them in Confluence so the team could follow those connections too."
         ],
@@ -326,8 +368,23 @@
             "Windows Phone",
             "Apache Cordova"
         ],
+        "perspectives": {
+            "experience:Ericsson:2012-01-01:Software Developer:project:ev-charging": {
+                "title": "Paying for a charge from a phone",
+                "paragraphs": [
+                    "We tried a payment flow where the driver could top up an account and use the balance to pay for charging. I built a native Windows Phone prototype in C# and explored a second way to build the same flow using HTML, JavaScript and Cordova."
+                ]
+            },
+            "experience:Ericsson:2012-06-01:Software Developer:project:ev-charging": {
+                "title": "From the phone to the web portal",
+                "paragraphs": [
+                    "During the university project, I worked on the mobile payment app. My teammates used Ericsson’s internal software components to work on the portal and connect the charging station to the device manager.",
+                    "Over the summer I continued developing the mobile clients and began contributing to the portal as well. It gave users an overview of the charging system and let them control it from a browser."
+                ]
+            }
+        },
         "paragraphs": [
-            "How could a driver pay to charge an electric vehicle from a phone? That was my part of a university project with Ericsson. Other members of the team worked on connecting the charging post to the existing system.",
+            "How could a driver pay to charge an electric vehicle from a phone? That was the question I took on in a university project at Ericsson. While I built the payment app, my teammates worked on the web portal and connected the charging station to the device manager using Ericsson’s internal software components.",
             "We tried a flow where the driver could top up an account and use the balance to pay for charging. I built a native Windows Phone prototype in C# and explored a second approach using HTML, JavaScript and Cordova.",
             "When the university project ended in June, I stayed on at Ericsson for the summer. I continued building the mobile clients and also contributed to the web portal for the same prototype."
         ]
@@ -391,8 +448,8 @@
         "projects": ["independent:time-report"],
         "skills": ["Domain Modelling"],
         "paragraphs": [
-            "As a subcontractor, I sometimes had to report the same hours to several companies involved in an assignment. That got me interested in how a timesheet works from the point of view of the person filling it in.",
-            "In TimeReport, I started with the projects a person belonged to and the activities they could report time against. Each entry linked the hours to an activity. I also brought expense reporting into the application."
+            "As a subcontractor, I sometimes had to report the same hours to several companies involved in an assignment. After entering the same information over and over, I became curious about how I’d design a timesheet myself.",
+            "I worked backwards from the person filling in the timesheet. Which projects did they belong to? What activities could they report time against on each one? In the model I ended up with, each time entry belonged to an activity."
         ]
     },
     "bringing-apps-together": {
@@ -407,7 +464,7 @@
             "Building the commerce platform at Nordengren AI left me with ideas I hadn’t had time to try. With YourBrand, I could take the time to think through my own designs and put them to the test in code. I wanted to learn how to organise a large business system by building one myself.",
             "I’d built Finance App, Product Catalog and TimeReport as separate applications using Blazor and ASP.NET Core. While consulting at Skymill, I saw a group of interns working on a business system. It got me thinking about how my own applications could work together.",
             "A consulting business gave me a concrete example. Showroom could present consultants to customers, TimeReport could record their hours and Finance App could handle invoicing.",
-            "I brought those three applications together behind a shared portal in YourBrand. Later, I forked YourBrand to explore another business case in eShop, this time bringing Product Catalog and Finance together around an online purchase."
+            "I brought Showroom, TimeReport and Finance App together behind one portal."
         ]
     },
     "forking-eshop": {
@@ -415,6 +472,15 @@
         "topics": ["E-commerce", "Domain modelling"],
         "projects": ["independent:eshop", "independent:yourbrand"],
         "skills": ["Domain Modelling"],
+        "perspectives": {
+            "independent:yourbrand": {
+                "title": "Bringing sales and ordering back into YourBrand",
+                "paragraphs": [
+                    "I forked YourBrand to build an online store called eShop. I kept Product Catalog and Finance, left out the modules I didn’t need and added sales and ordering.",
+                    "By 2024, I wanted to develop the store and the rest of the system in one place again. The difficult part of the merge was reconciling changes I’d made to the original modules while building the storefront and its administration portal."
+                ]
+            }
+        },
         "paragraphs": [
             "I forked YourBrand to focus on running an online store. I called the fork eShop and left out the parts I didn’t need. I already had Product Catalog and Finance. Building the new modules for handling sales and orders gave me a way to bring those parts together around a purchase.",
             "I built the storefront for customers and the administration portal for managing the store. I thought back to the restaurant ordering apps I’d used. A pizza was a useful example. I’d already explored how to define product options in Product Catalog. Now I had to work out how a customer’s choice of toppings changed the price and how those choices would appear on the order.",
@@ -437,6 +503,28 @@
             "CQRS",
             "MudBlazor"
         ],
+        "perspectives": {
+            "independent:showroom": {
+                "title": "Separating the work of viewing and editing a profile",
+                "paragraphs": [
+                    "Showroom was my first project with MediatR. A manager looking up a consultant’s profile and a consultant editing it needed different things from the application. I gave each task its own request and handler. I later used the same approach on the commerce platform at Nordengren AI.",
+                    "I kept developing Showroom independently. When I moved it into YourBrand, I replaced the original Bootstrap interface with MudBlazor so the profiles would fit the rest of the portal."
+                ]
+            },
+            "independent:yourbrand": {
+                "title": "Fitting consultant profiles into the portal",
+                "paragraphs": [
+                    "Showroom already let a consultant edit a profile and a manager share it with a prospective client. I’d built those screens with Blazor and Bootstrap. To make them feel like part of the portal, I rewrote them using the same MudBlazor components as the other modules."
+                ]
+            },
+            "experience:ESSIQ AB:2018-04-01:Software Engineer": {
+                "title": "Building Showroom between assignments",
+                "paragraphs": [
+                    "Between client assignments at ESSIQ, I worked on a problem close to home. How could a manager show a prospective customer which consultants were available and what they could do?",
+                    "I used ESSIQ’s branding for the first version of Showroom. Consultants could keep their own profiles up to date, and managers could share them with customers for feedback. I continued developing the application independently after leaving ESSIQ."
+                ]
+            }
+        },
         "paragraphs": [
             "Between consulting assignments at ESSIQ, I started building Showroom as a way to present consultants to prospective customers. The first version carried ESSIQ’s branding. A consultant could update a profile, and a manager could share it with a customer for feedback.",
             "I built the interface in Blazor with Bootstrap. It was my first time using MediatR. Viewing a profile and editing it were separate tasks, each with its own request and handler. I later drew on that approach when designing the commerce platform for Nordengren AI.",

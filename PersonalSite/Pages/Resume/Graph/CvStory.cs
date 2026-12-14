@@ -8,7 +8,7 @@ public sealed record CvStory(
     string[]? Topics = null,
     string? Period = null,
     string? SortDate = null,
-    string? Experience = null,
+    string[]? Experiences = null,
     string[]? Projects = null,
     string[]? Skills = null,
     string? Next = null,

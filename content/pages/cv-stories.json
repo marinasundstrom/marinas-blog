@@ -15,7 +15,7 @@
         "topics": ["End-to-end testing"],
         "period": "2014",
         "sortDate": "2014",
-        "experience": "experience:Teleservice Skåne AB:2014-01-01:Software Developer",
+        "experiences": ["experience:Teleservice Skåne AB:2014-01-01:Software Developer"],
         "skills": [
             "Hardware Integration",
             "Desktop application development"
@@ -199,7 +199,7 @@
         "topics": ["Prototyping"],
         "period": "Spring 2012",
         "sortDate": "2012",
-        "experience": "experience:Ericsson:2012-01-01:Software Developer",
+        "experiences": ["experience:Ericsson:2012-01-01:Software Developer"],
         "skills": [
             "Mobile development",
             "Windows Phone",

@@ -244,13 +244,13 @@ for ongoing work. Without ranges, the timeline uses the story’s sort date
 or falls back to the linked project or role dates.
 
 [cv-stories.json](content/pages/cv-stories.json) adds first-person narratives to
-selected Interactive CV articles. Only the interactive view loads this file, as a
+selected Interactive CV articles. The Interactive CV and timeline load this file as a
 dictionary of [CvStory](PersonalSite/Pages/Resume/Graph/CvStory.cs) records.
 If stories are unavailable, articles still show the standard descriptions.
 
 Give each story a stable lowercase ID such as `solid-my-pages`, a `title`
 and a list of plain-text `paragraphs`. Link it to one or more articles using
-`experience` (one role ID), `projects` (an ordered array of project IDs)
+`experiences` (an ordered array of role or employment IDs), `projects` (an ordered array of project IDs)
 and `skills` (an array of skill names). Choose skills the story actually
 illustrates and register them on the relevant role or project. The site displays the
 same text on each linked article. It never imports all the skills from a project.
@@ -267,9 +267,12 @@ are multiple stories. Use `sortDate`
 latest known date. Otherwise the first project or its role supplies the date.
 Ongoing work sorts as most recent. Ties keep catalog order.
 
-For a story about a specific work project, omit `experience` unless the role
-article should also include the full story. Skill pages still show the role
-and dates from the first linked work project’s parent experience.
+For a project story, omit `experiences` unless a role should also contain the
+full story. Skill pages link to the projects’ parent roles automatically.
+For work spanning roles or employments, list the IDs in `experiences` on
+one story and give it its own `period` and `sortDate`. Use `next` for a
+follow-up that should only be linked. Each story appears once in the index
+and timeline, regardless of how many articles share it.
 
 The story index links to the first project, falling back to the experience or
 first skill. The fragment `#story-solid-my-pages` identifies the same heading

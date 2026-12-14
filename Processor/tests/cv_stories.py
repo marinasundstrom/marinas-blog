@@ -156,29 +156,31 @@ for key, story in stories.items():
     for span in story.get("timelinePeriods", []):
         assert isinstance(span["start"], int) and 1 <= span["start"] <= span.get("end", 9999) <= 9999, key
     assert "project" not in story, (key, "Use projects")
-    role = story.get("experience")
+    assert "experience" not in story, (key, "Use experiences")
+    roles = story.get("experiences", [])
+    assert isinstance(roles, list) and len(roles) == len(set(roles)), key
+    if len(roles) > 1:
+        assert story.get("period") and story.get("sortDate"), key
     linked = story.get("projects", [])
     assert isinstance(linked, list) and len(linked) == len(set(linked)), key
     evidence = set()
-    if role:
+    for role in roles:
         assert role in experiences, (key, role)
         evidence.update(experiences[role].get("skills", {}))
     for project in linked:
         assert project in projects, (key, project)
-        if role and project.startswith("experience:"):
-            assert project.startswith(role + ":project:"), (key, project)
         evidence.update(projects[project].get("skills", {}))
     tags = story.get("skills", [])
-    assert role or linked or tags, key
+    assert roles or linked or tags, key
     assert isinstance(tags, list) and len(tags) == len(set(tags)), key
     for skill in tags:
         assert skill in skills, (key, skill)
-        if role or linked:
+        if roles or linked:
             assert skill in evidence, (key, skill, "missing from linked role or projects")
     if "next" in story:
         assert story["next"] in nodes, key
 
 for strength in read("working-profile")["strengths"]:
     story = stories[strength["story"]]
-    assert strength["node"] in [story.get("experience"), *story.get("projects", [])], strength["node"]
+    assert strength["node"] in [*story.get("experiences", []), *story.get("projects", [])], strength["node"]
 print(f"{len(stories)} CV stories with valid references.")

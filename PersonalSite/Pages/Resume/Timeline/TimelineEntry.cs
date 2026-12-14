@@ -105,7 +105,7 @@ internal record TimelineEntry(Track Track, DateTime? Start, int? LastYear, strin
 
         foreach (var (key, story) in stories)
         {
-            var target = story.Projects?.FirstOrDefault() ?? story.Experience
+            var target = story.Projects?.FirstOrDefault() ?? story.Experiences?.FirstOrDefault()
                 ?? (story.Skills?.FirstOrDefault() is { } skill ? CompetencyGraphBuilder.SkillId(skill) : null);
             if (target is null) continue;
             var (start, lastYear, period, label) = sources.GetValueOrDefault(target);

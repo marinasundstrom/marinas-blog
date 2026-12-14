@@ -455,8 +455,12 @@ graph ID. The Interactive CV shows both directions.
 - The cleaning businesses’ websites list the commerce platform in
   `integratesWith`, an array of project IDs. These systems work together
   and remain separate projects.
-- Showroom has `"integratedInto": "independent:yourbrand"` because its
-  functionality became part of YourBrand.
+- Use `integratedInto` for functionality that became part of another project.
+  Map destination IDs to short notes about what each project incorporated,
+  or `null` for a bare link. Finance App lists both YourBrand and eShop.
+- Use `rewriteOf` for the original project when rewriting its functionality.
+  The cloud rewrite references eShop here and lists YourBrand separately
+  under `integratedInto` for the modules that went back into the main project.
 - The Nordengren AI commerce platform has an `influencedBy` map keyed by
   `independent:showroom`. The value is a short note explaining the technical
   influence, or `null` to show just the link.

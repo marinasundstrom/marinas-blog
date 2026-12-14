@@ -339,8 +339,10 @@ public static class CompetencyGraphBuilder
                 AddEdge(id, platformId, "clientCaseFor");
             foreach (var otherId in project.IntegratesWith)
                 AddEdge(id, otherId, "integratesWith");
-            if (project.IntegratedInto is { } target)
-                AddEdge(id, target, "integratedInto");
+            foreach (var (target, note) in project.IntegratedInto)
+                AddEdge(id, target, "integratedInto", description: note);
+            if (project.RewriteOf is { } original)
+                AddEdge(id, original, "rewriteOf");
         }
 
         var products = projects.Where(p => !string.IsNullOrWhiteSpace(p.Project.ProductId))

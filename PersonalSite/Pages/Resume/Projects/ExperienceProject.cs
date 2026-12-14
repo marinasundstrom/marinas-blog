@@ -44,7 +44,10 @@ public class ExperienceProject
     public string[] IntegratesWith { get; set; } = [];
 
     [JsonPropertyName("integratedInto")]
-    public string? IntegratedInto { get; set; }
+    public Dictionary<string, string?> IntegratedInto { get; set; } = [];
+
+    [JsonPropertyName("rewriteOf")]
+    public string? RewriteOf { get; set; }
 
     [JsonPropertyName("activities")]
     public CvActivity[] Activities { get; set; } = [];

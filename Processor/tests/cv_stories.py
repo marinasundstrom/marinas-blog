@@ -114,7 +114,12 @@ for key, project in projects.items():
     integrations = project.get("integratesWith", [])
     assert isinstance(integrations, list) and len(integrations) == len(set(integrations)), key
     references.extend(integrations)
-    for field in ("integratedInto", "clientCaseFor"):
+    modules = project.get("integratedInto", {})
+    assert isinstance(modules, dict), key
+    for target, note in modules.items():
+        assert note is None or (isinstance(note, str) and note.strip()), (key, target)
+        references.append(target)
+    for field in ("rewriteOf", "clientCaseFor"):
         if field in project:
             references.append(project[field])
     for target in references:

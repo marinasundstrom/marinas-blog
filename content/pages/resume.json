@@ -3051,7 +3051,9 @@
         },
         {
             "id": "showroom",
-            "integratedInto": "independent:yourbrand",
+            "integratedInto": {
+                "independent:yourbrand": "I brought Showroom’s consultant profiles into the YourBrand portal and rebuilt the interface with MudBlazor."
+            },
             "title": "Showroom",
             "subtitle": "Presenting consultants to prospective customers",
             "type": "Independent",
@@ -3289,7 +3291,10 @@
             "endDate": "2022-05",
             "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/finance-app",
-            "integratedInto": "independent:yourbrand",
+            "integratedInto": {
+                "independent:yourbrand": "Finance App became YourBrand’s module for bookkeeping and invoicing.",
+                "independent:eshop": "I connected Finance to the new sales and ordering modules in eShop so I could follow a purchase through to invoicing."
+            },
             "influencedBy": {
                 "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I had worked on accounting and invoicing as part of Nordengren AI’s commerce platform."
             },
@@ -3329,7 +3334,10 @@
             "endDate": "2022-01",
             "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/product-catalog",
-            "integratedInto": "independent:yourbrand",
+            "integratedInto": {
+                "independent:yourbrand": "Product Catalog gave YourBrand a way to define products, variants and prices.",
+                "independent:eshop": "I used Product Catalog in eShop to let customers configure a product and see how their choices affected the price."
+            },
             "influencedBy": {
                 "independent:finance-app": "Working on Finance App prompted me to try building a product configurator with the same technologies.",
                 "independent:coffee-shop": "I had explored product variants and discounts in Coffee Shop.",
@@ -3371,7 +3379,9 @@
             "endDate": "2022-02",
             "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/TimeReport",
-            "integratedInto": "independent:yourbrand",
+            "integratedInto": {
+                "independent:yourbrand": "I brought TimeReport into the shared portal so consultants could record hours against project activities."
+            },
             "influencedBy": {
                 "independent:finance-app": "I followed up Finance App and Product Catalog with a time reporting application using the same technologies."
             },
@@ -3413,7 +3423,9 @@
             "endDate": "2024-03",
             "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/eShop",
-            "integratedInto": "independent:yourbrand",
+            "integratedInto": {
+                "independent:yourbrand": "I forked YourBrand to build eShop, then merged the storefront, administration portal and new sales and ordering modules back into YourBrand."
+            },
             "description": "I built an online store and an administration portal in a fork of YourBrand. I added sales and order handling to bring the existing product catalogue and finance modules together. I later merged the work back into YourBrand.",
             "skills": {
                 "ASP.NET Core": {
@@ -3447,7 +3459,10 @@
             "endDate": "2024-03",
             "repositorySkills": ["Blazor", "ASP.NET Core", "Microsoft Azure", "Azure Container Apps", "Azure Service Bus", "Azure Entra", "Azure Key Vault", "Azure Container Registry", "Bicep", "GitHub Actions"],
             "repository": "https://github.com/marinasundstrom/yourbrand_new_old",
-            "integratedInto": "independent:yourbrand",
+            "rewriteOf": "independent:eshop",
+            "integratedInto": {
+                "independent:yourbrand": "I brought the rewritten application modules back into YourBrand and kept the Azure deployment separate."
+            },
             "description": "I rewrote parts of eShop for .NET 8 to explore how Azure services fit together. I wanted to set up the infrastructure myself, from deploying the storefront and APIs on Azure Container Apps to deciding which resources each service could access. In 2024 I brought application modules back into YourBrand and kept the Azure deployment separate.",
             "skills": {
                 "Microsoft Azure": {

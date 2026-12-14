@@ -161,12 +161,8 @@
                     "longDescription": "Mina sidor (My Pages) gives Solid Försäkring customers access to their insurance policies. On Itm8’s team, I worked on the Blazor screens customers use and the APIs that connect them to the insurer’s existing services.",
                     "achievements": [
                         {
-                            "title": "Blazor application foundation",
-                            "description": "Established the initial application structure and helped colleagues adopt Blazor."
-                        },
-                        {
-                            "title": "BankID authentication",
-                            "description": "Integrated BankID sign-in and contributed unit tests for the Blazor authentication services."
+                            "title": "Reusable Blazor components",
+                            "description": "I turned the supplied designs into components the team could reuse across the portal."
                         }
                     ],
                     "skills": {
@@ -340,8 +336,12 @@
                     "description": "I investigated how to coordinate the deletion of outdated customer data across business systems while leaving each system responsible for removing its own records.",
                     "achievements": [
                         {
-                            "title": "Event-driven data cleanup",
-                            "description": "Designed a messaging-based approach using RabbitMQ to notify downstream systems of user data requiring deletion, allowing each system to manage its own cleanup."
+                            "title": "Customer records",
+                            "description": "I helped compile customer records from several business areas to identify where personal data was held."
+                        },
+                        {
+                            "title": "Deletion requests",
+                            "description": "I worked with colleagues on a design for sending deletion requests from the main customer system to the other systems through RabbitMQ."
                         }
                     ],
                     "skills": {
@@ -366,8 +366,8 @@
             ],
             "achievements": [
                 {
-                    "title": "Architecture documentation",
-                    "description": "Mapped the application architecture and shared system diagrams with colleagues."
+                    "title": "Architecture diagrams",
+                    "description": "I traced the connections between parts of the Java application and published diagrams in Confluence for other developers to use."
                 }
             ],
             "industries": [
@@ -416,8 +416,8 @@
                     "description": "The marketplace used independently deployed components. I worked on the pages customers saw and the pipeline that processed product updates.",
                     "achievements": [
                         {
-                            "title": "Product-data integration",
-                            "description": "Extended the Azure Functions processing pipeline to make new product information available on product pages."
+                            "title": "Product data contracts",
+                            "description": "I traced a new field through the processing pipeline and updated the Azure Functions data contracts so the field reached the product page."
                         }
                     ],
                     "skills": {
@@ -563,8 +563,8 @@
                     "longDescription": "When I joined HSB’s apartment transfer project, the team had already designed much of the backend. I worked on bringing records from existing databases into our service, which exchanged messages with services other teams were building.",
                     "achievements": [
                         {
-                            "title": "Legacy data integration",
-                            "description": "Worked on importing information from existing databases into the new service."
+                            "title": "Service messaging",
+                            "description": "I used MassTransit to send and receive messages over Azure Service Bus in the apartment transfer service."
                         }
                     ],
                     "skills": {
@@ -754,32 +754,16 @@
                     "longDescription": "Each client had its own website. I built the APIs that brought their orders into a shared service, where I modelled deliveries, payments and invoices. The service also had to handle subscriptions.",
                     "achievements": [
                         {
-                            "title": "Customer and address management",
-                            "description": "Developed customer and address models and address lookup for customer-facing forms."
+                            "title": "Address lookup",
+                            "description": "I built a lookup that let customers booking window cleaning search for their property in a database of Swedish addresses."
                         },
                         {
-                            "title": "Storefront APIs",
-                            "description": "Built APIs supporting customer-facing commerce applications."
+                            "title": "WordPress bookings",
+                            "description": "I built a WordPress plugin that connected a client’s booking form to the commerce platform."
                         },
                         {
-                            "title": "Orders and subscriptions",
-                            "description": "Designed order and subscription models and implemented recurrence and delivery generation."
-                        },
-                        {
-                            "title": "Payments and invoicing",
-                            "description": "Developed functionality for representing payments and invoices."
-                        },
-                        {
-                            "title": "PDF invoice generation",
-                            "description": "Built Razor-based invoice templates rendered to PDF for customer invoicing."
-                        },
-                        {
-                            "title": "Accounting and tax-related functionality",
-                            "description": "Worked on accounting-data presentation and ROT/RUT reporting flows."
-                        },
-                        {
-                            "title": "WordPress integration",
-                            "description": "Built customer websites using WordPress and developed booking and commerce integration functionality."
+                            "title": "ROT and RUT requests",
+                            "description": "I modelled the amounts the customer would pay and the business would request from the Swedish Tax Agency."
                         }
                     ],
                     "skills": {
@@ -867,12 +851,8 @@
             ],
             "achievements": [
                 {
-                    "title": "Platform architecture",
-                    "description": "Designed and implemented the overall technical solution as the sole developer."
-                },
-                {
-                    "title": "Source control",
-                    "description": "Introduced Git into the development workflow."
+                    "title": "Version control",
+                    "description": "I introduced Git to track changes to the codebase."
                 }
             ],
             "industries": [
@@ -923,16 +903,6 @@
                     },
                     "description": "I built an insurance website where customers could browse policies, sign with BankID and view their cover in My Pages.",
                     "longDescription": "I worked directly with the business owner on the design of an insurance website for one of his clients. The site had to serve people shopping for cover as well as existing customers returning to check their policies.",
-                    "achievements": [
-                        {
-                            "title": "Policy selection",
-                            "description": "Built forms that collected the details needed for each type of insurance, including the registration number for car insurance."
-                        },
-                        {
-                            "title": "Signing and sign-in",
-                            "description": "Integrated BankID for signing policies and authenticating customers on My Pages."
-                        }
-                    ],
                     "skills": {
                         ".NET": {},
                         "C#": {
@@ -1058,15 +1028,15 @@
                     "achievements": [
                         {
                             "title": "Codebase consolidation",
-                            "description": "Played a central role in merging two repositories into a shared solution and restructuring duplicated projects."
+                            "description": "I helped bring two diverging repositories back into one solution by merging duplicate projects and reorganising the code."
                         },
                         {
-                            "title": "Database migration tooling",
-                            "description": "Assisted in developing a WPF migration tool."
+                            "title": "Database upgrades",
+                            "description": "I helped a colleague build a WPF tool for service staff to inspect and prepare customer databases before an upgrade. We used the MVVM toolkit I had developed as a side project."
                         },
                         {
-                            "title": "Automated UI testing",
-                            "description": "Explored automated UI testing for WPF tools."
+                            "title": "UI test evaluation",
+                            "description": "I explored ways to automate tests of the WPF tools."
                         }
                     ],
                     "skills": {
@@ -1135,7 +1105,7 @@
             "achievements": [
                 {
                     "title": "Contract testing with Pact",
-                    "description": "I investigated whether teams could use Pact to record the API requests and responses their applications relied on. The service team could then check a proposed change against those examples."
+                    "description": "I investigated whether service teams could use Pact to check proposed API changes against the requests and responses client applications relied on."
                 }
             ],
             "skills": {
@@ -1258,12 +1228,8 @@
                     "description": "I worked on the embedded configuration screens where installers selected lock settings and authentication methods.",
                     "achievements": [
                         {
-                            "title": "Smart-lock integration",
-                            "description": "Implemented the user-interface integration for SimonsVoss smart locks."
-                        },
-                        {
-                            "title": "Access-control configuration",
-                            "description": "Added support for additional door-lock configurations and authentication methods."
+                            "title": "Installer settings",
+                            "description": "I extended the configuration screens so installers could choose authentication methods beyond cards and tags."
                         }
                     ],
                     "skills": {
@@ -1370,8 +1336,8 @@
                     "description": "I connected the Episerver intranet to an external search platform through ASP.NET Web API and built the browser interface for displaying results, including classified information.",
                     "achievements": [
                         {
-                            "title": "Authenticated enterprise search",
-                            "description": "Implemented the API integration and browser-side search experience, including authenticated access to protected content."
+                            "title": "Protected search results",
+                            "description": "I implemented authenticated access to classified results through the search API."
                         }
                     ],
                     "skills": {
@@ -1532,8 +1498,8 @@
                     "description": "I maintained and extended the charter booking application. I explored whether we could replace the Web Forms interface while continuing to use the existing database and stored procedures.",
                     "achievements": [
                         {
-                            "title": "Incremental modernization prototype",
-                            "description": "Built a prototype ASP.NET and Knockout.js interface using the existing database and stored procedures."
+                            "title": "Booking interface prototype",
+                            "description": "I built an ASP.NET and Knockout.js prototype that called the existing SQL Server stored procedures."
                         }
                     ],
                     "skills": {
@@ -1631,12 +1597,6 @@
                         "Internal systems": {}
                     },
                     "description": "I developed and maintained TBR, an internal system for broadband and fibre provisioning that integrated with customer registers and the ticketing and incident system.",
-                    "achievements": [
-                        {
-                            "title": "Provisioning and incident workflows",
-                            "description": "Connected broadband and fibre provisioning workflows with customer records and support tickets."
-                        }
-                    ],
                     "skills": {
                         "System Integration": {
                             "description": "Integrated TBR with customer registers and the ticketing and incident system.",
@@ -1755,8 +1715,8 @@
             ],
             "achievements": [
                 {
-                    "title": "Productization",
-                    "description": "Helped prepare BLIS Messenger for commercial release."
+                    "title": "BLIS Messenger acceptance testing",
+                    "description": "A colleague and I ran through the agreed acceptance tests to verify changes before delivery."
                 }
             ],
             "industries": [
@@ -1856,8 +1816,8 @@
                     },
                     "achievements": [
                         {
-                            "title": "Testing with the product specialist",
-                            "description": "We checked that messages reached the intended devices and that the controller triggered the configured actions."
+                            "title": "Hardware testing",
+                            "description": "I tested Messenger with the product specialist, comparing the text we sent with what arrived on a TETRA radio or POCSAG pager."
                         }
                     ]
                 },
@@ -2712,16 +2672,12 @@
             },
             "achievements": [
                 {
-                    "title": "Candidate matching interface",
-                    "description": "Developed a swipe-based interface for reviewing candidates against selected technology and experience criteria."
+                    "title": "Local storage",
+                    "description": "I used Entity Framework Core and SQLite to store search criteria and candidate decisions on the phone."
                 },
                 {
-                    "title": "Local application state",
-                    "description": "Implemented local persistence for recruitment criteria and candidate decisions."
-                },
-                {
-                    "title": "Recruitment service integration",
-                    "description": "Integrated the mobile client with candidate data from a service API and later added a replacement API using sample data."
+                    "title": "Recruitment data",
+                    "description": "I connected the app to the recruitment service’s REST API to retrieve candidates and the technologies recruiters could filter by."
                 }
             ]
         },
@@ -2915,20 +2871,8 @@
             },
             "achievements": [
                 {
-                    "title": "Weather API integration",
-                    "description": "Implemented forecast retrieval from SMHI for Itm8 office locations in Sweden and Denmark."
-                },
-                {
-                    "title": "Generated API client",
-                    "description": "Created an OpenAPI specification and generated the client used by the Blazor application with NSwag."
-                },
-                {
-                    "title": "Concurrent forecast retrieval",
-                    "description": "Improved retrieval of multiple office forecasts using Task.WhenAll rather than sequential requests."
-                },
-                {
-                    "title": "Unit and endpoint tests",
-                    "description": "I wrote unit tests and tested how the API endpoints handled failed requests."
+                    "title": "Forecast requests",
+                    "description": "I matched office locations from a JSON file with SMHI forecasts and used Task.WhenAll to fetch forecasts for multiple offices concurrently."
                 }
             ]
         },

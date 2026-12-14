@@ -74,6 +74,12 @@ Keep supporting skills and their notes available for readers who want detail.
 | Work context | Documented conditions such as a small team, cross-team work or a regulated environment. Experience in a setting does not imply a preference for it. |
 | Story | An optional account of a decision, test, trade-off or difficulty that adds something to the summary. |
 
+Read each key contribution after the introduction and stories. What does
+the reader learn from this bullet? Name the change I made and, when known,
+who used it or what it enabled. Distinguish work I implemented from work I
+helped with or investigated. If the story already covers the change, look
+for another concrete contribution or leave the section out.
+
 A technology can belong in the summary when it explains the responsibility.
 Helping colleagues get started with Blazor is a good example. A list of every
 library used on the portal belongs in the skills section.

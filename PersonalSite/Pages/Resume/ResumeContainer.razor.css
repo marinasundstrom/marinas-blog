@@ -2,8 +2,16 @@
     --cv-reading-width: 57.5rem;
 }
 
-.resume-container:not(.wide) {
-    max-width: calc(var(--cv-reading-width) + var(--bs-gutter-x));
+@media (min-width: 768px) {
+    .cv-header:has(.cv-contact) > div { flex: 1 1 0; min-width: 0; }
+}
+
+.cv-contact a { color: var(--site-accent); }
+
+.resume-container ::deep .cv-intro {
+    max-width: 74ch;
+    color: var(--bs-secondary-color);
+    line-height: 1.65;
 }
 
 .cv-header {
@@ -20,6 +28,7 @@
 .cv-header > div { max-width: min(100%, 44rem); }
 
 .cv-headline {
+    color: var(--site-accent);
     margin: .35rem 0 0;
     font-size: clamp(1.15rem, 2vw, 1.4rem);
     font-weight: 600;
@@ -115,6 +124,10 @@
         flex: 1 1 auto;
         padding-inline: .5rem;
         font-size: var(--text-sm);
+    }
+    .resume-container ::deep .cv-modes:has(> button:nth-child(3)) button {
+        padding-inline: clamp(.35rem, 2vw, .75rem);
+        font-size: .8125rem;
     }
     .cv-header nav { width: 100%; }
     .cv-header nav a { flex: auto; text-align: center; padding-inline: .35rem; }

@@ -14,7 +14,7 @@
     flex-wrap: wrap;
     align-items: end;
     gap: .75rem;
-    margin-block: 1.5rem;
+    margin-block: 1rem 1.5rem;
 }
 
 .filters label, #category-label {
@@ -128,7 +128,7 @@
 .year {
     display: grid;
     grid-template-columns: 7rem 1fr;
-    border-top: 1px solid var(--bs-border-color);
+    border-top: 1px solid var(--site-rule);
     padding-block: 1.5rem;
 }
 
@@ -168,15 +168,34 @@
     overflow-wrap: anywhere;
 }
 
+.period { font-variant-numeric: tabular-nums; }
 .kind, .period { padding-top: .1rem; }
-.title { font-weight: 600; color: var(--bs-body-color); font-size: 1rem; }
+.title { font-weight: 600; color: var(--site-accent); font-size: 1rem; }
 .detail { grid-column: 2; }
-.year a:is(:hover, :focus-visible) .title { color: var(--bs-link-color); text-decoration: underline; }
+.year a:is(:hover, :focus-visible) .title { text-decoration: underline; text-underline-offset: .18em; }
 
 @media (max-width: 991.98px) {
     .year { grid-template-columns: 1fr; gap: 1rem; padding-block: 1.25rem; }
     .year a { grid-template-columns: auto 1fr; font-size: .825rem; gap: .2rem .6rem; }
     .period { grid-area: 1 / 2; text-align: right; }
     .title, .detail { grid-column: 1 / -1; }
-    .filters > label, .categories { flex: 1 1 auto; }
+}
+
+@media (max-width: 575.98px) {
+    .filters {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 7.25rem;
+        gap: .45rem .5rem;
+        margin-bottom: 1rem;
+    }
+    .categories { min-width: 0; }
+    .categories .dropdown-menu { width: min(17rem, 90vw); }
+    .filters .form-select {
+        padding-inline: .5rem 1.65rem;
+        background-position: right .4rem center;
+        font-size: .875rem;
+    }
+    .filters .project-filter, .filters > button { grid-column: 1 / -1; }
+    .filters > button { justify-self: start; padding-inline: 0; }
+    .project-filter input { width: 1.125rem; height: 1.125rem; }
 }

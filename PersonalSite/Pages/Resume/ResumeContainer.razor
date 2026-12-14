@@ -2,7 +2,7 @@
 @inject IJSRuntime JS
 @inject ILogger<ResumeContainer> Logger
 
-<div @ref="container" class="container resume-container @(NavigationItems is not null || CurrentPath is "/cv" or Graph.InteractiveCvPage.CanonicalPath or Timeline.TimelinePage.CanonicalPath ? "wide" : null)">
+<div @ref="container" class="container resume-container">
     <header class="cv-header @(Profile is null ? "d-print-none" : null)">
         @if (!HideTitle)
         {

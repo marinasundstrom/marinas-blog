@@ -820,7 +820,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         .attr("type", "search").attr("role", "combobox").attr("autocomplete", "off")
         .attr("aria-autocomplete", "list").attr("aria-controls", listId).attr("aria-expanded", "false")
         .attr("class", "form-control")
-        .attr("placeholder", "Search nodes, separated by commas…").property("value", initialQuery);
+        .attr("placeholder", "Separate terms with commas…").property("value", initialQuery);
     const matches = field.append("div").attr("class", "graph-matches").property("hidden", true);
     const matchCount = matches.append("small").attr("role", "status");
     const results = matches.append("div").attr("role", "listbox").attr("id", listId)

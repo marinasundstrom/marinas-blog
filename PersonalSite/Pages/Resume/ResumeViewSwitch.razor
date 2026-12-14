@@ -1,10 +1,10 @@
 @typeparam TValue
 
-<div class="view-switch d-print-none" role="group" aria-label="@Label">
+<div class="cv-modes d-print-none" role="group" aria-label="@Label">
     @foreach (var (value, text) in Options)
     {
         var selected = EqualityComparer<TValue>.Default.Equals(value, Value);
-        <button type="button" class="btn btn-sm @(selected ? "btn-secondary" : "btn-outline-secondary")"
+        <button type="button"
                 aria-pressed="@(selected ? "true" : "false")" @onclick="() => ValueChanged.InvokeAsync(value)">@text</button>
     }
 </div>

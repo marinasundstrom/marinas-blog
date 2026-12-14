@@ -1,7 +1,6 @@
-@page "/cv/interactive"
-@page "/cv/interactive/{Kind}/{Slug}"
+@page "/cv/graph"
+@page "/cv/graph/{Kind}/{Slug}"
 @using System.Text.RegularExpressions
-@page "/cv/competency-graph"
 @using System.Text.Json
 @inject ResumeService Resumes
 
@@ -31,7 +30,7 @@
 </ResumeContainer>
 
 @code {
-    public const string CanonicalPath = "/cv/interactive";
+    public const string CanonicalPath = "/cv/graph";
 
     [Parameter] public string? Kind { get; set; }
     [Parameter] public string? Slug { get; set; }

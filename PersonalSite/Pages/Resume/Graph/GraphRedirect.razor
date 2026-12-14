@@ -1,0 +1,17 @@
+@page "/cv/interactive"
+@page "/cv/interactive/{*Path}"
+@page "/cv/competency-graph"
+@inject NavigationManager Navigation
+
+@code {
+    [Parameter] public string? Path { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        var uri = new Uri(Navigation.Uri);
+        var suffix = uri.AbsolutePath.StartsWith("/cv/interactive", StringComparison.OrdinalIgnoreCase)
+            ? uri.AbsolutePath["/cv/interactive".Length..]
+            : "";
+        Navigation.NavigateTo($"{InteractiveCvPage.CanonicalPath}{suffix}{uri.Query}{uri.Fragment}", replace: true);
+    }
+}

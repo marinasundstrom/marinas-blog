@@ -520,9 +520,10 @@ export async function createGraph(container, data, canonicalPath, storyCatalog, 
         (skill.sampleProjects ??= []).push(project);
     }
     const byPath = new Map(data.nodes.map(node => [node.articlePath, node]));
+    const currentPath = () => location.pathname.replace(/\/$/, "");
     const routes = {
-        current: () => byPath.get(location.pathname.replace(/\/$/, "")),
-        includesPage: () => [canonicalPath, "/cv/competency-graph"].includes(location.pathname) || !!routes.current(),
+        current: () => byPath.get(currentPath()),
+        includesPage: () => currentPath() === canonicalPath || !!routes.current(),
         notify(node) {
             const title = node?.type === "experience" && node.company ? node.label + " · " + node.company : node?.label;
             owner.invokeMethodAsync("SetArticle", title ?? null, node?.articlePath ?? null);
@@ -678,7 +679,6 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     const typeKeys = Object.keys(colors);
     const defaultTypes = ["experience", "skill"];
     const typeInputs = new Map();
-    const graphPath = location.pathname === "/cv/competency-graph" ? location.pathname : canonicalPath;
     let scrollFrame;
 
     function readState(p = new URL(location.href).searchParams) {
@@ -696,7 +696,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         if (selectedId && !readingArticle) enabledTypes.add(nodesById.get(selectedId).type);
         return p.get("q") ?? "";
     }
-    function stateUrl(path = graphPath, articleView = readingArticle, nodeId = selectedId, hash = "") {
+    function stateUrl(path = canonicalPath, articleView = readingArticle, nodeId = selectedId, hash = "") {
         const url = new URL(location.href);
         url.pathname = articleView && nodeId ? nodesById.get(nodeId).articlePath : path;
         url.hash = articleView ? hash : "";
@@ -729,7 +729,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     function syncUrl() {
         if (restoring) return;
 
-        const url = stateUrl(graphPath, readingArticle, selectedId, storyHash);
+        const url = stateUrl(canonicalPath, readingArticle, selectedId, storyHash);
         if (url === location.href) return;
 
         // Opening an article is a navigation even when the node stays the same.
@@ -991,7 +991,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             : "Choose a category to show nodes.");
         readArticle.property("hidden", !selected)
             .text(selected?.type === "story" ? "Read story" : "Read article")
-            .attr("href", selected ? stateUrl(graphPath, true, selected.destination ?? selected.id, selected.hash) : null);
+            .attr("href", selected ? stateUrl(canonicalPath, true, selected.destination ?? selected.id, selected.hash) : null);
     }
 
     function revealLinkedArticle() {

@@ -612,7 +612,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
     const names = e => relationLabels[relation(e)] ?? relationLabels.Related;
     const directional = e => e.type === "related" ? data.relationships[e.relationshipType]?.directional
-        : ["influenced", "forkedFrom", "mergedBackInto", "partiallyMergedBackInto", "integratedInto", "rewriteOf", "continued", "ledToRole", "clientCaseFor"].includes(e.type);
+        : ["influenced", "forkedFrom", "mergedBackInto", "partiallyMergedBackInto", "integratedInto", "rewriteOf", "continued", "assessment", "ledToRole", "clientCaseFor"].includes(e.type);
 
     // Resolve work-project context from the complete graph, before filtering.
     const nodesById = new Map(allNodes.map(n => [n.id, n]));
@@ -622,7 +622,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     }));
     for (const edge of allEdges) {
         if (edge.type === "origin" || edge.type === "assessment") {
-            nodesById.get(endpoint(edge.source)).projectCompany = nodesById.get(endpoint(edge.target)).label;
+            const target = nodesById.get(endpoint(edge.target));
+            nodesById.get(endpoint(edge.source)).projectCompany = target.company ?? target.label;
             continue;
         }
         if (edge.type !== "contains") continue;

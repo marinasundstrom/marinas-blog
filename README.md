@@ -437,9 +437,11 @@ Portfolio. Keep the project ID stable when editing the title. Use different
 wording only when it serves a specific purpose, such as a video title that
 describes one part of the project.
 
-For a standalone `HiringAssessment`, use `assessmentFor` with a `company` and
-optional `comment`. The CV graph shows the note on both the project and
-company articles. The assessment stays separate from employment.
+For a standalone `HiringAssessment`, set `assessmentFor.experience` to the
+specific role ID and optionally add a `comment`. The role and assessment link
+to each other. Company searches use the role’s company. Use `assessmentFor.company`
+only when the company is known but there is no corresponding CV role. Leave
+`assessmentFor` out when neither is known.
 
 Use `originCompany` on a standalone project to record where it began. Match the
 company name in the CV so the CV graph can link the existing company and

@@ -16,7 +16,7 @@ internal record StandaloneEntry(ExperienceProject Project, StandaloneProject? Pa
     public string? Period => Project.FormatPeriod() ?? Parent?.FormatPeriod();
 }
 
-public record HiringAssessment(string Company, string? Comment = null);
+public record HiringAssessment(string? Experience = null, string? Company = null, string? Comment = null);
 
 public record ProjectScreenshot(string Src, string Alt);
 

@@ -57,6 +57,9 @@ for role_id, role in experiences.items():
             assert previous in people[hiring["personId"]]["roles"], role_id
     if "project" in hiring:
         assert hiring["project"] in projects, role_id
+        project = projects[hiring["project"]]
+        if project.get("type") == "HiringAssessment":
+            assert project["assessmentFor"]["experience"] == role_id, role_id
 
 companies = {role["company"] for role in experiences.values()}
 for company, profile in resume.get("companyProfiles", {}).items():
@@ -139,7 +142,12 @@ for key, project in projects.items():
     if "assessmentFor" in project:
         assessment = project["assessmentFor"]
         assert key.startswith("independent:") and project["type"] == "HiringAssessment", key
-        assert assessment["company"].strip() and "originCompany" not in project, key
+        assert "originCompany" not in project, key
+        assert ("experience" in assessment) != ("company" in assessment), key
+        if "experience" in assessment:
+            assert assessment["experience"] in experiences, key
+        else:
+            assert assessment["company"].strip(), key
         if "comment" in assessment:
             assert assessment["comment"].strip(), key
     if "educationId" in project:

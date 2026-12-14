@@ -2792,7 +2792,7 @@
             "id": "itm8-office-weather",
             "title": "Office Weather",
             "assessmentFor": {
-                "company": "Itm8",
+                "experience": "experience:Itm8:2025-01-01:Software Developer",
                 "comment": "This project led to my role at Itm8. The consultant manager was impressed that I’d included unit tests."
             },
             "type": "HiringAssessment",

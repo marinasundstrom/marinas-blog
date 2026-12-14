@@ -1,10 +1,11 @@
 {
     "profile": {
+        "headline": "Software Engineer – From idea to solution",
         "location": "Malmö, Skåne, Sweden",
         "email": "marna.li@outlook.com",
         "jobSearch": {
             "active": true,
-            "preferences": "I’m looking for hybrid roles in Skåne or remote roles worldwide. I’m open to relocating."
+            "preferences": "I’m open to employment, project-based work and collaboration. I can work remotely worldwide or in a hybrid role in Skåne. I’m also willing to relocate."
         }
     },
     "highlightedSkills": [
@@ -1806,6 +1807,7 @@
                     "title": "BLIS Messenger",
                     "screenshots": [{"src": "/assets/blis.png", "alt": "BLIS Messenger"}],
                     "link": "https://www.addsecure.se/product/blis-boss/",
+                    "linkTitle": "BLIS BOSS product page at AddSecure",
                     "productId": "blis-messenger",
                     "contexts": {
                         "Product development": {},
@@ -2490,6 +2492,9 @@
         },
         {
             "id": "myservicebus",
+            "influencedBy": {
+                "experience:Telavox:2023-03-27:Software Developer:project:1:GDPR data retention service": "When I started MyServiceBus, I wanted to recreate the messaging abstraction I had built for the GDPR data deletion project at Telavox."
+            },
             "screenshots": [{"src": "/assets/myservicebus.png", "alt": "MyServiceBus"}],
             "link": "https://marinasundstrom.github.io/MyServiceBus/",
             "title": "MyServiceBus",

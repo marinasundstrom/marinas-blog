@@ -2668,6 +2668,16 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
 
 .cv-header h1[b-znm5ycdx5b] { margin: 0; }
 
+.cv-header > div[b-znm5ycdx5b] { max-width: min(100%, 44rem); }
+
+.cv-headline[b-znm5ycdx5b] {
+    margin: .35rem 0 0;
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: balance;
+}
+
 .cv-contact[b-znm5ycdx5b] {
     display: flex;
     flex-wrap: wrap;

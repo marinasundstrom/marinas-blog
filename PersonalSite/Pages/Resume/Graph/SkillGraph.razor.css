@@ -158,7 +158,15 @@
 .skill-graph ::deep .graph-info {
     max-width: var(--cv-reading-width);
     margin: 2rem auto;
+    scroll-margin-top: 5rem;
     overflow-wrap: anywhere;
+}
+
+.skill-graph ::deep .graph-article-nav {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--site-rule);
+    padding-top: .5rem;
 }
 
 .skill-graph ::deep .graph-info-top,
@@ -245,21 +253,25 @@
     white-space: pre-line;
 }
 
-.skill-graph ::deep .graph-info .graph-hiring h2 {
-    margin: 1.5rem 0 0;
-    font-size: 1.1rem;
+.skill-graph ::deep .graph-info .graph-section-title {
+    margin: 0;
+    font-size: clamp(1.1rem, 2vw, 1.2rem);
+    line-height: 1.35;
     font-weight: 650;
+}
+
+.skill-graph ::deep .graph-info :is(.graph-hiring, .graph-contributions, .graph-work-samples) > .graph-section-title {
+    margin: 2rem 0 .75rem;
+}
+
+.skill-graph ::deep .graph-info .graph-groups > .graph-work-samples > .graph-section-title {
+    margin-top: 0;
 }
 
 .skill-graph ::deep .graph-info header .graph-hiring p {
     margin-top: .4rem;
 }
 
-.skill-graph ::deep .graph-contributions h2 {
-    margin: 2rem 0 1.25rem;
-    font-size: 1.25rem;
-    font-weight: 650;
-}
 
 .skill-graph ::deep .graph-summary {
     margin-top: .75rem;
@@ -298,11 +310,6 @@
     margin-bottom: .75rem;
 }
 
-.skill-graph ::deep .graph-group-heading h2 {
-    font-size: clamp(1.075rem, 2vw, 1.2rem);
-    font-weight: 600;
-    margin: 0;
-}
 
 .skill-graph ::deep .graph-relationships > summary {
     margin: 0;
@@ -578,6 +585,38 @@
     flex-wrap: wrap;
     column-gap: 1rem;
     line-height: 1.5;
+}
+
+.skill-graph ::deep :is(.graph-meta, .graph-skill-source) a {
+    color: var(--site-accent);
+    text-underline-offset: .18em;
+}
+
+.skill-graph ::deep .graph-evidence-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.skill-graph ::deep .graph-skill-source {
+    margin-top: .75rem;
+    font-size: .9375rem;
+    line-height: 1.5;
+}
+
+.skill-graph ::deep .graph-skill-source > a {
+    display: block;
+    width: fit-content;
+    font-weight: 500;
+}
+
+.skill-graph ::deep .graph-skill-source .graph-example-role {
+    font-weight: 400;
+    margin-top: .1rem;
+}
+
+.skill-graph ::deep .graph-skill-source .graph-period {
+    margin-inline-start: auto;
 }
 
 .skill-graph ::deep .graph-connection-description {
@@ -910,12 +949,16 @@
     flex-wrap: wrap;
     gap: .5rem;
     margin-top: 2rem;
+}
+
+.skill-graph ::deep .story-heading .story-order { margin: 0; }
+.skill-graph ::deep .story-list h3.story-title { font-size: 1.1rem; }
+.skill-graph ::deep .story-list h3.story-title:not(:first-child) {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--site-rule);
     max-width: 74ch;
 }
 
-.skill-graph ::deep .story-heading h2 { margin: 0; font-size: 1.25rem; }
-.skill-graph ::deep .story-heading .story-order { margin: 0; }
-.skill-graph ::deep .story-list h3.story-title { font-size: 1.1rem; }
 .skill-graph ::deep .story-list h3.story-title:first-child { margin-top: 1rem; }
 
 .skill-graph ::deep .story-index summary {
@@ -1014,6 +1057,8 @@
 
 .skill-graph ::deep .graph-example-kind {
     align-items: center;
+    flex-wrap: wrap;
+    font-weight: 500;
     font-size: .8125rem;
     margin-bottom: .25rem;
 }
@@ -1142,14 +1187,9 @@
     }
 }
 
-.skill-graph ::deep .graph-work-samples h2 {
-    margin: 2rem 0 .75rem;
-    font-size: 1.2rem;
-    font-weight: 600;
-}
 
 .skill-graph ::deep .graph-groups > .graph-work-samples { grid-column: 1 / -1; }
-.skill-graph ::deep .graph-groups > .graph-work-samples h2 { margin-top: 0; }
+
 
 .skill-graph ::deep .graph-work-samples details { margin-top: 1.25rem; }
 .skill-graph ::deep .graph-work-samples summary {

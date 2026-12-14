@@ -24,7 +24,10 @@
         else
         {
             <SkillGraph @ref="graph" Model="@data" ArticleChanged="OnArticleChanged" />
-            <a class="btn btn-sm btn-outline-secondary mt-3" href="/cv#skills">Back to CV skills</a>
+            @if (articleTitle is null)
+            {
+                <a class="btn btn-sm btn-outline-secondary mt-3" href="/cv#skills">Back to CV skills</a>
+            }
         }
     </article>
 </ResumeContainer>

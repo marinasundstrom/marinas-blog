@@ -72,6 +72,21 @@ filter by exact tag. Article search checks titles, subtitles, summaries, topics 
 Related articles favor less common matches. Each shared tag contributes twice the
 weight of an equally common topic. Ties favor the same language, then newer posts.
 
+## CV views and profile
+
+Use CV (`/cv`), Graph (`/cv/graph`), Timeline (`/cv/timeline`) and Match (`/cv/match`)
+for new site links. Graph articles use `/cv/graph/{kind}/{slug}`. Older links
+under `/cv/interactive` and bookmarks for `/cv/competency-graph` and `/cv/explore`
+redirect in the browser, preserving query parameters and fragments.
+
+Edit `profile` in [resume.json](content/pages/resume.json) to update the CV
+location and email. Match uses the same location in the printable CV.
+Set `profile.jobSearch.active` to `false` to hide the preferences line while
+keeping the contact details visible. The JSON remains public.
+
+On each experience, use `workArrangement` for `On-site`, `Hybrid` or `Remote`
+and `location` for the place. Omit the arrangement when unknown.
+
 ## CV work contexts
 
 Define each work context in [contexts.json](content/pages/contexts.json) with a category
@@ -122,11 +137,11 @@ A skill describes a capability. A context describes the conditions or practices
 of a particular role or project. For example, a project may use coding agents
 while the developer applies C# and API design. Record each independently on
 that project. Never infer that every skill on it involved AI or that using
-a skill elsewhere implies the same practice. The interactive CV joins the
+a skill elsewhere implies the same practice. The CV graph joins the
 two sets through shared entries. Dates describe the work, not the exact
 period a particular practice was used.
 
-Explore CV requires all chosen contexts on the same entry. Other requirements
+Match requires all chosen contexts on the same entry. Other requirements
 are evaluated within those entries. The interactive graph hides context nodes
 initially, but search and articles can open them. Context articles aggregate
 skills from their displayed roles and projects.
@@ -168,7 +183,7 @@ They are separate from course and applied skill evidence. They do not add
 employment duration or count as applied experience in matching. Keep a
 project for work with its own deliverable, such as the hackathon application.
 
-## Linking articles to the Interactive CV
+## Linking articles to the CV graph
 
 Add an optional `cv` mapping to a post’s YAML frontmatter. Each key is the
 reader-facing label and each value is the exact CV graph node ID. For example,
@@ -187,7 +202,7 @@ Adding a link here leaves Portfolio selection and CV work samples unchanged.
 
 ## Portfolio
 
-Choose previews in display order in `content/pages/portfolio.json`. Use CV graph project IDs in `featuredProjects` and `moreProjects` and keys from `work-samples.json` in `featuredSamples` and `moreSamples`. Only featured entries appear on the Selected tab. Project previews open their Interactive CV articles. Work sample titles and images open the sample directly. A secondary link opens the first linked project or, for skill-only samples, the first linked skill.
+Choose previews in display order in `content/pages/portfolio.json`. Use CV graph project IDs in `featuredProjects` and `moreProjects` and keys from `work-samples.json` in `featuredSamples` and `moreSamples`. Only featured entries appear on the Selected tab. Project previews open their CV graph articles. Work sample titles and images open the sample directly. A secondary link opens the first linked project or, for skill-only samples, the first linked skill.
 
 A work sample can set `portfolioTitle` in `work-samples.json` to override its Portfolio heading, for example when videos cover the same exploration in different languages. The CV retains the original project and video titles.
 
@@ -205,12 +220,12 @@ Use `projects` for standalone project IDs or full work-project node IDs
 List only the skills demonstrated by the sample. Linking a project does not
 automatically link its skills or their specializations.
 
-Interactive CV skill articles show explicitly tagged samples first. **Related work
+Skill articles in Graph show explicitly tagged samples first. **Related work
 samples** starts collapsed and lists other curated samples from projects using
 that skill or a specialization. Each URL appears once. This excludes automatic
 repository links and does not create additional skill evidence.
 
-Explore CV lists relevant samples in the match report. Skill queries require
+Match lists relevant samples in the match report. Skill queries require
 an explicit sample skill that appears in the filtered evidence, including
 specializations. For project, company or context searches, samples follow
 the matching projects. A sample never adds a match or affects the tailored CV.
@@ -236,7 +251,7 @@ timeline destination. Each linked entry shows the award in both CV views.
 ## Hiring context
 
 An experience can include a `hiringContext` with a short first-person `summary`.
-The Interactive CV and expanded Full CV show this only when present. Use
+The CV graph and expanded CV show this only when present. Use
 `previousExperience` and `project` for relevant CV node IDs.
 
 When the same person connects roles, reuse a neutral `personId` such as
@@ -246,7 +261,7 @@ in each hiring decision as `reference`, `recruiter` or `hiring-manager`.
 Only the summary appears in the UI. The JSON is public, so keep names,
 contact information and private notes out of every field.
 
-## Interactive CV stories
+## CV stories
 
 Choose **Stories** in the timeline category menu to include stories alongside
 other entries, or use `/cv/timeline?activity=Stories` for stories alone.
@@ -257,7 +272,7 @@ for ongoing work. Without ranges, the timeline uses the story’s sort date
 or falls back to the linked project or role dates.
 
 [cv-stories.json](content/pages/cv-stories.json) adds first-person narratives to
-selected Interactive CV articles. The Interactive CV and timeline load this file as a
+selected CV graph articles. The CV graph and timeline load this file as a
 dictionary of [CvStory](PersonalSite/Pages/Resume/Graph/CvStory.cs) records.
 If stories are unavailable, articles still show the standard descriptions.
 
@@ -334,7 +349,7 @@ doesn't establish full-stack experience. A tool such as Xamarin.Forms is
 `UsedFor` mobile development. Keep specialization links to immediate parents
 and avoid cycles.
 
-Full CV, Interactive CV and Explore CV follow `SpecializationOf` through all
+CV, Graph and Match follow `SpecializationOf` through all
 levels. A search for Software development includes Mobile development work.
 The reverse search stays specific to mobile work. Each role or project appears
 once, with notes attributed to the skills actually recorded. A minimum level
@@ -348,7 +363,7 @@ notes for roles, projects within roles and standalone projects. Key skills appea
 
 Add alternate search terms to a skill in `content/pages/skills.json` using
 `"Aliases": ["System Architecture"]` as on System Design. Use unique names.
-Interactive CV and Explore CV resolve these to the same skill. Keep the
+Graph and Match resolve these to the same skill. Keep the
 canonical name in project notes, skill registrations and relationships.
 
 ## Company aliases
@@ -357,7 +372,7 @@ In `content/pages/resume.json`, use the exact company or consulting employer nam
 as a key under `companyAliases`. Add one object per alias with a `name` and an
 optional `relationship`. See the Tedsys AB entry for an example.
 
-Interactive CV and Explore CV match aliases on roles, assignments and their projects.
+Graph and Match match aliases on roles, assignments and their projects.
 The company preview and article explain the relationship. Keep the original name in
 `company` and `for` so existing article links remain valid.
 
@@ -374,9 +389,9 @@ The [CV timeline](PersonalSite/Pages/Resume/Timeline/TimelinePage.razor) reads
 dated standalone projects from [resume.json](content/pages/resume.json). Set
 `timelineHighlight` to `true` for milestones that help explain how my interests
 or responsibilities developed. This is separate from `highlight`, which marks a
-featured project on the Full CV. The Full CV shows featured projects by default
+featured project on the CV. The CV shows featured projects by default
 in both list and grouped views. **Show all projects** includes the remaining
-standalone projects. If none are featured, the Full CV shows the whole list.
+standalone projects. If none are featured, the CV shows the whole list.
 
 Leave `timelineHighlight` out for other projects. Readers can select **Show all
 standalone projects** or visit `/cv/timeline?projects=all` to include them. The filter
@@ -394,7 +409,7 @@ Use `Exploration` when the main purpose was to learn a technique or test an idea
 For example, the MVC framework explored how to dispatch HTTP requests using
 reflection. An unpublished app can still be an independent project if its main
 purpose was to solve a practical problem. Keep coursework and hiring assessments
-in their own categories. Choose Full CV and timeline highlights separately.
+in their own categories. Choose CV and timeline highlights separately.
 
 Give each exploration a short title that tells readers what you built or
 investigated. Include a technology when it helps explain the experiment, as in
@@ -405,11 +420,11 @@ wording only when it serves a specific purpose, such as a video title that
 describes one part of the project.
 
 For a standalone `HiringAssessment`, use `assessmentFor` with a `company` and
-optional `comment`. The Interactive CV shows the note on both the project and
+optional `comment`. The CV graph shows the note on both the project and
 company articles. The assessment stays separate from employment.
 
 Use `originCompany` on a standalone project to record where it began. Match the
-company name in the CV so the Interactive CV can link the existing company and
+company name in the CV so the CV graph can link the existing company and
 project in both directions. The project keeps its own dates and skills. The
 origin is searchable and does not establish a client assignment or ownership.
 
@@ -427,33 +442,33 @@ Each education entry lists courses with a `title`, optional `skills` and an
 optional `note` about what was learned. Use exact skill names from the catalogue
 and include `Education` in their contexts. Leave out skills when uncertain.
 Course links appear under **Studied in** and are separate from work and project
-evidence in Explore CV.
+evidence in Match.
 
 For a language course, set `language` to a key in the résumé's `languages` map.
 Record current, self-assessed `proficiency` once on the language. A course
 does not establish a level. Only languages with a level appear in the CV.
 Set `includeInCv` to `false` to omit a language even if it has a level.
 Its courses remain in Education. An optional `comment` appears when readers
-expand the language on the Full CV, alongside linked work and study examples.
+expand the language on the CV, alongside linked work and study examples.
 **Include languages in CV** adds the names and levels to the tailored
 preview and printout. Language levels do not affect skill matching.
 
 Use `languageUse` on a role, assignment or activity to describe how you used
 each language, for example `"English": "working language"`. Use the names from
-`languages`. The Full CV links each example to its CV article. Activity evidence
+`languages`. The CV links each example to its CV article. Activity evidence
 appears separately from courses and work. The tailored CV lists only the
 self-assessed levels.
 
 For coursework, set the project's optional `educationId` to the `id` of the
 education entry for that programme. The project keeps its standalone listing,
-timeline visibility and article URL. The Interactive CV links the project and
+timeline visibility and article URL. The CV graph links the project and
 programme in both directions. Each education entry on the timeline opens its
 own article using the same stable ID, for example `education:john-bauergymnasiet-it`.
 
 ### Project dates on experience pages
 
 Set `startDate` and `endDate` on a work project when its dates are known.
-The Interactive CV shows a distinct project period even for a single project.
+The CV graph shows a distinct project period even for a single project.
 When several projects share a role, each explicitly dated project shows its
 period, even if it matches the role. Inherited dates appear on the project's
 own page and in skill examples, but are omitted under the role.
@@ -470,7 +485,7 @@ For example, Österlentracker has a map, an SMS service and a community prototyp
 Their dates default to the parent period. Keep skills, notes and work contexts
 on the entry where they apply so searches point to the relevant work.
 
-### Project continuity in the Interactive CV
+### Project continuity in the CV graph
 
 Give projects that continue work on the same product a shared `productId`,
 such as `blis-messenger`. The graph links successive entries by project start
@@ -486,7 +501,7 @@ all groups. Omit the field to keep **Influenced** and **Influenced by**
 visible by default, or a single group when it is the only one.
 
 For distinct projects, record each link once using the referenced project's
-graph ID. The Interactive CV shows both directions.
+graph ID. The CV graph shows both directions.
 
 - Use `originReason` with `originCompany` to explain how a project began.
   Use `courseworkReason` with `educationId` to identify the assignment.

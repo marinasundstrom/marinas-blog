@@ -289,6 +289,21 @@ public static class CompetencyGraphBuilder
             }
         }
 
+        // A consulting company can employ me more than once. Link the assignment
+        // only when one employment covers its dates, regardless of input order.
+        var employments = resume.Experience.Where(role => role.EmployerOnly && !role.Consultant)
+            .ToLookup(role => CompanyId(role.Company));
+        foreach (var assignment in resume.Experience.Where(role => role.Consultant))
+        {
+            if (string.IsNullOrWhiteSpace(assignment.For)) continue;
+            var matches = employments[CompanyId(assignment.For)]
+                .Where(role => role.StartDate <= assignment.StartDate &&
+                    (role.EndDate ?? DateTime.MaxValue) >= (assignment.EndDate ?? DateTime.MaxValue))
+                .Take(2).ToArray();
+            if (matches.Length == 1)
+                AddEdge(ExperienceId(matches[0]), ExperienceId(assignment), "clientAssignment");
+        }
+
         foreach (var study in resume.Education)
         {
             AddNode(new GraphNode(

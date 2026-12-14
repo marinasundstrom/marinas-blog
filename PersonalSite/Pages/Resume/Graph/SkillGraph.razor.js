@@ -38,6 +38,7 @@ const structural = {
     employment: ["Employment experience", "Employer"],
     assignment: ["Client assignment", "Client company"],
     consultancy: ["Consulting assignment", "Consulting employer"],
+    clientAssignment: ["Assignment during employment", "Consulting employment"],
     context: ["Work context", "Work in this context"],
     industry: ["Industry experience", "Experience in industry"]
 };
@@ -1725,7 +1726,16 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         appendKind(top, selected);
         backToGraph(top);
         appendArticleTitle(header.node(), selected).id = markerId + "-title";
-        appendMetadata(header, selected, { includeProjectType: selected.type !== "independent-project", showLevel: true });
+        const employment = selected.type === "experience" && articleEdges.find(edge =>
+            edge.type === "clientAssignment" && edge.target.id === selected.id)?.source;
+        appendMetadata(header, employment ? { ...selected, employer: null } : selected,
+            { includeProjectType: selected.type !== "independent-project", showLevel: true });
+        if (employment) {
+            const line = header.append("div").attr("class", "graph-meta").text("Client assignment during my employment as ");
+            nodeLink(line, employment).attr("class", "graph-reference").append("span")
+                .text(employment.label + " at " + employment.company);
+            if (employment.period) line.append("span").text(" · " + employment.period);
+        }
         const articleData = selected.article;
         if (articleData?.specializationPaths?.length) {
             const nav = header.append("nav").attr("class", "graph-skill-paths").attr("aria-label", "Broader skills");
@@ -1772,6 +1782,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const integrations = new Set(connections.filter(e => e.type === "integratesWith")
             .map(e => otherNode(e).id));
         const articleLinks = connections.filter(e => {
+            if (employment && e.type === "clientAssignment" && e.target.id === selected.id) return false;
             if (e.type === "integratesWith") return !cases.has(otherNode(e).id);
             if (e.type === "clientCaseFor" && e.source.id === selectedId) return !integrations.has(e.target.id);
             return true;
@@ -1828,6 +1839,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             "Part of experience": "Role",
             "Employment experience": "Roles",
             "Client assignment": "Client assignments",
+            "Assignment during employment": "Client assignments",
             "Consulting assignment": "Consulting assignments",
             "Industry experience": "Industries",
             "Experience in industry": "Roles in this industry"
@@ -1845,6 +1857,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             return highlights.indexOf(reverse ? `${edge.type}:reverse` : edge.type);
         }
         function priority([, group]) {
+            if (group[0].type === "clientAssignment") return 0;
             if (group[0].type === "contains" && group[0].source.id === selectedId) return 0;
             if (group[0].type === "applied" || (selected.type === "experience" && group[0].type === "workSkill")) return 1;
             if (group[0].type === "activity") return 2;
@@ -2103,6 +2116,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                     // Experience links already include the company name.
                     let context = other;
                     if (other.type === "experience") context = { ...other, company: null };
+                    if (edge.type === "clientAssignment") context.employer = null;
                     if (edge.type === "continued" && other.role) {
                         context = { ...other, company: other.role };
                     }
@@ -2173,7 +2187,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 continue;
             }
             const workSkills = group[0].type === "workSkill";
-            if ((!workSkills && ["company", "industry", "context"].includes(selected.type)) || applications) {
+            if (group[0].type === "clientAssignment" || (!workSkills && ["company", "industry", "context"].includes(selected.type)) || applications) {
                 section.classed("graph-wide", true);
                 const recent = [...group].sort((a, b) => {
                     const left = otherNode(a);

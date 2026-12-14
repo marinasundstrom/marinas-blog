@@ -94,15 +94,16 @@
         ]
     },
     "nordengren-good-enough": {
-        "title": "Deciding when software is good enough to release",
-        "topics": ["Iterative development"],
+        "title": "Working directly with an entrepreneur",
+        "topics": ["Business priorities", "Iterative development"],
         "period": "2020–2021",
         "sortDate": "2021-09",
         "experiences": ["experience:Nordengren AI:2020-05-01:Senior Software Developer"],
         "skills": ["Product Engineering"],
         "paragraphs": [
-            "Nordengren AI offered its commerce platform as a service. Clients were waiting to start using it. The business owner weighed what they needed against how soon they needed it and decided when the software was “good enough” to release.",
-            "I learned to separate what had to work on the day we deployed from what I could improve in later releases. That lesson, along with my experience building Showroom, still shapes how I approach new projects."
+            "Working directly with the owner of Nordengren AI was both rewarding and demanding. I enjoyed taking part in business decisions and turning his ideas into working software. As the sole developer, I had a heavy workload, and priorities could change quickly.",
+            "We offered our commerce platform as a service, and clients were waiting to start using it. The business owner weighed what they needed against how soon they needed it and decided when the software was “good enough” to release.",
+            "I learned to balance my technical ambitions with what clients needed on the day we deployed. Once they could use the service, I could improve it one release at a time. That lesson, along with my experience building Showroom, still shapes how I approach new projects."
         ]
     },
     "chef-storefront-design": {

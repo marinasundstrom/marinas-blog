@@ -775,10 +775,12 @@
                 },
                 {
                     "id": "chef-storefront-design",
-                    "title": "Storefront design for a chef",
-                    "description": "I designed a sales site where visitors could browse the chef’s recipes and explore his products.",
+                    "title": "Storefront concept for a chef",
+                    "description": "I designed and built a prototype in Blazor and ASP.NET Core where visitors could browse a chef’s recipes and explore his products.",
                     "skills": {
-                        "User Experience": { "keySkill": true }
+                        "User Experience": { "keySkill": true },
+                        "Blazor": { "keySkill": true },
+                        "ASP.NET Core": {}
                     }
                 },
                 {

@@ -105,6 +105,16 @@
             "I learned to separate what had to work on the day we deployed from what I could improve in later releases. That lesson, along with my experience building Showroom, still shapes how I approach new projects."
         ]
     },
+    "chef-storefront-design": {
+        "title": "Designing for someone who came for a recipe",
+        "topics": ["Interface design", "E-commerce"],
+        "projects": ["experience:Nordengren AI:2020-05-01:Senior Software Developer:project:chef-storefront-design"],
+        "skills": ["User Experience"],
+        "paragraphs": [
+            "What I enjoyed about designing a storefront for a chef was thinking about the different reasons someone might visit. If I came looking for something to cook, how would I discover the chef’s products without losing my place in the recipe?",
+            "The exercise helped me put my finger on what I enjoy about software development. I like having a concrete business problem to solve and the creative freedom to work out how the interface should look and feel."
+        ]
+    },
     "nordengren-customer-onboarding": {
         "title": "Signing an insurance policy with BankID",
         "topics": ["Digital signing", "Authentication"],

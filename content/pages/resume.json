@@ -2491,6 +2491,9 @@
         },
         {
             "id": "myservicebus",
+            "influencedBy": {
+                "experience:Telavox:2023-03-27:Software Developer:project:1:GDPR data retention service": "When I started MyServiceBus, I wanted to recreate the messaging abstraction I had built for the GDPR data deletion project at Telavox."
+            },
             "screenshots": [{"src": "/assets/myservicebus.png", "alt": "MyServiceBus"}],
             "link": "https://marinasundstrom.github.io/MyServiceBus/",
             "title": "MyServiceBus",

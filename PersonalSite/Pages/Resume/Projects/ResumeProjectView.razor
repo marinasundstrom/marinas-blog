@@ -59,11 +59,20 @@
             <div class="project-links mb-3">
                 @if (!string.IsNullOrWhiteSpace(Model.Link))
                 {
-                    <a href="@Model.Link" target="_blank" rel="noopener noreferrer">Project website</a>
+                    <a href="@Model.Link" target="_blank" rel="noopener noreferrer"><ResumeSectionLabel Icon="browser">Project website</ResumeSectionLabel></a>
                 }
                 @foreach (var sample in samples)
                 {
-                    <a href="@sample.Url" target="_blank" rel="noopener noreferrer">@sample.Title</a>
+                    <a href="@sample.Url" target="_blank" rel="noopener noreferrer">
+                        @if (sample.Type is WorkSampleType.Website or WorkSampleType.LiveDemo)
+                        {
+                            <ResumeSectionLabel Icon="browser">@sample.Title</ResumeSectionLabel>
+                        }
+                        else
+                        {
+                            @sample.Title
+                        }
+                    </a>
                 }
             </div>
         }

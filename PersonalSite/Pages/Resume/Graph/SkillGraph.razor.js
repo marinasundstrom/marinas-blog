@@ -71,7 +71,7 @@ function appendKind(parent, node) {
 }
 
 function appendLinks(parent, node, reference) {
-    const links = [["Project website", node.link], ["Source repository", node.repository],
+    const links = [["Project website", node.link], ["Source repository", node.repository, "code"],
         [reference?.title, reference?.href]]
         .filter(([, url]) => {
             try { return ["https:", "http:"].includes(new URL(url).protocol); }
@@ -80,8 +80,12 @@ function appendLinks(parent, node, reference) {
     if (!links.length) return;
     const row = append(parent, "div");
     row.className = "graph-project-links";
-    for (const [label, url] of links) {
-        const link = append(row, "a", label);
+    for (const [label, url, icon = "browser"] of links) {
+        const link = append(row, "a");
+        const symbol = append(link, "span");
+        symbol.className = `oi oi-${icon}`;
+        symbol.setAttribute("aria-hidden", "true");
+        link.append(" " + label);
         link.href = url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";

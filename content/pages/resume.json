@@ -130,7 +130,8 @@
             "current": false,
             "startDate": "2025-01-20",
             "endDate": "2025-05-05",
-            "description": "I worked on a small external team at Itm8 building Mina sidor, a self-service portal for Solid Försäkring customers.",
+            "description": "I worked on Itm8’s team building a self-service portal for Solid Försäkring customers.",
+            "longDescription": "Itm8 brought me onto the team for my experience with Blazor. Solid Försäkring had already worked out much of what the portal needed to do. My first task was to set up the application and start turning the insurer’s design into working pages.",
             "skills": {
                 "Microsoft Azure": {},
                 "Azure DevOps": {},
@@ -156,7 +157,8 @@
                         "Knowledge sharing": { "comment": "Helped the team get started with Blazor." },
                         "Product development": {}
                     },
-                    "description": "Mina sidor (My Pages) lets customers sign in with BankID and view their insurance policies. I built the Blazor screens from Solid Försäkring’s design and worked on the APIs that connected them to the insurer’s existing services.",
+                    "description": "I built the screens and worked on the APIs that let customers sign in with BankID and view their insurance policies.",
+                    "longDescription": "For Mina sidor (My Pages), we had to connect the screens in Solid Försäkring’s design to services the insurer already used. I worked on both sides of that connection, from the Blazor components customers saw to the APIs behind them. One of the first questions was how to organise the application so the rest of the team could build on it.",
                     "achievements": [
                         {
                             "title": "Blazor application foundation",
@@ -300,7 +302,8 @@
                         "Business systems": {},
                         "Modernization": {}
                     },
-                    "description": "I developed account and provisioning features in the main telecommunications application. As a separate proof of concept, I containerized the Java monolith and ran it in Kubernetes.",
+                    "description": "I developed features for managing customer accounts and setting up telecom services in Telavox’s main application.",
+                    "longDescription": "My work on customer accounts and service provisioning took me into the Java monolith at the centre of Telavox’s systems. Alongside the feature work, I tried running the application in a different environment. I packaged it in a container and ran it in Kubernetes as a proof of concept.",
                     "skills": {
                         "Java": {
                             "keySkill": true
@@ -556,7 +559,8 @@
                         "Business process automation": {},
                         "Business systems": {}
                     },
-                    "description": "I worked on the service for transferring apartment ownership. It needed data from HSB’s existing systems and exchanged messages with other services in the modernization programme.",
+                    "description": "I helped connect HSB’s apartment transfer service to existing systems and other services in the modernisation programme.",
+                    "longDescription": "By the time I joined, the team had already settled much of the design for the backend and how it represented an apartment transfer. Our service needed records from HSB’s existing systems and exchanged messages with services other teams were building. Following a transfer meant being able to trace those messages across several applications.",
                     "achievements": [
                         {
                             "title": "Legacy data integration",
@@ -706,7 +710,8 @@
             "current": false,
             "startDate": "2020-05-01",
             "endDate": "2021-09-20",
-            "description": "As the sole developer, I worked directly with the business owner on a commerce platform we offered as a service. I designed and built the platform, integrated client websites and extended the service to meet each client’s needs.",
+            "description": "As the sole developer, I built a commerce platform and integrated client websites with it.",
+            "longDescription": "After my consulting assignment, I joined Nordengren AI as its sole developer. The owner wanted to offer several clients a shared service for managing sales. I worked directly with him to decide what belonged in the platform and what each client needed on their own website.",
             "hiringContext": {
                 "summary": "During my consulting assignment, I adapted parts of Coffee Shop into a storefront for the owner’s existing sales database. After seeing the integration, he hired me full time to build the commerce platform.",
                 "personId": "person-03",
@@ -745,7 +750,8 @@
                         "Direct collaboration with business owners": {},
                         "Sole developer": {}
                     },
-                    "description": "I modelled how customer orders and recurring subscriptions led to deliveries, payments and invoices. I built the APIs that connected the customer websites to these records.",
+                    "description": "I built the APIs and modelled how orders and subscriptions led to deliveries, payments and invoices.",
+                    "longDescription": "Each client had its own website, but orders from those sites went through the same service. I built the APIs that connected them and worked out how to keep track of what we owed the customer and what to invoice. A subscription made that more complicated because a single order could lead to many deliveries.",
                     "achievements": [
                         {
                             "title": "Customer and address management",
@@ -826,7 +832,8 @@
                         "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I connected both client websites to the same commerce platform so each business could have its own interface while sharing the underlying services."
                     },
                     "title": "Websites for two cleaning businesses",
-                    "description": "I designed customer-facing pages for two cleaning businesses, one specialising in window cleaning. I worked with WordPress, Blazor and ASP.NET Core on the sites and extended our commerce platform to integrate them.",
+                    "description": "I designed and integrated websites for a cleaning business and a window cleaning business.",
+                    "longDescription": "Working on the two sites meant changing the service behind them as well. I designed the customer-facing pages and extended our commerce platform to support both businesses. I worked with WordPress, Blazor and ASP.NET Core on the sites.",
                     "skills": {
                         "System Integration": { "keySkill": true },
                         "Blazor": {},
@@ -890,7 +897,8 @@
             "current": false,
             "startDate": "2020-02-01",
             "endDate": "2020-05-01",
-            "description": "Nordengren AI hired me through ESSIQ to design a website for an insurance company. Alongside that assignment, I built a storefront as a side project to explore the owner’s idea of reusing the database from his earlier sales system.",
+            "description": "I designed and built an insurance website and explored reusing an earlier sales system for a new storefront.",
+            "longDescription": "Nordengren AI hired me through ESSIQ to design a website for an insurance company. Alongside that assignment, I built a storefront as a side project to explore the owner’s idea of reusing the database from his earlier sales system.",
             "hiringContext": {
                 "summary": "The owner had seen Showroom, an application I built to help consulting firms present their consultants. That work led him to bring me in through ESSIQ to design the insurance website.",
                 "personId": "person-03",
@@ -913,7 +921,8 @@
                         "Greenfield development": {},
                         "Commerce platforms": {}
                     },
-                    "description": "I built a website where customers could browse insurance policies, choose one and sign it with BankID. They could also sign in to My Pages to view their policies.",
+                    "description": "I built an insurance website where customers could browse policies, sign with BankID and view their cover in My Pages.",
+                    "longDescription": "Nordengren AI hired me to design the site for an insurance client. I followed the customer’s path from browsing the policies to signing one with BankID. I also built My Pages, where returning customers could sign in and see which policies they held.",
                     "achievements": [
                         {
                             "title": "Policy selection",
@@ -1120,7 +1129,8 @@
             "current": false,
             "startDate": "2018-04-01",
             "endDate": "2018-11-30",
-            "description": "I worked on the Windows application for managing Axis cameras during the company’s transition to cloud services. Alongside the desktop work, I investigated how teams could change shared services without breaking the applications that depended on them.",
+            "description": "I developed Windows software for managing Axis cameras and investigated contract testing for shared services.",
+            "longDescription": "I worked on the Windows application for managing Axis cameras during the company’s transition to cloud services. Alongside the desktop work, I investigated how teams could change shared services without breaking the applications that depended on them.",
             "achievements": [
                 {
                     "title": "Contract testing with Pact",
@@ -1143,7 +1153,8 @@
                     "contexts": {
                         "Device management": {}
                     },
-                    "description": "The Windows application let customers set up cameras, watch live video and manage recordings. I added features to the WPF interface while the team was restructuring the application to make it easier to test and to support a cloud backend.",
+                    "description": "I added features to the Windows application small businesses used to set up cameras, watch live video and manage recordings.",
+                    "longDescription": "The Windows application let customers set up cameras, watch live video and manage recordings. I added features to the WPF interface while the team was restructuring the application to make it easier to test and to support a cloud backend.",
                     "skills": {
                         ".NET": {},
                         "C#": {
@@ -1177,7 +1188,8 @@
                     "contexts": {
                         "Device management": {}
                     },
-                    "description": "As a side project, a colleague at Axis rewrote the camera management application using GTK+ and Mono. He had tested it on Linux and wanted to know whether it would also run on macOS. I helped him test the prototype on my Mac.",
+                    "description": "I helped a colleague test his GTK+ and Mono version of the camera management application on macOS.",
+                    "longDescription": "As a side project, a colleague at Axis rewrote the camera management application using GTK+ and Mono. He had tested it on Linux and wanted to know whether it would also run on macOS. I helped him test the prototype on my Mac.",
                     "skills": {
                         "Software Testing": {
                             "keySkill": true,
@@ -1717,7 +1729,8 @@
                     "contexts": {
                         "Internal systems": {}
                     },
-                    "description": "I developed a web interface that brought together customer registers and incident management systems. IT technicians and support staff across Teleservice used it to monitor incoming support tickets in real time and handle incidents.",
+                    "description": "I built a live dashboard for technicians and support staff to monitor incoming tickets and incidents.",
+                    "longDescription": "I developed a web interface that brought together customer registers and incident management systems. IT technicians and support staff across Teleservice used it to monitor incoming support tickets in real time and handle incidents.",
                     "skills": {
                         "System Integration": {
                             "keySkill": true,
@@ -1769,7 +1782,8 @@
                 "Hardware–software integration": {},
                 "Joint testing with product specialists": {}
             },
-            "description": "During my internship, I was the sole developer of BLIS Messenger and BLIS Programmer, two applications for emergency messaging and automation. I worked with the product specialist to test them on devices used by rescue services and industrial facilities.",
+            "description": "During my internship, I was the sole developer of two Windows applications for emergency messaging and automation.",
+            "longDescription": "At Teleservice, I worked with a product specialist who knew how rescue services and industrial facilities used the BLIS equipment. I was responsible for both Windows applications. Technicians used one to configure the controller, and operators used the other to send messages and trigger actions.",
             "skills": {
                 ".NET": {},
                 "C#": {
@@ -1817,7 +1831,8 @@
                         "Joint testing with product specialists": { "comment": "Tested messaging and automation against the BLIS BOSS controller with the product specialist." }
                     },
                     "businessArea": "Radiocommunications",
-                    "description": "I built BLIS Messenger for Teleservice’s BLIS platform. Through the BLIS BOSS controller, operators could send messages to TETRA radio terminals and POCSAG pagers, trigger relays, open doors and play voice announcements.",
+                    "description": "I built the Windows application operators used to send emergency messages and trigger actions through a BLIS BOSS controller.",
+                    "longDescription": "I built BLIS Messenger for Teleservice’s BLIS platform. Through the BLIS BOSS controller, operators could send messages to TETRA radio terminals and POCSAG pagers, trigger relays, open doors and play voice announcements.",
                     "skills": {
                         ".NET": {},
                         "C#": {

@@ -622,7 +622,8 @@ export function workSummary(owner, edges) {
         if (edge.type === "contains") {
             if (!children.has(edge.source.id)) children.set(edge.source.id, []);
             children.get(edge.source.id).push(edge);
-        } else if (edge.source.id === owner.id && ["employment", "assignment", "consultancy"].includes(edge.type)) {
+        } else if (edge.source.id === owner.id &&
+            ["employment", "assignment", "consultancy", "clientAssignment"].includes(edge.type)) {
             work.add(edge.target.id);
         } else if (edge.target.id === owner.id && edge.type === owner.type) {
             work.add(edge.source.id);
@@ -1797,7 +1798,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         if (selected.type === "company" && summary.projects.length)
             groups.set("Projects", summary.projects.map(({ source, target }) =>
                 ({ type: "companyProject", source: selected, target, role: source })));
-        if (summary?.skills.length && (selected.type !== "experience" || summary.projects.length))
+        if (summary?.skills.length && (selected.type !== "experience" || selected.employerOnly || summary.projects.length))
             groups.set("Demonstrated skill", summary.skills);
         // Parent links already appear in the article header.
         if (articleData?.specializationPaths?.length) groups.delete(relationLabels.SpecializationOf[0]);
@@ -1890,8 +1891,39 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             if (edge.keySkill) keySkillMarker(row);
         }
 
+        function evidenceKind(source) {
+            if (source.type !== "experience") return "Project";
+            if (source.employerOnly) return "Employment";
+            return source.employer ? "Client assignment" : "Role";
+        }
+
         function evidenceLabel(source) {
-            return source.id === selectedId ? "Role-wide" : experienceLabel(source);
+            const kind = evidenceKind(source);
+            if (source.id === selectedId)
+                return source.employerOnly ? "Employment-wide" : source.employer ? "Assignment-wide" : "Role-wide";
+            const name = source.type === "project" && source.company
+                ? source.label + " · " + source.company : experienceLabel(source);
+            return kind + " · " + name;
+        }
+
+        function evidenceSummary(skills) {
+            const sources = new Set(skills.flatMap(skill => skill.sources.map(edge => edge.source)));
+            // An assignment may document all its skills on its projects.
+            // Count it in the scope without inventing role-wide skill evidence.
+            if (selected.employerOnly || selected.type === "company") {
+                for (const source of sources) {
+                    const role = nodesById.get(source.experienceId);
+                    if (role) sources.add(role);
+                }
+            }
+            const parts = [];
+            if (sources.delete(selected)) parts.push("this " + evidenceKind(selected).toLowerCase());
+            const counts = d3.rollup(sources, items => items.length, evidenceKind);
+            for (const kind of ["Employment", "Role", "Client assignment", "Project"]) {
+                const count = counts.get(kind);
+                if (count) parts.push(count + " " + kind.toLowerCase() + (count === 1 ? "" : "s"));
+            }
+            return "Skills used across " + new Intl.ListFormat("en-GB").format(parts) + ".";
         }
 
         function tag(parent, edge) {
@@ -2312,6 +2344,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 continue;
             }
             if (heading === "Demonstrated skill") section.classed("graph-wide", true);
+            if (workSkills) section.append("div").attr("class", "graph-meta mb-2").text(evidenceSummary(group));
             if (selected.type === "context") section.classed("graph-wide", true);
             const buckets = [];
             if (heading === "Demonstrated skill" && group.some(edge => edge.keySkill)) {
@@ -2347,8 +2380,14 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                             for (const { source, description } of edge.sources) {
                                 const meta = item.append("div").attr("class", "graph-meta");
                                 if (source.id === selectedId) meta.text(evidenceLabel(source));
-                                else nodeLink(meta, source).text(evidenceLabel(source));
-                                if (source.id !== selectedId && source.period) meta.append("span").attr("class", "graph-period").text(source.period);
+                                else {
+                                    meta.append("span").text(evidenceKind(source));
+                                    nodeLink(meta, source).text(experienceLabel(source));
+                                    const role = nodesById.get(source.experienceId);
+                                    if (role && role.id !== selectedId)
+                                        nodeLink(meta, role).text(evidenceLabel(role));
+                                    if (source.period) meta.append("span").attr("class", "graph-period").text(source.period);
+                                }
                                 if (description) item.append("p").attr("class", "graph-connection-description").text(description);
                             }
                         }

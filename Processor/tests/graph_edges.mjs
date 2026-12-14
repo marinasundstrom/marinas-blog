@@ -146,3 +146,24 @@ test("industries and contexts collect project skills once and never cross into s
     assert.deepEqual(workSummary(context, data).skills[0].sources.length, 2);
     assert.deepEqual(workSummary(context, data).projects.map(e => e.target.id), ["api"]);
 });
+
+test("employment skills span only its own assignments and their projects", () => {
+    const job = { type: "experience", id: "nexer" }, previous = { type: "experience", id: "previous" };
+    const hsb = { type: "experience", id: "hsb" }, portal = { id: "portal" };
+    const blazor = { id: "blazor", label: "Blazor" }, azure = { id: "azure", label: "Azure" };
+    const company = { id: "company", type: "company" };
+    const data = [
+        edge(company, job, "employment"), edge(company, previous, "employment"),
+        edge(company, hsb, "consultancy"), edge(job, hsb, "clientAssignment"),
+        edge(hsb, portal, "contains"), edge(job, azure, "applied"),
+        edge(hsb, azure, "applied"), edge(portal, blazor, "applied", true),
+        edge(previous, { id: "sql", label: "SQL" }, "applied")
+    ];
+    const skills = owner => workSummary(owner, data).skills;
+    assert.deepEqual(skills(job).map(e => e.target.label), ["Azure", "Blazor"]);
+    assert.deepEqual(skills(job)[0].sources.map(e => e.source.id), ["nexer", "hsb"]);
+    assert.equal(skills(job)[1].keySkill, true);
+    assert.deepEqual(skills(hsb)[0].sources.map(e => e.source.id), ["hsb"]);
+    assert.equal(skills(company)[1].sources.length, 1);
+    assert.deepEqual(skills(previous).map(e => e.target.label), ["SQL"]);
+});

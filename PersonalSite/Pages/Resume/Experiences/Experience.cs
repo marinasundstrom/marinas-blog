@@ -74,10 +74,6 @@ public class Experience
     [JsonPropertyName("workArrangement")]
     public string? WorkArrangement { get; set; }
 
-    [JsonIgnore]
-    public string LocationSummary => string.Join(" · ", new[] { WorkArrangement, Location }
-        .Where(value => !string.IsNullOrWhiteSpace(value)));
-
     [JsonPropertyName("current")]
     public bool Current { get; set; }
 

@@ -16,7 +16,7 @@
                 <ArticleTitle Text="@education.School" NodeId="@CompetencyGraphBuilder.EducationId(education.Id)" />
             </span>
             <span class="resume-meta">@education.FieldOfStudy</span>
-            <span class="resume-meta">@startDate.Humanize(endDate) · @startDate.Humanize2(endDate) @if (!string.IsNullOrWhiteSpace(education.Location)) { <text> · @education.Location</text> }</span>
+            <span class="resume-meta">@startDate.Humanize(endDate) · @startDate.Humanize2(endDate) @if (!string.IsNullOrWhiteSpace(education.Location)) { <text> · </text><ResumeSectionLabel Icon="map-marker">@education.Location</ResumeSectionLabel> }</span>
         </span>
         <span class="resume-chevron" aria-hidden="true"></span>
     </summary>

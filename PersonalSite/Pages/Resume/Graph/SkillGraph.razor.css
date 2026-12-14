@@ -237,6 +237,11 @@
     margin-top: .35rem;
 }
 
+.skill-graph ::deep .graph-meta .oi-map-marker {
+    color: var(--site-accent);
+    font-size: .85em;
+}
+
 .skill-graph ::deep .graph-period {
     display: block;
     font-variant-numeric: tabular-nums;

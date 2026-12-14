@@ -40,9 +40,13 @@
             <span class="resume-meta">
                 @startDate.Humanize(endDate) · @startDate.Humanize2(endDate)
 
-                @if (!string.IsNullOrWhiteSpace(experience.LocationSummary))
+                @if (!string.IsNullOrWhiteSpace(experience.WorkArrangement))
                 {
-                    <text> · @experience.LocationSummary</text>
+                    <text> · @experience.WorkArrangement</text>
+                }
+                @if (!string.IsNullOrWhiteSpace(experience.Location))
+                {
+                    <text> · </text><ResumeSectionLabel Icon="map-marker">@experience.Location</ResumeSectionLabel>
                 }
             </span>
         </span>

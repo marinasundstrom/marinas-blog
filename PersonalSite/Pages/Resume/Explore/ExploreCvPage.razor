@@ -405,7 +405,12 @@
     private CvSearch? search;
     private bool failed, tailor, printFailed, includeLanguages;
     private KeyValuePair<string, Language>[] languages = [];
-    private string headline = "Software Engineer";
+    private string? profileLocation;
+    private RenderFragment headline => @<text>Software Engineer
+        @if (!string.IsNullOrWhiteSpace(profileLocation))
+        {
+            <text> · </text><ResumeSectionLabel Icon="map-marker">@profileLocation</ResumeSectionLabel>
+        }</text>;
     private string profile = "";
     private HashSet<string> included = [];
 
@@ -498,8 +503,7 @@
             profile = (await summary).ReplaceLineEndings("\n").Split("\n\n", StringSplitOptions.TrimEntries)
                 .FirstOrDefault(p => p.Length > 0 && !p.StartsWith('#')) ?? "";
             var data = await resume;
-            if (data.Document.Profile?.Location is { Length: > 0 } location)
-                headline = $"Software Engineer · {location}";
+            profileLocation = data.Document.Profile?.Location;
             languages = data.Document.SpokenLanguages.ToArray();
             search = new(data);
         }

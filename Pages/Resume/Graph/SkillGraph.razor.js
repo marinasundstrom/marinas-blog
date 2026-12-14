@@ -6,14 +6,27 @@ const colors = {
     project: "#9575bd",
     "independent-project": "#c276a0",
     context: "#328899",
-    industry: "#b48c42"
+    industry: "#b48c42",
+    story: "#168798"
+};
+
+const eventLabels = {
+    forkedFrom: "Forked in",
+    mergedBackInto: "Merged in",
+    partiallyMergedBackInto: "Partially merged in"
 };
 
 const structural = {
+    story: ["Story about", "Stories"],
     applied: ["Demonstrated skill", "Demonstrated in"],
     influenced: ["Influenced", "Influenced by"],
+    clientCaseFor: ["Client case for", "Client cases"],
     integratesWith: ["Integrates with", "Integrates with"],
+    forkedFrom: ["Forked from", "Forks"],
+    mergedBackInto: ["Merged back into", "Merged forks"],
+    partiallyMergedBackInto: ["Partially merged back into", "Partial merges"],
     integratedInto: ["Integrated into", "Incorporates"],
+    rewriteOf: ["Rewrites parts of", "Reworked in"],
     continued: ["Continued in", "Continued from"],
     activity: ["Activity skills", "Activities"],
     studied: ["Course skills", "Studied in"],
@@ -38,7 +51,7 @@ const contextFields = (n, includeKind = true) => [
 ].filter(Boolean);
 const metadata = n => [...contextFields(n), n.period].filter(Boolean);
 const nodeKind = d => d.type === "independent-project" ? d.projectTypeLabel || "Standalone project" :
-    ({skill: "Skill", experience: "Professional experience", company: "Company", education: "Education", project: "Work project", industry: "Industry", context: "Work context"})[d.type];
+    ({story: "Story", skill: "Skill", experience: "Professional experience", company: "Company", education: "Education", project: "Work project", industry: "Industry", context: "Work context"})[d.type];
 
 // Quote only a sentence that names the skill, preserving the original wording.
 function skillExcerpt(description, skill) {
@@ -339,7 +352,7 @@ const sectionIcons = {
     "Work in this domain": "briefcase", "Projects": "code", "Sub-projects": "code",
     "School projects": "code", "Key contributions": "task",
     "Work context": "people", "Software domain": "grid-three-up", "Industries": "globe",
-    "Stories": "book", "Courses": "book", "Studied in": "book", "Education": "book",
+    "Relationships": "link-intact", "Stories": "book", "Courses": "book", "Studied in": "book", "Education": "book",
     "Honors & awards": "star", "Activities": "list", "Parent project": "code", "Role": "briefcase"
 };
 
@@ -353,9 +366,9 @@ function workBreakdown(examples) {
         }).join(" · ");
 }
 
-function sectionHeading(parent, title) {
-    const heading = append(parent, "h2");
-    const icon = sectionIcons[title];
+function sectionHeading(parent, title, level = "h2") {
+    const heading = append(parent, level);
+    const icon = level === "h2" && sectionIcons[title];
     if (icon) {
         const symbol = append(heading, "span");
         symbol.className = `oi oi-${icon}`;
@@ -401,7 +414,8 @@ function appendStories(header, node, nodes, open) {
         heading.tabIndex = -1;
         const projects = owners.filter(owner => owner.type !== "experience");
         const project = projects[0];
-        if (project && !projects.includes(node)) articleLink(heading, project, story.title, open, story.id);
+        const onProject = projects.some(owner => owner.id === node.id);
+        if (project && !onProject) articleLink(heading, project, story.title, open, story.id);
         else heading.textContent = story.title;
 
         const period = story.period?.trim() || owners[0]?.period;
@@ -420,13 +434,13 @@ function appendStories(header, node, nodes, open) {
             appendStoryTopics(meta, story);
         }
         for (const paragraph of story.paragraphs) append(list, "p", paragraph);
-        if (projects.includes(node)) {
+        if (onProject) {
             for (const other of projects) {
-                if (other !== node) articleLink(list, other, `${other.label} →`, open, story.id);
+                if (other.id !== node.id) articleLink(list, other, `${other.label} →`, open, story.id);
             }
         }
         const next = nodes.get(story.next);
-        if (next && next.id !== node.id && !owners.includes(next) && !roles.includes(next))
+        if (next && next.id !== node.id && !owners.some(owner => owner.id === next.id) && !roles.some(role => role.id === next.id))
             articleLink(list, next, `Explore ${next.label} →`, open);
     });
 }
@@ -515,16 +529,31 @@ export async function createGraph(container, data, canonicalPath, storyCatalog, 
 function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     const allNodes = data.nodes.map(n => ({ ...n }));
     const allEdges = data.edges.map(e => ({ ...e }));
+    // A shared story has one canvas node. Reading it opens its existing article anchor.
+    for (const { story, owners, destination } of stories) {
+        const id = `story:${story.id}`;
+        allNodes.push({
+            id, type: "story", label: story.title, description: story.paragraphs[0],
+            category: story.topics?.join(" · "), period: story.period || destination.period,
+            destination: destination.id, hash: `#story-${story.id}`
+        });
+        const targets = new Set([...owners.map(n => n.id), ...(story.skills ?? []).map(name => `skill:${name}`)]);
+        for (const target of targets) allEdges.push({ source: id, target, type: "story" });
+    }
     const relationLabels = { ...structural };
     for (const [type, { forward, reverse }] of Object.entries(data.relationships))
         relationLabels[type] = [forward, reverse];
 
     const names = e => relationLabels[relation(e)] ?? relationLabels.Related;
     const directional = e => e.type === "related" ? data.relationships[e.relationshipType]?.directional
-        : ["influenced", "integratedInto", "continued", "ledToRole"].includes(e.type);
+        : ["influenced", "forkedFrom", "mergedBackInto", "partiallyMergedBackInto", "integratedInto", "rewriteOf", "continued", "ledToRole", "clientCaseFor"].includes(e.type);
 
     // Resolve work-project context from the complete graph, before filtering.
     const nodesById = new Map(allNodes.map(n => [n.id, n]));
+    // Canvas filters must not remove evidence or project links from articles.
+    const articleEdges = data.edges.map(e => ({
+        ...e, source: nodesById.get(e.source), target: nodesById.get(e.target)
+    }));
     for (const edge of allEdges) {
         if (edge.type === "origin" || edge.type === "assessment") {
             nodesById.get(endpoint(edge.source)).projectCompany = nodesById.get(endpoint(edge.target)).label;
@@ -566,10 +595,10 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     const root = d3.select(container);
     root.selectAll("*").remove();
 
-    const storyMenu = storyIndex(container, stories, openArticle);
     const markerId = `skill-graph-arrow-${++graphSequence}`;
     const frame = root.append("div").attr("class", "graph-frame").attr("id", markerId + "-frame");
-    const controls = frame.append("div")
+    const storyMenu = storyIndex(container, stories, openArticle);
+    const controls = root.insert("div", ".graph-frame")
         .attr("class", "graph-controls");
 
     const enabledTypes = new Set(Object.keys(colors));
@@ -585,7 +614,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     let restoring = true;
     let pendingCenter = false;
     const typeKeys = Object.keys(colors);
-    const defaultTypes = typeKeys.filter(type => type !== "context");
+    const optionalTypes = new Set(["context", "project", "story"]);
+    const defaultTypes = typeKeys.filter(type => !optionalTypes.has(type));
     const typeInputs = new Map();
     const graphPath = location.pathname === "/cv/competency-graph" ? location.pathname : canonicalPath;
     let scrollFrame;
@@ -594,7 +624,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const route = routes.current();
         selectedId = route?.id ?? nodesById.get(p.get("node"))?.id ?? null;
         storyHash = route && location.hash.startsWith("#story-") ? location.hash : "";
-        readingArticle = !!route || (!!selectedId && location.hash === "#article");
+        readingArticle = !!route || (!!selectedId && nodesById.get(selectedId).type !== "story" && location.hash === "#article");
         displayMode = ["simple", "selected", "all"].includes(p.get("mode")) ? p.get("mode") : "selected";
         keySkillsOnly = p.get("key") === "1";
         for (const [set, keys, param] of [[enabledTypes, typeKeys, "types"], [enabledRelations, relationKeys, "relations"]]) {
@@ -602,7 +632,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             const values = p.has(param) ? p.get(param).split(",") : param === "types" ? defaultTypes : keys;
             for (const key of keys) if (values.includes(key)) set.add(key);
         }
-        if (selectedId) enabledTypes.add(allNodes.find(n => n.id === selectedId).type);
+        if (selectedId && !readingArticle) enabledTypes.add(nodesById.get(selectedId).type);
         return p.get("q") ?? "";
     }
     function stateUrl(path = graphPath, articleView = readingArticle, nodeId = selectedId, hash = "") {
@@ -614,7 +644,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         if (nodeId && !articleView) p.set("node", nodeId);
         if (displayMode !== "selected") p.set("mode", displayMode);
         if (keySkillsOnly) p.set("key", "1");
-        if (enabledTypes.size !== defaultTypes.length || enabledTypes.has("context"))
+        if (enabledTypes.size !== defaultTypes.length || defaultTypes.some(type => !enabledTypes.has(type)))
             p.set("types", typeKeys.filter(k => enabledTypes.has(k)).join(","));
         if (enabledRelations.size !== relationKeys.length) p.set("relations", relationKeys.filter(k => enabledRelations.has(k)).join(","));
         if (search.property("value")) p.set("q", search.property("value"));
@@ -656,28 +686,41 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
     const toolbar = controls.append("div").attr("class", "graph-toolbar");
     const field = toolbar.append("div").attr("class", "graph-search");
+    field.append("label").attr("for", markerId + "-search").text("Search");
     const listId = markerId + "-suggestions";
-    const search = field.append("input").attr("aria-label", "Find a skill, company, role, project, industry or work context")
+    const search = field.append("input").attr("id", markerId + "-search")
         .attr("type", "search").attr("role", "combobox").attr("autocomplete", "off")
         .attr("aria-autocomplete", "list").attr("aria-controls", listId).attr("aria-expanded", "false")
-        .attr("class", "form-control form-control-sm")
-        .attr("placeholder", "Search the CV, separated by commas…").property("value", initialQuery);
+        .attr("class", "form-control")
+        .attr("placeholder", "Search nodes, separated by commas…").property("value", initialQuery);
     const matches = field.append("div").attr("class", "graph-matches").property("hidden", true);
     const matchCount = matches.append("small").attr("role", "status");
     const results = matches.append("div").attr("role", "listbox").attr("id", listId)
         .attr("aria-label", "CV suggestions");
     let activeIndex = -1;
 
-    const mode = toolbar.append("select")
-        .attr("class", "form-select form-select-sm graph-mode")
-        .attr("aria-label", "Relationship label display")
-        .on("change", function () { displayMode = this.value; highlight(); });
-    mode.selectAll("option").data([["simple", "Simple overview"], ["selected", "Selected relationships"], ["all", "All relationships"]])
-        .join("option").attr("value", d => d[0]).text(d => d[1]);
-    mode.property("value", displayMode);
-    const filters = controls.append("div")
-        .attr("class", "graph-filters");
-
+    function dropdown(title) {
+        const group = toolbar.append("div").attr("class", "dropdown graph-dropdown");
+        const id = markerId + "-" + title;
+        group.append("label").attr("for", id).text(title);
+        const button = group.append("button").attr("id", id).attr("type", "button")
+            .attr("class", "form-select text-start")
+            .attr("data-bs-toggle", "dropdown").attr("data-bs-auto-close", "outside")
+            .attr("aria-expanded", "false");
+        const menu = group.append("div").attr("class", "dropdown-menu p-2")
+            .attr("role", "group").attr("aria-label", title);
+        return { button, menu };
+    }
+    const { button: categories, menu: filters } = dropdown("Categories");
+    const actions = filters.append("div").attr("class", "d-flex justify-content-between border-bottom");
+    for (const [label, types] of [["Select all", typeKeys], ["Select none", []]]) {
+        actions.append("button").attr("type", "button").attr("class", "btn btn-link btn-sm")
+            .text(label).on("click", () => {
+                enabledTypes.clear();
+                for (const type of types) enabledTypes.add(type);
+                render();
+            });
+    }
     const labels = {
         skill: "Skills",
         experience: "Experience",
@@ -686,55 +729,51 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         project: "Work projects",
         "independent-project": "Standalone projects",
         context: "Work contexts",
-        industry: "Industries"
+        industry: "Industries",
+        story: "Stories"
     };
 
     for (const [type, color] of Object.entries(colors)) {
-        const label = filters.append("label");
-
-        const input = label.append("input")
-            .attr("type", "checkbox")
-            .property("checked", enabledTypes.has(type))
-            .on("change", function () {
-                if (this.checked)
-                    enabledTypes.add(type);
-                else
-                    enabledTypes.delete(type);
-
+        const label = filters.append("label").attr("class", "graph-category");
+        label.append("span").attr("class", "graph-legend-dot").style("background", color);
+        label.append("span").text(labels[type]);
+        const input = label.append("input").attr("class", "form-check-input m-0")
+            .attr("type", "checkbox").on("change", function () {
+                this.checked ? enabledTypes.add(type) : enabledTypes.delete(type);
                 render();
             });
-
         typeInputs.set(type, input);
-        label.append("span")
-            .attr("class", "graph-legend-dot")
-            .style("background", color);
-
-        label.append("span").text(labels[type]);
     }
 
-    const keyFilter = filters.append("label");
-
-    const keyInput = keyFilter.append("input")
+    const { button: relationships, menu: advanced } = dropdown("Relationships");
+    advanced.classed("graph-advanced", true);
+    advanced.append("label").attr("for", markerId + "-mode").text("Show labels");
+    const mode = advanced.append("select")
+        .attr("class", "form-select form-select-sm graph-mode")
+        .attr("id", markerId + "-mode")
+        .on("change", function () { displayMode = this.value; highlight(); });
+    mode.selectAll("option").data([["simple", "Simple overview"], ["selected", "Selected relationships"], ["all", "All relationships"]])
+        .join("option").attr("value", d => d[0]).text(d => d[1]);
+    mode.property("value", displayMode);
+    const keyFilter = advanced.append("label").attr("class", "graph-category");
+    keyFilter.append("span").text("Key skills only");
+    const keyInput = keyFilter.append("input").attr("class", "form-check-input m-0")
         .attr("type", "checkbox").property("checked", keySkillsOnly)
         .on("change", function () {
             keySkillsOnly = this.checked;
             render();
         });
 
-    keyFilter.append("span").text("Key skills only");
-
-    const advanced = controls.append("details").attr("class", "graph-advanced");
-    advanced.append("summary").text("Relationship filters");
-    const relationFilters = advanced.append("div").attr("class", "graph-filters mt-2");
+    const relationFilters = advanced.append("div").attr("class", "graph-filters border-top");
     const relationInputs = relationFilters.selectAll("label")
         .data(relationKeys)
-        .join("label");
-    relationInputs.append("input").attr("type", "checkbox").property("checked", d => enabledRelations.has(d))
+        .join("label").attr("class", "graph-category");
+    relationInputs.append("span").text(type => type === "story" ? "Stories" : relationLabels[type][0]);
+    relationInputs.append("input").attr("class", "form-check-input m-0").attr("type", "checkbox").property("checked", d => enabledRelations.has(d))
         .on("change", function (_, type) {
             this.checked ? enabledRelations.add(type) : enabledRelations.delete(type);
             render();
         });
-    relationInputs.append("span").text(type => relationLabels[type][0]);
     advanced.append("button").attr("type", "button").attr("class", "btn btn-sm btn-outline-secondary mt-2")
         .text("Select all relationships").on("click", () => {
             for (const type of relationKeys) enabledRelations.add(type);
@@ -742,9 +781,9 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             render();
         });
     controls.append("small").attr("class", "graph-hint graph-mouse-hint")
-        .text("Click to select · Double-click a node to read its article · Drag to move or pan · Scroll to zoom");
+        .text("Click to select · Double-click to read · Drag to pan · Scroll to zoom");
     controls.append("small").attr("class", "graph-hint graph-touch-hint")
-        .text("Tap a node to see connections · Drag to pan · Pinch to zoom");
+        .text("Tap to select · Drag to pan · Pinch to zoom");
     const selection = frame.append("div").attr("class", "graph-selection");
     const selectionText = selection.append("div").attr("role", "status").attr("aria-atomic", "true");
     const selectionTitle = selectionText.append("strong");
@@ -781,7 +820,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     svg.call(zoom);
 
     toolbar.append("button").attr("type", "button")
-        .attr("class", "btn btn-sm btn-outline-secondary")
+        .attr("class", "btn btn-link")
         .text("Reset view")
         .on("click", () => {
             svg.transition()
@@ -790,12 +829,11 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
             pendingCenter = false;
             applyControls(new URLSearchParams());
-            advanced.property("open", false);
             render();
         });
 
     const share = toolbar.append("button").attr("type", "button")
-        .attr("class", "btn btn-sm btn-outline-secondary").text("Share view")
+        .attr("class", "btn btn-link").text("Share view")
         .on("click", async () => {
             const url = stateUrl(canonicalPath);
             try {
@@ -818,9 +856,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     function showSelection() {
         // A story link can lead to a node type hidden on the canvas.
         const type = nodesById.get(selectedId)?.type;
-        if (type && !enabledTypes.has(type)) {
+        if (!readingArticle && type && !enabledTypes.has(type)) {
             enabledTypes.add(type);
-            typeInputs.get(type).property("checked", true);
             render();
         } else {
             highlight();
@@ -849,12 +886,14 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
     function openArticle(id, hash = "") {
         cancelAnimationFrame(scrollFrame);
+        const node = nodesById.get(id);
+        if (node.type === "story") return openArticle(node.destination, node.hash);
         storyHash = hash;
         const changed = selectedId !== id;
         selectedId = id;
         readingArticle = true;
         showSelection();
-        if (changed) {
+        if (changed && enabledTypes.has(node.type)) {
             pendingCenter = simulation.alpha() > simulation.alphaMin();
             centerSelected();
         }
@@ -874,6 +913,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         .attr("aria-labelledby", markerId + "-title");
 
     function renderSelection(selected, connectionCount) {
+        controls.property("hidden", readingArticle);
         frame.property("hidden", readingArticle);
         if (storyMenu) storyMenu.hidden = readingArticle;
         const page = readingArticle ? selected : null;
@@ -881,13 +921,15 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         routes.notify(page);
         if (readingArticle) return;
 
-        selectionTitle.text(selected ? experienceLabel(selected) : "Select a node");
+        selection.property("hidden", !selected && enabledTypes.size > 0);
+        selectionTitle.text(selected ? experienceLabel(selected) : "No categories selected");
         selectionContext.text(selected
             ? [nodeKind(selected), selected.proficiencyLabel ?? selected.period, selected.article?.specializationHint,
                 connectionCount === 1 ? "1 connection" : `${connectionCount} connections`].filter(Boolean).join(" · ")
-            : "Explore connections or open an article.");
+            : "Choose a category to show nodes.");
         readArticle.property("hidden", !selected)
-            .attr("href", selected ? stateUrl(graphPath, true) : null);
+            .text(selected?.type === "story" ? "Read story" : "Read article")
+            .attr("href", selected ? stateUrl(graphPath, true, selected.destination ?? selected.id, selected.hash) : null);
     }
 
     function revealLinkedArticle() {
@@ -901,7 +943,11 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         parent.append("button").attr("class", "graph-return").attr("type", "button")
             .text("Back to graph").on("click", () => {
                 readingArticle = false;
-                highlight();
+                const storyId = storyHash.replace(/^#story-/, "story:");
+                if (enabledTypes.has("story") && nodesById.has(storyId)) selectedId = storyId;
+                storyHash = "";
+                showSelection();
+                centerSelected();
                 reveal(selection, svg);
             });
     }
@@ -987,7 +1033,10 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const applications = connections.filter(e => e.type === "applied");
         const fact = text => body.append("div").attr("class", "graph-preview-fact").text(text);
 
-        if (node.type === "skill") {
+        if (node.type === "story") {
+            list("From", connections.map(other).filter(n => n.type !== "skill").map(experienceLabel));
+            list("Skills", connections.map(other).filter(n => n.type === "skill").map(n => n.label));
+        } else if (node.type === "skill") {
             const summary = applicationSummary(node.id);
             if (summary) fact(summary);
             else list("Related skills", connections.filter(e => e.type === "related").map(e => other(e).label));
@@ -1092,6 +1141,13 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         hidePreview();
         simulation?.stop();
 
+        const count = enabledTypes.size;
+        const [first] = enabledTypes;
+        categories.text(!count ? "No categories" : count === 1 ? labels[first] :
+            count === typeKeys.length ? "All categories" : `${count} of ${typeKeys.length} selected`);
+        relationships.text(enabledRelations.size === relationKeys.length
+            ? (keySkillsOnly ? "Key skills only" : "All types") : `${enabledRelations.size} of ${relationKeys.length} selected`);
+        for (const [type, input] of typeInputs) input.property("checked", enabledTypes.has(type));
         nodes = allNodes.filter(n =>
             enabledTypes.has(n.type));
 
@@ -1107,7 +1163,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                     e.keySkill))
             .map(e => ({ ...e }));
 
-        if (!ids.has(selectedId))
+        if (!readingArticle && !ids.has(selectedId))
             selectedId = null;
 
         linkSelection = edgeLayer
@@ -1126,9 +1182,14 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             .join("title")
             .text(d => [names(d)[0], d.description].filter(Boolean).join(" — "));
 
+        // Relationships between the same two nodes share a midpoint.
+        const pairs = d3.group(links, d => JSON.stringify([d.source, d.target].sort()));
+        for (const pair of pairs.values())
+            pair.forEach((edge, index) => edge.labelOffset = index === 0 ? "-4" : `${index * 1.4 - 0.3}em`);
+
         edgeLabels = labelLayer.selectAll("text").data(links, edgeKey).join("text")
             .attr("class", "graph-edge-label").attr("text-anchor", "middle")
-            .attr("dy", "-4").text(d => names(d)[0]);
+            .attr("dy", d => d.labelOffset).text(d => names(d)[0]);
 
         nodeSelection = nodeLayer
             .selectAll("g.graph-node")
@@ -1314,7 +1375,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
     function matchingNodes(terms) {
         return allNodes.filter(node => {
-            if (node.type !== "context" && !enabledTypes.has(node.type)) return false;
+            if (!optionalTypes.has(node.type) && !enabledTypes.has(node.type)) return false;
             const fields = [completionLabel(node), node.projectCompany, ...metadata(node), ...node.aliases.map(alias => alias.name)];
             return fields.some(value => value && terms.some(term => value.toLowerCase().includes(term)));
         });
@@ -1438,15 +1499,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         if (articleData?.experienceSummary) header.append("div").attr("class", "graph-summary").text(articleData.experienceSummary);
         appendNarrative(header.node(), selected, nodesById, openArticle);
 
-        const connections = links.filter(e => e.source.id === selectedId ||
+        const connections = articleEdges.filter(e => e.source.id === selectedId ||
             (e.target.id === selectedId && e.type !== "applied"));
-        if (!enabledTypes.has("context") && enabledRelations.has("context")) {
-            for (const edge of allEdges) {
-                if (edge.type === "context" && edge.source === selectedId)
-                    connections.push({ ...edge, source: selected, target: nodesById.get(edge.target) });
-            }
-        }
-        // Group visible applications for the article only. Canvas links remain explicit.
         function skillExample(sources) {
             const direct = sources.find(e => e.target.id === selectedId);
             return {
@@ -1456,7 +1510,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         }
         if (selected.type === "skill") {
             const skills = new Set([selected.id, ...(articleData?.specializations ?? [])]);
-            const applied = links.filter(e => e.type === "applied" && skills.has(e.target.id));
+            const applied = articleEdges.filter(e => e.type === "applied" && skills.has(e.target.id));
             for (const sources of d3.group(applied, e => e.source.id).values())
                 connections.push(skillExample(sources));
         }
@@ -1465,7 +1519,18 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             appendEvidence(article.node(), selected, nodesById, openArticle);
         const body = article.append("div").attr("class", "graph-groups");
         const otherNode = e => e.source.id === selectedId ? e.target : e.source;
-        const groups = d3.group(connections, edge => {
+        // Keep both graph relationships, but link each case once in the article.
+        // Show client cases on the platform and the integration on the client site.
+        const cases = new Set(connections.filter(e => e.type === "clientCaseFor" && e.target.id === selectedId)
+            .map(e => e.source.id));
+        const integrations = new Set(connections.filter(e => e.type === "integratesWith")
+            .map(e => otherNode(e).id));
+        const articleLinks = connections.filter(e => {
+            if (e.type === "integratesWith") return !cases.has(otherNode(e).id);
+            if (e.type === "clientCaseFor" && e.source.id === selectedId) return !integrations.has(e.target.id);
+            return true;
+        });
+        const groups = d3.group(articleLinks, edge => {
             if (edge.type === "contains" && edge.source.type === "independent-project")
                 return edge.source.id === selectedId ? "Sub-projects" : "Parent project";
             if (edge.type === "context" && edge.target.category === "Software domain")
@@ -1482,7 +1547,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const facets = new Map();
         if (work.size) {
             const bySkill = selected.type === "context";
-            const candidates = bySkill ? links : allEdges;
+            const candidates = bySkill ? articleEdges : allEdges;
             for (const edge of candidates) {
                 if (edge.type !== (bySkill ? "applied" : "context")) continue;
                 const source = endpoint(edge.source);
@@ -1511,9 +1576,25 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             "Industry experience": "Industries",
             "Experience in industry": "Roles in this industry"
         };
+        const projectLinks = [
+            "influenced", "forkedFrom", "mergedBackInto", "partiallyMergedBackInto", "integratedInto",
+            "rewriteOf", "assessment", "ledToRole", "clientCaseFor", "integratesWith", "origin"
+        ];
+        if (selected.type !== "education") projectLinks.push("coursework");
+        // An explicit highlight list also sets the reading order within the section.
+        const highlights = articleData?.highlightedRelationships;
+        function highlightRank(edge) {
+            if (!highlights) return edge.type === "influenced" ? 0 : -1;
+            const reverse = edge.target.id === selectedId && edge.type !== "integratesWith";
+            return highlights.indexOf(reverse ? `${edge.type}:reverse` : edge.type);
+        }
         function priority([, group]) {
             if (group[0].type === "contains" && group[0].source.id === selectedId) return 0;
-            return group[0].type === "applied" ? 1 : 2;
+            if (group[0].type === "applied") return 1;
+            if (group[0].type === "activity") return 2;
+            const rank = highlightRank(group[0]);
+            if (highlights && rank >= 0) return 3 + rank;
+            return (highlights?.length ?? 0) + (wideGroup(group) ? 3 : 4);
         }
         function nodeLink(parent, node) {
             return parent.append("a").attr("href", stateUrl(canonicalPath, true, node.id))
@@ -1543,7 +1624,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
         function entryHeading(item, edge) {
             const row = item.append("div").attr("class", "graph-connection-header");
-            reference(row.append("h3"), edge);
+            reference(row.append(item.node().closest(".graph-relationships") ? "h4" : "h3"), edge);
             if (edge.keySkill) keySkillMarker(row);
         }
 
@@ -1607,13 +1688,61 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         groups.delete("Course skills");
         const activitySkills = new Map((groups.get("Activity skills") ?? []).map(edge => [edge.target.label, edge]));
         groups.delete("Activity skills");
-        for (const [heading, group] of [...groups].sort((a, b) => priority(a) - priority(b))) {
-            const section = body.append("section").attr("class", "graph-connection-group");
+        // Keep primary content in the article TOC. Group secondary links only
+        // when there are multiple kinds of relationships to browse.
+        const sections = [...groups].sort((a, b) => priority(a) - priority(b));
+        const relationships = sections.filter(([, [edge]]) =>
+            projectLinks.includes(edge.type) || edge.type === "related" || edge.type === "continued");
+        function wideGroup(group) {
+            return projectLinks.includes(group[0].type) && group.length > 1;
+        }
+        const featured = new Set(relationships.filter(([, [edge]]) => highlightRank(edge) >= 0));
+        function relationshipLists() {
+            let parent = body;
+            let visible;
+            if (featured.size) {
+                parent = body.append("section").attr("class", "graph-wide graph-relationships");
+                sectionHeading(parent.append("div").attr("class", "graph-group-heading").node(), "Relationships");
+                visible = parent.append("div").attr("class", "graph-groups graph-highlighted-relationships");
+            }
+
+            const remaining = relationships.filter(entry => !featured.has(entry));
+            if (!remaining.length) return { visible };
+            const details = parent.append("details").attr("class", "graph-wide graph-relationships")
+                .attr("data-group", "Relationships")
+                .property("open", history.state?.graphView?.groups?.includes("Relationships") === true)
+                .on("toggle", () => {
+                    if (details.node().isConnected) saveView();
+                });
+            const count = d3.sum(remaining, ([, links]) => links.length);
+            const summary = details.append("summary").attr("class", "graph-group-heading");
+            if (visible) summary.append("span").text(`Other relationships (${count})`);
+            else {
+                sectionHeading(summary.node(), "Relationships");
+                summary.select("h2").attr("data-count", count);
+            }
+            return { visible, expandable: details.append("div").attr("class", "graph-groups") };
+        }
+
+        let projectSection;
+        let lists;
+        for (const entry of sections) {
+            const [heading, group] = entry;
+            const nested = (relationships.length > 1 || highlights != null) && relationships.includes(entry);
+            let parent = body;
+            if (nested) {
+                lists ??= relationshipLists();
+                parent = featured.has(entry) ? lists.visible : lists.expandable;
+            }
+            const section = parent.append("section").attr("class", "graph-connection-group");
+            if (nested && wideGroup(group) && parent !== lists.visible)
+                section.classed("graph-relationship-list", true);
             const title = titles[heading] ?? heading;
             const groupHeader = section.append("div").attr("class", "graph-group-heading");
-            sectionHeading(groupHeader.node(), title);
+            sectionHeading(groupHeader.node(), title, nested ? "h3" : "h2");
             const expanded = history.state?.graphView?.groups?.includes(heading) === true;
             const childProjects = group[0].type === "contains" && group[0].source.id === selectedId;
+            if (childProjects) projectSection = section.node();
             const applications = selected.type === "skill" && group[0].type === "applied";
             const hasSkillNote = edge => edge.sources.some(source => source.description?.trim());
             const hasNotes = applications && group.some(hasSkillNote);
@@ -1701,10 +1830,20 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 }
                 continue;
             }
-            if (["influenced", "assessment", "ledToRole"].includes(group[0].type)) {
+            if (projectLinks.includes(group[0].type)) {
                 for (const edge of group) {
                     const item = section.append("div").attr("class", "graph-connection");
                     entryHeading(item, edge);
+                    const linked = otherNode(edge);
+                    const event = edge.year && eventLabels[edge.type] ? `${eventLabels[edge.type]} ${edge.year}` : null;
+                    const rolePeriod = linked.experienceId && !linked.ownPeriod;
+                    const period = rolePeriod ? `Role · ${linked.period}`
+                        : event ? `Project · ${linked.period}` : linked.period;
+                    if (event || linked.period) {
+                        const meta = item.append("div").attr("class", "graph-meta");
+                        if (event) meta.append("span").text(event);
+                        if (linked.period) meta.append("span").attr("class", "graph-period").text(period);
+                    }
                     if (edge.description) item.append("p").attr("class", "graph-connection-description").text(edge.description);
                 }
                 continue;
@@ -1908,6 +2047,10 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 renderSkills(false);
             }
         }
+        // Keep role and project activities after project lists, before skills.
+        // On education pages they follow courses and awards.
+        const activityBefore = selected.type === "experience" || selected.type.endsWith("project")
+            ? (projectSection ? projectSection.nextSibling : body.node().firstChild) : null;
         for (const [title, entries, skillsByName] of [
             ["Honors & awards", articleData?.awards],
             ["Courses", articleData?.courses, courseSkills],
@@ -1917,6 +2060,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         ]) {
             if (!entries?.length) continue;
             const section = body.append("section").attr("class", "graph-wide");
+            if (activityBefore && skillsByName === activitySkills) activityBefore.before(section.node());
             sectionHeading(section.append("div").attr("class", "graph-group-heading").node(), title);
             const list = section.append("ul").attr("class", "list-unstyled graph-role-list");
             for (const entry of entries) {
@@ -1959,7 +2103,6 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         search.property("value", readState(params));
         mode.property("value", displayMode);
         keyInput.property("checked", keySkillsOnly);
-        for (const [type, input] of typeInputs) input.property("checked", enabledTypes.has(type));
         relationInputs.select("input").property("checked", d => enabledRelations.has(d));
     }
 

@@ -117,7 +117,7 @@
                     "title": "Mina sidor – Customer self-service portal",
                     "influencedBy": {
                         "independent:yourbrand": "I drew on YourBrand’s application structure when setting up the portal.",
-                        "independent:yourbrand-cloud": "I first worked with static server-side rendering in Blazor during the storefront rewrite.",
+                        "independent:yourbrand-cloud": "I drew on what I learned about Blazor’s static server-side rendering during the storefront rewrite when I set up Mina sidor.",
                         "experience:Nordengren AI:2020-02-01:Software Developer:project:0:Insurance commerce website": "I drew on my earlier BankID integration when connecting the Blazor sign-in screens to Solid Försäkring’s service."
                     },
                     "contexts": {
@@ -677,8 +677,10 @@
             "projects": [
                 {
                     "title": "Commerce and business platform",
+                    "highlightedRelationships": ["clientCaseFor:reverse"],
                     "influencedBy": {
-                        "independent:showroom": "I drew on Showroom’s architecture when designing Nordengren AI’s commerce and business platform."
+                        "experience:Nordengren AI:2020-02-01:Software Developer:project:commerce-modernization": "I first explored the owner’s plans for rebuilding his sales system by connecting a new storefront to the old database. When I joined Nordengren AI full time, I designed the new platform around orders, subscriptions and invoicing.",
+                        "independent:showroom": "In Showroom I gave each task its own request and handler. I drew on that approach when designing the commerce platform at Nordengren AI."
                     },
                     "contexts": {
                         "End-to-end responsibility": {},
@@ -762,23 +764,32 @@
                 },
                 {
                     "id": "cleaning-service-websites",
-                    "integratesWith": [
-                        "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform"
-                    ],
+                    "clientCaseReason": "I extended the platform to serve two cleaning businesses, each with its own customer website.",
+                    "clientCaseFor": "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform",
+                    "integratesWith": {
+                        "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I connected both client websites to the same commerce platform so each business could have its own interface while sharing the underlying services."
+                    },
                     "title": "Websites for two cleaning businesses",
-                    "description": "I designed customer-facing pages for two cleaning businesses, one specialising in window cleaning. I integrated both sites with our commerce platform and added features to the platform to support the two businesses.",
+                    "description": "I designed customer-facing pages for two cleaning businesses, one specialising in window cleaning. I worked with WordPress, Blazor and ASP.NET Core on the sites and extended our commerce platform to integrate them.",
                     "skills": {
                         "System Integration": { "keySkill": true },
+                        "Blazor": {},
+                        "ASP.NET Core": {},
+                        "WordPress": {},
                         "User Experience": {},
                         "Backend development": {}
                     }
                 },
                 {
                     "id": "chef-storefront-design",
-                    "title": "Storefront design for a chef",
-                    "description": "I designed a sales site where visitors could browse the chef’s recipes and explore his products.",
+                    "clientCaseReason": "I explored how a chef could use the platform to sell products alongside a collection of recipes. The storefront was a prototype.",
+                    "clientCaseFor": "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform",
+                    "title": "Storefront concept for a chef",
+                    "description": "I designed and built a prototype in Blazor and ASP.NET Core where visitors could browse a chef’s recipes and explore his products.",
                     "skills": {
-                        "User Experience": { "keySkill": true }
+                        "User Experience": { "keySkill": true },
+                        "Blazor": { "keySkill": true },
+                        "ASP.NET Core": {}
                     }
                 },
                 {
@@ -822,7 +833,7 @@
             "current": false,
             "startDate": "2020-02-01",
             "endDate": "2020-05-01",
-            "description": "I worked directly with the owner of Nordengren AI on an insurance website for a client. Alongside that assignment, I built a new storefront for an existing commerce system.",
+            "description": "Nordengren AI hired me through ESSIQ to design a website for an insurance company. Alongside that assignment, I built a storefront as a side project to explore the owner’s idea of reusing the database from his earlier sales system.",
             "skills": {
                 "Full-Stack Development": {
                     "description": "Developed the insurance commerce solution across frontend and backend."
@@ -831,6 +842,9 @@
             "projects": [
                 {
                     "title": "Insurance commerce website",
+                    "highlightedRelationships": ["clientCaseFor", "influenced"],
+                    "clientCaseReason": "This client case involved selling insurance online. Customers could choose a policy, sign it with BankID and view their policies in My Pages.",
+                    "clientCaseFor": "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform",
                     "contexts": {
                         "Direct collaboration with business owners": {},
                         "Greenfield development": {},
@@ -873,7 +887,7 @@
                     "title": "New storefront for an existing commerce system",
                     "description": "I built a new storefront for an existing commerce system as a side project alongside the insurance website. The storefront used the original database and stored procedures.",
                     "influencedBy": {
-                        "independent:coffee-shop": "I adapted parts of Coffee Shop for the new storefront."
+                        "independent:coffee-shop": "I adapted parts of Coffee Shop to build a new storefront around the client’s existing database and stored procedures."
                     },
                     "contexts": {
                         "Modernization": {},
@@ -2109,6 +2123,7 @@
         {
             "id": "yourbrand",
             "influencedBy": {
+                "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "What I learned about orders, subscriptions and invoicing at Nordengren AI shaped how I designed the sales and finance modules in YourBrand.",
                 "independent:point-of-sale": "Exploring how checkout services exchanged messages helped me decide to start the projects that became YourBrand."
             },
             "screenshots": [{"src": "/assets/yourbrand.png", "alt": "YourBrand"}, {"src": "/assets/eshop.png", "alt": "YourBrand storefront"}],
@@ -2179,6 +2194,9 @@
                 "TypeScript": {},
                 "SQL Server": {},
                 "Docker": {},
+                "Developer Experience": {
+                    "description": "I used Docker Compose and service discovery so I could run YourBrand independently of a shared test environment."
+                },
                 "Docker Compose": {},
                 "RabbitMQ": {},
                 "Microsoft Azure": {
@@ -2778,6 +2796,7 @@
         },
         {
             "id": "audio-player",
+            "originReason": "I started the app during my web development assignment at Axis. The team lent me a network speaker so I could test it at home.",
             "originCompany": "AXIS Communications",
             "screenshots": [{"src": "/assets/audioplayer.png", "alt": "Audio Player app"}],
             "title": "Mobile remote for Axis network speakers",
@@ -2834,6 +2853,7 @@
         },
         {
             "id": "vb-lite",
+            "courseworkReason": "I built VB Lite for the Compiler Construction course, using .NET reflection to generate executable code.",
             "educationId": "bth-software-engineering",
             "timelineHighlight": true,
             "title": "VB Lite",
@@ -2894,6 +2914,7 @@
         },
         {
             "id": "c-micro",
+            "courseworkReason": "I designed the language and built my first compiler for my final school project.",
             "educationId": "john-bauergymnasiet-it",
             "title": "C Micro",
             "subtitle": "My first compiler",
@@ -3041,7 +3062,11 @@
         },
         {
             "id": "showroom",
-            "integratedInto": "independent:yourbrand",
+            "highlightedRelationships": ["ledToRole", "integratedInto"],
+            "originReason": "Between assignments at ESSIQ, I built a way for managers to share consultant profiles with prospective customers.",
+            "integratedInto": {
+                "independent:yourbrand": "I brought Showroom’s consultant profiles into the YourBrand portal and rebuilt the interface with MudBlazor."
+            },
             "title": "Showroom",
             "subtitle": "Presenting consultants to prospective customers",
             "type": "Independent",
@@ -3153,6 +3178,7 @@
         },
         {
             "id": "sudoku-solver",
+            "courseworkReason": "For a school assignment, I combined a Sudoku solving algorithm with a desktop interface.",
             "educationId": "john-bauergymnasiet-it",
             "title": "Sudoku solver",
             "subtitle": "A desktop puzzle solver",
@@ -3272,6 +3298,7 @@
         },
         {
             "id": "finance-app",
+            "highlightedRelationships": ["influenced:reverse", "integratedInto"],
             "title": "Finance App",
             "subtitle": "Bookkeeping and invoicing",
             "type": "Independent",
@@ -3279,9 +3306,12 @@
             "endDate": "2022-05",
             "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/finance-app",
-            "integratedInto": "independent:yourbrand",
+            "integratedInto": {
+                "independent:yourbrand": "Finance App became YourBrand’s module for bookkeeping and invoicing.",
+                "independent:eshop": "I connected Finance to the new sales and ordering modules in eShop so I could follow a purchase through to invoicing."
+            },
             "influencedBy": {
-                "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I had worked on accounting and invoicing as part of Nordengren AI’s commerce platform."
+                "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I drew on the accounting and invoicing work I’d done at Nordengren AI when I added invoicing to my bookkeeping app."
             },
             "description": "I built a bookkeeping application using the Swedish BAS chart of accounts. I later added invoicing, and the application became the basis for YourBrand’s finance module.",
             "skills": {
@@ -3312,6 +3342,7 @@
         },
         {
             "id": "product-catalog",
+            "highlightedRelationships": ["integratedInto"],
             "title": "Product Catalog",
             "subtitle": "Configurable products and pricing",
             "type": "Independent",
@@ -3319,10 +3350,13 @@
             "endDate": "2022-01",
             "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/product-catalog",
-            "integratedInto": "independent:yourbrand",
+            "integratedInto": {
+                "independent:yourbrand": "Product Catalog gave YourBrand a way to define products, variants and prices.",
+                "independent:eshop": "I used Product Catalog in eShop to let customers configure a product and see how their choices affected the price."
+            },
             "influencedBy": {
                 "independent:finance-app": "Working on Finance App prompted me to try building a product configurator with the same technologies.",
-                "independent:coffee-shop": "I had explored product variants and discounts in Coffee Shop.",
+                "independent:coffee-shop": "Coffee Shop got me thinking about how to represent product choices and discounts. In Product Catalog I explored when a choice should be a separate variant.",
                 "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I drew on my experience modelling products for Nordengren AI’s commerce platform."
             },
             "description": "I built a product configurator to explore how customers could choose among product options and variants. I also explored when an offer price should replace the regular price.",
@@ -3354,6 +3388,7 @@
         },
         {
             "id": "time-report",
+            "highlightedRelationships": ["influenced:reverse", "integratedInto"],
             "title": "TimeReport",
             "subtitle": "Project activities and timesheets",
             "type": "Independent",
@@ -3361,7 +3396,9 @@
             "endDate": "2022-02",
             "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/TimeReport",
-            "integratedInto": "independent:yourbrand",
+            "integratedInto": {
+                "independent:yourbrand": "I brought TimeReport into the shared portal so consultants could record hours against project activities."
+            },
             "influencedBy": {
                 "independent:finance-app": "I followed up Finance App and Product Catalog with a time reporting application using the same technologies."
             },
@@ -3393,6 +3430,14 @@
         },
         {
             "id": "eshop",
+            "highlightedRelationships": ["forkedFrom", "mergedBackInto"],
+            "forkedFrom": "independent:yourbrand",
+            "forkYear": 2022,
+            "mergeYears": { "independent:yourbrand": 2024 },
+            "forkReason": "I forked YourBrand to focus on running an online store. I kept Product Catalog and Finance so I could build the storefront, ordering flow and administration portal without the unrelated business modules.",
+            "influencedBy": {
+                "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "At Nordengren AI, I modelled how an order led to a delivery and an invoice. I drew on that experience when I built the sales and ordering modules that connected Product Catalog and Finance in eShop."
+            },
             "title": "eShop",
             "subtitle": "Online store and administration portal",
             "type": "Independent",
@@ -3400,7 +3445,9 @@
             "endDate": "2024-03",
             "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/eShop",
-            "integratedInto": "independent:yourbrand",
+            "integratedInto": {
+                "independent:yourbrand": "I merged eShop’s storefront, administration portal and new sales and ordering modules back into YourBrand."
+            },
             "description": "I built an online store and an administration portal in a fork of YourBrand. I added sales and order handling to bring the existing product catalogue and finance modules together. I later merged the work back into YourBrand.",
             "skills": {
                 "ASP.NET Core": {
@@ -3427,6 +3474,7 @@
         },
         {
             "id": "yourbrand-cloud",
+            "highlightedRelationships": ["rewriteOf", "partiallyMergedBackInto"],
             "title": "YourBrand cloud rewrite",
             "subtitle": "Running the storefront and services on Azure",
             "type": "Independent",
@@ -3434,7 +3482,12 @@
             "endDate": "2024-03",
             "repositorySkills": ["Blazor", "ASP.NET Core", "Microsoft Azure", "Azure Container Apps", "Azure Service Bus", "Azure Entra", "Azure Key Vault", "Azure Container Registry", "Bicep", "GitHub Actions"],
             "repository": "https://github.com/marinasundstrom/yourbrand_new_old",
-            "integratedInto": "independent:yourbrand",
+            "rewriteOf": "independent:eshop",
+            "rewriteReason": "I rewrote parts of eShop to explore what I could build with .NET 8 and learn how to run the storefront and its services on Azure.",
+            "mergeYears": { "independent:yourbrand": 2024 },
+            "partiallyMergedBackInto": {
+                "independent:yourbrand": "I merged the rewritten application modules back into YourBrand. The Azure deployment stayed separate."
+            },
             "description": "I rewrote parts of eShop for .NET 8 to explore how Azure services fit together. I wanted to set up the infrastructure myself, from deploying the storefront and APIs on Azure Container Apps to deciding which resources each service could access. In 2024 I brought application modules back into YourBrand and kept the Azure deployment separate.",
             "skills": {
                 "Microsoft Azure": {
@@ -3474,6 +3527,15 @@
                 },
                 "Bicep": {
                     "description": "I experimented with templates to recreate Azure resources. I still configured much of the environment manually."
+                },
+                "Developer Experience": {
+                    "description": "I kept the store runnable locally in Docker without requiring an Azure environment."
+                },
+                "System Design": {
+                    "description": "I chose how each domain service would scale in response to requests or queued messages."
+                },
+                "SignalR": {
+                    "description": "I enabled sticky sessions to keep each SignalR client on the same instance when the application scaled out."
                 },
                 "MassTransit": {
                     "description": "I used MassTransit with RabbitMQ locally and Azure Service Bus in the cloud."

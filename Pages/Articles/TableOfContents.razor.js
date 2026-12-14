@@ -172,6 +172,8 @@ function createTable(toc, content, dynamic, minimumSections) {
             // Keep section jumps within the current article history entry.
             link.type = "button";
             link.addEventListener("click", () => {
+                const disclosure = heading.closest("details");
+                if (disclosure) disclosure.open = true;
                 heading.tabIndex = -1;
                 heading.focus({ preventScroll: true });
                 heading.scrollIntoView({ block: "start" });

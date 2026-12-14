@@ -2283,7 +2283,7 @@
     "Specialized engineering": {
         "Developer Experience": {
             "Level": 4,
-            "Comment": "Designed tooling, SDKs and workflows that simplify application development in Raven, CloudShell and MyServiceBus.",
+            "Comment": "I’ve worked on tooling and SDKs for Raven, CloudShell and MyServiceBus. In YourBrand, I focused on making it possible to run a distributed application locally.",
             "Contexts": [
                 "Independent"
             ],

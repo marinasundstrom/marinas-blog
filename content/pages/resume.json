@@ -677,6 +677,7 @@
             "projects": [
                 {
                     "title": "Commerce and business platform",
+                    "highlightedRelationships": ["clientCaseFor:reverse"],
                     "influencedBy": {
                         "experience:Nordengren AI:2020-02-01:Software Developer:project:commerce-modernization": "I first explored the owner’s plans for rebuilding his sales system by connecting a new storefront to the old database. When I joined Nordengren AI full time, I designed the new platform around orders, subscriptions and invoicing.",
                         "independent:showroom": "In Showroom I gave each task its own request and handler. I drew on that approach when designing the commerce platform at Nordengren AI."
@@ -841,6 +842,7 @@
             "projects": [
                 {
                     "title": "Insurance commerce website",
+                    "highlightedRelationships": ["clientCaseFor", "influenced"],
                     "clientCaseReason": "This client case involved selling insurance online. Customers could choose a policy, sign it with BankID and view their policies in My Pages.",
                     "clientCaseFor": "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform",
                     "contexts": {
@@ -3057,6 +3059,7 @@
         },
         {
             "id": "showroom",
+            "highlightedRelationships": ["ledToRole", "integratedInto"],
             "originReason": "Between assignments at ESSIQ, I built a way for managers to share consultant profiles with prospective customers.",
             "integratedInto": {
                 "independent:yourbrand": "I brought Showroom’s consultant profiles into the YourBrand portal and rebuilt the interface with MudBlazor."
@@ -3292,6 +3295,7 @@
         },
         {
             "id": "finance-app",
+            "highlightedRelationships": ["influenced:reverse", "integratedInto"],
             "title": "Finance App",
             "subtitle": "Bookkeeping and invoicing",
             "type": "Independent",
@@ -3335,6 +3339,7 @@
         },
         {
             "id": "product-catalog",
+            "highlightedRelationships": ["integratedInto"],
             "title": "Product Catalog",
             "subtitle": "Configurable products and pricing",
             "type": "Independent",
@@ -3380,6 +3385,7 @@
         },
         {
             "id": "time-report",
+            "highlightedRelationships": ["influenced:reverse", "integratedInto"],
             "title": "TimeReport",
             "subtitle": "Project activities and timesheets",
             "type": "Independent",
@@ -3465,6 +3471,7 @@
         },
         {
             "id": "yourbrand-cloud",
+            "highlightedRelationships": ["rewriteOf", "partiallyMergedBackInto"],
             "title": "YourBrand cloud rewrite",
             "subtitle": "Running the storefront and services on Azure",
             "type": "Independent",

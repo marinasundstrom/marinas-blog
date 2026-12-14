@@ -397,7 +397,10 @@ function appendEvidence(article, node, nodes, open) {
 }
 
 function appendNarrative(header, node, nodes, open) {
-    if (node.description) append(header, "p", node.description);
+    const description = node.article?.longDescription?.trim() || node.description;
+    if (description) {
+        for (const paragraph of description.split(/\n\s*\n/)) append(header, "p", paragraph);
+    }
     if (node.article?.departureNote?.trim())
         append(header, "p", node.article.departureNote).className = "small text-body-secondary";
     appendLinks(header, { ...node, repository: null }, node.article?.reference);

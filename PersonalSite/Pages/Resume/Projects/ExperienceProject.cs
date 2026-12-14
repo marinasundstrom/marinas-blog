@@ -97,6 +97,9 @@ public class ExperienceProject
     [JsonPropertyName("description")]
     public string? Description { get; set; }
 
+    [JsonPropertyName("longDescription")]
+    public string? LongDescription { get; set; }
+
     [JsonPropertyName("originCompany")]
     public string? OriginCompany { get; set; }
 

@@ -197,6 +197,7 @@ public static class CompetencyGraphBuilder
                 Link: project.Link,
                 Repository: project.Repository,
                 Article: new ArticleDetails(Achievements: project.Achievements, Activities: project.Activities,
+                    LongDescription: project.LongDescription,
                     Awards: awards[id].ToArray(), HighlightedRelationships: project.HighlightedRelationships)
             ));
 
@@ -252,6 +253,7 @@ public static class CompetencyGraphBuilder
                 Employer: employer,
                 EmployerOnly: experience.EmployerOnly,
                 Article: new ArticleDetails(
+                    LongDescription: experience.LongDescription,
                     Achievements: experience.Achievements,
                     Awards: awards[id].ToArray(),
                     Activities: experience.Activities,

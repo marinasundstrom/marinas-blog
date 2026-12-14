@@ -56,7 +56,8 @@ public record ArticleDetails(
     IndependentActivityGroup[]? RelatedActivities = null,
     CvAward[]? Awards = null,
     CvActivity[]? Activities = null,
-    string[]? HighlightedRelationships = null
+    string[]? HighlightedRelationships = null,
+    string? LongDescription = null
 );
 
 public record GraphEdge(

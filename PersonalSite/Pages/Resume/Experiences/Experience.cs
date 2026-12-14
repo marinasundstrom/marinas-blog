@@ -93,6 +93,9 @@ public class Experience
     [JsonPropertyName("description")]
     public string Description { get; set; } = null!;
 
+    [JsonPropertyName("longDescription")]
+    public string? LongDescription { get; set; }
+
     [JsonPropertyName("skills")]
     public Dictionary<string, ExperienceSkill> Skills { get; set; } = new();
 

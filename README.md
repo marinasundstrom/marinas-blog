@@ -87,6 +87,14 @@ keeping the contact details visible. The JSON remains public.
 On each experience, use `workArrangement` for `On-site`, `Hybrid` or `Remote`
 and `location` for the place. Omit the arrangement when unknown.
 
+## CV descriptions
+
+For experiences, work projects and standalone projects, write a short
+`description` that makes sense in a list or preview. Add `longDescription`
+when the graph article needs more context. It replaces the short text on the
+article, so it should stand on its own. Separate paragraphs with `\n\n`.
+If the longer text is missing or blank, the article uses `description`.
+
 ## CV work contexts
 
 Define each work context in [contexts.json](content/pages/contexts.json) with a category
@@ -141,8 +149,9 @@ a skill elsewhere implies the same practice. The CV graph joins the
 two sets through shared entries. Dates describe the work, not the exact
 period a particular practice was used.
 
-Match requires all chosen contexts on the same entry. Other requirements
-are evaluated within those entries. The interactive graph hides context nodes
+Match and the work context filter on graph skill articles require all chosen
+contexts on the same entry. Clear the selection to see all contexts.
+Match evaluates other requirements within those entries. The interactive graph hides context nodes
 initially, but search and articles can open them. Context articles aggregate
 skills from their displayed roles and projects.
 

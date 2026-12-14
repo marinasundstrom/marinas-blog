@@ -23,17 +23,19 @@
                 <div class="chooser">
                     @if (!tailor || terms.Length == 0)
                     {
-                        <div class="profile">
-                            <img src="/images/profile.jpeg" alt="" width="68" height="68" />
-                            <div>
-                                <h2>@SiteMetadata.Name</h2>
-                                <span>@headline</span>
+                        <div class="match-intro">
+                            <div class="profile">
+                                <img src="/images/profile.jpeg" alt="" width="68" height="68" />
+                                <div>
+                                    <h2>@SiteMetadata.Name</h2>
+                                    <span>@headline</span>
+                                </div>
                             </div>
+                            <p class="cv-intro">
+                                <strong class="d-block">Do I have the experience you’re looking for? Let’s find out!</strong>
+                                Find matching roles and projects, then print a tailored CV or save it as a PDF.
+                            </p>
                         </div>
-                        <p class="lead-in">
-                            <strong class="d-block">Do I have the experience you’re looking for? Let’s find out!</strong>
-                            Explore the projects and roles that match your needs. You can also print a tailored CV or save it as a PDF.
-                        </p>
                     }
                     <div role="group" aria-label="Choose a view" class="cv-modes">
                         <button aria-pressed="@Pressed(!tailor)" @onclick="() => ChangeMode(false)">Check requirements</button>
@@ -42,7 +44,7 @@
                     <p class="instructions">@(tailor ? "Enter the skills that matter for the role, then preview my CV and choose which roles and projects to include."
                         : "Try a skill like Blazor to see where I’ve used it and explore examples of my work.")</p>
                     <div role="search">
-                        <label class="fw-semibold" for="interests">@(tailor ? "Skills, interests or work contexts" : "Skills, work contexts, industries, companies or projects")</label>
+                        <label class="search-label" for="interests">@(tailor ? "Skills, interests or work contexts" : "Skills, work contexts, industries, companies or projects")</label>
                         <div class="search-row">
                             <SkillInput @bind-Value="input" @bind-Value:after="ClearResults" Complete="search.Complete" Parse="search.Parse" Submit="Run" />
                             <button class="action" disabled="@(entered.Length == 0)" @onclick="Run">@(tailor ? "Preview CV" : "Check matches")</button>
@@ -66,7 +68,7 @@
                         var category = categories.ContainsKey(browseCategory) ? browseCategory : categories.Keys.First();
                         <details class="browse">
                             <summary>Browse skills by category</summary>
-                            <select aria-label="Skill category" @bind="browseCategory">
+                            <select class="form-select" aria-label="Skill category" @bind="browseCategory">
                                 @foreach (var (name, names) in categories)
                                 {
                                     <option value="@name">@name (@names.Length)</option>
@@ -149,7 +151,7 @@
                                 if (search.Skill(term) is not { } skill) continue;
                                 <label>
                                     <span class="skill-name">@skill.Label <SkillCategory Name="@skill.Category" /></span>
-                                    <select value="@minimums.GetValueOrDefault(term)" @onchange="e => SetMinimum(term, e)">
+                                    <select class="form-select" value="@minimums.GetValueOrDefault(term)" @onchange="e => SetMinimum(term, e)">
                                         <option value="0">Any level</option>
                                         @for (int level = 1; level <= 5; level++)
                                         {
@@ -177,7 +179,7 @@
                 <div class="report-heading">
                     <div>
                         <h2 tabindex="-1" @ref="reportTitle">
-                            <span class="d-print-none">@(tailor ? "CV preview" : "Relevant experience")</span>
+                            <span class="d-print-none"><ResumeSectionLabel Icon="@(tailor ? "document" : "briefcase")">@(tailor ? "CV preview" : "Relevant experience")</ResumeSectionLabel></span>
                             <span class="d-none d-print-inline">@SiteMetadata.Name</span>
                         </h2>
                     </div>
@@ -259,7 +261,7 @@
                     @if (samples.Length > 0)
                     {
                         <section class="matched-samples" @key="samples">
-                            <h3>Relevant work samples</h3>
+                            <h3><ResumeSectionLabel Icon="folder">Relevant work samples</ResumeSectionLabel></h3>
                             @foreach (var sample in samples.Take(3))
                             {
                                 @SampleLink(sample)
@@ -279,7 +281,7 @@
                     @if (requirements.Length > 0)
                     {
                         <section class="coverage">
-                            <h3>Evidence by requirement</h3>
+                            <h3><ResumeSectionLabel Icon="task">Evidence by requirement</ResumeSectionLabel></h3>
                             @if (requirements.Any(t => search!.Skill(t) != null))
                             {
                                 <small>Skill levels are my overall self-assessments. Examples reflect the filters you selected.</small>
@@ -403,7 +405,7 @@
     private CvSearch? search;
     private bool failed, tailor, printFailed, includeLanguages;
     private KeyValuePair<string, Language>[] languages = [];
-    private string headline = "Software engineer";
+    private string headline = "Software Engineer";
     private string profile = "";
     private HashSet<string> included = [];
 
@@ -473,7 +475,7 @@
     private static RenderFragment EntryLink(CvEntry entry) => @<div class="result">
         <a class="d-print-none" href="@entry.Link" target="_blank" rel="noopener">@entry.Title</a>
         <a class="d-none d-print-inline" href="@SiteMetadata.AbsoluteUrl(entry.Link)">@entry.Title</a>
-        <small>@entry.Kind@if (entry.Period is not null) {<span> · @entry.Period</span>}</small>
+        <small class="entry-kind @entry.Node.Type">@entry.Kind@if (entry.Period is not null) {<span> · @entry.Period</span>}</small>
     </div>;
 
     private readonly Dictionary<string, int> minimums = new(StringComparer.OrdinalIgnoreCase);
@@ -497,7 +499,7 @@
                 .FirstOrDefault(p => p.Length > 0 && !p.StartsWith('#')) ?? "";
             var data = await resume;
             if (data.Document.Profile?.Location is { Length: > 0 } location)
-                headline = $"Software engineer · {location}";
+                headline = $"Software Engineer · {location}";
             languages = data.Document.SpokenLanguages.ToArray();
             search = new(data);
         }

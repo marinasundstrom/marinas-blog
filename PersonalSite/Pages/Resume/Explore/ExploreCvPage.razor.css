@@ -11,13 +11,33 @@
 .profile img { border-radius: 50%; }
 .profile h2, .report-heading h2 { margin: 0; font-size: 1.5rem; }
 .profile span, .instructions { color: var(--bs-secondary-color); }
-.lead-in, .instructions { max-width: 76ch; line-height: 1.65; }
-.lead-in { margin: 1rem 0 1.75rem; }
-.instructions { margin: 1rem 0; }
+.match-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+.match-intro p { margin: 0; }
+.match-intro strong { color: var(--bs-body-color); }
+@media (min-width: 992px) {
+    .match-intro {
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+    }
+    .profile { flex: none; }
+    .profile img { width: 3.5rem; height: 3.5rem; }
+    .profile h2 { font-size: 1.125rem; }
+    .profile span { font-size: .875rem; }
+}
+.instructions { margin: 1rem 0; max-width: 74ch; line-height: 1.65; }
 
-.action, .secondary, select {
-    min-height: 2.875rem;
-    border-radius: .55rem;
+select { min-height: 2.75rem; width: auto; }
+
+.action, .secondary {
+    min-height: 2.75rem;
+    border-radius: var(--bs-border-radius);
     padding-inline: 1rem;
     border: 1px solid var(--site-rule);
     color: var(--site-accent);
@@ -65,7 +85,23 @@
 }
 .coverage a, .result a, .picker summary { color: var(--site-accent); }
 
-.report h3 { font-size: 1.3rem; }
+.report h3 { font-size: clamp(1.1rem, 2vw, 1.2rem); font-weight: 650; }
+@media screen {
+    .entry-kind { font-variant-numeric: tabular-nums; }
+    .entry-kind::before {
+        content: "";
+        display: inline-block;
+        width: .625rem;
+        height: .625rem;
+        margin-inline-end: .45rem;
+        border-radius: 50%;
+        background: #c276a0;
+    }
+    .entry-kind.experience::before { background: #389782; }
+    .entry-kind.project::before { background: #9575bd; }
+    .result a::after { content: "\a0→" / ""; font-size: .85em; }
+    .report .result a { font-size: 1rem; }
+}
 .picker summary { font-weight: 600; }
 .picker label { padding-block: .6rem; cursor: pointer; }
 .picker input { width: 1.15rem; height: 1.15rem; accent-color: var(--site-accent); }
@@ -102,8 +138,9 @@
     gap: .5rem;
 }
 
+.search-label { font-weight: 600; font-size: .875rem; }
 .search-row {
-    margin: .4rem 0;
+    margin: .3rem 0;
 }
 
 .examples {
@@ -112,7 +149,7 @@
 
 .browse { margin-top: .5rem; }
 .browse summary { color: var(--site-accent); font-weight: 600; }
-.browse select { max-width: 100%; font-size: .925rem; padding-inline: .5rem; }
+.browse select { max-width: 100%; font-size: .925rem; padding-inline-start: .5rem; }
 .browse .examples { margin-top: .65rem; }
 
 .examples button {
@@ -149,12 +186,12 @@ small {
 section {
     margin-top: 1rem;
     padding-top: 1rem;
-    border-top: 1px solid var(--bs-border-color);
+    border-top: 1px solid var(--site-rule);
 }
 
 section p, .focus {
     margin: .4rem 0 0;
-    font-size: .925rem;
+    font-size: .9375rem;
 }
 
 .focus, summary {
@@ -168,7 +205,7 @@ summary {
 @media (max-width: 575px) {
     .examples button, .result a { min-height: 44px; align-content: center; }
     .search-row .action { width: 100%; }
-    .levels select { width: 100%; min-width: 0; max-width: 100%; padding-inline: .5rem; }
+    .levels select { width: 100%; min-width: 0; max-width: 100%; padding-inline-start: .5rem; }
     .profile img { width: 3.25rem; height: 3.25rem; }
     .profile h2, .report-heading h2 { font-size: var(--text-h2); }
     .profile span { font-size: var(--text-sm); }
@@ -189,8 +226,7 @@ summary {
 }
 
 .contexts a, .work-example summary, .more-work > summary { color: var(--site-accent); }
-.work-example .result a { font-size: 1.075rem; }
-.work-example p { max-width: 76ch; line-height: 1.65; }
+.work-example p { max-width: 74ch; line-height: 1.65; }
 .work-example summary { font-size: .9rem; }
 .matched-samples { margin-top: 1.75rem; }
 .sample { margin-block: 1rem; }

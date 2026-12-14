@@ -4,14 +4,7 @@
     min-width: 0;
 }
 
-input {
-    width: 100%;
-    padding: .65rem .85rem;
-    background: var(--bs-body-bg);
-    color: var(--bs-body-color);
-    border: 1px solid var(--bs-border-color);
-    border-radius: .55rem;
-}
+input { min-height: 2.75rem; }
 
 [role="listbox"] {
     position: absolute;

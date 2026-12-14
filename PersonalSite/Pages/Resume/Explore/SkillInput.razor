@@ -1,5 +1,5 @@
 <div class="skill-input">
-    <input id="interests" @ref="field" placeholder="C#, Azure, Blazor" maxlength="300"
+    <input class="form-control" id="interests" @ref="field" placeholder="C#, Azure, Blazor" maxlength="300"
            autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="skill-options"
            aria-expanded="@(options.Length > 0 ? "true" : "false")"
            aria-activedescendant="@(active < 0 ? null : $"skill-option-{active}")"

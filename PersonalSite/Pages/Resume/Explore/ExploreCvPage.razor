@@ -1,11 +1,11 @@
-@page "/cv/explore"
+@page "/cv/match"
 @using System.Text.Json
 @inject ResumeService Resumes
 @inject IJSRuntime JS
 
-<PageMetadata Title="Match" Canonical="/cv/explore" />
+<PageMetadata Title="Match" Canonical="@CanonicalPath" />
 
-<ResumeContainer Title="Match" CurrentPath="/cv/explore">
+<ResumeContainer Title="Match" CurrentPath="@CanonicalPath">
     <article class="explore-cv">
         @{ var entered = search?.Parse(input) ?? []; }
         <div class="d-print-none">
@@ -390,6 +390,8 @@
 </ResumeContainer>
 
 @code {
+    public const string CanonicalPath = "/cv/match";
+
     private const int Limit = 6;
     private CvSearch? search;
     private bool failed, tailor, printFailed, includeLanguages;

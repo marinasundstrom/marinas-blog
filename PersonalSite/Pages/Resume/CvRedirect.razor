@@ -1,3 +1,4 @@
+@page "/cv/explore"
 @page "/cv/interactive"
 @page "/cv/interactive/{*Path}"
 @page "/cv/competency-graph"
@@ -9,9 +10,12 @@
     protected override void OnParametersSet()
     {
         var uri = new Uri(Navigation.Uri);
+        var destination = uri.AbsolutePath.TrimEnd('/').Equals("/cv/explore", StringComparison.OrdinalIgnoreCase)
+            ? Explore.ExploreCvPage.CanonicalPath
+            : InteractiveCvPage.CanonicalPath;
         var suffix = uri.AbsolutePath.StartsWith("/cv/interactive", StringComparison.OrdinalIgnoreCase)
             ? uri.AbsolutePath["/cv/interactive".Length..]
             : "";
-        Navigation.NavigateTo($"{InteractiveCvPage.CanonicalPath}{suffix}{uri.Query}{uri.Fragment}", replace: true);
+        Navigation.NavigateTo($"{destination}{suffix}{uri.Query}{uri.Fragment}", replace: true);
     }
 }

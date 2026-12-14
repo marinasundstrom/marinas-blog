@@ -49,14 +49,14 @@
 
     private static readonly (string Path, string Label)[] Views =
         [("/cv", "CV"), (Graph.InteractiveCvPage.CanonicalPath, "Graph"),
-         (Timeline.TimelinePage.CanonicalPath, "Timeline"), ("/cv/explore", "Match")];
+         (Timeline.TimelinePage.CanonicalPath, "Timeline"), (Explore.ExploreCvPage.CanonicalPath, "Match")];
 
     private ElementReference container;
     private IJSObjectReference? notes;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!firstRender || CurrentPath is "/cv/explore" or Timeline.TimelinePage.CanonicalPath) return;
+        if (!firstRender || CurrentPath is Explore.ExploreCvPage.CanonicalPath or Timeline.TimelinePage.CanonicalPath) return;
 
         try
         {

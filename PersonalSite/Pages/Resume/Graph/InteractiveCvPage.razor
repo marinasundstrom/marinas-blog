@@ -5,9 +5,9 @@
 @using System.Text.Json
 @inject ResumeService Resumes
 
-<PageMetadata Title="@(articleTitle ?? "Interactive CV")" Description="@Description" Canonical="@(articlePath ?? CanonicalPath)" />
+<PageMetadata Title="@(articleTitle ?? "Graph")" Description="@Description" Canonical="@(articlePath ?? CanonicalPath)" />
 
-<ResumeContainer Title="Interactive CV" CurrentPath="@CanonicalPath" HideTitle="@(articleTitle is not null)">
+<ResumeContainer Title="Graph" CurrentPath="@CanonicalPath" HideTitle="@(articleTitle is not null)">
     <article class="sections resume-page">
         <p class="text-body-secondary" hidden="@(articleTitle is not null)">
             Explore how my skills and roles connect. Add Work projects or Stories in Categories.
@@ -20,7 +20,7 @@
         }
         else if (data is null)
         {
-            <p role="status" class="text-muted mb-0">Loading interactive CV...</p>
+            <p role="status" class="text-muted mb-0">Loading graph…</p>
         }
         else
         {
@@ -73,7 +73,7 @@
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
         {
-            error = "Unable to load the interactive CV. Please try again.";
+            error = "Unable to load the graph. Please try again.";
         }
     }
 }

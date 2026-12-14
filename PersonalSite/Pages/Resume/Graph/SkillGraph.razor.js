@@ -860,7 +860,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         .attr("tabindex", -1)
         .attr("viewBox", [0, 0, width, height])
         .attr("class", "graph-svg")
-        .attr("aria-label", "Interactive CV graph");
+        .attr("aria-label", "CV graph");
 
     svg.append("defs").append("marker")
         .attr("id", markerId).attr("viewBox", "0 -4 8 8")

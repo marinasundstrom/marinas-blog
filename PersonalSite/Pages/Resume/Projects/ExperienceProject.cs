@@ -46,6 +46,9 @@ public class ExperienceProject
     [JsonPropertyName("integratedInto")]
     public Dictionary<string, string?> IntegratedInto { get; set; } = [];
 
+    [JsonPropertyName("forkedFrom")]
+    public string? ForkedFrom { get; set; }
+
     [JsonPropertyName("rewriteOf")]
     public string? RewriteOf { get; set; }
 

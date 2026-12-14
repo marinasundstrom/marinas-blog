@@ -455,6 +455,9 @@ graph ID. The Interactive CV shows both directions.
 - The cleaning businesses’ websites list the commerce platform in
   `integratesWith`, an array of project IDs. These systems work together
   and remain separate projects.
+- Use `forkedFrom` on a fork to identify its original project. For example,
+  eShop points to YourBrand here and also records the later merge under
+  `integratedInto`.
 - Use `integratedInto` for functionality that became part of another project.
   Map destination IDs to short notes about what each project incorporated,
   or `null` for a bare link. Finance App lists both YourBrand and eShop.

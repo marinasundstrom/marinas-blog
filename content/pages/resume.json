@@ -3413,6 +3413,7 @@
         },
         {
             "id": "eshop",
+            "forkedFrom": "independent:yourbrand",
             "influencedBy": {
                 "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "At Nordengren AI, I modelled how an order led to a delivery and an invoice. I drew on that experience when I built the sales and ordering modules that connected Product Catalog and Finance in eShop."
             },
@@ -3424,7 +3425,7 @@
             "repositorySkills": ["Blazor", "ASP.NET Core"],
             "repository": "https://github.com/marinasundstrom/eShop",
             "integratedInto": {
-                "independent:yourbrand": "I forked YourBrand to build eShop, then merged the storefront, administration portal and new sales and ordering modules back into YourBrand."
+                "independent:yourbrand": "I merged eShop’s storefront, administration portal and new sales and ordering modules back into YourBrand."
             },
             "description": "I built an online store and an administration portal in a fork of YourBrand. I added sales and order handling to bring the existing product catalogue and finance modules together. I later merged the work back into YourBrand.",
             "skills": {

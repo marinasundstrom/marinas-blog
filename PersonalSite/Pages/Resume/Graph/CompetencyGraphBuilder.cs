@@ -339,6 +339,8 @@ public static class CompetencyGraphBuilder
                 AddEdge(id, platformId, "clientCaseFor");
             foreach (var otherId in project.IntegratesWith)
                 AddEdge(id, otherId, "integratesWith");
+            if (project.ForkedFrom is { } sourceProject)
+                AddEdge(id, sourceProject, "forkedFrom");
             foreach (var (target, note) in project.IntegratedInto)
                 AddEdge(id, target, "integratedInto", description: note);
             if (project.RewriteOf is { } original)

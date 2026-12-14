@@ -14,6 +14,7 @@ const structural = {
     influenced: ["Influenced", "Influenced by"],
     clientCaseFor: ["Client case for", "Client cases"],
     integratesWith: ["Integrates with", "Integrates with"],
+    forkedFrom: ["Forked from", "Forks"],
     integratedInto: ["Integrated into", "Incorporates"],
     rewriteOf: ["Rewrites parts of", "Reworked in"],
     continued: ["Continued in", "Continued from"],
@@ -523,7 +524,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
     const names = e => relationLabels[relation(e)] ?? relationLabels.Related;
     const directional = e => e.type === "related" ? data.relationships[e.relationshipType]?.directional
-        : ["influenced", "integratedInto", "rewriteOf", "continued", "ledToRole", "clientCaseFor"].includes(e.type);
+        : ["influenced", "forkedFrom", "integratedInto", "rewriteOf", "continued", "ledToRole", "clientCaseFor"].includes(e.type);
 
     // Resolve work-project context from the complete graph, before filtering.
     const nodesById = new Map(allNodes.map(n => [n.id, n]));
@@ -1128,9 +1129,14 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             .join("title")
             .text(d => [names(d)[0], d.description].filter(Boolean).join(" — "));
 
+        // Relationships between the same two nodes share a midpoint.
+        const pairs = d3.group(links, d => JSON.stringify([d.source, d.target].sort()));
+        for (const pair of pairs.values())
+            pair.forEach((edge, index) => edge.labelOffset = index === 0 ? "-4" : `${index * 1.4 - 0.3}em`);
+
         edgeLabels = labelLayer.selectAll("text").data(links, edgeKey).join("text")
             .attr("class", "graph-edge-label").attr("text-anchor", "middle")
-            .attr("dy", "-4").text(d => names(d)[0]);
+            .attr("dy", d => d.labelOffset).text(d => names(d)[0]);
 
         nodeSelection = nodeLayer
             .selectAll("g.graph-node")

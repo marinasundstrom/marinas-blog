@@ -119,7 +119,7 @@ for key, project in projects.items():
     for target, note in modules.items():
         assert note is None or (isinstance(note, str) and note.strip()), (key, target)
         references.append(target)
-    for field in ("rewriteOf", "clientCaseFor"):
+    for field in ("forkedFrom", "rewriteOf", "clientCaseFor"):
         if field in project:
             references.append(project[field])
     for target in references:

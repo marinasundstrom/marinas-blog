@@ -9,9 +9,8 @@
 
 <ResumeContainer Title="Interactive CV" CurrentPath="@CanonicalPath" HideTitle="@(articleTitle is not null)">
     <article class="sections resume-page">
-        <p class="text-muted mb-4" hidden="@(articleTitle is not null)">
-            Explore how my skills connect to my education, roles, projects and industries.
-            Select a node to highlight its connections, then choose Read article for details.
+        <p class="text-body-secondary" hidden="@(articleTitle is not null)">
+            Explore how my skills and roles connect. Add Work projects or Stories in Categories.
         </p>
 
         @if (error is not null)

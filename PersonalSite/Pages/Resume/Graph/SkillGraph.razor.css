@@ -12,17 +12,16 @@
 .skill-graph ::deep .graph-controls {
     display: flex;
     flex-direction: column;
-    gap: .75rem;
-    padding: 1rem;
-    background: var(--bs-tertiary-bg);
-    border-bottom: 1px solid var(--bs-border-color);
+    gap: .35rem;
+    margin-block: 1rem .65rem;
 }
 
 .skill-graph ::deep .graph-toolbar {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     gap: .5rem;
-    align-items: center;
+    align-items: end;
 }
 
 .skill-graph ::deep .graph-search {
@@ -38,25 +37,6 @@
     max-width: 100%;
 }
 
-.skill-graph ::deep .graph-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem 1rem;
-}
-
-.skill-graph ::deep .graph-filters label {
-    display: flex;
-    align-items: center;
-    gap: .35rem;
-    font-size: .75rem;
-    cursor: pointer;
-}
-
-.skill-graph ::deep .graph-filters input {
-    accent-color: var(--brand-color, var(--bs-primary));
-    flex-shrink: 0;
-}
-
 .skill-graph ::deep .graph-legend-dot {
     width: 10px;
     height: 10px;
@@ -64,10 +44,51 @@
     flex-shrink: 0;
 }
 
-.skill-graph ::deep .graph-advanced {
-    border-top: 1px solid var(--bs-border-color);
-    padding-top: .65rem;
+.skill-graph ::deep .graph-toolbar > div > label,
+.skill-graph ::deep .graph-advanced > label[for] {
+    display: block;
+    font-size: .875rem;
+    font-weight: 600;
+    margin-bottom: .3rem;
 }
+
+.skill-graph ::deep .graph-toolbar :is(.form-control, .form-select, button) {
+    min-height: 2.75rem;
+    text-decoration: none;
+}
+
+.skill-graph ::deep .graph-toolbar > .btn { padding-inline: .5rem; }
+.skill-graph ::deep .graph-dropdown { min-width: 0; width: 12rem; }
+.skill-graph ::deep .graph-dropdown > button {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.skill-graph ::deep .graph-dropdown .dropdown-menu {
+    width: min(16rem, 92vw);
+    max-height: min(30rem, 60dvh);
+    overflow-y: auto;
+}
+
+.skill-graph ::deep .graph-dropdown .graph-advanced {
+    width: min(21rem, 92vw);
+}
+
+.skill-graph ::deep .graph-category {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .5rem;
+    min-height: 2.75rem;
+    border-radius: .25rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.skill-graph ::deep .graph-category span:last-of-type { flex: 1; }
+.skill-graph ::deep .graph-category:is(:hover, :focus-within) { background: var(--bs-tertiary-bg); }
+.skill-graph ::deep :is(.graph-selection, .graph-controls)[hidden] { display: none; }
 
 .skill-graph ::deep summary {
     cursor: pointer;
@@ -633,25 +654,31 @@
         align-content: center;
     }
 
-    .skill-graph ::deep .graph-filters label {
-        min-height: 2rem;
-        font-size: .85rem;
-    }
-
-    .skill-graph ::deep .graph-filters input {
+    .skill-graph ::deep .graph-category input {
         width: 1rem;
         height: 1rem;
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 767.98px) {
+    .skill-graph ::deep .graph-toolbar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .25rem;
+    }
+
+    .skill-graph ::deep .graph-search { grid-column: 1 / -1; }
+    .skill-graph ::deep .graph-dropdown { width: 100%; }
+    .skill-graph ::deep .graph-dropdown > button {
+        padding-left: .5rem;
+        padding-right: 1.65rem;
+        background-position: right .4rem center;
+        font-size: .875rem;
+    }
+
     .skill-graph ::deep .graph-search, .skill-graph ::deep .graph-mode {
         flex: 1 1 100%;
         width: 100%;
-    }
-
-    .skill-graph ::deep .graph-controls {
-        padding: .75rem;
     }
 }
 
@@ -815,7 +842,7 @@
 }
 
 .skill-graph ::deep .story-index {
-    margin-bottom: 1.25rem;
+    margin-top: 1rem;
     color: var(--site-accent);
 }
 

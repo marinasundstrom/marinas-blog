@@ -102,6 +102,13 @@ the skills it illustrates. The role still appears as context on skill pages.
 Use the experience page when the story explains the wider role or connects
 work across projects, as with testing the two BLIS applications together.
 
+Share one story across roles when the work continued from one role to the
+next or explains the move between them. Name the setting early and say what
+changed, so readers can start on either page. For example, the Coffee Shop
+story explains how a side project during a consulting assignment led to a
+job at Nordengren AI. If a company only inspired the work, mention it in
+the story and keep the story on the project.
+
 ## Voice and evidence
 
 Write as one developer explaining the work to another. Use plain language so

@@ -350,7 +350,7 @@ const sectionIcons = {
     "Work in this domain": "briefcase", "Projects": "code", "Sub-projects": "code",
     "School projects": "code", "Key contributions": "task",
     "Work context": "people", "Software domain": "grid-three-up", "Industries": "globe",
-    "Stories": "book", "Courses": "book", "Studied in": "book", "Education": "book",
+    "Relationships": "link-intact", "Stories": "book", "Courses": "book", "Studied in": "book", "Education": "book",
     "Honors & awards": "star", "Activities": "list", "Parent project": "code", "Role": "briefcase"
 };
 
@@ -364,9 +364,9 @@ function workBreakdown(examples) {
         }).join(" · ");
 }
 
-function sectionHeading(parent, title) {
-    const heading = append(parent, "h2");
-    const icon = sectionIcons[title];
+function sectionHeading(parent, title, level = "h2") {
+    const heading = append(parent, level);
+    const icon = level === "h2" && sectionIcons[title];
     if (icon) {
         const symbol = append(heading, "span");
         symbol.className = `oi oi-${icon}`;
@@ -1538,10 +1538,16 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             "Industry experience": "Industries",
             "Experience in industry": "Roles in this industry"
         };
+        const projectLinks = [
+            "influenced", "forkedFrom", "mergedBackInto", "partiallyMergedBackInto", "integratedInto",
+            "rewriteOf", "assessment", "ledToRole", "clientCaseFor", "integratesWith", "origin"
+        ];
+        if (selected.type !== "education") projectLinks.push("coursework");
         function priority([, group]) {
             if (group[0].type === "contains" && group[0].source.id === selectedId) return 0;
             if (group[0].type === "applied") return 1;
-            return group[0].type === "activity" ? 2 : 3;
+            if (group[0].type === "activity") return 2;
+            return wideGroup(group) ? 3 : 4;
         }
         function nodeLink(parent, node) {
             return parent.append("a").attr("href", stateUrl(canonicalPath, true, node.id))
@@ -1571,7 +1577,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
         function entryHeading(item, edge) {
             const row = item.append("div").attr("class", "graph-connection-header");
-            reference(row.append("h3"), edge);
+            reference(row.append(item.node().closest(".graph-relationships") ? "h4" : "h3"), edge);
             if (edge.keySkill) keySkillMarker(row);
         }
 
@@ -1635,12 +1641,37 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         groups.delete("Course skills");
         const activitySkills = new Map((groups.get("Activity skills") ?? []).map(edge => [edge.target.label, edge]));
         groups.delete("Activity skills");
+        // Keep primary content in the article TOC. Group secondary links only
+        // when there are multiple kinds of relationships to browse.
+        const sections = [...groups].sort((a, b) => priority(a) - priority(b));
+        const relationships = sections.filter(([, [edge]]) =>
+            projectLinks.includes(edge.type) || edge.type === "related" || edge.type === "continued");
+        function wideGroup(group) {
+            return projectLinks.includes(group[0].type) && group.length > 1;
+        }
         let projectSection;
-        for (const [heading, group] of [...groups].sort((a, b) => priority(a) - priority(b))) {
-            const section = body.append("section").attr("class", "graph-connection-group");
+        let relationshipList;
+        for (const entry of sections) {
+            const [heading, group] = entry;
+            const nested = relationships.length > 1 && relationships.includes(entry);
+            if (nested && !relationshipList) {
+                const details = body.append("details").attr("class", "graph-wide graph-relationships")
+                    .attr("data-group", "Relationships")
+                    .property("open", history.state?.graphView?.groups?.includes("Relationships") === true)
+                    .on("toggle", () => {
+                        if (details.node().isConnected) saveView();
+                    });
+                const count = d3.sum(relationships, ([, links]) => links.length);
+                const summary = details.append("summary").attr("class", "graph-group-heading");
+                sectionHeading(summary.node(), "Relationships");
+                summary.select("h2").attr("data-count", count);
+                relationshipList = details.append("div").attr("class", "graph-groups");
+            }
+            const section = (nested ? relationshipList : body).append("section").attr("class", "graph-connection-group");
+            if (nested && wideGroup(group)) section.classed("graph-relationship-list", true);
             const title = titles[heading] ?? heading;
             const groupHeader = section.append("div").attr("class", "graph-group-heading");
-            sectionHeading(groupHeader.node(), title);
+            sectionHeading(groupHeader.node(), title, nested ? "h3" : "h2");
             const expanded = history.state?.graphView?.groups?.includes(heading) === true;
             const childProjects = group[0].type === "contains" && group[0].source.id === selectedId;
             if (childProjects) projectSection = section.node();
@@ -1731,9 +1762,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 }
                 continue;
             }
-            if (["influenced", "forkedFrom", "mergedBackInto", "partiallyMergedBackInto", "integratedInto",
-                "rewriteOf", "assessment", "ledToRole", "clientCaseFor", "integratesWith", "origin"].includes(group[0].type)
-                || (group[0].type === "coursework" && selected.type !== "education")) {
+            if (projectLinks.includes(group[0].type)) {
                 for (const edge of group) {
                     const item = section.append("div").attr("class", "graph-connection");
                     entryHeading(item, edge);

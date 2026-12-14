@@ -71,6 +71,22 @@
             "Hardware Integration",
             "Desktop application development"
         ],
+        "perspectives": {
+            "experience:Teleservice Skåne AB:2014-01-01:Software Developer": {
+                "title": "Testing BLIS Messenger from desktop to pager",
+                "paragraphs": [
+                    "The product specialist and I tested with a radio terminal or a pager in hand. We sent a message through the BLIS BOSS controller and compared the text on screen with what arrived on a TETRA terminal on the Rakel network or a POCSAG pager.",
+                    "To test automation, we configured a function in Programmer, triggered it from Messenger and checked whether a relay switched or a voice announcement played."
+                ]
+            },
+            "experience:Teleservice Skåne AB:2014-08-01:System Developer": {
+                "title": "Preparing BLIS Messenger for release",
+                "paragraphs": [
+                    "As we prepared Messenger for commercial release, we had a concrete way to check a change. We could send a message through the BLIS BOSS controller and compare the text on the desktop with what arrived on a radio terminal or pager.",
+                    "After I left Teleservice, the company sold BLIS, including Messenger and Programmer, to AddSecure."
+                ]
+            }
+        },
         "paragraphs": [
             "During my internship at Teleservice, I wrote two Windows applications for the BLIS alarm and automation system. Testing them with the product specialist meant having a radio terminal or a pager in hand.",
             "We sent a message from BLIS Messenger through the BLIS BOSS controller and compared the text on screen with what arrived on a TETRA terminal on the Rakel network or a POCSAG pager. For automation, we used BLIS Programmer to configure the controller, then triggered a function from Messenger and checked whether a relay switched or a voice announcement played.",
@@ -87,6 +103,15 @@
             "Hardware Integration",
             "Serial Communication"
         ],
+        "perspectives": {
+            "experience:Teleservice Skåne AB:2014-01-01:Software Developer:project:1:BLIS Programmer": {
+                "title": "From an Excel worksheet to BLIS Programmer",
+                "paragraphs": [
+                    "The original tool was an Excel worksheet. Technicians entered settings in cells, and formulas generated the instructions. I had to make sure that entering the same settings in my WPF interface produced the same instructions.",
+                    "We usually sent the instructions over a serial connection and tested them on the controller."
+                ]
+            }
+        },
         "paragraphs": [
             "Technicians used an Excel worksheet when they installed or updated a BLIS automation system. They entered the settings in cells, and formulas turned those values into instructions for the BLIS BOSS controller.",
             "I built BLIS Programmer as a Windows tool for those technicians. It took over the worksheet’s job of generating the instructions. Sending them to the controller was a separate step, usually over a serial connection."
@@ -141,7 +166,7 @@
             "experience:Nordengren AI:2020-02-01:Software Developer": {
                 "title": "Showing what I could build behind the screens",
                 "paragraphs": [
-                    "The owner had seen Showroom, an application I’d built to present consultants to prospective customers. He saw me as a “web designer”. I wanted to show him I could do the integration work too.",
+                    "The owner initially thought of me as a “web designer”. I wanted to show him I could do the integration work behind the screens too.",
                     "During my interview, he’d told me about selling subscriptions to weekly magazines through his old sales system. He wanted to put its database back to use. I saw a chance to try that idea with parts of Coffee Shop, a Blazor app I was building in my spare time.",
                     "I showed him a new storefront connected to his old database. In May 2020, he offered me a full-time role building the commerce platform."
                 ]
@@ -149,14 +174,14 @@
             "experience:Nordengren AI:2020-05-01:Senior Software Developer": {
                 "title": "From a working storefront to a commerce platform",
                 "paragraphs": [
-                    "Before I joined full time, I’d shown the owner how a storefront built with parts of my Coffee Shop app could use his old sales database. That demonstration led to the job. Now I had to design the system behind the storefront.",
+                    "The storefront I’d shown the owner could read existing sales records. Now I had to decide how the new platform would record a sale and everything that followed it.",
                     "I remembered an example he’d given me in my first interview. He used to sell subscriptions to weekly magazines. A customer placed one order, but the business had to keep delivering and invoicing. That distinction shaped how I modelled recurring orders."
                 ]
             },
             "experience:Nordengren AI:2020-02-01:Software Developer:project:commerce-modernization": {
                 "title": "Connecting Coffee Shop to the old sales database",
                 "paragraphs": [
-                    "The owner wanted to revive a system he’d used to manage sales and campaigns for customers. I already had a Blazor storefront in Coffee Shop, an experiment I was working on in my spare time.",
+                    "I had a head start. In my spare time I’d been building Coffee Shop, a small Blazor shop for selling coffee and pastries.",
                     "I adapted parts of that storefront and built an ASP.NET Core backend that used SQL queries and stored procedures to read from the existing database. I could show the owner how a new interface could work with the data he already had.",
                     "Seeing the integration helped him decide to hire me full time to build the commerce platform."
                 ]
@@ -192,7 +217,7 @@
         "experiences": ["experience:Nordengren AI:2020-05-01:Senior Software Developer"],
         "skills": ["Product Engineering"],
         "paragraphs": [
-            "Working directly with the owner of Nordengren AI was both rewarding and demanding. I enjoyed taking part in business decisions and turning his ideas into working software. As the sole developer, I had a heavy workload, and priorities could change quickly.",
+            "I enjoyed being part of business decisions and turning the owner’s ideas into working software. The workload was heavy, though, and priorities could change quickly.",
             "We offered our commerce platform as a service, and clients were waiting to start using it. The business owner weighed what they needed against how soon they needed it and decided when the software was “good enough” to release.",
             "I learned to balance my technical ambitions with what clients needed on the day we deployed. Once they could use the service, I could improve it one release at a time. That lesson, along with my experience building Showroom, still shapes how I approach new projects."
         ]
@@ -218,6 +243,15 @@
             "BankID",
             "Authentication"
         ],
+        "perspectives": {
+            "experience:Nordengren AI:2020-02-01:Software Developer:project:0:Insurance commerce website": {
+                "title": "Signing an insurance policy with BankID",
+                "paragraphs": [
+                    "The policy a customer chose determined which questions I needed to ask on the next screen. For car insurance, for example, I needed the vehicle’s registration number.",
+                    "I built the forms in Blazor and connected them to BankID so the customer could sign the policy. I used BankID again in My Pages, this time to verify the customer’s identity before showing their policies."
+                ]
+            }
+        },
         "paragraphs": [
             "I worked with the owner of Nordengren AI on an insurance website for one of his clients. The details we needed from a customer depended on the policy they chose. For car insurance, for example, the customer had to enter the vehicle’s registration number.",
             "I built the screens in Blazor and integrated BankID for two different tasks. Customers used it to sign the policy they chose and, later, to sign in to My Pages to view their policies."
@@ -253,6 +287,14 @@
             "Monolithic Architecture",
             "Software Architecture"
         ],
+        "perspectives": {
+            "experience:Telavox:2023-03-27:Software Developer:project:0:Telecommunications platform": {
+                "title": "Mapping a telecommunications monolith",
+                "paragraphs": [
+                    "To understand how a change in one part of the application affected another, I traced the connections through the code. I drew diagrams as I went and shared them in Confluence so the team could follow the same paths."
+                ]
+            }
+        },
         "paragraphs": [
             "As I worked on customer accounts and service provisioning, I traced how the different parts of the Telavox monolith connected. I drew diagrams as I went and shared them in Confluence so the team could follow those connections too."
         ],
@@ -326,6 +368,21 @@
             "Windows Phone",
             "Apache Cordova"
         ],
+        "perspectives": {
+            "experience:Ericsson:2012-01-01:Software Developer:project:ev-charging": {
+                "title": "Paying for a charge from a phone",
+                "paragraphs": [
+                    "We tried a payment flow where the driver could top up an account and use the balance to pay for charging. I built a native Windows Phone prototype in C# and explored a second way to build the same flow using HTML, JavaScript and Cordova."
+                ]
+            },
+            "experience:Ericsson:2012-06-01:Software Developer:project:ev-charging": {
+                "title": "From the phone to the web portal",
+                "paragraphs": [
+                    "During the university project, I’d concentrated on how a driver could top up an account and pay for charging from a phone. Over the summer I continued working on the mobile clients and took on some of the web work as well.",
+                    "The prototype already had a portal with Ericsson’s own visual language. A car and a charging post were among the icons used to represent the equipment on screen."
+                ]
+            }
+        },
         "paragraphs": [
             "How could a driver pay to charge an electric vehicle from a phone? That was my part of a university project with Ericsson. Other members of the team worked on connecting the charging post to the existing system.",
             "We tried a flow where the driver could top up an account and use the balance to pay for charging. I built a native Windows Phone prototype in C# and explored a second approach using HTML, JavaScript and Cordova.",

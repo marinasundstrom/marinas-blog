@@ -158,7 +158,7 @@
                         "Product development": {}
                     },
                     "description": "I built the screens and worked on the APIs that let customers sign in with BankID and view their insurance policies.",
-                    "longDescription": "For Mina sidor (My Pages), we had to connect the screens in Solid Försäkring’s design to services the insurer already used. I worked on both sides of that connection, from the Blazor components customers saw to the APIs behind them. One of the first questions was how to organise the application so the rest of the team could build on it.",
+                    "longDescription": "Mina sidor (My Pages) gives Solid Försäkring customers access to their insurance policies. On Itm8’s team, I worked on the Blazor screens customers use and the APIs that connect them to the insurer’s existing services.",
                     "achievements": [
                         {
                             "title": "Blazor application foundation",
@@ -303,7 +303,7 @@
                         "Modernization": {}
                     },
                     "description": "I developed features for managing customer accounts and setting up telecom services in Telavox’s main application.",
-                    "longDescription": "My work on customer accounts and service provisioning took me into the Java monolith at the centre of Telavox’s systems. Alongside the feature work, I tried running the application in a different environment. I packaged it in a container and ran it in Kubernetes as a proof of concept.",
+                    "longDescription": "At Telavox, I added features to the main Java application for managing customer accounts and setting up telecom services. In a separate experiment, I packaged the application in a container and ran it in Kubernetes.",
                     "skills": {
                         "Java": {
                             "keySkill": true
@@ -560,7 +560,7 @@
                         "Business systems": {}
                     },
                     "description": "I helped connect HSB’s apartment transfer service to existing systems and other services in the modernisation programme.",
-                    "longDescription": "By the time I joined, the team had already settled much of the design for the backend and how it represented an apartment transfer. Our service needed records from HSB’s existing systems and exchanged messages with services other teams were building. Following a transfer meant being able to trace those messages across several applications.",
+                    "longDescription": "When I joined HSB’s apartment transfer project, the team had already designed much of the backend. I worked on bringing records from existing databases into our service, which exchanged messages with services other teams were building.",
                     "achievements": [
                         {
                             "title": "Legacy data integration",
@@ -711,7 +711,7 @@
             "startDate": "2020-05-01",
             "endDate": "2021-09-20",
             "description": "As the sole developer, I built a commerce platform and integrated client websites with it.",
-            "longDescription": "After my consulting assignment, I joined Nordengren AI as its sole developer. The owner wanted to offer several clients a shared service for managing sales. I worked directly with him to decide what belonged in the platform and what each client needed on their own website.",
+            "longDescription": "As Nordengren AI’s sole developer, I built a shared sales platform for several clients. Each new website raised a question for the owner and me. Which features belonged on that site and which would other clients need too?",
             "hiringContext": {
                 "summary": "During my consulting assignment, I adapted parts of Coffee Shop into a storefront for the owner’s existing sales database. After seeing the integration, he hired me full time to build the commerce platform.",
                 "personId": "person-03",
@@ -751,7 +751,7 @@
                         "Sole developer": {}
                     },
                     "description": "I built the APIs and modelled how orders and subscriptions led to deliveries, payments and invoices.",
-                    "longDescription": "Each client had its own website, but orders from those sites went through the same service. I built the APIs that connected them and worked out how to keep track of what we owed the customer and what to invoice. A subscription made that more complicated because a single order could lead to many deliveries.",
+                    "longDescription": "Each client had its own website. I built the APIs that brought their orders into a shared service, where I modelled deliveries, payments and invoices. The service also had to handle subscriptions.",
                     "achievements": [
                         {
                             "title": "Customer and address management",
@@ -898,7 +898,7 @@
             "startDate": "2020-02-01",
             "endDate": "2020-05-01",
             "description": "I designed and built an insurance website and explored reusing an earlier sales system for a new storefront.",
-            "longDescription": "Nordengren AI hired me through ESSIQ to design a website for an insurance company. Alongside that assignment, I built a storefront as a side project to explore the owner’s idea of reusing the database from his earlier sales system.",
+            "longDescription": "My assignment through ESSIQ was to design an insurance website. Alongside that work, I took on a small experiment with the owner’s earlier sales system.",
             "hiringContext": {
                 "summary": "The owner had seen Showroom, an application I built to help consulting firms present their consultants. That work led him to bring me in through ESSIQ to design the insurance website.",
                 "personId": "person-03",
@@ -922,7 +922,7 @@
                         "Commerce platforms": {}
                     },
                     "description": "I built an insurance website where customers could browse policies, sign with BankID and view their cover in My Pages.",
-                    "longDescription": "Nordengren AI hired me to design the site for an insurance client. I followed the customer’s path from browsing the policies to signing one with BankID. I also built My Pages, where returning customers could sign in and see which policies they held.",
+                    "longDescription": "I worked directly with the business owner on the design of an insurance website for one of his clients. The site had to serve people shopping for cover as well as existing customers returning to check their policies.",
                     "achievements": [
                         {
                             "title": "Policy selection",
@@ -958,6 +958,7 @@
                     "id": "commerce-modernization",
                     "title": "New storefront for an existing commerce system",
                     "description": "I built a new storefront for an existing commerce system as a side project alongside the insurance website. The storefront used the original database and stored procedures.",
+                    "longDescription": "Alongside my work on an insurance website, I explored whether I could build a new storefront around the database from Nordengren AI’s previous sales system.",
                     "influencedBy": {
                         "independent:coffee-shop": "I adapted parts of Coffee Shop to build a new storefront around the client’s existing database and stored procedures."
                     },
@@ -1585,7 +1586,7 @@
             "startDate": "2014-08-01",
             "endDate": "2016-03-01",
             "description": "I worked on BLIS alarm and automation applications, broadband provisioning and IT support tools.",
-            "longDescription": "I continued developing the BLIS alarm and automation applications with colleagues and worked on broadband provisioning and IT support systems. For one customer, I built a desktop tool that queried FDT’s SQL Server database directly to show a specialized view of the item register.",
+            "longDescription": "When I stayed on at Teleservice after my internship, I began working with colleagues on the BLIS applications I’d written. My work also grew to include broadband provisioning, tools for IT support and a custom view of a customer’s item register.",
             "skills": {
                 ".NET": {},
                 "C#": {
@@ -1783,7 +1784,7 @@
                 "Joint testing with product specialists": {}
             },
             "description": "During my internship, I was the sole developer of two Windows applications for emergency messaging and automation.",
-            "longDescription": "At Teleservice, I worked with a product specialist who knew how rescue services and industrial facilities used the BLIS equipment. I was responsible for both Windows applications. Technicians used one to configure the controller, and operators used the other to send messages and trigger actions.",
+            "longDescription": "During my internship I was responsible for two Windows applications for the BLIS alarm and automation system. Technicians used BLIS Programmer to configure a controller. Operators used BLIS Messenger to send messages and trigger actions at rescue services and industrial sites.",
             "skills": {
                 ".NET": {},
                 "C#": {
@@ -1872,7 +1873,7 @@
                     },
                     "businessArea": "Radiocommunications",
                     "description": "I replaced an Excel worksheet with a Windows tool for configuring BLIS BOSS devices.",
-                    "longDescription": "I built BLIS Programmer, a Windows tool that technicians used to configure BLIS BOSS when installing new automation systems or updating existing ones. It replaced an Excel worksheet and generated the same configuration instructions from the settings technicians entered. We usually sent them to the device over a serial connection.",
+                    "longDescription": "When technicians installed a BLIS BOSS controller or changed an existing installation, they needed a way to turn their settings into instructions the device could run. I built the Windows tool they used for that step.",
                     "skills": {
                         ".NET": {},
                         "C#": {
@@ -1926,6 +1927,7 @@
                     "startDate": "2012-06",
                     "endDate": "2012-08",
                     "description": "I continued developing the mobile payment clients and contributed to the web portal for the charging prototype.",
+                    "longDescription": "Ericsson hired me for the summer to continue the electric vehicle charging project our university team had started in January.",
                     "contexts": {
                         "Prototyping": {},
                         "Scrum trial": {},
@@ -1976,6 +1978,7 @@
                     "startDate": "2012-01",
                     "endDate": "2012-06",
                     "description": "I explored how drivers could top up an account and use the balance to pay for charging from a phone.",
+                    "longDescription": "Our university team at Ericsson had a charging post in the office and an existing web portal to work with. While other team members connected the post to the system, I took on the mobile applications.",
                     "contexts": {
                         "Prototyping": {},
                         "Scrum trial": {},

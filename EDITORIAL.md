@@ -29,7 +29,7 @@ identity. My employment history provides examples of my work.
 
 ## Writing a CV entry
 
-Start with what we were building, maintaining or investigating. If the purpose
+Make clear what we were building, maintaining or investigating. If the purpose
 is known, explain who needed it and why. A well-defined task is enough when
 the wider goal is unknown.
 
@@ -37,12 +37,25 @@ Write `description` as a short summary that stands on its own wherever the
 role or project is mentioned. Give readers enough to recognise the work
 and understand my part in it.
 
-Use `longDescription` when the article benefits from a fuller opening. What
-was already in place when I joined? What did the team need from me? For a
-personal project, what made me want to try it? Choose the starting point
-that fits the work. Read the opening alongside the stories that follow and
-save their examples and turning points for those stories. When the short
-summary already does the job, leave the longer field empty.
+For selected experiences, use `selectionReason` to invite readers into the
+article. Pick a contribution or a moment that shows what made the role
+worth highlighting. Leave room for the linked story to unfold.
+
+Write `longDescription` as the opening of a standalone article. Let the
+role or project suggest where to begin. At CellaVision, the reader enters
+the world of laboratory medicine. At CDON, the opening follows my interest
+in e-commerce to a larger marketplace. A team, a technical question or a
+change in responsibility can provide an equally good starting point.
+
+Mention how I joined when it helps explain the course of my career. For
+example, a consulting assignment at Nordengren AI grew into a full-time
+role. Keep recruitment details in `hiringContext` and avoid routinely
+opening with “I joined…” or repeating the employer and dates in the header.
+
+Read the opening together with the stories and key contributions. Give the
+reader enough context to follow them and save their examples and turning
+points for later. One paragraph may be enough. When the short summary
+already does the job, leave the longer field empty.
 
 For independent projects, distinguish what the application does from what
 prompted me to build it. When the history needs context, start with who
@@ -165,6 +178,9 @@ read-only background and keep private circumstances and assessments out of
 public files.
 
 ## Reviewing changes
+
+Read neighbouring articles together to catch repeated openings. When a role
+and a project cover the same work, check what each page adds to the other.
 
 Read the summary on its own, then read it alongside the project, contributions
 and story. Can someone explain what the work involved and what I did? Does

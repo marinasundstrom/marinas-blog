@@ -27,7 +27,9 @@ Jag delar i många avseenden optimismen kring AI:s möjligheter, men utifrån mi
 
 Att utbilda människor i att använda AI låter exempelvis som en självklar åtgärd. Men att lära sig hantera ett verktyg är inte nödvändigtvis detsamma som att utveckla ett förhållningssätt till det. Vilka förutsättningar har människor att tillägna sig tekniken, och vad motiverar dem att använda den på olika sätt?
 
-När jag exempelvis läser om hur AI kan hjälpa utvecklare att bredda sin kompetens tänker jag på hur jag själv använder AI för att utforska frågor som dyker upp i mina egna projekt. Sedan försöker jag föreställa mig hur det skulle ha fungerat i några av de utvecklingsteam jag har arbetat i.
+I min tidigare artikel [När AI möter etablerade utvecklingsorganisationer](https://www.sundstrom.dev/articles/nar-ai-moter-etablerade-utvecklingsorganisationer) resonerade jag kring hur AI skulle kunna bidra till en mer verksamhetscentrerad programvaruutveckling. Här vill jag bygga vidare på det resonemanget, men med fokus på utvecklarnas olika drivkrafter och hur den kompetens som ett sådant arbetssätt förutsätter kan utvecklas och tas tillvara.
+
+När jag läser om hur AI kan hjälpa utvecklare att bredda sin kompetens tänker jag på hur jag själv använder tekniken för att utforska frågor som dyker upp i mina egna projekt. Sedan försöker jag föreställa mig hur det skulle ha fungerat i några av de utvecklingsteam jag har arbetat i.
 
 Vilka frågor hade jag velat utforska där? Vilka hade jag haft tid att följa upp? Och vad hade mina kollegor velat använda den tiden till?
 
@@ -39,7 +41,7 @@ Under många år har branschen och utbildningsväsendet format utvecklarprofiler
 
 Programmeringen är ett medel för detta, men intresset för tillämpningen innebär inte nödvändigtvis ett bredare intresse för IT eller de underliggande tekniska systemen. Det betyder inte heller att utvecklarna saknar intresse för verksamheten, utan att deras yrkesidentitet och kompetens i stor utsträckning formats kring ett visst tillämpningsområde.
 
-Det är också så branschen till stor del har definierat utvecklarrollen, genom specialiserade utbildningar, rekryteringsprofiler och organiseringen av utvecklingsarbetet.
+Den specialiseringen avspeglas också i hur branschen rekryterar och organiserar utvecklingsarbetet.
 
 Jag har själv, långt innan generativ AI blev tillgänglig, strävat efter att vara utvecklare i en bredare mening. Programmering har för mig varit ett verktyg för att förstå tekniska system, utforska möjligheter och omsätta idéer i fungerande lösningar. Mitt intresse har inte varit begränsat till någon särskild teknikstack eller något enskilt tillämpningsområde.
 
@@ -61,7 +63,9 @@ På konsultbolaget kan den gemensamma kompetensutvecklingen vara starkt orienter
 
 Även om det finns en social gemenskap på konsultbolaget arbetar man inte nödvändigtvis med gemensamma tekniska eller verksamhetsmässiga frågeställningar som ger kunskapsutbytet en naturlig riktning.
 
-Jag har själv försökt uppmuntra ett bredare tekniskt engagemang bland kollegor på konsultbolag. Men jag har också kommit att inse att vi inte alltid haft samma ingång till kompetensutveckling. Mycket av det jag själv intresserat mig för har legat utanför våra aktuella uppdrag, medan många av mina kollegors intressen och kunskapsbehov i större utsträckning vuxit fram genom arbetet.
+Jag har själv försökt uppmuntra kollegor att se bortom de konkreta implementationsuppgifterna och i större utsträckning utforska de tekniska och verksamhetsmässiga sammanhang som arbetet ingår i. Mitt förhållningssätt har dock ofta skilt sig från det som präglat utvecklingsverksamheten i övrigt.
+
+Med tiden har jag kommit att inse att vi också haft olika ingångar till lärandet. Jag har gärna följt frågeställningar som sträckt sig bortom mina tilldelade arbetsuppgifter och även utforskat områden utanför mina uppdrag, medan många av mina kollegors intressen och kunskapsbehov i större utsträckning vuxit fram inom ramen för deras arbete.
 
 IT är ett enormt kunskapsområde. Utan en konkret frågeställning eller ett eget projekt kan det vara svårt att veta var man ska börja, vad man ska lära sig och varför.
 
@@ -97,9 +101,7 @@ Att någon kontinuerligt slår upp saker behöver inte vara ett uttryck för bri
 
 Jag undrar också i vilken utsträckning vi ännu har tagit till oss AI som ett generellt kunskapsverktyg. Mycket av diskussionen inom utvecklingsbranschen kretsar kring vad AI kan hjälpa oss att producera, snarare än vad tekniken kan hjälpa oss att förstå.
 
-Vi behöver också skilja mellan att assisteras av AI i sitt individuella utforskande och att delegera utvecklingsarbete till AI-agenter. Det förra handlar i stor utsträckning om hur vi tillägnar oss kunskap, resonerar och utvecklar vår förståelse. Det senare aktualiserar även frågor kring ansvar, kvalitetssäkring, koordinering och hur vi organiserar utvecklingsarbetet.
-
-Att fullt ut integrera agenter i en etablerad utvecklingsorganisation är en större fråga som jag inte avser att fördjupa mig i här. Jag tror däremot att vårt individuella förhållningssätt till AI och vår förmåga att värdera dess resultat utgör en viktig grund även för ett agentbaserat arbetssätt.
+I min tidigare artikel gjorde jag en distinktion mellan AI-assisterad och agentdriven utveckling. Här är skillnaden mellan att föra en dialog med AI för att utveckla sin förståelse och att delegera själva utförandet av arbetet särskilt relevant. Det senare aktualiserar även frågor kring arbetsfördelning, ansvar och kvalitetssäkring. Vårt individuella förhållningssätt till AI, vår domänkunskap och vår förmåga att värdera resultatet blir en viktig grund även för ett agentdrivet arbetssätt.
 
 ## Nyutexaminerade utvecklares väg in i branschen
 
@@ -139,9 +141,15 @@ En utvecklarutbildning behöver ha en längre tidshorisont än företagens omede
 
 ## Leveransförmåga eller förståelse?
 
-Under min karriär har jag arbetat i ticketdrivna utvecklingsteam där det funnits begränsad verksamhetsförankring och där utvecklarens huvudsakliga ansvar varit att implementera redan formulerade behov.
+Tidigt i min karriär var jag med och utvecklade en produkt från start, BLIS Messenger. Även om min huvudsakliga uppgift var att bygga applikationen fick jag bidra med egna idéer och perspektiv på produktens utformning. Jag lärde mig mycket genom att vara delaktig i utvecklingsprocessen som helhet.
 
-När jag tänker tillbaka på de här uppdragen hade jag själv gärna använt AI för att sätta mig in i hur de olika systemen hängde samman och vilka verksamhetsprocesser de stödde. Det hade sannolikt också gett upphov till en hel del frågor kring varför man överhuvudtaget valt att utforma systemen som man gjort.
+Den erfarenheten har nog i stor utsträckning format min syn på utvecklarrollen. Senare i karriären har jag ibland haft svårt att bli sedd i en bredare roll än den där jag förväntats producera kod och implementera redan formulerade behov.
+
+Jag har upplevt att det kan vara lättare att utforska och lära när jag har ett tydligt tekniskt ansvar och arbetar i direkt dialog med personer som bidrar med verksamhetskunskap. I ett utvecklingsteam där mycket av arbetet koordineras informellt kan det individuella handlingsutrymmet vara svårare att definiera.
+
+I de mer ticketdrivna utvecklingsmiljöer där jag arbetat har jag framför allt saknat det lärande som uppstår när man får vara delaktig i att förstå behoven och forma lösningarna, snarare än att enbart implementera dem.
+
+När jag tänker tillbaka på arbetet i de här teamen hade jag själv gärna använt AI för att sätta mig in i hur de olika systemen hängde samman och vilka verksamhetsprocesser de stödde. Det hade sannolikt också gett upphov till en hel del frågor kring varför man överhuvudtaget valt att utforma systemen som man gjort.
 
 I vilken utsträckning hade det ingått i mitt uppdrag att följa upp de frågorna med någon som var insatt i verksamheten?
 
@@ -159,7 +167,7 @@ Att använda AI för att öka leveransförmågan är inte nödvändigtvis samma 
 
 ## Individuellt lärande i en socialt organiserad utvecklingsmiljö
 
-Jag har arbetat i utvecklingsorganisationer där en stor del av kunskapsöverföringen förväntats ske informellt. Vad jag själv uppskattar med att kunna föra en dialog med AI är samtidigt något som jag tror kan få konsekvenser för lärandet i en sådan organisation.
+Jag har arbetat i utvecklingsorganisationer där en stor del av kunskapsöverföringen förväntats ske informellt. Möjligheten att självständigt föra en dialog med AI, något jag själv uppskattar, kan också få konsekvenser för lärandet i en sådan organisation.
 
 En fråga som jag ställer till en kollega kan ju lika gärna ge upphov till en diskussion som visar sig vara av intresse för oss båda. Vänder jag mig till AI med samma fråga är det inte ens säkert att min kollega får kännedom om vad jag håller på att sätta mig in i.
 
@@ -169,23 +177,39 @@ Jag har även innan AI upplevt att självständig informationssökning kan vara 
 
 Samtidigt har jag upplevt att den kunskap jag tillägnat mig på egen hand uppskattats av min omgivning när den haft en tydlig praktisk tillämpning. I utvecklingsmiljöer där det saknas ett tydligt gemensamt produkt- eller verksamhetsmål kan det däremot vara svårt att ens avgöra vad som är relevant kunskap.
 
-Min erfarenhet är att många utvecklingsmiljöer präglas av ett starkt jämlikhetsideal. Skillnader i kunskap och erfarenhet finns naturligtvis, men det kan vara känsligt att synliggöra dem när roller, mandat och kompetensområden inte är tydligt definierade.
+### Kunskap, specialisering och jämlikhet
 
-Jag tror att det blir särskilt känsligt att utmärka sig kunskapsmässigt när nedskärningar eller omorganisationer har rubbat såväl den formella som den informella ordningen. Det har jag upplevt både på produktbolag och inom konsultverksamheter. När ansvarsfördelningen är otydlig kan ett initiativ som i en tryggare miljö hade uppfattats som ett konstruktivt bidrag i stället skapa osäkerhet kring roller och mandat.
+Även i platta organisationer kan det finnas en accepterad informell kunskapshierarki. En kollega som länge arbetat inom ett komplext område får ofta ett naturligt erkännande för sin kompetens, särskilt när andra har en förståelse för områdets svårighetsgrad.
 
-Med AI får en enskild utvecklare större möjligheter att självständigt sätta sig in i ett område, undersöka alternativa perspektiv och ifrågasätta uppfattningar som etablerats inom teamet. Det jag funderar på är hur vi ger utrymme för den sortens självständighet när vi samtidigt lägger så stor vikt vid att hela teamet ska vara delaktigt i hur vi kommer fram till en lösning.
+I utvecklingsmiljöer där jämlikhetsidealet är starkt och kompetens- och ansvarsområden är mer outtalade har jag däremot upplevt att det kan vara känsligt att synliggöra att man är mer insatt i en viss frågeställning än sina kollegor. Det gäller inte minst när kunskapen har utvecklats på eget initiativ, utanför en etablerad specialisering.
 
-Jämlikhet behöver inte innebära likformighet i kunskap, kompetens eller intressen. Men om skillnaderna ska kunna komma till uttryck på ett konstruktivt sätt tror jag att det behövs tydligare ramar för det individuella handlingsutrymmet.
+Här finns kanske också ett inslag av det vi brukar kalla Jantelagen. Att utmärka sig kunskapsmässigt kan uppfattas som ett försök att framhäva sig själv, även när drivkraften är nyfikenhet eller en vilja att bidra till verksamheten. Det kan bli ett hinder för både individuellt lärande och kunskapsutbyte.
 
-Det blir särskilt relevant när AI introduceras i organisationer som fortfarande försöker återetablera sina strukturer.
+Jag tror att detta blir särskilt påtagligt när nedskärningar eller omorganisationer har rubbat såväl den formella som den informella ordningen. Det har jag upplevt både på produktbolag och inom konsultverksamheter. När ansvarsfördelningen är otydlig kan ett initiativ som i en tryggare miljö hade uppfattats som ett konstruktivt bidrag i stället skapa osäkerhet kring roller och mandat.
 
-Jag tror att vi lätt underskattar den kulturella förändring som det innebär att börja använda AI i arbetet. Jag ser här paralleller till införandet av agila arbetssätt, där organisationer tog in externa konsulter i rollen som agila coacher. Erfarenheterna av detta har visat att nya processer, roller och mötesformer inte i sig förändrar en arbetskultur. Arbetssätten behöver också anpassas till verksamheten och människorna i organisationen.
+Med AI får en enskild utvecklare större möjligheter att självständigt fördjupa och bredda sin kompetens. Hur ger vi utrymme för detta i team som lägger stor vikt vid gemensamma arbetssätt och där mycket av koordineringen sker informellt?
+
+Jämlikhet behöver inte innebära likformighet i kunskap, kompetens eller intressen. Jag tror att tydligare ramar för det individuella handlingsutrymmet kan göra det lättare att tillvarata skillnaderna, särskilt när organisationen försöker återetablera sina strukturer.
+
+### Ansvarsområden som grund för lärande
+
+I ett team som huvudsakligen arbetar med att leverera redan definierade uppgifter har jag svårt att se hur AI:s potential som utforskande verktyg ska kunna realiseras om arbetssättet förblir detsamma. Det ligger nära till hands att AI blir ett stöd vid kodandet.
+
+När agenter får en mer central roll blir frågan om arbetsfördelning ännu viktigare. Vem formulerar problem, ger agenterna relevant kontext och bedömer resultaten? Jag tror att utvecklare behöver kunna ta ett mer kontinuerligt ansvar för delar av systemet eller verksamheten, snarare än enbart för enskilda uppgifter.
+
+Domänkunskapen behöver inte finnas fullt utvecklad från början. Den kan växa fram i takt med att utvecklaren utforskar sitt ansvarsområde och lär sig hur AI kan tillämpas där. Ett sådant ansvar kan ge lärandet en riktning och göra den kompetens som utvecklas begriplig och relevant för övriga i teamet. Samtidigt behöver kunskapen delas så att verksamheten inte blir beroende av enskilda personer.
+
+Jag är därför nyfiken på hur verksamhetsförståelsen utvecklas och förvaltas i de team där man experimenterar med agentdrivna leveranser. Om syftet främst är effektivisering, vilket utrymme finns då för det lärande som krävs för att kunna formulera och värdera det arbete som delegeras?
+
+### Att förändra arbetssätt är också en kulturell förändring
+
+Jag tror att vi lätt underskattar den kulturella förändring som det innebär att börja använda AI i arbetet. Jag ser här paralleller till införandet av agila arbetssätt, där organisationer tog in externa konsulter i rollen som agila coacher. En lärdom jag drar av det är att nya processer, roller och mötesformer inte i sig förändrar en arbetskultur. Arbetssätten behöver också anpassas till verksamheten och människorna i organisationen.
 
 Jag undrar om vi riskerar att göra liknande erfarenheter när företag nu tar in konsulter för att driva sin AI-transformation. En stor del av vårt arbetssätt formas av informella relationer, förväntningar och föreställningar om hur arbetet bör bedrivas. Ledningen kan besluta om att införa AI, och externa konsulter kan bidra med vägledning, men utvecklarna behöver själva få vara delaktiga i att utforska hur tekniken kan tillämpas i deras arbete.
 
-Om jag återgår till de uppdrag jag nämnde tidigare hade jag behövt få ägna arbetstid åt att pröva hur väl AI kunde hjälpa mig att förstå ett befintligt system. För att bedöma min förståelse hade jag i sin tur behövt resonera med kollegor som kände till systemet och verksamheten bättre än jag.
+Om jag återgår till de ticketdrivna utvecklingsmiljöer jag nämnde tidigare hade jag behövt få ägna arbetstid åt att pröva hur väl AI kunde hjälpa mig att förstå ett befintligt system. För att bedöma min förståelse hade jag i sin tur behövt resonera med kollegor som kände till systemet och verksamheten bättre än jag.
 
-Det är genom den konkreta tillämpningen som vi kan utveckla en förståelse för AI:s möjligheter och begränsningar, men också för vilka delar av våra arbetssätt som behöver förändras. En förutsättning är att utforskandet betraktas som en del av arbetet och att det finns en öppenhet kring vad vi lär oss.
+Det är genom den konkreta tillämpningen som vi kan lära oss både vad AI kan bidra med och vilka delar av våra arbetssätt som behöver förändras. En förutsättning är att utforskandet betraktas som en del av arbetet och att det finns en öppenhet kring vad vi lär oss.
 
 **Gemensam förståelse behöver inte innebära att all kunskap måste utvecklas gemensamt.**
 
@@ -207,7 +231,7 @@ När jag återgår till de inlägg om AI-transformation som fick mig att skriva 
 
 Vi efterfrågar nya kompetenser och förhållningssätt hos utvecklare vars yrkesidentiteter, intressen och möjligheter till lärande vi själva som bransch har varit med och format. Att förändra dessa förutsättningar är en betydligt större uppgift än att utbilda människor i att använda ett nytt verktyg.
 
-För den som huvudsakligen utvecklar sin kompetens i arbetslivet blir det ju desto viktigare vilka uppgifter man får möjlighet att arbeta med och vilket utrymme man har att själv påverka hur arbetet utförs.
+För den som huvudsakligen utvecklar sin kompetens i arbetslivet blir det därför viktigt inte bara vilka uppgifter man får, utan också vilket ansvar man får växa in i och vilket utrymme man har att själv påverka arbetet.
 
 AI har potential att förändra förutsättningarna för hur vi tillägnar oss kunskap, men hur den potentialen realiseras beror både på våra individuella drivkrafter, den tekniska grund som utbildningen ger och det sammanhang som arbetsplatsen erbjuder.
 

@@ -130,11 +130,11 @@
             "current": false,
             "selectedOrder": 2,
             "selectedStory": "blazor-application-structure",
-            "selectionReason": "I was brought onto the team for my experience with Blazor. I started about a week before the other developers to set up the application and begin implementing Solid’s design for Mina sidor. I helped the team get up and running.",
+            "selectionReason": "I joined the team for my experience with Blazor. I started about a week ahead of the other developers to set up the application and helped my colleagues get started with the framework.",
             "startDate": "2025-01-20",
             "endDate": "2025-05-05",
             "description": "I worked on Itm8’s team building a self-service portal for Solid Försäkring customers.",
-            "longDescription": "Solid Försäkring wanted customers to be able to sign in with BankID and see their insurance policies in one place. I joined the project through Itm8 to help turn the insurer’s design into a working Blazor application.",
+            "longDescription": "Itm8 was engaged by Solid Försäkring to develop a modern version of Mina sidor, its customer self-service portal. I joined a small team of fellow consultants, bringing experience from developing insurance and e-commerce applications in Blazor.\n\nI started about a week before the other developers, setting up the application and beginning to implement Solid’s design. As the team came together, I helped colleagues get started with Blazor.",
             "skills": {
                 "Microsoft Azure": {},
                 "Azure DevOps": {},
@@ -161,7 +161,7 @@
                         "Product development": {}
                     },
                     "description": "I built the screens and worked on the APIs that let customers sign in with BankID and view their insurance policies.",
-                    "longDescription": "Mina sidor (My Pages) gives Solid Försäkring customers access to their insurance policies. On Itm8’s team, I worked on the Blazor screens customers use and the APIs that connect them to the insurer’s existing services.",
+                    "longDescription": "Mina sidor (My Pages) gives Solid Försäkring customers access to their insurance policies through a self-service portal. Customers identify themselves using BankID.\n\nSolid supplied the visual design, a Blazor template and existing services for authentication and insurance information. Our work involved bringing these parts together into a working application.",
                     "achievements": [
                         {
                             "title": "Reusable Blazor components",

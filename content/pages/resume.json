@@ -335,19 +335,24 @@
                 },
                 {
                     "id": "1:GDPR data retention service",
-                    "title": "Designing cross-system data deletion for GDPR compliance",
+                    "title": "GDPR data retention service",
                     "contexts": {
                         "Regulatory requirements": {}
                     },
                     "description": "I investigated how to coordinate the deletion of outdated customer data across business systems while leaving each system responsible for removing its own records.",
+                    "longDescription": "At Telavox, customer information was distributed across several business systems. As part of a GDPR data retention initiative, we needed a way to coordinate the deletion of personal data while leaving each system responsible for its own records.\n\nA consultant developed the algorithms for scanning the master database to identify records eligible for deletion. My part was to set up the Java solution, including logging and messaging infrastructure, and implement the mechanism for broadcasting deletion requests through RabbitMQ.\n\nDrawing on my experience with MassTransit in .NET, I built an abstraction around message producers and consumers. I later revisited that design in my independent project, MyServiceBus.",
                     "achievements": [
                         {
-                            "title": "Customer records",
-                            "description": "I helped compile customer records from several business areas to identify where personal data was held."
+                            "title": "Customer data inventory",
+                            "description": "Helped identify where personal data was held across several business areas."
                         },
                         {
-                            "title": "Deletion requests",
-                            "description": "I worked with colleagues on a design for sending deletion requests from the main customer system to the other systems through RabbitMQ."
+                            "title": "Service infrastructure",
+                            "description": "Set up the Java solution, including logging and messaging infrastructure."
+                        },
+                        {
+                            "title": "Messaging abstraction",
+                            "description": "Built a producer and consumer abstraction over RabbitMQ, modelled on MassTransit, for distributing deletion requests to other systems."
                         }
                     ],
                     "skills": {

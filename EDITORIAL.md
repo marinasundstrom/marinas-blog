@@ -44,11 +44,12 @@ that fits the work. Read the opening alongside the stories that follow and
 save their examples and turning points for those stories. When the short
 summary already does the job, leave the longer field empty.
 
-For independent projects, distinguish what sparked my interest from the
-example I chose to explore it. If I started with a technology or a domain
-I wanted to understand, lead with that curiosity and show how the example
-helped me learn. Only describe a customer need as the starting point when
-that was what prompted the work.
+For independent projects, distinguish what the application does from what
+prompted me to build it. When the history needs context, start with who
+uses the application and what they can do, as in Showroom. Then explain
+what sparked my interest and how the work began. When a question already
+makes the purpose clear, as in Commuter, lead with that question. Only
+describe a customer need as the starting point when it prompted the work.
 
 Use the project title to show the scope of my work. For an integration,
 feature or investigation, name the task and the system it involved, such as

@@ -425,10 +425,11 @@
                         "Commerce platforms": {}
                     },
                     "description": "The marketplace used independently deployed components. I worked on the pages customers saw and the pipeline that processed product updates.",
+                    "longDescription": "I joined CDON just before Black Friday in 2022. One of my tasks was to make an additional price available on the product page in response to new rules on how retailers advertised discounts.\n\nBefore shoppers could see that price, the field had to pass through several components in our product data pipeline. I worked on both the Azure Functions that processed product updates and the pages we built with ASP.NET Core and Razor Pages. We could deploy each component independently as changes were ready.",
                     "achievements": [
                         {
                             "title": "Product data contracts",
-                            "description": "I traced a new field through the processing pipeline and updated the Azure Functions data contracts so the field reached the product page."
+                            "description": "I traced the price field through the processing pipeline and updated the Azure Functions data contracts so the product page could display it."
                         }
                     ],
                     "skills": {

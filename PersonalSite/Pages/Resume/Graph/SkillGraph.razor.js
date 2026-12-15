@@ -109,7 +109,7 @@ function addMediaShortcuts(article) {
         const target = items[0];
         const button = append(row, "button");
         button.type = "button";
-        button.className = "btn btn-link p-0 text-decoration-none";
+        button.className = "btn btn-link p-0";
         const icon = append(button, "span");
         icon.className = `oi oi-${iconName}`;
         icon.setAttribute("aria-hidden", "true");

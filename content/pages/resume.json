@@ -1008,7 +1008,7 @@
             "startDate": "2018-04-01",
             "endDate": "2020-05-01",
             "description": "As a senior consultant at ESSIQ Syd, I worked on camera management software at Axis Communications, industrial production systems at Tetra Pak and an insurance website at Nordengren AI.",
-            "longDescription": "I joined ESSIQ Syd as a senior software consultant. My first assignment took me back to Axis Communications, where I had previously worked as a web developer. This time, I was developing Windows applications for camera management. I later spent a year working on industrial production software at Tetra Pak.\n\nMy time at ESSIQ also coincided with my growing interest in Blazor. Between assignments, I started developing Showroom, a project that would influence much of my subsequent work and eventually lead to my final assignment at ESSIQ, with Nordengren AI.",
+            "longDescription": "My move to ESSIQ marked a continuation of my career in consulting. I returned to familiar surroundings at Axis Communications, although I was now working on desktop software for camera management rather than embedded web applications.\n\nI subsequently spent a year at Tetra Pak working on PlantMaster, an established industrial software product. Both assignments gave me experience of developing and maintaining large .NET applications.\n\nAlongside my consulting work, I was becoming increasingly interested in Blazor. A project I started between assignments would eventually bring that interest into my professional work and lead to an opportunity at Nordengren AI.",
             "hiringContext": {
                 "summary": "My former consultant manager at Tedsys recruited me to ESSIQ.",
                 "personId": "person-02",

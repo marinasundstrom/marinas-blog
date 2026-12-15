@@ -295,9 +295,9 @@
             "Software Architecture"
         ],
         "paragraphs": [
-            "At Telavox, several applications shared parts of the same Java codebase. My colleagues and I could see how closely connected they were. What I found harder to see was where a change to one part might surface in another.",
-            "I’d pick up pieces of the picture in code reviews and our daily meetings. Then I’d follow the code, drawing boxes for the different parts of the system and lines between them. I often find it easier to think when I can see the whole thing in front of me.",
-            "I put the diagrams in Confluence so that anyone else trying to find their way around the same code would have a place to start."
+            "At Telavox, I mapped out our Java monolith to see which modules different products and teams shared and how those modules depended on one another. I wanted to know where a change to one module might have an impact.",
+            "I find it easier to think when I can see the whole system in front of me. I’d take what I’d learned in code reviews and daily meetings, then follow the code, drawing a box for each module and lines for the dependencies between them.",
+            "I shared the diagrams in Confluence to give colleagues a starting point for tracing those dependencies themselves."
         ],
         "next": "context:Modernization"
     },

@@ -289,7 +289,10 @@ when the filter is removed. See [CV tests](#cv-tests) for verification commands.
 Match lists relevant samples in the match report. Skill queries require
 an explicit sample skill that appears in the filtered evidence, including
 specializations. For project, company or context searches, samples follow
-the matching projects. A sample never adds a match or affects the tailored CV.
+the matching projects. Work samples are optional and initially unselected.
+Readers can choose them in Match or Tailor CV independently of the project list.
+Only selected samples that still match the active filters appear in the preview
+and PDF. They do not change requirement coverage or example ranking.
 Role contexts are not automatically applied to every project. Record them on
 a project when the work supports that connection.
 

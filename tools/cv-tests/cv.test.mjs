@@ -56,7 +56,7 @@ test("professional scope narrows evidence and preserves manual CV choices throug
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
     await page.getByRole("button", { name: "Tailor CV from these matches" }).click();
-    await page.locator(".picker summary").click();
+    await page.getByText("Choose roles and projects", { exact: true }).click();
     await page.getByRole("button", { name: "Clear selection" }).click();
     const status = page.locator(".report .status");
     assert.match(await status.innerText(), /covers 0 of 2/);
@@ -72,7 +72,7 @@ test("professional scope narrows evidence and preserves manual CV choices throug
     await page.emulateMedia({ media: "print" });
     assert.ok(await page.locator('.contact [href^="mailto:"]').isVisible());
     assert.equal(await page.locator(".report .result a:visible").innerText(), title);
-    assert.ok(await page.locator(".picker").isHidden());
+    assert.ok(await page.locator(".picker:visible").count() === 0);
     assert.ok(await scope.isHidden());
     const pdf = await page.pdf({ format: "A4", preferCSSPageSize: true });
     assert.equal(pdf.toString("ascii", 0, 5), "%PDF-");
@@ -113,9 +113,9 @@ test("Tailor CV can add missing evidence without replacing chosen entries", asyn
     await page.getByRole("button", { name: "Tailor CV from these matches" }).click();
     const status = page.locator(".report .status");
     assert.match(await status.innerText(), /No documented example — MissingSkillForTest/);
-    await page.locator(".picker summary").click();
+    await page.getByText("Choose roles and projects", { exact: true }).click();
     await page.getByRole("button", { name: "Clear selection" }).click();
-    const partial = page.locator(".picker label").filter({ hasText: "ASP.NET Core" }).filter({ hasNotText: "Blazor" }).first();
+    const partial = page.locator(".picker:not(.sample-picker) label").filter({ hasText: "ASP.NET Core" }).filter({ hasNotText: "Blazor" }).first();
     await partial.getByRole("checkbox").check();
     const selected = await page.locator(".report .result a:visible").innerText();
     assert.match(await status.innerText(), /Available but not selected — Blazor/);
@@ -148,10 +148,45 @@ test("choosing evidence in Match updates every copy and carries over to the CV",
 
     await page.getByRole("button", { name: "Tailor CV from these matches" }).click();
     assert.equal(await page.locator(".report .result a:visible").innerText(), title);
-    await page.locator(".picker summary").click();
+    await page.getByText("Choose roles and projects", { exact: true }).click();
     await page.locator(".picker input:checked").uncheck();
     await page.getByRole("button", { name: "Check requirements" }).click();
     assert.ok(!await example.getByRole("checkbox").isChecked());
     await summary.getByRole("button", { name: "Use suggested selection" }).click();
     assert.ok(await example.getByRole("checkbox").isChecked());
+});
+
+test("selected work samples follow the filters and print independently of role coverage", async t => {
+    const page = await match(t, "Service Discovery");
+    const videos = page.locator(".matched-samples .sample").filter({ has: page.locator('a[aria-haspopup="dialog"]') });
+    const first = videos.first();
+    const url = await first.locator("a").first().getAttribute("href");
+    assert.equal(await page.locator(".matched-samples input:checked").count(), 0);
+    await first.getByRole("checkbox").check();
+    await page.getByRole("button", { name: "Tailor CV from these matches" }).click();
+    const picker = page.locator(".sample-picker");
+    const preview = page.locator(".cv-samples");
+    assert.equal(await preview.locator(".sample > a").getAttribute("href"), url);
+    await picker.locator("summary").click();
+    await picker.locator("input:checked").uncheck();
+    assert.ok(await preview.isHidden());
+    const second = picker.locator("input").nth(1);
+    await second.check();
+    const secondUrl = await preview.locator(".sample > a").getAttribute("href");
+    assert.notEqual(secondUrl, url);
+    const scope = page.getByLabel(/Professional experience only/);
+    await scope.check();
+    assert.ok(await preview.isHidden());
+    await scope.uncheck();
+    assert.equal(await preview.locator(".sample > a").getAttribute("href"), secondUrl);
+    await page.getByText("Choose roles and projects", { exact: true }).click();
+    await page.getByRole("button", { name: "Clear selection" }).click();
+    assert.match(await page.locator(".report .status").innerText(), /covers 0 of 1/);
+    assert.ok(await page.getByRole("button", { name: "Print / Save PDF" }).isVisible());
+    await page.emulateMedia({ media: "print" });
+    assert.ok(await picker.isHidden());
+    assert.ok(await preview.isVisible());
+    const printed = await page.locator("body").innerText();
+    assert.ok(printed.includes(secondUrl));
+    assert.ok(!printed.includes(url));
 });

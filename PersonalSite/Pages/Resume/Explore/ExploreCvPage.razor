@@ -176,7 +176,9 @@
 
         @if (terms.Length > 0)
         {
-            <div class="report @(tailor && included.Count > 0 ? null : "d-print-none")">
+            var selectedSamples = samples.Where(s => sampleChoices.Contains(s.Sample.Url)).ToArray();
+            var hasContent = included.Count > 0 || selectedSamples.Length > 0;
+            <div class="report @(tailor && hasContent ? null : "d-print-none")">
                 @{
                     var selected = matches.Where(m => included.Contains(m.Entry.Node.Id)).ToArray();
                     var together = report!.Together;
@@ -196,7 +198,7 @@
                     {
                         <button class="secondary d-print-none" @onclick="() => ChangeMode(true)">Tailor CV from these matches</button>
                     }
-                    else if (tailor && selected.Length > 0)
+                    else if (tailor && hasContent)
                     {
                         <button class="secondary d-print-none" @onclick="Print">Print / Save PDF</button>
                     }
@@ -232,9 +234,9 @@
                                 <span class="d-block">@StatusLabel(group.Key) — @string.Join(", ", group.Select(r => r.Term))</span>
                             }
                         }
-                        @if (selected.Length > 0)
+                        @if (hasContent)
                         {
-                            <small class="d-block">The PDF includes my profile, contact details and the entries you select below.</small>
+                            <small class="d-block">The PDF includes my profile, contact details and your selection.</small>
                         }
                     }
                     else
@@ -264,10 +266,13 @@
                 @if (!tailor && matches.Length > 0)
                 {
                     <div class="selection-summary">
-                        <small role="status">@selected.Length of @matches.Length entries selected for the tailored CV</small>
-                        @if (selected.Length > 0)
+                        <small role="status">@selected.Length of @matches.Length entries selected for the tailored CV@if (selectedSamples.Length > 0)
+                            {
+                                <text> · @selectedSamples.Length @(selectedSamples.Length == 1 ? "work sample" : "work samples")</text>
+                            }</small>
+                        @if (hasContent)
                         {
-                            <button type="button" class="btn btn-link btn-sm p-0" @onclick="() => SelectAll(false)">Clear selection</button>
+                            <button type="button" class="btn btn-link btn-sm p-0" @onclick="ClearSelection">Clear selection</button>
                         }
                         else
                         {
@@ -428,7 +433,28 @@
                             </label>
                         }
                     </details>
-                    @if (selected.Length > 0)
+                    @if (samples.Length > 0)
+                    {
+                        <details class="picker sample-picker d-print-none">
+                            <summary>Choose work samples (@selectedSamples.Length of @samples.Length)</summary>
+                            <small>Include links to selected work samples in the CV. Only roles and projects count towards requirement coverage.</small>
+                            @foreach (var hit in samples)
+                            {
+                                <label>
+                                    @SampleCheckbox(hit.Sample)
+                                    <span>
+                                        @hit.Sample.Title
+                                        <small>@SampleKind(hit.Sample)@if (hit.Project is { } project) {<text> · @project.Title</text>}</small>
+                                        @if (hit.Skills.Length > 0)
+                                        {
+                                            <small class="evidence">@string.Join(" · ", hit.Skills)</small>
+                                        }
+                                    </span>
+                                </label>
+                            }
+                        </details>
+                    }
+                    @if (hasContent)
                     {
                         <header class="cv-identity">
                             <h3 class="d-print-none">@SiteMetadata.Name</h3>
@@ -450,6 +476,9 @@
                                 </div>
                             }
                         </header>
+                    }
+                    @if (selected.Length > 0)
+                    {
                         <p class="focus">@string.Join(" · ", selected.SelectMany(m => m.Evidence).Select(e => e.Label).Distinct(StringComparer.OrdinalIgnoreCase))</p>
                     }
                     @foreach (var group in selected
@@ -469,6 +498,16 @@
                                 }
                             </section>
                         }
+                    }
+                    @if (selectedSamples.Length > 0)
+                    {
+                        <div class="cv-samples">
+                            <h3 class="mt-4">Work samples</h3>
+                            @foreach (var sample in selectedSamples)
+                            {
+                                @SampleLink(sample)
+                            }
+                        </div>
                     }
                 }
             </div>
@@ -492,6 +531,20 @@
         }</text>;
     private string profile = "";
     private HashSet<string> included = [];
+    // Only samples in the current report can be printed. Keep choices across filter changes.
+    private readonly HashSet<string> sampleChoices = new(StringComparer.Ordinal);
+
+    private void ClearSelection()
+    {
+        SelectAll(false);
+        sampleChoices.Clear();
+    }
+
+    private void SetSample(string url, bool include)
+    {
+        if (include) sampleChoices.Add(url);
+        else sampleChoices.Remove(url);
+    }
 
     private readonly Dictionary<string, bool> choices = new();
 
@@ -581,14 +634,20 @@
         </div>
     </section>;
 
-    private static RenderFragment SampleLink(MatchedSample hit) => @<div class="sample">
-        <small>@(hit.Sample.Type switch
-        {
-            WorkSampleType.SourceCode => "Source code",
-            WorkSampleType.TechnicalVideo => "Video",
-            WorkSampleType.LiveDemo => "Live demo",
-            _ => hit.Sample.Type.ToString()
-        })@foreach (var skill in hit.Skills) {<span> · @skill</span>}</small>
+    private static string SampleKind(WorkSample sample) => sample.Type switch
+    {
+        WorkSampleType.SourceCode => "Source code",
+        WorkSampleType.TechnicalVideo => "Video",
+        WorkSampleType.LiveDemo => "Live demo",
+        _ => sample.Type.ToString()
+    };
+
+    private RenderFragment SampleCheckbox(WorkSample sample) => @<input type="checkbox"
+        aria-label="Include in tailored CV — @sample.Title" checked="@sampleChoices.Contains(sample.Url)"
+        @onchange="e => SetSample(sample.Url, e.Value is true)" />;
+
+    private RenderFragment SampleLink(MatchedSample hit) => @<div class="sample">
+        <small>@SampleKind(hit.Sample)@foreach (var skill in hit.Skills) {<span> · @skill</span>}</small>
         <a href="@hit.Sample.Url" aria-haspopup="@(hit.Sample.Type == WorkSampleType.TechnicalVideo ? "dialog" : null)" target="_blank" rel="noopener noreferrer">
             <ResumeSectionLabel Icon="@hit.Sample.Icon">@hit.Sample.Title</ResumeSectionLabel>
         </a>
@@ -598,7 +657,17 @@
         }
         @if (hit.Project is { } project)
         {
-            <small>Project · <a href="@project.Link" target="_blank" rel="noopener">@project.Title</a></small>
+            <small class="d-print-none">Project · <a href="@project.Link" target="_blank" rel="noopener">@project.Title</a></small>
+        }
+        @if (tailor)
+        {
+            <small class="d-none d-print-block">@hit.Sample.Url</small>
+        }
+        else
+        {
+            <div class="example-actions">
+                <label>@SampleCheckbox(hit.Sample) Include in tailored CV</label>
+            </div>
         }
     </div>;
 
@@ -662,6 +731,7 @@
     {
         input = "";
         professionalOnly = false;
+        sampleChoices.Clear();
         choices.Clear();
         ClearResults();
     }

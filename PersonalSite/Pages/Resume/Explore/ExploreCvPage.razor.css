@@ -307,7 +307,8 @@ summary {
     }
 
     h3, .report-heading { break-after: avoid; }
-    section, .result { break-inside: avoid; }
+    section, .result, .sample { break-inside: avoid; }
+    .sample small { overflow-wrap: anywhere; }
     section p { font-size: 10.5pt; orphans: 3; widows: 3; }
     .focus, small { font-size: 9.5pt; }
     section { margin-top: .85rem; padding-top: .6rem; }

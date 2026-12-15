@@ -1219,6 +1219,7 @@
             "startDate": "2017-05-01",
             "endDate": "2018-04-01",
             "description": "I developed web interfaces that ran on Axis access controllers and door stations. Installers used them to configure the devices.",
+            "longDescription": "I joined Axis New Business through Tedsys as a web developer in a cross-functional R&D team working on physical access control and network intercoms.\n\nThe web applications we developed ran directly on the devices. My work involved translating the capabilities of the hardware into interfaces that installers could use to configure the products for different installations.",
             "skills": {
                 "JavaScript": {
                     "keySkill": true

@@ -66,31 +66,24 @@
         "topics": ["End-to-end testing"],
         "period": "2014",
         "sortDate": "2014",
-        "experiences": ["experience:Teleservice Skåne AB:2014-01-01:Software Developer", "experience:Teleservice Skåne AB:2014-08-01:System Developer"],
-        "skills": [
-            "Hardware Integration",
-            "Desktop application development"
-        ],
-        "perspectives": {
-            "experience:Teleservice Skåne AB:2014-01-01:Software Developer": {
-                "title": "Testing BLIS Messenger from desktop to pager",
-                "paragraphs": [
-                    "The product specialist and I tested with a radio terminal or a pager in hand. We sent a message through the BLIS BOSS controller and compared the text on screen with what arrived on a TETRA terminal on the Rakel network or a POCSAG pager.",
-                    "To test automation, we configured a function in Programmer, triggered it from Messenger and checked whether a relay switched or a voice announcement played."
-                ]
-            },
-            "experience:Teleservice Skåne AB:2014-08-01:System Developer": {
-                "title": "Testing BLIS Messenger from desktop to pager",
-                "paragraphs": [
-                    "The product specialist and I sent messages through the BLIS BOSS controller and compared the text on my screen with what arrived on a radio terminal or pager.",
-                    "Once we’d tested it, Teleservice released BLIS Messenger. The company later sold BLIS, including Messenger and Programmer, to AddSecure after I’d left."
-                ]
-            }
-        },
+        "experiences": ["experience:Teleservice Skåne AB:2014-01-01:Software Developer"],
+        "skills": ["Hardware Integration", "Desktop application development"],
         "paragraphs": [
-            "During my internship at Teleservice, I wrote two Windows applications for the BLIS alarm and automation system. Testing them with the product specialist meant having a radio terminal or a pager in hand.",
-            "We sent a message from BLIS Messenger through the BLIS BOSS controller and compared the text on screen with what arrived on a TETRA terminal on the Rakel network or a POCSAG pager. For automation, we used BLIS Programmer to configure the controller, then triggered a function from Messenger and checked whether a relay switched or a voice announcement played.",
-            "I was the sole developer of both applications during the internship. Once the product specialist and I had tested Messenger, Teleservice released it. After I left Teleservice, the company sold BLIS, including Messenger and Programmer, to AddSecure."
+            "During my internship at Teleservice, the product specialist would sometimes sit down beside me and sketch what he had in mind. He knew how the equipment was installed and what the person carrying a pager needed to see. I could turn his sketch into something we could try.",
+            "We’d send a message from BLIS Messenger through the BLIS BOSS controller and compare the text on my screen with what arrived on a TETRA terminal on the Rakel network or a POCSAG pager. With the device in hand, we could talk through what we saw there and then.",
+            "To test automation, we configured a function in BLIS Programmer, triggered it from Messenger and checked whether a relay switched or a voice announcement played. I wrote both Windows applications. A colleague worked on the firmware in the controller.",
+            "Teleservice released Messenger after the product specialist and I had tested it. After I left Teleservice, the company sold BLIS, including Messenger and Programmer, to AddSecure."
+        ]
+    },
+    "teleservice-support-dashboard": {
+        "title": "Seeing support tickets as they came in",
+        "topics": ["Internal tools", "System integration"],
+        "experiences": ["experience:Teleservice Skåne AB:2014-08-01:System Developer"],
+        "skills": ["System Integration", "Web development", "Node.js"],
+        "paragraphs": [
+            "Working on the broadband register, I got used to thinking in terms of customers and their connections. My colleagues in support had a wider view. A ticket might concern a fibre connection, but it could just as easily be about an IT service we managed for a business or a municipality.",
+            "I built a dashboard that brought customer information and incoming tickets together. I used PHP for the web interface and Node.js to push updates to the browser as tickets came in.",
+            "One thing I liked about building internal tools at Teleservice was how close I was to the people using them. I could work directly with colleagues in other parts of the company, and an informal conversation was often enough to get an idea for an improvement."
         ]
     },
     "blis-programmer": {
@@ -117,8 +110,19 @@
             "I built BLIS Programmer as a Windows tool for those technicians. It took over the worksheet’s job of generating the instructions. Sending them to the controller was a separate step, usually over a serial connection."
         ]
     },
+    "axis-r-and-d-team": {
+        "title": "Being part of the R&D team as a consultant",
+        "topics": ["Teamwork", "Product development"],
+        "experiences": ["experience:AXIS Communications:2017-05-01:Web Developer"],
+        "skills": ["Product Engineering", "Frontend development"],
+        "paragraphs": [
+            "What I remember most about working in Axis New Business is how easy it was to join in. I was there on a consulting assignment, and my colleagues included me in discussions about the products as readily as they did in discussions about the code.",
+            "My part was the web interface. On the access controllers, that meant working out which settings an installer needed for a particular lock. On the Door Station, we were building a new installer interface in React. In both cases I needed to understand what the device could do and how someone would use it.",
+            "I could take a question to a product specialist, talk through an API with the platform developers or get feedback from a tester who’d tried the feature on the hardware. If I didn’t know whom to ask, someone would put me in touch with the right person. That’s a big part of why I felt I belonged there."
+        ]
+    },
     "axis-door-locks": {
-        "title": "Building a web interface for smart lock installers",
+        "title": "What does the installer need to see?",
         "topics": ["Hardware integration", "Cross-team collaboration"],
         "projects": [
             "experience:AXIS Communications:2017-05-01:Web Developer:project:0:Physical access control"
@@ -128,12 +132,13 @@
             "Frontend development"
         ],
         "paragraphs": [
-            "For installers to configure SimonsVoss smart locks, the web interface had to offer the settings supported by the access controller. I worked with the platform developers on what the device APIs needed to expose and implemented the controls in the web interface.",
-            "I worked with product specialists and dedicated testers as we added support for more lock configurations and authentication methods."
+            "I kept an Axis door controller on my desk. When the firmware changed, I could install the new version and try the web interface on the device itself.",
+            "For the SimonsVoss smart locks, I needed to understand what an installer would be able to configure. I could take that question to the product specialists and then talk to the platform developers about which settings the device API could expose. My part was to turn those settings into controls in the browser.",
+            "The testers joined our team for the project. They tried the changes on the hardware and gave us feedback before we considered the work finished. I liked working with people who knew the quirks of the devices and could tell us how a new setting fitted into the rest of the installer’s work."
         ]
     },
     "blazor-application-structure": {
-        "title": "Establishing the Blazor application structure",
+        "title": "Getting started with Blazor together",
         "topics": ["Application design", "Knowledge sharing"],
         "period": "Early 2025",
         "sortDate": "2025",
@@ -146,8 +151,9 @@
             "Frontend development"
         ],
         "paragraphs": [
-            "Solid Försäkring supplied a Blazor template and a design for My Pages. Before the other developers on our Itm8 team joined the project, I used the template to set up the frontend and backend. I adapted patterns from YourBrand to fit the template, drawing in particular on the storefront rewrite where I had learned to use Blazor’s static server-side rendering (SSR).",
-            "As we built the first screens, I helped colleagues who were new to Blazor get started with the application. We used Bootstrap for shared styles and Blazor’s CSS isolation to keep each component’s custom styles alongside its markup."
+            "I had about a week on Mina sidor before the other developers on our Itm8 team joined. Solid Försäkring had supplied a design and a Blazor template. I set up the frontend and backend and started on the first screens. I drew on the work I’d done on the YourBrand storefront, where I’d learned to render pages from Blazor components using static server-side rendering.",
+            "One decision was still open when the others arrived. I’d tried Tailwind CSS and hadn’t got it working well with the template. I talked it over with the frontend developers. We knew Bootstrap better, so we decided to use it for the styles we shared across pages and keep each component’s own CSS alongside its markup.",
+            "Some of my colleagues were new to Blazor. As we worked on the pages, I could help them find their way around the components. I liked that one of our first decisions together had already changed the way I’d started building them."
         ]
     },
     "coffee-shop-to-nordengren": {
@@ -172,10 +178,11 @@
                 ]
             },
             "experience:Nordengren AI:2020-05-01:Senior Software Developer": {
-                "title": "From a working storefront to a commerce platform",
+                "title": "What happens after the first order?",
                 "paragraphs": [
-                    "The storefront I’d shown the owner could read existing sales records. Now I had to decide how the new platform would record a sale and everything that followed it.",
-                    "I remembered an example he’d given me in my first interview. He used to sell subscriptions to weekly magazines. A customer placed one order, but the business had to keep delivering and invoicing. That distinction shaped how I modelled recurring orders."
+                    "When I first met the owner of Nordengren AI, he told me about selling subscriptions to weekly magazines. At the time, he wanted to put his old sales database back to use. I showed him a storefront I’d built using parts of Coffee Shop, a project of my own. It could read his existing sales records.",
+                    "When he hired me to build a new platform, I found myself thinking about those magazines again. A customer places one order. A week later, another issue is due. What does the system need to do then?",
+                    "The owner knew the business and looked after the database. I wrote the application. In our day-to-day conversations, I’d hear how a sale worked in practice and work out how to represent it in code. For subscriptions, I kept the original order and had the system create a new delivery each time the subscription came due."
                 ]
             },
             "experience:Nordengren AI:2020-02-01:Software Developer:project:commerce-modernization": {
@@ -210,16 +217,16 @@
         ]
     },
     "nordengren-good-enough": {
-        "title": "Working directly with an entrepreneur",
+        "title": "Deciding when the software was good enough",
         "topics": ["Business priorities", "Iterative development"],
         "period": "2020–2021",
         "sortDate": "2021-09",
         "experiences": ["experience:Nordengren AI:2020-05-01:Senior Software Developer"],
         "skills": ["Product Engineering"],
         "paragraphs": [
-            "I enjoyed being part of business decisions and turning the owner’s ideas into working software. The workload was heavy, though, and priorities could change quickly.",
-            "We offered our commerce platform as a service, and clients were waiting to start using it. The business owner weighed what they needed against how soon they needed it and decided when the software was “good enough” to release.",
-            "I learned to balance my technical ambitions with what clients needed on the day we deployed. Once they could use the service, I could improve it one release at a time. That lesson, along with my experience building Showroom, still shapes how I approach new projects."
+            "The owner spoke to our clients, so I usually heard what they needed from him. I enjoyed talking through his ideas with him. The workload could be heavy, though, especially when priorities shifted quickly.",
+            "We offered the platform as a service. Sometimes I could still see things I wanted to improve when the owner decided it was “good enough” for a client to start using it. He knew what they were waiting for and what could wait until the next release.",
+            "I still think about that when I’m building something of my own. What would someone need to be able to do with this first version for it to be worth putting in their hands?"
         ]
     },
     "chef-storefront-design": {
@@ -276,7 +283,7 @@
         ]
     },
     "mapping-telavox": {
-        "title": "Mapping a telecommunications monolith",
+        "title": "Drawing a map of the monolith",
         "topics": ["Architecture documentation"],
         "period": "2023",
         "sortDate": "2023",
@@ -287,16 +294,10 @@
             "Monolithic Architecture",
             "Software Architecture"
         ],
-        "perspectives": {
-            "experience:Telavox:2023-03-27:Software Developer:project:0:Telecommunications platform": {
-                "title": "Mapping a telecommunications monolith",
-                "paragraphs": [
-                    "To understand how a change in one part of the application affected another, I traced the connections through the code. I drew diagrams as I went and shared them in Confluence so the team could follow the same paths."
-                ]
-            }
-        },
         "paragraphs": [
-            "As I worked on customer accounts and service provisioning, I traced how the different parts of the Telavox monolith connected. I drew diagrams as I went and shared them in Confluence so the team could follow those connections too."
+            "At Telavox, several applications shared parts of the same Java codebase. My colleagues and I could see how closely connected they were. What I found harder to see was where a change to one part might surface in another.",
+            "I’d pick up pieces of the picture in code reviews and our daily meetings. Then I’d follow the code, drawing boxes for the different parts of the system and lines between them. I often find it easier to think when I can see the whole thing in front of me.",
+            "I put the diagrams in Confluence so that anyone else trying to find their way around the same code would have a place to start."
         ],
         "next": "context:Modernization"
     },

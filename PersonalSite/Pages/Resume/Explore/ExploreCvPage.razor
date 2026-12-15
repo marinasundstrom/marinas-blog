@@ -20,7 +20,8 @@
             }
             else
             {
-                <div class="chooser">
+                @* The static form is replaced when WebAssembly starts. Do not accept input until then. *@
+                <fieldset class="chooser" disabled="@(!OperatingSystem.IsBrowser())">
                     @if (!tailor || terms.Length == 0)
                     {
                         <div class="match-intro">
@@ -49,7 +50,9 @@
                             <SkillInput @bind-Value="input" @bind-Value:after="ClearResults" Complete="search.Complete" Parse="search.Parse" Submit="Run" />
                             <button class="action" disabled="@(entered.Length == 0)" @onclick="Run">@(tailor ? "Preview CV" : "Check matches")</button>
                         </div>
-                        <small id="hint">Separate terms with commas. Your search stays in this browser.</small>
+                        <small id="hint">@(OperatingSystem.IsBrowser()
+                            ? "Separate terms with commas. Your search stays in this browser."
+                            : "Loading Match…")</small>
                     </div>
                     <div class="examples">
                         @foreach (var term in new[] { "C#", ".NET", "Microsoft Azure", "Blazor", "React", "System integration" })
@@ -167,7 +170,7 @@
                             }
                         </fieldset>
                     }
-                </div>
+                </fieldset>
             }
         </div>
 

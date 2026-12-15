@@ -1,4 +1,4 @@
-screenshot-gallery .screenshot-viewer {
+dialog.media-viewer {
     width: min(94vw, 80rem);
     max-width: none;
     max-height: 92dvh;
@@ -11,15 +11,15 @@ screenshot-gallery .screenshot-viewer {
     overscroll-behavior: contain;
 }
 
-screenshot-gallery .screenshot-viewer[open] {
+dialog.media-viewer[open] {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-columns: minmax(0, 1fr);
 }
 
-screenshot-gallery .screenshot-viewer::backdrop { background: rgb(0 0 0 / 72%); }
+dialog.media-viewer::backdrop { background: rgb(0 0 0 / 72%); }
 
-screenshot-gallery .viewer-toolbar {
+.media-viewer .viewer-toolbar {
     display: flex;
     align-items: center;
     gap: .25rem;
@@ -27,7 +27,7 @@ screenshot-gallery .viewer-toolbar {
     font-size: .875rem;
 }
 
-screenshot-gallery .viewer-toolbar button {
+.media-viewer .viewer-toolbar button {
     min-width: 2.75rem;
     min-height: 2.75rem;
     color: var(--site-accent);
@@ -37,23 +37,23 @@ screenshot-gallery .viewer-toolbar button {
     font-size: 1.4rem;
 }
 
-screenshot-gallery .viewer-toolbar button:is(:hover, :focus-visible) {
+.media-viewer .viewer-toolbar button:is(:hover, :focus-visible) {
     background: var(--bs-tertiary-bg);
 }
 
-screenshot-gallery .viewer-toolbar .viewer-zoom {
+.media-viewer .viewer-toolbar .viewer-zoom {
     margin-left: auto;
     font-size: .875rem;
     font-weight: 600;
 }
 
-screenshot-gallery .viewer-viewport {
+.media-viewer .viewer-viewport {
     overflow: auto;
     overscroll-behavior: contain;
     background: var(--bs-tertiary-bg);
 }
 
-screenshot-gallery .viewer-viewport img {
+.media-viewer .viewer-viewport img {
     display: block;
     width: 100%;
     height: auto;
@@ -62,12 +62,12 @@ screenshot-gallery .viewer-viewport img {
     cursor: zoom-in;
 }
 
-screenshot-gallery .viewer-viewport.expanded {
+.media-viewer .viewer-viewport.expanded {
     height: 100%;
     max-height: 92dvh;
 }
 
-screenshot-gallery .viewer-viewport.expanded img {
+.media-viewer .viewer-viewport.expanded img {
     width: max(160%, 65rem);
     height: auto;
     max-width: none;
@@ -75,8 +75,39 @@ screenshot-gallery .viewer-viewport.expanded img {
     cursor: zoom-out;
 }
 
-screenshot-gallery .viewer-caption {
+.media-viewer .viewer-caption {
     padding: .75rem 1rem;
     font-size: .9rem;
     text-align: center;
+}
+
+dialog.media-viewer.video-viewer {
+    width: min(94vw, 68rem, max(22rem, (92dvh - 7rem) * 16 / 9));
+}
+
+.video-viewer .viewer-toolbar {
+    padding-left: 1rem;
+    justify-content: space-between;
+}
+
+.video-viewer .viewer-toolbar strong {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.video-viewer iframe {
+    display: block;
+    border: 0;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 100%;
+    background: black;
+}
+
+.video-viewer > a {
+    justify-self: end;
+    padding: .75rem 1rem;
+    font-size: .9rem;
+    color: var(--site-accent);
 }

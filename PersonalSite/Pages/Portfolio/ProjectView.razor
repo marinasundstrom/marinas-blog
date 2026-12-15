@@ -5,7 +5,7 @@
 }
 <article itemprop="itemListElement" itemscope itemtype="https://schema.org/CreativeWork">
     <p class="project-meta">@Entry.Metadata</p>
-    <a class="preview" itemprop="url" href="@Entry.Destination"
+    <a class="preview" itemprop="url" href="@Entry.Destination" aria-haspopup="@(Entry.Sample?.Type == WorkSampleType.TechnicalVideo ? "dialog" : null)"
        aria-label="@(Entry.Sample?.Language is { } language ? $"{Entry.Title} ({language})" : Entry.Title)">
         <h3><span itemprop="name">@Entry.Title</span><span class="arrow" aria-hidden="true"> ➞</span></h3>
     </a>

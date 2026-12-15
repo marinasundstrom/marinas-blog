@@ -464,7 +464,7 @@
             WorkSampleType.LiveDemo => "Live demo",
             _ => hit.Sample.Type.ToString()
         })@foreach (var skill in hit.Skills) {<span> · @skill</span>}</small>
-        <a href="@hit.Sample.Url" target="_blank" rel="noopener noreferrer">
+        <a href="@hit.Sample.Url" aria-haspopup="@(hit.Sample.Type == WorkSampleType.TechnicalVideo ? "dialog" : null)" target="_blank" rel="noopener noreferrer">
             <ResumeSectionLabel Icon="@hit.Sample.Icon">@hit.Sample.Title</ResumeSectionLabel>
         </a>
         @if (hit.Sample.Description is { } description)

@@ -63,7 +63,7 @@
                 }
                 @foreach (var sample in samples)
                 {
-                    <a href="@sample.Url" target="_blank" rel="noopener noreferrer">
+                    <a href="@sample.Url" aria-haspopup="@(sample.Type == WorkSampleType.TechnicalVideo ? "dialog" : null)" target="_blank" rel="noopener noreferrer">
                         <ResumeSectionLabel Icon="@sample.Icon">@sample.Title</ResumeSectionLabel>
                     </a>
                 }

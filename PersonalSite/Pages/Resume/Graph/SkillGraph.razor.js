@@ -248,6 +248,7 @@ function appendExampleSamples(item, project, samples) {
             : sample.language ? `${kind} (${sample.language})`
             : samples.some(other => other !== sample && other.type === sample.type) ? sample.title : kind;
         const link = row.append("a").attr("href", sample.url)
+            .attr("aria-haspopup", sample.type === "TechnicalVideo" ? "dialog" : null)
             .attr("target", "_blank").attr("rel", "noopener noreferrer")
             .attr("title", sample.title).attr("aria-label", `${label} · ${sample.title}`);
         link.append("span").attr("class", `oi oi-${icon}`).attr("aria-hidden", "true");
@@ -268,6 +269,7 @@ function appendSampleList(parent, samples, node, nodes, open) {
         const body = append(item, "div");
         const link = append(body, "a", sample.title);
         link.href = sample.url;
+        if (sample.type === "TechnicalVideo") link.setAttribute("aria-haspopup", "dialog");
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         if (sample.description) append(body, "p", sample.description);

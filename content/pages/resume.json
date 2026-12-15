@@ -134,7 +134,7 @@
             "startDate": "2025-01-20",
             "endDate": "2025-05-05",
             "description": "I worked on Itm8’s team building a self-service portal for Solid Försäkring customers.",
-            "longDescription": "Itm8 was engaged by Solid Försäkring to develop a modern version of Mina sidor, its customer self-service portal. I joined a small team of fellow consultants, bringing experience from developing insurance and e-commerce applications in Blazor.\n\nI started about a week before the other developers, setting up the application and beginning to implement Solid’s design. As the team came together, I helped colleagues get started with Blazor.",
+            "longDescription": "By the time I started working with Solid Försäkring, I had spent several years developing applications in Blazor, both professionally and through my own projects. I had also worked with insurance and customer identification through BankID at Nordengren AI.\n\nSolid had engaged Itm8 to develop a modern replacement for Mina sidor, its customer self-service portal. I was brought onto a small team of fellow consultants specifically for my experience with Blazor.\n\nMy initial responsibility was to establish the application structure and begin implementing Solid’s design. As the other developers joined, I helped colleagues get started with Blazor while continuing to develop the portal and its integration with Solid’s existing services.",
             "skills": {
                 "Microsoft Azure": {},
                 "Azure DevOps": {},

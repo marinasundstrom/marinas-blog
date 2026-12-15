@@ -51,9 +51,17 @@ Vi tycks ibland förutsätta att utvecklare som befrias från delar av kodandet 
 
 ## Kompetensutveckling behöver ett sammanhang
 
-På flera företag där jag arbetat, särskilt konsultbolag, har man försökt främja kompetensutveckling genom utbildningsbudgetar, kursplattformar och certifieringar. Min erfarenhet är dock att dessa möjligheter inte alltid utnyttjats i den utsträckning man kanske hade förväntat sig.
+Jag har under min karriär arbetat både på produktbolag och inom konsultbranschen, där jag tillbringat en stor del av mitt yrkesliv. På flera företag, särskilt konsultbolag, har man försökt främja kompetensutveckling genom utbildningsbudgetar, kursplattformar och certifieringar. Min erfarenhet är dock att dessa möjligheter inte alltid utnyttjats i den utsträckning man kanske hade förväntat sig.
 
 Vilka incitament finns egentligen att utveckla kompetens utanför ramen för verksamheten eller det aktuella kunduppdraget?
+
+Som konsult befinner man sig ofta i två olika organisatoriska och sociala sammanhang: konsultbolaget där man är anställd och verksamheten där man utför sitt uppdrag.
+
+På konsultbolaget kan den gemensamma kompetensutvecklingen vara starkt orienterad kring vad marknaden efterfrågar, medan den praktiska kompetensutvecklingen i stor utsträckning sker ute hos kunden. Där blir man i varierande grad en del av ett team och utvecklar sin kompetens genom arbetet med specifika system och verksamhetsbehov.
+
+Även om det finns en social gemenskap på konsultbolaget arbetar man inte nödvändigtvis med gemensamma tekniska eller verksamhetsmässiga frågeställningar som ger kunskapsutbytet en naturlig riktning.
+
+Jag har själv försökt uppmuntra ett bredare tekniskt engagemang bland kollegor på konsultbolag. Men jag har också kommit att inse att vi inte alltid haft samma ingång till kompetensutveckling. Mycket av det jag själv intresserat mig för har legat utanför våra aktuella uppdrag, medan många av mina kollegors intressen och kunskapsbehov i större utsträckning vuxit fram genom arbetet.
 
 IT är ett enormt kunskapsområde. Utan en konkret frågeställning eller ett eget projekt kan det vara svårt att veta var man ska börja, vad man ska lära sig och varför.
 
@@ -63,9 +71,11 @@ Jag tror knappast att jag på förhand skulle ha kunnat redogöra för vad jag a
 
 För många utvecklare tror jag att intresset för nya tekniska områden på motsvarande sätt växer fram genom arbetet, den konkreta tillämpningen och utbytet med kollegor. Det handlar inte nödvändigtvis om skillnader i ambition, utan om vad som skapar mening och motivation.
 
+På ett produktbolag kan det finnas större utrymme för den typen av utforskande genom att man över tid arbetar mot ett gemensamt produktmål och successivt utvecklar sin förståelse för verksamheten. Som konsult är utrymmet för detta ofta mer beroende av uppdragets karaktär och det mandat man får hos kunden.
+
 Mina egna projekt har fungerat som en struktur för mitt lärande. För andra fyller arbetsplatsen den funktionen.
 
-Att erbjuda tillgång till kunskap är inte detsamma som att skapa förutsättningar för lärande. Det gäller såväl utbildningsplattformar som AI.
+**Att erbjuda tillgång till kunskap är inte detsamma som att skapa förutsättningar för lärande.** Det gäller såväl utbildningsplattformar som AI.
 
 I mina egna projekt, särskilt de där jag använder AI, får jag utlopp för min nyfikenhet. Det är just utrymmet att utforska och förstå som jag många gånger saknat i arbetslivet.
 
@@ -111,7 +121,7 @@ Min erfarenhet är att AI kommer bäst till sin rätt när den tillämpas inom e
 
 Mycket av min egen förmåga att använda AI bygger på den tekniska förståelse som jag utvecklade innan generativ AI blev tillgänglig. Den ger mig en referensram för att formulera frågor, bedöma lösningar och ifrågasätta resonemang. AI hjälper mig inte bara att skapa lösningar utifrån den kunskapen, utan också att utforska och utveckla den vidare.
 
-Det är intressant att sätta detta i relation till fenomenet *vibe coding*, där man genom att beskriva vad man vill åstadkomma för AI kan skapa programvara utan att nödvändigtvis förstå den bakomliggande implementationen.
+Det är intressant att sätta detta i relation till fenomenet *vibe coding*, där man genom att beskriva för AI vad man vill åstadkomma kan skapa programvara utan att nödvändigtvis förstå den bakomliggande implementationen.
 
 Det sänker tröskeln till att förverkliga idéer och kan i sig väcka ett intresse för programvaruutveckling. Men förmågan att skapa något med hjälp av AI är inte nödvändigtvis detsamma som att ha utvecklat kompetens inom det område där tekniken tillämpas.
 
@@ -147,9 +157,9 @@ I en sådan organisation är det kanske mer sannolikt att jag hade fått ytterli
 
 Att använda AI för att öka leveransförmågan är inte nödvändigtvis samma sak som att använda AI för att öka förståelsen. Även om tekniken möjliggör båda behöver det finnas organisatoriska incitament för att ägna sig åt det senare.
 
-### Individuellt lärande i en socialt organiserad utvecklingsmiljö
+## Individuellt lärande i en socialt organiserad utvecklingsmiljö
 
-Jag har arbetat i konsultorganisationer där en stor del av kunskapsöverföringen förväntats ske informellt. Vad jag själv uppskattar med att kunna föra en dialog med AI är samtidigt något som jag tror kan få konsekvenser för lärandet i en sådan organisation.
+Jag har arbetat i utvecklingsorganisationer där en stor del av kunskapsöverföringen förväntats ske informellt. Vad jag själv uppskattar med att kunna föra en dialog med AI är samtidigt något som jag tror kan få konsekvenser för lärandet i en sådan organisation.
 
 En fråga som jag ställer till en kollega kan ju lika gärna ge upphov till en diskussion som visar sig vara av intresse för oss båda. Vänder jag mig till AI med samma fråga är det inte ens säkert att min kollega får kännedom om vad jag håller på att sätta mig in i.
 
@@ -161,15 +171,21 @@ Samtidigt har jag upplevt att den kunskap jag tillägnat mig på egen hand uppsk
 
 Min erfarenhet är att många utvecklingsmiljöer präglas av ett starkt jämlikhetsideal. Skillnader i kunskap och erfarenhet finns naturligtvis, men det kan vara känsligt att synliggöra dem när roller, mandat och kompetensområden inte är tydligt definierade.
 
+Jag tror att det blir särskilt känsligt att utmärka sig kunskapsmässigt när nedskärningar eller omorganisationer har rubbat såväl den formella som den informella ordningen. Det har jag upplevt både på produktbolag och inom konsultverksamheter. När ansvarsfördelningen är otydlig kan ett initiativ som i en tryggare miljö hade uppfattats som ett konstruktivt bidrag i stället skapa osäkerhet kring roller och mandat.
+
 Med AI får en enskild utvecklare större möjligheter att självständigt sätta sig in i ett område, undersöka alternativa perspektiv och ifrågasätta uppfattningar som etablerats inom teamet. Det jag funderar på är hur vi ger utrymme för den sortens självständighet när vi samtidigt lägger så stor vikt vid att hela teamet ska vara delaktigt i hur vi kommer fram till en lösning.
 
 Jämlikhet behöver inte innebära likformighet i kunskap, kompetens eller intressen. Men om skillnaderna ska kunna komma till uttryck på ett konstruktivt sätt tror jag att det behövs tydligare ramar för det individuella handlingsutrymmet.
 
-Jag tror att vi inom programvaruutveckling, liksom i andra branscher, lätt underskattar den kulturella förändring som det innebär att börja använda AI i arbetet. Ett företag kan fatta ett affärsmässigt beslut om att investera i AI utifrån förväntningar på ökad produktivitet. Hur jag som utvecklare ska kunna tillägna mig tekniken och vilken nytta jag har av den i mitt arbete är betydligt svårare att besluta om på förhand.
+Det blir särskilt relevant när AI introduceras i organisationer som fortfarande försöker återetablera sina strukturer.
 
-Om jag återgår till de uppdrag jag nämnde tidigare hade jag behövt få ägna en del av arbetstiden åt att pröva hur väl AI kunde hjälpa mig att förstå ett befintligt system. För att kunna bedöma om jag hade förstått det rätt hade jag i min tur behövt resonera med kollegor som kände till systemet och verksamheten bättre än jag.
+Jag tror att vi lätt underskattar den kulturella förändring som det innebär att börja använda AI i arbetet. Jag ser här paralleller till införandet av agila arbetssätt, där organisationer tog in externa konsulter i rollen som agila coacher. Erfarenheterna av detta har visat att nya processer, roller och mötesformer inte i sig förändrar en arbetskultur. Arbetssätten behöver också anpassas till verksamheten och människorna i organisationen.
 
-En förutsättning för att vi själva ska kunna ta till oss AI som verktyg är, som jag ser det, att även den typen av utforskande betraktas som en del av arbetet. Det behöver också finnas en öppenhet i teamet kring hur vi använder AI, vad vi har lärt oss och i vilka sammanhang vi har funnit att verktygen kommer till korta.
+Jag undrar om vi riskerar att göra liknande erfarenheter när företag nu tar in konsulter för att driva sin AI-transformation. En stor del av vårt arbetssätt formas av informella relationer, förväntningar och föreställningar om hur arbetet bör bedrivas. Ledningen kan besluta om att införa AI, och externa konsulter kan bidra med vägledning, men utvecklarna behöver själva få vara delaktiga i att utforska hur tekniken kan tillämpas i deras arbete.
+
+Om jag återgår till de uppdrag jag nämnde tidigare hade jag behövt få ägna arbetstid åt att pröva hur väl AI kunde hjälpa mig att förstå ett befintligt system. För att bedöma min förståelse hade jag i sin tur behövt resonera med kollegor som kände till systemet och verksamheten bättre än jag.
+
+Det är genom den konkreta tillämpningen som vi kan utveckla en förståelse för AI:s möjligheter och begränsningar, men också för vilka delar av våra arbetssätt som behöver förändras. En förutsättning är att utforskandet betraktas som en del av arbetet och att det finns en öppenhet kring vad vi lär oss.
 
 **Gemensam förståelse behöver inte innebära att all kunskap måste utvecklas gemensamt.**
 
@@ -177,11 +193,19 @@ En förutsättning för att vi själva ska kunna ta till oss AI som verktyg är,
 
 Branschen börjar efterfråga utvecklare med bredare kompetens, självständigt omdöme och förmåga att förstå verksamheten. Samtidigt har den under lång tid utbildat och rekryterat utvecklare för relativt specialiserade roller och organiserat utvecklingsarbetet kring avgränsade implementationsuppgifter.
 
+Min erfarenhet är att konsultbolagen har ett betydande inflytande över hur utvecklingsbranschen formas och vilka kompetenser, teknologier och arbetssätt som får spridning. Genom sin rekrytering, kompetensutveckling och rådgivning till kunder anpassar de sig inte bara till marknadens efterfrågan, utan bidrar också till att forma den.
+
+Konsultbolagen har genom sina många kundrelationer goda förutsättningar att sprida kunskap mellan olika verksamheter. Samtidigt är den enskilda konsultens kompetensutveckling ofta nära knuten till det aktuella uppdraget eller till de kompetenser som för tillfället efterfrågas på marknaden.
+
+Vilken syn på AI och kompetensutveckling som etableras inom konsultbranschen kan därför få betydelse för hur andra utvecklingsorganisationer tar till sig tekniken, inte minst när konsultbolagen själva driver transformationsarbetet.
+
 När företag återuppbygger sina utvecklingsorganisationer premierar de gärna personer med erfarenhet från etablerade utvecklingsmiljöer. Samtidigt riskerar möjligheterna för nya utvecklare att förvärva sådan erfarenhet att minska.
 
 Kompetens som utvecklats genom självständigt utforskande utanför arbetslivet är dessutom inte alltid lika lätt för arbetsgivare att identifiera och värdera.
 
-Det jag saknar i många av de inlägg om AI-transformation som jag läser på LinkedIn är ett resonemang kring hur intresset för att tillägna sig de här kunskaperna överhuvudtaget uppstår.
+När jag återgår till de inlägg om AI-transformation som fick mig att skriva den här artikeln är det just samspelet mellan individens drivkrafter och branschens etablerade strukturer som jag saknar i diskussionen.
+
+Vi efterfrågar nya kompetenser och förhållningssätt hos utvecklare vars yrkesidentiteter, intressen och möjligheter till lärande vi själva som bransch har varit med och format. Att förändra dessa förutsättningar är en betydligt större uppgift än att utbilda människor i att använda ett nytt verktyg.
 
 För den som huvudsakligen utvecklar sin kompetens i arbetslivet blir det ju desto viktigare vilka uppgifter man får möjlighet att arbeta med och vilket utrymme man har att själv påverka hur arbetet utförs.
 

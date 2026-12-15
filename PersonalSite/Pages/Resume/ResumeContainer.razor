@@ -52,8 +52,8 @@
     [Parameter] public string NavigationLabel { get; set; } = "CV navigation";
 
     private static readonly (string Path, string Label)[] Views =
-        [("/cv", "CV"), (Graph.InteractiveCvPage.CanonicalPath, "Graph"),
-         (Timeline.TimelinePage.CanonicalPath, "Timeline"), (Explore.ExploreCvPage.CanonicalPath, "Match")];
+        [("/cv", "CV"), (Timeline.TimelinePage.CanonicalPath, "Timeline"),
+         (Graph.InteractiveCvPage.CanonicalPath, "Graph"), (Explore.ExploreCvPage.CanonicalPath, "Match")];
 
     private ElementReference container;
     private IJSObjectReference? notes;

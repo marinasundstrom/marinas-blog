@@ -1378,8 +1378,8 @@
                         "Internal systems": {},
                         "Enterprise applications": {}
                     },
-                    "description": "I connected the Episerver intranet to an external search platform through ASP.NET Web API and built the browser interface for displaying results, including classified information.",
-                    "longDescription": "When Skanska moved its intranet from SharePoint to Episerver, employees needed to be able to search from the new site. I built the search interface in JavaScript and used ASP.NET Web API to connect it to an external search platform.",
+                    "description": "I developed an enterprise search interface in JavaScript and integrated it with Skanska’s intranet using ASP.NET Web API.",
+                    "longDescription": "The search functionality in Skanska’s new intranet depended on an external enterprise search platform. My task was to make that functionality available to employees through Episerver.\n\nI built the browser interface in JavaScript and developed an API in C# using ASP.NET Web API to communicate with the search platform. The integration also had to accommodate information that was only accessible to certain employees.",
                     "achievements": [
                         {
                             "title": "Protected search results",

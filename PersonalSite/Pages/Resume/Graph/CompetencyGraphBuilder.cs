@@ -58,12 +58,14 @@ public static class CompetencyGraphBuilder
             SkillRelationshipType? relationshipType = null,
             int? year = null)
         {
-            if (!nodes.ContainsKey(source) ||
-                !nodes.ContainsKey(target))
+            if (!nodes.TryGetValue(source, out var sourceNode) ||
+                !nodes.TryGetValue(target, out var targetNode))
                 return;
 
-            if (string.Equals(source, target,
-                StringComparison.OrdinalIgnoreCase))
+            // Consumers use exact IDs even when authored references differ in case.
+            source = sourceNode.Id;
+            target = targetNode.Id;
+            if (source == target)
                 return;
 
             var relationshipKey = relationshipType?.ToString();

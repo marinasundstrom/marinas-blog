@@ -681,14 +681,8 @@
                         "Established product": {},
                         "Business systems": {}
                     },
-                    "description": "I traced how the claims application processed questionnaire answers as part of our work to support pet insurance.",
-                    "longDescription": "After the merger with Moderna Försäkring, we worked with a team in India to add pet insurance to Trygg-Hansa’s claims application. That included the questionnaire used to process a claim.\n\nThe application had accumulated several layers of legacy code. To understand how the answers moved between them, I had to follow how AutoMapper copied data from one object to another.",
-                    "achievements": [
-                        {
-                            "title": "Claims processing investigation",
-                            "description": "I traced how the application used questionnaire answers across the WPF views, view models and WCF services."
-                        }
-                    ],
+                    "description": "I investigated how Trygg-Hansa’s existing claims application could accommodate the questionnaire and processing requirements for pet insurance.",
+                    "longDescription": "Part of processing an insurance claim involved working through a questionnaire. Introducing pet insurance meant understanding how the existing application handled those questions and their answers.\n\nThe application had evolved over many years and contained several layers of legacy code. We followed the flow of information from the WPF screens where users entered their answers, through the application’s view models and down to the underlying WCF services.\n\nAlong the way, we had to account for how data was represented in different parts of the application and how AutoMapper transferred information between those representations.",
                     "skills": {
                         ".NET": {},
                         "C#": {

@@ -283,7 +283,7 @@
         ]
     },
     "mapping-telavox": {
-        "title": "Drawing a map of the monolith",
+        "title": "Mapping the monolith",
         "topics": ["Architecture documentation"],
         "period": "2023",
         "sortDate": "2023",
@@ -295,9 +295,9 @@
             "Software Architecture"
         ],
         "paragraphs": [
-            "At Telavox, I mapped out our Java monolith to see which modules different products and teams shared and how those modules depended on one another. I wanted to know where a change to one module might have an impact.",
-            "I find it easier to think when I can see the whole system in front of me. I’d take what I’d learned in code reviews and daily meetings, then follow the code, drawing a box for each module and lines for the dependencies between them.",
-            "I shared the diagrams in Confluence to give colleagues a starting point for tracing those dependencies themselves."
+            "At Telavox, several products and teams shared modules in our Java monolith. I mapped the dependencies between modules to see how a change in one might affect the others.",
+            "I find it easier to think when I can see the whole system in front of me. Code reviews and daily meetings gave me a starting point. From there, I’d follow the code and sketch the connections as I went.",
+            "I shared the diagrams in Confluence to help colleagues find their way around the codebase."
         ],
         "next": "context:Modernization"
     },

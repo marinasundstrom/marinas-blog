@@ -1497,9 +1497,9 @@
                 },
                 {
                     "id": "file-upload-tool",
-                    "title": "File upload tool",
-                    "description": "I built a web interface that let users select a file and upload it through a web API.",
-                    "longDescription": "Alongside my work on CellaVision’s desktop and Silverlight applications, I developed a small, standalone web application for uploading files.\n\nI built the interface using TypeScript, HTML and CSS and implemented the communication with a REST API that handled the uploads.",
+                    "title": "CellaVision – Web-based file upload tool",
+                    "description": "I developed a standalone web application in TypeScript for uploading files through a REST API.",
+                    "longDescription": "Most of my work at CellaVision involved desktop and Silverlight applications. I also had the opportunity to develop a small web application using TypeScript, HTML and CSS.\n\nI implemented the interface for selecting a file and the client-side communication with the REST API responsible for receiving it.",
                     "skills": {
                         "TypeScript": {
                             "keySkill": true,

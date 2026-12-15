@@ -506,7 +506,7 @@
             "independent:showroom": {
                 "title": "Separating the work of viewing and editing a profile",
                 "paragraphs": [
-                    "Showroom was my first project with MediatR. A manager looking up a consultant’s profile and a consultant editing it needed different things from the application. I gave each task its own request and handler. I later used the same approach on the commerce platform at Nordengren AI.",
+                    "In Showroom, I used MediatR for the first time. I wrote a query to retrieve a profile and a separate command to update it. Each had its own handler. I later used the same approach on the commerce platform at Nordengren AI.",
                     "I kept developing Showroom independently. When I moved it into YourBrand, I replaced the original Bootstrap interface with MudBlazor so the profiles would fit the rest of the portal."
                 ]
             },

@@ -1965,7 +1965,7 @@
             "startDate": "2012-06-01",
             "endDate": "2012-08-01",
             "description": "I continued developing an electric vehicle charging prototype, working on both the mobile payment applications and the web portal.",
-            "longDescription": "What began as a university project turned into a summer job when Ericsson offered me the opportunity to continue developing our electric vehicle charging prototype.\n\nDuring the spring, I had focused on how drivers could pay for charging using their mobile phones. Over the summer, my work expanded to include the web portal that my fellow students had developed alongside the mobile applications.",
+            "longDescription": "What began as a university project turned into a summer job when Ericsson offered me the opportunity to continue developing our electric vehicle charging prototype.\n\nDuring the spring, I had focused on how drivers could pay for charging using their mobile phones. Over the summer, my work expanded to include the web portal that my fellow students had developed alongside the mobile applications.\n\nOur team held sprint demos over the summer, and we also took time for fika, the Swedish tradition of getting together over coffee.",
             "projects": [
                 {
                     "id": "ev-charging",
@@ -2020,7 +2020,7 @@
             "startDate": "2012-01-01",
             "endDate": "2012-06-01",
             "description": "I developed mobile payment prototypes as part of a student team exploring electric vehicle charging at Ericsson.",
-            "longDescription": "For my final semester at Blekinge Institute of Technology, I spent six months at Ericsson in Karlskrona alongside a group of fellow Software Engineering students.\n\nWe had a charging station at the office and an opportunity to explore what an electric vehicle charging service could look like. While my teammates worked on the web portal and the integration with Ericsson’s device management software, I focused on how drivers could pay for charging using their mobile phones.",
+            "longDescription": "For my final semester at Blekinge Institute of Technology, I spent six months at Ericsson in Karlskrona alongside a group of fellow Software Engineering students.\n\nWe had a charging station at the office and an opportunity to explore what an electric vehicle charging service could look like. While my teammates worked on the web portal and the integration with Ericsson’s device management software, I focused on how drivers could pay for charging using their mobile phones.\n\nWe also held open demos at Ericsson so colleagues outside the student team could see what we were building.",
             "projects": [
                 {
                     "id": "ev-charging",

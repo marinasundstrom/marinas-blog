@@ -195,7 +195,7 @@ async function checkGraphBounds(graph) {
     const clipped = await graph.evaluate(svg => {
         const bounds = svg.getBoundingClientRect();
         return [...svg.querySelectorAll('.graph-node[opacity="1"]')].filter(node => {
-            const box = node.getBoundingClientRect();
+            const box = node.querySelector("circle").getBoundingClientRect();
             return box.left < bounds.left || box.right > bounds.right ||
                 box.top < Math.max(0, bounds.top) || box.bottom > Math.min(innerHeight, bounds.bottom);
         }).length;
@@ -279,8 +279,11 @@ for (const width of [1280, 375]) test(`Back to graph keeps the selected node cen
     });
     const graph = page.locator("svg.graph-svg");
     const scale = await graph.locator(":scope > g").evaluate(g => g.transform.baseVal.consolidate().matrix.a);
-    assert.ok(scale >= 1 && scale <= 1.5, `Unexpected automatic zoom: ${scale}`);
-    if (scale > 1) await checkGraphBounds(graph);
+    const min = width < 768 ? 1.4 : 1;
+    const max = width < 768 ? 1.75 : 1.5;
+    assert.ok(scale >= min - 0.001 && scale <= max, `Unexpected automatic zoom: ${scale}`);
+    if (scale > min && await graph.locator('[opacity="1"].graph-node').count() <= 10)
+        await checkGraphBounds(graph);
     assert.ok(offset < 1, `Selected node drifted ${offset}px from the center`);
 });
 
@@ -295,4 +298,45 @@ test("returning from Tedsys ignores distant dimmed nodes when fitting the role",
     await checkGraphBounds(graph);
     const selected = await graph.locator('[aria-pressed="true"] circle').boundingBox();
     assert.ok(selected.width > 26, "Tedsys should be enlarged relative to the default view");
+});
+
+test("search and filters preserve the graph camera and existing positions", async t => {
+    const page = await open(t, "/cv/graph");
+    const graph = page.locator("svg.graph-svg");
+    const search = page.locator(".graph-search input");
+    await graph.waitFor();
+    const snapshot = () => graph.evaluate(svg => [
+        svg.getBoundingClientRect().top,
+        svg.querySelector("g").getAttribute("transform"),
+        ...[...svg.querySelectorAll('.graph-node[aria-label$=", Skill"]')].map(n => n.getAttribute("transform"))
+    ]);
+    await graph.hover();
+    await page.mouse.wheel(0, -180);
+    await search.fill("Blazor");
+    const initial = await snapshot();
+    await search.press("Enter");
+    await page.locator(".graph-selection").waitFor();
+    assert.deepEqual(await snapshot(), initial);
+    await page.getByLabel("Categories", { exact: true }).filter({ visible: true }).first().click();
+    const projects = page.getByRole("group", { name: "Categories" }).getByLabel("Work projects");
+    await projects.check();
+    assert.deepEqual(await snapshot(), initial);
+    await projects.uncheck();
+    assert.deepEqual(await snapshot(), initial);
+    await page.keyboard.press("Escape");
+    await page.getByLabel("Relationships", { exact: true }).filter({ visible: true }).first().click();
+    await page.locator(".graph-advanced").getByLabel("Key skills only").check({ timeout: 5000 });
+    assert.deepEqual(await snapshot(), initial);
+});
+
+test("dense selections use a fixed zoom and show relationships in previews", async t => {
+    const page = await open(t, "/cv/graph/skill/asp-net-core");
+    await page.locator(".graph-info-top").getByText("Back to graph").click();
+    const graph = page.locator("svg.graph-svg");
+    assert.ok(await graph.locator('.graph-node[opacity="1"]').count() > 10);
+    assert.equal(await graph.locator(":scope > g").evaluate(g => g.transform.baseVal.consolidate().matrix.a), 1.5);
+    assert.equal(await graph.locator('.graph-node[opacity="0.08"] text:visible').count(), 0);
+    assert.equal(await graph.locator(".graph-edge-label:visible").count(), 0);
+    await graph.locator('.graph-label-link[aria-pressed="false"]').first().focus();
+    await page.locator(".graph-node-preview .graph-preview-fact").filter({ hasText: /ASP.NET Core/ }).first().waitFor({ timeout: 3000 });
 });

@@ -2,6 +2,17 @@
     min-width: 0;
 }
 
+.skill-graph ::deep .graph-frame:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* Selection changes must not displace the canvas under the pointer. */
+.skill-graph ::deep .graph-frame > :is(.graph-svg, .graph-selection) {
+    grid-area: 1 / 1;
+    align-self: start;
+}
+
 .skill-graph ::deep .graph-frame {
     min-width: 0;
     border: 1px solid var(--bs-border-color);
@@ -121,8 +132,19 @@
     pointer-events: none;
 }
 
+.skill-graph ::deep .graph-label-link .graph-crowded,
 .skill-graph ::deep .graph-svg:not(.graph-zoomed) .graph-node:not(:hover, :focus) .graph-crowded {
     visibility: hidden;
+}
+
+.skill-graph ::deep .graph-label-link text {
+    stroke: var(--bs-body-bg);
+    stroke-width: 3px;
+    paint-order: stroke;
+}
+
+.skill-graph ::deep .graph-node[aria-pressed="true"] text {
+    font-weight: 700;
 }
 
 /* Let circles remain reachable through overlapping labels in the overview. */
@@ -667,8 +689,7 @@
         height: clamp(320px, 52svh, 480px);
     }
 
-    .skill-graph ::deep .graph-svg:not(.graph-zoomed) .graph-node:not(.graph-priority):not(:focus) text,
-    .skill-graph ::deep .graph-svg:not(.graph-zoomed) .graph-dense {
+    .skill-graph ::deep .graph-svg:not(.graph-zoomed) .graph-node:not(.graph-priority):not(:focus) text {
         display: none;
     }
 

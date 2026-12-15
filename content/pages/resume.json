@@ -759,7 +759,8 @@
             },
             "projects": [
                 {
-                    "title": "Commerce and business platform",
+                    "id": "0:Commerce and business platform",
+                    "title": "Commerce and business management platform",
                     "highlightedRelationships": ["clientCaseFor:reverse"],
                     "influencedBy": {
                         "experience:Nordengren AI:2020-02-01:Software Developer:project:commerce-modernization": "I first explored the owner’s plans for rebuilding his sales system by connecting a new storefront to the old database. When I joined Nordengren AI full time, I designed the new platform around orders, subscriptions and invoicing.",
@@ -772,8 +773,8 @@
                         "Direct collaboration with business owners": {},
                         "Sole developer": {}
                     },
-                    "description": "I built the APIs and modelled how orders and subscriptions led to deliveries, payments and invoices.",
-                    "longDescription": "Each client had its own website. I built the APIs that brought their orders into a shared service, where I modelled deliveries, payments and invoices. The service also had to handle subscriptions.",
+                    "description": "I designed and developed a shared commerce platform that handled customer records, orders, subscriptions, deliveries, payments and invoicing for multiple businesses.",
+                    "longDescription": "The starting point for the platform was the business owner’s experience running sales operations. He had previously operated a system for managing sales and campaigns, including subscriptions to weekly magazines, and wanted to build a new service around that business knowledge.\n\nEach client would have its own customer-facing website, while the underlying business operations would be handled by a shared platform. I designed the data models, implemented the business logic and built the APIs connecting those websites to the platform.\n\nOne of the areas that particularly interested me was what happened after a customer placed an order. A sale could involve recurring deliveries, payments and invoices, each with its own place in the process.\n\nFrom a technical perspective, this was my first attempt at applying Clean Architecture. I drew on ideas I had explored in Showroom, using ASP.NET Core, Entity Framework Core and SQL Server to build the underlying system.",
                     "achievements": [
                         {
                             "title": "Address lookup",

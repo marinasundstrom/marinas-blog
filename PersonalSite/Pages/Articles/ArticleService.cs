@@ -21,8 +21,10 @@ public sealed class ArticleService(HttpClient http)
         await http.GetFromJsonAsync<Dictionary<string, int>>("/tags/_tags.json")
             ?? throw new JsonException("Expected article tags.");
 
+    private PostInfo[]? catalog;
+
     public async Task<PostInfo[]> GetCatalogAsync(CancellationToken cancellationToken) =>
-        await http.GetFromJsonAsync<PostInfo[]>("/posts/_catalog.json", cancellationToken)
+        catalog ??= await http.GetFromJsonAsync<PostInfo[]>("/posts/_catalog.json", cancellationToken)
             ?? throw new JsonException("Expected an article catalog.");
 
     public async Task<PostInfo[]> GetRelatedAsync(Post post, CancellationToken cancellationToken)

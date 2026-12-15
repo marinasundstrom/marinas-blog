@@ -17,9 +17,28 @@ public sealed record ResumePageData(
 
 public sealed class ResumeService(HttpClient http, ILogger<ResumeService> logger)
 {
-    public Task<ResumeDocument> LoadDocumentAsync() => ReadAsync<ResumeDocument>("resume");
+    // Share in-flight and successful reads for this app session. A failed
+    // request must remain retryable, including optional stories and samples.
+    private Task<ResumeDocument>? documentTask;
+    private Task<ResumeData>? resumeTask;
+    private Task<Dictionary<string, WorkSample>>? samplesTask;
+    private bool samplesAttached;
+    private Task<Dictionary<string, CvStory>>? storiesTask;
+    private Task<Dictionary<string, StackInfo>>? stacksTask;
+    private Task<string>? summaryTask;
 
-    public async Task<ResumeData> LoadAsync()
+    private static Task<T> Reuse<T>(ref Task<T>? task, Func<Task<T>> load)
+    {
+        if (task is null || task.IsCanceled || task.IsFaulted) task = load();
+        return task;
+    }
+
+    public Task<ResumeDocument> LoadDocumentAsync() =>
+        Reuse(ref documentTask, () => ReadAsync<ResumeDocument>("resume"));
+
+    public Task<ResumeData> LoadAsync() => Reuse(ref resumeTask, BuildResumeAsync);
+
+    private async Task<ResumeData> BuildResumeAsync()
     {
         var document = LoadDocumentAsync();
         var skills = ReadAsync<Dictionary<string, Dictionary<string, SkillInfo>>>("skills");
@@ -45,18 +64,21 @@ public sealed class ResumeService(HttpClient http, ILogger<ResumeService> logger
     internal async Task<ResumeData> LoadWithSamplesAsync()
     {
         var resume = LoadAsync();
+        if (samplesAttached) return await resume;
+
         Dictionary<string, WorkSample> samples;
         try
         {
-            samples = await ReadAsync<Dictionary<string, WorkSample>>("work-samples");
+            samples = await Reuse(ref samplesTask, () => ReadAsync<Dictionary<string, WorkSample>>("work-samples"));
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
         {
             logger.LogWarning(ex, "Work samples unavailable. Showing existing project links.");
-            samples = [];
+            return await resume;
         }
 
         var data = await resume;
+        if (samplesAttached) return data;
         data.Document.SampleCatalog = samples.Where(pair => ValidUrl(pair.Value.Url))
             .ToDictionary(pair => pair.Key, pair => pair.Value);
 
@@ -64,6 +86,7 @@ public sealed class ResumeService(HttpClient http, ILogger<ResumeService> logger
             .SelectMany(sample => sample.Targets().Select(id => (id, sample)))
             .GroupBy(pair => pair.id)
             .ToDictionary(g => g.Key, g => g.Select(pair => pair.sample).DistinctBy(s => s.Url).ToArray());
+        samplesAttached = true;
         return data;
 
         static bool ValidUrl(string value) =>
@@ -81,7 +104,7 @@ public sealed class ResumeService(HttpClient http, ILogger<ResumeService> logger
     {
         try
         {
-            return await ReadAsync<Dictionary<string, CvStory>>("cv-stories");
+            return await Reuse(ref storiesTask, () => ReadAsync<Dictionary<string, CvStory>>("cv-stories"));
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
         {
@@ -90,13 +113,13 @@ public sealed class ResumeService(HttpClient http, ILogger<ResumeService> logger
         }
     }
 
-    public Task<string> LoadSummaryAsync() => http.GetStringAsync("/pages/resume.md");
+    public Task<string> LoadSummaryAsync() => Reuse(ref summaryTask, () => http.GetStringAsync("/pages/resume.md"));
 
     public async Task<ResumePageData> LoadPageAsync()
     {
         var resume = LoadWithSamplesAsync();
         var summary = LoadSummaryAsync();
-        var stacks = ReadAsync<Dictionary<string, StackInfo>>("stacks");
+        var stacks = Reuse(ref stacksTask, () => ReadAsync<Dictionary<string, StackInfo>>("stacks"));
         await Task.WhenAll(resume, summary, stacks);
         return new(await resume, await summary, await stacks);
     }

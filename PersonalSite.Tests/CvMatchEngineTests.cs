@@ -92,4 +92,39 @@ public class CvMatchEngineTests
         Assert.Empty(report.Samples);
         Assert.Equal(0, report.Covered);
     }
+
+    [Fact]
+    public void RequiringSkillsTogetherNeverCombinesSiblingProjects()
+    {
+        var report = engine.Evaluate(new("Android, Backend", RequireTogether: true));
+        Assert.Empty(report.Matches);
+        Assert.Empty(report.Samples);
+        Assert.All(report.Requirements, r => Assert.Equal(MatchStatus.OutsideScope, r.Status));
+    }
+
+    [Fact]
+    public void TogetherFiltersExamplesAndSamplesAndRespectsProfessionalScope()
+    {
+        var report = engine.Evaluate(new("Development, Cloud", RequireTogether: true));
+        var demo = Assert.Single(report.Matches);
+        Assert.Equal("Demo", demo.Entry.Title);
+        Assert.All(report.Requirements, r => Assert.Same(demo, Assert.Single(r.Examples)));
+        Assert.Equal("Demo", Assert.Single(report.Samples).Sample.Title);
+        Assert.Empty(engine.Evaluate(new("Development, Cloud", ProfessionalOnly: true, RequireTogether: true)).Matches);
+    }
+
+    [Fact]
+    public void RankingPrefersNotesThenKeySkillsAndSuggestionsAvoidRepeatingARole()
+    {
+        var data = CvFixture.Create();
+        var role = data.Document.Experience[0];
+        role.Skills["Android"] = new();
+        role.Projects[1].Skills["Android"] = new() { KeySkill = true };
+        role.Projects[0].Skills["Android"].KeySkill = false;
+        var report = new CvMatchEngine(new CvSearch(data)).Evaluate(new("Android"));
+        Assert.Equal(["Store · Client", "API · Client", "Developer · Client", "Demo"],
+            report.Matches.Select(m => m.Entry.Title));
+        Assert.Equal(["Store · Client", "Demo"],
+            CvMatchEngine.SelectExamples(report.Matches, 6).Select(m => m.Entry.Title));
+    }
 }

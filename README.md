@@ -247,7 +247,9 @@ Match and Tailor CV use the same `CvMatchEngine` report. The engine ranks
 entries by requirement coverage, then prefers concrete roles and projects,
 professional work, documented skill notes, key skills and recent work.
 The suggested CV prioritizes uncovered requirements before adding examples
-from other roles. Run `dotnet test PersonalSite.Tests` for the match and graph
+from other roles. Readers can restrict results to professional work or require
+all terms to match a single role or project. Both filters apply to the suggested
+CV and work samples. Run `dotnet test PersonalSite.Tests` for the match and graph
 builder tests and `node --test Processor/tests/graph_edges.mjs` for graph
 connections through hidden nodes.
 

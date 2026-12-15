@@ -197,12 +197,23 @@
                         <button class="secondary d-print-none" @onclick="Print">Print / Save PDF</button>
                     }
                 </div>
+                @if (requirements.Length > 1)
+                {
+                    <label class="form-check mt-3 d-print-none">
+                        <input type="checkbox" class="form-check-input" @bind="requireTogether" @bind:after="ScopeChanged" />
+                        Show only roles or projects that meet all requirements
+                    </label>
+                }
                 <div role="status" class="status d-print-none">
                     @if (professionalOnly)
                     {
                         <small class="d-block">Professional experience only</small>
                     }
-                    @if (tailor)
+                    @if (requireTogether && matches.Length == 0)
+                    {
+                        <p>No single role or project meets all requirements with these filters. Uncheck the option above to see separate examples.</p>
+                    }
+                    else if (tailor)
                     {
                         <strong>@selected.Length of @matches.Length matching entries selected</strong>
                         @if (requirements.Length > 0)
@@ -353,7 +364,10 @@
                 }
                 else if (matches.Length == 0)
                 {
-                    <p>Try a broader term or remove a work context.</p>
+                    @if (!requireTogether)
+                    {
+                        <p>Try a broader term or remove a work context.</p>
+                    }
                 }
                 else
                 {
@@ -442,7 +456,7 @@
     private CvSearch? search;
     private bool failed, tailor, printFailed, includeLanguages;
     private KeyValuePair<string, Language>[] languages = [];
-    private bool professionalOnly;
+    private bool professionalOnly, requireTogether;
     private string? profileLocation, profileEmail;
     private RenderFragment headline => @<text>Software Engineer
         @if (!string.IsNullOrWhiteSpace(profileLocation))
@@ -588,6 +602,7 @@
     private void ClearResults()
     {
         report = null;
+        requireTogether = false;
         included.Clear();
         printFailed = false;
         foreach (var key in minimums.Keys.Except(search!.Parse(input), StringComparer.OrdinalIgnoreCase).ToArray())
@@ -625,7 +640,7 @@
 
     private void Run()
     {
-        report = engine!.Evaluate(new(input, professionalOnly, minimums));
+        report = engine!.Evaluate(new(input, professionalOnly, minimums, requireTogether));
         input = string.Join(", ", terms);
         RefreshSelection();
         focusReport = terms.Length > 0;

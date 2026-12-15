@@ -4,7 +4,7 @@ using PersonalSite.Pages.Resume.Graph;
 namespace PersonalSite.Pages.Resume.Explore;
 
 internal sealed record MatchRequest(string Input, bool ProfessionalOnly = false,
-    IReadOnlyDictionary<string, int>? Minimums = null);
+    IReadOnlyDictionary<string, int>? Minimums = null, bool RequireTogether = false);
 
 internal enum MatchStatus { Documented, NoAssessment, BelowMinimum, NoExample, OutsideScope }
 
@@ -35,7 +35,6 @@ internal sealed class CvMatchEngine(CvSearch index)
     {
         var terms = index.Parse(request.Input);
         var filters = terms.Where(term => index.Context(term) != null).ToArray();
-        var scoped = filters.Length > 0 || request.ProfessionalOnly;
         var criteria = terms.Except(filters).Select(term =>
         {
             var skill = index.Skill(term);
@@ -43,6 +42,8 @@ internal sealed class CvMatchEngine(CvSearch index)
                 RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
             return (term, skill, pattern, minimum: request.Minimums?.GetValueOrDefault(term) ?? 0);
         }).ToArray();
+        var requireTogether = request.RequireTogether && criteria.Length > 1;
+        var scoped = filters.Length > 0 || request.ProfessionalOnly || requireTogether;
         var results = new List<CvMatch>();
         foreach (var entry in index.Entries)
         {
@@ -66,6 +67,7 @@ internal sealed class CvMatchEngine(CvSearch index)
                         .OrderByDescending(f => f.Label == skill.Label).ToArray();
                 if (fields.Length > 0) found.Add(term, fields);
             }
+            if (requireTogether && found.Count != terms.Length) continue;
             if (found.Count > filters.Length || (filters.Length > 0 && criteria.Length == 0))
                 results.Add(new(entry, found));
         }

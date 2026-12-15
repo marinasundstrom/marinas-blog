@@ -9,7 +9,7 @@
 
 <PageMetadata Title="Timeline" Canonical="@CanonicalPath" Description="Explore Marina Sundström’s roles, consulting assignments, projects, activities, articles and education by year." />
 
-<ResumeContainer Title="Timeline" CurrentPath="@CanonicalPath" Ready="@(entries is not null)">
+<ResumeContainer Title="Timeline" CurrentPath="@CanonicalPath" Ready="@showEntries">
     <p class="cv-intro">Explore my work, projects and writing by year. Choose Work projects or Stories in Categories for a closer look at each role.</p>
     @if (failed)
     {
@@ -17,7 +17,7 @@
     }
     else if (entries is null)
     {
-        <p role="status">Loading timeline…</p>
+        <ResumeLoading Label="Loading timeline…" />
     }
     else
     {
@@ -103,27 +103,30 @@
                 <span>@results.Length @(results.Length == 1 ? "entry" : "entries") @(year is null ? "· newest first" : $"in {year}, including earlier starts")</span>
             }
         </p>
-        @foreach (var group in results.GroupBy(e => year ?? e.Start?.Year))
+        @if (showEntries)
         {
-            <section class="year">
-                <h2>@(group.Key?.ToString() ?? "Undated")</h2>
-                <ul>
-                    @foreach (var entry in group)
-                    {
-                        <li class="@entry.Track">
-                            <a href="@entry.Url">
-                                <span class="kind">@Label(entry.Track)</span>
-                                <span class="title">@entry.Title</span>
-                                <span class="period">@entry.Period</span>
-                                @if (!string.IsNullOrWhiteSpace(entry.Detail))
-                                {
-                                    <span class="detail">@entry.Detail</span>
-                                }
-                            </a>
-                        </li>
-                    }
-                </ul>
-            </section>
+            @foreach (var group in results.GroupBy(e => year ?? e.Start?.Year))
+            {
+                <section class="year">
+                    <h2>@(group.Key?.ToString() ?? "Undated")</h2>
+                    <ul>
+                        @foreach (var entry in group)
+                        {
+                            <li class="@entry.Track">
+                                <a href="@entry.Url">
+                                    <span class="kind">@Label(entry.Track)</span>
+                                    <span class="title">@entry.Title</span>
+                                    <span class="period">@entry.Period</span>
+                                    @if (!string.IsNullOrWhiteSpace(entry.Detail))
+                                    {
+                                        <span class="detail">@entry.Detail</span>
+                                    }
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </section>
+            }
         }
     }
 </ResumeContainer>
@@ -132,6 +135,7 @@
     public const string CanonicalPath = "/cv/timeline";
     private static readonly Track[] tracks = Enum.GetValues<Track>();
     private TimelineEntry[]? entries;
+    private bool showEntries;
     private int[] years = [];
     private bool showAllProjects;
     private static readonly Track[] defaults = tracks.Where(item => item is not (Track.Stories or Track.WorkProjects)).ToArray();
@@ -226,13 +230,20 @@
             var resume = Resumes.LoadDocumentAsync();
             var posts = Articles.GetCatalogAsync(CancellationToken.None);
             var stories = Resumes.LoadStoriesAsync();
-            if (OperatingSystem.IsBrowser()) await JS.InvokeVoidAsync("blazorHelpers.nextPaint");
-            await Task.WhenAll(resume, posts, stories);
+            var loading = Task.WhenAll(resume, posts, stories);
+            var progressive = OperatingSystem.IsBrowser() && !loading.IsCompletedSuccessfully;
+            await loading;
             entries = TimelineEntry.Build(await resume, await posts, await stories, DateTime.Today)
                 .OrderByDescending(e => e.Start).ToArray();
             if (entries.Min(e => e.Start?.Year) is int first && entries.Max(e => e.LastYear) is int last)
                 years = Enumerable.Range(first, last - first + 1).ToArray();
             ReadFilters();
+            if (progressive)
+            {
+                StateHasChanged();
+                await JS.InvokeVoidAsync("blazorHelpers.nextPaint");
+            }
+            showEntries = true;
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
         {

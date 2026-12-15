@@ -9,7 +9,8 @@
 
 <PageMetadata Title="@CvTitle" IncludeSiteName="false" Description="@Description" Canonical="@CanonicalUrl" />
 
-<ResumeContainer Title="@SiteMetadata.Name" Profile="@profile" CurrentPath="/cv" Ready="@(data is not null)">
+<ResumeContainer Title="@SiteMetadata.Name" Profile="@data?.Resume.Document.Profile" CurrentPath="/cv"
+                 HeaderPending="@(data is null && !loadFailed)" Ready="@(stage == Stage.Complete)">
     <article class="sections resume-page">
 
         @if (loadFailed)
@@ -19,7 +20,7 @@
         }
         else if (data is null)
         {
-            <p role="status" class="text-muted">Loading CV…</p>
+            <ResumeLoading Label="Loading CV…" />
         }
         else
         {
@@ -143,96 +144,105 @@
 
                 </header>
 
-                <div class="resume-columns">
-                    <div class="career">
-                        <section class="resume-section">
-                            <div class="d-flex align-items-center justify-content-between mb-3">
-                                <h2 class="mb-0" id="experience"><ResumeSectionLabel Icon="briefcase">Experience</ResumeSectionLabel></h2>
-                                <div>
-                                    <a class="btn btn-sm btn-outline-secondary" href="/pages/resume.json" target="_blank">
-                                        <i class="oi oi-data-transfer-download"></i> JSON
-                                    </a>
+                @if (stage >= Stage.Work)
+                {
+                    <div class="resume-columns">
+                        <div class="career">
+                            <section class="resume-section">
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <h2 class="mb-0" id="experience"><ResumeSectionLabel Icon="briefcase">Experience</ResumeSectionLabel></h2>
+                                    <div>
+                                        <a class="btn btn-sm btn-outline-secondary" href="/pages/resume.json" target="_blank">
+                                            <i class="oi oi-data-transfer-download"></i> JSON
+                                        </a>
+                                    </div>
                                 </div>
-                            </div>
 
-                            <ResumeViewSwitch Label="Experience view" Options="experienceViews" @bind-Value="ViewState.ExperienceView" />
-                            <p class="resume-hint mt-2" aria-live="polite">@ExperienceHint</p>
+                                <ResumeViewSwitch Label="Experience view" Options="experienceViews" @bind-Value="ViewState.ExperienceView" />
+                                <p class="resume-hint mt-2" aria-live="polite">@ExperienceHint</p>
 
-                            <div class="resume-history">
-                                @if (ViewState.ExperienceView == ExperienceMode.Selected)
-                                {
-                                    @foreach (var role in selectedRoles)
+                                <div class="resume-history">
+                                    @if (ViewState.ExperienceView == ExperienceMode.Selected)
                                     {
-                                        <ExperienceView @key="role" Model="@role" SelectionReason="@role.SelectionReason" StoryLink="@SelectedStoryLink(role)" />
+                                        @foreach (var role in selectedRoles)
+                                        {
+                                            <ExperienceView @key="role" Model="@role" SelectionReason="@role.SelectionReason" StoryLink="@SelectedStoryLink(role)" />
+                                        }
                                     }
-                                }
-                                else
-                                {
-                                    var groups = resume.Experience
-                                        .Where(IncludeExperience)
-                                        .OrderByDescending(x => x.EndDate ?? DateTime.MaxValue)
-                                        .ThenByDescending(x => x.StartDate)
-                                        .GroupBy(x => x.Company)
-                                        .ToArray();
+                                    else
+                                    {
+                                        var groups = resume.Experience
+                                            .Where(IncludeExperience)
+                                            .OrderByDescending(x => x.EndDate ?? DateTime.MaxValue)
+                                            .ThenByDescending(x => x.StartDate)
+                                            .GroupBy(x => x.Company)
+                                            .ToArray();
 
-                                    <ExperienceList ShowLogos="@(ViewState.ExperienceView == ExperienceMode.Employments)" Groups="@(ViewState.ShowAllRoles ? groups : groups.Take(PreviewCount))" />
-                                    <ResumeListToggle Remaining="@(groups.Length - PreviewCount)" @bind-Expanded="ViewState.ShowAllRoles" />
-                                }
-                            </div>
-                        </section>
+                                        <ExperienceList ShowLogos="@(ViewState.ExperienceView == ExperienceMode.Employments)" Groups="@(ViewState.ShowAllRoles ? groups : groups.Take(PreviewCount))" />
+                                        <ResumeListToggle Remaining="@(groups.Length - PreviewCount)" @bind-Expanded="ViewState.ShowAllRoles" />
+                                    }
+                                </div>
+                            </section>
 
-                        <section class="resume-section">
-                            <h2 id="education"><ResumeSectionLabel Icon="book">Education</ResumeSectionLabel></h2>
-                            <p class="resume-hint">Select an education entry to view courses and details.</p>
-
-                            @foreach (var education in resume.Education)
+                            @if (stage >= Stage.Education)
                             {
-                                <EducationView Model="education" RelatedActivities="@resume.RelatedActivities(education.Id)" />
+                                <section class="resume-section">
+                                    <h2 id="education"><ResumeSectionLabel Icon="book">Education</ResumeSectionLabel></h2>
+                                    <p class="resume-hint">Select an education entry to view courses and details.</p>
+
+                                    @foreach (var education in resume.Education)
+                                    {
+                                        <EducationView Model="education" RelatedActivities="@resume.RelatedActivities(education.Id)" />
+                                    }
+                                </section>
+                                @if (resume.SpokenLanguages.Any())
+                                {
+                                    <section class="resume-section" id="languages">
+                                        <h2><ResumeSectionLabel Icon="globe">Languages</ResumeSectionLabel></h2>
+                                        <LanguageList Resume="@resume" />
+                                    </section>
+                                }
                             }
-                        </section>
-                        @if (resume.SpokenLanguages.Any())
+                        </div>
+
+                        @if (resume.Projects is { Length: > 0 })
                         {
-                            <section class="resume-section" id="languages">
-                                <h2><ResumeSectionLabel Icon="globe">Languages</ResumeSectionLabel></h2>
-                                <LanguageList Resume="@resume" />
+                            var featured = resume.Projects.Where(project => project.Highlight).ToArray();
+                            var canShowAll = featured.Length > 0 && featured.Length < resume.Projects.Length;
+                            var projects = canShowAll && !ViewState.ShowAllProjects ? featured : resume.Projects;
+                            <section class="resume-section">
+                                <h2 class="mb-3" id="projects"><ResumeSectionLabel Icon="code">Standalone projects</ResumeSectionLabel></h2>
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 d-print-none">
+                                    <ResumeViewSwitch Label="Standalone project view" Options="ProjectViews" @bind-Value="ViewState.GroupProjectsByType" />
+                                    @if (canShowAll)
+                                    {
+                                        <div class="d-flex flex-wrap gap-2 gap-sm-3">
+                                            <label class="form-check mb-0">
+                                                <input type="checkbox" class="form-check-input" @bind="ViewState.ShowAllProjects" />
+                                                Show all projects (@resume.Projects.Length)
+                                            </label>
+                                            @if (ViewState.ShowAllProjects)
+                                            {
+                                                <label class="form-check mb-0">
+                                                    <input type="checkbox" class="form-check-input" @bind="ViewState.HighlightedProjectsFirst" />
+                                                    Show highlighted first
+                                                </label>
+                                            }
+                                        </div>
+                                    }
+                                </div>
+                                <p class="resume-hint mt-2">Select a project to see contributions, links and skills.</p>
+                                <ExperienceProjectList Items="@projects" GroupByType="ViewState.GroupProjectsByType"
+                                                       HighlightedFirst="ViewState.HighlightedProjectsFirst" />
                             </section>
                         }
                     </div>
 
-                    @if (resume.Projects is { Length: > 0 })
-                    {
-                        var featured = resume.Projects.Where(project => project.Highlight).ToArray();
-                        var canShowAll = featured.Length > 0 && featured.Length < resume.Projects.Length;
-                        var projects = canShowAll && !ViewState.ShowAllProjects ? featured : resume.Projects;
-                        <section class="resume-section">
-                            <h2 class="mb-3" id="projects"><ResumeSectionLabel Icon="code">Standalone projects</ResumeSectionLabel></h2>
-                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 d-print-none">
-                                <ResumeViewSwitch Label="Standalone project view" Options="ProjectViews" @bind-Value="ViewState.GroupProjectsByType" />
-                                @if (canShowAll)
-                                {
-                                    <div class="d-flex flex-wrap gap-2 gap-sm-3">
-                                        <label class="form-check mb-0">
-                                            <input type="checkbox" class="form-check-input" @bind="ViewState.ShowAllProjects" />
-                                            Show all projects (@resume.Projects.Length)
-                                        </label>
-                                        @if (ViewState.ShowAllProjects)
-                                        {
-                                            <label class="form-check mb-0">
-                                                <input type="checkbox" class="form-check-input" @bind="ViewState.HighlightedProjectsFirst" />
-                                                Show highlighted first
-                                            </label>
-                                        }
-                                    </div>
-                                }
-                            </div>
-                            <p class="resume-hint mt-2">Select a project to see contributions, links and skills.</p>
-                            <ExperienceProjectList Items="@projects" GroupByType="ViewState.GroupProjectsByType"
-                                                   HighlightedFirst="ViewState.HighlightedProjectsFirst" />
-                        </section>
-                    }
-                </div>
-
-                <ResumeSkillsView />
+                }
+                @if (stage == Stage.Complete)
+                {
+                    <ResumeSkillsView />
+                }
             </CascadingValue>
             </CascadingValue>
             </CascadingValue>
@@ -253,7 +263,8 @@
         ".NET, system integration and product development, covering her " +
         "professional background, technical competencies and education.";
 
-    private CvProfile? profile;
+    private enum Stage { Introduction, Work, Education, Complete }
+    private Stage stage;
     private ResumePageData? data;
     private SkillCatalog catalog = null!;
     private bool loadFailed;
@@ -311,9 +322,10 @@
         {
             var storyTask = Resumes.LoadStoriesAsync();
             var pageTask = Resumes.LoadPageAsync();
-            profile = (await Resumes.LoadDocumentAsync()).Profile;
-            StateHasChanged();
-            if (OperatingSystem.IsBrowser()) await JS.InvokeVoidAsync("blazorHelpers.nextPaint");
+            // On a cached return, build the complete layout before the first paint
+            // so the saved position can be restored without flashing the top.
+            var progressive = OperatingSystem.IsBrowser() && !(pageTask.IsCompletedSuccessfully && storyTask.IsCompletedSuccessfully);
+            await Task.WhenAll(pageTask, storyTask);
             data = await pageTask;
             stories = await storyTask;
             catalog = ViewState.Catalog ??= new SkillCatalog(data);
@@ -326,6 +338,15 @@
                 experienceViews = experienceViews[1..];
                 ViewState.ExperienceView = ExperienceMode.Concrete;
             }
+
+            // Experience and standalone projects share the first row on desktop.
+            while (progressive && stage < Stage.Complete)
+            {
+                StateHasChanged();
+                await JS.InvokeVoidAsync("blazorHelpers.nextPaint");
+                stage++;
+            }
+            stage = Stage.Complete;
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
         {

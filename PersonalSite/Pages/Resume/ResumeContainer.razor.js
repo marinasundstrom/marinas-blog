@@ -30,11 +30,15 @@ export function attach(container, path) {
     window.addEventListener("scroll", remember, { passive: true });
 
     if (saved && saved.search === search && (!location.hash || returning)) {
-        requestAnimationFrame(() => {
-            if (!container.isConnected) return;
-            window.scrollTo({ top: saved.top, behavior: "instant" });
+        window.scrollTo({ top: saved.top, behavior: "instant" });
+        remember();
+    } else if (location.hash) {
+        // The browser may have looked for the fragment before its section rendered.
+        const target = document.getElementById(location.hash.slice(1));
+        if (target && container.contains(target)) {
+            target.scrollIntoView({ block: "start", behavior: "instant" });
             remember();
-        });
+        }
     }
 
     return {

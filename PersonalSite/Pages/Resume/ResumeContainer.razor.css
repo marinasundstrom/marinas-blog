@@ -2,6 +2,12 @@
     --cv-reading-width: 57.5rem;
 }
 
+/* Keep the footer below the viewport while sections are being built. */
+.resume-container.loading,
+.resume-container:has(.cv-header.invisible) {
+    min-height: calc(100svh - var(--header-height));
+}
+
 @media (min-width: 768px) {
     .cv-header:has(.cv-contact) > div { flex: 1 1 0; min-width: 0; }
 }

@@ -1,0 +1,8 @@
+<p role="status" class="d-flex align-items-center gap-2 text-body-secondary">
+    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+    @Label
+</p>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = null!;
+}

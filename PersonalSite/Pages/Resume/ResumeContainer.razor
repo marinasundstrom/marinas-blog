@@ -3,8 +3,8 @@
 @inject ILogger<ResumeContainer> Logger
 @inject ResumeViewState ViewState
 
-<div @ref="container" class="container resume-container">
-    <header class="cv-header @(HeaderPending ? "invisible" : null) @(Profile is null ? "d-print-none" : null)">
+<div @ref="container" class="container resume-container @(!Ready ? "loading" : null)">
+    <header class="cv-header @(HeaderPending ? (Ready ? "invisible" : "d-none") : null) @(Profile is null ? "d-print-none" : null)">
         @if (!HideTitle)
         {
             <div>

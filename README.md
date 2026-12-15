@@ -243,6 +243,14 @@ samples** starts collapsed and lists other curated samples from projects using
 that skill or a specialization. Each URL appears once. This excludes automatic
 repository links and does not create additional skill evidence.
 
+Match and Tailor CV use the same `CvMatchEngine` report. The engine ranks
+entries by requirement coverage, then prefers concrete roles and projects,
+professional work, documented skill notes, key skills and recent work.
+The suggested CV prioritizes uncovered requirements before adding examples
+from other roles. Run `dotnet test PersonalSite.Tests` for the match and graph
+builder tests and `node --test Processor/tests/graph_edges.mjs` for graph
+connections through hidden nodes.
+
 Match lists relevant samples in the match report. Skill queries require
 an explicit sample skill that appears in the filtered evidence, including
 specializations. For project, company or context searches, samples follow

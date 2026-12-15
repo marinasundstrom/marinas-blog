@@ -29,6 +29,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="PersonalSite.Tests" />
     <ProjectReference Include="..\Markdown\Markdown.csproj" />
   </ItemGroup>
 

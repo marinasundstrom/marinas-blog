@@ -3,13 +3,14 @@ using PersonalSite.Pages.Resume.Graph;
 
 namespace PersonalSite.Pages.Resume.Explore;
 
-internal sealed record Evidence(string Label, string? Note = null, CompanyAlias[]? Aliases = null, bool IsSkill = false, bool IsContext = false)
+internal sealed record Evidence(string Label, string? Note = null, CompanyAlias[]? Aliases = null, bool IsSkill = false, bool IsContext = false, bool KeySkill = false)
 {
     public bool Matches(Regex pattern) =>
         pattern.IsMatch(Label) || Aliases?.Any(alias => pattern.IsMatch(alias.Name)) == true;
 }
-internal sealed record CvEntry(GraphNode Node, string Title, string? Period, Evidence[] Fields, string ContextId)
+internal sealed record CvEntry(GraphNode Node, string Title, string? Period, Evidence[] Fields, string ContextId, bool Current, string? LastDate)
 {
+    public bool Professional => Node.Type is "experience" or "project";
     public string Kind => Node.Type switch
     {
         "experience" => Node.Employer is null ? "Role" : $"Assignment via {Node.Employer}",
@@ -20,17 +21,11 @@ internal sealed record CvEntry(GraphNode Node, string Title, string? Period, Evi
     public string Link => Node.ArticlePath;
 }
 
-internal sealed record CvMatch(CvEntry Entry, Dictionary<string, Evidence[]> ByTerm)
-{
-    public IEnumerable<Evidence> Evidence => ByTerm.Values.SelectMany(items => items).Distinct();
-}
-
-internal sealed record MatchedSample(WorkSample Sample, string[] Skills, CvEntry? Project);
-
 internal sealed class CvSearch
 {
-    private readonly CvEntry[] entries;
-    private readonly WorkSample[] samples;
+    internal CvEntry[] Entries { get; }
+    internal WorkSample[] Samples { get; }
+    internal bool Demonstrates(GraphNode skill, string label) => evidenceLabels[skill.Label].Contains(label);
     private readonly Dictionary<string, GraphNode> skills;
     private readonly Dictionary<string, GraphNode> skillAliases;
     private readonly Dictionary<string, GraphNode> contexts;
@@ -65,7 +60,7 @@ internal sealed class CvSearch
 
     public CvSearch(ResumeData data)
     {
-        samples = data.Document.SampleCatalog.Values.ToArray();
+        Samples = data.Document.SampleCatalog.Values.ToArray();
         // Use the same applications and identifiers as the interactive articles.
         var graph = CompetencyGraphBuilder.Build(data.Document, data.SkillAreas);
         var nodes = graph.Nodes.ToDictionary(n => n.Id);
@@ -86,7 +81,7 @@ internal sealed class CvSearch
         var parents = graph.Edges.Where(e => e.Type == "contains")
             .ToDictionary(e => e.Target, e => nodes[e.Source]);
 
-        entries = graph.Nodes.Where(n => n.Type is "experience" or "project" or "independent-project")
+        Entries = graph.Nodes.Where(n => n.Type is "experience" or "project" or "independent-project")
             .Select(node =>
             {
                 parents.TryGetValue(node.Id, out var parent);
@@ -98,7 +93,7 @@ internal sealed class CvSearch
                 foreach (var edge in outgoing[node.Id].Where(e => e.Type == "applied"))
                 {
                     var skill = nodes[edge.Target];
-                    fields.Add(new(skill.Label, edge.Description, IsSkill: true));
+                    fields.Add(new(skill.Label, edge.Description, IsSkill: true, KeySkill: edge.KeySkill));
                 }
 
                 foreach (var edge in outgoing[node.Id].Where(e => e.Type == "context"))
@@ -117,10 +112,11 @@ internal sealed class CvSearch
                 foreach (var value in new[] { node.Label, group, node.Category, node.BusinessArea, node.ProjectTypeLabel, node.OpenSource ? "Open source" : null })
                     if (!string.IsNullOrWhiteSpace(value)) fields.Add(new(value));
 
-                return new CvEntry(node, title, node.Period ?? parent?.Period, fields.ToArray(), parent?.Id ?? node.Id);
+                return new CvEntry(node, title, node.Period ?? parent?.Period, fields.ToArray(), parent?.Id ?? node.Id,
+                    node.Current || (node.Period is null && parent?.Current == true), node.LastDate ?? parent?.LastDate);
             }).ToArray();
 
-        var documented = entries.SelectMany(entry => entry.Fields)
+        var documented = Entries.SelectMany(entry => entry.Fields)
             .Where(field => field.IsSkill).Select(field => field.Label).ToHashSet();
         var searchable = skills.Values.Where(skill => evidenceLabels[skill.Label].Overlaps(documented))
             .Select(skill => skill.Label).ToHashSet();
@@ -145,87 +141,4 @@ internal sealed class CvSearch
             "azure" => "Microsoft Azure",
             _ => Skill(term)?.Label ?? term
         }).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
-
-    public CvMatch[] Find(string[] terms, IReadOnlyDictionary<string, int>? minimums = null)
-    {
-        var filters = terms.Where(term => Context(term) != null).ToArray();
-        var criteria = terms.Except(filters).Select(term =>
-        {
-            var skill = Skill(term);
-            var pattern = new Regex(@"(?<![\p{L}\d])" + Regex.Escape(term) + @"(?![\p{L}\d+#])",
-                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
-            return (term, skill, pattern, minimum: minimums?.GetValueOrDefault(term) ?? 0);
-        }).ToArray();
-        var results = new List<CvMatch>();
-        foreach (var entry in entries)
-        {
-            var found = new Dictionary<string, Evidence[]>();
-            // All contexts must apply to the same entry as the requested evidence.
-            foreach (var filter in filters)
-            {
-                var field = entry.Fields.FirstOrDefault(f => f.IsContext && f.Label == contexts[filter].Label);
-                if (field != null) found.Add(filter, [field]);
-            }
-            if (found.Count != filters.Length) continue;
-
-            foreach (var (term, skill, pattern, minimum) in criteria)
-            {
-                if ((skill?.Level ?? 0) < minimum) continue;
-                // A related product or project title cannot establish a named skill's proficiency.
-                var fields = skill is null
-                    ? entry.Fields.Where(f => !f.IsContext && f.Matches(pattern)).ToArray()
-                    : entry.Fields.Where(f => f.IsSkill && evidenceLabels[skill.Label].Contains(f.Label))
-                        .OrderByDescending(f => f.Label == skill.Label).ToArray();
-                if (fields.Length > 0) found.Add(term, fields);
-            }
-            if (found.Count > filters.Length || (filters.Length > 0 && criteria.Length == 0))
-                results.Add(new(entry, found));
-        }
-        return results.OrderByDescending(m => m.ByTerm.Count)
-            .ThenByDescending(m => m.Entry.Period, StringComparer.Ordinal).ToArray();
-    }
-
-    public IEnumerable<MatchedSample> FindSamples(CvMatch[] matches, string[] terms)
-    {
-        if (matches.Length == 0) yield break;
-        var byId = matches.ToDictionary(m => m.Entry.Node.Id);
-        var skillSearch = terms.Any(term => Skill(term) is not null);
-        var filtered = terms.Any(term => Context(term) is not null);
-        foreach (var sample in samples.DistinctBy(s => s.Url))
-        {
-            // Only explicit sample tags can substantiate a skill. Use the filtered
-            // evidence so specializations and minimum levels follow the report.
-            var linked = sample.Targets().Where(byId.ContainsKey).Select(id => byId[id]).ToArray();
-            if (linked.Length == 0 && (filtered || sample.Projects is { Length: > 0 } || !skillSearch)) continue;
-            var evidence = linked.Length > 0 ? linked : matches;
-            var skills = evidence.SelectMany(m => m.Evidence).Where(e => e.IsSkill)
-                .Select(e => e.Label).Intersect(sample.Skills ?? [], StringComparer.OrdinalIgnoreCase).ToArray();
-            if (skillSearch && skills.Length == 0) continue;
-            yield return new(sample, skills, linked.FirstOrDefault()?.Entry);
-        }
-    }
-
-    // Cover distinct interests before filling the short CV with further examples.
-    public static CvMatch[] SelectExamples(CvMatch[] matches, int limit)
-    {
-        var selected = new List<CvMatch>();
-        var covered = new HashSet<string>();
-        var contexts = new HashSet<string>();
-        // Keep employer summaries and related projects available for manual selection.
-        while (selected.Count < limit)
-        {
-            var next = matches.Except(selected)
-                .Where(m => m.ByTerm.Keys.Any(term => !covered.Contains(term)) ||
-                    (!m.Entry.Node.EmployerOnly && !contexts.Contains(m.Entry.ContextId)))
-                .OrderByDescending(m => m.ByTerm.Keys.Count(term => !covered.Contains(term)))
-                .ThenBy(m => m.Entry.Node.EmployerOnly)
-                .ThenBy(m => contexts.Contains(m.Entry.ContextId))
-                .FirstOrDefault();
-            if (next is null) break;
-            covered.UnionWith(next.ByTerm.Keys);
-            contexts.Add(next.Entry.ContextId);
-            selected.Add(next);
-        }
-        return selected.ToArray();
-    }
 }

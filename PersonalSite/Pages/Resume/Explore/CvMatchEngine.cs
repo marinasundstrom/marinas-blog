@@ -1,0 +1,137 @@
+using System.Text.RegularExpressions;
+using PersonalSite.Pages.Resume.Graph;
+
+namespace PersonalSite.Pages.Resume.Explore;
+
+internal sealed record MatchRequest(string Input, bool ProfessionalOnly = false,
+    IReadOnlyDictionary<string, int>? Minimums = null);
+
+internal enum MatchStatus { Documented, NoAssessment, BelowMinimum, NoExample, OutsideScope }
+
+internal sealed record RequirementResult(string Term, GraphNode? Skill, int Minimum,
+    MatchStatus Status, CvMatch[] Examples);
+
+internal sealed record MatchReport(string[] Terms, string[] Filters, RequirementResult[] Requirements,
+    CvMatch[] Matches, MatchedSample[] Samples)
+{
+    public int Covered => Requirements.Count(r => r.Status == MatchStatus.Documented);
+    public int Together => Matches.Count(m => m.ByTerm.Count == Terms.Length);
+
+    public string[] UncoveredBy(IReadOnlySet<string> selection) => Requirements
+        .Where(r => !r.Examples.Any(m => selection.Contains(m.Entry.Node.Id)))
+        .Select(r => r.Term).ToArray();
+}
+
+internal sealed record CvMatch(CvEntry Entry, Dictionary<string, Evidence[]> ByTerm)
+{
+    public IEnumerable<Evidence> Evidence => ByTerm.Values.SelectMany(items => items).Distinct();
+}
+
+internal sealed record MatchedSample(WorkSample Sample, string[] Skills, CvEntry? Project);
+
+internal sealed class CvMatchEngine(CvSearch index)
+{
+    public MatchReport Evaluate(MatchRequest request)
+    {
+        var terms = index.Parse(request.Input);
+        var filters = terms.Where(term => index.Context(term) != null).ToArray();
+        var scoped = filters.Length > 0 || request.ProfessionalOnly;
+        var criteria = terms.Except(filters).Select(term =>
+        {
+            var skill = index.Skill(term);
+            var pattern = new Regex(@"(?<![\p{L}\d])" + Regex.Escape(term) + @"(?![\p{L}\d+#])",
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            return (term, skill, pattern, minimum: request.Minimums?.GetValueOrDefault(term) ?? 0);
+        }).ToArray();
+        var results = new List<CvMatch>();
+        foreach (var entry in index.Entries)
+        {
+            if (request.ProfessionalOnly && !entry.Professional) continue;
+            var found = new Dictionary<string, Evidence[]>();
+            // All contexts must apply to the same entry as the requested evidence.
+            foreach (var filter in filters)
+            {
+                var field = entry.Fields.FirstOrDefault(f => f.IsContext && f.Label == index.Context(filter)!.Label);
+                if (field != null) found.Add(filter, [field]);
+            }
+            if (found.Count != filters.Length) continue;
+
+            foreach (var (term, skill, pattern, minimum) in criteria)
+            {
+                if ((skill?.Level ?? 0) < minimum) continue;
+                // A related product or project title cannot establish a named skill's proficiency.
+                var fields = skill is null
+                    ? entry.Fields.Where(f => !f.IsContext && f.Matches(pattern)).ToArray()
+                    : entry.Fields.Where(f => f.IsSkill && index.Demonstrates(skill, f.Label))
+                        .OrderByDescending(f => f.Label == skill.Label).ToArray();
+                if (fields.Length > 0) found.Add(term, fields);
+            }
+            if (found.Count > filters.Length || (filters.Length > 0 && criteria.Length == 0))
+                results.Add(new(entry, found));
+        }
+        // A stable order also breaks ties when choosing examples for the short CV.
+        var ranked = results.OrderByDescending(m => m.ByTerm.Count)
+            .ThenBy(m => m.Entry.Node.EmployerOnly)
+            .ThenByDescending(m => m.Entry.Professional)
+            .ThenByDescending(m => m.Evidence.Any(e => e.IsSkill && !string.IsNullOrWhiteSpace(e.Note)))
+            .ThenByDescending(m => m.Evidence.Any(e => e.KeySkill))
+            .ThenByDescending(m => m.Entry.Current)
+            .ThenByDescending(m => m.Entry.LastDate, StringComparer.Ordinal)
+            .ThenBy(m => m.Entry.Node.Id, StringComparer.Ordinal).ToArray();
+
+        var requirements = criteria.Select(c =>
+        {
+            var examples = ranked.Where(m => m.ByTerm.ContainsKey(c.term)).ToArray();
+            var status = examples.Length > 0 ? MatchStatus.Documented
+                : c.minimum > 0 && c.skill?.Level is null or 0 ? MatchStatus.NoAssessment
+                : c.skill?.Level < c.minimum ? MatchStatus.BelowMinimum
+                : scoped ? MatchStatus.OutsideScope : MatchStatus.NoExample;
+            return new RequirementResult(c.term, c.skill, c.minimum, status, examples);
+        }).ToArray();
+        var samples = FindSamples(ranked, criteria.Any(c => c.skill != null), scoped)
+            .OrderByDescending(s => s.Skills.Length).ToArray();
+        return new(terms, filters, requirements, ranked, samples);
+    }
+
+    private IEnumerable<MatchedSample> FindSamples(CvMatch[] matches, bool skillSearch, bool filtered)
+    {
+        if (matches.Length == 0) yield break;
+        var byId = matches.ToDictionary(m => m.Entry.Node.Id);
+        foreach (var sample in index.Samples.DistinctBy(s => s.Url))
+        {
+            // Only explicit sample tags can substantiate a skill. Use the filtered
+            // evidence so specializations and minimum levels follow the report.
+            var linked = sample.Targets().Where(byId.ContainsKey).Select(id => byId[id]).ToArray();
+            if (linked.Length == 0 && (filtered || sample.Projects is { Length: > 0 } || !skillSearch)) continue;
+            var evidence = linked.Length > 0 ? linked : matches;
+            var skills = evidence.SelectMany(m => m.Evidence).Where(e => e.IsSkill)
+                .Select(e => e.Label).Intersect(sample.Skills ?? [], StringComparer.OrdinalIgnoreCase).ToArray();
+            if (skillSearch && skills.Length == 0) continue;
+            yield return new(sample, skills, linked.FirstOrDefault()?.Entry);
+        }
+    }
+
+    // Cover distinct interests before filling the short CV with further examples.
+    public static CvMatch[] SelectExamples(CvMatch[] matches, int limit)
+    {
+        var selected = new List<CvMatch>();
+        var covered = new HashSet<string>();
+        var contexts = new HashSet<string>();
+        // Keep employer summaries and related projects available for manual selection.
+        while (selected.Count < limit)
+        {
+            var next = matches.Except(selected)
+                .Where(m => m.ByTerm.Keys.Any(term => !covered.Contains(term)) ||
+                    (!m.Entry.Node.EmployerOnly && !contexts.Contains(m.Entry.ContextId)))
+                .OrderByDescending(m => m.ByTerm.Keys.Count(term => !covered.Contains(term)))
+                .ThenBy(m => m.Entry.Node.EmployerOnly)
+                .ThenBy(m => contexts.Contains(m.Entry.ContextId))
+                .FirstOrDefault();
+            if (next is null) break;
+            covered.UnionWith(next.ByTerm.Keys);
+            contexts.Add(next.Entry.ContextId);
+            selected.Add(next);
+        }
+        return selected.ToArray();
+    }
+}

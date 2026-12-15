@@ -171,10 +171,10 @@
             <div class="report @(tailor && included.Count > 0 ? null : "d-print-none")">
                 @{
                     var selected = matches.Where(m => included.Contains(m.Entry.Node.Id)).ToArray();
-                    var together = matches.Count(m => m.ByTerm.Count == terms.Length);
-                    var filters = terms.Where(t => search!.Context(t) != null).ToArray();
-                    var requirements = terms.Except(filters).ToArray();
-                    var matchedCount = requirements.Count(t => matches.Any(m => m.ByTerm.ContainsKey(t)));
+                    var together = report!.Together;
+                    var filters = report.Filters;
+                    var requirements = report.Requirements;
+                    var matchedCount = report.Covered;
                 }
                 <div class="report-heading">
                     <div>
@@ -228,11 +228,8 @@
                 }
                 @if (!tailor)
                 {
-                    var ranked = matches.OrderByDescending(m => m.ByTerm.Count)
-                        .ThenByDescending(m => m.Evidence.Any(e => !string.IsNullOrWhiteSpace(e.Note)))
-                        .ToArray();
-                    var featured = CvSearch.SelectExamples(ranked, 3);
-                    var remaining = ranked.Except(featured).ToArray();
+                    var featured = CvMatchEngine.SelectExamples(matches, 3);
+                    var remaining = matches.Except(featured).ToArray();
                     @if (filters.Length > 0)
                     {
                         <div class="contexts">
@@ -282,20 +279,22 @@
                     {
                         <section class="coverage">
                             <h3><ResumeSectionLabel Icon="task">Evidence by requirement</ResumeSectionLabel></h3>
-                            @if (requirements.Any(t => search!.Skill(t) != null))
+                            @if (requirements.Any(r => r.Skill != null))
                             {
                                 <small>Skill levels are my overall self-assessments. Examples reflect the filters you selected.</small>
                             }
                             <ul class="outcomes">
-                                @foreach (var term in requirements)
+                                @foreach (var requirement in requirements)
                                 {
-                                    var skill = search!.Skill(term);
-                                    var minimum = minimums.GetValueOrDefault(term);
-                                    var count = matches.Count(m => m.ByTerm.ContainsKey(term));
-                                    var outcome = count > 0 ? (count == 1 ? "1 example" : $"{count} examples")
-                                        : minimum > 0 && (skill?.Level is null or 0) ? "No self-assessment"
-                                        : skill?.Level < minimum ? "Below selected level"
-                                        : filters.Length > 0 ? "No example in this context" : "No documented example";
+                                    var (term, skill, minimum, status, examples) = requirement;
+                                    var outcome = status switch
+                                    {
+                                        MatchStatus.Documented => examples.Length == 1 ? "1 example" : $"{examples.Length} examples",
+                                        MatchStatus.NoAssessment => "No self-assessment",
+                                        MatchStatus.BelowMinimum => "Below selected level",
+                                        MatchStatus.OutsideScope => "No example with these filters",
+                                        _ => "No documented example"
+                                    };
                                     <li>
                                         <div>
                                             @if (skill != null)
@@ -415,7 +414,7 @@
     private HashSet<string> included = [];
 
     private void Select(IEnumerable<CvMatch> entries) => included = entries.Select(m => m.Entry.Node.Id).ToHashSet();
-    private void Suggest() => Select(CvSearch.SelectExamples(matches, Limit));
+    private void Suggest() => Select(CvMatchEngine.SelectExamples(matches, Limit));
 
     private void SetIncluded(string id, bool value)
     {
@@ -492,9 +491,11 @@
     private readonly Dictionary<string, int> minimums = new(StringComparer.OrdinalIgnoreCase);
     private string browseCategory = "Competence areas";
     private string input = "";
-    private string[] terms = [];
-    private CvMatch[] matches = [];
-    private MatchedSample[] samples = [];
+    private CvMatchEngine? engine;
+    private MatchReport? report;
+    private string[] terms => report?.Terms ?? [];
+    private CvMatch[] matches => report?.Matches ?? [];
+    private MatchedSample[] samples => report?.Samples ?? [];
 
     protected override Task OnInitializedAsync() => LoadAsync();
 
@@ -512,6 +513,7 @@
             profileLocation = data.Document.Profile?.Location;
             languages = data.Document.SpokenLanguages.ToArray();
             search = new(data);
+            engine = new(search);
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
         {
@@ -522,9 +524,7 @@
     private static string Pressed(bool value) => value ? "true" : "false";
     private void ClearResults()
     {
-        terms = [];
-        matches = [];
-        samples = [];
+        report = null;
         included.Clear();
         printFailed = false;
         foreach (var key in minimums.Keys.Except(search!.Parse(input), StringComparer.OrdinalIgnoreCase).ToArray())
@@ -548,11 +548,9 @@
 
     private void Run()
     {
-        terms = search!.Parse(input);
+        report = engine!.Evaluate(new(input, Minimums: minimums));
         input = string.Join(", ", terms);
-        matches = search!.Find(terms, minimums);
         Suggest();
-        samples = search.FindSamples(matches, terms).OrderByDescending(s => s.Skills.Length).ToArray();
         focusReport = terms.Length > 0;
     }
 

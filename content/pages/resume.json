@@ -579,8 +579,8 @@
                         "Business process automation": {},
                         "Business systems": {}
                     },
-                    "description": "I helped connect HSB’s apartment transfer service to existing systems and other services in the modernisation programme.",
-                    "longDescription": "When I joined HSB’s apartment transfer project, the team had already designed much of the backend. I worked on bringing records from existing databases into our service, which exchanged messages with services other teams were building.",
+                    "description": "I worked on integrating HSB’s apartment ownership transfer service with existing databases and other services in its new business system.",
+                    "longDescription": "Transferring ownership of an apartment was one of several business processes being modernised at HSB. Our team was responsible for the application supporting that process.\n\nMuch of the backend had already been designed by the time I came on board. My work involved importing records from existing databases and integrating our service with other parts of the system, including shared services for customer information.\n\nEach team developed its own services, and much of the communication between them was asynchronous. This also influenced how we worked together when developing and testing new functionality.",
                     "achievements": [
                         {
                             "title": "Service messaging",

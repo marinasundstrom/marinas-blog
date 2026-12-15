@@ -2946,9 +2946,24 @@
             "type": "Exploration",
             "subtitle": "Cross-platform app and Web API",
             "description": "I built a sample app to explore how a Blazor interface could work alongside native mobile features. The app included QR code scanning, image uploads and a paginated list of people.",
+            "longDescription": "I’d been working on a concept app for a friend and wanted to explore .NET MAUI Blazor Hybrid in a project of my own. I also wanted to give a tech talk showing how I’d combined the technologies.\n\nI built a sample app using Fluent UI components and connected it to an ASP.NET Core Web API backed by PostgreSQL. I explored how Blazor components could work alongside native mobile features such as QR code scanning and image uploads.\n\nI ran the app on iPhone, Android and macOS through Mac Catalyst. In the recorded talk, I walked through how the Blazor interface communicated with the Web API.",
+            "achievements": [
+                {
+                    "title": "Hybrid application development",
+                    "description": "Combined Blazor components with native mobile functionality using .NET MAUI."
+                },
+                {
+                    "title": "API integration",
+                    "description": "Connected the application to an ASP.NET Core Web API using OpenAPI and NSwag."
+                },
+                {
+                    "title": "Technical demonstration",
+                    "description": "Recorded a walkthrough of the application and its integration with the backend."
+                }
+            ],
             "startDate": "2024-02",
             "endDate": "2025-01",
-            "repositorySkills": ["Blazor", "ASP.NET Core", ".NET MAUI", "Mobile development"],
+            "repositorySkills": ["Blazor", "ASP.NET Core", ".NET MAUI", "Mobile development", "Fluent UI", ".NET MAUI Community Toolkit"],
             "repository": "https://github.com/marinasundstrom/MyMauiBlazorApp",
             "skills": {
                 ".NET MAUI": {
@@ -2962,6 +2977,13 @@
                 "Mobile development": {
                     "keySkill": true,
                     "description": "I added QR code scanning and image uploads to the mobile app."
+                },
+                "Fluent UI": {
+                    "description": "I used Fluent UI components for the people list and the dialog for adding a person."
+                },
+                ".NET MAUI Community Toolkit": {},
+                "Technical Communication": {
+                    "description": "I recorded a tech talk showing how I combined Blazor, .NET MAUI and an ASP.NET Core Web API."
                 },
                 "C#": {},
                 ".NET": {},

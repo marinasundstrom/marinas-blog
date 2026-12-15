@@ -997,6 +997,28 @@
                     "Type": "UsedFor"
                 }
             }
+        },
+        "Fluent UI": {
+            "Comment": "I used Fluent UI components in a Blazor Hybrid app for mobile and desktop.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Blazor": {
+                    "Type": "Related"
+                }
+            }
+        },
+        ".NET MAUI Community Toolkit": {
+            "Comment": "I used the .NET MAUI Community Toolkit in my Blazor Hybrid sample app.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                ".NET MAUI": {
+                    "Type": "Related"
+                }
+            }
         }
     },
     "System integration and messaging": {
@@ -2711,7 +2733,7 @@
             ]
         },
         "Technical Communication": {
-            "Comment": "I recorded technical walkthroughs of service discovery in English and Swedish.",
+            "Comment": "I recorded walkthroughs of service discovery in English and Swedish and a tech talk on combining .NET MAUI, Blazor and a Web API.",
             "Contexts": [
                 "Independent"
             ]

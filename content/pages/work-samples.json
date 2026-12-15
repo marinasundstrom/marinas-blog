@@ -86,6 +86,12 @@
         "url": "https://www.youtube.com/watch?v=LJtzuaxEjA0",
         "projects": ["yourbrand"]
     },
+    "agent-recruiter-demo": {
+        "title": "Agent Recruiter walkthrough",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=PwTOJAMI2eM",
+        "projects": ["agent-recruiter"]
+    },
     "access-control-push": {
         "title": "Access Control · Push notifications",
         "type": "TechnicalVideo",

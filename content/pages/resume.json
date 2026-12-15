@@ -2653,6 +2653,16 @@
         },
         {
             "id": "agent-recruiter",
+            "screenshots": [
+                {
+                    "src": "/assets/projects/agent-recruiter-criteria.png",
+                    "alt": "Agent Recruiter’s match criteria screen with a technology and years of experience selected."
+                },
+                {
+                    "src": "/assets/projects/agent-recruiter-match.png",
+                    "alt": "A sample candidate card ready for review in Agent Recruiter’s swipe interface."
+                }
+            ],
             "title": "Agent Recruiter",
             "type": "HiringAssessment",
             "subtitle": "Cross-platform recruitment matching application",

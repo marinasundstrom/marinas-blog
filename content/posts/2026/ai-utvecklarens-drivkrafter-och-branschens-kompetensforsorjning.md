@@ -17,8 +17,6 @@ tags: [Education, Learning, Competence development, Organization]
 language: sv
 ---
 
-# AI, utvecklarens drivkrafter och branschens kompetensförsörjning
-
 Jag har länge funderat över vad som driver oss som utvecklar programvara. Vad får oss att vilja lära oss något nytt, och varför fastnar vi för så olika saker? Sedan jag själv började använda generativ AI har jag också funderat över hur den förändrar våra möjligheter att utvecklas i yrket.
 
 Det som till slut fick mig att skriva den här artikeln var alla inlägg jag läst på LinkedIn om AI-transformation. Många argumenterar för vikten av att anamma AI, förändra våra arbetssätt och utbilda människor i att använda tekniken. De lyfter fram både möjligheterna och de utmaningar som branschen står inför, samtidigt som de medger att vi fortfarande håller på att utforska AI som verktyg och förstå konsekvenserna av dess användning.

@@ -41,7 +41,19 @@ For selected experiences, use `selectionReason` to invite readers into the
 article. Pick a contribution or a moment that shows what made the role
 worth highlighting. Leave room for the linked story to unfold.
 
-Write `longDescription` as the opening of a standalone article. Let the
+Each employment, assignment and project should tell a story that makes
+sense to someone arriving directly on that page.
+
+- An employment page gives an overview of my time with the organisation.
+  For consulting roles, show how the client assignments fit into that period.
+- A role or assignment page brings the work together. Explain what I was
+  responsible for, who I worked with and how the projects related to one
+  another. A reader should understand my contribution without opening them.
+- A project page gives the specific context for that piece of work. What
+  were we trying to do, what was already in place and what did I contribute?
+  Include enough background for a reader who hasn't visited the role page.
+
+Write `longDescription` as the opening of that article. Let the
 role or project suggest where to begin. At CellaVision, the reader enters
 the world of laboratory medicine. At CDON, the opening follows my interest
 in e-commerce to a larger marketplace. A team, a technical question or a
@@ -52,10 +64,13 @@ example, a consulting assignment at Nordengren AI grew into a full-time
 role. Keep recruitment details in `hiringContext` and avoid routinely
 opening with “I joined…” or repeating the employer and dates in the header.
 
-Read the opening together with the stories and key contributions. Give the
-reader enough context to follow them and save their examples and turning
-points for later. One paragraph may be enough. When the short summary
-already does the job, leave the longer field empty.
+There is no paragraph limit. Let the material determine the length. When
+the short summary already does the job, leave the longer field empty.
+When the opening carries the whole narrative, give it room to develop.
+When stories follow, read them in page order, using the versions shown on
+that page. Check the transition into the first story and what each story
+adds. Keep the context readers need and let the stories tell the details
+in their own words.
 
 For independent projects, distinguish what the application does from what
 prompted me to build it. When the history needs context, start with who

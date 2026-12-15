@@ -2007,8 +2007,8 @@
             "current": false,
             "startDate": "2012-01-01",
             "endDate": "2012-06-01",
-            "description": "During my internship at Ericsson, I worked on the mobile side of a university project on electric vehicle charging.",
-            "longDescription": "As part of my Software Engineering studies at Blekinge Institute of Technology, I spent my final semester at Ericsson in Karlskrona working on an electric vehicle charging prototype with a group of fellow students.\n\nWe had access to a charging station at Ericsson’s office and used it to explore how different parts of a charging system could work together. My responsibility was to explore how drivers could use their mobile phones to pay for charging.",
+            "description": "I developed mobile payment prototypes as part of a student team exploring electric vehicle charging at Ericsson.",
+            "longDescription": "For my final semester at Blekinge Institute of Technology, I spent six months at Ericsson in Karlskrona alongside a group of fellow Software Engineering students.\n\nWe had a charging station at the office and an opportunity to explore what an electric vehicle charging service could look like. While my teammates worked on the web portal and the integration with Ericsson’s device management software, I focused on how drivers could pay for charging using their mobile phones.",
             "projects": [
                 {
                     "id": "ev-charging",

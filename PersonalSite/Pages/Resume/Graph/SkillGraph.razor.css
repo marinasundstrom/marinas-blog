@@ -740,8 +740,11 @@
     }
 }
 
+.skill-graph ::deep .graph-project-links button { font: inherit; }
+
 .skill-graph ::deep .graph-project-links {
     display: flex;
+    align-items: baseline;
     flex-wrap: wrap;
     gap: .35rem .75rem;
     margin-top: .65rem;

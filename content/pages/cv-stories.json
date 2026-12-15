@@ -188,7 +188,8 @@
         "title": "Being part of the R&D team as a consultant",
         "topics": ["Teamwork", "Product development"],
         "experiences": ["experience:AXIS Communications:2017-05-01:Web Developer"],
-        "skills": ["Product Engineering", "Frontend development"],
+        "projects": ["experience:AXIS Communications:2017-05-01:Web Developer:project:1:Door Station"],
+        "skills": ["Product Engineering", "Frontend development", "React", "Redux"],
         "paragraphs": [
             "What I remember most about working in Axis New Business is how easy it was to join in. I was there on a consulting assignment, and my colleagues included me in discussions about the products as readily as they did in discussions about the code.",
             "My part was the web interface. On the access controllers, that meant working out which settings an installer needed for a particular lock. On the Door Station, we were building a new installer interface in React. In both cases I needed to understand what the device could do and how someone would use it.",

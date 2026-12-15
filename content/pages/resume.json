@@ -3395,6 +3395,17 @@
                         "Prototyping": {}
                     },
                     "description": "I started an experimental rewrite of Österlentracker to explore how the site could feel more like a community. I tried an early version of ASP.NET Core, but it wasn’t ready for what we needed, so we never shipped the rewrite.",
+                    "longDescription": "With the live lightning map and SMS notification service in place, I began exploring how Österlentracker could become a place for people who shared an interest in thunderstorms and local weather.\n\nI started building a new version of the website using an early release of ASP.NET Core. It was also an opportunity to experiment with SignalR for real-time updates and Entity Framework with PostgreSQL for data storage.",
+                    "achievements": [
+                        {
+                            "title": "Application prototype",
+                            "description": "Developed an experimental replacement for the existing website using ASP.NET Core."
+                        },
+                        {
+                            "title": "Real-time communication",
+                            "description": "Explored using SignalR to deliver live updates to connected browsers."
+                        }
+                    ],
                     "skills": {
                         "C#": {},
                         ".NET": {},

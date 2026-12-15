@@ -20,9 +20,21 @@
         "projects": ["independent:osterlentracker-community", "independent:osterlentracker"],
         "skills": ["ASP.NET Core", "SignalR", "Entity Framework", "PostgreSQL"],
         "paragraphs": [
-            "I wondered what Österlentracker might look like if the people following the storms could also take part in a community. I started a separate version of the site to try out that idea.",
-            "I used an early build of ASP.NET Core, tried SignalR for live updates and used Entity Framework to work with PostgreSQL. At the time, ASP.NET Core wasn’t ready for what we needed, so we kept the existing site and left the rewrite as a prototype."
-        ]
+            "I built a separate prototype for Österlentracker, a local lightning tracker. I tried SignalR for live updates and used Entity Framework to work with PostgreSQL.",
+            "We already had a working site that people used to follow storms. When it came to replacing it, the version of ASP.NET Core I’d been working with was still too early for what we needed. We kept the original site running and never put my rewrite into production."
+        ],
+        "perspectives": {
+            "independent:osterlentracker-community": {
+                "paragraphs": [
+                    "We already had a working site that people used to follow storms. When it came to replacing it, the version of ASP.NET Core I’d been working with was still too early for what we needed. We kept the original site running and never put my rewrite into production."
+                ]
+            },
+            "independent:osterlentracker": {
+                "paragraphs": [
+                    "We already had a working site that people used to follow storms. When it came to replacing it, the version of ASP.NET Core I’d been working with was still too early for what we needed. We kept the original site running and never put my rewrite into production."
+                ]
+            }
+        }
     },
     "tplink-refactoring": {
         "title": "A refactoring that never made it into Git",

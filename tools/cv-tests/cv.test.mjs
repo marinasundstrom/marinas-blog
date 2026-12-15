@@ -215,3 +215,37 @@ test("the active Graph tab resets the overview from an article or a filtered gra
     await tab.press("Enter");
     await checkOverview();
 });
+
+test("role articles link both ways across the timeline even with roles hidden on the graph", async t => {
+    const route = "/cv/graph/experience/hsb-2022-04-20-software-developer?types=skill";
+    const page = await open(t, route);
+    await page.setViewportSize({ width: 375, height: 820 });
+    const nav = page.getByRole("navigation", { name: "Browse roles" });
+    await nav.first().waitFor({ timeout: 15000 });
+    assert.equal(await nav.count(), 2);
+    const previous = nav.first().getByRole("link", { name: /Previous role/ });
+    assert.match(await previous.innerText(), /\d{4}-\d{2}/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await previous.click();
+    assert.notEqual(new URL(page.url()).pathname, route.split("?")[0]);
+    assert.equal(new URL(page.url()).searchParams.get("types"), "skill");
+    await nav.last().getByRole("link", { name: /Next role.*HSB/ }).click();
+    assert.equal(page.url(), new URL(route, page.url()).href);
+});
+
+test("role navigation stops at the oldest and newest roles", async t => {
+    const page = await open(t, "/cv/graph/experience/hsb-2022-04-20-software-developer");
+    const nav = page.getByRole("navigation", { name: "Browse roles" }).first();
+    await nav.waitFor({ timeout: 15000 });
+    for (const direction of ["prev", "next"]) {
+        const visited = new Set([page.url()]);
+        const link = nav.locator('a[rel="' + direction + '"]');
+        while (await link.count()) {
+            await link.click();
+            assert.ok(!visited.has(page.url()), "role navigation should not loop");
+            visited.add(page.url());
+        }
+        assert.ok(visited.size > 1);
+        assert.equal(await nav.getByRole("link").count(), 1);
+    }
+});

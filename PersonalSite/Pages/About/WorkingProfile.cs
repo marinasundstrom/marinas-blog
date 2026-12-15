@@ -2,6 +2,7 @@ namespace PersonalSite.Pages.About;
 
 internal sealed record WorkingProfile(
     string Introduction,
+    string[] Contribution,
     ProfessionalStrength[] Strengths,
     string[] Approach,
     string[] Preferences);

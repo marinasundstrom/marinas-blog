@@ -19,6 +19,15 @@
     {
         <AboutHeader Title="Working with me" Summary="@profile.Introduction" ShowWorkingProfile="false" />
         <section>
+            <h2>What I bring</h2>
+            <div>
+                @foreach (var paragraph in profile.Contribution)
+                {
+                    <p>@paragraph</p>
+                }
+            </div>
+        </section>
+        <section>
             <h2>What drives me</h2>
             <div>
                 @foreach (var strength in profile.Strengths)

@@ -1,5 +1,10 @@
 {
     "introduction": "For me, software development is creative work. I’m curious about how things work and how they affect the people who use them. My favourite part is working with someone who sees things differently and coming up with an idea neither of us would have had alone.",
+    "contribution": [
+        "I can help take an idea from an early conversation to working software. That might mean building something new, extending an existing product or finding a way to make different systems work together.",
+        "I enjoy moving between the details of the business, the experience of the person using the software and the technical decisions behind it. I’m particularly drawn to work where I can contribute to all three.",
+        "Whether I’m joining a team or working with you on a particular project, I like having a part in shaping what we build."
+    ],
     "strengths": [
         {
             "name": "Looking at both sides of the screen",

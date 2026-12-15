@@ -545,8 +545,18 @@
         "period": "2021–2022",
         "sortDate": "2022",
         "timelinePeriods": [{"start": 2021, "end": 2022}],
+        "experiences": ["experience:Skymill:2021-12-16:Software Engineer"],
         "projects": ["independent:yourbrand"],
         "skills": ["System Design"],
+        "perspectives": {
+            "experience:Skymill:2021-12-16:Software Engineer": {
+                "title": "How consulting gave me a starting point for YourBrand",
+                "paragraphs": [
+                    "I thought about what a consultancy like Skymill might need. A manager could use Showroom to introduce a consultant to a prospective client. Once the assignment started, the consultant could record hours in TimeReport, and the firm could invoice the client through Finance App.",
+                    "I brought those three applications together in a single portal as part of my own project, YourBrand."
+                ]
+            }
+        },
         "paragraphs": [
             "I’d built Finance App, Product Catalog and TimeReport as separate applications using Blazor and ASP.NET Core. While consulting at Skymill, I saw a group of interns working on a business system. It got me thinking about how my own applications could work together.",
             "A consulting business gave me a concrete example. Showroom could present consultants to customers, TimeReport could record their hours and Finance App could handle invoicing.",

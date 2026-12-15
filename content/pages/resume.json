@@ -664,18 +664,25 @@
             "startDate": "2022-01-11",
             "endDate": "2022-03-20",
             "description": "I investigated how to handle pet insurance claims in Trygg-Hansa’s existing claims management system.",
-            "longDescription": "I joined Trygg-Hansa through Skymill to investigate what it would take to support pet insurance in an established claims management system. We worked with a team of consultants based in India.\n\nPart of the investigation involved understanding how answers to a questionnaire determined the subsequent processing of a claim. I followed that logic through the desktop application and its underlying services, looking at how introducing a new insurance product would affect the databases and scheduled batch jobs.",
+            "longDescription": "After the merger with Moderna Försäkring, pet insurance became part of Trygg-Hansa’s offering. I joined Trygg-Hansa through Skymill to work on adding support for pet insurance claims to the existing claims management application.\n\nWe worked with a team of consultants based in India. My part was to trace how the application handled a claim, including how it used the answers to a questionnaire.",
             "skills": {},
             "projects": [
                 {
                     "id": "0:Claims management",
-                    "title": "How questionnaire answers affect claims processing",
+                    "title": "Pet insurance claims management",
                     "contexts": {
                         "Internal systems": {},
                         "Established product": {},
                         "Business systems": {}
                     },
-                    "description": "I traced how answers to a claims questionnaire affected processing across the desktop application and its services. I also examined how adding pet insurance would affect the databases and batch jobs.",
+                    "description": "I traced how the claims application processed questionnaire answers as part of our work to support pet insurance.",
+                    "longDescription": "Our goal was to support pet insurance throughout the claims application, including the questionnaire. To understand how the existing process worked, we followed the answers from the screens where users entered them down to the services that processed them.\n\nThat meant working through several layers of legacy code. I traced the flow from the WPF views through their view models to the WCF services, following how the application used AutoMapper to move data between objects.",
+                    "achievements": [
+                        {
+                            "title": "Claims processing investigation",
+                            "description": "I traced how the application used questionnaire answers across the WPF views, view models and WCF services."
+                        }
+                    ],
                     "skills": {
                         ".NET": {},
                         "C#": {
@@ -686,10 +693,6 @@
                             "keySkill": true
                         },
                         "SQL": {
-                            "keySkill": true
-                        },
-                        "Batch Processing": {
-                            "description": "Investigated the implications of claims workflow changes for batch processing.",
                             "keySkill": true
                         },
                         "WCF": {

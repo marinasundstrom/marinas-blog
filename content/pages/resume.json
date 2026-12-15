@@ -1454,8 +1454,8 @@
                         "Regulatory requirements": {},
                         "Established product": {}
                     },
-                    "description": "I worked on the WCF backend and the C++ desktop application for CellaVision’s automated blood-cell analysis system.",
-                    "longDescription": "At the heart of CellaVision’s system was a camera the company had developed in-house, paired with software trained to recognise blood cells using machine learning.\n\nI worked across the full stack, from the WCF backend service to the desktop application built in C++ with MFC. I was there during a trial for FDA approval and even got to test the software with real blood samples.",
+                    "description": "I contributed to both the .NET backend and the native C++ desktop application of a medical device for automated blood-cell analysis.",
+                    "longDescription": "At the heart of CellaVision’s system was a camera developed in-house, paired with software trained to recognise and classify blood cells using machine learning.\n\nThe application combined native C++ and managed .NET components. I worked across both environments, developing functionality in the desktop application built with Microsoft Foundation Classes (MFC) and in the backend services implemented using Windows Communication Foundation (WCF).\n\nMy time on the project coincided with a trial for FDA approval.",
                     "skills": {
                         "Full-Stack Development": {},
                         ".NET": {},
@@ -1467,9 +1467,6 @@
                         },
                         "MFC": {},
                         "WCF": {
-                            "keySkill": true
-                        },
-                        "Silverlight": {
                             "keySkill": true
                         },
                         "MVVM": {},

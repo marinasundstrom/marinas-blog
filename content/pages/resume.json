@@ -1139,8 +1139,8 @@
             "current": false,
             "startDate": "2018-04-01",
             "endDate": "2018-11-30",
-            "description": "I developed Windows software for managing Axis cameras and investigated contract testing for shared services.",
-            "longDescription": "Having previously worked at Axis on access control and intercom products, I returned through ESSIQ to work on camera management software for small businesses.\n\nThe team was preparing the existing Windows application for a transition to cloud services. I worked on the WPF interface and also investigated how contract testing could help teams evolve shared services without breaking the applications that depended on them.",
+            "description": "I developed features for a Windows camera management application and explored consumer-driven contract testing as part of a transition to cloud services.",
+            "longDescription": "I returned to Axis Communications through ESSIQ, this time joining a team developing camera management software for small businesses. My previous assignment at Axis had involved embedded web interfaces. Here, I was working with desktop applications in C# and WPF.\n\nI joined during a transition towards cloud services. Alongside the product development work, I investigated how teams could maintain compatibility between applications and the services they depended on.",
             "achievements": [
                 {
                     "title": "Contract testing with Pact",
@@ -1188,25 +1188,6 @@
                         },
                         "Desktop application development": {
                             "description": "I developed features for the Windows camera management application."
-                        }
-                    },
-                    "businessArea": "Video Surveillance"
-                },
-                {
-                    "id": "camera-prototype-macos",
-                    "title": "Testing a camera management prototype on macOS",
-                    "contexts": {
-                        "Device management": {}
-                    },
-                    "description": "I helped a colleague test his GTK+ and Mono version of the camera management application on macOS.",
-                    "longDescription": "As a side project, a colleague at Axis rewrote the camera management application using GTK+ and Mono. He had tested it on Linux and wanted to know whether it would also run on macOS. I helped him test the prototype on my Mac.",
-                    "skills": {
-                        "Software Testing": {
-                            "keySkill": true,
-                            "description": "I tested a colleague’s GTK+ prototype on a second operating system."
-                        },
-                        "macOS": {
-                            "description": "I used my Mac to test the Mono version of the camera management application."
                         }
                     },
                     "businessArea": "Video Surveillance"

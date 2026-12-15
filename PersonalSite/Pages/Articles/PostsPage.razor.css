@@ -44,7 +44,13 @@ h2 {
     margin-bottom: .65rem;
 }
 
-.author-bio > a {
+.author-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
+}
+
+.author-links a {
     color: var(--site-accent);
     font-weight: 600;
 }

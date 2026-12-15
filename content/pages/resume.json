@@ -550,6 +550,7 @@
             "startDate": "2022-04-20",
             "endDate": "2022-09-12",
             "description": "I worked in a small team developing the services behind HSB’s new process for transferring apartment ownership. We coordinated with other teams in the modernization programme.",
+            "longDescription": "I joined HSB through Nexer as part of a larger effort to modernise its business systems. Our team was responsible for the process of transferring ownership of an apartment from one person to another.\n\nMuch of the backend had already been designed when I joined. My work involved bringing data from existing systems into our service and connecting it to services other teams were developing. We used asynchronous messaging to exchange information between them.",
             "skills": {
                 "Entity Framework Core": {},
                 "Angular": {},

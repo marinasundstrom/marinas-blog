@@ -201,9 +201,9 @@
         "title": "Trying Scrum as a team",
         "topics": ["Agile development", "Knowledge sharing"],
         "experiences": ["experience:AXIS Communications:2017-05-01:Web Developer"],
-        "skills": ["Scrum"],
+        "skills": ["Scrum", "Kanban method"],
         "paragraphs": [
-            "When I joined the R&D team at Axis New Business, we were trying out Scrum. We held daily stand-ups, planned our work together and demonstrated what we had been working on.",
+            "When I joined the R&D team at Axis New Business, we were trying out Scrum. We held daily stand-ups, planned our work together and demonstrated what we had been working on. When the team was below full strength, for example during the holidays, we defaulted to Kanban.",
             "I particularly enjoyed the demos. They gave me an opportunity to see what my teammates had been working on and understand how our individual contributions fitted together. Seeing the progress we were making as a team was motivating."
         ]
     },

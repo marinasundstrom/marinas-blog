@@ -192,12 +192,12 @@
     border: 0;
     padding: .5rem 0;
     background: transparent;
-    color: var(--bs-link-color);
+    color: var(--site-accent);
     font-size: .875rem;
     font-weight: 500;
 }
 
-.skill-graph ::deep .graph-return:hover {
+.skill-graph ::deep .graph-return:is(:hover, :focus-visible) {
     text-decoration: underline;
 }
 
@@ -653,7 +653,7 @@
 }
 
 .skill-graph ::deep .graph-application-details summary {
-    color: var(--bs-link-color);
+    color: var(--site-accent);
     font-size: .875rem;
     padding-block: .5rem;
 }

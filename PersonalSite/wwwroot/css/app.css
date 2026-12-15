@@ -174,13 +174,19 @@ a {
   text-decoration: none;
 }
 
-:is(.graph-project-links, .project-links) > :is(a, button.btn-link) {
+/* Keep the CV link default weaker than navigation, badge and title styles. */
+:where(.resume-page, .explore-cv) a,
+.resume-container .btn-link {
   color: var(--site-accent);
-  text-decoration: none;
   text-underline-offset: .18em;
 }
 
-:is(.graph-project-links, .project-links) > :is(a, button.btn-link):is(:hover, :focus-visible) {
+.resume-container .btn-link {
+  text-decoration: none;
+}
+
+.resume-container .btn-link:is(:hover, :focus-visible),
+:where(.resume-page, .explore-cv) a:focus-visible {
   text-decoration: underline;
 }
 

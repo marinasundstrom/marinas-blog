@@ -1964,8 +1964,8 @@
                     "productId": "ericsson-ev-charging",
                     "startDate": "2012-06",
                     "endDate": "2012-08",
-                    "description": "I continued developing the mobile payment clients and contributed to the web portal for the charging prototype.",
-                    "longDescription": "Ericsson hired me for the summer to continue the electric vehicle charging project our university team had started in January.",
+                    "description": "I developed mobile payment applications and contributed to a web portal for an electric vehicle charging prototype.",
+                    "longDescription": "The prototype allowed drivers to top up an account and use their balance to pay for charging from their mobile phones.\n\nI continued developing the mobile clients using JavaScript and Apache Cordova, exploring how the same application could run on different mobile platforms. I also began working on the web portal, which had originally been developed by other members of our university team.",
                     "contexts": {
                         "Prototyping": {},
                         "Scrum trial": {},

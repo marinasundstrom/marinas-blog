@@ -1774,7 +1774,7 @@
                     "contexts": {
                         "Internal systems": {}
                     },
-                    "description": "I updated the Node.js backend of the ticketing and incident management system to read custom fields from a database.",
+                    "description": "I worked on the system my colleagues used to manage support tickets and incidents, helping connect it to the broadband register.",
                     "longDescription": "Teleservice provided IT support to businesses and municipalities alongside its broadband and fibre services. My colleagues used an internal ticketing and incident management system to handle incoming support requests.\n\nI contributed to the integration between the ticketing system and the broadband register. I also extended the existing Node.js backend to retrieve custom fields from the database.",
                     "skills": {
                         "JavaScript": {},

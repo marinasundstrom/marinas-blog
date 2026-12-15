@@ -1155,6 +1155,11 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const k = 1.5;
         svg.interrupt().call(zoom.transform, d3.zoomIdentity.translate(width / 2, height / 2).scale(k).translate(-node.x, -node.y));
     }
+    function followSelection() {
+        pendingCenter = simulation.alpha() > simulation.alphaMin();
+        centerSelected();
+    }
+
     function showSelection() {
         // A story link can lead to a node type hidden on the canvas.
         const type = nodesById.get(selectedId)?.type;
@@ -1178,8 +1183,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const prefix = [...before, completionLabel(node)].join(", ") + ", ";
         search.property("value", prefix + (after.length ? after.join(", ") + ", " : ""));
         selectNode(node.id);
-        pendingCenter = simulation.alpha() > simulation.alphaMin();
-        centerSelected();
+        followSelection();
         const input = search.node();
         input.focus({ preventScroll: true });
         input.setSelectionRange(prefix.length, prefix.length);
@@ -1196,8 +1200,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         readingArticle = true;
         showSelection();
         if (changed && enabledTypes.has(node.type)) {
-            pendingCenter = simulation.alpha() > simulation.alphaMin();
-            centerSelected();
+            followSelection();
         }
         if (!focusStory()) reveal(article, article.select("h1"));
     }
@@ -1250,7 +1253,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 if (enabledTypes.has("story") && nodesById.has(storyId)) selectedId = storyId;
                 storyHash = "";
                 showSelection();
-                centerSelected();
+                followSelection();
                 reveal(selection, svg);
             });
         button.append("span").attr("aria-hidden", "true").text("← ");
@@ -1597,6 +1600,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
         nodeSelection.call(d3.drag().touchable(false)
             .on("start", (event, d) => {
+                pendingCenter = false;
                 hidePreview();
                 if (!event.active)
                     simulation.alphaTarget(0.3).restart();

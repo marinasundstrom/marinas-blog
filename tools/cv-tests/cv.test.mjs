@@ -250,3 +250,19 @@ test("role navigation stops at the oldest and newest roles", async t => {
         assert.equal(await nav.getByRole("link").count(), 1);
     }
 });
+
+test("Back to graph keeps the selected node centered while the layout moves", async t => {
+    const page = await open(t, "/cv/graph");
+    const node = page.locator('.graph-node[aria-label="Blazor, Skill"]');
+    await node.press("Enter", { timeout: 15000 });
+    await page.getByRole("link", { name: "Read article", exact: true }).click();
+    await page.locator(".graph-info-top").getByText("Back to graph").click();
+    const offset = await node.locator("circle").evaluate(async circle => {
+        for (let i = 0; i < 10; i++) await new Promise(requestAnimationFrame);
+        const graph = circle.ownerSVGElement.getBoundingClientRect();
+        const point = circle.getBoundingClientRect();
+        return Math.hypot(point.left + point.width / 2 - graph.left - graph.width / 2,
+            point.top + point.height / 2 - graph.top - graph.height / 2);
+    });
+    assert.ok(offset < 1, `Selected node drifted ${offset}px from the center`);
+});

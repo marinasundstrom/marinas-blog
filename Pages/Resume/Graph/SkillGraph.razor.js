@@ -1622,9 +1622,13 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             .attr("font-size", 10)
             .attr("fill", "currentColor");
 
+        // Layout ticks can move nodes across a stationary pointer during keyboard navigation.
         nodeSelection.on("pointerenter.preview", function (event, d) {
+            if (previewAnchor === document.activeElement) return;
             if (event.pointerType !== "touch" && !event.buttons) queuePreview(this, d);
-        }).on("pointerleave.preview", hidePreview)
+        }).on("pointerleave.preview", () => {
+            if (previewAnchor !== document.activeElement) hidePreview();
+        })
             .on("focus.preview", function (_, d) { showPreview(this, d); })
             .on("blur.preview", hidePreview);
 

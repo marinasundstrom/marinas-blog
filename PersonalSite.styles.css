@@ -148,7 +148,8 @@ li[b-638r5waivc] { margin-top: .6rem; }
 }
 
 @media (min-width: 768px) {
-    time + span[b-ul0t4b776x]::before {
+    time + span[b-ul0t4b776x]::before,
+    span + span[lang][b-ul0t4b776x]::before {
         content: "·";
         margin-inline: -.65rem .4rem;
     }

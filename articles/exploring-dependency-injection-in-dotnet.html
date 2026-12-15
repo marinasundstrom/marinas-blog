@@ -33,12 +33,12 @@
 
 <!-- %%-PRERENDERING-HEADOUTLET-BEGIN-%% -->
 <title>Exploring dependency injection in .NET | Marina Sundstr&#xF6;m</title><link rel="canonical" href="https://www.sundstrom.dev/articles/exploring-dependency-injection-in-dotnet" />
-        <meta property="og:url" content="https://www.sundstrom.dev/articles/exploring-dependency-injection-in-dotnet" /><meta name="description" content="A practical exploration of dependency injection and inversion of control in .NET, covering service registration, resolution, lifetimes, scopes and keyed services introduced in .NET 8. The article also demonstrates integration with ASP.NET Core and alternative service containers such as Autofac.&#xA;" />
+        <meta property="og:url" content="https://www.sundstrom.dev/articles/exploring-dependency-injection-in-dotnet" /><meta lang="en" name="description" content="A practical exploration of dependency injection and inversion of control in .NET, covering service registration, resolution, lifetimes, scopes and keyed services introduced in .NET 8. The article also demonstrates integration with ASP.NET Core and alternative service containers such as Autofac.&#xA;" />
     <meta name="author" content="Marina Sundstr&#xF6;m" />
 
     <meta property="og:site_name" content="Marina Sundstr&#xF6;m" />
-    <meta property="og:title" content="Exploring dependency injection in .NET" />
-    <meta property="og:description" content="A practical exploration of dependency injection and inversion of control in .NET, covering service registration, resolution, lifetimes, scopes and keyed services introduced in .NET 8. The article also demonstrates integration with ASP.NET Core and alternative service containers such as Autofac.&#xA;" />
+    <meta lang="en" property="og:title" content="Exploring dependency injection in .NET" />
+    <meta lang="en" property="og:description" content="A practical exploration of dependency injection and inversion of control in .NET, covering service registration, resolution, lifetimes, scopes and keyed services introduced in .NET 8. The article also demonstrates integration with ASP.NET Core and alternative service containers such as Autofac.&#xA;" />
     <meta property="og:type" content="article" />
     <meta name="image" property="og:image" content="https://www.sundstrom.dev/assets/sundstrom-social.png" /><meta property="og:image:alt" content="Marina Sundstr&#xF6;m, software engineer &#xB7; sundstrom.dev" />
         <meta name="twitter:image:alt" content="Marina Sundstr&#xF6;m, software engineer &#xB7; sundstrom.dev" /><meta name="twitter:card" content="summary_large_image">
@@ -65,7 +65,7 @@
 <div b-prerendering-container inert style="position: fixed; inset: 0; overflow: auto;">
 <!-- %%-PRERENDERING-LOADER-END-%% -->
 <!-- %%-PRERENDERING-BEGIN-%% -->
-<div class="app-container bg-body" b-1vlcskuc8v><header class="navbar fixed-top" b-kujckncdpz><nav class="container" aria-label="Main navigation" b-kujckncdpz><a class="site-name" href="/" b-bnk4ztxn6j><svg viewBox="0 0 32 28" aria-hidden="true" b-bnk4ztxn6j><path d="M2 23 10 5 16 18 22 5 30 23" b-bnk4ztxn6j></path>
+<div class="app-container bg-body" lang="en" b-1vlcskuc8v><header class="navbar fixed-top" b-kujckncdpz><nav class="container" aria-label="Main navigation" b-kujckncdpz><a class="site-name" href="/" b-bnk4ztxn6j><svg viewBox="0 0 32 28" aria-hidden="true" b-bnk4ztxn6j><path d="M2 23 10 5 16 18 22 5 30 23" b-bnk4ztxn6j></path>
         <path d="M12 23h8" b-bnk4ztxn6j></path></svg>
     Marina Sundstr&#xF6;m</a>
         <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-menu" b-kujckncdpz><i class="fas fa-bars" aria-hidden="true" b-kujckncdpz></i></button>
@@ -97,11 +97,11 @@
     <main class="container flex-grow px-md-0" b-1vlcskuc8v><article class="content" b-1vlcskuc8v>
 
 <div class="main order-1 pb-5 container" itemscope itemtype="https://schema.org/BlogPosting" itemid="https://www.sundstrom.dev/articles/exploring-dependency-injection-in-dotnet" b-rzf0b107fz><link itemprop="url" href="https://www.sundstrom.dev/articles/exploring-dependency-injection-in-dotnet" b-rzf0b107fz /><link itemprop="mainEntityOfPage" href="https://www.sundstrom.dev/articles/exploring-dependency-injection-in-dotnet" b-rzf0b107fz /><meta itemprop="description" content="A practical exploration of dependency injection and inversion of control in .NET, covering service registration, resolution, lifetimes, scopes and keyed services introduced in .NET 8. The article also demonstrates integration with ASP.NET Core and alternative service containers such as Autofac.&#xA;" b-rzf0b107fz /><meta itemprop="inLanguage" content="en" b-rzf0b107fz />
-        <div class="intro" lang="en" b-rzf0b107fz><header b-9mdl8v1xx2><h1 class="post-title mb-2" itemprop="headline" b-9mdl8v1xx2>Exploring dependency injection in .NET</h1><div class="article-meta" b-ul0t4b776x><time itemprop="datePublished" datetime="2023-11-09" b-ul0t4b776x>9 Nov 2023</time><span b-ul0t4b776x>10 min read
+        <div class="intro" lang="en" b-rzf0b107fz><header b-9mdl8v1xx2><h1 class="post-title mb-2" itemprop="headline" b-9mdl8v1xx2>Exploring dependency injection in .NET</h1><div class="article-meta" lang="en" b-ul0t4b776x><time itemprop="datePublished" datetime="2023-11-09" b-ul0t4b776x>9 Nov 2023</time><span b-ul0t4b776x>10 min read
 
 </span><a href="http://127.0.0.1:5050/articles/exploring-dependency-injection-in-dotnet#comments" b-purompsrwu><i class="far fa-comment" aria-hidden="true" b-purompsrwu></i>
     <span class="disqus-comment-count" data-disqus-url="http://127.0.0.1:5050/articles/exploring-dependency-injection-in-dotnet" b-purompsrwu>Comments</span></a></div>
-    <div class="topics" b-acwqalhmfq><i class="fas fa-folder-open" aria-hidden="true" b-acwqalhmfq></i><span itemprop="about" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/topics/dotnet" b-acwqalhmfq><a href="/topics/dotnet" rel="tag" itemprop="url" b-acwqalhmfq><span itemprop="name" b-acwqalhmfq>.NET</span></a></span><span itemprop="about" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/topics/software-architecture" b-acwqalhmfq><a href="/topics/software-architecture" rel="tag" itemprop="url" b-acwqalhmfq><span itemprop="name" b-acwqalhmfq>Software architecture</span></a></span></div></header></div>
+    <div class="topics" lang="en" b-acwqalhmfq><i class="fas fa-folder-open" aria-hidden="true" b-acwqalhmfq></i><span itemprop="about" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/topics/dotnet" b-acwqalhmfq><a href="/topics/dotnet" rel="tag" itemprop="url" b-acwqalhmfq><span itemprop="name" b-acwqalhmfq>.NET</span></a></span><span itemprop="about" itemscope itemtype="https://schema.org/DefinedTerm" itemid="https://www.sundstrom.dev/topics/software-architecture" b-acwqalhmfq><a href="/topics/software-architecture" rel="tag" itemprop="url" b-acwqalhmfq><span itemprop="name" b-acwqalhmfq>Software architecture</span></a></span></div></header></div>
 
         <div class="toc" b-ge6ftnqfbm><strong b-ge6ftnqfbm>On this page</strong>
     <button type="button" aria-expanded="false" aria-controls="TableOfContents" b-ge6ftnqfbm>On this page

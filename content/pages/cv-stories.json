@@ -75,14 +75,14 @@
             "Teleservice released Messenger after the product specialist and I had tested it. After I left Teleservice, the company sold BLIS, including Messenger and Programmer, to AddSecure."
         ]
     },
-    "teleservice-support-dashboard": {
-        "title": "Seeing support tickets as they came in",
+    "teleservice-support-systems": {
+        "title": "Beyond the broadband register",
         "topics": ["Internal tools", "System integration"],
         "experiences": ["experience:Teleservice Skåne AB:2014-08-01:System Developer"],
         "skills": ["System Integration", "Web development", "Node.js"],
         "paragraphs": [
             "Working on the broadband register, I got used to thinking in terms of customers and their connections. My colleagues in support had a wider view. A ticket might concern a fibre connection, but it could just as easily be about an IT service we managed for a business or a municipality.",
-            "I built a dashboard that brought customer information and incoming tickets together. I used PHP for the web interface and Node.js to push updates to the browser as tickets came in.",
+            "My work took me into both systems. I helped connect the broadband register to the ticketing system, where one of my changes was to make the Node.js backend read custom fields.",
             "One thing I liked about building internal tools at Teleservice was how close I was to the people using them. I could work directly with colleagues in other parts of the company, and an informal conversation was often enough to get an idea for an improvement."
         ]
     },

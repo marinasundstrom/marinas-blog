@@ -1559,8 +1559,8 @@
             "location": "Sjöbo, Sweden",
             "current": false,
             "selectedOrder": 5,
-            "selectedStory": "teleservice-support-dashboard",
-            "selectionReason": "After my internship, I continued developing BLIS and began building business systems for colleagues across Teleservice. These ranged from tools for provisioning broadband and fibre connections to a live dashboard for technicians handling support tickets.",
+            "selectedStory": "teleservice-support-systems",
+            "selectionReason": "After my internship, I continued developing BLIS and began working on business systems for colleagues across Teleservice. I maintained the broadband and fibre register and contributed to the system technicians used to handle support tickets.",
             "startDate": "2014-08-01",
             "endDate": "2016-03-01",
             "description": "I worked on BLIS alarm and automation applications, broadband provisioning and IT support tools.",
@@ -1586,7 +1586,7 @@
                     "keySkill": true
                 },
                 "Web development": {
-                    "description": "Developed a web interface for IT technicians and support staff to monitor incoming tickets and handle incidents.",
+                    "description": "Worked on the broadband register and the Node.js backend of the ticketing and incident management system.",
                     "keySkill": true
                 },
                 "Dependency Injection": {
@@ -1698,29 +1698,16 @@
                 },
                 {
                     "id": "ticketing-and-incidents",
-                    "title": "Live support ticket and incident dashboard",
+                    "title": "Support tickets and incident management",
                     "contexts": {
                         "Internal systems": {}
                     },
-                    "description": "I built a live dashboard for technicians and support staff to monitor incoming tickets and incidents.",
-                    "longDescription": "I developed a web interface that brought together customer registers and incident management systems. IT technicians and support staff across Teleservice used it to monitor incoming support tickets in real time and handle incidents.",
+                    "description": "I updated the Node.js backend of the ticketing and incident management system to read custom fields.",
                     "skills": {
-                        "System Integration": {
-                            "keySkill": true,
-                            "description": "Connected the web interface to customer registers and incident management systems."
-                        },
-                        "PHP": {
-                            "keySkill": true,
-                            "description": "Built the web interface in PHP."
-                        },
                         "JavaScript": {},
-                        "jQuery": {
-                            "description": "Used jQuery for interactive features in the ticketing interface."
-                        },
-                        "MySQL": {},
                         "Node.js": {
                             "keySkill": true,
-                            "description": "Used Node.js on the backend to provide real-time updates on incoming support tickets."
+                            "description": "Extended the existing backend to read custom fields."
                         }
                     }
                 }

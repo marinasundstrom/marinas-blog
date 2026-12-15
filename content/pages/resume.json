@@ -1287,8 +1287,8 @@
                     "title": "Axis Door Station – Web interface",
                     "startDate": "2017-05",
                     "endDate": "2018-04",
-                    "description": "I helped build the interface for installers setting up Axis Door Station devices.",
-                    "longDescription": "Alongside my work on access controllers, I helped build a new web interface for Axis Door Station, a network intercom. We used React and Redux for the interface and REST APIs to communicate with the device.",
+                    "description": "I contributed to a new embedded web interface for configuring Axis network intercoms, using React and Redux.",
+                    "longDescription": "Alongside my work on door controllers, I was involved in developing a new generation of web interfaces for Axis Door Station, a network intercom.\n\nThe two products gave me experience with different approaches to frontend development. On the door controllers, I worked with an established application built using Ractive.js and Backbone. For the Door Station, we were building a new interface using React and Redux, communicating with the device through REST APIs.",
                     "achievements": [
                         {
                             "title": "Date, time and network settings",
@@ -1300,11 +1300,13 @@
                             "keySkill": true
                         },
                         "React": {
-                            "description": "Contributed to the Door Station installer interface.",
+                            "description": "I learned React while building configuration screens for the Axis Door Station installer interface.",
                             "keySkill": true
                         },
                         "Frontend development": {},
-                        "Redux": {},
+                        "Redux": {
+                            "description": "I learned how to manage application state with Redux while working on the Door Station interface."
+                        },
                         "REST APIs": {},
                         "Hardware Integration": {}
                     },

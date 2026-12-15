@@ -2231,7 +2231,7 @@
             "current": true,
             "highlight": true,
             "description": "I’m building a programming language for .NET, along with its compiler, SDK and developer tools.",
-            "longDescription": "I’m building a language for .NET and the tools to write programs in it. One design question I keep coming back to is how to tell from the code that a value might be missing or an operation might fail.",
+            "longDescription": "I wanted to see how my ideas about programming languages would feel when I sat down to write a program. Building Raven and its compiler for .NET lets me try those ideas out. One question I keep coming back to is how to tell from the code that a value might be missing or an operation might fail.",
             "skills": {
                 "C#": {},
                 ".NET": {
@@ -2285,7 +2285,7 @@
             "current": true,
             "highlight": true,
             "description": "I’m building a business system that connects an online store with order handling, inventory and finance.",
-            "longDescription": "YourBrand is where I work out how to organise a business system. I started with two familiar situations. As a consultant, I reported hours that someone had to invoice. As a customer ordering food, I wondered how the choices I made on my phone reached the person preparing my order.",
+            "longDescription": "Working on the commerce platform at Nordengren AI left me with ideas I hadn’t had time to try. I wanted to learn how to organise a large business system by building one myself. With YourBrand, I could take the time to work through my own designs and see how well they held up as the system grew.",
             "skills": {
                 ".NET": {},
                 "ASP.NET Core": {
@@ -2735,7 +2735,7 @@
             "type": "Exploration",
             "subtitle": "Exploring e-commerce with Blazor",
             "description": "I built a Blazor shop to explore product variants, discounts and checkout using coffee and pastries.",
-            "longDescription": "I became interested in e-commerce during my Nordengren AI assignment and built a coffee shop as a side project. I used coffee and pastries to explore how to present product variants and discounts, then built a shopping basket and checkout in Blazor.",
+            "longDescription": "During my assignment at Nordengren AI, I became curious about how online shops work. I’d already used Blazor in Showroom, and I wanted to try it in a different setting. A menu of coffee and pastries gave me a way to experiment with product variants and discounts, then follow a purchase through the basket and checkout.",
             "startDate": "2020",
             "repository": "https://github.com/marinasundstrom/coffee-shop",
             "repositorySkills": ["Blazor", "ASP.NET Core", "C#", ".NET", "MediatR", "Bootstrap", "OpenAPI", "NSwag"],
@@ -2771,7 +2771,7 @@
             "type": "Exploration",
             "subtitle": "Checkout, discounts and receipts",
             "description": "I used a point-of-sale prototype to explore microservices and asynchronous messaging for the first time.",
-            "longDescription": "I started with a checkout screen where a cashier could add products to a cart. As I added customer records, discounts and receipts, I used the checkout flow to explore how separate services could work together. This was my first experiment with microservices and asynchronous messaging.",
+            "longDescription": "This was my first experiment with microservices and asynchronous messaging. I wanted to understand how separate services could work together, so I picked a familiar example. At a shop checkout, a cashier adds products to a basket, applies a discount and prints a receipt. How should I divide that work between services?",
             "startDate": "2021",
             "repository": "https://github.com/marinasundstrom/PointOfSale",
             "repositorySkills": ["Microservices", "Message-Driven Architecture", "MassTransit", "RabbitMQ", "Blazor", "ASP.NET Core", "C#", ".NET", "Docker"],
@@ -3000,7 +3000,7 @@
             "repositorySkills": ["Xamarin.Forms", "MVVM"],
             "repository": "https://github.com/marinasundstrom/AudioPlayer-18",
             "description": "I built a mobile remote for discovering Axis network speakers, controlling playback and managing speaker zones.",
-            "longDescription": "I built a cross-platform mobile app to discover Axis network speakers, control playback, browse music libraries and manage speaker zones. I started it as an independent side project during my web development assignment at Axis. Axis lent me a speaker so I could develop and test the app at home.",
+            "longDescription": "While I was working as a web developer at Axis, I wanted to see if I could control the network speakers from my phone. Axis lent me a speaker to take home, where I could try out my own ideas for a mobile remote. I built a cross-platform app that could find speakers on the network, browse music libraries and control playback in different zones.",
             "activities": [
                 {
                     "title": "Demo for the Axis team",
@@ -3278,7 +3278,7 @@
                 "Business systems": {}
             },
             "description": "I built a tool for consultants to maintain their profiles and for managers to present them to prospective clients.",
-            "longDescription": "Between assignments at ESSIQ, I wanted to make it easier for a manager to show a customer who was available for a job. I built a Blazor application where consultants could update their profiles and managers could share them with customers for feedback. The first version carried ESSIQ’s branding.",
+            "longDescription": "Between assignments at ESSIQ, I had time to experiment with Blazor and ASP.NET Core. I was interested in how to organise the code around the things people do in an application. I picked a setting I knew from consulting. A consultant keeps a profile up to date, a manager shares it with a prospective customer and the customer gives feedback.",
             "skills": {
                 "Software Architecture": {
                     "keySkill": true,
@@ -3521,7 +3521,7 @@
                 "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I drew on the accounting and invoicing work I’d done at Nordengren AI when I added invoicing to my bookkeeping app."
             },
             "description": "I built a bookkeeping application using the Swedish BAS chart of accounts. I later added invoicing, and the application became the basis for YourBrand’s finance module.",
-            "longDescription": "I used the Swedish BAS chart of accounts as the starting point for a bookkeeping application. My first design problem was how to show someone entering a transaction which accounts it affected.",
+            "longDescription": "A friend had been comparing bookkeeping tools and wanted to build his own. I’d worked on accounting and invoicing at Nordengren AI, and his idea made me curious. Did I understand bookkeeping well enough to build an application from scratch?",
             "skills": {
                 "ASP.NET Core": {
                     "keySkill": true
@@ -3568,6 +3568,7 @@
                 "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I drew on my experience modelling products for Nordengren AI’s commerce platform."
             },
             "description": "I built a product configurator to explore how customers could choose among product options and variants. I also explored when an offer price should replace the regular price.",
+            "longDescription": "I’d wanted to build a working product configurator for a long time. Coffee Shop and the commerce platform at Nordengren AI gave me a starting point. This time I wanted to design both sides of the same interaction, from how a shop defines the choices for a product to what a customer sees when they make a selection.",
             "skills": {
                 "User Experience": {},
                 "ASP.NET Core": {
@@ -3611,7 +3612,7 @@
                 "independent:finance-app": "I followed up Finance App and Product Catalog with a time reporting application using the same technologies."
             },
             "description": "I built a time reporting application for recording hours against project activities. It brought project membership, timesheets and expense reporting together.",
-            "longDescription": "I built TimeReport around the working week of a consultant. In the Blazor WebAssembly interface, I could record my hours against a project and add expenses for the same assignment.",
+            "longDescription": "I spent enough time filling in timesheets as a consultant to have a few ideas about how I’d design one. I wanted to be able to look back over a week and see which hours and expenses belonged to each assignment.",
             "skills": {
                 "ASP.NET Core": {
                     "keySkill": true
@@ -3658,7 +3659,7 @@
                 "independent:yourbrand": "I merged eShop’s storefront, administration portal and new sales and ordering modules back into YourBrand."
             },
             "description": "I brought product configuration, sales, ordering and finance together in an online store and its administration portal.",
-            "longDescription": "I wanted to follow an online purchase from both sides. What does a customer need to see at checkout, and what information does the person processing the order need afterwards?",
+            "longDescription": "I wanted to strip YourBrand down to the parts I needed to build an online store. Focusing on e-commerce gave me a chance to work through a single purchase from both sides. What does a customer need to see at checkout? Once the order comes in, what does the person running the shop need to do next?",
             "skills": {
                 "ASP.NET Core": {
                     "keySkill": true
@@ -3705,7 +3706,7 @@
                 "independent:yourbrand": "I merged the rewritten application modules back into YourBrand. The Azure deployment stayed separate."
             },
             "description": "I rewrote parts of eShop for .NET 8 and deployed the storefront and APIs on Azure Container Apps.",
-            "longDescription": "I rewrote parts of eShop for .NET 8 to explore how Azure services fit together. I wanted to set up the infrastructure myself, from deploying the storefront and APIs on Azure Container Apps to deciding which resources each service could access. In 2024 I brought application modules back into YourBrand and kept the Azure deployment separate.",
+            "longDescription": "I wanted to find out what it would take to run the YourBrand store in the cloud. I already had a working storefront in eShop, so I used it to try out .NET 8 and learn how to deploy and run the store myself on Azure.\n\nI moved the storefront to static server-side rendering with Blazor and deployed it alongside the APIs on Azure Container Apps. I had to decide which resources each service could access and when it needed to be running.",
             "skills": {
                 "Microsoft Azure": {
                     "keySkill": true,

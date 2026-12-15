@@ -407,12 +407,12 @@
         ]
     },
     "accounting-app-to-finance-app": {
-        "title": "Why I built my own bookkeeping app",
+        "title": "Designing the bookkeeping screen",
         "topics": ["Bookkeeping", "Interface design"],
         "projects": ["independent:finance-app"],
         "skills": ["Domain Modelling", "User Experience"],
         "paragraphs": [
-            "A friend had compared bookkeeping tools including Bokio and wanted to build his own. I’d worked on accounting and invoicing at Nordengren AI, and I wondered how far I could get if I started from scratch.",
+            "I started with the Swedish BAS chart of accounts. When someone entered a transaction, how could I show them which accounts it affected?",
             "I read up on bookkeeping and looked at how Bokio and Fortnox presented it to the person entering a transaction. As I modelled accounts, vouchers and entries, I used those examples to decide what to show on the bookkeeping screen.",
             "I called it Accounting App until I added invoicing. That was when I changed the name to Finance App. The work later became the basis for the finance module in YourBrand."
         ],
@@ -437,7 +437,7 @@
         "skills": ["Domain Modelling", "User Experience", "Blazor", "ASP.NET Core"],
         "paragraphs": [
             "I often went out to eat on my own. I’d sit there thinking about whatever I was building at the time. When I could order on my phone, I’d find myself looking at the restaurant’s app or website and thinking about how I’d build the same screen.",
-            "I’d wanted to build a product configurator for a long time. Those ordering screens gave me ideas for Product Catalog that I later carried into eShop and YourBrand.",
+            "Those ordering screens gave me ideas for Product Catalog that I later carried into eShop and YourBrand.",
             "The question was how to describe what a customer could buy. Should I list each variant as a separate choice, let the customer pick from groups of options, or combine the two approaches?",
             "I built the views and the logic for handling those choices in Blazor WebAssembly. The configurator got its product data from APIs I wrote in ASP.NET Core."
         ]
@@ -448,7 +448,7 @@
         "projects": ["independent:time-report"],
         "skills": ["Domain Modelling"],
         "paragraphs": [
-            "As a subcontractor, I sometimes had to report the same hours to several companies involved in an assignment. After entering the same information over and over, I became curious about how I’d design a timesheet myself.",
+            "As a subcontractor, I sometimes had to report the same hours to several companies involved in an assignment. I’d finish one timesheet and then sit down to enter the same information all over again.",
             "I worked backwards from the person filling in the timesheet. Which projects did they belong to? What activities could they report time against on each one? In the model I ended up with, each time entry belonged to an activity."
         ]
     },
@@ -461,7 +461,6 @@
         "projects": ["independent:yourbrand"],
         "skills": ["System Design"],
         "paragraphs": [
-            "Building the commerce platform at Nordengren AI left me with ideas I hadn’t had time to try. With YourBrand, I could take the time to think through my own designs and put them to the test in code. I wanted to learn how to organise a large business system by building one myself.",
             "I’d built Finance App, Product Catalog and TimeReport as separate applications using Blazor and ASP.NET Core. While consulting at Skymill, I saw a group of interns working on a business system. It got me thinking about how my own applications could work together.",
             "A consulting business gave me a concrete example. Showroom could present consultants to customers, TimeReport could record their hours and Finance App could handle invoicing.",
             "I brought Showroom, TimeReport and Finance App together behind one portal."
@@ -482,7 +481,7 @@
             }
         },
         "paragraphs": [
-            "I forked YourBrand to focus on running an online store. I called the fork eShop and left out the parts I didn’t need. I already had Product Catalog and Finance. Building the new modules for handling sales and orders gave me a way to bring those parts together around a purchase.",
+            "I forked YourBrand and kept two modules I already had, Product Catalog and Finance. To connect them, I built two more in eShop, one for sales and one for ordering.",
             "I built the storefront for customers and the administration portal for managing the store. I thought back to the restaurant ordering apps I’d used. A pizza was a useful example. I’d already explored how to define product options in Product Catalog. Now I had to work out how a customer’s choice of toppings changed the price and how those choices would appear on the order.",
             "By 2024, I wanted to keep developing the store and the rest of YourBrand in one place. Bringing the work back took some effort. I had to fit the changes I’d made in eShop back into the original modules and make them work consistently with the rest of YourBrand."
         ]

@@ -17,13 +17,13 @@ tags: [Education, Learning, Competence development, Organization]
 language: sv
 ---
 
-När jag läser artiklar om hur vi som utvecklare kan använda AI för att bredda vår kompetens känner jag ofta igen mig. Det är ju så jag själv använder AI. Men när jag tänker tillbaka på vad som fått mig att lära mig något nytt är det sällan kompetensutveckling i sig som varit målet.
+Jag har länge funderat över vad som driver oss som utvecklar programvara. Vad får oss att vilja lära oss något nytt, och varför fastnar vi för så olika saker? Sedan jag själv började använda generativ AI har jag också funderat över hur den förändrar våra möjligheter att utvecklas i yrket.
 
-En sommar när jag byggde ett eget kassasystem började jag till exempel studera kvitton från olika butiker. Jag ville att kvittona från mitt system skulle se ut som dem jag själv fick i handen när jag handlade. Vilka uppgifter fanns med? Hur hade butikerna valt att presentera dem?
+Det som till slut fick mig att skriva den här artikeln var alla inlägg jag läst på LinkedIn om AI-transformation. Många tar upp både möjligheterna med AI och svårigheterna med att införa tekniken i en organisation. Ändå får jag ibland känslan av att läsa en säljpitch. Resonemangen är så koncentrerade att de ofta tar slut precis där jag blir nyfiken.
 
-Så har det ofta gått till för mig. Jag har en idé om något jag vill bygga och upptäcker längs vägen hur mycket jag behöver ta reda på. Med AI kan jag i dag gå vidare med fler av de frågor som dyker upp.
+När jag till exempel läser om hur AI kan hjälpa utvecklare att bredda sin kompetens tänker jag på hur jag själv använder AI för att utforska frågor som dyker upp i mina egna projekt. Sedan försöker jag föreställa mig hur det skulle ha fungerat i några av de utvecklingsteam jag har arbetat i.
 
-Det är där jag fastnar när jag läser råden om att använda AI för att lära sig mer. Vad är det som väcker lusten att fördjupa sig i något från första början?
+Vilka frågor hade jag velat utforska där? Vilka hade jag haft tid att följa upp? Och vad hade mina kollegor velat använda den tiden till?
 
 ## Vad driver utvecklaren?
 
@@ -51,7 +51,11 @@ IT är ett enormt kunskapsområde. Utan en konkret frågeställning eller ett eg
 
 För många utvecklare växer intresset för nya tekniska områden fram genom arbetet, den konkreta tillämpningen och utbytet med kollegor. Det är inte nödvändigtvis en fråga om ambition, utan om vad som skapar mening och motivation.
 
-Mina egna projekt har fungerat som en struktur för mitt lärande. För andra fyller arbetsplatsen den funktionen.
+En sommar när jag byggde ett eget kassasystem började jag till exempel studera kvitton från olika butiker. Jag ville att kvittona från mitt system skulle se ut som dem jag själv fick i handen när jag handlade. Vilka uppgifter fanns med? Hur hade butikerna valt att presentera dem?
+
+Så har det ofta gått till för mig. Jag har en idé om något jag vill bygga och upptäcker längs vägen hur mycket jag behöver ta reda på. Med AI kan jag i dag gå vidare med fler av de frågor som dyker upp.
+
+På så sätt har mina egna projekt fungerat som en struktur för mitt lärande. För andra fyller arbetsplatsen den funktionen.
 
 Att erbjuda tillgång till kunskap är inte detsamma som att skapa förutsättningar för lärande. Det gäller såväl utbildningsplattformar som AI.
 

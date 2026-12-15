@@ -2075,7 +2075,7 @@
             "startDate": "2011-06-01",
             "endDate": "2012-01-01",
             "description": "I built the web component of a prototype exploring how game mechanics could support cardiac care.",
-            "longDescription": "Alongside my Software Engineering studies at Blekinge Institute of Technology, I worked part-time at BTH Innovation on a project exploring how game mechanics could be applied to cardiac care.\n\nThe project brought together people from software development and healthcare. I was responsible for developing the web component of the prototype, while other members of the team worked on the mobile application.",
+            "longDescription": "Could game mechanics encourage people to take a more active part in their cardiac care? That was the question behind a project I worked on alongside my Software Engineering studies at Blekinge Institute of Technology.\n\nAt BTH Innovation, I worked with a team that brought together software development and healthcare expertise. I developed the web component of the prototype using HTML and JavaScript, while my teammates worked on the mobile application.",
             "skills": {
                 "Web development": {
                     "keySkill": true

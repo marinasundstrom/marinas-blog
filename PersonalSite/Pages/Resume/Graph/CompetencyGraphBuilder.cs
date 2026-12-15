@@ -197,6 +197,7 @@ public static class CompetencyGraphBuilder
                 Link: project.Link,
                 LinkTitle: project.LinkTitle,
                 Repository: project.Repository,
+                RepositorySkills: project.RepositorySkills,
                 Article: new ArticleDetails(Achievements: project.Achievements, Activities: project.Activities,
                     LongDescription: project.LongDescription,
                     Awards: awards[id].ToArray(), HighlightedRelationships: project.HighlightedRelationships)

@@ -54,12 +54,16 @@
         {
             <div class="experience-description"><MarkdownView Content="@Model.Description" /></div>
         }
-        @if (samples.Length > 0 || !string.IsNullOrWhiteSpace(Model.Link))
+        @if (samples.Length > 0 || Model.Repository is not null || !string.IsNullOrWhiteSpace(Model.Link))
         {
             <div class="project-links mb-3">
                 @if (!string.IsNullOrWhiteSpace(Model.Link))
                 {
                     <a href="@Model.Link" target="_blank" rel="noopener noreferrer"><ResumeSectionLabel Icon="browser">@Model.LinkTitle</ResumeSectionLabel></a>
+                }
+                @if (Model.Repository is { } repository)
+                {
+                    <RepositoryLink Url="@repository" />
                 }
                 @foreach (var sample in samples)
                 {

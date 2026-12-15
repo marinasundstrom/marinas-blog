@@ -250,10 +250,16 @@ the matching projects. A sample never adds a match or affects the tailored CV.
 Role contexts are not automatically applied to every project. Record them on
 a project when the work supports that connection.
 
-Project articles use the existing `repository` URL for source code. Add
+Work projects and standalone projects share the same links. Set `repository`
+for the project’s source code. The link appears alongside the project website
+and media shortcuts in Graph and in the expanded CV entry. Only entries in
+`work-samples.json` count as work samples. Use `SourceCode` for a specific
+code example worth highlighting separately.
+
+Add
 `"repositorySkills": ["Blazor", "ASP.NET Core"]` alongside it only when the
-source or documentation demonstrates those skills. This makes the same repository
-available on those skill pages and in matching reports. Keep videos and articles
+source or documentation demonstrates those skills. Tagged repositories appear on
+those skill pages and alongside relevant project entries in Match. Keep videos and articles
 separately tagged. Prefer the repository root. Reserve file links for exceptional
 examples where a specific implementation matters and pin those to a commit SHA.
 Keep `link` for project websites. Run `python3 Processor/tests/cv_stories.py`

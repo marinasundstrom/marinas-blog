@@ -73,8 +73,12 @@ function appendKind(parent, node, label = nodeKind(node)) {
     return kind;
 }
 
+function repositoryIcon(url) {
+    return new URL(url).hostname === "github.com" ? "fab fa-github" : "oi oi-code";
+}
+
 function appendLinks(parent, node, reference, projectHeader = false) {
-    const links = [[node.linkTitle ?? "Project website", node.link], ["Source repository", node.repository, "code"],
+    const links = [[node.linkTitle ?? "Project website", node.link], ["Repository", node.repository, "code"],
         [reference?.title, reference?.href]]
         .filter(([, url]) => {
             try { return ["https:", "http:"].includes(new URL(url).protocol); }
@@ -86,7 +90,7 @@ function appendLinks(parent, node, reference, projectHeader = false) {
     for (const [label, url, icon = "browser"] of links) {
         const link = append(row, "a");
         const symbol = append(link, "span");
-        symbol.className = `oi oi-${icon}`;
+        symbol.className = icon === "code" ? repositoryIcon(url) : `oi oi-${icon}`;
         symbol.setAttribute("aria-hidden", "true");
         link.append(" " + label);
         link.href = url;
@@ -190,8 +194,7 @@ function relatedSamples(node, nodes) {
     for (const id of [node.id, ...(node.article?.specializations ?? [])]) {
         for (const project of nodes.get(id)?.sampleProjects ?? []) {
             for (const sample of project.samples) {
-                // Repository evidence is opt-in per skill.
-                if (sample.url === project.repository || !sample.projects?.length || seen.has(sample.url)) continue;
+                if (!sample.projects?.length || seen.has(sample.url)) continue;
                 seen.add(sample.url);
                 related.push(sample);
             }
@@ -219,21 +222,15 @@ function appendWorkSamples(article, node, nodes, open) {
         }
     }
     const related = relatedSamples(node, nodes);
-    if (!node.samples.length && !related.length) return;
+    const repositories = new Map((node.sampleProjects ?? [])
+        .filter(project => project.repository && project.repositorySkills?.includes(node.label))
+        .map(project => [project.repository, project]));
+    if (!node.samples.length && !related.length && !repositories.size) return;
     const section = append(article, "section");
     section.className = "graph-work-samples";
     if (node.samples.length) {
         sectionHeading(section, "Work samples");
-        const repositories = new Map();
-        const primary = [];
-        for (const sample of node.samples) {
-            const project = node.type === "skill" && sample.type === "SourceCode"
-                ? sampleProjects(sample, nodes).find(p => p.repository === sample.url) : null;
-            if (project) repositories.set(sample.url, project);
-            else primary.push(sample);
-        }
-        if (primary.length) appendSampleList(section, primary, node, nodes, open);
-        if (repositories.size) appendRepositories(section, repositories, open);
+        appendSampleList(section, node.samples, node, nodes, open);
     }
     if (related.length) {
         const details = append(section, "details");
@@ -241,12 +238,13 @@ function appendWorkSamples(article, node, nodes, open) {
         append(details, "p", "These samples come from projects where I used this skill or a specialization. They may focus on other parts of the work.");
         appendSampleList(details, related, node, nodes, open);
     }
+    if (repositories.size) appendRepositories(section, repositories, open);
 }
 
 function appendRepositories(section, repositories, open) {
     const group = append(section, "div");
     group.className = "sample-repositories";
-    append(group, "h3", `Repositories (${repositories.size})`);
+    sectionHeading(group, `Repositories (${repositories.size})`);
     const previewCount = 3;
     let parent = group;
     let count = 0;
@@ -273,13 +271,18 @@ function sampleProjects(sample, nodes) {
         nodes.get(id.startsWith("experience:") ? id : `independent:${id}`)).filter(Boolean);
 }
 
-function appendExampleSamples(item, project, samples) {
+function appendExampleSamples(item, repository, samples) {
     const row = item.append("div").attr("class", "graph-project-links example-samples");
-    row.append("span").text(samples.length === 1 ? "Work sample" : "Work samples");
+    if (repository) {
+        const link = row.append("a").attr("href", repository).attr("target", "_blank").attr("rel", "noopener noreferrer");
+        link.append("span").attr("class", repositoryIcon(repository))
+            .attr("aria-hidden", "true");
+        link.append("span").text("Repository");
+    }
+    if (samples.length) row.append("span").text(samples.length === 1 ? "Work sample" : "Work samples");
     for (const sample of samples) {
         const [kind, icon] = sampleTypes[sample.type] ?? ["Link", "link-intact"];
-        const label = sample.url === project.repository ? "Repository"
-            : sample.language ? `${kind} (${sample.language})`
+        const label = sample.language ? `${kind} (${sample.language})`
             : samples.some(other => other !== sample && other.type === sample.type) ? sample.title : kind;
         const link = row.append("a").attr("href", sample.url)
             .attr("aria-haspopup", sample.type === "TechnicalVideo" ? "dialog" : null)
@@ -482,15 +485,14 @@ function appendEvidence(article, node, nodes, open) {
 
 function appendNarrative(header, node, nodes, open) {
     const project = node.type === "project" || node.type === "independent-project";
-    const links = { ...node, repository: null };
-    if (project) appendLinks(header, links, node.article?.reference, true);
+    if (project) appendLinks(header, node, node.article?.reference, true);
     const description = node.article?.longDescription?.trim() || node.description;
     if (description) {
         for (const paragraph of description.split(/\n\s*\n/)) append(header, "p", paragraph);
     }
     if (node.article?.departureNote?.trim())
         append(header, "p", node.article.departureNote).className = "small text-body-secondary";
-    if (!project) appendLinks(header, links, node.article?.reference);
+    if (!project) appendLinks(header, node, node.article?.reference);
     const hiring = node.article?.hiringNote;
     if (hiring) {
         const section = append(header, "section");
@@ -607,7 +609,7 @@ export async function createGraph(container, data, canonicalPath, storyCatalog, 
         }
         if (edge.type !== "applied") continue;
         const project = nodes.get(edge.source);
-        if (!project?.samples.length || !["project", "independent-project"].includes(project.type)) continue;
+        if (!project || !["project", "independent-project"].includes(project.type)) continue;
         const skill = nodes.get(edge.target);
         (skill.sampleProjects ??= []).push(project);
     }
@@ -2162,7 +2164,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 row.append("span").attr("class", "oi oi-book").attr("aria-hidden", "true");
                 articleLink(row.node(), work, story.perspectives?.[work.id]?.title ?? story.title, openArticle, story.id);
             }
-            if (samples.length) appendExampleSamples(how, work, samples);
+            const repository = work.repositorySkills?.some(skill => skills.has(skill)) && work.repository;
+            if (samples.length || repository) appendExampleSamples(how, repository, samples);
             return how;
         }
 

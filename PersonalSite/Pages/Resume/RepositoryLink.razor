@@ -1,0 +1,7 @@
+<a href="@Url" target="_blank" rel="noopener noreferrer">
+    <i class="@(new Uri(Url).Host == "github.com" ? "fab fa-github" : "oi oi-code")" aria-hidden="true"></i> Repository
+</a>
+
+@code {
+    [Parameter, EditorRequired] public string Url { get; set; } = null!;
+}

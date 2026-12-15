@@ -36,7 +36,8 @@ public record GraphNode(
     ArticleDetails? Article = null,
     string? Logo = null,
     bool EmployerOnly = false,
-    ProjectScreenshot[]? Screenshots = null
+    ProjectScreenshot[]? Screenshots = null,
+    string[]? RepositorySkills = null
 )
 {
     public string ArticlePath => InteractiveCvPage.ArticleUrl(Id);

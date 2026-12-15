@@ -425,7 +425,7 @@
     private ElementReference reportTitle;
     private bool focusReport;
 
-    private static RenderFragment WorkExample(CvMatch hit) => @<section class="work-example">
+    private RenderFragment WorkExample(CvMatch hit) => @<section class="work-example">
         @EntryLink(hit.Entry)
         @{
             var evidence = hit.Evidence.ToArray();
@@ -453,6 +453,12 @@
                     }
                 </details>
             }
+        }
+        @if (hit.Entry.Node.Repository is { } repository &&
+            (!terms.Any(t => search!.Skill(t) != null) ||
+             evidence.Any(e => e.IsSkill && hit.Entry.Node.RepositorySkills?.Contains(e.Label) == true)))
+        {
+            <RepositoryLink Url="@repository" />
         }
     </section>;
 

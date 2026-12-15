@@ -147,7 +147,11 @@ public class ExperienceProject
     public string LinkTitle { get; set; } = "Project website";
 
     [JsonPropertyName("repository")]
-    public string? Repository { get; set; }
+    public string? Repository
+    {
+        get;
+        set => field = Uri.TryCreate(value, UriKind.Absolute, out var url) && url.Scheme is "http" or "https" ? value : null;
+    }
 
     [JsonPropertyName("repositorySkills")]
     public string[] RepositorySkills { get; set; } = [];

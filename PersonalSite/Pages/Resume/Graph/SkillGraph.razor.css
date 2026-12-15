@@ -1280,11 +1280,7 @@
     font-size: .925rem;
 }
 
-.skill-graph ::deep .sample-repositories h3 {
-    font-size: inherit;
-    color: var(--bs-secondary-color);
-    margin-bottom: .25rem;
-}
+.skill-graph ::deep .sample-repositories:not(:first-child) { margin-top: 2rem; }
 
 .skill-graph ::deep .sample-repositories details { margin-top: .5rem; }
 

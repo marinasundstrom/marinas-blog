@@ -979,7 +979,8 @@
             "current": false,
             "startDate": "2018-04-01",
             "endDate": "2020-05-01",
-            "description": "As a senior consultant at ESSIQ Syd, I worked on camera management at Axis Communications and industrial production systems at Tetra Pak.",
+            "description": "As a senior consultant at ESSIQ Syd, I worked on camera management software at Axis Communications, industrial production systems at Tetra Pak and an insurance website at Nordengren AI.",
+            "longDescription": "I joined ESSIQ Syd as a senior consultant after being recruited by my former consultant manager at Tedsys. My first assignment took me back to Axis Communications, this time working on camera management software. I later joined Tetra Pak to work on PlantMaster, a system for managing industrial production.\n\nBetween assignments, I had the opportunity to explore new technologies through a project of my own. What started as an application for presenting consultants to prospective clients would eventually help me secure my next assignment at Nordengren AI.",
             "hiringContext": {
                 "summary": "My former consultant manager at Tedsys recruited me to ESSIQ.",
                 "personId": "person-02",

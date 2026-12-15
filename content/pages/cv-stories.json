@@ -185,6 +185,16 @@
             "I could take a question to a product specialist, talk through an API with the platform developers or get feedback from a tester who’d tried the feature on the hardware. If I didn’t know whom to ask, someone would put me in touch with the right person. That’s a big part of why I felt I belonged there."
         ]
     },
+    "axis-demos-and-fika": {
+        "title": "Demos, fika and a game of brännboll",
+        "topics": ["Teamwork", "Team culture"],
+        "experiences": ["experience:AXIS Communications:2017-05-01:Web Developer"],
+        "paragraphs": [
+            "When I joined the R&D team as a web developer at Axis New Business, we tried Scrum for a while. We had daily stand-ups, planning sessions and demos. The demos were a particular highlight for me. I got to see what my teammates had been working on and how our individual contributions fitted together.",
+            "We had lunch together and took breaks for fika, the Swedish tradition of getting together over coffee. We also got together after work. Once we played brännboll, a Swedish bat-and-ball game, and had a beer.",
+            "Seeing our progress together kept me motivated. Between those meetings and the time we spent together outside work, I felt part of the team."
+        ]
+    },
     "axis-door-locks": {
         "title": "What does the installer need to see?",
         "topics": ["Hardware integration", "Cross-team collaboration"],

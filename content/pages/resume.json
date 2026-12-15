@@ -1221,11 +1221,11 @@
             "current": false,
             "selectedOrder": 4,
             "selectedStory": "axis-r-and-d-team",
-            "selectionReason": "I joined Axis as a consultant and felt at home in the R&D team. I worked with product specialists, platform developers and testers to build the interfaces installers used to set up door controllers and intercoms.",
+            "selectionReason": "At Axis, I experienced how rewarding it could be to work in a team that included consultants in every aspect of product development. Together with platform developers, product specialists and testers, I built web interfaces for physical security products.",
             "startDate": "2017-05-01",
             "endDate": "2018-04-01",
-            "description": "I developed web interfaces that ran on Axis access controllers and door stations. Installers used them to configure the devices.",
-            "longDescription": "I joined Axis New Business through Tedsys as a web developer in a cross-functional R&D team working on physical access control and network intercoms.\n\nThe web applications we developed ran directly on the devices. My work involved translating the capabilities of the hardware into interfaces that installers could use to configure the products for different installations.",
+            "description": "I developed embedded web interfaces for configuring Axis door controllers and network intercoms as part of a cross-functional R&D team.",
+            "longDescription": "I joined Axis New Business through Tedsys as a web developer, working on products for physical access control and network communication.\n\nThe web applications we developed ran directly on the hardware. An installer could connect to a device through a browser and configure it for a particular installation. My responsibility was to make the functionality provided by the underlying platform accessible through those interfaces.",
             "skills": {
                 "JavaScript": {
                     "keySkill": true

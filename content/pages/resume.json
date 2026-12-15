@@ -1547,8 +1547,8 @@
                         "Business systems": {},
                         "Internal systems": {}
                     },
-                    "description": "I maintained and extended the charter booking application. I explored whether we could replace the Web Forms interface while continuing to use the existing database and stored procedures.",
-                    "longDescription": "BRA staff used an ASP.NET Web Forms application to prepare quotes and book charter flights. Much of the business logic lived in SQL Server stored procedures.\n\nWhile maintaining the application, I started exploring a question of my own. How much of the interface could I replace without rewriting the booking logic?",
+                    "description": "I maintained an ASP.NET Web Forms application for charter flight bookings and developed a prototype exploring how its interface could be modernised.",
+                    "longDescription": "The application used by BRA’s charter operations was built with ASP.NET Web Forms. Much of the business logic for preparing quotations and managing bookings was implemented in SQL Server stored procedures.\n\nWhile working on the application, I became interested in how much of the existing system could be retained if we were to modernise the user interface.\n\nOn my own initiative, I explored whether I could build a new web interface around the existing database and business logic.",
                     "achievements": [
                         {
                             "title": "Booking interface prototype",

@@ -867,9 +867,9 @@
                 },
                 {
                     "id": "company-website",
-                    "title": "Company website for Nordengren AI",
+                    "title": "Nordengren AI – Company website",
                     "description": "I designed and built Nordengren AI’s own website in WordPress.",
-                    "longDescription": "Alongside my work on the commerce platform and client websites, I designed and built Nordengren AI’s own website in WordPress.",
+                    "longDescription": "Much of my work at Nordengren AI involved developing websites for the company’s clients. I also took responsibility for the company’s own presence on the web.\n\nI designed the website and implemented it in WordPress, combining visual design with web development.",
                     "skills": {
                         "WordPress": { "keySkill": true },
                         "User Experience": {}

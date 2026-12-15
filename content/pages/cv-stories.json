@@ -215,7 +215,7 @@
             "Frontend development"
         ],
         "paragraphs": [
-            "I had about a week on Mina sidor before the other developers on our Itm8 team joined. Solid Försäkring had supplied a design and a Blazor template. I replaced much of the template with my own code as I set up the frontend and backend and started building the first screens. I drew on the work I’d done on the YourBrand storefront, where I’d learned to render pages from Blazor components using static server-side rendering.",
+            "I had about a week on Mina sidor before the other developers on our Itm8 team joined. Solid Försäkring had supplied a design and a Blazor template. I set up the frontend and backend and started building the first screens. I replaced much of the template with my own code and continued to refactor the application as the project progressed. I drew on the work I’d done on the YourBrand storefront, where I’d learned to render pages from Blazor components using static server-side rendering.",
             "One decision was still open when the others arrived. I’d tried Tailwind CSS and hadn’t got it working well with the template. I talked it over with the frontend developers. We knew Bootstrap better, so we decided to use it for the styles we shared across pages and keep each component’s own CSS alongside its markup.",
             "Some of my colleagues were new to Blazor. As we worked on the pages, I could help them find their way around the components. I liked that one of our first decisions together had already changed the way I’d started building them."
         ]

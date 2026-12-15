@@ -430,12 +430,12 @@
                         "Continuous delivery": {},
                         "Commerce platforms": {}
                     },
-                    "description": "The marketplace used independently deployed components. I worked on the pages customers saw and the pipeline that processed product updates.",
-                    "longDescription": "I joined CDON just before Black Friday in 2022. One of my tasks was to make an additional price available on the product page in response to new rules on how retailers advertised discounts.\n\nI worked on both ends of that process, from the Azure Functions that handled product updates to the storefront built with ASP.NET Core and Razor Pages. We could deploy each component independently.",
+                    "description": "I developed features for CDON’s product pages and extended the Azure-based pipeline that supplied them with product information.",
+                    "longDescription": "Black Friday was approaching when I started working at CDON in November 2022. New regulations around the advertising of discounts meant that we needed to display additional pricing information on product pages.\n\nWhat might appear to be a small change on a website involved several parts of the underlying system. Before a new price could appear on a product page, it had to make its way through the pipeline that processed product updates.\n\nI worked across that pipeline and the storefront, using Azure Functions, ASP.NET Core and Razor Pages.",
                     "achievements": [
                         {
                             "title": "Product data contracts",
-                            "description": "I traced the price field through the processing pipeline and updated the Azure Functions data contracts so the product page could display it."
+                            "description": "I extended the data contracts used by Azure Functions to carry the additional price field through the processing pipeline."
                         }
                     ],
                     "skills": {

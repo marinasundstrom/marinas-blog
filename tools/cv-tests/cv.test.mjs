@@ -194,8 +194,8 @@ test("selected work samples follow the filters and print independently of role c
 async function checkGraphBounds(graph) {
     const clipped = await graph.evaluate(svg => {
         const bounds = svg.getBoundingClientRect();
-        return [...svg.querySelectorAll(".graph-node circle")].filter(circle => {
-            const box = circle.getBoundingClientRect();
+        return [...svg.querySelectorAll('.graph-node[opacity="1"]')].filter(node => {
+            const box = node.getBoundingClientRect();
             return box.left < bounds.left || box.right > bounds.right ||
                 box.top < Math.max(0, bounds.top) || box.bottom > Math.min(innerHeight, bounds.bottom);
         }).length;
@@ -279,4 +279,17 @@ for (const width of [1280, 375]) test(`Back to graph keeps the selected node cen
     });
     await checkGraphBounds(page.locator("svg.graph-svg"));
     assert.ok(offset < 1, `Selected node drifted ${offset}px from the center`);
+});
+
+test("returning from Tedsys ignores distant dimmed nodes when fitting the role", async t => {
+    const page = await open(t, "/cv/graph/experience/tedsys-ab-2016-05-01-software-developer");
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.locator(".graph-info-top").getByText("Back to graph").click();
+    const graph = page.locator("svg.graph-svg");
+    await graph.evaluate(async () => {
+        for (let i = 0; i < 60; i++) await new Promise(requestAnimationFrame);
+    });
+    await checkGraphBounds(graph);
+    const selected = await graph.locator('[aria-pressed="true"] circle').boundingBox();
+    assert.ok(selected.width > 26, "Tedsys should be enlarged relative to the default view");
 });

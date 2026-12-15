@@ -834,7 +834,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     let simulation;
     let restoring = true;
     let pendingCenter = false;
-    let fitOnReturn = false;
+    let returnBounds = [];
     const typeKeys = Object.keys(colors);
     const defaultTypes = ["experience", "skill"];
     const typeInputs = new Map();
@@ -1154,19 +1154,23 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const node = nodes?.find(n => n.id === selectedId);
         if (!node || !Number.isFinite(node.x) || !Number.isFinite(node.y)) return;
         let k = 1.5;
-        if (fitOnReturn) {
-            // The selected node can be near an edge. Fit around it, not the bounding-box midpoint.
-            for (const other of nodes) {
-                const r = radius(other) + 2;
-                k = Math.min(k,
-                    (width / 2 - 12) / (Math.abs(other.x - node.x) + r),
-                    (height / 2 - 12) / (Math.abs(other.y - node.y) + r));
-            }
+        for (const { other, box } of returnBounds) {
+            const dx = other.x - node.x + box.x;
+            const dy = other.y - node.y + box.y;
+            k = Math.min(k,
+                (width / 2 - 12) / Math.max(Math.abs(dx), Math.abs(dx + box.width)),
+                (height / 2 - 12) / Math.max(Math.abs(dy), Math.abs(dy + box.height)));
         }
         svg.interrupt().call(zoom.transform, d3.zoomIdentity.translate(width / 2, height / 2).scale(k).translate(-node.x, -node.y));
     }
     function followSelection(fit = false) {
-        fitOnReturn = fit;
+        returnBounds = [];
+        if (fit) {
+            // Measure highlighted labels once. Only the node positions change on each tick.
+            nodeSelection.filter(".graph-label-link").each(function (other) {
+                returnBounds.push({ other, box: this.getBBox() });
+            });
+        }
         pendingCenter = simulation.alpha() > simulation.alphaMin();
         centerSelected();
     }
@@ -2625,7 +2629,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const previousFilters = layoutFilters();
         applyControls();
         const transform = history.state?.graphView?.transform;
-        fitOnReturn = false;
+        returnBounds = [];
         pendingCenter = !!selectedId && !transform;
         // A change of selection or reading mode should not rearrange the network.
         if (previousFilters === layoutFilters()) highlight();

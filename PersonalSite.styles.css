@@ -2107,8 +2107,11 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     }
 }
 
+.skill-graph[b-jidc5tlazw]  .graph-project-links button { font: inherit; }
+
 .skill-graph[b-jidc5tlazw]  .graph-project-links {
     display: flex;
+    align-items: baseline;
     flex-wrap: wrap;
     gap: .35rem .75rem;
     margin-top: .65rem;

@@ -73,14 +73,14 @@ function appendKind(parent, node, label = nodeKind(node)) {
     return kind;
 }
 
-function appendLinks(parent, node, reference) {
+function appendLinks(parent, node, reference, screenshotCount = 0) {
     const links = [[node.linkTitle ?? "Project website", node.link], ["Source repository", node.repository, "code"],
         [reference?.title, reference?.href]]
         .filter(([, url]) => {
             try { return ["https:", "http:"].includes(new URL(url).protocol); }
             catch { return false; }
         });
-    if (!links.length) return;
+    if (!links.length && !screenshotCount) return;
     const row = append(parent, "div");
     row.className = "graph-project-links";
     for (const [label, url, icon = "browser"] of links) {
@@ -92,6 +92,17 @@ function appendLinks(parent, node, reference) {
         link.href = url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
+    }
+    if (screenshotCount) {
+        const button = append(row, "button");
+        button.type = "button";
+        button.className = "btn btn-link p-0 text-decoration-none";
+        button.setAttribute("aria-haspopup", "dialog");
+        const icon = append(button, "span");
+        icon.className = "oi oi-camera-slr";
+        icon.setAttribute("aria-hidden", "true");
+        button.append(screenshotCount === 1 ? " Screenshot" : ` Screenshots (${screenshotCount})`);
+        button.addEventListener("click", () => row.closest("article").querySelector("screenshot-gallery").open());
     }
 }
 
@@ -444,13 +455,16 @@ function appendEvidence(article, node, nodes, open) {
 }
 
 function appendNarrative(header, node, nodes, open) {
+    const project = node.type === "project" || node.type === "independent-project";
+    const links = { ...node, repository: null };
+    if (project) appendLinks(header, links, node.article?.reference, node.screenshots?.length);
     const description = node.article?.longDescription?.trim() || node.description;
     if (description) {
         for (const paragraph of description.split(/\n\s*\n/)) append(header, "p", paragraph);
     }
     if (node.article?.departureNote?.trim())
         append(header, "p", node.article.departureNote).className = "small text-body-secondary";
-    appendLinks(header, { ...node, repository: null }, node.article?.reference);
+    if (!project) appendLinks(header, links, node.article?.reference);
     const hiring = node.article?.hiringNote;
     if (hiring) {
         const section = append(header, "section");

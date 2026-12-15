@@ -1168,7 +1168,7 @@
                         "Device management": {}
                     },
                     "description": "I added features to the Windows application small businesses used to set up cameras, watch live video and manage recordings.",
-                    "longDescription": "The Windows application let customers set up cameras, watch live video and manage recordings. I added features to the WPF interface while the team was restructuring the application to make it easier to test and to support a cloud backend.",
+                    "longDescription": "The application was designed for small businesses that needed to manage their surveillance cameras from a Windows computer. Customers could configure cameras, monitor live video and access recordings through a single application.\n\nI worked on the desktop application in C# and WPF, developing features using the Model-View-ViewModel (MVVM) pattern.\n\nThe architecture followed SOLID principles, with responsibilities distributed across services, adapters and factories. The team maintained an extensive suite of unit tests and was restructuring parts of the application in preparation for a transition towards cloud services.",
                     "skills": {
                         ".NET": {},
                         "C#": {

@@ -1705,8 +1705,8 @@
                         "Product development": {}
                     },
                     "businessArea": "Radiocommunications",
-                    "description": "I continued developing BLIS Messenger with colleagues after writing the first version during my internship.",
-                    "longDescription": "Operators at emergency services and industrial sites used BLIS Messenger to send messages and trigger actions through the BLIS BOSS controller. I wrote the first version of the Windows application during my internship. When I joined Teleservice full time, I shared development of Messenger with other members of the team.",
+                    "description": "I continued developing BLIS Messenger, a Windows application for emergency messaging and automation, as part of the development team.",
+                    "longDescription": "BLIS Messenger was one of two applications I had developed during my internship at Teleservice. It provided operators in emergency services and industry with a desktop interface for sending messages and controlling equipment through the BLIS BOSS controller.\n\nWhen I stayed on at Teleservice, the application became a shared responsibility within the development team. I continued working on the software alongside other developers, using C#, WPF and MVVM.",
                     "skills": {
                         "C#": {},
                         ".NET": {},

@@ -305,7 +305,13 @@
                         "Modernization": {}
                     },
                     "description": "I developed features for managing customer accounts and setting up telecom services in Telavox’s main application.",
-                    "longDescription": "At Telavox, I added features to the main Java application for managing customer accounts and setting up telecom services. In a separate experiment, I packaged the application in a container and ran it in Kubernetes.",
+                    "longDescription": "Managing customer accounts and provisioning telecom services were among the responsibilities of Telavox’s core business application. It was an established Java monolith backed by MySQL.\n\nMy work focused on backend functionality related to customers, accounts and the services provisioned for them. Working on an application of this size also meant getting familiar with code developed and maintained by several different teams.",
+                    "achievements": [
+                        {
+                            "title": "Containerisation proof of concept",
+                            "description": "I packaged the Java application in a Docker container and demonstrated that it could run in Kubernetes."
+                        }
+                    ],
                     "skills": {
                         "Java": {
                             "keySkill": true

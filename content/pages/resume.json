@@ -1909,8 +1909,8 @@
                         "Joint testing with product specialists": { "comment": "Tested BLIS BOSS configuration with the product specialist." }
                     },
                     "businessArea": "Radiocommunications",
-                    "description": "I replaced an Excel worksheet with a Windows tool for configuring BLIS BOSS devices.",
-                    "longDescription": "When technicians installed a BLIS BOSS controller or changed an existing installation, they needed a way to turn their settings into instructions the device could run. I built the Windows tool they used for that step.",
+                    "description": "I developed a Windows application that replaced an Excel-based workflow for configuring BLIS BOSS controllers.",
+                    "longDescription": "Technicians at Teleservice had been using an Excel worksheet to configure BLIS BOSS controllers. My task was to turn that process into a dedicated Windows application.\n\nI built BLIS Programmer in C# using WPF and MVVM. The application translated the settings entered by technicians into instructions that the controller could execute. We usually transferred those instructions over a serial connection.\n\nI worked with the product specialist to test the configurations on the actual hardware.",
                     "skills": {
                         ".NET": {},
                         "C#": {

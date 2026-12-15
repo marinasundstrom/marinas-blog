@@ -2608,6 +2608,21 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             revealLinkedArticle();
         }
     }
+    // Article navigation uses pushState, so Blazor can still consider the Graph tab current.
+    const graphTab = container.closest(".resume-container")?.querySelector(`.cv-header nav a[href="${canonicalPath}"]`);
+    function openOverview(event) {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (location.href !== graphTab.href) {
+            saveView(window.scrollY);
+            history.pushState({ ...history.state, graphView: null }, "", graphTab.href);
+        } else {
+            history.replaceState({ ...history.state, graphView: null }, "");
+        }
+        restore();
+        window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    graphTab?.addEventListener("click", openOverview);
     window.addEventListener("popstate", restore);
     pendingCenter = !!selectedId;
     render();
@@ -2629,6 +2644,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             hidePreview();
             window.removeEventListener("scroll", onPreviewScroll, true);
             window.removeEventListener("resize", hidePreview);
+            graphTab?.removeEventListener("click", openOverview);
             window.removeEventListener("popstate", restore);
             simulation?.stop();
             svg.interrupt();

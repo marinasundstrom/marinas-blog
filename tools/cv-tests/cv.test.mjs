@@ -190,3 +190,28 @@ test("selected work samples follow the filters and print independently of role c
     assert.ok(printed.includes(secondUrl));
     assert.ok(!printed.includes(url));
 });
+
+test("the active Graph tab resets the overview from an article or a filtered graph", async t => {
+    const page = await open(t, "/cv/graph?node=skill%3ABlazor&q=Blazor&types=skill");
+    const graph = page.locator("svg.graph-svg");
+    await graph.waitFor({ timeout: 15000 });
+    await page.getByRole("link", { name: "Read article", exact: true }).click({ timeout: 5000 });
+    await page.locator(".graph-info h1").waitFor();
+    const tab = page.getByRole("navigation", { name: "CV navigation" }).getByRole("link", { name: "Graph" });
+    await tab.click();
+    async function checkOverview() {
+        await graph.waitFor({ timeout: 3000 });
+        assert.equal(page.url(), new URL("/cv/graph", page.url()).href);
+        assert.equal(await page.locator(".graph-search input").inputValue(), "");
+        assert.ok(await page.locator(".graph-selection").isHidden());
+        assert.ok(await page.locator('.graph-node[aria-label$=", Professional experience"]').count() > 0);
+        assert.equal(await graph.locator(":scope > g").getAttribute("transform"), "translate(0,0) scale(1)");
+    }
+    await checkOverview();
+    await page.goBack();
+    await page.locator(".graph-info h1").waitFor({ timeout: 3000 });
+    await page.locator(".graph-info-top").getByText("Back to graph").click();
+    assert.equal(await page.locator(".graph-search input").inputValue(), "Blazor");
+    await tab.press("Enter");
+    await checkOverview();
+});

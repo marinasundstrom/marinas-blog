@@ -3259,7 +3259,7 @@
                 }
             ],
             "highlightedRelationships": ["ledToRole", "integratedInto"],
-            "originReason": "Between assignments at ESSIQ, I built a way for managers to share consultant profiles with prospective customers.",
+            "originReason": "When another consultant left ESSIQ, he passed the idea for a consultant presentation site on to me.",
             "integratedInto": {
                 "independent:yourbrand": "I brought Showroom’s consultant profiles into the YourBrand portal and rebuilt the interface with MudBlazor."
             },
@@ -3278,7 +3278,7 @@
                 "Business systems": {}
             },
             "description": "I built a tool for consultants to maintain their profiles and for managers to present them to prospective clients.",
-            "longDescription": "Between assignments at ESSIQ, I had time to experiment with Blazor and ASP.NET Core. I was interested in how to organise the code around the things people do in an application. I picked a setting I knew from consulting. A consultant keeps a profile up to date, a manager shares it with a prospective customer and the customer gives feedback.",
+            "longDescription": "Another consultant at ESSIQ had built an application for introducing consultants to prospective clients. When he left for another company, he handed the idea over to me.\n\nA manager would send the client a link to a page where the consultant could introduce themselves, ideally on video. Between assignments, I started building my own version, Showroom, using Blazor on ASP.NET Core.",
             "skills": {
                 "Software Architecture": {
                     "keySkill": true,

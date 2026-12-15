@@ -513,19 +513,20 @@
             "independent:yourbrand": {
                 "title": "Fitting consultant profiles into the portal",
                 "paragraphs": [
-                    "Showroom already let a consultant edit a profile and a manager share it with a prospective client. I’d built those screens with Blazor and Bootstrap. To make them feel like part of the portal, I rewrote them using the same MudBlazor components as the other modules."
+                    "The consultant profiles in YourBrand grew out of Showroom, a project I started between assignments at ESSIQ. A colleague who was leaving had passed on the idea of letting consultants introduce themselves to prospective clients through a link their manager could share.",
+                    "I’d built Showroom’s profile screens with Blazor and Bootstrap. When I brought them into the portal, I rewrote them using the same MudBlazor components as the other modules."
                 ]
             },
             "experience:ESSIQ AB:2018-04-01:Software Engineer": {
                 "title": "Building Showroom between assignments",
                 "paragraphs": [
-                    "Between client assignments at ESSIQ, I worked on a problem close to home. How could a manager show a prospective customer which consultants were available and what they could do?",
-                    "I used ESSIQ’s branding for the first version of Showroom. Consultants could keep their own profiles up to date, and managers could share them with customers for feedback. I continued developing the application independently after leaving ESSIQ."
+                    "A fellow consultant had built an application for presenting consultants to prospective clients. When he left for another company, he passed the idea on to me. The aim was for a manager to send a client a link to a personal introduction from the consultant, ideally on video.",
+                    "Between assignments, I built my own version in Blazor on ASP.NET Core and called it Showroom. I used ESSIQ’s branding. Consultants could keep their own profiles up to date, and managers could share them with customers for feedback. I continued developing the application independently after leaving ESSIQ."
                 ]
             }
         },
         "paragraphs": [
-            "Between consulting assignments at ESSIQ, I started building Showroom as a way to present consultants to prospective customers. The first version carried ESSIQ’s branding. A consultant could update a profile, and a manager could share it with a customer for feedback.",
+            "A fellow consultant at ESSIQ had built a site for consultant presentations. When he left, he passed the idea on to me. A manager could send a prospective client a link to a consultant’s introduction, ideally a video. Between assignments, I started building my own version, Showroom, on ASP.NET Core.",
             "I built the interface in Blazor with Bootstrap. It was my first time using MediatR. Viewing a profile and editing it were separate tasks, each with its own request and handler. I later drew on that approach when designing the commerce platform for Nordengren AI.",
             "I continued developing Showroom independently. When I brought it into YourBrand, I rewrote the interface with MudBlazor so the consultant profiles used the same components as the rest of the portal."
         ]

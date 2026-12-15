@@ -2640,6 +2640,25 @@
                     "Type": "Related"
                 }
             }
+        },
+        "Geofencing": {
+            "Comment": "I used geofencing to detect when a visitor entered a defined area in my Windows Phone tour guide.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2013,
+            "RelatedSkills": {
+                "Location-based services": {
+                    "Type": "UsedFor"
+                }
+            }
+        },
+        "Location-based services": {
+            "Comment": "I built a tour guide that presented information based on the visitor’s location.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2013
         }
     },
     "Competence areas": {

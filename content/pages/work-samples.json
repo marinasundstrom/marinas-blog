@@ -4,9 +4,9 @@
         "type": "Article",
         "language": "Swedish",
         "url": "https://www.sundstrom.dev/articles/my-experiences-with-azure",
-        "projects": ["yourbrand-cloud"],
+        "projects": ["yourbrand-cloud", "tour-guide"],
         "skills": ["Microsoft Azure", "Azure Container Apps", "Azure Service Bus", "Azure Entra"],
-        "description": "In this Swedish article I describe how I configured YourBrand’s Azure environment, managed access between services and learned what drove the running costs."
+        "description": "In this Swedish article I look back on my early Windows Phone tour guide and how I later configured YourBrand’s Azure environment, managed access between services and learned what drove the running costs."
     },
     "point-of-sale-checkout": {
         "title": "Using the point-of-sale checkout",

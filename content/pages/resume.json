@@ -3611,12 +3611,23 @@
         },
         {
             "id": "tour-guide",
-            "title": "A location-based tour guide for Windows Phone",
+            "title": "Tour guide – Exploring geofencing on Windows Phone",
             "subtitle": "An unpublished Windows Phone app",
             "type": "Exploration",
             "startDate": "2013",
             "endDate": "2013",
             "description": "I built a tour guide for Windows Phone to explore how an app could respond to a visitor’s location. It used geofencing and connected to a service I hosted on Windows Azure.",
+            "longDescription": "In 2013, after finishing my university studies and while looking for work, I started developing a tour guide for Windows Phone 8. The idea was to present information to visitors based on their geographical location.\n\nI used geofencing to detect when someone entered a particular area and built a backend using ASP.NET MVC and SQL Server, which I hosted on Windows Azure.\n\nI even demonstrated the application during a job interview. Although I never published it, it was probably my first real cloud project.",
+            "achievements": [
+                {
+                    "title": "Location-based functionality",
+                    "description": "Used geofencing to present information based on the visitor’s location."
+                },
+                {
+                    "title": "Cloud backend",
+                    "description": "Developed an ASP.NET MVC backend with SQL Server and hosted it on Windows Azure."
+                }
+            ],
             "skills": {
                 "C#": {},
                 ".NET": {},
@@ -3635,7 +3646,9 @@
                 "ASP.NET MVC": {
                     "description": "I built the backend for the tour guide in ASP.NET MVC."
                 },
-                "SQL Server": {}
+                "SQL Server": {},
+                "Geofencing": {},
+                "Location-based services": {}
             }
         },
         {

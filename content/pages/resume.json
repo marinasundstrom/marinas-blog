@@ -855,6 +855,7 @@
                     "clientCaseFor": "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform",
                     "title": "Storefront concept for a chef",
                     "description": "I designed and built a prototype in Blazor and ASP.NET Core where visitors could browse a chef’s recipes and explore his products.",
+                    "longDescription": "One of the business cases we explored at Nordengren AI was an online storefront for a well-known chef. The idea was to combine a collection of his recipes with a sales channel for his own products, drawing on the commerce platform I was developing.\n\nI designed and built a prototype using Blazor and ASP.NET Core. The concept never progressed beyond that stage, but it gave me the opportunity to explore how editorial content and e-commerce could complement each other.",
                     "skills": {
                         "User Experience": { "keySkill": true },
                         "Blazor": { "keySkill": true },

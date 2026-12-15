@@ -505,12 +505,12 @@
             "projects": [
                 {
                     "id": "bornholm-hackathon",
-                    "title": "Building a web app for Nexer’s Azure hackathon",
+                    "title": "Nexer Azure Hackathon – Building a business application in two days",
                     "startDate": "2022-04",
                     "endDate": "2022-04",
                     "contexts": { "Prototyping": {} },
-                    "description": "I adapted YourBrand’s Blazor structure and built the backend and sign-in for our winning hackathon entry.",
-                    "longDescription": "At Nexer’s internal hackathon on Bornholm, our team had two days to turn a business case into a working application. I adapted the Blazor structure from YourBrand, then worked on the backend, sign-in and deployment while a teammate built out the interface. We demonstrated the complete flow and won the hackathon.",
+                    "description": "I contributed the application structure, backend and Azure deployment for our team’s winning entry at Nexer’s internal hackathon.",
+                    "longDescription": "We had two days to turn a business case into a working application. One of the requirements was to make use of Azure services.\n\nI had a head start through my work on YourBrand. I brought along code and ideas from that project and put together the foundation of a Blazor application using MudBlazor. A teammate took over the frontend and developed it further while I concentrated on the backend and infrastructure.\n\nI deployed our ASP.NET Core application to Azure App Service, connected it to an Azure SQL database and integrated authentication through Azure Active Directory.\n\nBy the end of the second day, we could demonstrate the entire application running in Azure, from signing in to working with the data. That was one of the things that impressed the judges and helped us win the hackathon.",
                     "skills": {
                         "Microsoft Azure": {
                             "description": "I configured the application resources in the Azure environment Nexer had prepared for the teams."

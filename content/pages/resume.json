@@ -1723,8 +1723,8 @@
                         "Product development": {}
                     },
                     "businessArea": "Radiocommunications",
-                    "description": "We continued developing the Windows tool technicians used to configure BLIS BOSS when installing or updating automation systems.",
-                    "longDescription": "During my internship, I developed BLIS Programmer to replace an Excel worksheet that technicians used to configure BLIS BOSS controllers. The application translated their settings into instructions that the controller could execute.\n\nI continued developing the application with colleagues after joining the development team, alongside our work on BLIS Messenger and the other software in the BLIS product family.",
+                    "description": "I continued developing BLIS Programmer, a Windows application used by technicians to configure BLIS BOSS controllers.",
+                    "longDescription": "While BLIS Messenger was intended for operators, BLIS Programmer served the technicians responsible for installing and configuring the equipment.\n\nI had originally developed the application during my internship. When I joined the development team full time, I continued working on it with my colleagues. One of the features we added let technicians configure BLIS BOSS controllers remotely.",
                     "skills": {
                         "C#": {},
                         ".NET": {},

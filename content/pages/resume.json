@@ -1047,8 +1047,8 @@
             "current": false,
             "startDate": "2019-01-01",
             "endDate": "2019-12-30",
-            "description": "I worked on a new release of PlantMaster, the software used to manage production in processing and packaging plants. A major part of my work was bringing two versions of the codebase back together.",
-            "longDescription": "I joined Tetra Pak through ESSIQ to work on PlantMaster, an established software product for managing production in processing and packaging plants. I worked on-site in Lund and collaborated with colleagues in China.\n\nTwo versions of the product had evolved separately, and part of our work on the next release involved bringing them back together. My work extended from the underlying services to the web interface and reporting, as well as tools that helped service staff prepare existing installations for upgrades.",
+            "description": "I contributed to a new release of PlantMaster, Tetra Pak’s industrial production management software, with particular responsibility for consolidating two versions of the codebase.",
+            "longDescription": "I spent a year at Tetra Pak in Lund as a consultant through ESSIQ, working on PlantMaster, an established product used in processing and packaging plants.\n\nI worked alongside colleagues in Lund and collaborated with a team based in China. My responsibilities spanned several parts of the product, from backend services and web development to reporting and desktop tools used by service staff.",
             "skills": {
                 "Azure DevOps": {},
                 "Full-Stack Development": {}

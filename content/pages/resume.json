@@ -3518,12 +3518,13 @@
         },
         {
             "id": "mvc-framework",
-            "title": "Routing HTTP requests to MVC actions with reflection",
+            "title": "Building an MVC framework in C#",
             "subtitle": "Mapping web requests to controller actions",
             "type": "Exploration",
             "startDate": "2008",
             "endDate": "2008",
             "description": "I built a small web framework to explore how an HTTP request reaches the code that handles it. I used reflection to find and call the controller action mapped to each request.",
+            "longDescription": "My earlier experiments with WCF and MVC got me wondering how web frameworks worked behind the scenes. How did a request from a browser end up calling a particular method on a controller?\n\nI built a small MVC framework of my own to explore that question. I used .NET reflection to discover controller methods at runtime and invoke the appropriate action for an incoming HTTP request.",
             "skills": {
                 "C#": {
                     "keySkill": true,
@@ -3533,7 +3534,13 @@
                     "keySkill": true,
                     "description": "I mapped HTTP requests to actions in my own MVC framework."
                 },
-                ".NET": {}
+                ".NET": {},
+                ".NET Reflection": {
+                    "keySkill": true
+                },
+                "Model–View–Controller (MVC)": {
+                    "keySkill": true
+                }
             }
         },
         {

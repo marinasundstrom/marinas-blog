@@ -1613,6 +1613,21 @@
                 "dotnet-desktop",
                 "dotnet-mobile"
             ]
+        },
+        "Model–View–Controller (MVC)": {
+            "Comment": "I explored MVC by building a small framework that mapped HTTP requests to controller actions.",
+            "Aliases": [
+                "MVC"
+            ],
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2008,
+            "RelatedSkills": {
+                "ASP.NET MVC": {
+                    "Type": "Related"
+                }
+            }
         }
     },
     "Cloud and containers": {
@@ -2607,6 +2622,21 @@
             "FirstDocumentedYear": 2008,
             "RelatedSkills": {
                 "Compiler Architecture": {
+                    "Type": "Related"
+                }
+            }
+        },
+        ".NET Reflection": {
+            "Comment": "I used reflection to find and invoke controller methods at runtime in my own MVC framework.",
+            "Aliases": [
+                "Reflection"
+            ],
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2008,
+            "RelatedSkills": {
+                ".NET": {
                     "Type": "Related"
                 }
             }

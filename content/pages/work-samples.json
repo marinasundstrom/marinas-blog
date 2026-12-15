@@ -74,6 +74,36 @@
         "projects": ["checkedexceptions"],
         "skills": ["C#"]
     },
+    "coffee-shop-demo": {
+        "title": "Coffee Shop walkthrough",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=XGFvR9Gxtos",
+        "projects": ["coffee-shop"]
+    },
+    "showroom-demo": {
+        "title": "Showroom walkthrough",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=bRMFgDmwXmM",
+        "projects": ["showroom"]
+    },
+    "finance-app-demo": {
+        "title": "Finance App 2.0 showcase",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=uIm0IapdqzQ",
+        "projects": ["finance-app"]
+    },
+    "product-catalog-demo": {
+        "title": "Product Catalog 2.0 showcase",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=4WSa6pAZUbk",
+        "projects": ["product-catalog"]
+    },
+    "time-report-demo": {
+        "title": "TimeReport walkthrough",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=070M48Cbe38",
+        "projects": ["time-report"]
+    },
     "eshop-2-0": {
         "title": "eShop 2.0 showcase",
         "type": "TechnicalVideo",
@@ -114,6 +144,12 @@
         "title": "YourBrand storefront walkthrough",
         "type": "TechnicalVideo",
         "url": "https://www.youtube.com/watch?v=LJtzuaxEjA0",
+        "projects": ["yourbrand"]
+    },
+    "yourbrand-branding": {
+        "title": "YourBrand modules and branding",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=0vX1Tnc0-74",
         "projects": ["yourbrand"]
     },
     "agent-recruiter-demo": {

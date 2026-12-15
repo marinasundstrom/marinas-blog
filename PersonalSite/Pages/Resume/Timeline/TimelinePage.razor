@@ -4,10 +4,11 @@
 @inject NavigationManager Navigation
 @inject ResumeService Resumes
 @inject ArticleService Articles
+@inject ResumeViewState ViewState
 
 <PageMetadata Title="Timeline" Canonical="@CanonicalPath" Description="Explore Marina Sundström’s roles, consulting assignments, projects, activities, articles and education by year." />
 
-<ResumeContainer Title="Timeline" CurrentPath="@CanonicalPath">
+<ResumeContainer Title="Timeline" CurrentPath="@CanonicalPath" Ready="@(entries is not null)">
     <p class="cv-intro">Explore my work, projects and writing by year. Choose Work projects or Stories in Categories for a closer look at each role.</p>
     @if (failed)
     {
@@ -173,7 +174,11 @@
 
     [SupplyParameterFromQuery(Name = "projects")] private string? Projects { get; set; }
 
-    protected override void OnParametersSet() => ReadFilters();
+    protected override void OnParametersSet()
+    {
+        ViewState.TimelineUrl = new Uri(Navigation.Uri).PathAndQuery;
+        ReadFilters();
+    }
 
     private void ReadFilters()
     {

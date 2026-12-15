@@ -28,6 +28,7 @@ static void ConfigureServices(IServiceCollection services, string baseAddress)
 
     services.AddScoped<ArticleService>();
     services.AddScoped<ResumeService>();
+    services.AddScoped<ResumeViewState>();
     services.AddMarkdownServices();
     services.AddScoped<Highlight>();
     services.AddScoped<Mermaid>();

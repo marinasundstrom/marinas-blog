@@ -1,11 +1,12 @@
 @using System.Linq
+@inject ResumeViewState ViewState
 
 <section class="resume-section skills-section">
     <div class="d-flex flex-wrap align-items-start gap-2">
         <div class="flex-grow-1">
             <h2 id="skills">
-                <button class="skills-toggle" aria-expanded="@(expanded ? "true" : "false")"
-                        aria-controls="skills-content" @onclick="() => expanded = !expanded">
+                <button class="skills-toggle" aria-expanded="@(ViewState.SkillsExpanded ? "true" : "false")"
+                        aria-controls="skills-content" @onclick="() => ViewState.SkillsExpanded = !ViewState.SkillsExpanded">
                     <ResumeSectionLabel Icon="layers">Skills</ResumeSectionLabel> <span class="resume-chevron d-print-none" aria-hidden="true"></span>
                 </button>
             </h2>
@@ -18,7 +19,7 @@
         </div>
     </div>
 
-    <div id="skills-content" hidden="@(!expanded)">
+    <div id="skills-content" hidden="@(!ViewState.SkillsExpanded)">
         <div class="mb-4">
             <small class="text-muted">
                 Technical expertise and experience across
@@ -28,26 +29,26 @@
         </div>
 
         <div class="skills-toolbar">
-            <ResumeViewSwitch Label="Browse skills by" Options="SkillViews" @bind-Value="showStacks" />
+            <ResumeViewSwitch Label="Browse skills by" Options="SkillViews" @bind-Value="ViewState.ShowStacks" />
             <div class="skills-sort">
                 <label for="skill-sort">Sort by</label>
-                <select id="skill-sort" class="form-select form-select-sm" @bind="sortMode">
+                <select id="skill-sort" class="form-select form-select-sm" @bind="ViewState.SortMode">
                     <option value="@SkillSortMode.Proficiency">Proficiency</option>
                     <option value="@SkillSortMode.MostRecent">Most recent</option>
                     <option value="@SkillSortMode.Alphabetical">Alphabetical</option>
                 </select>
             </div>
         </div>
-        @if (showStacks && !Catalog.HasStacks)
+        @if (ViewState.ShowStacks && !Catalog.HasStacks)
         {
             <p class="text-muted">Technology stacks are not available yet.</p>
         }
-        <div class="skills-grid" @key="showStacks">
-            @foreach (var (skillArea, skills, stackDescription) in Catalog.GetSkillGroups(showStacks))
+        <div class="skills-grid" @key="ViewState.ShowStacks">
+            @foreach (var (skillArea, skills, stackDescription) in Catalog.GetSkillGroups(ViewState.ShowStacks))
             {
                 <section class="skill-category">
                     <h5>@skillArea</h5>
-                    @if (showStacks)
+                    @if (ViewState.ShowStacks)
                     {
                         if (!string.IsNullOrWhiteSpace(stackDescription))
                         {
@@ -73,7 +74,7 @@
                         }
                     }
 
-                    @foreach (var (skillName, skillInfo) in SkillCatalog.SortSkills(skills, sortMode))
+                    @foreach (var (skillName, skillInfo) in SkillCatalog.SortSkills(skills, ViewState.SortMode))
                     {
                         <SkillEntry @key="skillName" Name="@skillName" Info="@skillInfo" />
                     }
@@ -95,7 +96,4 @@
     private SkillCatalog Catalog { get; set; } = null!;
 
     private static readonly (bool, string)[] SkillViews = [(false, "Competence areas"), (true, "Technology stacks")];
-    private bool showStacks;
-    private bool expanded = true;
-    private SkillSortMode sortMode = SkillSortMode.Proficiency;
 }

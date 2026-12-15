@@ -1,6 +1,7 @@
 @implements IAsyncDisposable
 @inject IJSRuntime JS
 @inject ILogger<ResumeContainer> Logger
+@inject ResumeViewState ViewState
 
 <div @ref="container" class="container resume-container">
     <header class="cv-header @(Profile is null ? "d-print-none" : null)">
@@ -28,7 +29,7 @@
         <nav class="d-print-none" aria-label="@NavigationLabel">
             @foreach (var (path, label) in NavigationItems ?? Views)
             {
-                <a href="@path" aria-current="@(CurrentPath == path ? "page" : null)">@label</a>
+                <a href="@(path == Timeline.TimelinePage.CanonicalPath ? ViewState.TimelineUrl : path)" aria-current="@(CurrentPath == path ? "page" : null)">@label</a>
             }
         </nav>
     </header>
@@ -46,6 +47,7 @@
     public string Title { get; set; } = null!;
 
     [Parameter] public CvProfile? Profile { get; set; }
+    [Parameter] public bool Ready { get; set; } = true;
     [Parameter] public bool HideTitle { get; set; }
 
     [Parameter] public (string Path, string Label)[]? NavigationItems { get; set; }
@@ -56,31 +58,33 @@
          (Graph.InteractiveCvPage.CanonicalPath, "Graph"), (Explore.ExploreCvPage.CanonicalPath, "Match")];
 
     private ElementReference container;
-    private IJSObjectReference? notes;
+    private IJSObjectReference? bindings;
+    private bool initialized;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!firstRender || CurrentPath is Explore.ExploreCvPage.CanonicalPath or Timeline.TimelinePage.CanonicalPath) return;
+        if (!Ready || initialized || CurrentPath == Explore.ExploreCvPage.CanonicalPath) return;
+        initialized = true;
 
         try
         {
             await using var module = await JS.InvokeAsync<IJSObjectReference>(
                 "import", "./Pages/Resume/ResumeContainer.razor.js");
-            notes = await module.InvokeAsync<IJSObjectReference>("attachBadgeNotes", container);
+            bindings = await module.InvokeAsync<IJSObjectReference>("attach", container, CurrentPath);
         }
         catch (JSException ex)
         {
-            Logger.LogWarning(ex, "Unable to initialize CV badge notes");
+            Logger.LogWarning(ex, "Unable to initialize CV view");
         }
     }
 
     public async ValueTask DisposeAsync()
     {
-        if (notes is null) return;
+        if (bindings is null) return;
 
         try
         {
-            await notes.InvokeVoidAsync("dispose");
+            await bindings.InvokeVoidAsync("dispose");
         }
         catch (JSDisconnectedException)
         {
@@ -88,7 +92,7 @@
         }
         finally
         {
-            await notes.DisposeAsync();
+            await bindings.DisposeAsync();
         }
     }
 }

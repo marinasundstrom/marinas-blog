@@ -4,10 +4,11 @@
 @using System.Text.Json
 @inject ResumeService Resumes
 @inject NavigationManager Navigation
+@inject ResumeViewState ViewState
 
 <PageMetadata Title="@CvTitle" IncludeSiteName="false" Description="@Description" Canonical="@CanonicalUrl" />
 
-<ResumeContainer Title="@SiteMetadata.Name" Profile="@data?.Resume.Document.Profile" CurrentPath="/cv">
+<ResumeContainer Title="@SiteMetadata.Name" Profile="@data?.Resume.Document.Profile" CurrentPath="/cv" Ready="@(data is not null)">
     <article class="sections resume-page">
 
         @if (loadFailed)
@@ -153,11 +154,11 @@
                                 </div>
                             </div>
 
-                            <ResumeViewSwitch Label="Experience view" Options="experienceViews" @bind-Value="experienceView" />
+                            <ResumeViewSwitch Label="Experience view" Options="experienceViews" @bind-Value="ViewState.ExperienceView" />
                             <p class="resume-hint mt-2" aria-live="polite">@ExperienceHint</p>
 
                             <div class="resume-history">
-                                @if (experienceView == ExperienceMode.Selected)
+                                @if (ViewState.ExperienceView == ExperienceMode.Selected)
                                 {
                                     @foreach (var role in selectedRoles)
                                     {
@@ -173,8 +174,8 @@
                                         .GroupBy(x => x.Company)
                                         .ToArray();
 
-                                    <ExperienceList ShowLogos="@(experienceView == ExperienceMode.Employments)" Groups="@(showAllRoles ? groups : groups.Take(PreviewCount))" />
-                                    <ResumeListToggle Remaining="@(groups.Length - PreviewCount)" @bind-Expanded="showAllRoles" />
+                                    <ExperienceList ShowLogos="@(ViewState.ExperienceView == ExperienceMode.Employments)" Groups="@(ViewState.ShowAllRoles ? groups : groups.Take(PreviewCount))" />
+                                    <ResumeListToggle Remaining="@(groups.Length - PreviewCount)" @bind-Expanded="ViewState.ShowAllRoles" />
                                 }
                             </div>
                         </section>
@@ -201,22 +202,22 @@
                     {
                         var featured = resume.Projects.Where(project => project.Highlight).ToArray();
                         var canShowAll = featured.Length > 0 && featured.Length < resume.Projects.Length;
-                        var projects = canShowAll && !showAllProjects ? featured : resume.Projects;
+                        var projects = canShowAll && !ViewState.ShowAllProjects ? featured : resume.Projects;
                         <section class="resume-section">
                             <h2 class="mb-3" id="projects"><ResumeSectionLabel Icon="code">Standalone projects</ResumeSectionLabel></h2>
                             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 d-print-none">
-                                <ResumeViewSwitch Label="Standalone project view" Options="ProjectViews" @bind-Value="groupProjectsByType" />
+                                <ResumeViewSwitch Label="Standalone project view" Options="ProjectViews" @bind-Value="ViewState.GroupProjectsByType" />
                                 @if (canShowAll)
                                 {
                                     <div class="d-flex flex-wrap gap-2 gap-sm-3">
                                         <label class="form-check mb-0">
-                                            <input type="checkbox" class="form-check-input" @bind="showAllProjects" />
+                                            <input type="checkbox" class="form-check-input" @bind="ViewState.ShowAllProjects" />
                                             Show all projects (@resume.Projects.Length)
                                         </label>
-                                        @if (showAllProjects)
+                                        @if (ViewState.ShowAllProjects)
                                         {
                                             <label class="form-check mb-0">
-                                                <input type="checkbox" class="form-check-input" @bind="highlightedProjectsFirst" />
+                                                <input type="checkbox" class="form-check-input" @bind="ViewState.HighlightedProjectsFirst" />
                                                 Show highlighted first
                                             </label>
                                         }
@@ -224,8 +225,8 @@
                                 }
                             </div>
                             <p class="resume-hint mt-2">Select a project to see contributions, links and skills.</p>
-                            <ExperienceProjectList Items="@projects" GroupByType="groupProjectsByType"
-                                                   HighlightedFirst="highlightedProjectsFirst" />
+                            <ExperienceProjectList Items="@projects" GroupByType="ViewState.GroupProjectsByType"
+                                                   HighlightedFirst="ViewState.HighlightedProjectsFirst" />
                         </section>
                     }
                 </div>
@@ -254,10 +255,6 @@
     private ResumePageData? data;
     private SkillCatalog catalog = null!;
     private bool loadFailed;
-    private bool showAllRoles;
-    private bool groupProjectsByType;
-    private bool highlightedProjectsFirst;
-    private bool showAllProjects;
     private Experience[] selectedRoles = [];
     private IReadOnlyDictionary<string, CvStory> stories = new Dictionary<string, CvStory>();
 
@@ -275,9 +272,6 @@
         return (title, $"{InteractiveCvPage.ArticleUrl(target)}#story-{key}");
     }
 
-    private ExperienceMode experienceView = ExperienceMode.Selected;
-
-    private enum ExperienceMode { Selected, Concrete, Employments, All }
 
     private (ExperienceMode, string)[] experienceViews =
     [
@@ -289,14 +283,14 @@
 
     private static readonly (bool, string)[] ProjectViews = [(false, "List"), (true, "Group by type")];
 
-    private bool IncludeExperience(Experience role) => experienceView switch
+    private bool IncludeExperience(Experience role) => ViewState.ExperienceView switch
     {
         ExperienceMode.Concrete => !role.EmployerOnly,
         ExperienceMode.Employments => !role.Consultant,
         _ => true
     };
 
-    private string ExperienceHint => experienceView switch
+    private string ExperienceHint => ViewState.ExperienceView switch
     {
         ExperienceMode.Selected => "I chose these roles for what they taught me about building software and working with others.",
         ExperienceMode.Concrete => "Direct roles and client assignments, including the consulting firm.",
@@ -324,7 +318,7 @@
             if (selectedRoles.Length == 0)
             {
                 experienceViews = experienceViews[1..];
-                experienceView = ExperienceMode.Concrete;
+                ViewState.ExperienceView = ExperienceMode.Concrete;
             }
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)

@@ -1,0 +1,19 @@
+using PersonalSite.Pages.Resume.Skills;
+
+namespace PersonalSite.Pages.Resume;
+
+// Keep the layout that the saved scroll offset belongs to for this browser tab.
+internal sealed class ResumeViewState
+{
+    public ExperienceMode ExperienceView { get; set; }
+    public bool ShowAllRoles { get; set; }
+    public bool GroupProjectsByType { get; set; }
+    public bool HighlightedProjectsFirst { get; set; }
+    public bool ShowAllProjects { get; set; }
+    public bool ShowStacks { get; set; }
+    public bool SkillsExpanded { get; set; } = true;
+    public SkillSortMode SortMode { get; set; }
+    public string TimelineUrl { get; set; } = Timeline.TimelinePage.CanonicalPath;
+}
+
+internal enum ExperienceMode { Selected, Concrete, Employments, All }

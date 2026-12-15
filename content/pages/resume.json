@@ -2761,7 +2761,7 @@
             "type": "HiringAssessment",
             "subtitle": "Cross-platform recruitment matching application",
             "description": "For a recruitment assessment, I built a mobile app for matching candidates to technical requirements.",
-            "longDescription": "The task was to let a recruiter choose technologies and experience requirements, then review candidates on a phone. I built a swipe interface for accepting or rejecting each candidate and saved the search criteria and decisions on the device. I later added a replacement API with sample data to the public repository.",
+            "longDescription": "The task was to let a recruiter choose technologies and experience requirements, then review candidates on a phone. I built a swipe interface for accepting or rejecting each candidate. I later added a replacement API with sample data to the public repository.",
             "startDate": "2020-01",
             "endDate": "2020-02",
             "current": false,
@@ -2890,7 +2890,7 @@
             "type": "Exploration",
             "subtitle": "Finding ASP.NET Core services by name",
             "description": "I built a small Blazor application to demonstrate how a client can find two ASP.NET Core APIs by name. I recorded walkthroughs in English and Swedish.",
-            "longDescription": "I’d been using Steeltoe and Consul for service discovery in YourBrand and wanted to practise giving technical talks. I took one question from that work and built a small example around it. How could a client call two APIs without knowing their addresses in advance?\n\nI built a Blazor application and two ASP.NET Core APIs. The APIs registered with Consul, and I used Steeltoe to look up their addresses by name when the application made HTTP requests.\n\nI kept the original setup and the version with service discovery on separate Git branches so I could show what changed. I recorded the walkthrough in both English and Swedish.",
+            "longDescription": "I’d been using Steeltoe and Consul for service discovery in YourBrand and wanted to practise giving technical talks. I took one question from that work and built a small example around it. How could a client call two APIs without knowing their addresses in advance?\n\nI built a Blazor client and two ASP.NET Core APIs. I kept the original setup and the version with service discovery on separate Git branches so I could switch between them during the demonstration.",
             "influencedBy": {
                 "independent:yourbrand": "I turned my work with Steeltoe and Consul in YourBrand into a small example for practising technical talks."
             },
@@ -2901,7 +2901,7 @@
                 },
                 {
                     "title": "Technical demonstrations",
-                    "description": "Produced two video walkthroughs explaining the implementation and comparing it with the original application."
+                    "description": "I recorded the walkthrough in English and Swedish."
                 }
             ],
             "startDate": "2024-02",
@@ -2950,15 +2950,15 @@
             "type": "Exploration",
             "subtitle": "Cross-platform app and Web API",
             "description": "I built a sample app to explore how a Blazor interface could work alongside native mobile features. The app included QR code scanning, image uploads and a paginated list of people.",
-            "longDescription": "I’d been working on a concept app for a friend and wanted to explore .NET MAUI Blazor Hybrid in a project of my own. I also wanted to give a tech talk showing how I’d combined the technologies.\n\nI built a sample app using Fluent UI components and connected it to an ASP.NET Core Web API backed by PostgreSQL. I explored how Blazor components could work alongside native mobile features such as QR code scanning and image uploads.\n\nI ran the app on iPhone, Android and macOS through Mac Catalyst. In the recorded talk, I walked through how the Blazor interface communicated with the Web API.",
+            "longDescription": "I’d been working on a concept app for a friend and wanted to explore .NET MAUI Blazor Hybrid in a project of my own. I also wanted to give a tech talk showing how I’d combined the technologies.\n\nI built the interface with Fluent UI components and ran the app on iPhone, Android and macOS through Mac Catalyst.",
             "achievements": [
                 {
                     "title": "Hybrid application development",
-                    "description": "Combined Blazor components with native mobile functionality using .NET MAUI."
+                    "description": "I combined Blazor components with native features such as QR code scanning and image uploads in .NET MAUI."
                 },
                 {
                     "title": "API integration",
-                    "description": "Connected the application to an ASP.NET Core Web API using OpenAPI and NSwag."
+                    "description": "I used OpenAPI and NSwag to connect the app to an ASP.NET Core Web API backed by PostgreSQL."
                 },
                 {
                     "title": "Technical demonstration",
@@ -3214,7 +3214,7 @@
             "startDate": "2008",
             "endDate": "2008",
             "description": "I built a desktop application that let me watch a virtual computer execute instructions. I could see how each instruction changed the values in its registers.",
-            "longDescription": "During the Christmas holidays in 2008, I decided to build my own virtual computer. I was still in upper secondary school and exploring how computers and programming languages worked beneath the surface.\n\nI designed a small instruction set and wrote the code to execute it in C#. Using WPF, I built a graphical interface that allowed me to follow the execution of instructions and observe how the values in the registers changed.",
+            "longDescription": "During the Christmas holidays in 2008, I decided to build my own virtual computer. I was still in upper secondary school and exploring how computers and programming languages worked beneath the surface. I wanted to follow a program one instruction at a time and see what changed inside the processor.",
             "achievements": [
                 {
                     "title": "Instruction set design",
@@ -3260,7 +3260,7 @@
                 "Developer tooling": {}
             },
             "description": "For my final school project, I designed a small language inspired by C and C#. I wrote a compiler that turned programs in that language into executable .NET code.",
-            "longDescription": "For my final project at John Bauergymnasiet, I decided to explore something that had fascinated me about programming. How does the code I write become something a computer can execute?\n\nI spent time researching how compilers worked and came across an MSDN Magazine article about building a simple compiler for the .NET Framework. It became a starting point for designing my own programming language, which I called C Micro, drawing inspiration from C and C#.\n\nI implemented the compiler in C#, writing my own parser and using System.Reflection.Emit to generate executable .NET assemblies.\n\nThe project earned me the Project of the Year award at my school in June 2009.",
+            "longDescription": "For my final project at John Bauergymnasiet, I decided to explore something that had fascinated me about programming. How does the code I write become something a computer can execute?\n\nAn MSDN Magazine article about building a simple compiler for the .NET Framework gave me a starting point. I designed a language of my own, called it C Micro and wrote the compiler in C#.\n\nThe project earned me the Project of the Year award at my school in June 2009.",
             "achievements": [
                 {
                     "title": "Language design",
@@ -3311,17 +3311,17 @@
                 "Communication systems": {}
             },
             "description": "I worked with friends and colleagues on a website where people could follow local lightning activity on a live map and sign up for SMS alerts.",
-            "longDescription": "Together with a group of friends and colleagues, I worked on Österlentracker, a community project that allowed people to follow thunderstorms in our part of southern Sweden.\n\nWe used lightning detection data from Blitzortung to display activity on a live map. Visitors could also subscribe to SMS notifications. I developed a service that ran on a Raspberry Pi at home and sent notifications through a connected GSM modem.",
+            "longDescription": "Together with a group of friends and colleagues, I worked on Österlentracker, a community project that allowed people to follow thunderstorms in our part of southern Sweden.\n\nWe used lightning detection data from Blitzortung to display activity on a live map. Visitors could also subscribe to SMS alerts.",
             "projects": [
                 {
                     "id": "osterlentracker-map",
                     "title": "Live lightning map",
                     "description": "We built a map that showed local lightning activity as new data arrived from Blitzortung.",
-                    "longDescription": "At the heart of Österlentracker was a custom-built map that allowed visitors to follow lightning activity in and around Österlen.\n\nWe initially extracted lightning activity from the Blitzortung website and later started working directly with the underlying data. We used Node.js for the backend that supplied the map with live updates.",
+                    "longDescription": "Visitors to Österlentracker could follow thunderstorms in and around Österlen as they developed. We used Node.js to supply the map with live updates.",
                     "achievements": [
                         {
                             "title": "Data integration",
-                            "description": "Helped integrate lightning detection data from Blitzortung into the application."
+                            "description": "We initially extracted lightning activity from the Blitzortung website and later worked directly with the underlying data."
                         },
                         {
                             "title": "Live visualisation",
@@ -3349,7 +3349,7 @@
                         "Communication systems": {}
                     },
                     "description": "I rewrote the SMS alert service in C# and ran it on a Raspberry Pi at home. The service queued outgoing alerts and sent them through a GSM modem.",
-                    "longDescription": "Visitors to Österlentracker could subscribe to SMS notifications about lightning activity in their area. This allowed them to receive alerts without having to keep an eye on the live map.\n\nI took on the development of the notification service, rewriting it in C# and running it on a Raspberry Pi at home. The service used a queue to manage outgoing notifications and communicated with a GSM modem to send them.",
+                    "longDescription": "Visitors to Österlentracker could subscribe to text messages about lightning in their area. That way, they didn’t have to keep watching the map. I ran the notification service on a Raspberry Pi at home.",
                     "achievements": [
                         {
                             "title": "Task queue",
@@ -3361,7 +3361,7 @@
                         },
                         {
                             "title": "Cross-platform deployment",
-                            "description": "Ran the .NET service on Linux using Mono and a Raspberry Pi."
+                            "description": "I used Mono to run the .NET service on Linux."
                         }
                     ],
                     "skills": {
@@ -3395,11 +3395,11 @@
                         "Prototyping": {}
                     },
                     "description": "I used an early version of ASP.NET Core to prototype a new look for Österlentracker, inspired by the social networks of the time.",
-                    "longDescription": "What would Österlentracker look like if we designed it along the lines of the social networking sites people were using at the time? I wanted to try out ASP.NET Core, and building a prototype gave me a chance to explore both ideas.\n\nI experimented with SignalR for live updates and used Entity Framework to work with a PostgreSQL database.",
+                    "longDescription": "What would Österlentracker look like if we designed it along the lines of the social networking sites people were using at the time? I wanted to try out ASP.NET Core, and building a prototype gave me a chance to explore both ideas.",
                     "achievements": [
                         {
                             "title": "Application prototype",
-                            "description": "Built a separate prototype of the site in ASP.NET Core."
+                            "description": "I built the prototype separately from the live site and used Entity Framework to store data in PostgreSQL."
                         },
                         {
                             "title": "Real-time communication",
@@ -3440,7 +3440,7 @@
                 "Developer tooling": {}
             },
             "description": "I built a Windows 10 IoT app on a Raspberry Pi to adjust the colour of an RGB LED. I wanted to control it remotely, so I built an HTTP listener using the underlying Windows APIs.",
-            "longDescription": "I was experimenting with Windows 10 IoT on a Raspberry Pi and had built an application that could change the colour of an RGB LED and make it fade between colours. I wanted to be able to control it remotely over HTTP.\n\nThe familiar HttpListener API from the .NET Framework was unavailable on the Universal Windows Platform (UWP) at the time. I decided to build my own implementation using the underlying Windows networking APIs, modelling its interface on the one I already knew.\n\nWhat started as a way to control an LED grew into a small library for building HTTP servers on both UWP and .NET Core.",
+            "longDescription": "I was experimenting with Windows 10 IoT on a Raspberry Pi and had built an application that could change the colour of an RGB LED and make it fade between colours. I wanted to be able to control it remotely over HTTP.\n\nThe HttpListener API I knew from the .NET Framework wasn’t available on the Universal Windows Platform (UWP) at the time. What started as a way to control an LED grew into a small library for building HTTP servers.",
             "achievements": [
                 {
                     "title": "API design",
@@ -3550,7 +3550,7 @@
             "startDate": "2006",
             "endDate": "2006",
             "description": "I built a website for a local parish. It was one of my first attempts at writing software for other people. I worked on the pages people saw and the database behind them.",
-            "longDescription": "One of my earliest experiences of developing software for other people was building a website for a local parish in 2006.\n\nI built the website using ASP.NET Web Forms, writing the application logic in C# and storing the data in SQL Server. I was responsible for both the pages visitors interacted with and the functionality behind them.",
+            "longDescription": "One of my earliest experiences of developing software for other people was building a website for a local parish in 2006. I used ASP.NET Web Forms for the pages, C# for the application logic and SQL Server for storage.",
             "skills": {
                 ".NET": {},
                 "ASP.NET Web Forms": {
@@ -3625,7 +3625,7 @@
             "startDate": "2008",
             "endDate": "2008",
             "description": "For a school assignment, I wrote an algorithm to solve Sudoku puzzles and built a desktop interface to display the solution.",
-            "longDescription": "While studying at John Bauergymnasiet, I built a Sudoku solver as a programming assignment. The challenge was to translate the rules of the puzzle into an algorithm that could determine which numbers belonged in the empty cells.\n\nI implemented the algorithm in C# and built a desktop interface using WPF to display the puzzle and its solution.",
+            "longDescription": "While studying at John Bauergymnasiet, I built a Sudoku solver as a programming assignment. The challenge was to translate the rules of the puzzle into an algorithm that could determine which numbers belonged in the empty cells.",
             "achievements": [
                 {
                     "title": "Algorithm design",
@@ -3659,11 +3659,11 @@
             "startDate": "2013",
             "endDate": "2013",
             "description": "I built a reader for a local news website, focusing on how people would read articles on a phone. The app used web scraping to extract the articles and present them in its own reading view.",
-            "longDescription": "I wanted to explore how reading a local newspaper could feel as a native application on Windows Phone and Windows 8. I was particularly interested in the reading experience on a small screen.\n\nI developed the application in C# and used web scraping to extract article content from the newspaper’s website. This gave me control over how the articles were presented and allowed me to design a reading experience suited to each platform.",
+            "longDescription": "I wanted to explore how reading a local newspaper could feel in a native app on Windows Phone and Windows 8. Using the articles from the newspaper’s website gave me the freedom to try a different layout on each platform.",
             "achievements": [
                 {
                     "title": "Article extraction",
-                    "description": "Extracted article content from the newspaper’s web pages for presentation in the application."
+                    "description": "I wrote C# code to extract articles from the newspaper’s web pages."
                 },
                 {
                     "title": "Reading experience",
@@ -3702,11 +3702,11 @@
             "startDate": "2013",
             "endDate": "2013",
             "description": "I built a tour guide for Windows Phone to explore how an app could respond to a visitor’s location. It used geofencing and connected to a service I hosted on Windows Azure.",
-            "longDescription": "In 2013, after finishing my university studies and while looking for work, I started developing a tour guide for Windows Phone 8. The idea was to present information to visitors based on their geographical location.\n\nI used geofencing to detect when someone entered a particular area and built a backend using ASP.NET MVC and SQL Server, which I hosted on Windows Azure.\n\nI even demonstrated the application during a job interview. Although I never published it, it was probably my first real cloud project.",
+            "longDescription": "In 2013, after finishing my university studies and while looking for work, I started developing a tour guide for Windows Phone 8. The idea was to present information to visitors based on their geographical location.\n\nI even demonstrated the application during a job interview. Although I never published it, it was probably my first real cloud project.",
             "achievements": [
                 {
                     "title": "Location-based functionality",
-                    "description": "Used geofencing to present information based on the visitor’s location."
+                    "description": "I used geofencing to detect when a visitor entered a particular area."
                 },
                 {
                     "title": "Cloud backend",
@@ -3750,7 +3750,7 @@
                 "Device management": {}
             },
             "description": "I wanted to control my lights from the command line. I built an unofficial .NET client library and a command-line tool that could discover TP-Link devices, adjust bulb brightness and switch smart plugs on or off.",
-            "longDescription": "I wanted to be able to control the lights in my home from the command line. This led me to explore how TP-Link’s smart home devices communicated over the local network and how I could interact with them from C#.\n\nI developed an unofficial .NET client library for discovering and controlling smart bulbs and plugs. I kept the device communication separate from the command-line interface so that I could reuse the library in other applications.",
+            "longDescription": "I wanted to be able to control the lights in my home from the command line. This led me to explore how TP-Link’s smart home devices communicated over the local network and how I could interact with them from C#.\n\nI developed an unofficial .NET client library for TP-Link smart bulbs and plugs.",
             "achievements": [
                 {
                     "title": "Device discovery and control",
@@ -3758,7 +3758,7 @@
                 },
                 {
                     "title": "Reusable client library",
-                    "description": "Designed a .NET API for interacting with TP-Link devices independently of the command-line interface."
+                    "description": "I kept device communication separate from the command-line interface so I could reuse the library in other applications."
                 }
             ],
             "skills": {

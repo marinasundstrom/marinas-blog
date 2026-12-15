@@ -10,7 +10,16 @@
             "When I rewrote Österlentracker’s SMS service in C#, I ported a task queue from JavaScript to handle outgoing messages. I used Mono to run the service on Linux on my Raspberry Pi and sent AT commands to the GSM modem over a serial connection.",
             "One day, the person running Österlentracker asked me how many text messages we’d sent on a particular occasion. I couldn’t tell him. I’d kept the logs in the same folder as the application and had accidentally deleted them.",
             "That question has stayed with me. It taught me to keep logs separate from the application and to think about which numbers someone might want to look up later."
-        ]
+        ],
+        "perspectives": {
+            "independent:osterlentracker-sms": {
+                "title": "How many messages did we send?",
+                "paragraphs": [
+                    "One day, the person running Österlentracker asked me how many text messages we’d sent on a particular occasion. I couldn’t tell him. I’d kept the logs in the same folder as the application and had accidentally deleted them.",
+                    "That question has stayed with me. It taught me to keep logs separate from the application and to think about which numbers someone might want to look up later."
+                ]
+            }
+        }
     },
     "osterlentracker-community-prototype": {
         "title": "Why we kept rewriting Österlentracker",
@@ -560,7 +569,7 @@
         },
         "paragraphs": [
             "I forked YourBrand and kept two modules I already had, Product Catalog and Finance. To connect them, I built two more in eShop, one for sales and one for ordering.",
-            "I built the storefront for customers and the administration portal for managing the store. I thought back to the restaurant ordering apps I’d used. A pizza was a useful example. I’d already explored how to define product options in Product Catalog. Now I had to work out how a customer’s choice of toppings changed the price and how those choices would appear on the order.",
+            "I thought back to the restaurant ordering apps I’d used. A pizza was a useful example. I’d already explored how to define product options in Product Catalog. Now I had to work out how a customer’s choice of toppings changed the price and how those choices would appear on the order.",
             "By 2024, I wanted to keep developing the store and the rest of YourBrand in one place. Bringing the work back took some effort. I had to fit the changes I’d made in eShop back into the original modules and make them work consistently with the rest of YourBrand."
         ]
     },

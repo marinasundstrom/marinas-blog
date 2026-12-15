@@ -9,6 +9,9 @@ new MutationObserver(syncDocumentLanguage).observe(document.head, {
 syncDocumentLanguage();
 
 window.blazorHelpers = {
+    // Let the browser paint the page shell before building a large cached view.
+    nextPaint: () => document.hidden ? Promise.resolve() :
+        new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0))),
     scrollToFragment: function (elementId) {
         var element = document.getElementById(elementId);
         if (element) {

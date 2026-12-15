@@ -3,6 +3,7 @@
 @using System.Text.Json
 @inject NavigationManager Navigation
 @inject ResumeService Resumes
+@inject IJSRuntime JS
 @inject ArticleService Articles
 @inject ResumeViewState ViewState
 
@@ -225,6 +226,7 @@
             var resume = Resumes.LoadDocumentAsync();
             var posts = Articles.GetCatalogAsync(CancellationToken.None);
             var stories = Resumes.LoadStoriesAsync();
+            if (OperatingSystem.IsBrowser()) await JS.InvokeVoidAsync("blazorHelpers.nextPaint");
             await Task.WhenAll(resume, posts, stories);
             entries = TimelineEntry.Build(await resume, await posts, await stories, DateTime.Today)
                 .OrderByDescending(e => e.Start).ToArray();

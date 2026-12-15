@@ -1,19 +1,9 @@
+@inject ResumeViewState ViewState
 @{
-    var relatedExperiences = Catalog.GetSkillExperiences(Name).ToList();
-    var standaloneProjects = Catalog.GetSkillProjects(Name).ToList();
-    var activities = Catalog.GetActivities(Name).ToList();
-    var courses = Catalog.GetCourses(Name).ToList();
-    var relatedSkills = Catalog.GetRelatedSkills(Name);
-    var paths = Catalog.SpecializationPaths(Name);
-    var hasDetails =
-        paths is { Length: > 0 } ||
-        !string.IsNullOrWhiteSpace(Info.Comment)
-        || Info.Link is not null
-        || activities.Count > 0
-        || courses.Count > 0
-        || relatedSkills.Count > 0
-        || relatedExperiences.Count > 0
-        || standaloneProjects.Count > 0;
+    var hasDetails = !string.IsNullOrWhiteSpace(Info.Comment) || Info.Link is not null
+        || Catalog.GetSkillExperiences(Name).Any() || Catalog.GetSkillProjects(Name).Any()
+        || Catalog.GetRelatedSkills(Name).Count > 0 || Catalog.GetActivities(Name).Any()
+        || Catalog.SpecializationPaths(Name) is { Length: > 0 } || Catalog.GetCourses(Name).Any();
 
     RenderFragment heading = @<text>
         <span class="skill-heading">
@@ -52,124 +42,133 @@
 @if (hasDetails)
 {
     <details class="skill-item">
-        <summary class="skill-row">
+        <summary class="skill-row" @onclick="() => ViewState.LoadedDetails.Add(Catalog.SkillId(Name))">
             @heading
 
             <span class="skill-chevron" aria-hidden="true"></span>
         </summary>
 
-        <div class="skill-description">
-            @if (paths is { Length: > 0 })
-            {
-                <nav class="skill-paths" aria-label="Broader skills">
-                    <span>Specialization of</span>
-                    <div>
-                        @foreach (var path in paths)
-                        {
-                            <div>
-                                @foreach (var parent in path)
-                                {
-                                    @if (parent != path[0])
+        @if (ViewState.LoadedDetails.Contains(Catalog.SkillId(Name)))
+        {
+            var relatedExperiences = Catalog.GetSkillExperiences(Name).ToList();
+            var standaloneProjects = Catalog.GetSkillProjects(Name).ToList();
+            var activities = Catalog.GetActivities(Name).ToList();
+            var courses = Catalog.GetCourses(Name).ToList();
+            var relatedSkills = Catalog.GetRelatedSkills(Name);
+            var paths = Catalog.SpecializationPaths(Name);
+            <div class="skill-description">
+                @if (paths is { Length: > 0 })
+                {
+                    <nav class="skill-paths" aria-label="Broader skills">
+                        <span>Specialization of</span>
+                        <div>
+                            @foreach (var path in paths)
+                            {
+                                <div>
+                                    @foreach (var parent in path)
                                     {
-                                        <span aria-hidden="true"> › </span>
+                                        @if (parent != path[0])
+                                        {
+                                            <span aria-hidden="true"> › </span>
+                                        }
+                                        <a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(Catalog.SkillId(parent))">@parent</a>
                                     }
-                                    <a class="cv-reference" href="@InteractiveCvPage.ArticleUrl(Catalog.SkillId(parent))">@parent</a>
+                                </div>
+                            }
+                        </div>
+                    </nav>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(Info.Comment))
+                {
+                    <p>@Info.Comment</p>
+                }
+
+                @if (Info.Link is not null)
+                {
+                    <a href="@Info.Link.Href" target="_blank" rel="noopener noreferrer">
+                        <ResumeSectionLabel Icon="browser">@Info.Link.Title</ResumeSectionLabel>
+                    </a>
+                }
+
+                @if (relatedSkills.Count > 0)
+                {
+                    <details class="skill-section">
+                        @SectionToggle("link-intact", "Related skills", relatedSkills.Count)
+
+                        <div class="resume-tags">
+                            @foreach (var relatedSkill in relatedSkills)
+                            {
+                                <ResumeSkillTag Name="@relatedSkill.Name" Relationship="@relatedSkill.Label"
+                                                Description="@relatedSkill.Description" />
+                            }
+                        </div>
+                    </details>
+                }
+
+                @if (activities.Count > 0)
+                {
+                    <details class="skill-section">
+                        @SectionToggle("list", "Activities", activities.Count)
+                        @foreach (var (nodeId, parent, activity) in activities)
+                        {
+                            <SkillApplication NodeId="@nodeId" Title="@activity.Title" Period="@activity.Period"
+                                              Subtitle="@(activity.Role is null ? parent : $"{activity.Role} · {parent}")" />
+                        }
+                    </details>
+                }
+
+                @if (courses.Count > 0)
+                {
+                    <details class="skill-section">
+                        @SectionToggle("book", "Studied in", courses.Count)
+                        @foreach (var (id, school, period, titles) in courses)
+                        {
+                            <SkillApplication NodeId="@CompetencyGraphBuilder.EducationId(id)" Title="@school" Period="@period" Subtitle="@titles" />
+                        }
+                    </details>
+                }
+
+                @if (relatedExperiences.Count > 0 || standaloneProjects.Count > 0)
+                {
+                    <details class="skill-section">
+                        @SectionToggle("briefcase", "Applied in", relatedExperiences.Count + standaloneProjects.Count)
+
+                        <div class="skill-applications-list">
+                            @if (relatedExperiences.SelectMany(x => x.Evidence).Concat(standaloneProjects.SelectMany(x => x.Evidence))
+                                .Any(source => source.Application.KeySkill))
+                            {
+                                <small class="text-body-secondary"><i class="oi oi-star key-skill-marker" aria-hidden="true"></i> Key skill</small>
+                            }
+                            @if (relatedExperiences.Count > 0)
+                            {
+                                <h6 class="skill-applications-heading mt-2">Professional experience</h6>
+                                @foreach (var application in relatedExperiences)
+                                {
+                                    var role = application.Experience;
+                                    <SkillApplication NodeId="@CompetencyGraphBuilder.ExperienceId(role)" Title="@role.Company" Subtitle="@role.Title"
+                                                      Period="@role.StartDate.Year.ToString()" Project="@application.Project?.Title"
+                                                      ProjectId="@(application.Project is { } project ? CompetencyGraphBuilder.WorkProjectId(role, project) : null)"
+                                                      Evidence="@application.Evidence" />
                                 }
-                            </div>
-                        }
-                    </div>
-                </nav>
-            }
-
-            @if (!string.IsNullOrWhiteSpace(Info.Comment))
-            {
-                <p>@Info.Comment</p>
-            }
-
-            @if (Info.Link is not null)
-            {
-                <a href="@Info.Link.Href" target="_blank" rel="noopener noreferrer">
-                    <ResumeSectionLabel Icon="browser">@Info.Link.Title</ResumeSectionLabel>
-                </a>
-            }
-
-            @if (relatedSkills.Count > 0)
-            {
-                <details class="skill-section">
-                    @SectionToggle("link-intact", "Related skills", relatedSkills.Count)
-
-                    <div class="resume-tags">
-                        @foreach (var relatedSkill in relatedSkills)
-                        {
-                            <ResumeSkillTag Name="@relatedSkill.Name" Relationship="@relatedSkill.Label"
-                                            Description="@relatedSkill.Description" />
-                        }
-                    </div>
-                </details>
-            }
-
-            @if (activities.Count > 0)
-            {
-                <details class="skill-section">
-                    @SectionToggle("list", "Activities", activities.Count)
-                    @foreach (var (nodeId, parent, activity) in activities)
-                    {
-                        <SkillApplication NodeId="@nodeId" Title="@activity.Title" Period="@activity.Period"
-                                          Subtitle="@(activity.Role is null ? parent : $"{activity.Role} · {parent}")" />
-                    }
-                </details>
-            }
-
-            @if (courses.Count > 0)
-            {
-                <details class="skill-section">
-                    @SectionToggle("book", "Studied in", courses.Count)
-                    @foreach (var (id, school, period, titles) in courses)
-                    {
-                        <SkillApplication NodeId="@CompetencyGraphBuilder.EducationId(id)" Title="@school" Period="@period" Subtitle="@titles" />
-                    }
-                </details>
-            }
-
-            @if (relatedExperiences.Count > 0 || standaloneProjects.Count > 0)
-            {
-                <details class="skill-section">
-                    @SectionToggle("briefcase", "Applied in", relatedExperiences.Count + standaloneProjects.Count)
-
-                    <div class="skill-applications-list">
-                        @if (relatedExperiences.SelectMany(x => x.Evidence).Concat(standaloneProjects.SelectMany(x => x.Evidence))
-                            .Any(source => source.Application.KeySkill))
-                        {
-                            <small class="text-body-secondary"><i class="oi oi-star key-skill-marker" aria-hidden="true"></i> Key skill</small>
-                        }
-                        @if (relatedExperiences.Count > 0)
-                        {
-                            <h6 class="skill-applications-heading mt-2">Professional experience</h6>
-                            @foreach (var application in relatedExperiences)
-                            {
-                                var role = application.Experience;
-                                <SkillApplication NodeId="@CompetencyGraphBuilder.ExperienceId(role)" Title="@role.Company" Subtitle="@role.Title"
-                                                  Period="@role.StartDate.Year.ToString()" Project="@application.Project?.Title"
-                                                  ProjectId="@(application.Project is { } project ? CompetencyGraphBuilder.WorkProjectId(role, project) : null)"
-                                                  Evidence="@application.Evidence" />
                             }
-                        }
-                        @foreach (var group in standaloneProjects.GroupBy(item => item.Entry.Project.Type == ExperienceProjectType.Exploration).OrderBy(group => group.Key))
-                        {
-                            <h6 class="skill-applications-heading mt-3">@(group.Key ? "Explorations" : "Standalone projects")</h6>
-                            @foreach (var application in group)
+                            @foreach (var group in standaloneProjects.GroupBy(item => item.Entry.Project.Type == ExperienceProjectType.Exploration).OrderBy(group => group.Key))
                             {
-                                var entry = application.Entry;
-                                <SkillApplication NodeId="@CompetencyGraphBuilder.StandaloneProjectId(entry.Project)"
-                                                  Title="@entry.Title" Subtitle="@entry.Project.Subtitle"
-                                                  Period="@entry.Period"
-                                                  Evidence="@application.Evidence" />
+                                <h6 class="skill-applications-heading mt-3">@(group.Key ? "Explorations" : "Standalone projects")</h6>
+                                @foreach (var application in group)
+                                {
+                                    var entry = application.Entry;
+                                    <SkillApplication NodeId="@CompetencyGraphBuilder.StandaloneProjectId(entry.Project)"
+                                                      Title="@entry.Title" Subtitle="@entry.Project.Subtitle"
+                                                      Period="@entry.Period"
+                                                      Evidence="@application.Evidence" />
+                                }
                             }
-                        }
-                    </div>
-                </details>
-            }
-        </div>
+                        </div>
+                    </details>
+                }
+            </div>
+        }
     </details>
 }
 else

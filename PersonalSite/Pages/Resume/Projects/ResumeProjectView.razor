@@ -1,9 +1,10 @@
+@inject ResumeViewState ViewState
 @using PersonalSite.Markdown
 
 @{ var projectTypeLabel = ShowType ? Model.Type.Label() : null; }
 
 <details class="resume-item resume-project-item">
-    <summary class="resume-row">
+    <summary class="resume-row" @onclick="() => ViewState.LoadedDetails.Add(NodeId)">
         @if (!string.IsNullOrWhiteSpace(Model.Logo))
         {
             <img class="resume-logo" src="@Model.Logo" alt="" />
@@ -46,54 +47,57 @@
         </span>
         <span class="resume-chevron" aria-hidden="true"></span>
     </summary>
-    <div class="resume-detail">
-        @{ var samples = Samples.GetValueOrDefault(NodeId) ?? []; }
-        <WorkContexts Items="@Model.Contexts" />
+    @if (ViewState.LoadedDetails.Contains(NodeId))
+    {
+        <div class="resume-detail">
+            @{ var samples = Samples.GetValueOrDefault(NodeId) ?? []; }
+            <WorkContexts Items="@Model.Contexts" />
 
-        @if (!string.IsNullOrWhiteSpace(Model.Description))
-        {
-            <div class="experience-description"><MarkdownView Content="@Model.Description" /></div>
-        }
-        @if (samples.Length > 0 || Model.Repository is not null || !string.IsNullOrWhiteSpace(Model.Link))
-        {
-            <div class="project-links mb-3">
-                @if (!string.IsNullOrWhiteSpace(Model.Link))
-                {
-                    <a href="@Model.Link" target="_blank" rel="noopener noreferrer"><ResumeSectionLabel Icon="browser">@Model.LinkTitle</ResumeSectionLabel></a>
-                }
-                @if (Model.Repository is { } repository)
-                {
-                    <RepositoryLink Url="@repository" />
-                }
-                @foreach (var sample in samples)
-                {
-                    <a href="@sample.Url" aria-haspopup="@(sample.Type == WorkSampleType.TechnicalVideo ? "dialog" : null)" target="_blank" rel="noopener noreferrer">
-                        <ResumeSectionLabel Icon="@sample.Icon">@sample.Title</ResumeSectionLabel>
-                    </a>
-                }
-            </div>
-        }
-        @if (Model.Achievements?.Any() ?? false)
-        {
-            <section class="experience-detail-section">
-                <h6 class="detail-heading"><ResumeSectionLabel Icon="task">Key contributions</ResumeSectionLabel></h6>
-                <AchievementList Items="@Model.Achievements" />
-            </section>
-        }
-        @if (Model is StandaloneProject { Projects.Length: > 0 } parent)
-        {
-            <section class="experience-detail-section">
-                <h6 class="detail-heading"><ResumeSectionLabel Icon="code">Sub-projects</ResumeSectionLabel></h6>
-                @foreach (var child in parent.Projects)
-                {
-                    <ResumeProjectView @key="child" Model="@child" ShowType="false" />
-                }
-            </section>
-        }
-        <AwardList NodeId="@NodeId" />
-        <ActivityList Items="@Model.Activities" />
-        <AppliedSkills Skills="@Model.Skills" />
-    </div>
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <div class="experience-description"><MarkdownView Content="@Model.Description" /></div>
+            }
+            @if (samples.Length > 0 || Model.Repository is not null || !string.IsNullOrWhiteSpace(Model.Link))
+            {
+                <div class="project-links mb-3">
+                    @if (!string.IsNullOrWhiteSpace(Model.Link))
+                    {
+                        <a href="@Model.Link" target="_blank" rel="noopener noreferrer"><ResumeSectionLabel Icon="browser">@Model.LinkTitle</ResumeSectionLabel></a>
+                    }
+                    @if (Model.Repository is { } repository)
+                    {
+                        <RepositoryLink Url="@repository" />
+                    }
+                    @foreach (var sample in samples)
+                    {
+                        <a href="@sample.Url" aria-haspopup="@(sample.Type == WorkSampleType.TechnicalVideo ? "dialog" : null)" target="_blank" rel="noopener noreferrer">
+                            <ResumeSectionLabel Icon="@sample.Icon">@sample.Title</ResumeSectionLabel>
+                        </a>
+                    }
+                </div>
+            }
+            @if (Model.Achievements?.Any() ?? false)
+            {
+                <section class="experience-detail-section">
+                    <h6 class="detail-heading"><ResumeSectionLabel Icon="task">Key contributions</ResumeSectionLabel></h6>
+                    <AchievementList Items="@Model.Achievements" />
+                </section>
+            }
+            @if (Model is StandaloneProject { Projects.Length: > 0 } parent)
+            {
+                <section class="experience-detail-section">
+                    <h6 class="detail-heading"><ResumeSectionLabel Icon="code">Sub-projects</ResumeSectionLabel></h6>
+                    @foreach (var child in parent.Projects)
+                    {
+                        <ResumeProjectView @key="child" Model="@child" ShowType="false" />
+                    }
+                </section>
+            }
+            <AwardList NodeId="@NodeId" />
+            <ActivityList Items="@Model.Activities" />
+            <AppliedSkills Skills="@Model.Skills" />
+        </div>
+    }
 </details>
 
 @code {

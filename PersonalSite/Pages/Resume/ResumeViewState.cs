@@ -10,6 +10,9 @@ internal sealed class ResumeViewState
     public bool GroupProjectsByType { get; set; }
     public bool HighlightedProjectsFirst { get; set; }
     public bool ShowAllProjects { get; set; }
+    // Previously opened entries need their nested details in place before scroll restoration.
+    public HashSet<string> LoadedDetails { get; } = [];
+    public SkillCatalog? Catalog { get; set; }
     public bool ShowStacks { get; set; }
     public bool SkillsExpanded { get; set; } = true;
     public SkillSortMode SortMode { get; set; }

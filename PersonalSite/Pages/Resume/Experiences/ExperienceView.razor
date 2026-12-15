@@ -1,3 +1,4 @@
+@inject ResumeViewState ViewState
 @using PersonalSite.Markdown
 
 @{
@@ -8,7 +9,7 @@
 }
 
 <details class="resume-item">
-    <summary class="resume-row">
+    <summary class="resume-row" @onclick="() => ViewState.LoadedDetails.Add(CompetencyGraphBuilder.ExperienceId(Model))">
         @if (ShowLogo && !string.IsNullOrWhiteSpace(experience.CompanyLogo))
         {
             <img class="resume-logo" src="@experience.CompanyLogo" alt="" />
@@ -64,59 +65,62 @@
         <span class="resume-chevron" aria-hidden="true"></span>
     </summary>
 
-    <div class="resume-detail">
-        @if (!string.IsNullOrWhiteSpace(experience.Link))
-        {
-            <a class="resume-org-link" href="@experience.Link" target="_blank" rel="noopener noreferrer">
-                <ResumeSectionLabel Icon="browser">@experience.Company website</ResumeSectionLabel>
-            </a>
-        }
-
-        <WorkContexts Items="@experience.Contexts" Industries="@experience.Industries" />
-
-        @if (experience.LanguageSummary is { } languages)
-        {
-            <p class="small text-body-secondary"><strong>Languages</strong> @languages</p>
-        }
-
-        <div class="experience-description">
-            <MarkdownView Content="@experience.Description" />
-            @if (!string.IsNullOrWhiteSpace(experience.DepartureNote))
+    @if (ViewState.LoadedDetails.Contains(CompetencyGraphBuilder.ExperienceId(Model)))
+    {
+        <div class="resume-detail">
+            @if (!string.IsNullOrWhiteSpace(experience.Link))
             {
-                <p class="small text-body-secondary mb-0">@experience.DepartureNote</p>
+                <a class="resume-org-link" href="@experience.Link" target="_blank" rel="noopener noreferrer">
+                    <ResumeSectionLabel Icon="browser">@experience.Company website</ResumeSectionLabel>
+                </a>
             }
+
+            <WorkContexts Items="@experience.Contexts" Industries="@experience.Industries" />
+
+            @if (experience.LanguageSummary is { } languages)
+            {
+                <p class="small text-body-secondary"><strong>Languages</strong> @languages</p>
+            }
+
+            <div class="experience-description">
+                <MarkdownView Content="@experience.Description" />
+                @if (!string.IsNullOrWhiteSpace(experience.DepartureNote))
+                {
+                    <p class="small text-body-secondary mb-0">@experience.DepartureNote</p>
+                }
+            </div>
+
+            @if (experience.HiringNote is { } hiring)
+            {
+                <section class="experience-detail-section">
+                    <h6 class="detail-heading"><ResumeSectionLabel Icon="people">@hiring.Heading</ResumeSectionLabel></h6>
+                    <p class="mb-0">@hiring.Summary</p>
+                </section>
+            }
+
+            @if (experience.Achievements?.Any() ?? false)
+            {
+                <section class="experience-detail-section">
+                    <h6 class="detail-heading"><ResumeSectionLabel Icon="task">Key contributions</ResumeSectionLabel></h6>
+
+                    <AchievementList Items="@experience.Achievements" />
+                </section>
+            }
+
+            @if (experience.Projects?.Any() ?? false)
+            {
+                <section class="experience-detail-section">
+                    <h6 class="detail-heading"><ResumeSectionLabel Icon="code">Products &amp; projects</ResumeSectionLabel></h6>
+
+                    <ExperienceProjectList Items="@experience.Projects" Role="@experience" />
+                </section>
+            }
+
+            <AwardList NodeId="@CompetencyGraphBuilder.ExperienceId(experience)" />
+            <ActivityList Items="@experience.Activities" />
+            <AppliedSkills Skills="@experience.Skills" IsRole="true" />
         </div>
-
-        @if (experience.HiringNote is { } hiring)
-        {
-            <section class="experience-detail-section">
-                <h6 class="detail-heading"><ResumeSectionLabel Icon="people">@hiring.Heading</ResumeSectionLabel></h6>
-                <p class="mb-0">@hiring.Summary</p>
-            </section>
-        }
-
-        @if (experience.Achievements?.Any() ?? false)
-        {
-            <section class="experience-detail-section">
-                <h6 class="detail-heading"><ResumeSectionLabel Icon="task">Key contributions</ResumeSectionLabel></h6>
-
-                <AchievementList Items="@experience.Achievements" />
-            </section>
-        }
-
-        @if (experience.Projects?.Any() ?? false)
-        {
-            <section class="experience-detail-section">
-                <h6 class="detail-heading"><ResumeSectionLabel Icon="code">Products &amp; projects</ResumeSectionLabel></h6>
-
-                <ExperienceProjectList Items="@experience.Projects" Role="@experience" />
-            </section>
-        }
-
-        <AwardList NodeId="@CompetencyGraphBuilder.ExperienceId(experience)" />
-        <ActivityList Items="@experience.Activities" />
-        <AppliedSkills Skills="@experience.Skills" IsRole="true" />
-    </div>
+    }
 </details>
 
 @code {

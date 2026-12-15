@@ -3,12 +3,13 @@
 @using System.Linq
 @using System.Text.Json
 @inject ResumeService Resumes
+@inject IJSRuntime JS
 @inject NavigationManager Navigation
 @inject ResumeViewState ViewState
 
 <PageMetadata Title="@CvTitle" IncludeSiteName="false" Description="@Description" Canonical="@CanonicalUrl" />
 
-<ResumeContainer Title="@SiteMetadata.Name" Profile="@data?.Resume.Document.Profile" CurrentPath="/cv" Ready="@(data is not null)">
+<ResumeContainer Title="@SiteMetadata.Name" Profile="@profile" CurrentPath="/cv" Ready="@(data is not null)">
     <article class="sections resume-page">
 
         @if (loadFailed)
@@ -18,7 +19,7 @@
         }
         else if (data is null)
         {
-            <span>Loading...</span>
+            <p role="status" class="text-muted">Loading CV…</p>
         }
         else
         {
@@ -252,6 +253,7 @@
         ".NET, system integration and product development, covering her " +
         "professional background, technical competencies and education.";
 
+    private CvProfile? profile;
     private ResumePageData? data;
     private SkillCatalog catalog = null!;
     private bool loadFailed;
@@ -308,9 +310,13 @@
         try
         {
             var storyTask = Resumes.LoadStoriesAsync();
-            data = await Resumes.LoadPageAsync();
+            var pageTask = Resumes.LoadPageAsync();
+            profile = (await Resumes.LoadDocumentAsync()).Profile;
+            StateHasChanged();
+            if (OperatingSystem.IsBrowser()) await JS.InvokeVoidAsync("blazorHelpers.nextPaint");
+            data = await pageTask;
             stories = await storyTask;
-            catalog = new SkillCatalog(data);
+            catalog = ViewState.Catalog ??= new SkillCatalog(data);
             selectedRoles = data.Resume.Document.Experience
                 .Where(role => role.SelectedOrder.HasValue)
                 .OrderBy(role => role.SelectedOrder)

@@ -931,7 +931,8 @@
             },
             "projects": [
                 {
-                    "title": "Insurance commerce website",
+                    "id": "0:Insurance commerce website",
+                    "title": "Online insurance sales and customer portal",
                     "highlightedRelationships": ["clientCaseFor", "influenced"],
                     "clientCaseReason": "This client case involved selling insurance online. Customers could choose a policy, sign it with BankID and view their policies in My Pages.",
                     "clientCaseFor": "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform",
@@ -940,8 +941,8 @@
                         "Greenfield development": {},
                         "Commerce platforms": {}
                     },
-                    "description": "I built an insurance website where customers could browse policies, sign with BankID and view their cover in My Pages.",
-                    "longDescription": "I worked directly with the business owner on the design of an insurance website for one of his clients. The site had to serve people shopping for cover as well as existing customers returning to check their policies.",
+                    "description": "I designed and developed a Blazor application for purchasing insurance policies online, with BankID integration and a self-service portal for existing customers.",
+                    "longDescription": "One of Nordengren AI’s clients wanted to sell insurance online. Customers would be able to browse the available policies, choose the cover that suited them and complete the purchase electronically.\n\nI worked directly with the business owner on the visual design and the steps customers would go through, from exploring the different offerings to becoming policyholders.\n\nThe application also included a section called Mina sidor (My Pages), where returning customers could sign in and view their existing policies.",
                     "skills": {
                         ".NET": {},
                         "C#": {

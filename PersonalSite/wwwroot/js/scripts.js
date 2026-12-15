@@ -1,3 +1,13 @@
+// Blazor replaces head metadata during navigation without reloading the document.
+function syncDocumentLanguage() {
+    const language = document.head.querySelector('meta[property="og:title"][lang]')?.lang || "en";
+    if (document.documentElement.lang !== language) document.documentElement.lang = language;
+}
+new MutationObserver(syncDocumentLanguage).observe(document.head, {
+    childList: true, subtree: true, attributeFilter: ["lang"]
+});
+syncDocumentLanguage();
+
 window.blazorHelpers = {
     scrollToFragment: function (elementId) {
         var element = document.getElementById(elementId);

@@ -7,12 +7,12 @@
         <meta property="og:url" content="@CanonicalUrl" />
     }
 
-    <meta name="description" content="@EffectiveDescription" />
+    <meta lang="@Language" name="description" content="@EffectiveDescription" />
     <meta name="author" content="@(Author ?? SiteMetadata.Name)" />
 
     <meta property="og:site_name" content="@SiteMetadata.Name" />
-    <meta property="og:title" content="@EffectiveSocialTitle" />
-    <meta property="og:description" content="@EffectiveDescription" />
+    <meta lang="@Language" property="og:title" content="@EffectiveSocialTitle" />
+    <meta lang="@Language" property="og:description" content="@EffectiveDescription" />
     <meta property="og:type" content="@Type" />
     <meta name="image" property="og:image" content="@ImageUrl" />
 
@@ -51,6 +51,7 @@
 </HeadContent>
 
 @code {
+    [Parameter] public string? Language { get; set; }
     [Parameter] public string? Title { get; set; }
     [Parameter] public string? SocialTitle { get; set; }
     [Parameter] public bool IncludeSiteName { get; set; } = true;

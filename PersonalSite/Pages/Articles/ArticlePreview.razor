@@ -14,8 +14,8 @@
     }
 
     <header>
-        <ArticleMeta Published="@Post.Published" EstimatedTime="@Post.EstimatedReadTime" />
-        <h2 itemprop="headline"><a href="@ArticleRoutes.Post(Post.Slug)" itemprop="url">@Post.Title</a></h2>
+        <ArticleMeta Language="@Post.Language" Published="@Post.Published" EstimatedTime="@Post.EstimatedReadTime" />
+        <h2 itemprop="headline"><a href="@ArticleRoutes.Post(Post.Slug)" itemprop="url" hreflang="@Post.Language">@Post.Title</a></h2>
         @if (Post.Subtitle is not null)
         {
             <p class="subtitle" itemprop="alternativeHeadline">@Post.Subtitle</p>

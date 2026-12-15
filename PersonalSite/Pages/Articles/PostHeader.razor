@@ -4,11 +4,12 @@
     {
         <p class="post-subtitle" itemprop="alternativeHeadline">@Subtitle</p>
     }
-    <ArticleMeta Author="@Author" Published="@Published" EstimatedTime="@EstimatedTime" CommentUrl="@CommentUrl" />
+    <ArticleMeta Language="@Language" Author="@Author" Published="@Published" EstimatedTime="@EstimatedTime" CommentUrl="@CommentUrl" />
     <ArticleTopics Items="@Topics" />
 </header>
 
 @code {
+    [Parameter] public string? Language { get; set; }
     [Parameter, EditorRequired] public string Title { get; set; } = null!;
     [Parameter] public string? Subtitle { get; set; }
     [Parameter] public string? Author { get; set; }

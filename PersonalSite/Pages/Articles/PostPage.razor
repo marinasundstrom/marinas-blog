@@ -10,6 +10,7 @@
 @inject IJSRuntime JSRuntime
 
 <PageMetadata Title="@(notFound ? "Not found" : post?.Title)"
+              Language="@post?.Language"
               SocialTitle="@post?.SocialTitle"
               Description="@post?.Summary"
               Canonical="@(notFound || loadingError || post is null ? null : CanonicalUrl)"
@@ -55,13 +56,13 @@ else if (post is not null)
             }
             else
             {
-                <PostHeader Title="@post.Title" Subtitle="@post.Subtitle" Author="@post.Author" Published="@post.Published"
+                <PostHeader Language="@(isArticle ? post.Language : null)" Title="@post.Title" Subtitle="@post.Subtitle" Author="@post.Author" Published="@post.Published"
                             Topics="@post.Topics" EstimatedTime="@(isArticle ? post.EstimatedTime : null)" CommentUrl="@CommentUrl" />
             }
 
             @if (isArticle && post.CvLinks.Count > 0)
             {
-                <nav class="cv-links" aria-label="In my CV">
+                <nav lang="en" class="cv-links" aria-label="In my CV">
                     <span><i class="fas fa-briefcase" aria-hidden="true"></i> In my CV</span>
                     @foreach (var (label, nodeId) in post.CvLinks)
                     {

@@ -184,6 +184,9 @@ jobs:
           -p:BlazorWasmPrerenderingPublishDir="${{ github.workspace }}/dist/PersonalSite"
           -p:BlazorWasmPrerenderingTargetDir="${{ github.workspace }}/PersonalSite/bin/Release/net11.0"
 
+      - name: Set prerendered article languages
+        run: python3 Processor/article_languages.py dist/PersonalSite/wwwroot
+
       - name: Check Match startup in the prerendered site
         run: python3 Processor/tests/prerendered_match.py dist/PersonalSite/wwwroot
 

@@ -9,7 +9,8 @@
 }
 
 @media (min-width: 768px) {
-    time + span::before {
+    time + span::before,
+    span + span[lang]::before {
         content: "·";
         margin-inline: -.65rem .4rem;
     }

@@ -2274,6 +2274,14 @@
         }
     },
     "Engineering practices": {
+        "Kanban method": {
+            "Level": 2,
+            "Comment": "I used Kanban with development teams at Axis, CDON and Telavox to visualise the work in progress.",
+            "Contexts": ["Professional"],
+            "FirstDocumentedYear": 2017,
+            "LastDocumentedYear": 2023,
+            "RelatedSkills": {}
+        },
         "Scrum": {
             "Level": 2,
             "Comment": "I tried Scrum with my student team at Ericsson and later with development teams at CellaVision and Axis.",

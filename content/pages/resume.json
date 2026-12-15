@@ -283,6 +283,7 @@
                 "previousExperience": "experience:CDON:2022-11-14:Senior Developer"
             },
             "skills": {
+                "Kanban method": {},
                 "Java": {
                     "keySkill": true
                 },
@@ -439,6 +440,7 @@
                         }
                     ],
                     "skills": {
+                        "Kanban method": {},
                         ".NET": {},
                         "C#": {
                             "keySkill": true
@@ -1231,6 +1233,7 @@
             "description": "I developed embedded web interfaces for configuring Axis door controllers and network intercoms as part of a cross-functional R&D team.",
             "longDescription": "For a year, my work as a web developer revolved around physical products. The applications we developed ran directly on Axis devices, allowing installers to configure them through a web browser.\n\nI worked on two product lines within Axis New Business, door controllers for physical access control and network intercoms. Developing their interfaces meant understanding both the capabilities of the hardware and the practical needs of the people installing it.\n\nI was part of a cross-functional R&D team where web developers, platform developers, product specialists and testers worked closely together.",
             "skills": {
+                "Kanban method": {},
                 "JavaScript": {
                     "keySkill": true
                 },

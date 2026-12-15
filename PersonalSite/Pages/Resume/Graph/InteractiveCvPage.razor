@@ -6,9 +6,9 @@
 
 <PageMetadata Title="@(articleTitle ?? "Graph")" Description="@Description" Canonical="@(articlePath ?? CanonicalPath)" />
 
-<ResumeContainer Title="Graph" CurrentPath="@CanonicalPath" HideTitle="@(articleTitle is not null)">
+<ResumeContainer Title="Graph" CurrentPath="@CanonicalPath" HeaderPending="@Loading" HideTitle="@ReadingArticle">
     <article class="sections resume-page">
-        <p class="cv-intro" hidden="@(articleTitle is not null)">
+        <p class="cv-intro" hidden="@(Loading || ReadingArticle)">
             Explore how my skills and roles connect. Add Work projects or Stories in Categories.
         </p>
 
@@ -24,7 +24,7 @@
         else
         {
             <SkillGraph @ref="graph" Model="@data" ArticleChanged="OnArticleChanged" />
-            @if (articleTitle is null)
+            @if (!Loading && !ReadingArticle)
             {
                 <a class="btn btn-sm btn-outline-secondary mt-3" href="/cv#skills">Back to CV skills</a>
             }
@@ -43,11 +43,17 @@
     // Blazor links within this page change the route without a browser popstate.
     protected override Task OnParametersSetAsync() => graph?.SyncRouteAsync() ?? Task.CompletedTask;
 
+    private bool graphReady;
+    private bool Loading => !graphReady && error is null;
+    private bool ReadingArticle => articleTitle is not null || (Loading && Kind is not null);
     private string? articleTitle;
     private string? articlePath;
 
     private void OnArticleChanged((string? Title, string? Path) article)
-        => (articleTitle, articlePath) = article;
+    {
+        (articleTitle, articlePath) = article;
+        graphReady = true;
+    }
 
     internal static string ArticleUrl(string nodeId)
     {

@@ -4,7 +4,7 @@
 @inject ResumeViewState ViewState
 
 <div @ref="container" class="container resume-container">
-    <header class="cv-header @(Profile is null ? "d-print-none" : null)">
+    <header class="cv-header @(HeaderPending ? "invisible" : null) @(Profile is null ? "d-print-none" : null)">
         @if (!HideTitle)
         {
             <div>
@@ -48,6 +48,7 @@
 
     [Parameter] public CvProfile? Profile { get; set; }
     [Parameter] public bool Ready { get; set; } = true;
+    [Parameter] public bool HeaderPending { get; set; }
     [Parameter] public bool HideTitle { get; set; }
 
     [Parameter] public (string Path, string Label)[]? NavigationItems { get; set; }

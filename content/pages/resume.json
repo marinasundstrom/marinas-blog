@@ -340,7 +340,7 @@
                         "Regulatory requirements": {}
                     },
                     "description": "I investigated how to coordinate the deletion of outdated customer data across business systems while leaving each system responsible for removing its own records.",
-                    "longDescription": "At Telavox, customer information was distributed across several business systems. As part of a GDPR data retention initiative, we needed a way to coordinate the deletion of personal data while leaving each system responsible for its own records.\n\nA consultant developed the algorithms for scanning the master database to identify records eligible for deletion. My part was to set up the Java solution, including logging and messaging infrastructure, and implement the mechanism for broadcasting deletion requests through RabbitMQ.\n\nDrawing on my experience with MassTransit in .NET, I built an abstraction around message producers and consumers. I later revisited that design in my independent project, MyServiceBus.",
+                    "longDescription": "At Telavox, several business systems held information about the same customer. When personal data was due for deletion, each system was responsible for removing its own records.\n\nA consultant developed the algorithms that scanned the master database to identify those records. My part was to get the deletion requests out to the other systems. I later returned to the messaging design in my own project, MyServiceBus.",
                     "achievements": [
                         {
                             "title": "Customer data inventory",
@@ -348,11 +348,11 @@
                         },
                         {
                             "title": "Service infrastructure",
-                            "description": "Set up the Java solution, including logging and messaging infrastructure."
+                            "description": "I set up the Java solution and its logging."
                         },
                         {
                             "title": "Messaging abstraction",
-                            "description": "Built a producer and consumer abstraction over RabbitMQ, modelled on MassTransit, for distributing deletion requests to other systems."
+                            "description": "I built an abstraction over RabbitMQ for producers and consumers to exchange deletion requests. I modelled it on MassTransit in .NET."
                         }
                     ],
                     "skills": {
@@ -425,7 +425,7 @@
                         "Commerce platforms": {}
                     },
                     "description": "The marketplace used independently deployed components. I worked on the pages customers saw and the pipeline that processed product updates.",
-                    "longDescription": "I joined CDON just before Black Friday in 2022. One of my tasks was to make an additional price available on the product page in response to new rules on how retailers advertised discounts.\n\nBefore shoppers could see that price, the field had to pass through several components in our product data pipeline. I worked on both the Azure Functions that processed product updates and the pages we built with ASP.NET Core and Razor Pages. We could deploy each component independently as changes were ready.",
+                    "longDescription": "I joined CDON just before Black Friday in 2022. One of my tasks was to make an additional price available on the product page in response to new rules on how retailers advertised discounts.\n\nI worked on both ends of that process, from the Azure Functions that handled product updates to the storefront built with ASP.NET Core and Razor Pages. We could deploy each component independently.",
                     "achievements": [
                         {
                             "title": "Product data contracts",
@@ -676,7 +676,7 @@
                         "Business systems": {}
                     },
                     "description": "I traced how the claims application processed questionnaire answers as part of our work to support pet insurance.",
-                    "longDescription": "Our goal was to support pet insurance throughout the claims application, including the questionnaire. To understand how the existing process worked, we followed the answers from the screens where users entered them down to the services that processed them.\n\nThat meant working through several layers of legacy code. I traced the flow from the WPF views through their view models to the WCF services, following how the application used AutoMapper to move data between objects.",
+                    "longDescription": "After the merger with Moderna Försäkring, we worked with a team in India to add pet insurance to Trygg-Hansa’s claims application. That included the questionnaire used to process a claim.\n\nThe application had accumulated several layers of legacy code. To understand how the answers moved between them, I had to follow how AutoMapper copied data from one object to another.",
                     "achievements": [
                         {
                             "title": "Claims processing investigation",
@@ -839,7 +839,7 @@
                     },
                     "title": "Websites for two cleaning businesses",
                     "description": "I designed and integrated websites for a cleaning business and a window cleaning business.",
-                    "longDescription": "Working on the two sites meant changing the service behind them as well. I designed the customer-facing pages and extended our commerce platform to support both businesses. I worked with WordPress, Blazor and ASP.NET Core on the sites.",
+                    "longDescription": "A window cleaning company and a cleaning business both needed websites that worked with Nordengren AI’s commerce platform. I designed the customer-facing pages and extended the shared service to support both businesses. I worked with WordPress, Blazor and ASP.NET Core.",
                     "skills": {
                         "System Integration": { "keySkill": true },
                         "Blazor": {},
@@ -855,7 +855,7 @@
                     "clientCaseFor": "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform",
                     "title": "Storefront concept for a chef",
                     "description": "I designed and built a prototype in Blazor and ASP.NET Core where visitors could browse a chef’s recipes and explore his products.",
-                    "longDescription": "One of the business cases we explored at Nordengren AI was an online storefront for a well-known chef. The idea was to combine a collection of his recipes with a sales channel for his own products, drawing on the commerce platform I was developing.\n\nI designed and built a prototype using Blazor and ASP.NET Core. The concept never progressed beyond that stage, but it gave me the opportunity to explore how editorial content and e-commerce could complement each other.",
+                    "longDescription": "I designed and built a prototype storefront for a well-known chef in Blazor and ASP.NET Core. We wanted to explore how he could sell his products through Nordengren AI’s commerce platform alongside a collection of his recipes. The site remained a concept.",
                     "skills": {
                         "User Experience": { "keySkill": true },
                         "Blazor": { "keySkill": true },
@@ -866,7 +866,7 @@
                     "id": "company-website",
                     "title": "Company website for Nordengren AI",
                     "description": "I designed and built Nordengren AI’s own website in WordPress.",
-                    "longDescription": "Alongside developing the commerce platform and websites for clients, I was responsible for designing and building Nordengren AI’s own corporate website.\n\nI used WordPress, taking on both the visual design and the implementation of the site.",
+                    "longDescription": "Alongside my work on the commerce platform and client websites, I designed and built Nordengren AI’s own website in WordPress.",
                     "skills": {
                         "WordPress": { "keySkill": true },
                         "User Experience": {}
@@ -1051,11 +1051,11 @@
                         "Established product": {}
                     },
                     "description": "I worked on the services behind PlantMaster, its web interface and reporting. I also helped verify the installer and worked on tools for migrating existing databases.",
-                    "longDescription": "PlantMaster is a system for managing production in processing and packaging plants. Two versions of the software had evolved separately, and we were working towards a common codebase for the next release.\n\nI played a central role in consolidating the two repositories, merging duplicated projects and restructuring the code. I also worked across several parts of the application, from backend services to the web interface and reporting.\n\nPreparing customers for the new release was another part of the work. Together with a colleague, I developed a tool to help service staff inspect and prepare existing customer databases for upgrades.",
+                    "longDescription": "Processing and packaging plants use PlantMaster to manage production. Two versions of the software had evolved separately, and we needed a common codebase for the next release.\n\nI played a central role in bringing the two versions together. I also worked on the backend services, web interface and reports, and helped verify the installer for the release.",
                     "achievements": [
                         {
                             "title": "Codebase consolidation",
-                            "description": "I helped bring two diverging repositories back into one solution by merging duplicate projects and reorganising the code."
+                            "description": "I merged duplicate projects from the two repositories and reorganised the code into a single solution."
                         },
                         {
                             "title": "Database upgrades",
@@ -1257,7 +1257,7 @@
                         "Hardware–software integration": { "comment": "Integrated support for SimonsVoss smart locks in the embedded web interface." }
                     },
                     "description": "I worked on the embedded configuration screens where installers selected lock settings and authentication methods.",
-                    "longDescription": "Axis door controllers had an embedded web application that installers used to configure physical access control systems. The application was built with JavaScript, Ractive.js and Backbone, communicating with the underlying platform through REST APIs.\n\nI worked on extending the existing interface to accommodate additional authentication methods and support for SimonsVoss smart locks. This involved working closely with product specialists, platform developers and testers.",
+                    "longDescription": "Installers configured Axis door controllers through a web application running on the device itself. I worked on the interface in JavaScript using Ractive.js and Backbone. The application communicated with the device through REST APIs.",
                     "achievements": [
                         {
                             "title": "Smart lock integration",
@@ -1291,7 +1291,7 @@
                     "startDate": "2017-05",
                     "endDate": "2018-04",
                     "description": "I helped build the interface for installers setting up Axis Door Station devices.",
-                    "longDescription": "Alongside my work on access controllers, I contributed to the development of a new embedded web interface for Axis Door Station, a network-connected intercom.\n\nWe used React and Redux to build the interface, communicating with the underlying device through REST APIs. My work involved translating device functionality into configuration screens that installers could use when setting up the product.",
+                    "longDescription": "Alongside my work on access controllers, I helped build a new web interface for Axis Door Station, a network intercom. We used React and Redux for the interface and REST APIs to communicate with the device.",
                     "achievements": [
                         {
                             "title": "Date, time and network settings",
@@ -1380,11 +1380,11 @@
                         "Enterprise applications": {}
                     },
                     "description": "I connected the Episerver intranet to an external search platform through ASP.NET Web API and built the browser interface for displaying results, including classified information.",
-                    "longDescription": "As part of Skanska’s move from SharePoint to Episerver, I worked on integrating enterprise search into the new intranet. Employees would be able to search for information through a common interface, including content subject to access restrictions.\n\nI built the search interface in JavaScript and used ASP.NET Web API to connect it to the external search platform. I used Windows authentication to retrieve protected search results.",
+                    "longDescription": "When Skanska moved its intranet from SharePoint to Episerver, employees needed to be able to search from the new site. I built the search interface in JavaScript and used ASP.NET Web API to connect it to an external search platform.",
                     "achievements": [
                         {
                             "title": "Protected search results",
-                            "description": "I implemented access to classified search results through the API using Windows authentication."
+                            "description": "I used Windows authentication to retrieve protected results through the search API."
                         }
                     ],
                     "skills": {
@@ -1552,7 +1552,7 @@
                         "Internal systems": {}
                     },
                     "description": "I maintained and extended the charter booking application. I explored whether we could replace the Web Forms interface while continuing to use the existing database and stored procedures.",
-                    "longDescription": "BRA used an internal application to prepare quotations for charter flights and manage bookings. It was an established business system built with ASP.NET Web Forms, with much of its business logic implemented in SQL Server stored procedures.\n\nMy assignment involved maintaining and extending the existing application. Alongside that work, I took the initiative to explore how we could replace the user interface while retaining the underlying business logic.",
+                    "longDescription": "BRA staff used an ASP.NET Web Forms application to prepare quotes and book charter flights. Much of the business logic lived in SQL Server stored procedures.\n\nWhile maintaining the application, I started exploring a question of my own. How much of the interface could I replace without rewriting the booking logic?",
                     "achievements": [
                         {
                             "title": "Booking interface prototype",
@@ -1657,11 +1657,11 @@
                         "Internal systems": {}
                     },
                     "description": "I developed and maintained TBR, an internal system for broadband and fibre provisioning that integrated with customer registers and the ticketing and incident system.",
-                    "longDescription": "Teleservice provided broadband and fibre connections to its customers. TBR was an internal business system that my colleagues used to manage those connections and the associated customer information.\n\nI worked on maintaining and extending the application, which was built using PHP, MySQL and JavaScript. Part of my work involved integrating it with other internal systems, including the customer registers and the ticketing and incident management system.",
+                    "longDescription": "My colleagues at Teleservice used TBR, our broadband and fibre register, to manage customers’ connections. I maintained and extended the application using PHP, MySQL and JavaScript.",
                     "achievements": [
                         {
                             "title": "System integration",
-                            "description": "Helped connect the broadband register to customer records and the ticketing and incident management system."
+                            "description": "I helped connect TBR to the customer registers and the system my colleagues used to handle support tickets and incidents."
                         }
                     ],
                     "skills": {
@@ -1710,7 +1710,7 @@
                     },
                     "businessArea": "Radiocommunications",
                     "description": "I continued developing BLIS Messenger with colleagues after writing the first version during my internship.",
-                    "longDescription": "I had originally developed BLIS Messenger during my internship at Teleservice. The Windows application allowed operators at emergency services and industrial sites to send messages and trigger automation through the BLIS BOSS controller.\n\nWhen I joined the development team as a full-time employee, responsibility for the application became a shared effort. I continued working on Messenger alongside the other applications in the BLIS product family.",
+                    "longDescription": "Operators at emergency services and industrial sites used BLIS Messenger to send messages and trigger actions through the BLIS BOSS controller. I wrote the first version of the Windows application during my internship. When I joined Teleservice full time, I shared development of Messenger with other members of the team.",
                     "skills": {
                         "C#": {},
                         ".NET": {},
@@ -1746,11 +1746,11 @@
                     },
                     "businessArea": "Radiocommunications",
                     "description": "We used this web application to monitor BLIS devices installed at customer sites and configure them remotely. I introduced Knockout.js to make the interface interactive.",
-                    "longDescription": "Alongside the Windows applications in the BLIS product family, we had a web-based system for monitoring devices installed at customer sites. It allowed us to monitor their status and configure them remotely.\n\nThe application was built using PHP, Node.js and MySQL. I introduced Knockout.js to bring more interactivity to the existing web interface.",
+                    "longDescription": "We used a web application to monitor BLIS devices at customer sites and configure them remotely. I worked on the web interface, part of a system built with PHP, Node.js and MySQL.",
                     "achievements": [
                         {
                             "title": "Interactive web interface",
-                            "description": "Introduced Knockout.js to support data binding between the application’s state and the user interface."
+                            "description": "I introduced Knockout.js to bind the controls on the page to the application’s data."
                         }
                     ],
                     "skills": {

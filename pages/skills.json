@@ -1845,6 +1845,18 @@
                 "developer-platforms"
             ]
         },
+        "Infrastructure as Code": {
+            "Aliases": ["IaC"],
+            "Comment": "In CloudShell, I built SDKs that let developers define infrastructure in application code. In YourBrand, I experimented with Bicep templates to recreate Azure resources.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {},
+            "stacks": [
+                "cloud-native",
+                "developer-platforms"
+            ]
+        },
         "Bicep": {
             "Level": 1,
             "Comment": "Evaluated infrastructure-as-code templates for provisioning Azure resources in YourBrand.",
@@ -1852,6 +1864,9 @@
                 "Independent"
             ],
             "RelatedSkills": {
+                "Infrastructure as Code": {
+                    "Type": "SpecializationOf"
+                },
                 "Microsoft Azure": {
                     "Type": "UsedFor"
                 }

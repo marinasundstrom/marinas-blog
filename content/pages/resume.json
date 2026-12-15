@@ -3311,6 +3311,7 @@
                 "Communication systems": {}
             },
             "description": "I worked with friends and colleagues on a website where people could follow local lightning activity on a live map and sign up for SMS alerts.",
+            "longDescription": "Together with a group of friends and colleagues, I worked on Österlentracker, a community project that allowed people to follow thunderstorms in our part of southern Sweden.\n\nWe used lightning detection data from Blitzortung to display activity on a live map. Visitors could also subscribe to SMS notifications. I developed a service that ran on a Raspberry Pi at home and sent notifications through a connected GSM modem.\n\nI later explored how we could develop the website into more of a community, experimenting with an early version of ASP.NET Core and SignalR.",
             "projects": [
                 {
                     "id": "osterlentracker-map",

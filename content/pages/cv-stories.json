@@ -1,4 +1,29 @@
 {
+    "osterlentracker-sms-alerts": {
+        "title": "Sending lightning alerts from a Raspberry Pi",
+        "topics": ["Hardware integration", "Logging"],
+        "period": "2015–2016",
+        "sortDate": "2016",
+        "projects": ["independent:osterlentracker-sms", "independent:osterlentracker"],
+        "skills": ["C#", "Hardware Integration", "Serial Communication", "Linux"],
+        "paragraphs": [
+            "When I rewrote Österlentracker’s SMS service in C#, I ported a task queue from JavaScript to handle outgoing messages. I used Mono to run the service on Linux on my Raspberry Pi and sent AT commands to the GSM modem over a serial connection.",
+            "One day, the person running Österlentracker asked me how many text messages we’d sent on a particular occasion. I couldn’t tell him. I’d kept the logs in the same folder as the application and had accidentally deleted them.",
+            "That question has stayed with me. It taught me to keep logs separate from the application and to think about which numbers someone might want to look up later."
+        ]
+    },
+    "osterlentracker-community-prototype": {
+        "title": "Trying ASP.NET Core before it was ready",
+        "topics": ["Prototyping", "Real-time updates"],
+        "period": "2015–2016",
+        "sortDate": "2016",
+        "projects": ["independent:osterlentracker-community", "independent:osterlentracker"],
+        "skills": ["ASP.NET Core", "SignalR", "Entity Framework", "PostgreSQL"],
+        "paragraphs": [
+            "I wondered what Österlentracker might look like if the people following the storms could also take part in a community. I started a separate version of the site to try out that idea.",
+            "I used an early build of ASP.NET Core, tried SignalR for live updates and used Entity Framework to work with PostgreSQL. At the time, ASP.NET Core wasn’t ready for what we needed, so we kept the existing site and left the rewrite as a prototype."
+        ]
+    },
     "tplink-refactoring": {
         "title": "A refactoring that never made it into Git",
         "topics": ["Refactoring"],

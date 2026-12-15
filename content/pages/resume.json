@@ -1322,8 +1322,8 @@
             "current": false,
             "startDate": "2016-05-01",
             "endDate": "2018-04-01",
-            "description": "My consulting assignments with Tedsys included physical access control at Axis Communications, laboratory software at CellaVision, intranet search at Skanska and charter bookings at BRA.",
-            "longDescription": "Joining Tedsys marked my transition from working as an in-house developer at Teleservice to working as a consultant. Over the next two years, I worked across four different industries, each with its own technical challenges and business requirements.\n\nMy assignments ranged from maintaining an established charter booking system at BRA to developing software in a regulated medical device environment at CellaVision. After a shorter assignment at Skanska, I spent my final year at Axis Communications working on embedded web interfaces.",
+            "description": "I worked as a software consultant across four industries, developing applications for aviation, medical technology, construction and physical security.",
+            "longDescription": "Tedsys was my first experience of working as a consultant. Until then, I had spent most of my professional career developing software within a single organisation. Over the next two years, I would find myself working in four very different businesses.\n\nI started with charter flight bookings at BRA, followed by laboratory software at CellaVision and enterprise search at Skanska. My final assignment took me to Axis Communications, where I spent a year working in a cross-functional R&D team.",
             "hiringContext": {
                 "summary": "When I met the consultant manager at Tedkomp, I told him about my experiments with Windows 10 IoT on a Raspberry Pi. I was excited to show him what I was learning in my spare time.",
                 "personId": "person-02",

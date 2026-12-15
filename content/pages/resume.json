@@ -875,6 +875,18 @@
             ],
             "achievements": [
                 {
+                    "title": "Application architecture",
+                    "description": "I designed the architecture of the commerce platform, drawing on my experience with Showroom and applying Clean Architecture for the first time."
+                },
+                {
+                    "title": "Business domain modelling",
+                    "description": "I translated the business owner’s knowledge into data models and business logic for customers, orders, subscriptions, deliveries and invoicing."
+                },
+                {
+                    "title": "Client application integration",
+                    "description": "I designed APIs that allowed websites built with different technologies, including Blazor and WordPress, to use the same underlying business services."
+                },
+                {
                     "title": "Version control",
                     "description": "I introduced Git to track changes to the codebase."
                 }

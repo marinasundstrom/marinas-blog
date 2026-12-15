@@ -1044,13 +1044,14 @@
             "projects": [
                 {
                     "id": "0:PlantMaster",
-                    "title": "Consolidating two versions of PlantMaster",
+                    "title": "PlantMaster",
                     "contexts": {
                         "SAFe": {},
                         "Industrial systems": {},
                         "Established product": {}
                     },
                     "description": "I worked on the services behind PlantMaster, its web interface and reporting. I also helped verify the installer and worked on tools for migrating existing databases.",
+                    "longDescription": "PlantMaster is a system for managing production in processing and packaging plants. Two versions of the software had evolved separately, and we were working towards a common codebase for the next release.\n\nI played a central role in consolidating the two repositories, merging duplicated projects and restructuring the code. I also worked across several parts of the application, from backend services to the web interface and reporting.\n\nPreparing customers for the new release was another part of the work. Together with a colleague, I developed a tool to help service staff inspect and prepare existing customer databases for upgrades.",
                     "achievements": [
                         {
                             "title": "Codebase consolidation",

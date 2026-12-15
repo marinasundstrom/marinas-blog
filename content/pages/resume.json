@@ -227,7 +227,7 @@
             "startDate": "2025-01-01",
             "endDate": "2025-05-05",
             "description": "I worked as a software consultant at Itm8 in Malmö. My main assignment was building a self-service portal for Solid Försäkring.",
-            "longDescription": "I joined Itm8 in Malmö as a software consultant specialising in .NET development. By then, I had spent several years exploring Blazor through both professional assignments and independent projects.\n\nAt Itm8, I had the opportunity to put that experience to use alongside fellow consultants on a new customer portal for Solid Försäkring.",
+            "longDescription": "In January 2025, I returned to consulting with Itm8 in Malmö.\n\nMy main assignment was with a small team of fellow consultants developing a new customer portal for Solid Försäkring. It gave me the opportunity to use .NET and Blazor professionally again, drawing on the work I’d continued to do in my own projects.",
             "hiringContext": {
                 "summary": "For Itm8’s technical assessment, I built Office Weather from the company’s brief. I chose the technology and added unit tests to show how I test my code. One of my references was my former engineering manager at Telavox, who had since become an engineering director.",
                 "personId": "person-01",

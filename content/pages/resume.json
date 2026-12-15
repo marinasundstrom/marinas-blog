@@ -1657,6 +1657,13 @@
                         "Internal systems": {}
                     },
                     "description": "I developed and maintained TBR, an internal system for broadband and fibre provisioning that integrated with customer registers and the ticketing and incident system.",
+                    "longDescription": "Teleservice provided broadband and fibre connections to its customers. TBR was an internal business system that my colleagues used to manage those connections and the associated customer information.\n\nI worked on maintaining and extending the application, which was built using PHP, MySQL and JavaScript. Part of my work involved integrating it with other internal systems, including the customer registers and the ticketing and incident management system.",
+                    "achievements": [
+                        {
+                            "title": "System integration",
+                            "description": "Helped connect the broadband register to customer records and the ticketing and incident management system."
+                        }
+                    ],
                     "skills": {
                         "System Integration": {
                             "description": "Integrated TBR with customer registers and the ticketing and incident system.",

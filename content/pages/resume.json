@@ -1545,12 +1545,14 @@
             "skills": {},
             "projects": [
                 {
-                    "title": "Charter flight quotation and booking",
+                    "id": "0:Charter flight quotation and booking",
+                    "title": "BRA – Charter flight quotation and booking",
                     "contexts": {
                         "Business systems": {},
                         "Internal systems": {}
                     },
                     "description": "I maintained and extended the charter booking application. I explored whether we could replace the Web Forms interface while continuing to use the existing database and stored procedures.",
+                    "longDescription": "BRA used an internal application to prepare quotations for charter flights and manage bookings. It was an established business system built with ASP.NET Web Forms, with much of its business logic implemented in SQL Server stored procedures.\n\nMy assignment involved maintaining and extending the existing application. Alongside that work, I took the initiative to explore how we could replace the user interface while retaining the underlying business logic.",
                     "achievements": [
                         {
                             "title": "Booking interface prototype",

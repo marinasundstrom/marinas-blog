@@ -777,14 +777,6 @@
                     "longDescription": "The starting point for the platform was the business owner’s experience running sales operations. He had previously operated a system for managing sales and campaigns, including subscriptions to weekly magazines, and wanted to build a new service around that business knowledge.\n\nEach client would have its own customer-facing website, while the underlying business operations would be handled by a shared platform. I designed the data models, implemented the business logic and built the APIs connecting those websites to the platform.\n\nOne of the areas that particularly interested me was what happened after a customer placed an order. A sale could involve recurring deliveries, payments and invoices, each with its own place in the process.\n\nFrom a technical perspective, this was my first attempt at applying Clean Architecture. I drew on ideas I had explored in Showroom, using ASP.NET Core, Entity Framework Core and SQL Server to build the underlying system.",
                     "achievements": [
                         {
-                            "title": "Address lookup",
-                            "description": "I built a lookup that let customers booking window cleaning search for their property in a database of Swedish addresses."
-                        },
-                        {
-                            "title": "WordPress bookings",
-                            "description": "I built a WordPress plugin that connected a client’s booking form to the commerce platform."
-                        },
-                        {
                             "title": "ROT and RUT requests",
                             "description": "I modelled the amounts the customer would pay and the business would request from the Swedish Tax Agency."
                         }
@@ -838,9 +830,19 @@
                     "integratesWith": {
                         "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "I connected both client websites to the same commerce platform so each business could have its own interface while sharing the underlying services."
                     },
-                    "title": "Websites for two cleaning businesses",
-                    "description": "I designed and integrated websites for a cleaning business and a window cleaning business.",
-                    "longDescription": "A window cleaning company and a cleaning business both needed websites that worked with Nordengren AI’s commerce platform. I designed the customer-facing pages and extended the shared service to support both businesses. I worked with WordPress, Blazor and ASP.NET Core.",
+                    "title": "Customer websites for cleaning and window cleaning services",
+                    "description": "I designed and developed customer-facing websites for two cleaning businesses and integrated them with Nordengren AI’s commerce platform.",
+                    "longDescription": "The first website I worked on was for a window cleaning company. Customers could book a window cleaning online, but the company also needed a way to manage recurring work. That was when we began modelling subscriptions in the commerce platform.\n\nThe second website was for a cleaning company with different business needs. Both sites used the same platform, so I had to adapt the backend and the administration portal to accommodate the way each company worked.\n\nI designed the customer-facing pages and developed the booking functionality using WordPress, Blazor and ASP.NET Core.",
+                    "achievements": [
+                        {
+                            "title": "Address lookup",
+                            "description": "I built a lookup that let customers booking window cleaning search for their property in a database of Swedish addresses."
+                        },
+                        {
+                            "title": "WordPress bookings",
+                            "description": "I built a WordPress plugin that connected a client’s booking form to the commerce platform."
+                        }
+                    ],
                     "skills": {
                         "System Integration": { "keySkill": true },
                         "Blazor": {},

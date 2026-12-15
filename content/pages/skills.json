@@ -1306,6 +1306,13 @@
                     "Type": "UsedFor"
                 }
             }
+        },
+        "JSON": {
+            "Comment": "I wrote a parser to turn JSON text into data I could use in .NET.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2008
         }
     },
     "Architecture and design": {
@@ -2588,6 +2595,18 @@
             "FirstDocumentedYear": 2008,
             "RelatedSkills": {
                 "Computer Architecture": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Parsing": {
+            "Comment": "I first explored parsing by writing a JSON parser in C# and returned to it when building compilers.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2008,
+            "RelatedSkills": {
+                "Compiler Architecture": {
                     "Type": "Related"
                 }
             }

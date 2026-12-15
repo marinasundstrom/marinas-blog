@@ -3495,18 +3495,25 @@
         },
         {
             "id": "json-parser",
-            "title": "Writing a JSON parser in C#",
+            "title": "JSON parser – Exploring structured text in C#",
             "subtitle": "Learning how to parse structured text",
             "type": "Exploration",
             "startDate": "2008",
             "endDate": "2008",
             "description": "My first attempt at writing a parser was a small C# project. I wanted to understand how a program could read JSON text and turn it into data I could work with in .NET.",
+            "longDescription": "While learning C# in upper secondary school, I became curious about how programs interpreted structured text. JSON seemed like an approachable format for exploring that question, so I decided to write my own parser.\n\nI wrote the code to read the input, recognise the structure of the JSON document and translate its contents into data I could work with in C#. It was my first experience with parsing, something I would return to when building my own compilers.",
             "skills": {
                 "C#": {
                     "keySkill": true,
                     "description": "I wrote the code that read the JSON input and interpreted its structure."
                 },
-                ".NET": {}
+                ".NET": {},
+                "Parsing": {
+                    "keySkill": true
+                },
+                "JSON": {
+                    "keySkill": true
+                }
             }
         },
         {

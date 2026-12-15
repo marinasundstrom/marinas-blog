@@ -161,7 +161,7 @@
                         "Product development": {}
                     },
                     "description": "I built the screens and worked on the APIs that let customers sign in with BankID and view their insurance policies.",
-                    "longDescription": "Mina sidor (My Pages) gives Solid Försäkring customers access to their insurance policies through a self-service portal. Customers identify themselves using BankID.\n\nSolid supplied the visual design, a Blazor template and existing services for authentication and insurance information. Our work involved bringing these parts together into a working application.",
+                    "longDescription": "Mina sidor (My Pages) gives Solid Försäkring customers access to their insurance policies through a self-service portal. Customers identify themselves using BankID.\n\nSolid supplied the visual design. Our team built the portal in Blazor and connected it to Solid’s existing services for authentication and insurance information.",
                     "achievements": [
                         {
                             "title": "Reusable Blazor components",

@@ -1702,12 +1702,12 @@
                     "contexts": {
                         "Internal systems": {}
                     },
-                    "description": "I updated the Node.js backend of the ticketing and incident management system to read custom fields.",
+                    "description": "I updated the Node.js backend of the ticketing and incident management system to read custom fields from a database.",
                     "skills": {
                         "JavaScript": {},
                         "Node.js": {
                             "keySkill": true,
-                            "description": "Extended the existing backend to read custom fields."
+                            "description": "Extended the existing backend to read custom fields from a database."
                         }
                     }
                 }

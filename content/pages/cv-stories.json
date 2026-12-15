@@ -82,7 +82,7 @@
         "skills": ["System Integration", "Web development", "Node.js"],
         "paragraphs": [
             "Working on the broadband register, I got used to thinking in terms of customers and their connections. My colleagues in support had a wider view. A ticket might concern a fibre connection, but it could just as easily be about an IT service we managed for a business or a municipality.",
-            "My work took me into both systems. I helped connect the broadband register to the ticketing system, where one of my changes was to make the Node.js backend read custom fields.",
+            "I helped connect the broadband register to the ticketing system. I also updated the ticketing system’s Node.js backend to read custom fields from a database.",
             "One thing I liked about building internal tools at Teleservice was how close I was to the people using them. I could work directly with colleagues in other parts of the company, and an informal conversation was often enough to get an idea for an improvement."
         ]
     },

@@ -274,6 +274,7 @@
             "startDate": "2023-03-27",
             "endDate": "2023-12-27",
             "description": "I developed features for managing customer accounts and setting up telecom services. I also investigated how to remove outdated customer data across several systems.",
+            "longDescription": "When I joined Telavox, I became part of a team working on a large, long-established Java application at the heart of the company’s telecom services. Several products and teams shared parts of the same codebase.\n\nMy work involved managing customer accounts and provisioning services. I also became involved in a GDPR initiative that raised an interesting architectural question. How could we coordinate the deletion of customer data across several systems, each responsible for its own records?",
             "hiringContext": {
                 "summary": "My development manager at CDON joined Telavox as an engineering manager and brought me onto the team.",
                 "personId": "person-01",

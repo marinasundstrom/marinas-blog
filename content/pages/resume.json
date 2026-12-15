@@ -1746,6 +1746,13 @@
                     },
                     "businessArea": "Radiocommunications",
                     "description": "We used this web application to monitor BLIS devices installed at customer sites and configure them remotely. I introduced Knockout.js to make the interface interactive.",
+                    "longDescription": "Alongside the Windows applications in the BLIS product family, we had a web-based system for monitoring devices installed at customer sites. It allowed us to monitor their status and configure them remotely.\n\nThe application was built using PHP, Node.js and MySQL. I introduced Knockout.js to bring more interactivity to the existing web interface.",
+                    "achievements": [
+                        {
+                            "title": "Interactive web interface",
+                            "description": "Introduced Knockout.js to support data binding between the application’s state and the user interface."
+                        }
+                    ],
                     "skills": {
                         "PHP": {
                             "keySkill": true

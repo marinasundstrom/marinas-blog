@@ -913,8 +913,8 @@
             "current": false,
             "startDate": "2020-02-01",
             "endDate": "2020-05-01",
-            "description": "I designed and built an insurance website and explored reusing an earlier sales system for a new storefront.",
-            "longDescription": "My assignment through ESSIQ was to design an insurance website. Alongside that work, I took on a small experiment with the owner’s earlier sales system.",
+            "description": "I designed and developed an insurance website in Blazor and took the initiative to explore modernising an existing commerce system.",
+            "longDescription": "I joined Nordengren AI through ESSIQ to work directly with the business owner on a website for an insurance company. The assignment combined interface design with developing an application through which customers could purchase and manage insurance policies.\n\nAt the time, I was becoming increasingly interested in e-commerce through my own projects. The owner’s ambition to revive an earlier sales system gave me an opportunity to explore that interest in a real business context.",
             "hiringContext": {
                 "summary": "The owner had seen Showroom, an application I built to help consulting firms present their consultants. That work led him to bring me in through ESSIQ to design the insurance website.",
                 "personId": "person-03",

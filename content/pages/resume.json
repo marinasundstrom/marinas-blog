@@ -1344,6 +1344,7 @@
             "startDate": "2017-02-01",
             "endDate": "2017-05-01",
             "description": "I built the search feature for Skanska’s new intranet as the company moved away from SharePoint.",
+            "longDescription": "When I joined Skanska through Tedsys, the company was moving its intranet from SharePoint to Episerver. My assignment was to integrate an external enterprise search platform into the new intranet.\n\nI worked on both the search interface that employees used and the API connecting it to the search platform. Part of the work involved handling authenticated access to protected information in the search results.",
             "skills": {},
             "projects": [
                 {

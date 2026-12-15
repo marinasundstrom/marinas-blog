@@ -170,27 +170,19 @@ h1:focus {
   outline: none;
 }
 
-a {
-  text-decoration: none;
-}
-
-/* Keep the CV link default weaker than navigation, badge and title styles. */
-:where(.resume-page, .explore-cv) a,
-.resume-container .btn-link {
+a, .btn-link {
   color: var(--site-accent);
+  text-decoration: none;
   text-underline-offset: .18em;
 }
 
-.resume-container .btn-link {
-  text-decoration: none;
+.btn-link {
+  --bs-btn-hover-color: var(--site-accent);
+  --bs-btn-active-color: var(--site-accent);
 }
 
-.resume-container .btn-link:is(:hover, :focus-visible),
-:where(.resume-page, .explore-cv) a:focus-visible {
-  text-decoration: underline;
-}
-
-a:hover:not(.btn) {
+a:not(.btn):is(:hover, :focus-visible),
+.btn-link:is(:hover, :focus-visible) {
   text-decoration: underline;
 }
 

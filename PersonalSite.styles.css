@@ -174,7 +174,7 @@ h2 a[b-e88zg94x7a] {
     color: inherit;
 }
 
-h2 a:hover[b-e88zg94x7a] {
+h2 a:is(:hover, :focus-visible)[b-e88zg94x7a] {
     color: var(--site-accent);
     text-decoration-thickness: .075em;
     text-underline-offset: .15em;
@@ -298,16 +298,15 @@ a[b-acwqalhmfq] {
 }
 
 .pagination .page-item .page-link[b-42caud254l] {
-    color: var(--bs-secondary-color);
+    color: var(--site-accent);
     background-color: transparent;
     border: none;
     border-radius: 4px;
     margin: 0;
 }
 
-.pagination .page-item:not(.disabled):not(.active) .page-link:hover[b-42caud254l] {
-    color: var(--bs-emphasis-color);
-    background-color: var(--bs-secondary-bg);
+.pagination .page-item:not(.disabled):not(.active) .page-link:is(:hover, :focus-visible)[b-42caud254l] {
+    background-color: var(--site-tint);
 }
 
 .pagination .page-item.active .page-link[b-42caud254l] {
@@ -771,6 +770,7 @@ button:hover[b-9kh97rgxof] {
 section[b-nxga07xj3s] { margin-top: clamp(1.75rem, 4vw, 3.25rem); }
 h2[b-nxga07xj3s] { font-size: clamp(1.3rem, 2vw, 1.55rem); margin-bottom: 1rem; }
 .more[b-nxga07xj3s] { margin-top: 3rem; color: var(--bs-secondary-color); }
+.more a[b-nxga07xj3s] { text-decoration: underline; }
 .project-grid[b-nxga07xj3s] {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
@@ -1072,10 +1072,12 @@ select[b-97p3xsqvl0] { min-height: 2.75rem; width: auto; }
 }
 .levels select[b-97p3xsqvl0] { min-width: 14rem; font-size: .9rem; }
 .outcomes[b-97p3xsqvl0] { list-style: none; padding: 0; margin: .75rem 0 2rem; }
+.requirement-examples[b-97p3xsqvl0] { flex-basis: 100%; }
+.requirement-examples > summary[b-97p3xsqvl0] { color: var(--site-accent); font-weight: 600; font-size: .9rem; }
 .outcome[b-97p3xsqvl0] {
     color: var(--bs-secondary-color);
     font-size: .9rem;
-    font-weight: 600;
+    font-weight: 500;
 }
 .coverage a[b-97p3xsqvl0], .result a[b-97p3xsqvl0], .picker summary[b-97p3xsqvl0] { color: var(--site-accent); }
 
@@ -1231,8 +1233,6 @@ summary[b-97p3xsqvl0] {
 .more-work[b-97p3xsqvl0], .coverage[b-97p3xsqvl0] { margin-top: 1.5rem; }
 .more-work > summary[b-97p3xsqvl0] { font-weight: 600; }
 .coverage h3[b-97p3xsqvl0] { margin-bottom: .35rem; }
-.coverage .outcome[b-97p3xsqvl0] { font-weight: 500; }
-
 @page cv-report {
     margin: 15mm;
 

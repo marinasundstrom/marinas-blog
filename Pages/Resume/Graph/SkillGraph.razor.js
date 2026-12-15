@@ -834,6 +834,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     let simulation;
     let restoring = true;
     let pendingCenter = false;
+    const mobileLabelLimit = 10;
+    let manualZoom = null;
     const typeKeys = Object.keys(colors);
     const defaultTypes = ["experience", "skill"];
     const typeInputs = new Map();
@@ -873,6 +875,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     function saveView(scrollY) {
         const graphView = {
             scrollY,
+            manualZoom,
             transform: { ...d3.zoomTransform(svg.node()) },
             specializations: article.selectAll(".graph-specialization input:checked").nodes().map(el => el.value),
             exampleFacets: article.selectAll(".graph-facets input:checked").nodes().map(el => el.value),
@@ -895,7 +898,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const sameNode = (routes.current()?.id ?? current.searchParams.get("node")) === selectedId;
         if (!sameNode || current.pathname !== new URL(url).pathname || current.hash !== new URL(url).hash) {
             saveView(window.scrollY);
-            const graphView = sameNode ? { transform: history.state.graphView.transform } : null;
+            const graphView = sameNode ? { transform: history.state.graphView.transform, manualZoom } : null;
             history.pushState({ ...history.state, graphView }, "", url);
         } else {
             history.replaceState(history.state, "", url);
@@ -1020,7 +1023,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             .text(label).on("click", () => {
                 enabledTypes.clear();
                 for (const type of types) enabledTypes.add(type);
-                render();
+                render({ preservePositions: true });
             });
     }
     const labels = {
@@ -1042,7 +1045,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const input = label.append("input").attr("class", "form-check-input m-0")
             .attr("type", "checkbox").on("change", function () {
                 this.checked ? enabledTypes.add(type) : enabledTypes.delete(type);
-                render();
+                render({ preservePositions: true });
             });
         typeInputs.set(type, input);
     }
@@ -1053,8 +1056,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     const mode = advanced.append("select")
         .attr("class", "form-select form-select-sm graph-mode")
         .attr("id", markerId + "-mode")
-        .on("change", function () { displayMode = this.value; highlight(); });
-    mode.selectAll("option").data([["simple", "Simple overview"], ["selected", "Selected relationships"], ["all", "All relationships"]])
+        .on("change", function () { displayMode = this.value; stopMovement(); highlight(); });
+    mode.selectAll("option").data([["simple", "Simple overview"], ["selected", "Automatic"], ["all", "All relationships"]])
         .join("option").attr("value", d => d[0]).text(d => d[1]);
     mode.property("value", displayMode);
     const keyFilter = advanced.append("label").attr("class", "graph-category");
@@ -1063,7 +1066,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         .attr("type", "checkbox").property("checked", keySkillsOnly)
         .on("change", function () {
             keySkillsOnly = this.checked;
-            render();
+            render({ preservePositions: true });
         });
 
     const relationFilters = advanced.append("div").attr("class", "graph-filters border-top");
@@ -1074,13 +1077,13 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     relationInputs.append("input").attr("class", "form-check-input m-0").attr("type", "checkbox").property("checked", d => enabledRelations.has(d))
         .on("change", function (_, type) {
             this.checked ? enabledRelations.add(type) : enabledRelations.delete(type);
-            render();
+            render({ preservePositions: true });
         });
     advanced.append("button").attr("type", "button").attr("class", "btn btn-sm btn-outline-secondary mt-2")
         .text("Select all relationships").on("click", () => {
             for (const type of relationKeys) enabledRelations.add(type);
             relationInputs.select("input").property("checked", true);
-            render();
+            render({ preservePositions: true });
         });
     controls.append("small").attr("class", "graph-hint graph-mouse-hint")
         .text("Click to select · Double-click to read · Drag to pan · Scroll to zoom");
@@ -1110,11 +1113,16 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         .append("path").attr("d", "M0,-4L8,0L0,4Z").attr("fill", "currentColor");
     const viewport = svg.append("g");
 
+    let lastScale = 1;
     const zoom = d3.zoom()
         .scaleExtent([0.1, 5])
         .on("zoom", event => {
-            if (event.sourceEvent) pendingCenter = false;
-            hidePreview();
+            if (event.sourceEvent) {
+                if (event.transform.k !== lastScale) manualZoom = event.transform.k;
+                pendingCenter = false;
+                hidePreview();
+            }
+            lastScale = event.transform.k;
             viewport.attr("transform", event.transform);
             svg.classed("graph-zoomed", event.transform.k >= 2);
         });
@@ -1125,11 +1133,13 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         .attr("class", "btn btn-link")
         .text("Reset view")
         .on("click", () => {
+            manualZoom = null;
             svg.transition()
                 .duration(350)
                 .call(zoom.transform, d3.zoomIdentity);
 
             pendingCenter = false;
+            svg.style("margin-top", null);
             applyControls(new URLSearchParams());
             render();
         });
@@ -1149,18 +1159,37 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     const shareStatus = controls.append("small").attr("role", "status").attr("class", "graph-hint");
     const shareLink = controls.append("input").attr("class", "form-control form-control-sm")
         .attr("aria-label", "Shareable graph link").attr("readonly", true).style("display", "none");
+    function centerOn(x, y, scale) {
+        svg.interrupt().call(zoom.transform, d3.zoomIdentity
+            .translate(width / 2, height / 2).scale(manualZoom ?? scale).translate(-x, -y));
+    }
+
     function centerSelected() {
         const node = nodes?.find(n => n.id === selectedId);
-        if (!node || !Number.isFinite(node.x) || !Number.isFinite(node.y)) return;
-        const k = 1.5;
-        svg.interrupt().call(zoom.transform, d3.zoomIdentity.translate(width / 2, height / 2).scale(k).translate(-node.x, -node.y));
+        if (node && Number.isFinite(node.x) && Number.isFinite(node.y)) centerOn(node.x, node.y, 1.5);
     }
+
+    function followSelection() {
+        pendingCenter = simulation.alpha() > simulation.alphaMin();
+        centerSelected();
+    }
+
+    function stopMovement() {
+        pendingCenter = false;
+        svg.interrupt();
+        if (simulation.alpha() > 0) {
+            simulation.stop().alpha(0);
+            nodeSelection.attr("transform", d => `translate(${d.x},${d.y})`);
+            placeOverviewLabels();
+        }
+    }
+
     function showSelection() {
         // A story link can lead to a node type hidden on the canvas.
         const type = nodesById.get(selectedId)?.type;
         if (!readingArticle && type && !enabledTypes.has(type)) {
             enabledTypes.add(type);
-            render();
+            render({ preservePositions: !readingArticle });
         } else {
             highlight();
         }
@@ -1177,9 +1206,12 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const { before, after } = currentTerm();
         const prefix = [...before, completionLabel(node)].join(", ") + ", ";
         search.property("value", prefix + (after.length ? after.join(", ") + ", " : ""));
+        stopMovement();
         selectNode(node.id);
-        pendingCenter = simulation.alpha() > simulation.alphaMin();
-        centerSelected();
+        // Pan once on explicit completion, including all committed terms and their visible neighbors.
+        const [left, right] = d3.extent(highlightedNodes, d => d.x);
+        const [top, bottom] = d3.extent(highlightedNodes, d => d.y);
+        centerOn((left + right) / 2, (top + bottom) / 2, width < 768 ? 1.5 : 1.3);
         const input = search.node();
         input.focus({ preventScroll: true });
         input.setSelectionRange(prefix.length, prefix.length);
@@ -1196,8 +1228,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         readingArticle = true;
         showSelection();
         if (changed && enabledTypes.has(node.type)) {
-            pendingCenter = simulation.alpha() > simulation.alphaMin();
-            centerSelected();
+            followSelection();
         }
         if (!focusStory()) reveal(article, article.select("h1"));
     }
@@ -1216,20 +1247,20 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
     function renderSelection(selected, connectionCount, indirect) {
         controls.property("hidden", readingArticle);
-        frame.property("hidden", readingArticle);
         if (storyMenu) storyMenu.hidden = readingArticle;
         const page = readingArticle ? selected : null;
         renderDetails(page);
         routes.notify(page);
         if (readingArticle) return;
 
-        selection.property("hidden", !selected && enabledTypes.size > 0);
-        selectionTitle.text(selected ? experienceLabel(selected) : "No categories selected");
+        const browsing = !selected && enabledTypes.size > 0;
+        selection.property("hidden", browsing && !svg.node().style.marginTop);
+        selectionTitle.text(selected ? experienceLabel(selected) : browsing ? "Select a node" : "No categories selected");
         selectionContext.text(selected
             ? [nodeKind(selected), selected.proficiencyLabel ?? selected.period, selected.article?.specializationHint,
                 connectionCount === 1 ? "1 connection" : `${connectionCount} connections`,
                 indirect.length && indirect.length + " via hidden nodes"].filter(Boolean).join(" · ")
-            : "Choose a category to show nodes.");
+            : browsing ? "Select a role or skill to explore its connections." : "Choose a category to show nodes.");
         readArticle.property("hidden", !selected)
             .text(selected?.type === "story" ? "Read story" : "Read article")
             .attr("href", selected ? stateUrl(canonicalPath, true, selected.destination ?? selected.id, selected.hash) : null);
@@ -1250,8 +1281,11 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 if (enabledTypes.has("story") && nodesById.has(storyId)) selectedId = storyId;
                 storyHash = "";
                 showSelection();
-                centerSelected();
-                reveal(selection, svg);
+                // Reserve the bar once on return, keeping the canvas stable during later searches.
+                svg.style("margin-top", selection.node().offsetHeight + "px");
+                followSelection();
+                // The sticky selection bar can already be pinned above the visible frame.
+                reveal(frame, svg);
             });
         button.append("span").attr("aria-hidden", "true").text("← ");
         button.node().append("Back to graph");
@@ -1301,6 +1335,16 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         header.append("div").text(d.label);
 
         const body = preview.append("div").attr("class", "popover-body");
+        if (displayMode === "selected" && selectedId && selectedId !== d.id) {
+            const relations = links.filter(e =>
+                (e.source.id === selectedId && e.target.id === d.id) ||
+                (e.target.id === selectedId && e.source.id === d.id));
+            for (const edge of relations) {
+                const label = edge.viaLabel ?? names(edge)[edge.source.id === d.id ? 0 : 1];
+                body.append("div").attr("class", "graph-preview-fact")
+                    .text(label + " · " + experienceLabel(nodesById.get(selectedId)));
+            }
+        }
         appendPreviewSummary(body, d);
         preview.style("display", "block");
         positionPreview();
@@ -1395,37 +1439,52 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
     // In a dense overview, give each label room on either side of its node.
     // Keep all nodes accessible, even when neither side has space for text.
+    let highlightedNodes = [];
     let overviewLabels = [];
     function placeOverviewLabels() {
         if (!overviewLabels.length) return;
-        const occupied = nodes.map(d => {
+        const selected = nodesById.get(selectedId);
+        const halfWidth = (width / 2 - 12) / (width < 768 ? 1.4 : 1);
+        const occupied = (highlightedNodes.length ? highlightedNodes : nodes).map(d => {
             const r = radius(d) + 2;
             return { left: d.x - r, right: d.x + r, top: d.y - r, bottom: d.y + r };
         });
         for (const { node, label, width, height } of overviewLabels) {
             const gap = radius(node) + 5;
-            const top = node.y - height / 2 - 1, bottom = node.y + height / 2 + 1;
-            const side = [1, -1].find(direction => {
-                const left = direction === 1 ? node.x + gap : node.x - gap - width;
-                const right = left + width;
-                if (occupied.some(box => left < box.right && right > box.left &&
-                    top < box.bottom && bottom > box.top)) return false;
-                occupied.push({ left, right, top, bottom });
-                return true;
+            const outward = selected && node.x < selected.x ? -1 : 1;
+            const right = { x: gap, y: 0 };
+            const left = { x: -gap - width, y: 0 };
+            const candidates = outward === 1 ? [right, left] : [left, right];
+            if (selected && Math.abs(node.x - selected.x) < halfWidth) {
+                const x = Math.max(selected.x - halfWidth + 2 - node.x,
+                    Math.min(-width / 2, selected.x + halfWidth - 2 - width - node.x));
+                candidates.push({ x, y: -gap - height / 2 }, { x, y: gap + height / 2 });
+            }
+            const placements = candidates.map(({ x, y }) => {
+                const left = node.x + x, top = node.y + y - height / 2 - 1;
+                return { x, y, left, right: left + width, top, bottom: top + height + 2 };
             });
-            label.classed("graph-crowded", !side)
-                .attr("transform", side === -1 ? `translate(${-width - 2 * gap},0)` : null);
+            const available = placements.filter(pos => !occupied.some(box =>
+                pos.left < box.right && pos.right > box.left && pos.top < box.bottom && pos.bottom > box.top));
+            const position = available.find(pos => !selected ||
+                (pos.left >= selected.x - halfWidth && pos.right <= selected.x + halfWidth))
+                ?? available[0] ?? (node === selected ? placements[0] : null);
+            if (position) occupied.push(position);
+            label.classed("graph-crowded", !position)
+                .attr("transform", position && (position.x !== gap || position.y) ? `translate(${position.x - gap},${position.y})` : null);
         }
     }
 
     function updateNodeLabels(focused, neighbors, active) {
+        highlightedNodes = active ? nodes.filter(node => neighbors.has(node.id)) : [];
         // Keep search hits and the selected node legible in a narrow overview.
         nodeSelection.classed("graph-priority", d => active
-            ? focused.has(d.id) || (neighbors.has(d.id) && (neighbors.size <= 10 || d.type === "skill"))
+            ? focused.has(d.id) || (neighbors.has(d.id) && (neighbors.size <= mobileLabelLimit || d.type === "skill"))
             : d.type === "skill" && d.level === 5)
             .classed("graph-label-link", d => active && neighbors.has(d.id));
         overviewLabels = [];
-        nodeSelection.select("text").classed("graph-crowded", false).attr("transform", null).each(function (d) {
+        nodeSelection.select("text").attr("display", d => active && !neighbors.has(d.id) ? "none" : null)
+            .classed("graph-crowded", false).attr("transform", null).each(function (d) {
             const label = d3.select(this);
             const x = radius(d) + 5;
             const companyVisible = d.companyId && links.some(e =>
@@ -1450,12 +1509,15 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 .attr("fill", (_, i) => i === 0 ? "currentColor" : "var(--bs-secondary-color)")
                 .text(line => line);
         });
-        if (!active && nodes.length > 40) {
+        if (active || nodes.length > 40) {
             nodeSelection.select("text").each(function (node) {
+                if (active && !neighbors.has(node.id)) return;
                 const { width, height } = this.getBBox();
                 if (width) overviewLabels.push({ node, label: d3.select(this), width, height });
             });
-            overviewLabels.sort((a, b) => radius(b.node) - radius(a.node));
+            overviewLabels.sort((a, b) => Number(b.node.id === selectedId) - Number(a.node.id === selectedId)
+                || Number(focused.has(b.node.id)) - Number(focused.has(a.node.id))
+                || radius(b.node) - radius(a.node));
             placeOverviewLabels();
         }
     }
@@ -1476,7 +1538,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         return { x: a.x + dx / distance * inset, y: a.y + dy / distance * inset };
     }
 
-    function render() {
+    function render({ preservePositions = false } = {}) {
+        if (preservePositions) stopMovement();
         hidePreview();
         simulation?.stop();
 
@@ -1565,6 +1628,12 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             .on("focus.preview", function (_, d) { showPreview(this, d); })
             .on("blur.preview", hidePreview);
 
+        // Preserve the mental map when filters change. Only newly introduced nodes need layout.
+        const pinned = preservePositions ? nodes.filter(n => Number.isFinite(n.x)) : [];
+        for (const n of pinned) {
+            n.fx = n.x;
+            n.fy = n.y;
+        }
         let ticks = 0;
         simulation = d3.forceSimulation(nodes)
             .force("link", d3.forceLink(links)
@@ -1579,24 +1648,35 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 width / 2, height / 2))
             .force("collision", d3.forceCollide()
                 .radius(d => radius(d) + 10))
-            .on("tick", () => {
-                linkSelection
-                    .attr("x1", d => edgePoint(d, false).x)
-                    .attr("y1", d => edgePoint(d, false).y)
-                    .attr("x2", d => edgePoint(d, true).x)
-                    .attr("y2", d => edgePoint(d, true).y);
-                edgeLabels.attr("x", d => (d.source.x + d.target.x) / 2)
-                    .attr("y", d => (d.source.y + d.target.y) / 2);
+            .on("tick", draw)
+            .on("end", () => { pendingCenter = false; placeOverviewLabels(); });
 
-                nodeSelection.attr("transform", d =>
-                    `translate(${d.x},${d.y})`);
-                if (++ticks % 15 === 0) placeOverviewLabels();
-                if (pendingCenter) centerSelected();
-                else if (previewAnchor) positionPreview();
-            }).on("end", () => { pendingCenter = false; placeOverviewLabels(); });
+        if (preservePositions) {
+            simulation.stop();
+            if (pinned.length < nodes.length) simulation.tick(40);
+            for (const n of pinned) n.fx = n.fy = null;
+            simulation.alpha(0);
+            draw();
+        }
+
+        function draw() {
+            linkSelection
+                .attr("x1", d => edgePoint(d, false).x)
+                .attr("y1", d => edgePoint(d, false).y)
+                .attr("x2", d => edgePoint(d, true).x)
+                .attr("y2", d => edgePoint(d, true).y);
+            edgeLabels.attr("x", d => (d.source.x + d.target.x) / 2)
+                .attr("y", d => (d.source.y + d.target.y) / 2);
+            nodeSelection.attr("transform", d =>
+                `translate(${d.x},${d.y})`);
+            if (++ticks % 15 === 0 || (highlightedNodes.length && highlightedNodes.length <= 40)) placeOverviewLabels();
+            if (pendingCenter) centerSelected();
+            if (previewAnchor) positionPreview();
+        }
 
         nodeSelection.call(d3.drag().touchable(false)
             .on("start", (event, d) => {
+                pendingCenter = false;
                 hidePreview();
                 if (!event.active)
                     simulation.alphaTarget(0.3).restart();
@@ -1683,6 +1763,9 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 neighbors.add(edge.source.id);
         }
 
+        // SVG text must be visible to measure it when returning from an article.
+        frame.property("hidden", readingArticle);
+        nodeSelection.attr("aria-pressed", d => String(d.id === selectedId));
         updateNodeLabels(focused, neighbors, active);
 
         nodeSelection.attr("opacity", d =>
@@ -1693,16 +1776,15 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 focused.has(d.source.id) ||
                     focused.has(d.target.id) ? 0.85 : 0.025);
 
-        labelLayer.classed("graph-dense", displayMode === "selected" && neighbors.size > 10);
-        const showLabel = d => displayMode === "all" || (displayMode === "selected" && selectedId !== null && (d.source.id === selectedId || d.target.id === selectedId));
-        edgeLabels.attr("display", d => showLabel(d) ? null : "none")
+        const showDirection = d => displayMode === "all" || (displayMode === "selected" && selectedId !== null && (d.source.id === selectedId || d.target.id === selectedId));
+        const smallSelection = highlightedNodes.length <= 5;
+        edgeLabels.attr("display", d => displayMode === "all" || (smallSelection && showDirection(d)) ? null : "none")
             .attr("opacity", d => !active || focused.has(d.source.id) || focused.has(d.target.id) ? 1 : .15);
-        linkSelection.attr("marker-end", d => showLabel(d) && directional(d) ? `url(#${markerId})` : null);
+        linkSelection.attr("marker-end", d => showDirection(d) && directional(d) ? `url(#${markerId})` : null);
         nodeSelection.select("circle")
             .attr("stroke-width", d =>
                 focused.has(d.id) ? 3 : 1.5);
 
-        nodeSelection.attr("aria-pressed", d => String(d.id === selectedId));
         const indirect = links.filter(e => e.via && (e.source.id === selectedId || e.target.id === selectedId));
         renderSelection(nodesById.get(selectedId), selectedNeighbors.size, indirect);
     }
@@ -2576,7 +2658,12 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             .text("Back to top").on("click", () => reveal(article, article.select("h1")));
     }
 
+    // Pause on focus so the layout is already still when the user starts typing.
+    toolbar.on("focusin", event => {
+        if (event.target === search.node() || event.target.closest(".graph-dropdown")) stopMovement();
+    });
     search.on("input", () => {
+        stopMovement();
         selectedId = null;
         highlight();
         suggest();
@@ -2609,6 +2696,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const previousFilters = layoutFilters();
         applyControls();
         const transform = history.state?.graphView?.transform;
+        manualZoom = history.state?.graphView?.manualZoom ?? null;
         pendingCenter = !!selectedId && !transform;
         // A change of selection or reading mode should not rearrange the network.
         if (previousFilters === layoutFilters()) highlight();
@@ -2633,6 +2721,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     function openOverview(event) {
         if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
+        svg.style("margin-top", null);
         if (location.href !== graphTab.href) {
             saveView(window.scrollY);
             history.pushState({ ...history.state, graphView: null }, "", graphTab.href);

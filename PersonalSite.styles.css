@@ -1403,6 +1403,17 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     min-width: 0;
 }
 
+.skill-graph[b-jidc5tlazw]  .graph-frame:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* Selection changes must not displace the canvas under the pointer. */
+.skill-graph[b-jidc5tlazw]  .graph-frame > :is(.graph-svg, .graph-selection) {
+    grid-area: 1 / 1;
+    align-self: start;
+}
+
 .skill-graph[b-jidc5tlazw]  .graph-frame {
     min-width: 0;
     border: 1px solid var(--bs-border-color);
@@ -1522,8 +1533,19 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     pointer-events: none;
 }
 
+.skill-graph[b-jidc5tlazw]  .graph-label-link .graph-crowded,
 .skill-graph[b-jidc5tlazw]  .graph-svg:not(.graph-zoomed) .graph-node:not(:hover, :focus) .graph-crowded {
     visibility: hidden;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-label-link text {
+    stroke: var(--bs-body-bg);
+    stroke-width: 3px;
+    paint-order: stroke;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-node[aria-pressed="true"] text {
+    font-weight: 700;
 }
 
 /* Let circles remain reachable through overlapping labels in the overview. */
@@ -2068,8 +2090,7 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
         height: clamp(320px, 52svh, 480px);
     }
 
-    .skill-graph[b-jidc5tlazw]  .graph-svg:not(.graph-zoomed) .graph-node:not(.graph-priority):not(:focus) text,
-    .skill-graph[b-jidc5tlazw]  .graph-svg:not(.graph-zoomed) .graph-dense {
+    .skill-graph[b-jidc5tlazw]  .graph-svg:not(.graph-zoomed) .graph-node:not(.graph-priority):not(:focus) text {
         display: none;
     }
 

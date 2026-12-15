@@ -1441,6 +1441,9 @@
             "description": "I developed software for automated blood-cell analysis and classification training, working across C++ and .NET applications in the medical device industry.",
             "longDescription": "CellaVision was my introduction to software development in the medical device industry. The company developed its own hardware and software for automating blood-cell analysis in laboratories.\n\nMy work took me across several parts of the system, from backend services to the desktop application used in the laboratory. I also contributed to a training application where users could practise identifying different types of blood cells.\n\nOne of the more memorable aspects of the assignment was getting to test the software with real blood samples.",
             "skills": {
+                "Scrum": {
+                    "description": "I worked in a team that tried Scrum during my assignment at CellaVision."
+                },
                 ".NET": {},
                 "C#": {
                     "keySkill": true
@@ -1975,6 +1978,9 @@
                         "University–industry collaboration": {}
                     },
                     "skills": {
+                        "Scrum": {
+                            "description": "I continued working with Scrum as my work expanded to include the web portal."
+                        },
                         "Mobile development": {
                             "keySkill": true,
                             "description": "I continued building the mobile clients that let drivers pay for charging from their phones."
@@ -2027,6 +2033,9 @@
                         "University–industry collaboration": {}
                     },
                     "skills": {
+                        "Scrum": {
+                            "description": "Our student team tried Scrum to organise our work on the charging prototype."
+                        },
                         "C#": {
                             "description": "I used C# for the native Windows Phone prototype alongside the Cordova client."
                         },

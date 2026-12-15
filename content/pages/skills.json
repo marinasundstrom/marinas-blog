@@ -2276,9 +2276,9 @@
     "Engineering practices": {
         "Scrum": {
             "Level": 2,
-            "Comment": "Our web development team at Axis tried Scrum while working on door controllers and network intercoms.",
-            "Contexts": ["Professional"],
-            "FirstDocumentedYear": 2017,
+            "Comment": "I tried Scrum with my student team at Ericsson and later with development teams at CellaVision and Axis.",
+            "Contexts": ["Professional", "Education"],
+            "FirstDocumentedYear": 2012,
             "LastDocumentedYear": 2018,
             "RelatedSkills": {}
         },

@@ -73,14 +73,14 @@ function appendKind(parent, node, label = nodeKind(node)) {
     return kind;
 }
 
-function appendLinks(parent, node, reference, screenshotCount = 0) {
+function appendLinks(parent, node, reference, projectHeader = false) {
     const links = [[node.linkTitle ?? "Project website", node.link], ["Source repository", node.repository, "code"],
         [reference?.title, reference?.href]]
         .filter(([, url]) => {
             try { return ["https:", "http:"].includes(new URL(url).protocol); }
             catch { return false; }
         });
-    if (!links.length && !screenshotCount) return;
+    if (!links.length && !projectHeader) return;
     const row = append(parent, "div");
     row.className = "graph-project-links";
     for (const [label, url, icon = "browser"] of links) {
@@ -93,17 +93,40 @@ function appendLinks(parent, node, reference, screenshotCount = 0) {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
     }
-    if (screenshotCount) {
+}
+
+function addMediaShortcuts(article) {
+    const row = article.querySelector("header > .graph-project-links");
+    if (!row) return;
+    const buttons = new Map();
+    function shortcut(selector, label, iconName) {
+        const items = article.querySelectorAll(selector);
+        if (!items.length) return;
+        const target = items[0];
         const button = append(row, "button");
         button.type = "button";
         button.className = "btn btn-link p-0 text-decoration-none";
-        button.setAttribute("aria-haspopup", "dialog");
         const icon = append(button, "span");
-        icon.className = "oi oi-camera-slr";
+        icon.className = `oi oi-${iconName}`;
         icon.setAttribute("aria-hidden", "true");
-        button.append(screenshotCount === 1 ? " Screenshot" : ` Screenshots (${screenshotCount})`);
-        button.addEventListener("click", () => row.closest("article").querySelector("screenshot-gallery").open());
+        button.append(items.length === 1 ? ` ${label}` : ` ${label}s (${items.length})`);
+        button.addEventListener("click", () => {
+            (target.closest("a") ?? target.querySelector("a")).focus({ preventScroll: true });
+            target.scrollIntoView({ block: "start" });
+        });
+        buttons.set(target, button);
     }
+    shortcut(".project-screenshots img", "Screenshot", "camera-slr");
+    shortcut(".project-video", "Video", "media-play");
+    if (!buttons.size) return;
+
+    // A sliver of a thumbnail at the fold isn't enough to discover the gallery.
+    const observer = new IntersectionObserver(entries => {
+        for (const entry of entries)
+            buttons.get(entry.target).hidden = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+    }, { threshold: 0.5 });
+    for (const target of buttons.keys()) observer.observe(target);
+    return observer;
 }
 
 
@@ -272,6 +295,7 @@ function appendSampleList(parent, samples, node, nodes, open) {
     for (const sample of samples) {
         const [label, icon] = sampleTypes[sample.type] ?? ["Link", "link-intact"];
         const item = append(list, "li");
+        if (sample.type === "TechnicalVideo") item.className = "project-video";
         const kind = append(item, "span");
         const symbol = append(kind, "span");
         symbol.className = `oi oi-${icon}`;
@@ -452,12 +476,14 @@ function appendEvidence(article, node, nodes, open) {
         }
     }
     appendWorkSamples(article, node, nodes, open);
+    if (node.type === "project" || node.type === "independent-project")
+        return addMediaShortcuts(article);
 }
 
 function appendNarrative(header, node, nodes, open) {
     const project = node.type === "project" || node.type === "independent-project";
     const links = { ...node, repository: null };
-    if (project) appendLinks(header, links, node.article?.reference, node.screenshots?.length);
+    if (project) appendLinks(header, links, node.article?.reference, true);
     const description = node.article?.longDescription?.trim() || node.description;
     if (description) {
         for (const paragraph of description.split(/\n\s*\n/)) append(header, "p", paragraph);
@@ -534,8 +560,10 @@ function articleReader(container, nodes, stories, routes) {
         history.pushState({ ...history.state, graphView: null }, "", nodes.get(id).articlePath + hash);
         render();
     }
+    let mediaObserver;
     function render() {
         if (!routes.includesPage()) return;
+        mediaObserver?.disconnect();
         article.replaceChildren();
         const node = routes.current() ?? nodes.get(new URL(location.href).searchParams.get("node"));
         routes.notify(node);
@@ -546,7 +574,7 @@ function articleReader(container, nodes, stories, routes) {
         const title = appendArticleTitle(header, node);
         appendMetadata(header, node, { nodes, open, includeProjectType: node.type !== "independent-project" });
         appendNarrative(header, node, nodes, open);
-        appendEvidence(article, node, nodes, open);
+        mediaObserver = appendEvidence(article, node, nodes, open);
         if (focusStory()) return;
         title.focus({ preventScroll: true });
         article.scrollIntoView({ block: "start" });
@@ -554,6 +582,7 @@ function articleReader(container, nodes, stories, routes) {
     window.addEventListener("popstate", render);
     render();
     return { syncRoute: render, dispose() {
+        mediaObserver?.disconnect();
         window.removeEventListener("popstate", render);
         container.replaceChildren();
     }};
@@ -1768,7 +1797,9 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         active.scrollIntoView({ block: "nearest", behavior: "instant" });
     }
 
+    let mediaObserver;
     function renderDetails(selected) {
+        mediaObserver?.disconnect();
         article.selectAll("*").remove();
         article.property("hidden", !selected);
         if (!selected) return;
@@ -1818,7 +1849,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         }
         // Skills with examples show the work first, followed by its supporting samples.
         if (selected.type !== "skill" || !connections.some(edge => edge.type === "applied"))
-            appendEvidence(article.node(), selected, nodesById, openArticle);
+            mediaObserver = appendEvidence(article.node(), selected, nodesById, openArticle);
         const body = article.append("div").attr("class", "graph-groups");
         const otherNode = e => e.source.id === selectedId ? e.target : e.source;
         // Keep both graph relationships, but link each case once in the article.
@@ -2590,6 +2621,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             if (id !== selectedId || !!articleView !== readingArticle || hash !== storyHash) restore();
         },
         dispose() {
+            mediaObserver?.disconnect();
             cancelAnimationFrame(scrollFrame);
             hidePreview();
             window.removeEventListener("scroll", onPreviewScroll, true);

@@ -741,6 +741,7 @@
 }
 
 .skill-graph ::deep .graph-project-links button { font: inherit; }
+.skill-graph ::deep header > .graph-project-links:not(:has(> :not([hidden]))) { display: none; }
 
 .skill-graph ::deep .graph-project-links {
     display: flex;
@@ -1246,6 +1247,10 @@
 
 @media (max-width: 575px) {
     .skill-graph ::deep .graph-work-samples li { grid-template-columns: minmax(0, 1fr); }
+}
+
+.skill-graph ::deep :is(.project-screenshots img, .project-video) {
+    scroll-margin-top: 5rem;
 }
 
 .skill-graph ::deep .project-screenshots {

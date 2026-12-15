@@ -1115,7 +1115,7 @@
             "startDate": "2018-04-01",
             "endDate": "2018-11-30",
             "description": "I developed Windows software for managing Axis cameras and investigated contract testing for shared services.",
-            "longDescription": "I worked on the Windows application for managing Axis cameras during the company’s transition to cloud services. Alongside the desktop work, I investigated how teams could change shared services without breaking the applications that depended on them.",
+            "longDescription": "Having previously worked at Axis on access control and intercom products, I returned through ESSIQ to work on camera management software for small businesses.\n\nThe team was preparing the existing Windows application for a transition to cloud services. I worked on the WPF interface and also investigated how contract testing could help teams evolve shared services without breaking the applications that depended on them.",
             "achievements": [
                 {
                     "title": "Contract testing with Pact",

@@ -663,8 +663,8 @@
             "current": false,
             "startDate": "2022-01-11",
             "endDate": "2022-03-20",
-            "description": "I investigated how to handle pet insurance claims in Trygg-Hansa’s existing claims management system.",
-            "longDescription": "After the merger with Moderna Försäkring, pet insurance became part of Trygg-Hansa’s offering. I joined Trygg-Hansa through Skymill to work on adding support for pet insurance claims to the existing claims management application.\n\nWe worked with a team of consultants based in India. My part was to trace how the application handled a claim, including how it used the answers to a questionnaire.",
+            "description": "I worked on extending Trygg-Hansa’s claims management system to support pet insurance following its merger with Moderna Försäkring.",
+            "longDescription": "I joined Trygg-Hansa through Skymill as part of an effort to incorporate pet insurance into the company’s existing claims management system following the merger with Moderna Försäkring.\n\nWe worked alongside a team of consultants based in India. Much of my work involved getting familiar with an established .NET desktop application and understanding how it supported the claims process.",
             "skills": {},
             "projects": [
                 {

@@ -281,7 +281,10 @@ professional work, documented skill notes, key skills and recent work.
 The suggested CV prioritizes uncovered requirements before adding examples
 from other roles. Readers can restrict results to professional work or require
 all terms to match a single role or project. Both filters apply to the suggested
-CV and work samples. See [CV tests](#cv-tests) for verification commands.
+CV and work samples. Readers can select examples directly in Match or in the
+Tailor CV picker. Both views share one selection for the current page session.
+Changing a filter hides entries outside its scope and preserves manual choices
+when the filter is removed. See [CV tests](#cv-tests) for verification commands.
 
 Match lists relevant samples in the match report. Skill queries require
 an explicit sample skill that appears in the filtered evidence, including

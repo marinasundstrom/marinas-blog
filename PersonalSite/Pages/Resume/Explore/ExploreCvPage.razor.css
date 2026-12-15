@@ -117,7 +117,7 @@ select { min-height: 2.75rem; width: auto; }
 }
 .picker summary { font-weight: 600; }
 .picker label { padding-block: .6rem; cursor: pointer; }
-.picker input { width: 1.15rem; height: 1.15rem; accent-color: var(--site-accent); }
+.picker input, .example-actions input { flex: none; width: 1.15rem; height: 1.15rem; accent-color: var(--site-accent); }
 .picker small { display: block; }
 
 .contact {
@@ -239,6 +239,22 @@ summary {
 }
 
 .contexts a, .work-example summary, .more-work > summary { color: var(--site-accent); }
+.example-actions, .selection-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem 1rem;
+    margin-top: .5rem;
+    font-size: .875rem;
+}
+.example-actions label {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2rem;
+    cursor: pointer;
+}
+.selection-summary button { color: var(--site-accent); }
 .work-example p { max-width: 74ch; line-height: 1.65; }
 .work-example summary { font-size: .9rem; }
 .matched-samples { margin-top: 1.75rem; }

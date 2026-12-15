@@ -129,3 +129,29 @@ test("Tailor CV can add missing evidence without replacing chosen entries", asyn
     assert.ok(await status.isHidden());
     assert.doesNotMatch(await page.locator("body").innerText(), /MissingSkillForTest/);
 });
+
+test("choosing evidence in Match updates every copy and carries over to the CV", async t => {
+    const page = await match(t, "Blazor");
+    await page.setViewportSize({ width: 375, height: 820 });
+    const summary = page.locator(".selection-summary");
+    await summary.getByRole("button", { name: "Clear selection" }).click();
+    assert.match(await summary.innerText(), /^0 of /);
+    const example = page.locator(".work-example").first();
+    const title = await example.locator(".result a:visible").innerText();
+    const details = page.locator(".requirement-examples");
+    await details.locator("summary").click();
+    const copy = details.getByRole("checkbox", { name: "Include in tailored CV — " + title, exact: true });
+    await copy.check();
+    assert.ok(await example.getByRole("checkbox").isChecked());
+    assert.match(await summary.innerText(), /^1 of /);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
+    await page.getByRole("button", { name: "Tailor CV from these matches" }).click();
+    assert.equal(await page.locator(".report .result a:visible").innerText(), title);
+    await page.locator(".picker summary").click();
+    await page.locator(".picker input:checked").uncheck();
+    await page.getByRole("button", { name: "Check requirements" }).click();
+    assert.ok(!await example.getByRole("checkbox").isChecked());
+    await summary.getByRole("button", { name: "Use suggested selection" }).click();
+    assert.ok(await example.getByRole("checkbox").isChecked());
+});

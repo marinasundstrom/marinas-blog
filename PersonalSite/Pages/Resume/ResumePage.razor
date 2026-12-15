@@ -161,7 +161,7 @@
                                 {
                                     @foreach (var role in selectedRoles)
                                     {
-                                        <ExperienceView @key="role" Model="@role" />
+                                        <ExperienceView @key="role" Model="@role" SelectionReason="@role.SelectionReason" />
                                     }
                                 }
                                 else

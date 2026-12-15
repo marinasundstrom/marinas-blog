@@ -49,6 +49,10 @@
                     <text> · </text><ResumeSectionLabel Icon="map-marker">@experience.Location</ResumeSectionLabel>
                 }
             </span>
+            @if (!string.IsNullOrWhiteSpace(SelectionReason))
+            {
+                <span class="selection-reason small text-body-secondary mt-1">@SelectionReason</span>
+            }
         </span>
 
         <span class="resume-chevron" aria-hidden="true"></span>
@@ -110,6 +114,9 @@
 </details>
 
 @code {
+    [Parameter]
+    public string? SelectionReason { get; set; }
+
     [Parameter]
     public bool ShowLogo { get; set; }
 

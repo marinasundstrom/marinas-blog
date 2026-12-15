@@ -8,7 +8,8 @@ article {
 h3 { font-size: 1.5rem; margin-bottom: .875rem; }
 a { text-decoration: none; }
 .preview { display: block; color: inherit; }
-.preview:hover img, .preview:focus-visible img { border-color: var(--site-accent); }
+.screenshots a { cursor: zoom-in; }
+.screenshots a:hover img, .screenshots a:focus-visible img { border-color: var(--site-accent); }
 .related {
     display: inline-flex;
     align-items: center;

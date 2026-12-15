@@ -1237,6 +1237,9 @@
                 "REST APIs": {
                     "keySkill": true
                 },
+                "Scrum": {
+                    "description": "I took part in daily stand-ups, planning sessions and demos while our R&D team tried Scrum."
+                },
                 "Product Engineering": {},
                 "Hardware Integration": {
                     "keySkill": true

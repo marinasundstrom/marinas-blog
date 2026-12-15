@@ -197,14 +197,24 @@
             "I could take a question to a product specialist, talk through an API with the platform developers or get feedback from a tester who’d tried the feature on the hardware. If I didn’t know whom to ask, someone would put me in touch with the right person. That’s a big part of why I felt I belonged there."
         ]
     },
+    "axis-trying-scrum": {
+        "title": "Trying Scrum as a team",
+        "topics": ["Agile development", "Knowledge sharing"],
+        "experiences": ["experience:AXIS Communications:2017-05-01:Web Developer"],
+        "skills": ["Scrum"],
+        "paragraphs": [
+            "When I joined the R&D team at Axis New Business, we were trying out Scrum. We held daily stand-ups, planned our work together and demonstrated what we had been working on.",
+            "I particularly enjoyed the demos. They gave me an opportunity to see what my teammates had been working on and understand how our individual contributions fitted together. Seeing the progress we were making as a team was motivating."
+        ]
+    },
     "axis-demos-and-fika": {
-        "title": "Demos, fika and a game of brännboll",
-        "topics": ["Teamwork", "Team culture"],
+        "title": "Fika and a game of brännboll",
+        "topics": ["Team culture", "Belonging"],
         "experiences": ["experience:AXIS Communications:2017-05-01:Web Developer"],
         "paragraphs": [
-            "When I joined the R&D team as a web developer at Axis New Business, we tried Scrum for a while. We had daily stand-ups, planning sessions and demos. The demos were a particular highlight for me. I got to see what my teammates had been working on and how our individual contributions fitted together.",
-            "We had lunch together and took breaks for fika, the Swedish tradition of getting together over coffee. We also got together after work. Once we played brännboll, a Swedish bat-and-ball game, and had a beer.",
-            "Seeing our progress together kept me motivated. Between those meetings and the time we spent together outside work, I felt part of the team."
+            "Some of my fondest memories from Axis are of the time we spent together as a team.",
+            "We often had lunch together and took breaks for fika, the Swedish tradition of getting together over coffee. We also organised activities outside work. On one occasion, we played brännboll, a Swedish bat-and-ball game, and had a few beers.",
+            "Whether we were sharing our progress during a demo or chatting over coffee, those moments helped me feel part of the team."
         ]
     },
     "axis-door-locks": {

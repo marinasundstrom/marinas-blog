@@ -360,6 +360,16 @@ test("dense selections use a fixed zoom and show relationships in previews", asy
     assert.equal(await graph.locator(":scope > g").evaluate(g => g.transform.baseVal.consolidate().matrix.a), 1.5);
     assert.equal(await graph.locator('.graph-node[opacity="0.08"] text:visible').count(), 0);
     assert.equal(await graph.locator(".graph-edge-label:visible").count(), 0);
-    await graph.locator('.graph-label-link[aria-pressed="false"]').first().focus();
-    await page.locator(".graph-node-preview .graph-preview-fact").filter({ hasText: /ASP.NET Core/ }).first().waitFor({ timeout: 3000 });
+    const neighbor = graph.locator('.graph-label-link[aria-pressed="false"]').first();
+    await neighbor.focus();
+    const fact = page.locator(".graph-node-preview .graph-preview-fact").filter({ hasText: /ASP.NET Core/ }).first();
+    await fact.waitFor({ timeout: 3000 });
+
+    // The settling layout can move nodes under a stationary mouse after keyboard focus.
+    const selected = graph.locator('[aria-pressed="true"]');
+    await selected.dispatchEvent("pointerenter", { pointerType: "mouse" });
+    await selected.dispatchEvent("pointerleave", { pointerType: "mouse" });
+    assert.ok(await fact.isVisible(), "Pointer transitions should preserve the focused preview");
+    await neighbor.press("Escape");
+    assert.ok(await fact.isHidden());
 });

@@ -1,4 +1,14 @@
 {
+    "tplink-refactoring": {
+        "title": "A refactoring that never made it into Git",
+        "topics": ["Refactoring"],
+        "projects": ["independent:tplink-smarthome"],
+        "skills": ["Refactoring", "SOLID Design"],
+        "paragraphs": [
+            "I think the way we structured the camera management software at Axis influenced how I approached my own TP-Link client. I went back to the library and refactored it using SOLID principles.",
+            "If you look through the repository, you won’t find that version. I accidentally discarded the changes in Git."
+        ]
+    },
     "yourbrand-local-development": {
         "title": "How much of a distributed system can I run locally?",
         "topics": ["Developer experience", "Local development"],

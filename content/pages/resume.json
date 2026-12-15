@@ -3563,7 +3563,7 @@
         },
         {
             "id": "tplink-smarthome",
-            "title": "Integration with TP-Link smart bulbs and plugs",
+            "title": "TP-Link Smart Home Client for .NET",
             "subtitle": "An unofficial .NET client and command-line tool",
             "type": "Independent",
             "startDate": "2017",
@@ -3575,6 +3575,17 @@
                 "Device management": {}
             },
             "description": "I wanted to control my lights from the command line. I built an unofficial .NET client library and a command-line tool that could discover TP-Link devices, adjust bulb brightness and switch smart plugs on or off.",
+            "longDescription": "I wanted to be able to control the lights in my home from the command line. This led me to explore how TP-Link’s smart home devices communicated over the local network and how I could interact with them from C#.\n\nI developed an unofficial .NET client library for discovering and controlling smart bulbs and plugs. I kept the device communication separate from the command-line interface so that I could reuse the library in other applications.",
+            "achievements": [
+                {
+                    "title": "Device discovery and control",
+                    "description": "Implemented local network discovery and commands for switching devices on and off and adjusting bulb brightness."
+                },
+                {
+                    "title": "Reusable client library",
+                    "description": "Designed a .NET API for interacting with TP-Link devices independently of the command-line interface."
+                }
+            ],
             "skills": {
                 "Internet of things (IoT)": {
                     "keySkill": true,

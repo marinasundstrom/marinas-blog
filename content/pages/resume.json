@@ -1373,16 +1373,18 @@
             "skills": {},
             "projects": [
                 {
-                    "title": "Enterprise search integration",
+                    "id": "0:Enterprise search integration",
+                    "title": "Skanska intranet – Enterprise search",
                     "contexts": {
                         "Internal systems": {},
                         "Enterprise applications": {}
                     },
                     "description": "I connected the Episerver intranet to an external search platform through ASP.NET Web API and built the browser interface for displaying results, including classified information.",
+                    "longDescription": "As part of Skanska’s move from SharePoint to Episerver, I worked on integrating enterprise search into the new intranet. Employees would be able to search for information through a common interface, including content subject to access restrictions.\n\nI built the search interface in JavaScript and used ASP.NET Web API to connect it to the external search platform. I used Windows authentication to retrieve protected search results.",
                     "achievements": [
                         {
                             "title": "Protected search results",
-                            "description": "I implemented authenticated access to classified results through the search API."
+                            "description": "I implemented access to classified search results through the API using Windows authentication."
                         }
                     ],
                     "skills": {
@@ -1405,7 +1407,7 @@
                         },
                         "Frontend development": {},
                         "Authentication": {
-                            "description": "Implemented authenticated access to protected search content."
+                            "description": "Used Windows authentication to retrieve protected search results."
                         }
                     }
                 }

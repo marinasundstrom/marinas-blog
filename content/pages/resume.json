@@ -270,7 +270,7 @@
             "current": false,
             "selectedOrder": 3,
             "selectedStory": "mapping-telavox",
-            "selectionReason": "I worked on customer accounts and service provisioning in a large, business-critical Java application that Telavox had developed over many years. I mapped how its modules fit together to help colleagues understand the wider system. As part of a GDPR data retention project, I investigated how to coordinate the deletion of customer data across several systems.",
+            "selectionReason": "I worked on customer accounts and service provisioning in Telavox’s core Java application. I helped colleagues understand the system by mapping its modules. I also investigated cross-system data deletion for a GDPR retention project.",
             "startDate": "2023-03-27",
             "endDate": "2023-12-27",
             "description": "I developed features for managing customer accounts and setting up telecom services. I also investigated how to remove outdated customer data across several systems.",

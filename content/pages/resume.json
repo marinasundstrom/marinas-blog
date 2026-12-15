@@ -1447,15 +1447,18 @@
             },
             "projects": [
                 {
-                    "title": "Automated blood-cell analysis software",
+                    "id": "0:Automated blood-cell analysis software",
+                    "title": "CellaVision – Automated blood-cell analysis",
                     "contexts": {
                         "Hardware–software integration": {},
                         "Healthcare software": {},
                         "Regulatory requirements": {},
                         "Established product": {}
                     },
-                    "description": "I worked on a laboratory application that combined native C++ and managed .NET components within an established architecture.",
+                    "description": "I worked on the WCF backend and the C++ desktop application for CellaVision’s automated blood-cell analysis system.",
+                    "longDescription": "At the heart of CellaVision’s system was a camera the company had developed in-house, paired with software trained to recognise blood cells using machine learning.\n\nI worked across the full stack, from the WCF backend service to the desktop application built in C++ with MFC. I was there during a trial for FDA approval and even got to test the software with real blood samples.",
                     "skills": {
+                        "Full-Stack Development": {},
                         ".NET": {},
                         "C#": {
                             "keySkill": true

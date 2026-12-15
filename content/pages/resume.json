@@ -634,7 +634,7 @@
             "startDate": "2021-12-16",
             "endDate": "2022-04-04",
             "description": "I worked as a .NET consultant at Skymill in Malmö, assigned to Trygg-Hansa’s claims management system.",
-            "longDescription": "I joined Skymill as a software engineering consultant following my time at Nordengren AI. My assignment took me to Trygg-Hansa, where I worked on extending an established insurance application.\n\nOne unexpected source of inspiration came from within Skymill itself. Seeing a group of interns developing a business system made me reconsider how I approached my own projects. I had already built several applications independently and began thinking about bringing them together.",
+            "longDescription": "After working as the sole developer at Nordengren AI, I returned to consulting with Skymill in Malmö.\n\nMy assignment took me back into the insurance domain, this time working on an established claims management application at Trygg-Hansa alongside a team of consultants based in India.\n\nSomething else from my time at Skymill would have a lasting influence on my own development work. A group of interns were building a business system, and seeing their work got me thinking about several applications I had been developing independently.",
             "skills": {
                 "Software development": {},
                 ".NET": {

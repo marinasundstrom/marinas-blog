@@ -966,9 +966,9 @@
                 },
                 {
                     "id": "commerce-modernization",
-                    "title": "New storefront for an existing commerce system",
-                    "description": "I built a new storefront for an existing commerce system as a side project alongside the insurance website. The storefront used the original database and stored procedures.",
-                    "longDescription": "Alongside my work on an insurance website, I explored whether I could build a new storefront around the database from Nordengren AI’s previous sales system.",
+                    "title": "Modernising a legacy commerce system with Blazor",
+                    "description": "I built a proof of concept demonstrating how a modern Blazor storefront could work with an existing sales database and its stored procedures.",
+                    "longDescription": "During my interview at Nordengren AI, the owner had told me about a system he had previously used to manage sales, campaigns and subscriptions. Although the application was no longer in use, he was interested in putting the underlying database back to work.\n\nMy assignment was to develop an insurance website, but the idea of modernising an existing business system appealed to me. I took the initiative to explore what could be achieved by building a new application around the existing data and business logic.",
                     "influencedBy": {
                         "independent:coffee-shop": "I adapted parts of Coffee Shop to build a new storefront around the client’s existing database and stored procedures."
                     },

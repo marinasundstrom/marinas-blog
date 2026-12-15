@@ -3497,6 +3497,17 @@
             "startDate": "2013",
             "endDate": "2013",
             "description": "I built a reader for a local news website, focusing on how people would read articles on a phone. The app used web scraping to extract the articles and present them in its own reading view.",
+            "longDescription": "I wanted to explore how reading a local newspaper could feel as a native application on Windows Phone and Windows 8. I was particularly interested in the reading experience on a small screen.\n\nI developed the application in C# and used web scraping to extract article content from the newspaper’s website. This gave me control over how the articles were presented and allowed me to design a reading experience suited to each platform.",
+            "achievements": [
+                {
+                    "title": "Article extraction",
+                    "description": "Extracted article content from the newspaper’s web pages for presentation in the application."
+                },
+                {
+                    "title": "Reading experience",
+                    "description": "Designed a dedicated reading view with particular attention to readability on mobile devices."
+                }
+            ],
             "skills": {
                 "User Experience": {
                     "keySkill": true,

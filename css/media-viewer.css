@@ -1,0 +1,113 @@
+dialog.media-viewer {
+    width: min(94vw, 80rem);
+    max-width: none;
+    max-height: 92dvh;
+    padding: 0;
+    border: 1px solid var(--site-rule);
+    border-radius: .75rem;
+    color: var(--bs-body-color);
+    background: var(--bs-body-bg);
+    box-shadow: 0 1rem 4rem #0004;
+    overscroll-behavior: contain;
+}
+
+dialog.media-viewer[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+dialog.media-viewer::backdrop { background: rgb(0 0 0 / 72%); }
+
+.media-viewer .viewer-toolbar {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    padding: .4rem;
+    font-size: .875rem;
+}
+
+.media-viewer .viewer-toolbar button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    color: var(--site-accent);
+    background: transparent;
+    border: 0;
+    border-radius: .5rem;
+    font-size: 1.4rem;
+}
+
+.media-viewer .viewer-toolbar button:is(:hover, :focus-visible) {
+    background: var(--bs-tertiary-bg);
+}
+
+.media-viewer .viewer-toolbar .viewer-zoom {
+    margin-left: auto;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.media-viewer .viewer-viewport {
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--bs-tertiary-bg);
+}
+
+.media-viewer .viewer-viewport img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: max(10rem, 92dvh - 9rem);
+    object-fit: contain;
+    cursor: zoom-in;
+}
+
+.media-viewer .viewer-viewport.expanded {
+    height: 100%;
+    max-height: 92dvh;
+}
+
+.media-viewer .viewer-viewport.expanded img {
+    width: max(160%, 65rem);
+    height: auto;
+    max-width: none;
+    max-height: none;
+    cursor: zoom-out;
+}
+
+.media-viewer .viewer-caption {
+    padding: .75rem 1rem;
+    font-size: .9rem;
+    text-align: center;
+}
+
+dialog.media-viewer.video-viewer {
+    width: min(94vw, 68rem, max(22rem, (92dvh - 7rem) * 16 / 9));
+}
+
+.video-viewer .viewer-toolbar {
+    padding-left: 1rem;
+    justify-content: space-between;
+}
+
+.video-viewer .viewer-toolbar strong {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.video-viewer iframe {
+    display: block;
+    border: 0;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 100%;
+    background: black;
+}
+
+.video-viewer > a {
+    justify-self: end;
+    padding: .75rem 1rem;
+    font-size: .9rem;
+    color: var(--site-accent);
+}

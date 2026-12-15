@@ -74,6 +74,66 @@
         "projects": ["checkedexceptions"],
         "skills": ["C#"]
     },
+    "coffee-shop-demo": {
+        "title": "Coffee Shop walkthrough",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=XGFvR9Gxtos",
+        "projects": ["coffee-shop"]
+    },
+    "showroom-demo": {
+        "title": "Showroom walkthrough",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=bRMFgDmwXmM",
+        "projects": ["showroom"]
+    },
+    "finance-app-demo": {
+        "title": "Finance App 2.0 showcase",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=uIm0IapdqzQ",
+        "projects": ["finance-app"]
+    },
+    "product-catalog-demo": {
+        "title": "Product Catalog 2.0 showcase",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=4WSa6pAZUbk",
+        "projects": ["product-catalog"]
+    },
+    "time-report-demo": {
+        "title": "TimeReport walkthrough",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=070M48Cbe38",
+        "projects": ["time-report"]
+    },
+    "eshop-2-0": {
+        "title": "eShop 2.0 showcase",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=eHalPncX5W0",
+        "projects": ["eshop"]
+    },
+    "eshop-1-5": {
+        "title": "eShop 1.5 showcase",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=nHbQ1a7WyyM",
+        "projects": ["eshop"]
+    },
+    "eshop-1-4": {
+        "title": "eShop 1.4 showcase",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=rmg41zHW3Nw",
+        "projects": ["eshop"]
+    },
+    "eshop-1-3": {
+        "title": "eShop 1.3 showcase",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=NVqLKeuNO_w",
+        "projects": ["eshop"]
+    },
+    "eshop-1-2": {
+        "title": "eShop 1.2 showcase",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=BbAThgEa5k8",
+        "projects": ["eshop"]
+    },
     "yourbrand-v4": {
         "title": "YourBrand v4",
         "type": "TechnicalVideo",
@@ -85,6 +145,18 @@
         "type": "TechnicalVideo",
         "url": "https://www.youtube.com/watch?v=LJtzuaxEjA0",
         "projects": ["yourbrand"]
+    },
+    "yourbrand-branding": {
+        "title": "YourBrand modules and branding",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=0vX1Tnc0-74",
+        "projects": ["yourbrand"]
+    },
+    "agent-recruiter-demo": {
+        "title": "Agent Recruiter walkthrough",
+        "type": "TechnicalVideo",
+        "url": "https://www.youtube.com/watch?v=PwTOJAMI2eM",
+        "projects": ["agent-recruiter"]
     },
     "access-control-push": {
         "title": "Access Control · Push notifications",

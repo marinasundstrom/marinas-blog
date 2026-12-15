@@ -3,16 +3,15 @@
 }
 
 .pagination .page-item .page-link {
-    color: var(--bs-secondary-color);
+    color: var(--site-accent);
     background-color: transparent;
     border: none;
     border-radius: 4px;
     margin: 0;
 }
 
-.pagination .page-item:not(.disabled):not(.active) .page-link:hover {
-    color: var(--bs-emphasis-color);
-    background-color: var(--bs-secondary-bg);
+.pagination .page-item:not(.disabled):not(.active) .page-link:is(:hover, :focus-visible) {
+    background-color: var(--site-tint);
 }
 
 .pagination .page-item.active .page-link {

@@ -18,7 +18,7 @@ h2 a {
     color: inherit;
 }
 
-h2 a:hover {
+h2 a:is(:hover, :focus-visible) {
     color: var(--site-accent);
     text-decoration-thickness: .075em;
     text-underline-offset: .15em;

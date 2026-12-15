@@ -120,7 +120,7 @@
   text-underline-offset: .18em;
 }
 
-.prose a:not(.btn):hover {
+.prose a:not(.btn):is(:hover, :focus-visible) {
   text-decoration-color: currentColor;
 }
 

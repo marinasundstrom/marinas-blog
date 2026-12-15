@@ -2,6 +2,7 @@
 section { margin-top: clamp(1.75rem, 4vw, 3.25rem); }
 h2 { font-size: clamp(1.3rem, 2vw, 1.55rem); margin-bottom: 1rem; }
 .more { margin-top: 3rem; color: var(--bs-secondary-color); }
+.more a { text-decoration: underline; }
 .project-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));

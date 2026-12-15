@@ -1559,12 +1559,12 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     border: 0;
     padding: .5rem 0;
     background: transparent;
-    color: var(--bs-link-color);
+    color: var(--site-accent);
     font-size: .875rem;
     font-weight: 500;
 }
 
-.skill-graph[b-jidc5tlazw]  .graph-return:hover {
+.skill-graph[b-jidc5tlazw]  .graph-return:is(:hover, :focus-visible) {
     text-decoration: underline;
 }
 
@@ -2020,7 +2020,7 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
 }
 
 .skill-graph[b-jidc5tlazw]  .graph-application-details summary {
-    color: var(--bs-link-color);
+    color: var(--site-accent);
     font-size: .875rem;
     padding-block: .5rem;
 }
@@ -2108,6 +2108,7 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
 }
 
 .skill-graph[b-jidc5tlazw]  .graph-project-links button { font: inherit; }
+.skill-graph[b-jidc5tlazw]  header > .graph-project-links:not(:has(> :not([hidden]))) { display: none; }
 
 .skill-graph[b-jidc5tlazw]  .graph-project-links {
     display: flex;
@@ -2615,6 +2616,10 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     .skill-graph[b-jidc5tlazw]  .graph-work-samples li { grid-template-columns: minmax(0, 1fr); }
 }
 
+.skill-graph[b-jidc5tlazw]  :is(.project-screenshots img, .project-video) {
+    scroll-margin-top: 5rem;
+}
+
 .skill-graph[b-jidc5tlazw]  .project-screenshots {
     display: flex;
     gap: 1rem;
@@ -2642,11 +2647,7 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     font-size: .925rem;
 }
 
-.skill-graph[b-jidc5tlazw]  .sample-repositories h3 {
-    font-size: inherit;
-    color: var(--bs-secondary-color);
-    margin-bottom: .25rem;
-}
+.skill-graph[b-jidc5tlazw]  .sample-repositories:not(:first-child) { margin-top: 2rem; }
 
 .skill-graph[b-jidc5tlazw]  .sample-repositories details { margin-top: .5rem; }
 

@@ -12,11 +12,6 @@ customElements.define("screenshot-gallery", class extends HTMLElement {
             viewScreenshot(this, shots, index);
         });
     }
-
-    open(index = 0) {
-        const shots = this.querySelectorAll("a > img");
-        if (shots[index]) viewScreenshot(this, shots, index);
-    }
 });
 
 function append(parent, element, text) {

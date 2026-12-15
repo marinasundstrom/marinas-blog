@@ -986,6 +986,17 @@
             "Aliases": [
                 "UWP"
             ]
+        },
+        "Steeltoe": {
+            "Comment": "I used Steeltoe to resolve service names in .NET HTTP clients.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Service Discovery": {
+                    "Type": "UsedFor"
+                }
+            }
         }
     },
     "System integration and messaging": {
@@ -1262,6 +1273,17 @@
             "Contexts": [
                 "Independent"
             ]
+        },
+        "Consul": {
+            "Comment": "I used Consul as a service registry in YourBrand and in a demonstration with two ASP.NET Core APIs.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Service Discovery": {
+                    "Type": "UsedFor"
+                }
+            }
         }
     },
     "Architecture and design": {
@@ -2686,6 +2708,12 @@
             "stacks": [
                 "dotnet-fullstack",
                 "web-frontend"
+            ]
+        },
+        "Technical Communication": {
+            "Comment": "I recorded technical walkthroughs of service discovery in English and Swedish.",
+            "Contexts": [
+                "Independent"
             ]
         }
     },

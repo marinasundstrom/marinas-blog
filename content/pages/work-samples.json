@@ -40,7 +40,7 @@
         "type": "TechnicalVideo",
         "url": "https://www.youtube.com/watch?v=FxrMKdSiIlg",
         "projects": ["service-discovery-demo"],
-        "skills": ["Service Discovery", "Distributed Systems"],
+        "skills": ["Service Discovery", "Distributed Systems", "Steeltoe", "Consul", "Technical Communication"],
         "description": "How two ASP.NET Core APIs register with Consul and a client finds them by name."
     },
     "service-discovery-sv": {
@@ -50,7 +50,7 @@
         "type": "TechnicalVideo",
         "url": "https://www.youtube.com/watch?v=ZGOn-SDGQ4k",
         "projects": ["service-discovery-demo"],
-        "skills": ["Service Discovery", "Distributed Systems"]
+        "skills": ["Service Discovery", "Distributed Systems", "Steeltoe", "Consul", "Technical Communication"]
     },
     "maui-blazor-walkthrough": {
         "title": ".NET MAUI Blazor Hybrid walkthrough",

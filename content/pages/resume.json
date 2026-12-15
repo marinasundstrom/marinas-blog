@@ -2356,6 +2356,11 @@
             "description": "I’m building a business system that connects an online store with order handling, inventory and finance.",
             "longDescription": "YourBrand brings several parts of running a business into one portal. A shop can manage its product catalogue, orders, inventory and finances there, while customers place orders through the storefront. For consulting work, the same portal brings together consultant profiles, time reporting and invoicing.\n\nWorking on the commerce platform at Nordengren AI left me with ideas I hadn’t had time to try. I wanted to learn how to organise a large business system by building one myself. With YourBrand, I could work through my own designs and see how well they held up as the system grew.",
             "skills": {
+                "Service Discovery": {
+                    "description": "I used Steeltoe and Consul for service discovery in YourBrand."
+                },
+                "Steeltoe": {},
+                "Consul": {},
                 ".NET": {},
                 "ASP.NET Core": {
                     "keySkill": true
@@ -2880,12 +2885,31 @@
             "title": "Service discovery in .NET with Steeltoe",
             "type": "Exploration",
             "subtitle": "Finding ASP.NET Core services by name",
-            "description": "I wanted to understand how one application could call two APIs without knowing their addresses in advance. I built a small example and kept separate branches so I could compare the original setup with service discovery.",
+            "description": "I built a small Blazor application to demonstrate how a client can find two ASP.NET Core APIs by name. I recorded walkthroughs in English and Swedish.",
+            "longDescription": "I’d been using Steeltoe and Consul for service discovery in YourBrand and wanted to practise giving technical talks. I took one question from that work and built a small example around it. How could a client call two APIs without knowing their addresses in advance?\n\nI built a Blazor application and two ASP.NET Core APIs. The APIs registered with Consul, and I used Steeltoe to look up their addresses by name when the application made HTTP requests.\n\nI kept the original setup and the version with service discovery on separate Git branches so I could show what changed. I recorded the walkthrough in both English and Swedish.",
+            "influencedBy": {
+                "independent:yourbrand": "I turned my work with Steeltoe and Consul in YourBrand into a small example for practising technical talks."
+            },
+            "achievements": [
+                {
+                    "title": "Service registration and discovery",
+                    "description": "Registered two ASP.NET Core APIs with Consul and configured Steeltoe to resolve service names through named HTTP clients."
+                },
+                {
+                    "title": "Technical demonstrations",
+                    "description": "Produced two video walkthroughs explaining the implementation and comparing it with the original application."
+                }
+            ],
             "startDate": "2024-02",
             "endDate": "2024-02",
-            "repositorySkills": ["Blazor", "ASP.NET Core", "Service Discovery", "Distributed Systems"],
+            "repositorySkills": ["Blazor", "ASP.NET Core", "Service Discovery", "Distributed Systems", "Steeltoe", "Consul"],
             "repository": "https://github.com/marinasundstrom/service-discovery-demo",
             "skills": {
+                "Steeltoe": {},
+                "Consul": {},
+                "Technical Communication": {
+                    "description": "I recorded the same demonstration in English and Swedish to practise giving technical talks."
+                },
                 "Service Discovery": {
                     "keySkill": true,
                     "description": "I registered two APIs with Consul and used Steeltoe to resolve their names when making HTTP requests."

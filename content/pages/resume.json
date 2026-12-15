@@ -3317,6 +3317,17 @@
                     "id": "osterlentracker-map",
                     "title": "Live lightning map",
                     "description": "We built a map that showed local lightning activity as new data arrived from Blitzortung.",
+                    "longDescription": "At the heart of Österlentracker was a custom-built map that allowed visitors to follow lightning activity in and around Österlen.\n\nWe initially extracted lightning activity from the Blitzortung website and later started working directly with the underlying data. We used Node.js for the backend that supplied the map with live updates.",
+                    "achievements": [
+                        {
+                            "title": "Data integration",
+                            "description": "Helped integrate lightning detection data from Blitzortung into the application."
+                        },
+                        {
+                            "title": "Live visualisation",
+                            "description": "Contributed to a custom map displaying lightning activity as new data arrived."
+                        }
+                    ],
                     "skills": {
                         "System Integration": {
                             "keySkill": true,
@@ -3325,7 +3336,10 @@
                         "Node.js": {
                             "keySkill": true,
                             "description": "We used Node.js for the backend that supplied the live map."
-                        }
+                        },
+                        "Web scraping": {},
+                        "Data visualisation": {},
+                        "Geospatial data": {}
                     }
                 },
                 {

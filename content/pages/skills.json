@@ -1024,12 +1024,12 @@
     "System integration and messaging": {
         "Web scraping": {
             "Level": 2,
-            "Comment": "I used web scraping to turn articles from a local news website into content for a Windows 8 and Windows Phone reader.",
+            "Comment": "I used web scraping for a local news reader and later helped extract lightning activity from the Blitzortung website for Österlentracker.",
             "Contexts": [
                 "Independent"
             ],
             "FirstDocumentedYear": 2013,
-            "LastDocumentedYear": 2013,
+            "LastDocumentedYear": 2016,
             "RelatedSkills": {
                 "System Integration": {
                     "Type": "UsedFor"
@@ -2701,6 +2701,22 @@
                     "Type": "Related"
                 }
             }
+        },
+        "Data visualisation": {
+            "Comment": "I helped build a live map of lightning activity in and around Österlen.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2015,
+            "LastDocumentedYear": 2016
+        },
+        "Geospatial data": {
+            "Comment": "We used lightning strike locations from Blitzortung to show where storms were active on Österlentracker’s map.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2015,
+            "LastDocumentedYear": 2016
         }
     },
     "Competence areas": {

@@ -80,17 +80,17 @@
                 ]
             },
             "experience:Teleservice Skåne AB:2014-08-01:System Developer": {
-                "title": "Preparing BLIS Messenger for release",
+                "title": "Testing BLIS Messenger from desktop to pager",
                 "paragraphs": [
-                    "As we prepared Messenger for commercial release, we had a concrete way to check a change. We could send a message through the BLIS BOSS controller and compare the text on the desktop with what arrived on a radio terminal or pager.",
-                    "After I left Teleservice, the company sold BLIS, including Messenger and Programmer, to AddSecure."
+                    "The product specialist and I sent messages through the BLIS BOSS controller and compared the text on my screen with what arrived on a radio terminal or pager.",
+                    "Once we’d tested it, Teleservice released BLIS Messenger. The company later sold BLIS, including Messenger and Programmer, to AddSecure after I’d left."
                 ]
             }
         },
         "paragraphs": [
             "During my internship at Teleservice, I wrote two Windows applications for the BLIS alarm and automation system. Testing them with the product specialist meant having a radio terminal or a pager in hand.",
             "We sent a message from BLIS Messenger through the BLIS BOSS controller and compared the text on screen with what arrived on a TETRA terminal on the Rakel network or a POCSAG pager. For automation, we used BLIS Programmer to configure the controller, then triggered a function from Messenger and checked whether a relay switched or a voice announcement played.",
-            "I was the sole developer of both applications during the internship. When I stayed on as a system developer, I worked on them with colleagues and helped prepare Messenger for commercial release. After I left Teleservice, the company sold BLIS, including Messenger and Programmer, to AddSecure."
+            "I was the sole developer of both applications during the internship. Once the product specialist and I had tested Messenger, Teleservice released it. After I left Teleservice, the company sold BLIS, including Messenger and Programmer, to AddSecure."
         ]
     },
     "blis-programmer": {

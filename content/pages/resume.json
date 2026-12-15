@@ -1652,7 +1652,7 @@
                         "Product development": {}
                     },
                     "businessArea": "Radiocommunications",
-                    "description": "I worked with other developers on BLIS Messenger, a Windows application for emergency messaging and automation, and helped prepare it for commercial release.",
+                    "description": "I continued developing BLIS Messenger, a Windows application for emergency messaging and automation, and tested it with the product specialist.",
                     "skills": {
                         "C#": {},
                         ".NET": {}
@@ -1727,8 +1727,8 @@
             ],
             "achievements": [
                 {
-                    "title": "BLIS Messenger acceptance testing",
-                    "description": "A colleague and I ran through the agreed acceptance tests to verify changes before delivery."
+                    "title": "Testing BLIS Messenger",
+                    "description": "The product specialist and I checked that messages sent from the desktop arrived correctly on radio terminals and pagers."
                 }
             ],
             "industries": [

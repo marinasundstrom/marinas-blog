@@ -400,6 +400,7 @@
             "endDate": "2023-01-15",
             "departureNote": "CDON made my position redundant in January 2023.",
             "description": "I developed product pages for CDON’s Nordic marketplace and worked on how new product information reached those pages.",
+            "longDescription": "Having worked with e-commerce at Nordengren AI and explored the domain further through my own projects, I was drawn to CDON by the opportunity to work with e-commerce on a much larger scale.\n\nI joined a small team working on the product pages of CDON’s Nordic marketplace. Our work spanned both the pages customers visited and the systems supplying them with product information.\n\nAdding something to a product page could mean following the data all the way back through the processing pipeline. I worked with ASP.NET Core and Razor Pages on the frontend and Azure Functions behind the scenes.",
             "skills": {
                 "Full-Stack Development": {
                     "description": "Developed product pages and supporting data processing."

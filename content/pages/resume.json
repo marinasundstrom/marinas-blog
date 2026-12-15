@@ -621,6 +621,7 @@
             "startDate": "2021-12-16",
             "endDate": "2022-04-04",
             "description": "I worked as a software engineering consultant with Skymill on an assignment for Trygg-Hansa.",
+            "longDescription": "I joined Skymill in Malmö as a software engineering consultant. My assignment took me to Trygg-Hansa, where I investigated how their existing claims management system could accommodate pet insurance.\n\nSomething I came across at Skymill also influenced my own projects. A group of interns were working on a business system, which got me thinking about how several applications I’d developed independently could work together. That idea eventually became YourBrand.",
             "skills": {
                 "Software development": {},
                 ".NET": {

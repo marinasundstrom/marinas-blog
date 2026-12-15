@@ -743,6 +743,9 @@ export function workSummary(owner, edges) {
 
 function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     const allNodes = data.nodes.map(n => ({ ...n }));
+    // Use all roles, including assignments, regardless of the visible graph categories.
+    const roles = allNodes.filter(node => node.type === "experience")
+        .sort((a, b) => a.period.localeCompare(b.period));
     const allEdges = data.edges.map(e => ({ ...e }));
     // A shared story has one canvas node. Reading it opens its existing article anchor.
     for (const { story, owners, destination } of stories) {
@@ -1832,6 +1835,22 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         }
         if (articleData?.languageSummary) header.append("div").attr("class", "graph-meta").text(articleData.languageSummary);
         if (articleData?.experienceSummary) header.append("div").attr("class", "graph-summary").text(articleData.experienceSummary);
+        function roleNavigation(parent) {
+            if (selected.type !== "experience" || roles.length < 2) return;
+            const index = roles.findIndex(role => role.id === selected.id);
+            const nav = parent.append("nav").attr("aria-label", "Browse roles")
+                .attr("class", "d-flex gap-3 my-3 small d-print-none");
+            function addLink(role, previous) {
+                if (!role) return;
+                const link = nodeLink(nav, role).attr("rel", previous ? "prev" : "next")
+                    .attr("class", previous ? "w-50" : "w-50 ms-auto text-end");
+                link.append("strong").text(previous ? "← Previous role" : "Next role →");
+                link.append("span").attr("class", "d-block").text(experienceLabel(role));
+                link.append("span").attr("class", "d-block text-body-secondary").text(role.period);
+            }
+            addLink(roles[index - 1], true);
+            addLink(roles[index + 1], false);
+        }
         appendNarrative(header.node(), selected, nodesById, openArticle);
 
         const connections = articleEdges.filter(e => e.source.id === selectedId ||
@@ -2550,6 +2569,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 }
             }
         }
+        roleNavigation(article);
         const footer = article.append("div").attr("class", "graph-article-nav");
         backToGraph(footer);
         footer.append("button").attr("class", "graph-return").attr("type", "button")
@@ -2608,6 +2628,21 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             revealLinkedArticle();
         }
     }
+    // Article navigation uses pushState, so Blazor can still consider the Graph tab current.
+    const graphTab = container.closest(".resume-container")?.querySelector(`.cv-header nav a[href="${canonicalPath}"]`);
+    function openOverview(event) {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (location.href !== graphTab.href) {
+            saveView(window.scrollY);
+            history.pushState({ ...history.state, graphView: null }, "", graphTab.href);
+        } else {
+            history.replaceState({ ...history.state, graphView: null }, "");
+        }
+        restore();
+        window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    graphTab?.addEventListener("click", openOverview);
     window.addEventListener("popstate", restore);
     pendingCenter = !!selectedId;
     render();
@@ -2629,6 +2664,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             hidePreview();
             window.removeEventListener("scroll", onPreviewScroll, true);
             window.removeEventListener("resize", hidePreview);
+            graphTab?.removeEventListener("click", openOverview);
             window.removeEventListener("popstate", restore);
             simulation?.stop();
             svg.interrupt();

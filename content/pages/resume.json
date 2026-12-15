@@ -657,6 +657,7 @@
             "startDate": "2022-01-11",
             "endDate": "2022-03-20",
             "description": "I investigated how to handle pet insurance claims in Trygg-Hansa’s existing claims management system.",
+            "longDescription": "I joined Trygg-Hansa through Skymill to investigate what it would take to support pet insurance in an established claims management system. We worked with a team of consultants based in India.\n\nPart of the investigation involved understanding how answers to a questionnaire determined the subsequent processing of a claim. I followed that logic through the desktop application and its underlying services, looking at how introducing a new insurance product would affect the databases and scheduled batch jobs.",
             "skills": {},
             "projects": [
                 {

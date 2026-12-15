@@ -115,6 +115,12 @@ Min erfarenhet är att många utvecklingsmiljöer präglas av ett starkt jämlik
 
 Med AI kan en enskild utvecklare på kort tid sätta sig in i ett område och komma fram till andra slutsatser än de som vuxit fram i teamet. Det jag funderar på är hur vi ger utrymme för den sortens självständighet när vi samtidigt lägger så stor vikt vid att hela teamet ska vara delaktigt i hur vi kommer fram till en lösning.
 
+Jag tror att vi inom programvaruutveckling, liksom i andra branscher, lätt underskattar den kulturella förändring som det innebär att börja använda AI i arbetet. Ett företag kan fatta ett affärsmässigt beslut om att investera i AI utifrån förväntningar på ökad produktivitet. Hur jag som utvecklare ska kunna tillägna mig tekniken och vilken nytta jag har av den i mitt arbete är betydligt svårare att besluta om på förhand.
+
+Om jag återgår till de uppdrag jag nämnde tidigare hade jag behövt få ägna en del av arbetstiden åt att pröva hur väl AI kunde hjälpa mig att förstå ett befintligt system. För att kunna bedöma om jag hade förstått det rätt hade jag i min tur behövt resonera med kollegor som kände till systemet och verksamheten bättre än jag.
+
+En förutsättning för att vi själva ska kunna ta till oss AI som verktyg är, som jag ser det, att även den typen av utforskande betraktas som en del av arbetet. Det behöver också finnas en öppenhet i teamet kring hur vi använder AI, vad vi har lärt oss och i vilka sammanhang vi har funnit att verktygen kommer till korta.
+
 **Gemensam förståelse behöver inte innebära att all kunskap måste utvecklas gemensamt.**
 
 ## Branschens kompetensparadox
@@ -127,6 +133,6 @@ Kompetens som utvecklats genom självständigt utforskande utanför arbetslivet 
 
 Det jag saknar i många av de inlägg om AI-transformation som jag läser på LinkedIn är ett resonemang kring hur intresset för att tillägna sig de här kunskaperna överhuvudtaget uppstår.
 
-För den som huvudsakligen tillägnar sig sin kompetens i arbetslivet blir det ju desto viktigare vilka arbetsuppgifter man faktiskt får möjlighet att ägna sig åt där.
+För den som huvudsakligen utvecklar sin kompetens i arbetslivet blir det ju desto viktigare vilka uppgifter man får möjlighet att arbeta med och vilket utrymme man har att själv påverka hur arbetet utförs.
 
 **Vad händer med branschens långsiktiga kompetensförsörjning om AI främst används för att optimera den kortsiktiga leveransförmågan?**

@@ -221,21 +221,22 @@ test("role articles link both ways across the timeline even with roles hidden on
     const page = await open(t, route);
     await page.setViewportSize({ width: 375, height: 820 });
     const nav = page.getByRole("navigation", { name: "Browse roles" });
-    await nav.first().waitFor({ timeout: 15000 });
-    assert.equal(await nav.count(), 2);
-    const previous = nav.first().getByRole("link", { name: /Previous role/ });
+    await nav.waitFor({ timeout: 15000 });
+    assert.equal(await nav.count(), 1);
+    assert.equal(await page.locator(".graph-info > header").getByRole("navigation", { name: "Browse roles" }).count(), 0);
+    const previous = nav.getByRole("link", { name: /Previous role/ });
     assert.match(await previous.innerText(), /\d{4}-\d{2}/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await previous.click();
     assert.notEqual(new URL(page.url()).pathname, route.split("?")[0]);
     assert.equal(new URL(page.url()).searchParams.get("types"), "skill");
-    await nav.last().getByRole("link", { name: /Next role.*HSB/ }).click();
+    await nav.getByRole("link", { name: /Next role.*HSB/ }).click();
     assert.equal(page.url(), new URL(route, page.url()).href);
 });
 
 test("role navigation stops at the oldest and newest roles", async t => {
     const page = await open(t, "/cv/graph/experience/hsb-2022-04-20-software-developer");
-    const nav = page.getByRole("navigation", { name: "Browse roles" }).first();
+    const nav = page.getByRole("navigation", { name: "Browse roles" });
     await nav.waitFor({ timeout: 15000 });
     for (const direction of ["prev", "next"]) {
         const visited = new Set([page.url()]);

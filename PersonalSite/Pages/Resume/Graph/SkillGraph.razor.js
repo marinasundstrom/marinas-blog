@@ -1851,7 +1851,6 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             addLink(roles[index - 1], true);
             addLink(roles[index + 1], false);
         }
-        roleNavigation(header);
         appendNarrative(header.node(), selected, nodesById, openArticle);
 
         const connections = articleEdges.filter(e => e.source.id === selectedId ||

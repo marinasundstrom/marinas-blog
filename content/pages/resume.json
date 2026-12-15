@@ -1287,10 +1287,17 @@
                 },
                 {
                     "id": "1:Door Station",
-                    "title": "Installer interface for Axis Door Station",
+                    "title": "Axis Door Station – Web interface",
                     "startDate": "2017-05",
                     "endDate": "2018-04",
                     "description": "I helped build the interface for installers setting up Axis Door Station devices.",
+                    "longDescription": "Alongside my work on access controllers, I contributed to the development of a new embedded web interface for Axis Door Station, a network-connected intercom.\n\nWe used React and Redux to build the interface, communicating with the underlying device through REST APIs. My work involved translating device functionality into configuration screens that installers could use when setting up the product.",
+                    "achievements": [
+                        {
+                            "title": "Date, time and network settings",
+                            "description": "I contributed to the views installers used to set the date and time and configure the device’s network connection."
+                        }
+                    ],
                     "skills": {
                         "JavaScript": {
                             "keySkill": true

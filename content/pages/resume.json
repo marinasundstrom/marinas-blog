@@ -1482,8 +1482,8 @@
                     "contexts": {
                         "Healthcare software": {}
                     },
-                    "description": "I contributed to a browser-based application for practising blood-cell classification.",
-                    "longDescription": "Alongside my work on CellaVision’s automated blood-cell analysis system, I contributed to a training application that allowed users to practise classifying blood cells.\n\nThe interface reminded me of the one in the desktop analysis software. The training application ran in the browser using Microsoft Silverlight, and I worked on it in C# and XAML.",
+                    "description": "I contributed to a Silverlight application for training users in blood-cell identification and classification.",
+                    "longDescription": "CellaVision also developed a training application where users could practise identifying and classifying different types of blood cells.\n\nWhat struck me about the application was how familiar the interface looked. It resembled the desktop software I was working on for automated blood-cell analysis, although it ran in a web browser using Microsoft Silverlight.\n\nI contributed to the development of the application using C# and XAML.",
                     "skills": {
                         ".NET": {},
                         "Silverlight": {

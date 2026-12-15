@@ -51,6 +51,9 @@ public class Experience
     [JsonPropertyName("selectedOrder")]
     public int? SelectedOrder { get; set; }
 
+    [JsonPropertyName("selectedStory")]
+    public string? SelectedStory { get; set; }
+
     [JsonPropertyName("selectionReason")]
     public string? SelectionReason { get; set; }
 

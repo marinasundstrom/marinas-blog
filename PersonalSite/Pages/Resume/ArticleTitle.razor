@@ -1,8 +1,12 @@
-<span class="closed-title">@Text</span>
-<a class="open-title cv-reference" href="@InteractiveCvPage.ArticleUrl(NodeId)"
+@if (!AlwaysLink)
+{
+    <span class="closed-title">@Text</span>
+}
+<a class="open-title cv-reference @(AlwaysLink ? "always-link" : null)" href="@InteractiveCvPage.ArticleUrl(NodeId)"
    title="Explore @Text in the CV graph">@Text</a>
 
 @code {
+    [Parameter] public bool AlwaysLink { get; set; }
     [Parameter, EditorRequired] public string Text { get; set; } = null!;
     [Parameter, EditorRequired] public string NodeId { get; set; } = null!;
 }

@@ -123,7 +123,9 @@ Set `selectedOrder` on a role in `content/pages/resume.json` to feature it in
 the CV’s Selected view. Use distinct numbers starting at 1. Omit it for other
 roles. Add an optional `selectionReason` to explain in one sentence why the
 role stands out. It appears beneath the dates only in Selected, even when
-the entry is collapsed. With no selection, the CV opens on Concrete roles.
+the entry is collapsed. Set `selectedStory` to a key in `cv-stories.json`
+to link directly to a story on the role or one of its projects.
+With no selection, the CV opens on Concrete roles.
 
 ## CV descriptions
 

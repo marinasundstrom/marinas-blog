@@ -196,8 +196,18 @@
     margin-bottom: 1.25rem;
 }
 
-/* A closed summary has one action. Its title becomes a link only when open. */
-.resume-page ::deep details:not([open]) > summary .open-title,
+.resume-page ::deep .selected-story {
+    align-self: flex-start;
+    color: var(--site-accent);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.resume-page ::deep .selected-story:is(:hover, :focus-visible) {
+    text-decoration: underline;
+}
+
+.resume-page ::deep details:not([open]) > summary .open-title:not(.always-link),
 .resume-page ::deep details[open] > summary .closed-title {
     display: none;
 }

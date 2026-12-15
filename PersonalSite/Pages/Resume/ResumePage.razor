@@ -161,7 +161,7 @@
                                 {
                                     @foreach (var role in selectedRoles)
                                     {
-                                        <ExperienceView @key="role" Model="@role" SelectionReason="@role.SelectionReason" />
+                                        <ExperienceView @key="role" Model="@role" SelectionReason="@role.SelectionReason" StoryLink="@SelectedStoryLink(role)" />
                                     }
                                 }
                                 else
@@ -259,6 +259,22 @@
     private bool highlightedProjectsFirst;
     private bool showAllProjects;
     private Experience[] selectedRoles = [];
+    private IReadOnlyDictionary<string, CvStory> stories = new Dictionary<string, CvStory>();
+
+    private (string Title, string Url)? SelectedStoryLink(Experience role)
+    {
+        if (role.SelectedStory is not { } key || !stories.TryGetValue(key, out var story)) return null;
+
+        var roleId = CompetencyGraphBuilder.ExperienceId(role);
+        var target = story.Experiences?.Contains(roleId) == true ? roleId
+            : role.Projects.Select(project => CompetencyGraphBuilder.WorkProjectId(role, project))
+                .FirstOrDefault(id => story.Projects?.Contains(id) == true);
+        if (target is null) return null;
+
+        var title = story.Perspectives?.GetValueOrDefault(target)?.Title ?? story.Title;
+        return (title, $"{InteractiveCvPage.ArticleUrl(target)}#story-{key}");
+    }
+
     private ExperienceMode experienceView = ExperienceMode.Selected;
 
     private enum ExperienceMode { Selected, Concrete, Employments, All }
@@ -282,7 +298,7 @@
 
     private string ExperienceHint => experienceView switch
     {
-        ExperienceMode.Selected => "Roles that show how I’ve built products, integrated systems and modernized software.",
+        ExperienceMode.Selected => "I chose these roles for what they taught me about building software and working with others.",
         ExperienceMode.Concrete => "Direct roles and client assignments, including the consulting firm.",
         ExperienceMode.Employments => "Employment and internships, excluding client assignments.",
         _ => "All roles, including consulting firms and their client assignments."
@@ -297,7 +313,9 @@
         loadFailed = false;
         try
         {
+            var storyTask = Resumes.LoadStoriesAsync();
             data = await Resumes.LoadPageAsync();
+            stories = await storyTask;
             catalog = new SkillCatalog(data);
             selectedRoles = data.Resume.Document.Experience
                 .Where(role => role.SelectedOrder.HasValue)

@@ -20,7 +20,7 @@
 
         <span class="resume-heading">
             <span class="resume-name">
-                <ArticleTitle Text="@experience.Title" NodeId="@CompetencyGraphBuilder.ExperienceId(experience)" />
+                <ArticleTitle AlwaysLink="true" Text="@experience.Title" NodeId="@CompetencyGraphBuilder.ExperienceId(experience)" />
             </span>
 
             <span class="resume-meta">
@@ -52,6 +52,12 @@
             @if (!string.IsNullOrWhiteSpace(SelectionReason))
             {
                 <span class="selection-reason small text-body-secondary mt-1">@SelectionReason</span>
+            }
+            @if (StoryLink is { } story)
+            {
+                <a class="selected-story small mt-1" href="@story.Url">
+                    Read the story · @story.Title<span aria-hidden="true">&nbsp;→</span>
+                </a>
             }
         </span>
 
@@ -114,6 +120,9 @@
 </details>
 
 @code {
+    [Parameter]
+    public (string Title, string Url)? StoryLink { get; set; }
+
     [Parameter]
     public string? SelectionReason { get; set; }
 

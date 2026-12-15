@@ -1607,8 +1607,8 @@
             "selectionReason": "After my internship, I continued developing BLIS and began working on business systems for colleagues across Teleservice. I maintained the broadband and fibre register and contributed to the system technicians used to handle support tickets.",
             "startDate": "2014-08-01",
             "endDate": "2016-03-01",
-            "description": "I worked on BLIS alarm and automation applications, broadband provisioning and IT support tools.",
-            "longDescription": "After my internship, I joined the development team at Teleservice as a full-time employee. I continued developing BLIS Messenger and BLIS Programmer, now sharing that responsibility with other developers.\n\nI also got to know a different side of the company through the internal business systems I worked on. My colleagues were involved in everything from provisioning broadband and fibre connections to providing IT support for businesses and municipalities.",
+            "description": "I developed alarm and automation software alongside internal business systems supporting broadband provisioning, customer service and IT support.",
+            "longDescription": "My internship at Teleservice led to my first full-time position as a software developer. I continued working on BLIS Messenger and BLIS Programmer, the two Windows applications I had developed during my internship, now sharing responsibility for them with other developers.\n\nMy work gradually extended into other parts of the company. Teleservice operated its own broadband and fibre infrastructure and provided IT services to businesses and municipalities. Behind those operations were several business systems that we developed and maintained internally.\n\nWorking on those systems gave me an opportunity to get to know the business through the people who were running it.",
             "skills": {
                 ".NET": {},
                 "C#": {

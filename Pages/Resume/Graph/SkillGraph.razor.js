@@ -619,6 +619,7 @@ export async function createGraph(container, data, canonicalPath, storyCatalog, 
         current: () => byPath.get(currentPath()),
         includesPage: () => currentPath() === canonicalPath || !!routes.current(),
         notify(node) {
+            if (!container.isConnected) return;
             const title = node?.type === "experience" && node.company ? node.label + " · " + node.company : node?.label;
             owner.invokeMethodAsync("SetArticle", title ?? null, node?.articlePath ?? null);
             container.dispatchEvent(new Event("toc-refresh", { bubbles: true }));

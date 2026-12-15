@@ -1582,7 +1582,6 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
 .skill-graph[b-jidc5tlazw]  .graph-info {
     max-width: var(--cv-reading-width);
     margin: 2rem auto;
-    scroll-margin-top: 5rem;
     overflow-wrap: anywhere;
 }
 
@@ -2794,6 +2793,12 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     --cv-reading-width: 57.5rem;
 }
 
+/* Keep the footer below the viewport while sections are being built. */
+.resume-container.loading[b-znm5ycdx5b],
+.resume-container:has(.cv-header.invisible)[b-znm5ycdx5b] {
+    min-height: calc(100svh - var(--header-height));
+}
+
 @media (min-width: 768px) {
     .cv-header:has(.cv-contact) > div[b-znm5ycdx5b] { flex: 1 1 0; min-width: 0; }
 }
@@ -3221,8 +3226,18 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     margin-bottom: 1.25rem;
 }
 
-/* A closed summary has one action. Its title becomes a link only when open. */
-.resume-page[b-duje4fbsg8]  details:not([open]) > summary .open-title,
+.resume-page[b-duje4fbsg8]  .selected-story {
+    align-self: flex-start;
+    color: var(--site-accent);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.resume-page[b-duje4fbsg8]  .selected-story:is(:hover, :focus-visible) {
+    text-decoration: underline;
+}
+
+.resume-page[b-duje4fbsg8]  details:not([open]) > summary .open-title:not(.always-link),
 .resume-page[b-duje4fbsg8]  details[open] > summary .closed-title {
     display: none;
 }
@@ -3505,6 +3520,13 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     .resume-page[b-duje4fbsg8]  :is(.resume-row, .resume-group-heading) { gap: .5rem; }
     .resume-page[b-duje4fbsg8]  :is(.resume-meta, .resume-tag) { font-size: .8125rem; }
     .resume-page[b-duje4fbsg8]  .resume-detail { font-size: .9375rem; }
+}
+
+@media (max-width: 575px) {
+    .resume-page[b-duje4fbsg8]  .cv-modes[aria-label="Experience view"]:has(button:nth-child(4)) {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 /* /Pages/Resume/ResumeSectionLabel.razor.rz.scp.css */
 .section-label[b-o4cv3nw5iq] {

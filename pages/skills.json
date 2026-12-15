@@ -972,17 +972,86 @@
             "stacks": [
                 "web-frontend"
             ]
+        },
+        "Universal Windows Platform (UWP)": {
+            "Comment": "I used Windows Runtime networking APIs to receive HTTP requests on a Raspberry Pi running Windows 10 IoT.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Windows": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "UWP"
+            ]
+        },
+        "Steeltoe": {
+            "Comment": "I used Steeltoe to resolve service names in .NET HTTP clients.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Service Discovery": {
+                    "Type": "UsedFor"
+                }
+            }
+        },
+        "Fluent UI": {
+            "Comment": "I used Fluent UI components in a Blazor Hybrid app for mobile and desktop.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Blazor": {
+                    "Type": "Related"
+                }
+            }
+        },
+        ".NET MAUI Community Toolkit": {
+            "Comment": "I used the .NET MAUI Community Toolkit in my Blazor Hybrid sample app.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                ".NET MAUI": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Mono": {
+            "Comment": "I used Mono to run Österlentracker’s C# notification service on Linux.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                ".NET": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Raspberry Pi": {
+            "Comment": "I ran Österlentracker’s SMS service on a Raspberry Pi at home and connected it to a GSM modem.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Hardware Integration": {
+                    "Type": "Related"
+                }
+            }
         }
     },
     "System integration and messaging": {
         "Web scraping": {
             "Level": 2,
-            "Comment": "I used web scraping to turn articles from a local news website into content for a Windows 8 and Windows Phone reader.",
+            "Comment": "I used web scraping for a local news reader and later helped extract lightning activity from the Blitzortung website for Österlentracker.",
             "Contexts": [
                 "Independent"
             ],
             "FirstDocumentedYear": 2013,
-            "LastDocumentedYear": 2013,
+            "LastDocumentedYear": 2016,
             "RelatedSkills": {
                 "System Integration": {
                     "Type": "UsedFor"
@@ -1231,6 +1300,41 @@
             "stacks": [
                 "system-integration"
             ]
+        },
+        "Socket Programming": {
+            "Comment": "I used StreamSocketListener and StreamSocket on UWP, and TcpListener and TcpClient on .NET Core.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Network Programming": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Network Programming": {
+            "Comment": "I built a library that let applications accept and respond to HTTP requests.",
+            "Contexts": [
+                "Independent"
+            ]
+        },
+        "Consul": {
+            "Comment": "I used Consul as a service registry in YourBrand and in a demonstration with two ASP.NET Core APIs.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Service Discovery": {
+                    "Type": "UsedFor"
+                }
+            }
+        },
+        "JSON": {
+            "Comment": "I wrote a parser to turn JSON text into data I could use in .NET.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2008
         }
     },
     "Architecture and design": {
@@ -1531,6 +1635,21 @@
                 "dotnet-desktop",
                 "dotnet-mobile"
             ]
+        },
+        "Model–View–Controller (MVC)": {
+            "Comment": "I explored MVC by building a small framework that mapped HTTP requests to controller actions.",
+            "Aliases": [
+                "MVC"
+            ],
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2008,
+            "RelatedSkills": {
+                "ASP.NET MVC": {
+                    "Type": "Related"
+                }
+            }
         }
     },
     "Cloud and containers": {
@@ -2155,6 +2274,22 @@
         }
     },
     "Engineering practices": {
+        "Kanban method": {
+            "Level": 2,
+            "Comment": "I used Kanban with development teams at Axis, CDON and Telavox to visualise the work in progress.",
+            "Contexts": ["Professional"],
+            "FirstDocumentedYear": 2017,
+            "LastDocumentedYear": 2023,
+            "RelatedSkills": {}
+        },
+        "Scrum": {
+            "Level": 2,
+            "Comment": "I tried Scrum with my student team at Ericsson and later with development teams at CellaVision and Axis.",
+            "Contexts": ["Professional", "Education"],
+            "FirstDocumentedYear": 2012,
+            "LastDocumentedYear": 2018,
+            "RelatedSkills": {}
+        },
         "Software Quality": {
             "Level": 4,
             "Comment": "Focused on maintainability, correctness and feedback through testing, refactoring and practical design decisions.",
@@ -2497,6 +2632,129 @@
                     "Type": "Related"
                 }
             }
+        },
+        "Computer Architecture": {
+            "Comment": "I explored how instructions affect registers by building a virtual computer in C#.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2008
+        },
+        "Instruction Set Design": {
+            "Comment": "I designed a small instruction set for my CPU simulator and implemented it in C#.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2008,
+            "RelatedSkills": {
+                "Computer Architecture": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Parsing": {
+            "Comment": "I first explored parsing by writing a JSON parser in C# and returned to it when building compilers.",
+            "Contexts": ["Independent", "Education"],
+            "FirstDocumentedYear": 2008,
+            "RelatedSkills": {
+                "Compiler Architecture": {
+                    "Type": "Related"
+                }
+            }
+        },
+        ".NET Reflection": {
+            "Comment": "I used reflection to find and invoke controller methods at runtime in my own MVC framework.",
+            "Aliases": [
+                "Reflection"
+            ],
+            "Contexts": ["Independent", "Education"],
+            "FirstDocumentedYear": 2008,
+            "RelatedSkills": {
+                ".NET": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Geofencing": {
+            "Comment": "I used geofencing to detect when a visitor entered a defined area in my Windows Phone tour guide.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2013,
+            "RelatedSkills": {
+                "Location-based services": {
+                    "Type": "UsedFor"
+                }
+            }
+        },
+        "Location-based services": {
+            "Comment": "I built a tour guide that presented information based on the visitor’s location.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2013
+        },
+        "Code generation": {
+            "Comment": "I used System.Reflection.Emit to generate executable .NET assemblies from C Micro source code.",
+            "Contexts": [
+                "Education"
+            ],
+            "FirstDocumentedYear": 2008,
+            "RelatedSkills": {
+                "Compiler Architecture": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Common Intermediate Language (CIL)": {
+            "Comment": "I emitted IL instructions in my first compiler, C Micro.",
+            "Contexts": [
+                "Education"
+            ],
+            "FirstDocumentedYear": 2008,
+            "RelatedSkills": {
+                "Code generation": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "CIL"
+            ]
+        },
+        "Algorithms": {
+            "Comment": "I implemented a Sudoku solver in C# for a school assignment.",
+            "Contexts": [
+                "Education"
+            ],
+            "FirstDocumentedYear": 2008
+        },
+        "Algorithm design": {
+            "Comment": "I translated the rules of Sudoku into an algorithm for filling the empty cells.",
+            "Contexts": [
+                "Education"
+            ],
+            "FirstDocumentedYear": 2008,
+            "RelatedSkills": {
+                "Algorithms": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Data visualisation": {
+            "Comment": "I helped build a live map of lightning activity in and around Österlen.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2015,
+            "LastDocumentedYear": 2016
+        },
+        "Geospatial data": {
+            "Comment": "We used lightning strike locations from Blitzortung to show where storms were active on Österlentracker’s map.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2015,
+            "LastDocumentedYear": 2016
         }
     },
     "Competence areas": {
@@ -2655,6 +2913,12 @@
             "stacks": [
                 "dotnet-fullstack",
                 "web-frontend"
+            ]
+        },
+        "Technical Communication": {
+            "Comment": "I recorded walkthroughs of service discovery in English and Swedish and a tech talk on combining .NET MAUI, Blazor and a Web API.",
+            "Contexts": [
+                "Independent"
             ]
         }
     },

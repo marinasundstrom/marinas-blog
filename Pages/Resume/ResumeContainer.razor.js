@@ -1,5 +1,60 @@
+// One reading position per view, scoped to this tab's running app.
+const positions = new Map();
+// A history return can include an old section fragment even after the reader
+// scrolled beyond it. Fresh links to a section should still jump there.
+let historyDestination;
+window.addEventListener("popstate", () => { historyDestination = location.href; });
+
+export function attach(container, path) {
+    const notes = path === "/cv/timeline" ? null : attachBadgeNotes(container);
+    if (path !== "/cv" && path !== "/cv/timeline") return notes;
+
+    const saved = positions.get(path);
+    const returning = historyDestination === location.href;
+    historyDestination = undefined;
+    if (saved?.details.length) {
+        container.querySelectorAll("details").forEach((item, index) => {
+            if (index < saved.details.length) item.open = saved.details[index];
+        });
+    }
+
+    // Blazor resets the document when changing routes. Record the last scroll
+    // while the list is mounted, before the next page changes its height.
+    let top = window.scrollY;
+    let search = location.search;
+    function remember() {
+        if (!container.isConnected) return;
+        top = window.scrollY;
+        search = location.search;
+    }
+    window.addEventListener("scroll", remember, { passive: true });
+
+    if (saved && saved.search === search && (!location.hash || returning)) {
+        window.scrollTo({ top: saved.top, behavior: "instant" });
+        remember();
+    } else if (location.hash) {
+        // The browser may have looked for the fragment before its section rendered.
+        const target = document.getElementById(location.hash.slice(1));
+        if (target && container.contains(target)) {
+            target.scrollIntoView({ block: "start", behavior: "instant" });
+            remember();
+        }
+    }
+
+    return {
+        dispose() {
+            window.removeEventListener("scroll", remember);
+            positions.set(path, {
+                top, search,
+                details: Array.from(container.querySelectorAll("details"), item => item.open)
+            });
+            notes?.dispose();
+        }
+    };
+}
+
 // Both Razor and the interactive article replace badges while the reader navigates.
-export function attachBadgeNotes(container) {
+function attachBadgeNotes(container) {
     const controller = new AbortController();
     const options = { signal: controller.signal, capture: true };
     const trigger = "[data-preview] > a, [data-preview] > button";

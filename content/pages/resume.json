@@ -1821,7 +1821,7 @@
                 "Joint testing with product specialists": {}
             },
             "description": "During my internship, I was the sole developer of two Windows applications for emergency messaging and automation.",
-            "longDescription": "During my internship at Teleservice, I was given responsibility for developing two Windows applications for BLIS, an alarm and automation system used by emergency services and industrial customers.\n\nI worked closely with a product specialist who knew the equipment and how customers used it. While a colleague developed the firmware for the BLIS BOSS controller, I developed BLIS Programmer for the technicians configuring it and BLIS Messenger for the operators using it.",
+            "longDescription": "One of my earliest opportunities to develop commercial software came during an internship at Teleservice in Sjöbo. The company developed BLIS, an alarm and automation system used by emergency services and industrial customers.\n\nI was given responsibility for two Windows applications. BLIS Programmer was intended for technicians installing and configuring the equipment, while BLIS Messenger provided an interface for operators sending messages and triggering automated functions.\n\nI was the sole developer of both applications, working closely with a product specialist and a colleague responsible for the firmware in the BLIS BOSS controller.",
             "skills": {
                 ".NET": {},
                 "C#": {

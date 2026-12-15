@@ -1508,6 +1508,7 @@
             "startDate": "2016-05-01",
             "endDate": "2016-07-01",
             "description": "I maintained the system staff used to quote and book charter flights. I also explored how to update the interface while keeping the existing business logic.",
+            "longDescription": "My first consulting assignment took me to Braathens Regional Airlines, where I maintained and extended the internal application staff used to prepare quotes and manage charter flight bookings.\n\nThe application was built with ASP.NET Web Forms, with business logic implemented in SQL Server stored procedures.",
             "skills": {},
             "projects": [
                 {

@@ -180,7 +180,6 @@
 .skill-graph ::deep .graph-info {
     max-width: var(--cv-reading-width);
     margin: 2rem auto;
-    scroll-margin-top: 5rem;
     overflow-wrap: anywhere;
 }
 

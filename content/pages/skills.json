@@ -2572,6 +2572,25 @@
                     "Type": "Related"
                 }
             }
+        },
+        "Computer Architecture": {
+            "Comment": "I explored how instructions affect registers by building a virtual computer in C#.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2008
+        },
+        "Instruction Set Design": {
+            "Comment": "I designed a small instruction set for my CPU simulator and implemented it in C#.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2008,
+            "RelatedSkills": {
+                "Computer Architecture": {
+                    "Type": "Related"
+                }
+            }
         }
     },
     "Competence areas": {

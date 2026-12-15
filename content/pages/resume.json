@@ -3201,12 +3201,23 @@
         },
         {
             "id": "virtual-computer",
-            "title": "Simulating CPU instructions and register changes",
+            "title": "Virtual Computer – Simulating CPU instructions",
             "subtitle": "An instruction set simulator",
             "type": "Exploration",
             "startDate": "2008",
             "endDate": "2008",
             "description": "I built a desktop application that let me watch a virtual computer execute instructions. I could see how each instruction changed the values in its registers.",
+            "longDescription": "During the Christmas holidays in 2008, I decided to build my own virtual computer. I was still in upper secondary school and exploring how computers and programming languages worked beneath the surface.\n\nI designed a small instruction set and wrote the code to execute it in C#. Using WPF, I built a graphical interface that allowed me to follow the execution of instructions and observe how the values in the registers changed.",
+            "achievements": [
+                {
+                    "title": "Instruction set design",
+                    "description": "Defined and implemented a custom instruction set in C#."
+                },
+                {
+                    "title": "Execution visualisation",
+                    "description": "Built a WPF interface displaying register values during execution."
+                }
+            ],
             "skills": {
                 "C#": {
                     "keySkill": true,
@@ -3217,7 +3228,13 @@
                     "description": "I displayed the register values as the instructions ran."
                 },
                 ".NET": {},
-                "Desktop application development": {}
+                "Desktop application development": {},
+                "Computer Architecture": {
+                    "description": "I simulated how executing instructions changed the contents of registers."
+                },
+                "Instruction Set Design": {
+                    "description": "I defined the instructions my virtual computer could execute."
+                }
             }
         },
         {

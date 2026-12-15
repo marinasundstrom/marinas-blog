@@ -1869,8 +1869,8 @@
                         "Joint testing with product specialists": { "comment": "Tested messaging and automation against the BLIS BOSS controller with the product specialist." }
                     },
                     "businessArea": "Radiocommunications",
-                    "description": "I built the Windows application operators used to send emergency messages and trigger actions through a BLIS BOSS controller.",
-                    "longDescription": "I built BLIS Messenger for Teleservice’s BLIS platform. Through the BLIS BOSS controller, operators could send messages to TETRA radio terminals and POCSAG pagers, trigger relays, open doors and play voice announcements.",
+                    "description": "I developed the first version of BLIS Messenger, a Windows application for emergency messaging and automation.",
+                    "longDescription": "BLIS Messenger gave operators a desktop interface for communicating with emergency personnel and controlling equipment through a BLIS BOSS controller. They could send messages to TETRA radio terminals and POCSAG pagers, open doors, trigger relays and play voice announcements.\n\nI developed the application in C# using WPF and the Model-View-ViewModel (MVVM) pattern. It complemented BLIS Programmer, the other application I was developing during my internship. Technicians could configure functions on the controller that operators could then activate through Messenger.",
                     "skills": {
                         ".NET": {},
                         "C#": {

@@ -1144,7 +1144,7 @@
             "startDate": "2018-04-01",
             "endDate": "2018-11-30",
             "description": "I developed features for a Windows camera management application and explored consumer-driven contract testing as part of a transition to cloud services.",
-            "longDescription": "I returned to Axis Communications through ESSIQ, this time joining a team developing camera management software for small businesses. My previous assignment at Axis had involved embedded web interfaces. Here, I was working with desktop applications in C# and WPF.\n\nI joined during a transition towards cloud services. Alongside the product development work, I investigated how teams could maintain compatibility between applications and the services they depended on.",
+            "longDescription": "My second assignment at Axis Communications took me from embedded web development into desktop software. I was working with a different product team, developing a Windows application that allowed small businesses to manage their surveillance cameras.\n\nThe product was undergoing a transition towards cloud services. Alongside my work on the application itself, I became involved in a wider effort to investigate how teams could develop and maintain shared services without inadvertently breaking the applications that depended on them.",
             "achievements": [
                 {
                     "title": "Contract testing with Pact",

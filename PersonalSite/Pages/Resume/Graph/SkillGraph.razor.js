@@ -166,13 +166,90 @@ function relatedSamples(node, nodes) {
     return related;
 }
 
+function viewScreenshot(gallery, node, index) {
+    const shots = node.screenshots;
+    const dialog = append(gallery, "dialog");
+    dialog.className = "screenshot-viewer";
+    dialog.setAttribute("aria-label", node.label + " screenshots");
+    const toolbar = append(dialog, "div");
+    toolbar.className = "viewer-toolbar";
+
+    function control(text, label, action) {
+        const button = append(toolbar, "button", text);
+        button.type = "button";
+        button.setAttribute("aria-label", label);
+        button.title = label;
+        button.addEventListener("click", action);
+        return button;
+    }
+
+    const multiple = shots.length > 1;
+    if (multiple) control("←", "Previous image", () => show(index - 1));
+    const counter = append(toolbar, "span");
+    if (multiple) control("→", "Next image", () => show(index + 1));
+    const zoom = control("Zoom in", "Zoom in", toggleZoom);
+    zoom.className = "viewer-zoom";
+    const close = control("×", "Close viewer", () => dialog.close());
+    close.autofocus = true;
+
+    const viewport = append(dialog, "div");
+    viewport.className = "viewer-viewport";
+    const image = append(viewport, "img");
+    const caption = append(dialog, "div");
+    caption.className = "viewer-caption";
+    caption.setAttribute("aria-live", "polite");
+
+    function setZoom(expanded) {
+        viewport.classList.toggle("expanded", expanded);
+        const label = expanded ? "Fit image" : "Zoom in";
+        zoom.textContent = zoom.title = label;
+        zoom.setAttribute("aria-label", label);
+    }
+
+    function toggleZoom() {
+        setZoom(!viewport.classList.contains("expanded"));
+    }
+
+    function show(position) {
+        index = (position + shots.length) % shots.length;
+        const shot = shots[index];
+        setZoom(false);
+        viewport.scrollTo(0, 0);
+        image.src = shot.src;
+        image.alt = shot.alt;
+        counter.textContent = multiple ? `${index + 1} of ${shots.length}` : "";
+        caption.textContent = shot.alt;
+    }
+
+    image.addEventListener("click", toggleZoom);
+    dialog.addEventListener("keydown", event => {
+        if (!multiple || event.altKey || event.metaKey || event.ctrlKey) return;
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault();
+            show(index + (event.key === "ArrowLeft" ? -1 : 1));
+        }
+    });
+    dialog.addEventListener("click", event => {
+        if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => dialog.remove(), { once: true });
+    show(index);
+    dialog.showModal();
+}
+
 function appendWorkSamples(article, node, nodes, open) {
     if (node.screenshots?.length) {
         const gallery = append(article, "div");
         gallery.className = "project-screenshots";
-        for (const shot of node.screenshots) {
+        for (const [index, shot] of node.screenshots.entries()) {
             const link = append(gallery, "a");
             link.href = shot.src;
+            link.setAttribute("aria-haspopup", "dialog");
+            link.addEventListener("click", event => {
+                if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                viewScreenshot(gallery, node, index);
+            });
             link.target = "_blank";
             link.rel = "noopener";
             const image = append(link, "img");

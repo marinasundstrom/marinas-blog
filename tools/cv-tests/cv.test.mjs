@@ -277,7 +277,10 @@ for (const width of [1280, 375]) test(`Back to graph keeps the selected node cen
         return Math.hypot(point.left + point.width / 2 - graph.left - graph.width / 2,
             point.top + point.height / 2 - graph.top - graph.height / 2);
     });
-    await checkGraphBounds(page.locator("svg.graph-svg"));
+    const graph = page.locator("svg.graph-svg");
+    const scale = await graph.locator(":scope > g").evaluate(g => g.transform.baseVal.consolidate().matrix.a);
+    assert.ok(scale >= 1 && scale <= 1.5, `Unexpected automatic zoom: ${scale}`);
+    if (scale > 1) await checkGraphBounds(graph);
     assert.ok(offset < 1, `Selected node drifted ${offset}px from the center`);
 });
 

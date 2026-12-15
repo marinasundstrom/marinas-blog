@@ -1161,6 +1161,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 (width / 2 - 12) / Math.max(Math.abs(dx), Math.abs(dx + box.width)),
                 (height / 2 - 12) / Math.max(Math.abs(dy), Math.abs(dy + box.height)));
         }
+        // For widely spread connections, keep the overview scale as the automatic zoom floor.
+        k = Math.max(1, k);
         svg.interrupt().call(zoom.transform, d3.zoomIdentity.translate(width / 2, height / 2).scale(k).translate(-node.x, -node.y));
     }
     function followSelection(fit = false) {

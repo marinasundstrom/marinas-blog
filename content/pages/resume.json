@@ -1436,7 +1436,7 @@
             "startDate": "2016-08-01",
             "endDate": "2017-02-01",
             "description": "I developed software for automated blood-cell analysis and classification training, working across C++ and .NET applications in the medical device industry.",
-            "longDescription": "Working at CellaVision gave me an opportunity to see how software could be used in laboratory medicine. The company developed both the hardware and the software for automating blood-cell analysis.\n\nMy work took me across several parts of the system, from backend services to the desktop application used in the laboratory. I also contributed to a training application where users could practise identifying different types of blood cells.\n\nIt was my first experience of developing software in the medical device industry.",
+            "longDescription": "CellaVision was my introduction to software development in the medical device industry. The company developed its own hardware and software for automating blood-cell analysis in laboratories.\n\nMy work took me across several parts of the system, from backend services to the desktop application used in the laboratory. I also contributed to a training application where users could practise identifying different types of blood cells.\n\nOne of the more memorable aspects of the assignment was getting to test the software with real blood samples.",
             "skills": {
                 ".NET": {},
                 "C#": {

@@ -834,6 +834,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     let simulation;
     let restoring = true;
     let pendingCenter = false;
+    let fitOnReturn = false;
     const typeKeys = Object.keys(colors);
     const defaultTypes = ["experience", "skill"];
     const typeInputs = new Map();
@@ -1152,10 +1153,20 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     function centerSelected() {
         const node = nodes?.find(n => n.id === selectedId);
         if (!node || !Number.isFinite(node.x) || !Number.isFinite(node.y)) return;
-        const k = 1.5;
+        let k = 1.5;
+        if (fitOnReturn) {
+            // The selected node can be near an edge. Fit around it, not the bounding-box midpoint.
+            for (const other of nodes) {
+                const r = radius(other) + 2;
+                k = Math.min(k,
+                    (width / 2 - 12) / (Math.abs(other.x - node.x) + r),
+                    (height / 2 - 12) / (Math.abs(other.y - node.y) + r));
+            }
+        }
         svg.interrupt().call(zoom.transform, d3.zoomIdentity.translate(width / 2, height / 2).scale(k).translate(-node.x, -node.y));
     }
-    function followSelection() {
+    function followSelection(fit = false) {
+        fitOnReturn = fit;
         pendingCenter = simulation.alpha() > simulation.alphaMin();
         centerSelected();
     }
@@ -1253,8 +1264,9 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 if (enabledTypes.has("story") && nodesById.has(storyId)) selectedId = storyId;
                 storyHash = "";
                 showSelection();
-                followSelection();
-                reveal(selection, svg);
+                followSelection(true);
+                // The sticky selection bar can already be pinned above the visible frame.
+                reveal(frame, svg);
             });
         button.append("span").attr("aria-hidden", "true").text("← ");
         button.node().append("Back to graph");
@@ -2613,6 +2625,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const previousFilters = layoutFilters();
         applyControls();
         const transform = history.state?.graphView?.transform;
+        fitOnReturn = false;
         pendingCenter = !!selectedId && !transform;
         // A change of selection or reading mode should not rearrange the network.
         if (previousFilters === layoutFilters()) highlight();

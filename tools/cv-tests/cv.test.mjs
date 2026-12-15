@@ -191,6 +191,18 @@ test("selected work samples follow the filters and print independently of role c
     assert.ok(!printed.includes(url));
 });
 
+async function checkGraphBounds(graph) {
+    const clipped = await graph.evaluate(svg => {
+        const bounds = svg.getBoundingClientRect();
+        return [...svg.querySelectorAll(".graph-node circle")].filter(circle => {
+            const box = circle.getBoundingClientRect();
+            return box.left < bounds.left || box.right > bounds.right ||
+                box.top < Math.max(0, bounds.top) || box.bottom > Math.min(innerHeight, bounds.bottom);
+        }).length;
+    });
+    assert.equal(clipped, 0, "All visible graph nodes should fit");
+}
+
 test("the active Graph tab resets the overview from an article or a filtered graph", async t => {
     const page = await open(t, "/cv/graph?node=skill%3ABlazor&q=Blazor&types=skill");
     const graph = page.locator("svg.graph-svg");
@@ -251,8 +263,9 @@ test("role navigation stops at the oldest and newest roles", async t => {
     }
 });
 
-test("Back to graph keeps the selected node centered while the layout moves", async t => {
+for (const width of [1280, 375]) test(`Back to graph keeps the selected node centered at ${width}px`, async t => {
     const page = await open(t, "/cv/graph");
+    await page.setViewportSize({ width, height: 800 });
     const node = page.locator('.graph-node[aria-label="Blazor, Skill"]');
     await node.press("Enter", { timeout: 15000 });
     await page.getByRole("link", { name: "Read article", exact: true }).click();
@@ -264,5 +277,6 @@ test("Back to graph keeps the selected node centered while the layout moves", as
         return Math.hypot(point.left + point.width / 2 - graph.left - graph.width / 2,
             point.top + point.height / 2 - graph.top - graph.height / 2);
     });
+    await checkGraphBounds(page.locator("svg.graph-svg"));
     assert.ok(offset < 1, `Selected node drifted ${offset}px from the center`);
 });

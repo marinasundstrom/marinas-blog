@@ -1710,9 +1710,13 @@
                     },
                     "businessArea": "Radiocommunications",
                     "description": "I continued developing BLIS Messenger with colleagues after writing the first version during my internship.",
+                    "longDescription": "I had originally developed BLIS Messenger during my internship at Teleservice. The Windows application allowed operators at emergency services and industrial sites to send messages and trigger automation through the BLIS BOSS controller.\n\nWhen I joined the development team as a full-time employee, responsibility for the application became a shared effort. I continued working on Messenger alongside the other applications in the BLIS product family.",
                     "skills": {
                         "C#": {},
-                        ".NET": {}
+                        ".NET": {},
+                        "WPF": {},
+                        "MVVM": {},
+                        "Desktop application development": {}
                     }
                 },
                 {

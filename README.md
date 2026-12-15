@@ -22,6 +22,10 @@ env PRERENDER=true dotnet publish -c Release && dotnet publish -c Release
 
 ## CV tests
 
+[GitHub Actions](.github/workflows/pipeline.yaml) runs all three suites on
+pull requests targeting `main`, pushes to `main` and manual workflow runs.
+The deployment job requires the tests to pass.
+
 Run the match engine, graph builder and graph connection tests from the repository root.
 
 ```sh
@@ -30,7 +34,8 @@ node --test Processor/tests/graph_edges.mjs
 ```
 
 The browser tests exercise Match, the tailored CV print layout and Graph against
-the running site. Start it with `dotnet run --project PersonalSite`. In another
+the running site. Run `dotnet run --project Processor` to refresh content, then
+start the site with `dotnet run --project PersonalSite`. In another
 terminal, install the browser dependencies once and run the suite.
 
 ```sh

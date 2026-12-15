@@ -18,7 +18,55 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  cv-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.x'
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/cv-tests/package-lock.json
+
+      - name: Test graph connections
+        run: node --test Processor/tests/graph_edges.mjs
+
+      # Generate the CV data before the test build indexes static assets.
+      - name: Process site content
+        run: dotnet run --project Processor
+
+      - name: Test the match engine and graph builder
+        run: dotnet test PersonalSite.Tests
+
+      - name: Install Chromium and browser test dependencies
+        working-directory: tools/cv-tests
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium --only-shell
+
+      - name: Test Match, tailored CV printing and Graph in Chromium
+        env:
+          ASPNETCORE_ENVIRONMENT: Development
+          CV_BASE_URL: http://127.0.0.1:5139
+        run: |
+          dotnet run --project PersonalSite --no-build --no-launch-profile --urls "$CV_BASE_URL" &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 1 \
+            --max-time 5 "$CV_BASE_URL/pages/resume.json" --output /dev/null
+          npm --prefix tools/cv-tests test
+
   deploy:
+    needs: cv-tests
     runs-on: ubuntu-latest
 
     env:
@@ -143,6 +191,6 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
           BRANCH: gh-pages
           FOLDER: dist/PersonalSite/wwwroot

@@ -1885,6 +1885,7 @@
             "startDate": "2012-06-01",
             "endDate": "2012-08-01",
             "description": "Ericsson hired me for the summer to continue the charging project after my university placement ended.",
+            "longDescription": "During my final semester at Blekinge Institute of Technology, I worked on an electric vehicle charging prototype with a group of fellow students at Ericsson in Karlskrona. When the university project ended in June, Ericsson offered me a summer job to continue developing the prototype.\n\nI continued working on the mobile applications that allowed drivers to pay for charging and began contributing to the web portal that my teammates had developed during the spring.",
             "projects": [
                 {
                     "id": "ev-charging",

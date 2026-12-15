@@ -2682,6 +2682,25 @@
             "Aliases": [
                 "CIL"
             ]
+        },
+        "Algorithms": {
+            "Comment": "I implemented a Sudoku solver in C# for a school assignment.",
+            "Contexts": [
+                "Education"
+            ],
+            "FirstDocumentedYear": 2008
+        },
+        "Algorithm design": {
+            "Comment": "I translated the rules of Sudoku into an algorithm for filling the empty cells.",
+            "Contexts": [
+                "Education"
+            ],
+            "FirstDocumentedYear": 2008,
+            "RelatedSkills": {
+                "Algorithms": {
+                    "Type": "Related"
+                }
+            }
         }
     },
     "Competence areas": {

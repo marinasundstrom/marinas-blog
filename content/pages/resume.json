@@ -3579,6 +3579,17 @@
             "startDate": "2008",
             "endDate": "2008",
             "description": "For a school assignment, I wrote an algorithm to solve Sudoku puzzles and built a desktop interface to display the solution.",
+            "longDescription": "While studying at John Bauergymnasiet, I built a Sudoku solver as a programming assignment. The challenge was to translate the rules of the puzzle into an algorithm that could determine which numbers belonged in the empty cells.\n\nI implemented the algorithm in C# and built a desktop interface using WPF to display the puzzle and its solution.",
+            "achievements": [
+                {
+                    "title": "Algorithm design",
+                    "description": "Implemented a Sudoku-solving algorithm in C#."
+                },
+                {
+                    "title": "Desktop interface",
+                    "description": "Built a WPF interface to present the solution."
+                }
+            ],
             "skills": {
                 "C#": {
                     "keySkill": true,
@@ -3589,7 +3600,9 @@
                     "description": "I built the interface that displayed the solved puzzle."
                 },
                 ".NET": {},
-                "Desktop application development": {}
+                "Desktop application development": {},
+                "Algorithms": {},
+                "Algorithm design": {}
             }
         },
         {

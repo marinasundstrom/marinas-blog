@@ -345,8 +345,8 @@
                     "contexts": {
                         "Regulatory requirements": {}
                     },
-                    "description": "I investigated how to coordinate the deletion of outdated customer data across business systems while leaving each system responsible for removing its own records.",
-                    "longDescription": "At Telavox, several business systems held information about the same customer. When personal data was due for deletion, each system was responsible for removing its own records.\n\nA consultant developed the algorithms that scanned the master database to identify those records. My part was to get the deletion requests out to the other systems. I later returned to the messaging design in my own project, MyServiceBus.",
+                    "description": "I helped develop a Java service that coordinated the deletion of personal data across multiple business systems using asynchronous messaging.",
+                    "longDescription": "How do you remove a customer’s personal data when it is spread across several business systems, each responsible for its own records?\n\nThis was the question behind a GDPR data retention initiative at Telavox. A consultant and I worked on different parts of the solution. He developed the algorithms that scanned the master database to identify records eligible for deletion. I worked on the service infrastructure and the mechanism for notifying the other systems.\n\nI drew on my experience with MassTransit in .NET to design a messaging abstraction for Java. The idea interested me enough that I later set out to recreate it independently in a project I called MyServiceBus.",
                     "achievements": [
                         {
                             "title": "Customer data inventory",
@@ -358,7 +358,7 @@
                         },
                         {
                             "title": "Messaging abstraction",
-                            "description": "I built an abstraction over RabbitMQ for producers and consumers to exchange deletion requests. I modelled it on MassTransit in .NET."
+                            "description": "I implemented a producer and consumer API over RabbitMQ for broadcasting and handling deletion requests."
                         }
                     ],
                     "skills": {

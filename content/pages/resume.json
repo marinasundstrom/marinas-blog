@@ -1249,7 +1249,7 @@
             "projects": [
                 {
                     "id": "0:Physical access control",
-                    "title": "Lock and authentication settings for access controllers",
+                    "title": "Axis Door Controller – Web interface",
                     "startDate": "2017-05",
                     "endDate": "2018-04",
                     "contexts": {
@@ -1257,10 +1257,15 @@
                         "Hardware–software integration": { "comment": "Integrated support for SimonsVoss smart locks in the embedded web interface." }
                     },
                     "description": "I worked on the embedded configuration screens where installers selected lock settings and authentication methods.",
+                    "longDescription": "Axis door controllers had an embedded web application that installers used to configure physical access control systems. The application was built with JavaScript, Ractive.js and Backbone, communicating with the underlying platform through REST APIs.\n\nI worked on extending the existing interface to accommodate additional authentication methods and support for SimonsVoss smart locks. This involved working closely with product specialists, platform developers and testers.",
                     "achievements": [
                         {
-                            "title": "Installer settings",
-                            "description": "I extended the configuration screens so installers could choose authentication methods beyond cards and tags."
+                            "title": "Smart lock integration",
+                            "description": "Implemented the configuration interface for SimonsVoss smart locks."
+                        },
+                        {
+                            "title": "Authentication methods",
+                            "description": "Extended the configuration screens to support authentication methods beyond cards and tags."
                         }
                     ],
                     "skills": {

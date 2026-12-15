@@ -1368,7 +1368,7 @@
             "startDate": "2017-02-01",
             "endDate": "2017-05-01",
             "description": "I integrated enterprise search into Skanska’s new intranet as part of its migration from SharePoint to Episerver.",
-            "longDescription": "I joined Skanska through Tedsys during a migration of the company’s intranet from SharePoint to Episerver. My assignment focused on how employees would find information through the new intranet.\n\nI was responsible for developing the search interface and connecting it to an external search platform, including support for information subject to access restrictions.",
+            "longDescription": "Skanska was replacing its SharePoint-based intranet with a new one built on Episerver. My assignment concerned one particular aspect of that migration, how employees would find information across the organisation.\n\nI was responsible for the search functionality, working across both the employee-facing interface and the integration with an external enterprise search platform. Part of the work involved ensuring that employees could retrieve information according to their access permissions.",
             "skills": {},
             "projects": [
                 {

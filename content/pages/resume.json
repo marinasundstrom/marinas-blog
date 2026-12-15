@@ -563,7 +563,7 @@
             "startDate": "2022-04-20",
             "endDate": "2022-09-12",
             "description": "I worked on apartment ownership transfers as part of HSB’s business systems modernisation programme, integrating existing data and services developed by other teams.",
-            "longDescription": "I joined HSB through Nexer at a time when several development teams were working in parallel to modernise the organisation’s business systems.\n\nOur small team was responsible for apartment ownership transfers. Much of the backend had already been designed when I joined, and my work focused on how our part of the system fitted into the wider organisation of services.",
+            "longDescription": "My assignment at HSB was my first substantial professional experience of developing applications for Azure. Several teams were working in parallel to replace existing business systems with a new architecture based on microservices.\n\nOur team was responsible for the service handling apartment ownership transfers. We worked with an Angular frontend and an ASP.NET Core backend, integrating with shared services and data from existing systems.\n\nSome of the architectural ideas were already familiar to me through YourBrand. I had worked with asynchronous messaging and MassTransit in my own projects. At HSB, I got to see how those technologies were used in a much larger development organisation.",
             "skills": {
                 "Entity Framework Core": {},
                 "Angular": {},

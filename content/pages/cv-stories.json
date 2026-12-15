@@ -63,6 +63,16 @@
             "If you look through the repository, you won’t find that version. I accidentally discarded the changes in Git."
         ]
     },
+    "hsb-standardisation": {
+        "title": "Learning to appreciate standardisation",
+        "topics": ["Standardisation", "Cross-team collaboration"],
+        "experiences": ["experience:HSB:2022-04-20:Software Developer"],
+        "paragraphs": [
+            "I remember finding the uniform structure of the services somewhat repetitive. Over time, I came to appreciate the value of that consistency in a project involving several development teams.",
+            "When services follow a recognisable structure, it becomes easier for developers to move between them and understand where things belong.",
+            "Looking back at YourBrand, I can see how I gradually adopted some of those same conventions myself."
+        ]
+    },
     "yourbrand-local-development": {
         "title": "How much of a distributed system can I run locally?",
         "topics": ["Developer experience", "Local development"],

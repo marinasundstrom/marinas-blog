@@ -2572,7 +2572,16 @@
         },
         {
             "id": "access-control",
-            "screenshots": [{"src": "/assets/accesscontrol.jpg", "alt": "Access Control"}],
+            "screenshots": [
+                {
+                    "src": "/assets/accesscontrol.jpg",
+                    "alt": "The Access Control prototype with a Raspberry Pi, RFID reader and breadboard."
+                },
+                {
+                    "src": "/assets/projects/access-control-alarm.png",
+                    "alt": "The web app’s alarm settings, with an access timer and options to lock and arm when the door closes."
+                }
+            ],
             "timelineHighlight": true,
             "title": "Access Control",
             "contexts": {

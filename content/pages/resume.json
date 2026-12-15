@@ -2429,6 +2429,9 @@
                     "keySkill": true,
                     "description": "Designed a resource-oriented developer platform with an extensible control plane, resource providers and language-specific launcher SDKs."
                 },
+                "Infrastructure as Code": {
+                    "description": "I built launcher SDKs that let developers define resources such as SQL Server databases and RabbitMQ brokers in code and specify which services depend on them."
+                },
                 "Developer Experience": {
                     "description": "Designed developer-facing workflows, abstractions and SDKs that simplify application deployment, infrastructure management and resource modelling across programming languages."
                 },
@@ -2493,7 +2496,7 @@
                     "description": "Integrated AI agents into the platform's design and development process, including collaborative UX exploration, architectural reasoning, iterative implementation, structured task delegation and verification of UI behaviour. Guided design decisions through continuous dialogue, feedback and evaluation of implemented solutions."
                 }
             },
-            "repositorySkills": ["Blazor", "ASP.NET Core"],
+            "repositorySkills": ["Blazor", "ASP.NET Core", "Infrastructure as Code"],
             "repository": "https://github.com/marinasundstrom/CloudShell"
         },
         {

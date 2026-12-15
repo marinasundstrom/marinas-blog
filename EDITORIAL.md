@@ -37,9 +37,12 @@ Write `description` as a short summary that stands on its own wherever the
 role or project is mentioned. Give readers enough to recognise the work
 and understand my part in it.
 
-For selected experiences, use `selectionReason` to invite readers into the
-article. Pick a contribution or a moment that shows what made the role
-worth highlighting. Leave room for the linked story to unfold.
+For selected experiences, use `selectionReason` to show why the role is
+worth exploring. Aim for two sentences and roughly 30–40 words. Introduce
+my role and working environment in the first sentence. Use the second to
+highlight a distinctive contribution or responsibility. Write in the first
+person, vary the openings and use concrete details. Leave room for the
+linked story to unfold.
 
 Each employment, assignment and project should tell a story that makes
 sense to someone arriving directly on that page.
@@ -193,6 +196,10 @@ read-only background and keep private circumstances and assessments out of
 public files.
 
 ## Reviewing changes
+
+Read the selected experiences together in display order. Does each one
+show a different side of how I work? Check each motivation alongside the
+role introduction and linked story for repetition and accuracy.
 
 Read neighbouring articles together to catch repeated openings. When a role
 and a project cover the same work, check what each page adds to the other.

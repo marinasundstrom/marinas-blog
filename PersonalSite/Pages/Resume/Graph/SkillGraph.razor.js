@@ -834,8 +834,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     let simulation;
     let restoring = true;
     let pendingCenter = false;
-    const fitLimit = 10;
-    let fitSelection = false;
+    const mobileLabelLimit = 10;
+    let manualZoom = null;
     const typeKeys = Object.keys(colors);
     const defaultTypes = ["experience", "skill"];
     const typeInputs = new Map();
@@ -875,6 +875,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     function saveView(scrollY) {
         const graphView = {
             scrollY,
+            manualZoom,
             transform: { ...d3.zoomTransform(svg.node()) },
             specializations: article.selectAll(".graph-specialization input:checked").nodes().map(el => el.value),
             exampleFacets: article.selectAll(".graph-facets input:checked").nodes().map(el => el.value),
@@ -897,7 +898,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const sameNode = (routes.current()?.id ?? current.searchParams.get("node")) === selectedId;
         if (!sameNode || current.pathname !== new URL(url).pathname || current.hash !== new URL(url).hash) {
             saveView(window.scrollY);
-            const graphView = sameNode ? { transform: history.state.graphView.transform } : null;
+            const graphView = sameNode ? { transform: history.state.graphView.transform, manualZoom } : null;
             history.pushState({ ...history.state, graphView }, "", url);
         } else {
             history.replaceState(history.state, "", url);
@@ -1056,7 +1057,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         .attr("class", "form-select form-select-sm graph-mode")
         .attr("id", markerId + "-mode")
         .on("change", function () { displayMode = this.value; stopMovement(); highlight(); });
-    mode.selectAll("option").data([["simple", "Simple overview"], ["selected", "On hover or focus"], ["all", "All relationships"]])
+    mode.selectAll("option").data([["simple", "Simple overview"], ["selected", "Automatic"], ["all", "All relationships"]])
         .join("option").attr("value", d => d[0]).text(d => d[1]);
     mode.property("value", displayMode);
     const keyFilter = advanced.append("label").attr("class", "graph-category");
@@ -1112,13 +1113,16 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         .append("path").attr("d", "M0,-4L8,0L0,4Z").attr("fill", "currentColor");
     const viewport = svg.append("g");
 
+    let lastScale = 1;
     const zoom = d3.zoom()
         .scaleExtent([0.1, 5])
         .on("zoom", event => {
             if (event.sourceEvent) {
+                if (event.transform.k !== lastScale) manualZoom = event.transform.k;
                 pendingCenter = false;
                 hidePreview();
             }
+            lastScale = event.transform.k;
             viewport.attr("transform", event.transform);
             svg.classed("graph-zoomed", event.transform.k >= 2);
         });
@@ -1129,6 +1133,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         .attr("class", "btn btn-link")
         .text("Reset view")
         .on("click", () => {
+            manualZoom = null;
             svg.transition()
                 .duration(350)
                 .call(zoom.transform, d3.zoomIdentity);
@@ -1154,27 +1159,17 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     const shareStatus = controls.append("small").attr("role", "status").attr("class", "graph-hint");
     const shareLink = controls.append("input").attr("class", "form-control form-control-sm")
         .attr("aria-label", "Shareable graph link").attr("readonly", true).style("display", "none");
+    function centerOn(x, y, scale) {
+        svg.interrupt().call(zoom.transform, d3.zoomIdentity
+            .translate(width / 2, height / 2).scale(manualZoom ?? scale).translate(-x, -y));
+    }
+
     function centerSelected() {
         const node = nodes?.find(n => n.id === selectedId);
-        if (!node || !Number.isFinite(node.x) || !Number.isFinite(node.y)) return;
-        const narrow = width < 768;
-        let k = narrow ? 1.75 : 1.5;
-        if (fitSelection) {
-            for (const other of highlightedNodes) {
-                const r = radius(other) + 2;
-                const box = labelBounds.get(other);
-                const dx = Math.max(Math.abs(other.x - node.x) + r,
-                    box ? Math.max(box.right - node.x, node.x - box.left) : 0);
-                const dy = Math.max(Math.abs(other.y - node.y) + r,
-                    box ? Math.max(box.bottom - node.y, node.y - box.top) : 0);
-                k = Math.min(k, (width / 2 - 12) / dx, (height / 2 - 12) / dy);
-            }
-        }
-        k = Math.max(narrow ? 1.4 : 1, k);
-        svg.interrupt().call(zoom.transform, d3.zoomIdentity.translate(width / 2, height / 2).scale(k).translate(-node.x, -node.y));
+        if (node && Number.isFinite(node.x) && Number.isFinite(node.y)) centerOn(node.x, node.y, 1.5);
     }
-    function followSelection(fit = false) {
-        fitSelection = fit && highlightedNodes.length <= fitLimit;
+
+    function followSelection() {
         pendingCenter = simulation.alpha() > simulation.alphaMin();
         centerSelected();
     }
@@ -1216,7 +1211,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         // Pan once on explicit completion, including all committed terms and their visible neighbors.
         const [left, right] = d3.extent(highlightedNodes, d => d.x);
         const [top, bottom] = d3.extent(highlightedNodes, d => d.y);
-        svg.call(zoom.translateTo, (left + right) / 2, (top + bottom) / 2);
+        centerOn((left + right) / 2, (top + bottom) / 2, width < 768 ? 1.5 : 1.3);
         const input = search.node();
         input.focus({ preventScroll: true });
         input.setSelectionRange(prefix.length, prefix.length);
@@ -1288,7 +1283,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 showSelection();
                 // Reserve the bar once on return, keeping the canvas stable during later searches.
                 svg.style("margin-top", selection.node().offsetHeight + "px");
-                followSelection(true);
+                followSelection();
                 // The sticky selection bar can already be pinned above the visible frame.
                 reveal(frame, svg);
             });
@@ -1445,10 +1440,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     // In a dense overview, give each label room on either side of its node.
     // Keep all nodes accessible, even when neither side has space for text.
     let highlightedNodes = [];
-    const labelBounds = new Map();
     let overviewLabels = [];
     function placeOverviewLabels() {
-        labelBounds.clear();
         if (!overviewLabels.length) return;
         const selected = nodesById.get(selectedId);
         const halfWidth = (width / 2 - 12) / (width < 768 ? 1.4 : 1);
@@ -1476,10 +1469,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             const position = available.find(pos => !selected ||
                 (pos.left >= selected.x - halfWidth && pos.right <= selected.x + halfWidth))
                 ?? available[0] ?? (node === selected ? placements[0] : null);
-            if (position) {
-                occupied.push(position);
-                labelBounds.set(node, position);
-            }
+            if (position) occupied.push(position);
             label.classed("graph-crowded", !position)
                 .attr("transform", position && (position.x !== gap || position.y) ? `translate(${position.x - gap},${position.y})` : null);
         }
@@ -1489,7 +1479,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         highlightedNodes = active ? nodes.filter(node => neighbors.has(node.id)) : [];
         // Keep search hits and the selected node legible in a narrow overview.
         nodeSelection.classed("graph-priority", d => active
-            ? focused.has(d.id) || (neighbors.has(d.id) && (neighbors.size <= fitLimit || d.type === "skill"))
+            ? focused.has(d.id) || (neighbors.has(d.id) && (neighbors.size <= mobileLabelLimit || d.type === "skill"))
             : d.type === "skill" && d.level === 5)
             .classed("graph-label-link", d => active && neighbors.has(d.id));
         overviewLabels = [];
@@ -1787,7 +1777,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                     focused.has(d.target.id) ? 0.85 : 0.025);
 
         const showDirection = d => displayMode === "all" || (displayMode === "selected" && selectedId !== null && (d.source.id === selectedId || d.target.id === selectedId));
-        edgeLabels.attr("display", displayMode === "all" ? null : "none")
+        const smallSelection = highlightedNodes.length <= 5;
+        edgeLabels.attr("display", d => displayMode === "all" || (smallSelection && showDirection(d)) ? null : "none")
             .attr("opacity", d => !active || focused.has(d.source.id) || focused.has(d.target.id) ? 1 : .15);
         linkSelection.attr("marker-end", d => showDirection(d) && directional(d) ? `url(#${markerId})` : null);
         nodeSelection.select("circle")
@@ -2705,7 +2696,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const previousFilters = layoutFilters();
         applyControls();
         const transform = history.state?.graphView?.transform;
-        fitSelection = false;
+        manualZoom = history.state?.graphView?.manualZoom ?? null;
         pendingCenter = !!selectedId && !transform;
         // A change of selection or reading mode should not rearrange the network.
         if (previousFilters === layoutFilters()) highlight();

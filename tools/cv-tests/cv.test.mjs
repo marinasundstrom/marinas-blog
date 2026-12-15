@@ -191,18 +191,6 @@ test("selected work samples follow the filters and print independently of role c
     assert.ok(!printed.includes(url));
 });
 
-async function checkGraphBounds(graph) {
-    const clipped = await graph.evaluate(svg => {
-        const bounds = svg.getBoundingClientRect();
-        return [...svg.querySelectorAll('.graph-node[opacity="1"]')].filter(node => {
-            const box = node.querySelector("circle").getBoundingClientRect();
-            return box.left < bounds.left || box.right > bounds.right ||
-                box.top < Math.max(0, bounds.top) || box.bottom > Math.min(innerHeight, bounds.bottom);
-        }).length;
-    });
-    assert.equal(clipped, 0, "All visible graph nodes should fit");
-}
-
 test("the active Graph tab resets the overview from an article or a filtered graph", async t => {
     const page = await open(t, "/cv/graph?node=skill%3ABlazor&q=Blazor&types=skill");
     const graph = page.locator("svg.graph-svg");
@@ -279,15 +267,11 @@ for (const width of [1280, 375]) test(`Back to graph keeps the selected node cen
     });
     const graph = page.locator("svg.graph-svg");
     const scale = await graph.locator(":scope > g").evaluate(g => g.transform.baseVal.consolidate().matrix.a);
-    const min = width < 768 ? 1.4 : 1;
-    const max = width < 768 ? 1.75 : 1.5;
-    assert.ok(scale >= min - 0.001 && scale <= max, `Unexpected automatic zoom: ${scale}`);
-    if (scale > min && await graph.locator('[opacity="1"].graph-node').count() <= 10)
-        await checkGraphBounds(graph);
+    assert.equal(scale, 1.5);
     assert.ok(offset < 1, `Selected node drifted ${offset}px from the center`);
 });
 
-test("returning from Tedsys ignores distant dimmed nodes when fitting the role", async t => {
+test("returning from Tedsys centers the role without fitting the entire group", async t => {
     const page = await open(t, "/cv/graph/experience/tedsys-ab-2016-05-01-software-developer");
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.locator(".graph-info-top").getByText("Back to graph").click();
@@ -295,9 +279,32 @@ test("returning from Tedsys ignores distant dimmed nodes when fitting the role",
     await graph.evaluate(async () => {
         for (let i = 0; i < 60; i++) await new Promise(requestAnimationFrame);
     });
-    await checkGraphBounds(graph);
+    const bounds = await graph.boundingBox();
+    assert.equal(await graph.locator(".graph-edge-label:visible").count(), 0);
+    assert.equal(await graph.locator(":scope > g").evaluate(g => g.transform.baseVal.consolidate().matrix.a), 1.5);
     const selected = await graph.locator('[aria-pressed="true"] circle').boundingBox();
-    assert.ok(selected.width > 26, "Tedsys should be enlarged relative to the default view");
+    assert.ok(Math.abs(selected.x + selected.width / 2 - bounds.x - bounds.width / 2) < 1);
+    assert.ok(Math.abs(selected.y + selected.height / 2 - bounds.y - bounds.height / 2) < 1);
+});
+
+test("small selections show relationship labels and committing Java zooms in once", async t => {
+    const page = await open(t, "/cv/graph");
+    const graph = page.locator("svg.graph-svg");
+    const search = page.locator(".graph-search input");
+    await graph.waitFor();
+    const scale = () => graph.locator(":scope > g").evaluate(g => g.transform.baseVal.consolidate().matrix.a);
+    for (let i = 0; i < 2; i++) {
+        await search.fill("Java");
+        await search.press("Enter");
+        assert.ok(Math.abs(await scale() - 1.3) < 0.001);
+    }
+    const labels = graph.locator(".graph-edge-label:visible");
+    assert.equal(await labels.count(), 4);
+    await page.getByLabel("Relationships", { exact: true }).filter({ visible: true }).first().click();
+    await page.locator(".graph-mode").selectOption("simple");
+    assert.equal(await labels.count(), 0);
+    await page.locator(".graph-mode").selectOption("all");
+    assert.ok(await labels.count() > 4);
 });
 
 test("typing and filters stay still while committing Java centers the highlighted group once", async t => {

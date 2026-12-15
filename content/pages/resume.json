@@ -2016,8 +2016,8 @@
                     "productId": "ericsson-ev-charging",
                     "startDate": "2012-01",
                     "endDate": "2012-06",
-                    "description": "I explored how drivers could top up an account and use the balance to pay for charging from a phone.",
-                    "longDescription": "Our university team worked with an electric vehicle charging station in Ericsson’s office. I built the mobile payment app while my teammates used Ericsson’s internal software components to develop the web portal and connect the charging station to the device manager.",
+                    "description": "I built native and cross-platform mobile prototypes for paying for electric vehicle charging.",
+                    "longDescription": "The idea was that drivers could top up an account and use their balance to pay for charging from their mobile phones.\n\nI explored two approaches to building the application. One was a native Windows Phone application written in C#. The other used Apache Cordova, which allowed me to build a mobile application using HTML and JavaScript.\n\nImplementing the same payment flow in both gave me an opportunity to compare native mobile development with an emerging cross-platform approach.",
                     "contexts": {
                         "Prototyping": {},
                         "Scrum trial": {},

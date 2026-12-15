@@ -1019,6 +1019,28 @@
                     "Type": "Related"
                 }
             }
+        },
+        "Mono": {
+            "Comment": "I used Mono to run Österlentracker’s C# notification service on Linux.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                ".NET": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Raspberry Pi": {
+            "Comment": "I ran Österlentracker’s SMS service on a Raspberry Pi at home and connected it to a GSM modem.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Hardware Integration": {
+                    "Type": "Related"
+                }
+            }
         }
     },
     "System integration and messaging": {

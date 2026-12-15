@@ -3349,6 +3349,21 @@
                         "Communication systems": {}
                     },
                     "description": "I rewrote the SMS alert service in C# and ran it on a Raspberry Pi at home. The service queued outgoing alerts and sent them through a GSM modem.",
+                    "longDescription": "Visitors to Österlentracker could subscribe to SMS notifications about lightning activity in their area. This allowed them to receive alerts without having to keep an eye on the live map.\n\nI took on the development of the notification service, rewriting it in C# and running it on a Raspberry Pi at home. The service used a queue to manage outgoing notifications and communicated with a GSM modem to send them.",
+                    "achievements": [
+                        {
+                            "title": "Task queue",
+                            "description": "Ported an existing JavaScript task queue to C# to manage outgoing notifications."
+                        },
+                        {
+                            "title": "GSM modem integration",
+                            "description": "Implemented serial communication with the modem using AT commands."
+                        },
+                        {
+                            "title": "Cross-platform deployment",
+                            "description": "Ran the .NET service on Linux using Mono and a Raspberry Pi."
+                        }
+                    ],
                     "skills": {
                         "C#": {
                             "keySkill": true,
@@ -3365,7 +3380,12 @@
                             "keySkill": true,
                             "description": "I used Mono to run the .NET service on Linux on the Raspberry Pi."
                         },
-                        ".NET": {}
+                        ".NET": {},
+                        "Mono": {},
+                        "Raspberry Pi": {},
+                        "Asynchronous Programming": {
+                            "description": "I used a task queue to process outgoing SMS alerts asynchronously."
+                        }
                     }
                 },
                 {

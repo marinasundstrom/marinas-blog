@@ -1,0 +1,6 @@
+{
+  "name": "cv-browser-tests",
+  "private": true,
+  "scripts": { "test": "node --test cv.test.mjs" },
+  "devDependencies": { "playwright": "1.61.1" }
+}

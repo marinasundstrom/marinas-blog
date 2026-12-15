@@ -1,0 +1,109 @@
+import assert from "node:assert/strict";
+import { after, before, test } from "node:test";
+import { chromium } from "playwright";
+
+let browser;
+before(async () => { browser = await chromium.launch(); });
+after(async () => { await browser?.close(); });
+
+async function open(t, route) {
+    const page = await browser.newPage({
+        baseURL: process.env.CV_BASE_URL ?? "https://localhost:7284",
+        ignoreHTTPSErrors: true
+    });
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    t.after(async () => {
+        await page.close();
+        assert.deepEqual(errors, []);
+    });
+    await page.goto(route, { waitUntil: "domcontentloaded" });
+    return page;
+}
+
+async function match(t, terms) {
+    const page = await open(t, "/cv/match");
+    await page.locator("#interests").fill(terms);
+    await page.getByRole("button", { name: "Check matches" }).click();
+    await page.locator(".work-example").first().waitFor();
+    return page;
+}
+
+test("a missing requirement can exclude partial matches and the filter is reversible", async t => {
+    const page = await match(t, "Blazor, MissingSkillForTest");
+    const together = page.getByLabel("Show only roles or projects that meet all requirements");
+    const status = page.locator(".report .status");
+    assert.match(await status.innerText(), /1 of 2/);
+    await together.check();
+    assert.match(await status.innerText(), /No single role or project/);
+    assert.equal(await page.locator(".work-example").count(), 0);
+    await together.uncheck();
+    await page.locator(".work-example").first().waitFor();
+});
+
+test("professional scope narrows evidence and preserves manual CV choices through printing", async t => {
+    const page = await match(t, "Blazor, ASP.NET Core");
+    await page.getByLabel("Show only roles or projects that meet all requirements").check();
+    const scope = page.getByLabel(/Professional experience only/);
+    const independent = page.locator('.report a[href*="/independent/"]');
+    assert.ok(await independent.count() > 0);
+    await scope.check();
+    assert.equal(await independent.count(), 0);
+    const evidence = page.locator(".requirement-examples").first();
+    await evidence.locator("summary").click();
+    await evidence.locator(".work-example").first().waitFor();
+    await page.setViewportSize({ width: 375, height: 820 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
+    await page.getByRole("button", { name: "Tailor CV from these matches" }).click();
+    await page.locator(".picker summary").click();
+    await page.getByRole("button", { name: "Clear selection" }).click();
+    const status = page.locator(".report .status");
+    assert.match(await status.innerText(), /covers 0 of 2/);
+    const choice = page.locator(".picker input").first();
+    await choice.check();
+    const title = await page.locator(".report .result a:visible").innerText();
+    await scope.uncheck();
+    await scope.check();
+    assert.equal(await page.locator(".report .result a:visible").innerText(), title);
+    assert.match(await status.innerText(), /covers 2 of 2/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
+    await page.emulateMedia({ media: "print" });
+    assert.ok(await page.locator('.contact [href^="mailto:"]').isVisible());
+    assert.equal(await page.locator(".report .result a:visible").innerText(), title);
+    assert.ok(await page.locator(".picker").isHidden());
+    assert.ok(await scope.isHidden());
+    const pdf = await page.pdf({ format: "A4", preferCSSPageSize: true });
+    assert.equal(pdf.toString("ascii", 0, 5), "%PDF-");
+});
+
+test("graph categories toggle work projects and stories independently", async t => {
+    const page = await open(t, "/cv/graph");
+    await page.locator(".graph-node").first().waitFor({ state: "attached" });
+    await page.getByLabel("Categories", { exact: true }).filter({ visible: true }).first().click();
+    const categories = page.getByRole("group", { name: "Categories" });
+    const projects = categories.getByLabel("Work projects");
+    const stories = categories.getByLabel("Stories");
+    const nodes = kind => page.locator('.graph-node[aria-label$=", ' + kind + '"]');
+    assert.ok(await nodes("Skill").count() > 0);
+    assert.ok(await nodes("Professional experience").count() > 0);
+    assert.equal(await nodes("Work project").count(), 0);
+    assert.equal(await nodes("Story").count(), 0);
+    await projects.check();
+    assert.ok(await nodes("Work project").count() > 0);
+    await stories.check();
+    assert.ok(await nodes("Story").count() > 0);
+    await projects.uncheck();
+    assert.equal(await nodes("Work project").count(), 0);
+    assert.ok(await nodes("Story").count() > 0);
+});
+
+test("a skill link in Match opens its graph article and returns to the graph", async t => {
+    const page = await match(t, "Blazor");
+    await page.locator(".outcomes").getByRole("link", { name: "Blazor", exact: true }).click();
+    await page.waitForURL("**/cv/graph/skill/blazor");
+    await page.locator(".graph-info h1").getByText("Blazor", { exact: true }).waitFor();
+    await page.locator(".graph-info-top").getByText("Back to graph").click();
+    await page.locator("svg.graph-svg").waitFor();
+});

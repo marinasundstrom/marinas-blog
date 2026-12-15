@@ -20,6 +20,30 @@ dotnet publish -c Release
 env PRERENDER=true dotnet publish -c Release && dotnet publish -c Release
 ```
 
+## CV tests
+
+Run the match engine, graph builder and graph connection tests from the repository root.
+
+```sh
+dotnet test PersonalSite.Tests
+node --test Processor/tests/graph_edges.mjs
+```
+
+The browser tests exercise Match, the tailored CV print layout and Graph against
+the running site. Start it with `dotnet run --project PersonalSite`. In another
+terminal, install the browser dependencies once and run the suite.
+
+```sh
+cd tools/cv-tests
+npm ci
+npx playwright install chromium --only-shell
+npm test
+```
+
+Set `CV_BASE_URL` to test a different server. The default is `https://localhost:7284`.
+The tests use the published CV data and expect Blazor and ASP.NET Core to appear
+together in both professional work and independent projects.
+
 ## Default social preview
 
 Pages without a custom image use [sundstrom-social.png](PersonalSite/wwwroot/assets/sundstrom-social.png)
@@ -249,9 +273,7 @@ professional work, documented skill notes, key skills and recent work.
 The suggested CV prioritizes uncovered requirements before adding examples
 from other roles. Readers can restrict results to professional work or require
 all terms to match a single role or project. Both filters apply to the suggested
-CV and work samples. Run `dotnet test PersonalSite.Tests` for the match and graph
-builder tests and `node --test Processor/tests/graph_edges.mjs` for graph
-connections through hidden nodes.
+CV and work samples. See [CV tests](#cv-tests) for verification commands.
 
 Match lists relevant samples in the match report. Skill queries require
 an explicit sample skill that appears in the filtered evidence, including

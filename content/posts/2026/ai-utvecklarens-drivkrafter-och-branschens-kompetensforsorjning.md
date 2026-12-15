@@ -27,13 +27,17 @@ Vilka frågor hade jag velat utforska där? Vilka hade jag haft tid att följa u
 
 ## Vad driver utvecklaren?
 
-En frontendutvecklare kan finna stor tillfredsställelse i att bygga ett användargränssnitt, få olika komponenter att samverka och se hur det blir allt enklare för användaren att utföra en uppgift. Det intresset behöver inte sträcka sig till infrastrukturen som applikationen körs på.
+Min uppfattning är att många utvecklare finner sin motivation i att lösa konkreta, avgränsade problem inom ett tekniskt område där de känner sig hemma.
 
-Under många år har vi utbildat och rekryterat utvecklare för just sådana specialiserade roller. Det är också inom de här områdena som många har fått möjlighet att fördjupa sina kunskaper och utveckla sin yrkesidentitet.
+Under många år har branschen och utbildningsväsendet format utvecklarprofiler kring specifika teknikstackar och tillämpningsområden. Vi har exempelvis utbildat frontendutvecklare med kunskaper inom React och Angular, där motivationen kan ligga i att bygga användargränssnitt, få olika komponenter att samverka och se en lösning växa fram.
 
-Vad händer då när AI tar över delar av just det arbete som en utvecklare tycker är mest stimulerande?
+Programmeringen är ett medel för detta, men intresset för tillämpningen innebär inte nödvändigtvis ett bredare intresse för IT eller de underliggande tekniska systemen. Det betyder inte heller att utvecklarna saknar intresse för verksamheten, utan att deras yrkesidentitet och kompetens i stor utsträckning formats kring ett visst tillämpningsområde.
 
-Vi tycks ibland förutsätta att den som får mer tid över kommer att ägna den åt arkitektur och åt att förstå verksamheten bättre. Själv kan jag mycket väl tänka mig att frontendutvecklaren skulle vilja använda tiden till att pröva ytterligare några idéer för användargränssnittet.
+Jag har själv, långt innan generativ AI blev tillgänglig, strävat efter att vara utvecklare i en bredare mening. Programmering har för mig varit ett verktyg för att förstå tekniska system, utforska möjligheter och omsätta idéer i fungerande lösningar. Mitt intresse har inte varit begränsat till någon särskild teknikstack eller något enskilt tillämpningsområde.
+
+För mig har AI framför allt förstärkt en drivkraft som redan fanns. Men vad innebär det för den som finner sin motivation i just de delar av programmeringsarbetet som vi nu försöker automatisera?
+
+Vi tycks ibland förutsätta att utvecklare som befrias från delar av kodandet naturligt kommer att ägna sig åt arkitektur, verksamhetsförståelse och mer övergripande problemlösning. Jag är inte övertygad om att den övergången är självklar.
 
 **AI kan hjälpa en människa att tillfredsställa sin nyfikenhet, men den skapar inte automatiskt nyfikenheten eller riktningen.**
 
@@ -41,27 +45,33 @@ Vi tycks ibland förutsätta att den som får mer tid över kommer att ägna den
 
 På flera företag där jag arbetat, särskilt konsultbolag, har man försökt främja kompetensutveckling genom utbildningsbudgetar, kursplattformar och certifieringar. Min erfarenhet är dock att dessa möjligheter inte alltid utnyttjats i den utsträckning man kanske hade förväntat sig.
 
-Det finns ett närmast oändligt utbud av kurser inom IT. Men vad får en utvecklare att välja en kurs i ett ämne som ligger utanför det aktuella kunduppdraget?
+Vilka incitament finns egentligen att utveckla kompetens utanför ramen för verksamheten eller det aktuella kunduppdraget?
 
-För min egen del börjar det ofta med något jag vill bygga. En sommar när jag arbetade med ett eget kassasystem började jag till exempel studera kvitton från olika butiker. Jag ville att kvittona från mitt system skulle se ut som dem jag själv fick i handen när jag handlade. Vilka uppgifter fanns med? Hur hade butikerna valt att presentera dem?
+IT är ett enormt kunskapsområde. Utan en konkret frågeställning eller ett eget projekt kan det vara svårt att veta var man ska börja, vad man ska lära sig och varför.
 
-Så har mina egna projekt fungerat som en struktur för mitt lärande. För andra fyller arbetsplatsen den funktionen. En uppgift man får eller ett samtal med en kollega kan väcka ett intresse för ett område som man tidigare knappt kände till.
+Den sommar jag utvecklade ett eget kassasystem kom jag att intressera mig för de kvitton jag fick när jag handlade i olika svenska butiker. Anledningen var att jag själv ville kunna generera ett någorlunda representativt kvitto och därför var intresserad av vilka uppgifter man tog med och hur man presenterade dem.
 
-I mina egna projekt, särskilt de där jag använder AI, får jag utlopp för en nyfikenhet som jag ofta har haft svårt att hitta utrymme för i branschen. Jag kan följa en fråga så långt jag vill, pröva olika lösningar och ta mig tid att förstå varför de fungerar som de gör.
+Jag tror knappast att jag på förhand skulle ha kunnat redogöra för vad jag avsåg att lära mig genom att utveckla ett kassasystem. Det var ju efter hand som jag satte mig in i hur ett sådant system fungerade som frågeställningarna uppstod.
 
-Samtidigt längtar jag efter att höra till i ett team där vi tillsammans får utforska sådana frågor. För mig växer den känslan av samhörighet fram när vi lär känna verksamheten, förstår vad som är viktigt för människorna som arbetar där och ser hur det vi bygger påverkar deras vardag.
+Mina egna projekt har fungerat som en struktur för mitt lärande. För andra fyller arbetsplatsen den funktionen.
+
+I de här projekten, särskilt de där jag använder AI, får jag utlopp för min nyfikenhet. Det är just utrymmet att utforska och förstå som jag många gånger saknat i arbetslivet.
+
+Samtidigt är det just i det här utforskandet som jag många gånger saknar ett sammanhang och den samhörighet man kan känna i ett team. För mig har mycket av behållningen med att arbeta tillsammans med andra legat i att vi utifrån våra olika kunskaper och intressen försöker förstå den verksamhet vi är en del av och hur vi kan bidra till den genom det vi utvecklar.
 
 ## AI som ett generellt kunskapsverktyg
 
-En av de stora fördelarna med generativ AI för mig är att jag kan börja med att beskriva något jag har lagt märke till, även när jag saknar orden för att söka efter det. Genom att ställa följdfrågor kan jag lära mig vilka begrepp som används inom området och vad jag behöver undersöka vidare.
+Jag har alltid varit en person som gärna slår upp saker när jag undrar över något. AI passar därför väl in i mitt sätt att tillägna mig kunskap, även långt utanför programvaruutvecklingen.
 
-Det har jag nytta av även långt utanför programmeringen. Att samtalet hjälper mig att formulera bättre frågor gör det också lättare att gå vidare till andra källor och kontrollera de svar jag fått.
+Genom dialog kan vi utforska ett kunskapsområde utan att på förhand känna till dess terminologi eller veta exakt vilka frågor vi behöver ställa. Det sänker tröskeln till nya kunskapsområden, även om behovet av källkritik och verifiering kvarstår.
+
+Samtidigt upplever jag att det fortfarande finns ett visst stigma kring att vända sig till AI med frågor. Kanske finns det en parallell till hur vi tidigare förhöll oss till informationssökning på Google.
 
 ## Nyutexaminerade utvecklares väg in i branschen
 
-För den som utbildat sig inom ett avgränsat tekniskt område kan det första jobbet vara vägen in i andra delar av yrket. Den som ska lägga till ett fält i ett formulär kan behöva följa informationen genom flera system för att förstå vem som använder den och till vad.
+För den som utbildat sig inom ett mer avgränsat tekniskt område kan arbetslivet vara själva ingången till det bredare IT-området. Det är där man kommer i kontakt med systemintegration, infrastruktur, säkerhet, arkitektur och verksamhetsprocesser.
 
-Det är kanske först då man blir intresserad av systemintegration eller av hur verksamheten fungerar.
+Intresset för dessa områden kan alltså uppstå som en konsekvens av konkret tillämpning, snarare än föregå den.
 
 Om AI tar över de programmeringsuppgifter som tidigare gav nyutexaminerade en första inblick i hur ett större system fungerar, var ska de då få den erfarenhet som både väcker nya intressen och hjälper dem att utveckla sitt tekniska omdöme?
 
@@ -71,7 +81,9 @@ Jag är skeptisk till att redan nu utforma hela utvecklarutbildningar kring anv�
 
 Mycket av min egen förmåga att använda AI bygger på den tekniska förståelse som jag utvecklade innan generativ AI blev tillgänglig. Den ger mig en referensram för att formulera frågor, bedöma lösningar, ifrågasätta resonemang och identifiera nya möjligheter.
 
-Jag skulle därför vilja se en utbildning där studenterna får bygga upp en gedigen teknisk grund och successivt använda AI för att undersöka tekniska begrepp och experimentera med alternativa lösningar. Kan studenten förklara varför en lösning fungerar och under vilka omständigheter den skulle behöva omprövas?
+Jag tror därför att det fortfarande är viktigt att utbilda utvecklare med en gedigen teknisk grund, där AI successivt introduceras som ett verktyg för lärande och utforskande, snarare än som den centrala utvecklingsdisciplinen.
+
+AI kan hjälpa studenter att undersöka tekniska koncept, experimentera med alternativa lösningar och fördjupa sin förståelse. Men det förutsätter att utbildningen premierar förståelse framför förmågan att snabbt producera ett fungerande resultat.
 
 Det finns en skillnad mellan att lära sig utveckling med hjälp av AI och att lära sig använda AI för att utveckla programvara.
 
@@ -79,23 +91,29 @@ En utvecklarutbildning behöver också ha en längre tidshorisont än företagen
 
 ## Leveransförmåga eller förståelse?
 
-Jag har arbetat i team där uppgifterna redan var formulerade när de kom till oss och där vi hade begränsad insyn i verksamheten.
+Under min karriär har jag arbetat i ticketdrivna utvecklingsteam där det funnits begränsad verksamhetsförankring och där utvecklarens huvudsakliga ansvar varit att implementera redan formulerade behov.
 
-I de teamen hade jag gärna använt AI för att spåra hur informationen rörde sig genom systemen. Det hade gett mig en bättre utgångspunkt för att fråga kollegor och användare om sådant som var svårt att utläsa ur koden. Varför gjorde man på det här sättet? Fanns behovet som en gång motiverade lösningen fortfarande kvar?
+När jag tänker tillbaka på de här uppdragen hade jag själv gärna använt AI för att sätta mig in i hur de olika systemen hängde samman och vilka verksamhetsprocesser de stödde. Det hade sannolikt också gett upphov till en hel del frågor kring varför man överhuvudtaget valt att utforma systemen som man gjort.
 
-Hur långt jag hade kunnat följa de frågorna hade nog berott på vad vi i teamet räknade som en del av uppgiften. Om jag blev klar tidigare än väntat med en ändring låg det nära till hands att ta nästa ärende i kön.
+I vilken utsträckning hade det ingått i mitt uppdrag att följa upp de frågorna med någon som var insatt i verksamheten?
 
-Vad mina kollegor hade velat göra med den tiden vet jag faktiskt inte. Det är lätt att utgå från sina egna drivkrafter när man föreställer sig vad andra utvecklare skulle göra med den tid som AI kan frigöra.
+Jag kommer också på mig själv med att utgå från mina egna drivkrafter när jag föreställer mig hur mina dåvarande kollegor skulle ha velat använda den tid som AI eventuellt hade frigjort.
 
-För ett företag som försöker återfå sin leveransförmåga efter nedskärningar är det förståeligt att vilja använda AI för att hinna med fler ärenden. Men om vi hela tiden går vidare till nästa ärende, när hinner vi då undersöka varför samma problem återkommer?
+Det finns i dag en stark press på företag att anamma AI, samtidigt som många försöker återuppbygga sin leveransförmåga efter en period av ekonomisk osäkerhet och nedskärningar. Det ligger därför nära till hands att AI i första hand introduceras som ett verktyg för att effektivisera det arbete man redan utför.
 
-### Vad lär vi oss av varandra?
+I en sådan organisation är det kanske mer sannolikt att jag hade fått ytterligare en uppgift att implementera.
 
-I flera konsultorganisationer där jag har arbetat har kunskapsöverföringen till stor del skett informellt. Om jag ställer en fråga till AI som jag tidigare skulle ha ställt till en kollega får jag kanske ett svar som hjälper mig vidare. Om jag stannar där får kollegan aldrig veta att jag funderar på saken. Vi kanske går miste om ett samtal som hade väckt nya frågor hos oss båda.
+### Individuellt lärande i en socialt organiserad utvecklingsmiljö
 
-Att ta med sig det man lärt sig på egen hand tillbaka till teamet är inte alltid så enkelt. Min erfarenhet är att många utvecklingsmiljöer präglas av ett starkt jämlikhetsideal. Skillnader i kunskap och erfarenhet finns naturligtvis, men det kan vara känsligt att synliggöra dem när roller, mandat och kompetensområden inte är tydligt definierade.
+Jag har arbetat i konsultorganisationer där en stor del av kunskapsöverföringen förväntats ske informellt. Vad jag själv uppskattar med att kunna föra en dialog med AI är samtidigt något som jag tror kan få konsekvenser för lärandet i en sådan organisation.
 
-Därför tror jag att det spelar stor roll hur vi bemöter en kollega som har fördjupat sig i en fråga på egen hand. Finns det utrymme att tillsammans undersöka en idé även om ingen av oss ännu vet vad den kan leda till?
+En fråga som jag ställer till en kollega kan ju lika gärna ge upphov till en diskussion som visar sig vara av intresse för oss båda. Vänder jag mig till AI med samma fråga är det inte ens säkert att min kollega får kännedom om vad jag håller på att sätta mig in i.
+
+Samtidigt har jag upplevt att den kunskap jag tillägnat mig på egen hand uppskattats av min omgivning när den haft en tydlig praktisk tillämpning. I utvecklingsmiljöer där det saknas ett tydligt gemensamt produkt- eller verksamhetsmål kan det däremot vara svårt att ens avgöra vad som är relevant kunskap.
+
+Min erfarenhet är att många utvecklingsmiljöer präglas av ett starkt jämlikhetsideal. Skillnader i kunskap och erfarenhet finns naturligtvis, men det kan vara känsligt att synliggöra dem när roller, mandat och kompetensområden inte är tydligt definierade.
+
+Med AI kan en enskild utvecklare på kort tid sätta sig in i ett område och komma fram till andra slutsatser än de som vuxit fram i teamet. Det jag funderar på är hur vi ger utrymme för den sortens självständighet när vi samtidigt lägger så stor vikt vid att hela teamet ska vara delaktigt i hur vi kommer fram till en lösning.
 
 **Gemensam förståelse behöver inte innebära att all kunskap måste utvecklas gemensamt.**
 
@@ -107,6 +125,8 @@ När företag återuppbygger sina utvecklingsorganisationer premierar de gärna 
 
 Kompetens som utvecklats genom självständigt utforskande utanför arbetslivet är dessutom inte alltid lika lätt för arbetsgivare att identifiera och värdera.
 
-Det är här jag ofta saknar en fortsättning på de inlägg om AI-transformation som jag läser på LinkedIn. Vi talar gärna om vad tekniken möjliggör och vilka kompetenser som kommer att efterfrågas. Jag skulle vilja höra mer om hur vi organiserar det dagliga arbetet så att en utvecklare får anledning att bli nyfiken på något nytt, tid att fördjupa sig och någon att utforska det tillsammans med.
+Det jag saknar i många av de inlägg om AI-transformation som jag läser på LinkedIn är ett resonemang kring hur intresset för att tillägna sig de här kunskaperna överhuvudtaget uppstår.
+
+För den som huvudsakligen tillägnar sig sin kompetens i arbetslivet blir det ju desto viktigare vilka arbetsuppgifter man faktiskt får möjlighet att ägna sig åt där.
 
 **Vad händer med branschens långsiktiga kompetensförsörjning om AI främst används för att optimera den kortsiktiga leveransförmågan?**

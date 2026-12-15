@@ -11,15 +11,26 @@ internal enum MatchStatus { Documented, NoAssessment, BelowMinimum, NoExample, O
 internal sealed record RequirementResult(string Term, GraphNode? Skill, int Minimum,
     MatchStatus Status, CvMatch[] Examples);
 
+internal sealed record SelectionCoverage(int Covered, string[] Available, RequirementResult[] Unavailable,
+    CvMatch? Suggestion);
+
 internal sealed record MatchReport(string[] Terms, string[] Filters, RequirementResult[] Requirements,
     CvMatch[] Matches, MatchedSample[] Samples)
 {
     public int Covered => Requirements.Count(r => r.Status == MatchStatus.Documented);
     public int Together => Matches.Count(m => m.ByTerm.Count == Terms.Length);
 
-    public string[] UncoveredBy(IReadOnlySet<string> selection) => Requirements
-        .Where(r => !r.Examples.Any(m => selection.Contains(m.Entry.Node.Id)))
-        .Select(r => r.Term).ToArray();
+    public SelectionCoverage AssessSelection(IReadOnlySet<string> selection)
+    {
+        var available = Requirements
+            .Where(r => r.Examples.Length > 0 && !r.Examples.Any(m => selection.Contains(m.Entry.Node.Id)))
+            .Select(r => r.Term).ToArray();
+        var unavailable = Requirements.Where(r => r.Examples.Length == 0).ToArray();
+        // MaxBy keeps the report's ranking when two entries close the same number of gaps.
+        var suggestion = available.Length == 0 ? null
+            : Matches.MaxBy(m => available.Count(m.ByTerm.ContainsKey));
+        return new(Covered - available.Length, available, unavailable, suggestion);
+    }
 }
 
 internal sealed record CvMatch(CvEntry Entry, Dictionary<string, Evidence[]> ByTerm)

@@ -104,6 +104,17 @@ select { min-height: 2.75rem; width: auto; }
     .result a::after { content: "\a0→" / ""; font-size: .85em; }
     .report .result a { font-size: 1rem; }
 }
+.suggestion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--site-tint);
+    border-radius: var(--bs-border-radius);
+}
 .picker summary { font-weight: 600; }
 .picker label { padding-block: .6rem; cursor: pointer; }
 .picker input { width: 1.15rem; height: 1.15rem; accent-color: var(--site-accent); }

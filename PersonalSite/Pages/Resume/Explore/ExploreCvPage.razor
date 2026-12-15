@@ -183,6 +183,7 @@
                     var filters = report.Filters;
                     var requirements = report.Requirements;
                     var matchedCount = report.Covered;
+                    var coverage = tailor && requirements.Length > 0 ? report.AssessSelection(included) : null;
                 }
                 <div class="report-heading">
                     <div>
@@ -219,13 +220,16 @@
                     else if (tailor)
                     {
                         <strong>@selected.Length of @matches.Length matching entries selected</strong>
-                        @if (requirements.Length > 0)
+                        @if (coverage is not null)
                         {
-                            var missing = report.UncoveredBy(included);
-                            <span class="d-block">This selection covers @(requirements.Length - missing.Length) of @requirements.Length @(requirements.Length == 1 ? "requirement" : "requirements").</span>
-                            @if (missing.Length > 0)
+                            <span class="d-block">This selection covers @coverage.Covered of @requirements.Length @(requirements.Length == 1 ? "requirement" : "requirements").</span>
+                            @if (coverage.Available.Length > 0)
                             {
-                                <span class="d-block">Missing from this CV — @string.Join(", ", missing)</span>
+                                <span class="d-block">Available but not selected — @string.Join(", ", coverage.Available)</span>
+                            }
+                            @foreach (var group in coverage.Unavailable.GroupBy(r => r.Status))
+                            {
+                                <span class="d-block">@StatusLabel(group.Key) — @string.Join(", ", group.Select(r => r.Term))</span>
                             }
                         }
                         @if (selected.Length > 0)
@@ -257,6 +261,18 @@
                         }
                     }
                 </div>
+                @if (coverage?.Suggestion is { } suggestion)
+                {
+                    var adds = coverage.Available.Where(suggestion.ByTerm.ContainsKey);
+                    <div class="suggestion d-print-none">
+                        <div>
+                            <strong>@suggestion.Entry.Title</strong>
+                            <small class="d-block">Adds @string.Join(", ", adds)</small>
+                        </div>
+                        <button class="secondary" type="button" aria-label="Add @suggestion.Entry.Title to CV"
+                                @onclick="() => SetIncluded(suggestion.Entry.Node.Id, true)">Add to CV</button>
+                    </div>
+                }
                 @if (printFailed)
                 {
                     <p class="d-print-none" role="alert">Use the Print command in your browser menu.</p>
@@ -322,14 +338,8 @@
                                 @foreach (var requirement in requirements)
                                 {
                                     var (term, skill, minimum, status, examples) = requirement;
-                                    var outcome = status switch
-                                    {
-                                        MatchStatus.Documented => examples.Length == 1 ? "1 example" : $"{examples.Length} examples",
-                                        MatchStatus.NoAssessment => "No self-assessment",
-                                        MatchStatus.BelowMinimum => "Below selected level",
-                                        MatchStatus.OutsideScope => "No example with these filters",
-                                        _ => "No documented example"
-                                    };
+                                    var outcome = examples.Length == 0 ? StatusLabel(status)
+                                        : examples.Length == 1 ? "1 example" : $"{examples.Length} examples";
                                     <li>
                                         <div>
                                             @if (skill != null)
@@ -396,9 +406,9 @@
                                        @onchange="e => SetIncluded(entry.Node.Id, e.Value is true)" />
                                 <span>
                                     @entry.Title <small>@entry.Kind · @entry.Period</small>
-                                    @if (match.Evidence.Any(e => e.IsSkill && !terms.Contains(e.Label, StringComparer.OrdinalIgnoreCase)))
+                                    @if (requirements.Length > 0)
                                     {
-                                        <small>@string.Join(" · ", match.Evidence.Where(e => e.IsSkill).Select(e => e.Label))</small>
+                                        <small class="evidence">@string.Join(" · ", match.Evidence.Where(e => !e.IsContext).Select(e => e.Label).Distinct())</small>
                                     }
                                 </span>
                             </label>
@@ -470,6 +480,14 @@
     private HashSet<string> included = [];
 
     private readonly Dictionary<string, bool> choices = new();
+
+    private static string StatusLabel(MatchStatus status) => status switch
+    {
+        MatchStatus.NoAssessment => "No self-assessment",
+        MatchStatus.BelowMinimum => "Below selected level",
+        MatchStatus.OutsideScope => "No example with these filters",
+        _ => "No documented example"
+    };
 
     private void Suggest()
     {

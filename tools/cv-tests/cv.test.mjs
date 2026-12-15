@@ -107,3 +107,25 @@ test("a skill link in Match opens its graph article and returns to the graph", a
     await page.locator(".graph-info-top").getByText("Back to graph").click();
     await page.locator("svg.graph-svg").waitFor();
 });
+
+test("Tailor CV can add missing evidence without replacing chosen entries", async t => {
+    const page = await match(t, "Blazor, ASP.NET Core, MissingSkillForTest");
+    await page.getByRole("button", { name: "Tailor CV from these matches" }).click();
+    const status = page.locator(".report .status");
+    assert.match(await status.innerText(), /No documented example — MissingSkillForTest/);
+    await page.locator(".picker summary").click();
+    await page.getByRole("button", { name: "Clear selection" }).click();
+    const partial = page.locator(".picker label").filter({ hasText: "ASP.NET Core" }).filter({ hasNotText: "Blazor" }).first();
+    await partial.getByRole("checkbox").check();
+    const selected = await page.locator(".report .result a:visible").innerText();
+    assert.match(await status.innerText(), /Available but not selected — Blazor/);
+    const suggestion = page.locator(".suggestion");
+    assert.equal(await suggestion.locator("small").innerText(), "Adds Blazor");
+    await suggestion.getByRole("button").click();
+    assert.ok(await suggestion.isHidden());
+    assert.match(await status.innerText(), /covers 2 of 3/);
+    assert.ok((await page.locator(".report .result a:visible").allInnerTexts()).includes(selected));
+    await page.emulateMedia({ media: "print" });
+    assert.ok(await status.isHidden());
+    assert.doesNotMatch(await page.locator("body").innerText(), /MissingSkillForTest/);
+});

@@ -70,8 +70,41 @@ public class CvMatchEngineTests
         var choices = CvMatchEngine.SelectExamples(report.Matches, 2);
         Assert.Equal(2, choices.Length);
         Assert.Equal("Demo", choices[0].Entry.Title);
-        Assert.Empty(report.UncoveredBy(choices.Select(m => m.Entry.Node.Id).ToHashSet()));
-        Assert.Equal("Backend", Assert.Single(report.UncoveredBy(new HashSet<string> { choices[0].Entry.Node.Id })));
+        var complete = report.AssessSelection(choices.Select(m => m.Entry.Node.Id).ToHashSet());
+        Assert.Equal(3, complete.Covered);
+        Assert.Null(complete.Suggestion);
+        var partial = report.AssessSelection(new HashSet<string> { choices[0].Entry.Node.Id });
+        Assert.Equal("Backend", Assert.Single(partial.Available));
+        Assert.Same(choices[1], partial.Suggestion);
+    }
+
+    [Fact]
+    public void NextExamplePrioritizesNewEvidenceAndLeavesUnmatchedTermsOut()
+    {
+        var report = engine.Evaluate(new("Android, Backend, Cloud, Unknown"));
+        var initial = report.AssessSelection(new HashSet<string>());
+        Assert.Equal("Demo", initial.Suggestion!.Entry.Title);
+        Assert.Equal("Unknown", Assert.Single(initial.Unavailable).Term);
+        var selected = new HashSet<string> { report.Matches.Single(m => m.Entry.Title == "Store · Client").Entry.Node.Id };
+        var next = report.AssessSelection(selected);
+        Assert.Equal(1, next.Covered);
+        Assert.Equal(["Backend", "Cloud"], next.Available);
+        Assert.Equal("Demo", next.Suggestion!.Entry.Title);
+        Assert.Single(selected);
+    }
+
+    [Fact]
+    public void SuggestionsRespectScopeAndKeepMinimumLevelReasons()
+    {
+        var report = engine.Evaluate(new("Mobile, Cloud, Backend", ProfessionalOnly: true,
+            Minimums: new Dictionary<string, int> { ["Backend"] = 1 }));
+        var coverage = report.AssessSelection(new HashSet<string>());
+        Assert.Equal("Store · Client", coverage.Suggestion!.Entry.Title);
+        Assert.Equal("Mobile", Assert.Single(coverage.Available));
+        Assert.Equal([MatchStatus.OutsideScope, MatchStatus.NoAssessment], coverage.Unavailable.Select(r => r.Status));
+        var selected = report.AssessSelection(new HashSet<string> { coverage.Suggestion.Entry.Node.Id });
+        Assert.Null(selected.Suggestion);
+        Assert.Equal(1, selected.Covered);
     }
 
     [Fact]

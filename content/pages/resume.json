@@ -2282,6 +2282,10 @@
         },
         {
             "id": "raven",
+            "influencedBy": {
+                "independent:c-micro": "With Raven I came back to something I first tried in C Micro, designing a language of my own and building a compiler for it.",
+                "independent:vb-lite": "In VB Lite I worked on parsing expressions and reporting errors against the original source. I revisited both problems when building Raven’s compiler and developer tools."
+            },
             "screenshots": [{"src": "/assets/raven.png", "alt": "Raven"}],
             "link": "https://marinasundstrom.github.io/raven/",
             "timelineHighlight": true,
@@ -3160,6 +3164,9 @@
         },
         {
             "id": "vb-lite",
+            "influencedBy": {
+                "independent:c-micro": "After writing my first compiler for C Micro, I returned to parsing and .NET code generation at university, this time for a subset of Visual Basic."
+            },
             "courseworkReason": "I built VB Lite for the Compiler Construction course, using .NET reflection to generate executable code.",
             "educationId": "bth-software-engineering",
             "timelineHighlight": true,
@@ -3247,12 +3254,27 @@
             "startDate": "2008",
             "endDate": "2009",
             "timelineHighlight": true,
-            "repositorySkills": ["C#", ".NET", ".NET Framework", "Compiler Architecture", "Programming language design"],
+            "repositorySkills": ["C#", ".NET", ".NET Framework", "Compiler Architecture", "Programming language design", "Parsing", ".NET Reflection", "Code generation", "Common Intermediate Language (CIL)"],
             "repository": "https://github.com/marinasundstrom/cmicro-compiler",
             "contexts": {
                 "Developer tooling": {}
             },
             "description": "For my final school project, I designed a small language inspired by C and C#. I wrote a compiler that turned programs in that language into executable .NET code.",
+            "longDescription": "For my final project at John Bauergymnasiet, I decided to explore something that had fascinated me about programming. How does the code I write become something a computer can execute?\n\nI spent time researching how compilers worked and came across an MSDN Magazine article about building a simple compiler for the .NET Framework. It became a starting point for designing my own programming language, which I called C Micro, drawing inspiration from C and C#.\n\nI implemented the compiler in C#, writing my own parser and using System.Reflection.Emit to generate executable .NET assemblies.\n\nThe project earned me the Project of the Year award at my school in June 2009.",
+            "achievements": [
+                {
+                    "title": "Language design",
+                    "description": "Designed the syntax of a small programming language inspired by C and C#."
+                },
+                {
+                    "title": "Parsing",
+                    "description": "Implemented a parser for C Micro source code."
+                },
+                {
+                    "title": "Code generation",
+                    "description": "Generated executable .NET assemblies by emitting Intermediate Language instructions."
+                }
+            ],
             "skills": {
                 "Programming language design": {
                     "keySkill": true,
@@ -3270,7 +3292,11 @@
                     "keySkill": true,
                     "description": "I used runtime reflection through System.Reflection.Emit to turn parsed C Micro programs into executable .NET assemblies by emitting IL instructions."
                 },
-                ".NET Framework": {}
+                ".NET Framework": {},
+                "Parsing": {},
+                ".NET Reflection": {},
+                "Code generation": {},
+                "Common Intermediate Language (CIL)": {}
             }
         },
         {

@@ -329,6 +329,28 @@
         ],
         "next": "context:Business systems"
     },
+    "c-micro-revisited": {
+        "title": "Looking back at my first compiler",
+        "topics": [
+            "Compiler design",
+            "Code review"
+        ],
+        "period": "March 2024",
+        "sortDate": "2024-03",
+        "projects": [
+            "independent:c-micro"
+        ],
+        "skills": [
+            "Compiler Architecture",
+            "Code generation",
+            ".NET Reflection"
+        ],
+        "paragraphs": [
+            "When I went back to C Micro, I still had an early copy of the source code, but I couldn’t find the version I’d finished at school. I used ILSpy to decompile the compiler itself. That gave me a way to revisit the implementation, even if the code looked a little different from what I’d written.",
+            "Porting the compiler from the .NET Framework to a preview of .NET 9 meant revisiting how I generated assemblies with System.Reflection.Emit. What caught my eye along the way was how often I’d created new strings with exactly the same contents. I’d also given each kind of token its own class. In later compilers, I used structs for those short-lived tokens.",
+            "I kept the early snapshot alongside the decompiled version in the repository. I like being able to look back at the choices I made when I was still figuring out how a compiler worked."
+        ]
+    },
     "raven-language-design": {
         "title": "Trying out language ideas in Raven",
         "topics": ["Language design"],

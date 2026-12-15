@@ -2616,9 +2616,7 @@
         },
         "Parsing": {
             "Comment": "I first explored parsing by writing a JSON parser in C# and returned to it when building compilers.",
-            "Contexts": [
-                "Independent"
-            ],
+            "Contexts": ["Independent", "Education"],
             "FirstDocumentedYear": 2008,
             "RelatedSkills": {
                 "Compiler Architecture": {
@@ -2631,9 +2629,7 @@
             "Aliases": [
                 "Reflection"
             ],
-            "Contexts": [
-                "Independent"
-            ],
+            "Contexts": ["Independent", "Education"],
             "FirstDocumentedYear": 2008,
             "RelatedSkills": {
                 ".NET": {
@@ -2659,6 +2655,33 @@
                 "Independent"
             ],
             "FirstDocumentedYear": 2013
+        },
+        "Code generation": {
+            "Comment": "I used System.Reflection.Emit to generate executable .NET assemblies from C Micro source code.",
+            "Contexts": [
+                "Education"
+            ],
+            "FirstDocumentedYear": 2008,
+            "RelatedSkills": {
+                "Compiler Architecture": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Common Intermediate Language (CIL)": {
+            "Comment": "I emitted IL instructions in my first compiler, C Micro.",
+            "Contexts": [
+                "Education"
+            ],
+            "FirstDocumentedYear": 2008,
+            "RelatedSkills": {
+                "Code generation": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "CIL"
+            ]
         }
     },
     "Competence areas": {

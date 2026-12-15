@@ -1481,11 +1481,13 @@
                     }
                 },
                 {
-                    "title": "Blood-cell classification training application",
+                    "id": "1:Blood-cell classification training application",
+                    "title": "CellaVision – Blood-cell classification training",
                     "contexts": {
                         "Healthcare software": {}
                     },
-                    "description": "I contributed to the browser-based tool for practising blood-cell classification while CellaVision was preparing software for regulatory certification.",
+                    "description": "I contributed to a browser-based application for practising blood-cell classification.",
+                    "longDescription": "Alongside my work on CellaVision’s automated blood-cell analysis system, I contributed to a training application that allowed users to practise classifying blood cells.\n\nThe interface reminded me of the one in the desktop analysis software. The training application ran in the browser using Microsoft Silverlight, and I worked on it in C# and XAML.",
                     "skills": {
                         ".NET": {},
                         "Silverlight": {

@@ -1253,8 +1253,8 @@
                         "Device management": {},
                         "Hardware–software integration": { "comment": "Integrated support for SimonsVoss smart locks in the embedded web interface." }
                     },
-                    "description": "I worked on the embedded configuration screens where installers selected lock settings and authentication methods.",
-                    "longDescription": "Installers configured Axis door controllers through a web application running on the device itself. I worked on the interface in JavaScript using Ractive.js and Backbone. The application communicated with the device through REST APIs.",
+                    "description": "I extended the embedded web interface for Axis door controllers to support additional lock configurations and authentication methods.",
+                    "longDescription": "One of the interesting aspects of developing software for Axis was how closely the work was tied to the physical product. The web application I worked on was part of the door controller itself.\n\nI developed features in JavaScript using Ractive.js and Backbone, working with an existing application that communicated with the underlying platform through REST APIs.\n\nAs support for additional hardware was introduced, the web interface needed to evolve alongside it.",
                     "achievements": [
                         {
                             "title": "Smart lock integration",

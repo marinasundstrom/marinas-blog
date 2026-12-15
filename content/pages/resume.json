@@ -2154,7 +2154,20 @@
         },
         {
             "id": "checkedexceptions",
-            "screenshots": [{"src": "/assets/checkedexceptions.png", "alt": "Checked exceptions analyzer for C#"}],
+            "screenshots": [
+                {
+                    "src": "/assets/projects/checked-exceptions-1.png",
+                    "alt": "The analyser flags FormatException and OverflowException as unhandled at the call to int.Parse."
+                },
+                {
+                    "src": "/assets/projects/checked-exceptions-2.png",
+                    "alt": "Declaring both exceptions with [Throws] moves the warning to the call to NewMethod."
+                },
+                {
+                    "src": "/assets/projects/checked-exceptions-3.png",
+                    "alt": "The caller wraps NewMethod in a try block and catches FormatException and OverflowException separately."
+                }
+            ],
             "title": "CheckedExceptions",
             "contexts": {
                 "Developer tooling": {},

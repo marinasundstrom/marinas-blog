@@ -8,7 +8,17 @@ article {
 h3 { font-size: 1.5rem; margin-bottom: .875rem; }
 a { text-decoration: none; }
 .preview { display: block; color: inherit; }
-.screenshots a { cursor: zoom-in; }
+.screenshots a { position: relative; cursor: zoom-in; }
+.image-count {
+    position: absolute;
+    bottom: .5rem;
+    right: .5rem;
+    padding: .2rem .55rem;
+    border-radius: .35rem;
+    background: rgb(0 0 0 / 75%);
+    color: white;
+    font-size: .8rem;
+}
 .screenshots a:hover img, .screenshots a:focus-visible img { border-color: var(--site-accent); }
 .related {
     display: inline-flex;

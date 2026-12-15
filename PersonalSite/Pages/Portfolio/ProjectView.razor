@@ -12,10 +12,16 @@
     @if (project.Screenshots is { Length: > 0 } images)
     {
         <screenshot-gallery class="screenshots" role="group" aria-label="@(Entry.Title + " screenshots")">
-            @foreach (var image in images)
+            @for (var i = 0; i < images.Length; i++)
             {
-                <a href="@image.Src" aria-haspopup="dialog" target="_blank" rel="noopener">
+                var image = images[i];
+                <a href="@image.Src" aria-haspopup="dialog" target="_blank" rel="noopener"
+                   hidden="@(images.Length > 2 && i > 0)">
                     <img src="@image.Src" alt="@image.Alt" itemprop="image" loading="lazy" />
+                    @if (images.Length > 2 && i == 0)
+                    {
+                        <span class="image-count">@images.Length images</span>
+                    }
                 </a>
             }
         </screenshot-gallery>

@@ -470,6 +470,7 @@
             "startDate": "2022-04-04",
             "endDate": "2022-09-30",
             "description": "I worked as a software consultant with Nexer Group in Malmö, primarily on HSB’s modernization programme.",
+            "longDescription": "I joined Nexer Group in Malmö as a software consultant. Most of my time there was spent on an assignment at HSB, where I worked in a small team modernising the process of transferring apartment ownership.\n\nI also had the opportunity to work with fellow consultants at an internal hackathon on Bornholm. Together, we had two days to turn a business case into a working application using Azure.",
             "activities": [
                 {
                     "title": "Introduction to Azure Functions",

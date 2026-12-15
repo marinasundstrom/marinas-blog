@@ -1066,8 +1066,8 @@
                         "Industrial systems": {},
                         "Established product": {}
                     },
-                    "description": "I worked on the services behind PlantMaster, its web interface and reporting. I also helped verify the installer and worked on tools for migrating existing databases.",
-                    "longDescription": "Processing and packaging plants use PlantMaster to manage production. Two versions of the software had evolved separately, and we needed a common codebase for the next release.\n\nI played a central role in bringing the two versions together. I also worked on the backend services, web interface and reports, and helped verify the installer for the release.",
+                    "description": "I helped consolidate two versions of PlantMaster and contributed to its backend services, web interface, reporting and upgrade tools.",
+                    "longDescription": "Two versions of PlantMaster had evolved separately over time. One of the challenges in preparing the next release was bringing them back together into a common codebase.\n\nI took on a central role in that effort. Working across the application also brought me into contact with several generations of .NET technology, from desktop tools built with WPF to web applications and REST APIs.\n\nPreparing a release also meant considering existing customer installations. I helped verify the installer and worked with a colleague on tooling to support database upgrades.",
                     "achievements": [
                         {
                             "title": "Codebase consolidation",

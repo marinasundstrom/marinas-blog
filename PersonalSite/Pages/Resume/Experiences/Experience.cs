@@ -48,8 +48,8 @@ public class Experience
     [JsonPropertyName("for")]
     public string? For { get; set; }
 
-    [JsonPropertyName("highlight")]
-    public bool Highlight { get; set; }
+    [JsonPropertyName("selectedOrder")]
+    public int? SelectedOrder { get; set; }
 
     [JsonPropertyName("company")]
     public string Company { get; set; } = null!;

@@ -153,21 +153,29 @@
                                 </div>
                             </div>
 
-                            <ResumeViewSwitch Label="Experience view" Options="ExperienceViews" @bind-Value="experienceView" />
+                            <ResumeViewSwitch Label="Experience view" Options="experienceViews" @bind-Value="experienceView" />
                             <p class="resume-hint mt-2" aria-live="polite">@ExperienceHint</p>
 
-                            @{
-                                var groups = resume.Experience
-                                    .Where(IncludeExperience)
-                                    .OrderByDescending(x => x.Highlight)
-                                    .ThenByDescending(x => x.EndDate ?? DateTime.MaxValue)
-                                    .GroupBy(x => x.Company)
-                                    .ToArray();
-                            }
-
                             <div class="resume-history">
-                                <ExperienceList ShowLogos="@(experienceView == ExperienceMode.Employments)" Groups="@(showAllRoles ? groups : groups.Take(PreviewCount))" />
-                                <ResumeListToggle Remaining="@(groups.Length - PreviewCount)" @bind-Expanded="showAllRoles" />
+                                @if (experienceView == ExperienceMode.Selected)
+                                {
+                                    @foreach (var role in selectedRoles)
+                                    {
+                                        <ExperienceView @key="role" Model="@role" />
+                                    }
+                                }
+                                else
+                                {
+                                    var groups = resume.Experience
+                                        .Where(IncludeExperience)
+                                        .OrderByDescending(x => x.EndDate ?? DateTime.MaxValue)
+                                        .ThenByDescending(x => x.StartDate)
+                                        .GroupBy(x => x.Company)
+                                        .ToArray();
+
+                                    <ExperienceList ShowLogos="@(experienceView == ExperienceMode.Employments)" Groups="@(showAllRoles ? groups : groups.Take(PreviewCount))" />
+                                    <ResumeListToggle Remaining="@(groups.Length - PreviewCount)" @bind-Expanded="showAllRoles" />
+                                }
                             </div>
                         </section>
 
@@ -250,15 +258,17 @@
     private bool groupProjectsByType;
     private bool highlightedProjectsFirst;
     private bool showAllProjects;
-    private ExperienceMode experienceView = ExperienceMode.Concrete;
+    private Experience[] selectedRoles = [];
+    private ExperienceMode experienceView = ExperienceMode.Selected;
 
-    private enum ExperienceMode { All, Concrete, Employments }
+    private enum ExperienceMode { Selected, Concrete, Employments, All }
 
-    private static readonly (ExperienceMode, string)[] ExperienceViews =
+    private (ExperienceMode, string)[] experienceViews =
     [
-        (ExperienceMode.All, "All"),
+        (ExperienceMode.Selected, "Selected"),
         (ExperienceMode.Concrete, "Concrete roles"),
-        (ExperienceMode.Employments, "Employments")
+        (ExperienceMode.Employments, "Employments"),
+        (ExperienceMode.All, "All")
     ];
 
     private static readonly (bool, string)[] ProjectViews = [(false, "List"), (true, "Group by type")];
@@ -272,6 +282,7 @@
 
     private string ExperienceHint => experienceView switch
     {
+        ExperienceMode.Selected => "Roles that show how I’ve built products, integrated systems and modernized software.",
         ExperienceMode.Concrete => "Direct roles and client assignments, including the consulting firm.",
         ExperienceMode.Employments => "Employment and internships, excluding client assignments.",
         _ => "All roles, including consulting firms and their client assignments."
@@ -288,6 +299,15 @@
         {
             data = await Resumes.LoadPageAsync();
             catalog = new SkillCatalog(data);
+            selectedRoles = data.Resume.Document.Experience
+                .Where(role => role.SelectedOrder.HasValue)
+                .OrderBy(role => role.SelectedOrder)
+                .ToArray();
+            if (selectedRoles.Length == 0)
+            {
+                experienceViews = experienceViews[1..];
+                experienceView = ExperienceMode.Concrete;
+            }
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
         {

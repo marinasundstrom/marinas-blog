@@ -119,6 +119,10 @@ keeping the contact details visible. The JSON remains public.
 On each experience, use `workArrangement` for `On-site`, `Hybrid` or `Remote`
 and `location` for the place. Omit the arrangement when unknown.
 
+Set `selectedOrder` on a role in `content/pages/resume.json` to feature it in
+the CV’s Selected view. Use distinct numbers starting at 1. Omit it for other
+roles. With no selection, the CV opens on Concrete roles.
+
 ## CV descriptions
 
 For experiences, work projects and standalone projects, write a short

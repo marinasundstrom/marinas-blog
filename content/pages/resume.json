@@ -2823,6 +2823,16 @@
         },
         {
             "id": "maui-blazor-hybrid",
+            "screenshots": [
+                {
+                    "src": "/assets/projects/maui-iphone.png",
+                    "alt": "The QR code scanning screen in the .NET MAUI Blazor Hybrid app on iPhone."
+                },
+                {
+                    "src": "/assets/projects/maui-android.png",
+                    "alt": "The same app on Android with the navigation menu open above the counter."
+                }
+            ],
             "title": "Building a mobile app with .NET MAUI and Blazor",
             "type": "Exploration",
             "subtitle": "Cross-platform app and Web API",

@@ -1741,12 +1741,16 @@
                         "Device management": {}
                     },
                     "businessArea": "Radiocommunications",
-                    "description": "We used this web application to monitor BLIS devices installed at customer sites and configure them remotely. I introduced Knockout.js to make the interface interactive.",
-                    "longDescription": "We used a web application to monitor BLIS devices at customer sites and configure them remotely. I worked on the web interface, part of a system built with PHP, Node.js and MySQL.",
+                    "description": "I developed features for a web-based monitoring system for BLIS devices installed at customer sites.",
+                    "longDescription": "The BLIS product family also included a web application that allowed us to monitor devices deployed at customer sites.\n\nAlongside my work on the Windows applications, I contributed to the development of this system, which was built using PHP, Node.js and MySQL. My work included improving the interactivity of the web interface using JavaScript.",
                     "achievements": [
                         {
                             "title": "Interactive web interface",
                             "description": "I introduced Knockout.js to bind the controls on the page to the application’s data."
+                        },
+                        {
+                            "title": "Serial port add-on for Node.js",
+                            "description": "I wrote a native C++ add-on that let the Node.js backend communicate through a serial port."
                         }
                     ],
                     "skills": {
@@ -1761,7 +1765,11 @@
                         "Knockout.js": {
                             "keySkill": true,
                             "description": "Introduced Knockout.js to add interactivity to the BLIS alarm monitoring interface."
-                        }
+                        },
+                        "C++": {
+                            "description": "I wrote the native serial port add-on used by the Node.js backend."
+                        },
+                        "Serial Communication": {}
                     }
                 },
                 {

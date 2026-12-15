@@ -1677,13 +1677,15 @@
                     "businessArea": "Broadband & Fibre"
                 },
                 {
-                    "title": "FDT item-register tool",
+                    "id": "1:FDT item-register tool",
+                    "title": "FDT – Item register application",
                     "contexts": {
                         "Business systems": {},
                         "Customer solutions": {},
                         "Consulting assignment": {}
                     },
                     "description": "I built a desktop tool that queried the existing FDT database directly. I used WPF for the item register view and T-SQL to retrieve the records.",
+                    "longDescription": "A customer at Teleservice needed to query the item register in a way that the main FDT application didn’t support. I built a separate desktop application to give them that option.\n\nI used C# and WPF for the interface and wrote T-SQL queries to retrieve the records directly from FDT’s SQL Server database.",
                     "skills": {
                         ".NET": {},
                         "C#": {

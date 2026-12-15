@@ -3299,12 +3299,23 @@
             "type": "Independent",
             "startDate": "2016",
             "openSource": true,
-            "repositorySkills": ["C#", ".NET", "API Design", "Windows"],
+            "repositorySkills": ["C#", ".NET", "API Design", "Windows", "Universal Windows Platform (UWP)", "Socket Programming", "Network Programming"],
             "repository": "https://github.com/marinasundstrom/HttpListener",
             "contexts": {
                 "Developer tooling": {}
             },
             "description": "I built a Windows 10 IoT app on a Raspberry Pi to adjust the colour of an RGB LED. I wanted to control it remotely, so I built an HTTP listener using the underlying Windows APIs.",
+            "longDescription": "I was experimenting with Windows 10 IoT on a Raspberry Pi and had built an application that could change the colour of an RGB LED and make it fade between colours. I wanted to be able to control it remotely over HTTP.\n\nThe familiar HttpListener API from the .NET Framework was unavailable on the Universal Windows Platform (UWP) at the time. I decided to build my own implementation using the underlying Windows networking APIs, modelling its interface on the one I already knew.\n\nWhat started as a way to control an LED grew into a small library for building HTTP servers on both UWP and .NET Core.",
+            "achievements": [
+                {
+                    "title": "API design",
+                    "description": "Designed an HTTP listener API inspired by the .NET Framework implementation."
+                },
+                {
+                    "title": "Cross-platform implementation",
+                    "description": "Developed implementations for UWP and .NET Core with a shared core and platform-specific networking APIs."
+                }
+            ],
             "skills": {
                 "C#": {},
                 "API Design": {
@@ -3319,7 +3330,16 @@
                     "description": "I connected the app’s colour controls to an RGB LED and made it fade between colours."
                 },
                 ".NET": {},
-                "Windows": {}
+                "Windows": {},
+                "Universal Windows Platform (UWP)": {
+                    "description": "I used Windows Runtime networking APIs to receive HTTP requests on a Raspberry Pi running Windows 10 IoT."
+                },
+                "Socket Programming": {
+                    "description": "I used StreamSocketListener and StreamSocket on UWP, and TcpListener and TcpClient on .NET Core."
+                },
+                "Network Programming": {
+                    "description": "I built a library that let applications accept and respond to HTTP requests."
+                }
             }
         },
         {

@@ -972,6 +972,20 @@
             "stacks": [
                 "web-frontend"
             ]
+        },
+        "Universal Windows Platform (UWP)": {
+            "Comment": "I used Windows Runtime networking APIs to receive HTTP requests on a Raspberry Pi running Windows 10 IoT.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Windows": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "UWP"
+            ]
         }
     },
     "System integration and messaging": {
@@ -1230,6 +1244,23 @@
             },
             "stacks": [
                 "system-integration"
+            ]
+        },
+        "Socket Programming": {
+            "Comment": "I used StreamSocketListener and StreamSocket on UWP, and TcpListener and TcpClient on .NET Core.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Network Programming": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Network Programming": {
+            "Comment": "I built a library that let applications accept and respond to HTTP requests.",
+            "Contexts": [
+                "Independent"
             ]
         }
     },

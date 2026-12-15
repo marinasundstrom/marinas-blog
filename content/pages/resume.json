@@ -1680,8 +1680,8 @@
                         "Customer solutions": {},
                         "Consulting assignment": {}
                     },
-                    "description": "I built a desktop tool that queried the existing FDT database directly. I used WPF for the item register view and T-SQL to retrieve the records.",
-                    "longDescription": "A customer at Teleservice needed to query the item register in a way that the main FDT application didn’t support. I built a separate desktop application to give them that option.\n\nI used C# and WPF for the interface and wrote T-SQL queries to retrieve the records directly from FDT’s SQL Server database.",
+                    "description": "I developed a custom desktop application that allowed a customer to query item data beyond the capabilities of their existing business system.",
+                    "longDescription": "One of Teleservice’s customers used FDT as their business system. They needed to retrieve information from the item register in a way that the standard application didn’t support.\n\nI built a standalone Windows application in C# and WPF that connected directly to FDT’s SQL Server database. This allowed me to tailor the queries and the presentation of the results to the customer’s requirements using T-SQL.",
                     "skills": {
                         ".NET": {},
                         "C#": {

@@ -161,7 +161,7 @@
                         "Product development": {}
                     },
                     "description": "I built the screens and worked on the APIs that let customers sign in with BankID and view their insurance policies.",
-                    "longDescription": "Mina sidor (My Pages) gives Solid Försäkring customers access to their insurance policies through a self-service portal. Customers identify themselves using BankID.\n\nSolid supplied the visual design. Our team built the portal in Blazor and connected it to Solid’s existing services for authentication and insurance information.",
+                    "longDescription": "Mina sidor (My Pages) is Solid Försäkring’s self-service portal, where customers sign in with BankID to view their insurance policies.\n\nSolid wanted a modern replacement for its existing portal and engaged our team at Itm8 to build it. We were given a visual design and a Blazor application template to work from, along with access to Solid’s existing services for authentication and insurance information.",
                     "achievements": [
                         {
                             "title": "Reusable Blazor components",
@@ -476,8 +476,8 @@
             "current": false,
             "startDate": "2022-04-04",
             "endDate": "2022-09-30",
-            "description": "I worked as a software consultant with Nexer Group in Malmö, primarily on HSB’s modernization programme.",
-            "longDescription": "I joined Nexer Group in Malmö as a software consultant. Most of my time there was spent on an assignment at HSB, where I worked in a small team modernising the process of transferring apartment ownership.\n\nI also had the opportunity to work with fellow consultants at an internal hackathon on Bornholm. Together, we had two days to turn a business case into a working application using Azure.",
+            "description": "I worked as a software consultant at Nexer Group in Malmö, primarily on a business systems modernisation programme at HSB.",
+            "longDescription": "I joined Nexer Group in Malmö as a software consultant. My main assignment took me to HSB, where I worked in a small development team within a larger programme to modernise the organisation’s business systems.\n\nEarly in my time at Nexer, I also joined fellow consultants for an internal hackathon on Bornholm. It gave me an opportunity to explore Azure and put some of the ideas from my own projects into practice with a team.",
             "activities": [
                 {
                     "title": "Introduction to Azure Functions",

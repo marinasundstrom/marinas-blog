@@ -1213,6 +1213,10 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         search.property("value", prefix + (after.length ? after.join(", ") + ", " : ""));
         stopMovement();
         selectNode(node.id);
+        // Pan once on explicit completion, including all committed terms and their visible neighbors.
+        const [left, right] = d3.extent(highlightedNodes, d => d.x);
+        const [top, bottom] = d3.extent(highlightedNodes, d => d.y);
+        svg.call(zoom.translateTo, (left + right) / 2, (top + bottom) / 2);
         const input = search.node();
         input.focus({ preventScroll: true });
         input.setSelectionRange(prefix.length, prefix.length);

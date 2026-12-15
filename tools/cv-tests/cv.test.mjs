@@ -300,7 +300,7 @@ test("returning from Tedsys ignores distant dimmed nodes when fitting the role",
     assert.ok(selected.width > 26, "Tedsys should be enlarged relative to the default view");
 });
 
-test("search and filters preserve the graph camera and existing positions", async t => {
+test("typing and filters stay still while committing Java centers the highlighted group once", async t => {
     const page = await open(t, "/cv/graph");
     const graph = page.locator("svg.graph-svg");
     const search = page.locator(".graph-search input");
@@ -312,11 +312,27 @@ test("search and filters preserve the graph camera and existing positions", asyn
     ]);
     await graph.hover();
     await page.mouse.wheel(0, -180);
-    await search.fill("Blazor");
-    const initial = await snapshot();
+    await search.focus();
+    const before = await snapshot();
+    const zoom = () => graph.evaluate(svg => svg.querySelector("g").getCTM().a);
+    const scale = await zoom();
+    await search.pressSequentially("Java");
+    assert.deepEqual(await snapshot(), before);
     await search.press("Enter");
-    await page.locator(".graph-selection").waitFor();
-    assert.deepEqual(await snapshot(), initial);
+    await page.locator(".graph-selection").getByText("Java", { exact: true }).waitFor();
+    const initial = await snapshot();
+    assert.equal(await zoom(), scale);
+    assert.equal(initial[0], before[0]);
+    assert.deepEqual(initial.slice(2), before.slice(2));
+    const offset = await graph.evaluate(svg => {
+        const bounds = svg.getBoundingClientRect();
+        const points = [...svg.querySelectorAll('.graph-node[opacity="1"] circle')].map(n => n.getBoundingClientRect());
+        const x = points.map(p => p.x + p.width / 2);
+        const y = points.map(p => p.y + p.height / 2);
+        return Math.hypot((Math.min(...x) + Math.max(...x) - bounds.left - bounds.right) / 2,
+            (Math.min(...y) + Math.max(...y) - bounds.top - bounds.bottom) / 2);
+    });
+    assert.ok(offset < 1, `Search group is ${offset}px from center`);
     await page.getByLabel("Categories", { exact: true }).filter({ visible: true }).first().click();
     const projects = page.getByRole("group", { name: "Categories" }).getByLabel("Work projects");
     await projects.check();

@@ -2383,6 +2383,16 @@
         },
         {
             "id": "cloudshell",
+            "screenshots": [
+                {
+                    "src": "/assets/projects/cloudshell-resources.png",
+                    "alt": "CloudShell dashboard showing the status of the SignalR frontend, API and container host."
+                },
+                {
+                    "src": "/assets/projects/cloudshell-graph.png",
+                    "alt": "Resource graph showing how the SignalR frontend and API connect to the host network and depend on the container host."
+                }
+            ],
             "link": "https://marinasundstrom.github.io/CloudShell/",
             "timelineHighlight": true,
             "title": "CloudShell",
@@ -2683,6 +2693,12 @@
         },
         {
             "id": "coffee-shop",
+            "screenshots": [
+                {
+                    "src": "/assets/projects/coffee-shop-basket.png",
+                    "alt": "Coffee Shop product list beside a basket containing Special Brew and an apple pie, with quantities and a checkout total."
+                }
+            ],
             "title": "Coffee Shop",
             "type": "Exploration",
             "subtitle": "Exploring e-commerce with Blazor",
@@ -2819,6 +2835,12 @@
         },
         {
             "id": "itm8-office-weather",
+            "screenshots": [
+                {
+                    "src": "/assets/projects/office-weather.png",
+                    "alt": "Forecasts for Itm8 offices in Sweden and Denmark, with temperatures, cloud cover and precipitation in a comparison table."
+                }
+            ],
             "title": "Office Weather",
             "assessmentFor": {
                 "experience": "experience:Itm8:2025-01-01:Software Developer",
@@ -3188,6 +3210,12 @@
         },
         {
             "id": "showroom",
+            "screenshots": [
+                {
+                    "src": "/assets/showroom.png",
+                    "alt": "Showroom’s consultant gallery with filters for region, competence area and availability."
+                }
+            ],
             "highlightedRelationships": ["ledToRole", "integratedInto"],
             "originReason": "Between assignments at ESSIQ, I built a way for managers to share consultant profiles with prospective customers.",
             "integratedInto": {
@@ -3425,6 +3453,16 @@
         },
         {
             "id": "finance-app",
+            "screenshots": [
+                {
+                    "src": "/assets/projects/finance-verifications.png",
+                    "alt": "Bookkeeping entries with voucher numbers, dates, descriptions and amounts in Swedish kronor."
+                },
+                {
+                    "src": "/assets/projects/finance-overview.png",
+                    "alt": "Hand-drawn diagram showing how bank transactions, invoices and accounting entries connect in Finance App."
+                }
+            ],
             "highlightedRelationships": ["influenced:reverse", "integratedInto"],
             "title": "Finance App",
             "subtitle": "Bookkeeping and invoicing",
@@ -3604,6 +3642,12 @@
         },
         {
             "id": "yourbrand-cloud",
+            "screenshots": [
+                {
+                    "src": "/assets/projects/yourbrand-cloud-basket.png",
+                    "alt": "YourBrand storefront with colour and size options for a T-shirt and the shopping basket open alongside it."
+                }
+            ],
             "highlightedRelationships": ["rewriteOf", "partiallyMergedBackInto"],
             "title": "YourBrand cloud rewrite",
             "subtitle": "Running the storefront and services on Azure",

@@ -1251,6 +1251,13 @@
     margin-top: 1.25rem;
 }
 
+@media (max-width: 575.98px) {
+    .skill-graph ::deep .project-screenshots {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
 .skill-graph ::deep .project-screenshots a { min-width: 0; }
 .skill-graph ::deep .project-screenshots img {
     width: min(100%, 22rem);

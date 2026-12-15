@@ -24,7 +24,10 @@ env PRERENDER=true dotnet publish -c Release && dotnet publish -c Release
 
 [GitHub Actions](.github/workflows/pipeline.yaml) runs all three suites on
 pull requests targeting `main`, pushes to `main` and manual workflow runs.
-The deployment job requires the tests to pass.
+The deployment job requires the tests to pass. After prerendering, it also
+checks that the static Match form cannot accept text that would be lost when
+WebAssembly starts. Run `python3 Processor/tests/prerendered_match.py dist/PersonalSite/wwwroot`
+against a local publish, adjusting the path to its `wwwroot` directory.
 
 Run the match engine, graph builder and graph connection tests from the repository root.
 

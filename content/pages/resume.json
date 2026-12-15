@@ -1503,6 +1503,7 @@
                     "id": "file-upload-tool",
                     "title": "File upload tool",
                     "description": "I built a web interface that let users select a file and upload it through a web API.",
+                    "longDescription": "Alongside my work on CellaVision’s desktop and Silverlight applications, I developed a small, standalone web application for uploading files.\n\nI built the interface using TypeScript, HTML and CSS and implemented the communication with a REST API that handled the uploads.",
                     "skills": {
                         "TypeScript": {
                             "keySkill": true,

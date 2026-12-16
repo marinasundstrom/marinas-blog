@@ -185,7 +185,13 @@ Precis som inom programvaruutveckling varierar graden av styrning och hur mycket
 
 ## En spegling av mitt arbetssätt i andra utvecklingssammanhang
 
-Mitt sätt att använda AI som kreativ partner speglar i många avseenden hur jag gärna arbetar även i andra utvecklingssammanhang.
+Mitt sätt att kommunicera med AI speglar i många avseenden hur jag naturligt kommunicerar med andra människor när vi tillsammans försöker åstadkomma någonting.
+
+De olika kommunikationsformer som jag beskrivit tidigare är alltså inte något jag specifikt har utvecklat för att arbeta med AI. De återspeglar snarare hur jag uttrycker tankar, observationer, frågor och förslag under ett pågående utvecklingsarbete.
+
+I mänskliga samarbeten kan mitt sätt att kommunicera ibland uppfattas som direkt. Hur ett påpekande eller ett förslag tas emot påverkas inte enbart av dess innehåll, utan också av relationerna mellan personerna, deras roller och den gemensamma förståelsen för sammanhanget.
+
+Ett exempel på när mitt sätt att kommunicera fungerade väl var under ett hackathon. Vi hade ett tydligt gemensamt mål och en begränsad tid för att realisera våra idéer. Jag hade tidigt synliggjort mina tidigare erfarenheter och vad jag kunde bidra med. Arbetsfördelningen växte fram utifrån våra respektive kompetenser och förutsättningar, och jag kom att inta en mer drivande roll i implementationen. I det sammanhanget upplevde jag att min direkta kommunikation blev en naturlig och accepterad del av samarbetet.
 
 Jag uppskattar ett nära samarbete där det finns utrymme att tänka högt, uttrycka ofärdiga idéer, ställa frågor och tillsammans utforska olika lösningar. Jag behöver inte själv komma fram till alla svar, utan uppskattar när andra bidrar med perspektiv som utvecklar eller utmanar mina egna tankar.
 

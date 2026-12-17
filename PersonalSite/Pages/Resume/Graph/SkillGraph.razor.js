@@ -148,12 +148,24 @@ function appendMetadata(header, node, { nodes, open, includeProjectType = true }
     if (node.type === "company")
         for (const alias of node.aliases ?? [])
             fields.push(alias.relationship ? `${alias.name} (${alias.relationship})` : alias.name);
-    if (open && node.proficiencyLabel) fields.push(node.proficiencyLabel);
-    if (fields.length || node.period) {
+    const hasLevel = open && node.type === "skill"
+        && Number.isInteger(node.level)
+        && node.level >= 1 && node.level <= 5;
+
+    if (fields.length || node.period || hasLevel) {
         const line = append(header, "div");
         line.className = "graph-meta";
-        fields.forEach((field, index) => line.append(index ? " · " : "", field));
-        if (node.period) append(line, "span", node.period).className = "graph-period";
+
+        fields.forEach((field, index) =>
+            line.append(index ? " · " : "", field));
+
+        if (hasLevel) {
+            if (fields.length) line.append(" · ");
+            renderSkillLevel(line, node.level, node.proficiencyLabel);
+        }
+
+        if (node.period)
+            append(line, "span", node.period).className = "graph-period";
     }
 
     if (!open) return;
@@ -1257,11 +1269,40 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const browsing = !selected && enabledTypes.size > 0;
         selection.property("hidden", browsing && !svg.node().style.marginTop);
         selectionTitle.text(selected ? experienceLabel(selected) : browsing ? "Select a node" : "No categories selected");
-        selectionContext.text(selected
-            ? [nodeKind(selected), selected.proficiencyLabel ?? selected.period, selected.article?.specializationHint,
-                connectionCount === 1 ? "1 connection" : `${connectionCount} connections`,
-                indirect.length && indirect.length + " via hidden nodes"].filter(Boolean).join(" · ")
-            : browsing ? "Select a role or skill to explore its connections." : "Choose a category to show nodes.");
+        
+        selectionContext.text("");
+
+        const context = selectionContext.node();
+
+        if (selected) {
+            context.append(nodeKind(selected));
+
+            if (selected.type === "skill") {
+                const indicator = renderSkillLevel(
+                    context, selected.level, selected.proficiencyLabel);
+
+                if (indicator)
+                    indicator.before(" · ");
+            } else if (selected.period) {
+                context.append(" · ", selected.period);
+            }
+
+            const fields = [
+                selected.article?.specializationHint,
+                connectionCount === 1
+                    ? "1 connection"
+                    : `${connectionCount} connections`,
+                indirect.length && indirect.length + " via hidden nodes"
+            ].filter(Boolean);
+
+            for (const field of fields)
+                context.append(" · ", field);
+        } else {
+            context.textContent = browsing
+                ? "Select a role or skill to explore its connections."
+                : "Choose a category to show nodes.";
+        }
+
         readArticle.property("hidden", !selected)
             .text(selected?.type === "story" ? "Read story" : "Read article")
             .attr("href", selected ? stateUrl(canonicalPath, true, selected.destination ?? selected.id, selected.hash) : null);
@@ -1352,8 +1393,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     }
 
     function appendPreviewSummary(body, d) {
-        if (d.proficiencyLabel)
-            body.append("span").attr("class", "graph-preview-level").text(d.proficiencyLabel);
+        renderSkillLevel(body.node(), d.level, d.proficiencyLabel);
         appendMetadata(body.node(), d, { includeProjectType: d.type !== "independent-project" });
         if (d.article?.specializationHint)
             body.append("div").attr("class", "graph-preview-fact").text(d.article.specializationHint);
@@ -1850,6 +1890,15 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                     append(text, "strong", experienceLabel(node));
                     const detail = node.type === "project" ? node.company : null;
                     const meta = append(text, "small", [nodeKind(node), detail].filter(Boolean).join(" · "));
+                    
+                    if (node.type === "skill") {
+                        const indicator = renderSkillLevel(
+                            meta, node.level, node.proficiencyLabel);
+
+                        if (indicator)
+                            indicator.before(" · ");
+                    }
+
                     if (node.period) append(meta, "span", node.period).className = "result-period";
                 })
                 .on("mousedown", event => event.preventDefault())
@@ -2130,13 +2179,20 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             const lines = edge.type === "workSkill"
                 ? [...edge.sources.map(({ source, description }) => [evidenceLabel(source), description].filter(Boolean).join(" — ")), hint]
                 : edge.description ? [edge.description, hint] : [
-                [other.category, other.proficiencyLabel].filter(Boolean).join(" · "),
+                other.category,
                 hint, other.article?.experienceSummary, other.description, applicationSummary(other.id)
             ];
             const preview = lines.filter(Boolean).join("\n\n");
+
             const badge = parent.append("span").attr("class", `cv-badge ${kind}`);
             nodeLink(badge, other).text(other.label);
+
+            if (other.type === "skill") {
+                renderSkillLevel(badge.node(), other.level, other.proficiencyLabel);
+            }
+
             if (!preview) return;
+
             badge.attr("data-preview", preview).attr("data-preview-title", other.label);
             badge.append("button").attr("type", "button").attr("aria-expanded", "false")
                 .attr("aria-label", `Show details for ${other.label}`).text("ⓘ");
@@ -2161,8 +2217,10 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 for (const { node, matches, ids } of branches) {
                     branchesById.set(node.id, { matches, ids });
                     const item = list.append("li");
-                    nodeLink(item, node).attr("class", "graph-reference").append("span").text(node.label);
-                    item.append("div").attr("class", "graph-meta").text(workBreakdown(matches));
+                    nodeLink(item, node).append("span").text(node.label);
+                    renderSkillLevel(
+                        item.node(), node.level, node.proficiencyLabel);
+                    item.append("div").attr("class", "graph-meta").attr("class", "graph-reference").text(workBreakdown(matches));
                 }
                 overview.append("small").attr("class", "text-body-secondary")
                     .text("Each role or project counts once in the overview and can appear under several specializations.");
@@ -2766,4 +2824,26 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             root.selectAll("*").remove();
         }
     };
+}
+
+function renderSkillLevel(parent, level, label) {
+    if (!Number.isInteger(level) || level < 1 || level > 5)
+        return;
+
+    const indicator = append(parent, "span");
+    indicator.className = "skill-level";
+    indicator.setAttribute("role", "img");
+    indicator.setAttribute("aria-label", label);
+    indicator.title = label;
+
+    for (let i = 1; i <= 5; i++) {
+        const dot = append(indicator, "span");
+        dot.className = i <= level
+            ? "skill-level-dot filled"
+            : "skill-level-dot";
+
+        dot.setAttribute("aria-hidden", "true");
+    }
+
+    return indicator;
 }

@@ -3863,6 +3863,83 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     .skill-expertise[b-3cudz3z09g], .skill-experience[b-3cudz3z09g], .skill-experience-summary[b-3cudz3z09g] { font-size: .8125rem; }
     .skill-description[b-3cudz3z09g] { font-size: .9375rem; }
 }
+/* /Pages/Resume/Skills/SkillLevel.razor.rz.scp.css */
+.skill-level[b-h47n21wgpr] {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+.skill-level-dot[b-h47n21wgpr] {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--bs-secondary-bg);
+    border: 1px solid var(--bs-border-color);
+    box-sizing: border-box;
+}
+
+.skill-level-dot.filled[b-h47n21wgpr] {
+    background-color: var(--bs-secondary-color);
+    border-color: transparent;
+}
+/* /Pages/Resume/Skills/SkillLevelLegend.razor.rz.scp.css */
+.skill-level-legend[b-91e4adk7ih] {
+    font-size: 0.875rem;
+    color: var(--bs-secondary-color);
+    margin-block: 0.75rem 1rem;
+}
+
+.skill-level-legend-toggle[b-91e4adk7ih] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.skill-level-legend-toggle[b-91e4adk7ih]::-webkit-details-marker {
+    display: none;
+}
+
+.skill-level-legend-toggle:hover[b-91e4adk7ih] {
+    color: var(--bs-body-color);
+}
+
+.legend-chevron[b-91e4adk7ih] {
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-left: 0.25rem;
+    transition: transform 150ms ease;
+}
+
+.skill-level-legend[open] .legend-chevron[b-91e4adk7ih] {
+    transform: rotate(225deg);
+}
+
+.skill-level-legend-content[b-91e4adk7ih] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    padding: 1rem;
+    margin-top: 0.75rem;
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.5rem;
+}
+
+.skill-level-legend-item[b-91e4adk7ih] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+}
 /* /Pages/Resume/SpokenLanguages.razor.rz.scp.css */
 .spoken-languages[b-lvxu40bb8g] {
     display: flex;

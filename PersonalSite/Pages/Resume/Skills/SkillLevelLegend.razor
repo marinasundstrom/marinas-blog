@@ -1,0 +1,29 @@
+<details class="skill-level-legend">
+    <summary class="skill-level-legend-toggle">
+        <span aria-hidden="true">ⓘ</span>
+        <span>Proficiency levels</span>
+        <span class="legend-chevron" aria-hidden="true"></span>
+    </summary>
+
+    <div class="skill-level-legend-content">
+        @for (var level = 1; level <= 5; level++)
+        {
+            <div class="skill-level-legend-item">
+                <SkillLevel Level="@level" />
+                <span>@ProficiencyLabel(level)</span>
+            </div>
+        }
+    </div>
+</details>
+
+@code {
+    private static string ProficiencyLabel(int level) => level switch
+    {
+        1 => "Familiarity",
+        2 => "Working Knowledge",
+        3 => "Applied Experience",
+        4 => "Advanced Experience",
+        5 => "Core Expertise",
+        _ => "Unspecified"
+    };
+}

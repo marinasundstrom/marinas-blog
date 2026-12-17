@@ -1,0 +1,53 @@
+.skill-level-legend {
+    font-size: 0.875rem;
+    color: var(--bs-secondary-color);
+    margin-block: 0.75rem 1rem;
+}
+
+.skill-level-legend-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.skill-level-legend-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.skill-level-legend-toggle:hover {
+    color: var(--bs-body-color);
+}
+
+.legend-chevron {
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-left: 0.25rem;
+    transition: transform 150ms ease;
+}
+
+.skill-level-legend[open] .legend-chevron {
+    transform: rotate(225deg);
+}
+
+.skill-level-legend-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    padding: 1rem;
+    margin-top: 0.75rem;
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.5rem;
+}
+
+.skill-level-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+}

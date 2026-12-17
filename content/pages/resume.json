@@ -2494,12 +2494,12 @@
     "projects": [
         {
             "id": "ai-todo-demo",
-            "title": "AiTodoDemo",
+            "title": "Exploring AI integration in .NET",
             "type": "Exploration",
-            "subtitle": "Exploring AI integration in .NET",
+            "subtitle": "Understanding AI application development with Microsoft.Extensions.AI",
             "startDate": "2026-10",
             "description": "I explored how to integrate AI into an application using Microsoft.Extensions.AI.",
-            "longDescription": "I wanted to understand how AI could be applied in software, so I chose Microsoft.Extensions.AI as a starting point. I explored the setup, the API and its domain model to understand what kinds of application use cases the abstractions could support. I began by discussing the problem with ChatGPT and used Codex as my allowance permitted.",
+            "longDescription": "I wanted to understand how AI could be applied in software, so I chose Microsoft.Extensions.AI as a starting point. I explored the setup, the API and its domain model to understand what kinds of application use cases the abstractions could support.\n\nMy initial experiment was a todo application where users could manage their tasks through natural language input. I then expanded the exploration with a separate application that scans documents, processes their contents according to a supplied instruction and generates a summary.\n\nThese experiments gave me practical experience with two different applications of AI: exposing application functionality through natural language and processing information based on instructions. I began by discussing the problems with ChatGPT and used Codex as my allowance permitted.",
             "repository": "https://github.com/marinasundstrom/AiTodoDemo",
             "contexts": {
                 "AI-assisted development": {},
@@ -2528,9 +2528,9 @@
         },
         {
             "id": "voip-demo",
-            "title": "VoipDemo",
+            "title": "Exploring programmable telephony with VoIP and PBX",
             "type": "Exploration",
-            "subtitle": "Exploring programmable telephony with Asterisk and .NET",
+            "subtitle": "Building a telephony prototype with Asterisk, ASP.NET Core and Docker",
             "startDate": "2026-11",
             "description": "I built a proof of concept to understand VoIP, PBXs and programmable call handling.",
             "longDescription": "After encountering the telecommunications domain at Telavox, I wanted to understand how VoIP and PBXs worked. ChatGPT suggested Asterisk and outlined a working ASP.NET Core and Docker setup. I initially integrated samples manually, then turned to Codex when the PBX and container configuration became more complex. The public prototype explores call handling, audio playback and recording, keypad input and speech synthesis.",

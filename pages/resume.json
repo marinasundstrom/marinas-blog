@@ -1971,6 +1971,9 @@
                 },
                 "Shared technical responsibility": {
                     "comment": "I continued developing BLIS applications alongside other developers."
+                },
+                "Established application expertise": {
+                    "comment": "Having developed both BLIS Windows applications during my internship, I had the most extensive knowledge of their implementation when I joined the development department."
                 }
             },
             "employmentType": "Full-time",
@@ -2100,6 +2103,9 @@
                         },
                         "Incremental product development": {
                             "comment": "We continued extending the existing BLIS application."
+                        },
+                        "Established application expertise": {
+                            "comment": "Having originally designed and developed the application during my internship, I had the most extensive knowledge of its implementation when development became a shared responsibility within the department."
                         }
                     },
                     "businessArea": "Radiocommunications",
@@ -2124,6 +2130,9 @@
                         },
                         "Incremental product development": {
                             "comment": "We continued extending the existing BLIS application."
+                        },
+                        "Established application expertise": {
+                            "comment": "Having originally designed and developed the application during my internship, I had the most extensive knowledge of its implementation when development became a shared responsibility within the department."
                         }
                     },
                     "businessArea": "Radiocommunications",

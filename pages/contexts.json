@@ -214,5 +214,9 @@
     "Incremental product development": {
         "category": "Development practices",
         "description": "Extending a product through successive changes to its functionality."
+    },
+    "Established application expertise": {
+        "category": "Responsibilities",
+        "description": "Bringing established knowledge of an application’s design and implementation into a shared development environment."
     }
 }

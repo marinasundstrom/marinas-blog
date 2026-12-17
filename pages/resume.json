@@ -132,7 +132,19 @@
                 },
                 "Product development": {},
                 "Greenfield development": {},
-                "Customer self-service": {}
+                "Customer self-service": {},
+                "Defined technical responsibility": {
+                    "comment": "I established the initial Blazor application structure before the other developers joined."
+                },
+                "Integration with existing systems": {
+                    "comment": "We connected the new portal to Solid’s existing authentication and insurance services."
+                },
+                "Implementation of supplied designs": {
+                    "comment": "I translated Solid’s supplied visual designs into reusable Blazor components."
+                },
+                "Collaborative technical decisions": {
+                    "comment": "We discussed frontend styling and agreed to use Bootstrap and component-specific CSS."
+                }
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -175,7 +187,19 @@
                         "Knowledge sharing": {
                             "comment": "Helped the team get started with Blazor."
                         },
-                        "Product development": {}
+                        "Product development": {},
+                        "Defined technical responsibility": {
+                            "comment": "I established the initial Blazor application structure before the other developers joined."
+                        },
+                        "Integration with existing systems": {
+                            "comment": "We connected the new portal to Solid’s existing authentication and insurance services."
+                        },
+                        "Implementation of supplied designs": {
+                            "comment": "I translated Solid’s supplied visual designs into reusable Blazor components."
+                        },
+                        "Collaborative technical decisions": {
+                            "comment": "We discussed frontend styling and agreed to use Bootstrap and component-specific CSS."
+                        }
                     },
                     "description": "I built the screens and worked on the APIs that let customers sign in with BankID and view their insurance policies.",
                     "longDescription": "For customers of Solid Försäkring, Mina sidor (My Pages) is where they can sign in with BankID and access information about their insurance policies.\n\nOur team at Itm8 was tasked with replacing the existing portal. Solid had already established the visual identity of the new application and provided services for authentication and retrieving insurance information.\n\nWe were building the new portal in Blazor, with an ASP.NET Core backend connecting it to Solid’s existing systems.",
@@ -284,7 +308,13 @@
                 },
                 "Established product": {},
                 "Kanban": {},
-                "Communication systems": {}
+                "Communication systems": {},
+                "Working within established architecture": {
+                    "comment": "I developed customer and provisioning functionality within the established Java monolith."
+                },
+                "Shared codebase": {
+                    "comment": "Several product teams maintained modules in the same Java codebase."
+                }
             },
             "employmentType": "Full-time",
             "company": "Telavox",
@@ -327,7 +357,13 @@
                         "Established product": {},
                         "Communication systems": {},
                         "Business systems": {},
-                        "Modernization": {}
+                        "Modernization": {},
+                        "Working within established architecture": {
+                            "comment": "I developed customer and provisioning functionality within the established Java monolith."
+                        },
+                        "Shared codebase": {
+                            "comment": "Several product teams maintained modules in the same Java codebase."
+                        }
                     },
                     "description": "I developed features for managing customer accounts and setting up telecom services in Telavox’s main application.",
                     "longDescription": "Managing customer accounts and provisioning telecom services were among the responsibilities of Telavox’s core business application. It was an established Java monolith backed by MySQL.\n\nMy work focused on backend functionality related to customers, accounts and the services provisioned for them. Working on an application of this size also meant getting familiar with code developed and maintained by several different teams.",
@@ -368,7 +404,16 @@
                     "id": "1:GDPR data retention service",
                     "title": "GDPR data retention service",
                     "contexts": {
-                        "Regulatory requirements": {}
+                        "Regulatory requirements": {},
+                        "Defined technical responsibility": {
+                            "comment": "I was responsible for the service infrastructure and messaging mechanism."
+                        },
+                        "Technical autonomy": {
+                            "comment": "I had freedom to explore the messaging abstraction and service infrastructure."
+                        },
+                        "Integration with existing systems": {
+                            "comment": "I developed messaging to notify existing business systems of deletion requests."
+                        }
                     },
                     "description": "I helped develop a Java service that coordinated the deletion of personal data across multiple business systems using asynchronous messaging.",
                     "longDescription": "How do you remove a customer’s personal data when it is spread across several business systems, each responsible for its own records?\n\nThis was the question behind a GDPR data retention initiative at Telavox. A consultant and I worked on different parts of the solution. He developed the algorithms that scanned the master database to identify records eligible for deletion. I worked on the service infrastructure and the mechanism for notifying the other systems.\n\nI drew on my experience with MassTransit in .NET to design a messaging abstraction for Java. The idea interested me enough that I later set out to recreate it independently in a project I called MyServiceBus.",
@@ -440,7 +485,13 @@
                     "comment": "Improved product pages and the flow of product information through the marketplace."
                 },
                 "Business systems": {},
-                "Continuous delivery": {}
+                "Continuous delivery": {},
+                "Working within established architecture": {
+                    "comment": "I extended the existing Azure-based product-data pipeline and storefront."
+                },
+                "Incremental product development": {
+                    "comment": "We released improvements to individual product-page components as they were ready."
+                }
             },
             "companyLogo": "/assets/logos/cdon.jpg",
             "link": "https://www.cdon.com/",
@@ -467,7 +518,13 @@
                         "Product development": {},
                         "Business systems": {},
                         "Continuous delivery": {},
-                        "Commerce platforms": {}
+                        "Commerce platforms": {},
+                        "Working within established architecture": {
+                            "comment": "I extended the existing Azure-based product-data pipeline and storefront."
+                        },
+                        "Incremental product development": {
+                            "comment": "We released improvements to individual product-page components as they were ready."
+                        }
                     },
                     "description": "I developed features for CDON’s product pages and extended the Azure-based pipeline that supplied them with product information.",
                     "longDescription": "Black Friday was approaching when I started working at CDON in November 2022. New regulations around the advertising of discounts meant that we needed to display additional pricing information on product pages.\n\nWhat might appear to be a small change on a website involved several parts of the underlying system. Before a new price could appear on a product page, it had to make its way through the pipeline that processed product updates.\n\nI worked across that pipeline and the storefront, using Azure Functions, ASP.NET Core and Razor Pages.",
@@ -601,11 +658,19 @@
             "contexts": {
                 "Business systems": {},
                 "Small team": {},
-                "Cross-team collaboration": {},
+                "Cross-team collaboration": {
+                    "comment": "I helped colleagues debug messages exchanged with services developed by other teams."
+                },
                 "Modernization": {
                     "comment": "Worked with legacy database imports and service integrations for the new ownership-transfer process."
                 },
-                "Business process automation": {}
+                "Business process automation": {},
+                "Working within established architecture": {
+                    "comment": "I worked within an established microservice architecture and shared service conventions."
+                },
+                "Integration with existing systems": {
+                    "comment": "I imported existing database records and integrated our service with shared services."
+                }
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -630,10 +695,18 @@
                     "title": "Apartment ownership transfer",
                     "contexts": {
                         "Small team": {},
-                        "Cross-team collaboration": {},
+                        "Cross-team collaboration": {
+                            "comment": "I helped colleagues debug messages exchanged with services developed by other teams."
+                        },
                         "Modernization": {},
                         "Business process automation": {},
-                        "Business systems": {}
+                        "Business systems": {},
+                        "Working within established architecture": {
+                            "comment": "I worked within an established microservice architecture and shared service conventions."
+                        },
+                        "Integration with existing systems": {
+                            "comment": "I imported existing database records and integrated our service with shared services."
+                        }
                     },
                     "description": "I worked on integrating HSB’s apartment ownership transfer service with existing databases and other services in its new business system.",
                     "longDescription": "Transferring ownership of an apartment was one of several business processes being modernised at HSB. Our team was responsible for the application supporting that process.\n\nMuch of the backend had already been designed by the time I came on board. My work involved importing records from existing databases and integrating our service with other parts of the system, including shared services for customer information.\n\nEach team developed its own services, and much of the communication between them was asynchronous. This also influenced how we worked together when developing and testing new functionality.",
@@ -725,7 +798,13 @@
             "contexts": {
                 "Business systems": {},
                 "Internal systems": {},
-                "Established product": {}
+                "Established product": {},
+                "Working within established architecture": {
+                    "comment": "I investigated the existing layered WPF and WCF claims application."
+                },
+                "Distributed development teams": {
+                    "comment": "We worked alongside a team of consultants based in India."
+                }
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -751,7 +830,13 @@
                     "contexts": {
                         "Internal systems": {},
                         "Established product": {},
-                        "Business systems": {}
+                        "Business systems": {},
+                        "Working within established architecture": {
+                            "comment": "I investigated the existing layered WPF and WCF claims application."
+                        },
+                        "Distributed development teams": {
+                            "comment": "We worked alongside a team of consultants based in India."
+                        }
                     },
                     "description": "I investigated how Trygg-Hansa’s existing claims application could accommodate the questionnaire and processing requirements for pet insurance.",
                     "longDescription": "Part of processing an insurance claim involved working through a questionnaire. Introducing pet insurance meant understanding how the existing application handled those questions and their answers.\n\nThe application had evolved over many years and contained several layers of legacy code. We followed the flow of information from the WPF screens where users entered their answers, through the application’s view models and down to the underlying WCF services.\n\nAlong the way, we had to account for how data was represented in different parts of the application and how AutoMapper transferred information between those representations.",
@@ -794,6 +879,15 @@
                 "Sole developer": {},
                 "End-to-end responsibility": {
                     "comment": "Worked directly with the business owner on requirements, architecture, data models and customer-facing applications."
+                },
+                "Technical autonomy": {
+                    "comment": "The business owner set priorities while I determined the technical approach and application design."
+                },
+                "Domain expert collaboration": {
+                    "comment": "I translated the business owner’s sales and operational knowledge into software."
+                },
+                "Incremental product development": {
+                    "comment": "I extended the shared platform as new client needs emerged."
                 }
             },
             "employmentType": "Full-time",
@@ -852,7 +946,16 @@
                         "Business systems": {},
                         "Commerce platforms": {},
                         "Direct collaboration with business owners": {},
-                        "Sole developer": {}
+                        "Sole developer": {},
+                        "Technical autonomy": {
+                            "comment": "The business owner set priorities while I determined the technical approach and application design."
+                        },
+                        "Domain expert collaboration": {
+                            "comment": "I translated the business owner’s sales and operational knowledge into software."
+                        },
+                        "Incremental product development": {
+                            "comment": "I extended the shared platform as new client needs emerged."
+                        }
                     },
                     "description": "I designed and developed a shared commerce platform that handled customer records, orders, subscriptions, deliveries, payments and invoicing for multiple businesses.",
                     "longDescription": "The starting point for the platform was the business owner’s experience running sales operations. He had previously operated a system for managing sales and campaigns, including subscriptions to weekly magazines, and wanted to build a new service around that business knowledge.\n\nEach client would have its own customer-facing website, while the underlying business operations would be handled by a shared platform. I designed the data models, implemented the business logic and built the APIs connecting those websites to the platform.\n\nOne of the areas that particularly interested me was what happened after a customer placed an order. A sale could involve recurring deliveries, payments and invoices, each with its own place in the process.\n\nFrom a technical perspective, this was my first attempt at applying Clean Architecture. I drew on ideas I had explored in Showroom, using ASP.NET Core, Entity Framework Core and SQL Server to build the underlying system.",
@@ -953,6 +1056,11 @@
                         "Domain Modelling": {
                             "description": "I adapted booking and recurring-service models to the needs of two cleaning businesses."
                         }
+                    },
+                    "contexts": {
+                        "Integration with existing systems": {
+                            "comment": "I connected two client websites to the shared commerce platform."
+                        }
                     }
                 },
                 {
@@ -1020,7 +1128,10 @@
                 "Direct collaboration with business owners": {
                     "comment": "The business owner set priorities for the development work."
                 },
-                "Greenfield development": {}
+                "Greenfield development": {},
+                "Domain expert collaboration": {
+                    "comment": "I worked with the business owner on the insurance purchase workflow."
+                }
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -1059,7 +1170,10 @@
                     "contexts": {
                         "Direct collaboration with business owners": {},
                         "Greenfield development": {},
-                        "Commerce platforms": {}
+                        "Commerce platforms": {},
+                        "Domain expert collaboration": {
+                            "comment": "I worked with the business owner on the insurance purchase workflow."
+                        }
                     },
                     "description": "I designed and developed a Blazor application for purchasing insurance policies online, with BankID integration and a self-service portal for existing customers.",
                     "longDescription": "One of Nordengren AI’s clients wanted to sell insurance online. Customers would be able to browse the available policies, choose the cover that suited them and complete the purchase electronically.\n\nI worked directly with the business owner on the visual design and the steps customers would go through, from exploring the different offerings to becoming policyholders.\n\nThe application also included a section called Mina sidor (My Pages), where returning customers could sign in and view their existing policies.",
@@ -1097,7 +1211,10 @@
                     },
                     "contexts": {
                         "Modernization": {},
-                        "Commerce platforms": {}
+                        "Commerce platforms": {},
+                        "Integration with existing systems": {
+                            "comment": "I connected a new storefront to the existing sales database and stored procedures."
+                        }
                     },
                     "skills": {
                         "Blazor": {
@@ -1169,7 +1286,16 @@
                 "Industrial systems": {},
                 "Established product": {},
                 "Hardware–software integration": {},
-                "SAFe": {}
+                "SAFe": {},
+                "Distributed development teams": {
+                    "comment": "Development was distributed across teams in Lund and China."
+                },
+                "Working within established architecture": {
+                    "comment": "I contributed to the established PlantMaster application."
+                },
+                "Defined technical responsibility": {
+                    "comment": "I took a central role in consolidating two diverged versions of PlantMaster."
+                }
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -1200,7 +1326,16 @@
                     "contexts": {
                         "SAFe": {},
                         "Industrial systems": {},
-                        "Established product": {}
+                        "Established product": {},
+                        "Distributed development teams": {
+                            "comment": "Development was distributed across teams in Lund and China."
+                        },
+                        "Working within established architecture": {
+                            "comment": "I contributed to the established PlantMaster application."
+                        },
+                        "Defined technical responsibility": {
+                            "comment": "I took a central role in consolidating two diverged versions of PlantMaster."
+                        }
                     },
                     "description": "I helped consolidate two versions of PlantMaster and contributed to its backend services, web interface, reporting and upgrade tools.",
                     "longDescription": "Two versions of PlantMaster had evolved separately over time. One of the challenges in preparing the next release was bringing them back together into a common codebase.\n\nI took on a central role in that effort. Working across the application also brought me into contact with several generations of .NET technology, from desktop tools built with WPF to web applications and REST APIs.\n\nPreparing a release also meant considering existing customer installations. I helped verify the installer and worked with a colleague on tooling to support database upgrades.",
@@ -1269,7 +1404,16 @@
                 "Device management": {},
                 "Collaboration with dedicated testers": {},
                 "Hardware–software integration": {},
-                "Product development": {}
+                "Product development": {},
+                "Working within established architecture": {
+                    "comment": "I developed features within the existing WPF architecture using services, adapters and factories."
+                },
+                "Incremental product development": {
+                    "comment": "I added features to the existing camera management application."
+                },
+                "Cross-team collaboration": {
+                    "comment": "I investigated contract testing as part of the wider transition to shared cloud services."
+                }
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -1304,7 +1448,13 @@
                     "id": "0:Camera management software",
                     "title": "Camera management software for small businesses",
                     "contexts": {
-                        "Device management": {}
+                        "Device management": {},
+                        "Working within established architecture": {
+                            "comment": "I developed features within the existing WPF architecture using services, adapters and factories."
+                        },
+                        "Incremental product development": {
+                            "comment": "I added features to the existing camera management application."
+                        }
                     },
                     "description": "I added features to the Windows application small businesses used to set up cameras, watch live video and manage recordings.",
                     "longDescription": "The application was designed for small businesses that needed to manage their surveillance cameras from a Windows computer. Customers could configure cameras, monitor live video and access recordings through a single application.\n\nI worked on the desktop application in C# and WPF, developing features using the Model-View-ViewModel (MVVM) pattern.\n\nThe architecture followed SOLID principles, with responsibilities distributed across services, adapters and factories. The team maintained an extensive suite of unit tests and was restructuring parts of the application in preparation for a transition towards cloud services.",
@@ -1354,7 +1504,10 @@
                 "Product development": {},
                 "Kanban": {},
                 "Scrum trial": {},
-                "Embedded systems": {}
+                "Embedded systems": {},
+                "Cross-team collaboration": {
+                    "comment": "I discussed device APIs with platform developers and worked with product specialists and testers."
+                }
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -1401,6 +1554,21 @@
                         "Device management": {},
                         "Hardware–software integration": {
                             "comment": "Integrated support for SimonsVoss smart locks in the embedded web interface."
+                        },
+                        "Working within established architecture": {
+                            "comment": "I extended the existing Ractive.js and Backbone application."
+                        },
+                        "Integration with existing systems": {
+                            "comment": "I connected configuration screens to the underlying device APIs."
+                        },
+                        "Incremental product development": {
+                            "comment": "I extended the existing interface to support additional locks and authentication methods."
+                        },
+                        "Collaboration with product specialists": {
+                            "comment": "I discussed what installers needed to configure with product specialists."
+                        },
+                        "Collaboration with dedicated testers": {
+                            "comment": "Testers verified the changes on the hardware."
                         }
                     },
                     "description": "I extended the embedded web interface for Axis door controllers to support additional lock configurations and authentication methods.",
@@ -1469,7 +1637,12 @@
                             "description": "I developed web interfaces running on the device, rather than its firmware."
                         }
                     },
-                    "businessArea": "Network Intercoms"
+                    "businessArea": "Network Intercoms",
+                    "contexts": {
+                        "Greenfield development": {
+                            "comment": "We built a new installer interface using React and Redux."
+                        }
+                    }
                 }
             ],
             "industries": [
@@ -1513,7 +1686,13 @@
             "title": "Software Developer",
             "contexts": {
                 "Internal systems": {},
-                "Enterprise applications": {}
+                "Enterprise applications": {},
+                "Defined technical responsibility": {
+                    "comment": "I was responsible for enterprise search in the new intranet."
+                },
+                "Integration with existing systems": {
+                    "comment": "I connected the Episerver intranet to an external search platform."
+                }
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -1535,7 +1714,13 @@
                     "title": "Skanska intranet – Enterprise search",
                     "contexts": {
                         "Internal systems": {},
-                        "Enterprise applications": {}
+                        "Enterprise applications": {},
+                        "Defined technical responsibility": {
+                            "comment": "I was responsible for enterprise search in the new intranet."
+                        },
+                        "Integration with existing systems": {
+                            "comment": "I connected the Episerver intranet to an external search platform."
+                        }
                     },
                     "description": "I developed an enterprise search interface in JavaScript and integrated it with Skanska’s intranet using ASP.NET Web API.",
                     "longDescription": "The search functionality in Skanska’s new intranet depended on an external enterprise search platform. My task was to make that functionality available to employees through Episerver.\n\nI built the browser interface in JavaScript and developed an API in C# using ASP.NET Web API to communicate with the search platform. The integration also had to accommodate information that was only accessible to certain employees.",
@@ -1586,7 +1771,10 @@
                 },
                 "Established product": {},
                 "Scrum trial": {},
-                "Hardware–software integration": {}
+                "Hardware–software integration": {},
+                "Working within established architecture": {
+                    "comment": "I worked within an established mixed native and managed medical-device application."
+                }
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -1619,7 +1807,10 @@
                         "Hardware–software integration": {},
                         "Healthcare software": {},
                         "Regulatory requirements": {},
-                        "Established product": {}
+                        "Established product": {},
+                        "Working within established architecture": {
+                            "comment": "I worked within an established mixed native and managed medical-device application."
+                        }
                     },
                     "description": "I contributed to both the .NET backend and the native C++ desktop application of a medical device for automated blood-cell analysis.",
                     "longDescription": "At the heart of CellaVision’s system was a camera developed in-house, paired with software trained to recognise and classify blood cells using machine learning.\n\nThe application combined native C++ and managed .NET components. I worked across both environments, developing functionality in the desktop application built with Microsoft Foundation Classes (MFC) and in the backend services implemented using Windows Communication Foundation (WCF).\n\nMy time on the project coincided with a trial for FDA approval.",
@@ -1691,7 +1882,10 @@
             "title": "Software Engineer",
             "contexts": {
                 "Business systems": {},
-                "Internal systems": {}
+                "Internal systems": {},
+                "Working within established architecture": {
+                    "comment": "I maintained the existing ASP.NET Web Forms application."
+                }
             },
             "employmentType": "Contract",
             "consultant": true,
@@ -1712,7 +1906,13 @@
                     "title": "BRA – Charter flight quotation and booking",
                     "contexts": {
                         "Business systems": {},
-                        "Internal systems": {}
+                        "Internal systems": {},
+                        "Working within established architecture": {
+                            "comment": "I maintained the existing ASP.NET Web Forms application."
+                        },
+                        "Integration with existing systems": {
+                            "comment": "I prototyped a new interface using the existing database and stored procedures."
+                        }
                     },
                     "description": "I maintained an ASP.NET Web Forms application for charter flight bookings and developed a prototype exploring how its interface could be modernised.",
                     "longDescription": "The application used by BRA’s charter operations was built with ASP.NET Web Forms. Much of the business logic for preparing quotations and managing bookings was implemented in SQL Server stored procedures.\n\nWhile working on the application, I became interested in how much of the existing system could be retained if we were to modernise the user interface.\n\nOn my own initiative, I explored whether I could build a new web interface around the existing database and business logic.",
@@ -1765,7 +1965,13 @@
                 "Internal systems": {},
                 "Customer solutions": {},
                 "Cross-functional team": {},
-                "Independent development": {}
+                "Independent development": {},
+                "Direct user collaboration": {
+                    "comment": "I worked directly with colleagues in customer service and technical support who used our internal systems."
+                },
+                "Shared technical responsibility": {
+                    "comment": "I continued developing BLIS applications alongside other developers."
+                }
             },
             "employmentType": "Full-time",
             "company": "Teleservice Skåne AB",
@@ -1822,7 +2028,13 @@
                     "title": "TBR – Broadband and fibre provisioning",
                     "contexts": {
                         "Business systems": {},
-                        "Internal systems": {}
+                        "Internal systems": {},
+                        "Direct user collaboration": {
+                            "comment": "I worked with colleagues using the broadband register and related internal systems."
+                        },
+                        "Integration with existing systems": {
+                            "comment": "I helped connect the broadband register to customer registers and the ticketing system."
+                        }
                     },
                     "description": "I maintained and extended Teleservice’s internal broadband and fibre provisioning system and integrated it with other business applications.",
                     "longDescription": "Teleservice operated its own broadband and fibre network. One of the applications supporting that part of the business was TBR, a register that my colleagues used to manage customers and their connections.\n\nI worked on the application using PHP, MySQL and JavaScript. Developing an internal business system also meant understanding how the information in the register related to the work of colleagues in other departments, particularly customer service and technical support.",
@@ -1850,7 +2062,10 @@
                     "contexts": {
                         "Business systems": {},
                         "Customer solutions": {},
-                        "Consulting assignment": {}
+                        "Consulting assignment": {},
+                        "Integration with existing systems": {
+                            "comment": "I connected the custom application to the existing FDT database."
+                        }
                     },
                     "description": "I developed a custom desktop application that allowed a customer to query item data beyond the capabilities of their existing business system.",
                     "longDescription": "One of Teleservice’s customers used FDT as their business system. They needed to retrieve information from the item register in a way that the standard application didn’t support.\n\nI built a standalone Windows application in C# and WPF that connected directly to FDT’s SQL Server database. This allowed me to tailor the queries and the presentation of the results to the customer’s requirements using T-SQL.",
@@ -1879,7 +2094,13 @@
                     "productId": "blis-messenger",
                     "contexts": {
                         "Communication systems": {},
-                        "Product development": {}
+                        "Product development": {},
+                        "Shared technical responsibility": {
+                            "comment": "I continued developing the application alongside other developers after my internship."
+                        },
+                        "Incremental product development": {
+                            "comment": "We continued extending the existing BLIS application."
+                        }
                     },
                     "businessArea": "Radiocommunications",
                     "description": "I continued developing BLIS Messenger, a Windows application for emergency messaging and automation, as part of the development team.",
@@ -1897,7 +2118,13 @@
                     "productId": "blis-programmer",
                     "contexts": {
                         "Device management": {},
-                        "Product development": {}
+                        "Product development": {},
+                        "Shared technical responsibility": {
+                            "comment": "I continued developing the application alongside other developers after my internship."
+                        },
+                        "Incremental product development": {
+                            "comment": "We continued extending the existing BLIS application."
+                        }
                     },
                     "businessArea": "Radiocommunications",
                     "description": "I continued developing BLIS Programmer, a Windows application used by technicians to configure BLIS BOSS controllers.",
@@ -1953,7 +2180,10 @@
                     "id": "ticketing-and-incidents",
                     "title": "Support tickets and incident management",
                     "contexts": {
-                        "Internal systems": {}
+                        "Internal systems": {},
+                        "Integration with existing systems": {
+                            "comment": "I helped connect the ticketing system to the broadband register."
+                        }
                     },
                     "description": "I contributed to the development and integration of an internal system for managing support tickets and incidents.",
                     "longDescription": "A support request at Teleservice could concern anything from a customer’s broadband connection to an IT service provided to a business or municipality. Technicians used a common system to register and manage these requests.\n\nMy work included connecting the ticketing system to the broadband register and extending the existing backend, which was built using Node.js.",
@@ -1995,7 +2225,16 @@
                 "Product development": {},
                 "Sole developer": {},
                 "Hardware–software integration": {},
-                "Joint testing with product specialists": {}
+                "Joint testing with product specialists": {},
+                "Defined technical responsibility": {
+                    "comment": "I was responsible for the two Windows applications while a colleague developed the controller firmware."
+                },
+                "Technical autonomy": {
+                    "comment": "I designed and implemented the Windows applications while working closely with the product specialist."
+                },
+                "Collaboration with product specialists": {
+                    "comment": "We discussed the product behaviour and tested the applications together."
+                }
             },
             "description": "During my internship, I was the sole developer of two Windows applications for emergency messaging and automation.",
             "longDescription": "One of my earliest opportunities to develop commercial software came during an internship at Teleservice in Sjöbo. The company developed BLIS, an alarm and automation system used by emergency services and industrial customers.\n\nI was given responsibility for two Windows applications. BLIS Programmer was intended for technicians installing and configuring the equipment, while BLIS Messenger provided an interface for operators sending messages and triggering automated functions.\n\nI was the sole developer of both applications, working closely with a product specialist and a colleague responsible for the firmware in the BLIS BOSS controller.",
@@ -2052,6 +2291,12 @@
                         "Hardware–software integration": {},
                         "Joint testing with product specialists": {
                             "comment": "Tested messaging and automation against the BLIS BOSS controller with the product specialist."
+                        },
+                        "Technical autonomy": {
+                            "comment": "I designed and implemented the Windows application with input from the product specialist."
+                        },
+                        "Collaboration with product specialists": {
+                            "comment": "I worked with the product specialist to validate the application on the controller."
                         }
                     },
                     "businessArea": "Radiocommunications",
@@ -2102,6 +2347,12 @@
                         "Hardware–software integration": {},
                         "Joint testing with product specialists": {
                             "comment": "Tested BLIS BOSS configuration with the product specialist."
+                        },
+                        "Technical autonomy": {
+                            "comment": "I designed and implemented the Windows application with input from the product specialist."
+                        },
+                        "Collaboration with product specialists": {
+                            "comment": "I worked with the product specialist to validate the application on the controller."
                         }
                     },
                     "businessArea": "Radiocommunications",
@@ -2171,7 +2422,10 @@
                     "contexts": {
                         "Prototyping": {},
                         "Scrum trial": {},
-                        "University–industry collaboration": {}
+                        "University–industry collaboration": {},
+                        "Shared technical responsibility": {
+                            "comment": "I continued developing mobile clients and contributed to the portal originally built by teammates."
+                        }
                     },
                     "skills": {
                         "Scrum": {
@@ -2203,7 +2457,10 @@
             "contexts": {
                 "Prototyping": {},
                 "Scrum trial": {},
-                "University–industry collaboration": {}
+                "University–industry collaboration": {},
+                "Defined technical responsibility": {
+                    "comment": "I focused on mobile payment prototypes while teammates developed the portal and device integration."
+                }
             },
             "employmentType": "Internship",
             "company": "Ericsson",
@@ -2227,7 +2484,10 @@
                     "contexts": {
                         "Prototyping": {},
                         "Scrum trial": {},
-                        "University–industry collaboration": {}
+                        "University–industry collaboration": {},
+                        "Defined technical responsibility": {
+                            "comment": "I focused on mobile payment prototypes while teammates developed the portal and device integration."
+                        }
                     },
                     "skills": {
                         "Scrum": {
@@ -2276,7 +2536,13 @@
                 "Cross-functional team": {
                     "comment": "Developed the web component alongside software and healthcare collaborators."
                 },
-                "Prototyping": {}
+                "Prototyping": {},
+                "Domain expert collaboration": {
+                    "comment": "I worked in a team combining software development and healthcare expertise."
+                },
+                "Defined technical responsibility": {
+                    "comment": "I developed the web component while teammates worked on the mobile application."
+                }
             },
             "employmentType": "Part-time",
             "company": "BTH Innovation",
@@ -3858,7 +4124,12 @@
                     "title": "Forecast requests",
                     "description": "I matched office locations from a JSON file with SMHI forecasts and used Task.WhenAll to fetch forecasts for multiple offices concurrently."
                 }
-            ]
+            ],
+            "contexts": {
+                "Technical autonomy": {
+                    "comment": "I chose the technology and implementation approach within the supplied assessment brief."
+                }
+            }
         },
         {
             "id": "commuter",

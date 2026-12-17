@@ -2493,6 +2493,85 @@
     ],
     "projects": [
         {
+            "id": "ai-todo-demo",
+            "title": "AiTodoDemo",
+            "type": "Exploration",
+            "subtitle": "Exploring AI integration in .NET",
+            "startDate": "2026-10",
+            "description": "I explored how to integrate AI into an application using Microsoft.Extensions.AI.",
+            "longDescription": "I wanted to understand how AI could be applied in software, so I chose Microsoft.Extensions.AI as a starting point. I explored the setup, the API and its domain model to understand what kinds of application use cases the abstractions could support. I began by discussing the problem with ChatGPT and used Codex as my allowance permitted.",
+            "repository": "https://github.com/marinasundstrom/AiTodoDemo",
+            "contexts": {
+                "AI-assisted development": {},
+                "Prototyping": {}
+            },
+            "skills": {
+                "C#": {},
+                ".NET": {},
+                "Microsoft.Extensions.AI": {
+                    "description": "I explored the API, configuration and domain model.",
+                    "keySkill": true
+                },
+                "AI Application Development": {
+                    "description": "I explored potential application use cases for AI.",
+                    "keySkill": true
+                },
+                "OpenAI API": {},
+                "OpenAI ChatGPT": {
+                    "description": "I used ChatGPT to explore the technology and get started."
+                },
+                "OpenAI Codex": {
+                    "description": "I used Codex to help develop the sample."
+                },
+                "AI-assisted Software Engineering": {}
+            }
+        },
+        {
+            "id": "voip-demo",
+            "title": "VoipDemo",
+            "type": "Exploration",
+            "subtitle": "Exploring programmable telephony with Asterisk and .NET",
+            "startDate": "2026-11",
+            "description": "I built a proof of concept to understand VoIP, PBXs and programmable call handling.",
+            "longDescription": "After encountering the telecommunications domain at Telavox, I wanted to understand how VoIP and PBXs worked. ChatGPT suggested Asterisk and outlined a working ASP.NET Core and Docker setup. I initially integrated samples manually, then turned to Codex when the PBX and container configuration became more complex. The public prototype explores call handling, audio playback and recording, keypad input and speech synthesis.",
+            "repository": "https://github.com/marinasundstrom/VoipDemo",
+            "contexts": {
+                "Communication systems": {},
+                "Prototyping": {},
+                "AI-assisted development": {}
+            },
+            "skills": {
+                "C#": {},
+                ".NET": {},
+                "ASP.NET Core": {},
+                "Docker": {},
+                "Docker Compose": {},
+                "Asterisk": {
+                    "description": "I explored call handling and media integration with Asterisk.",
+                    "keySkill": true
+                },
+                "Voice over IP (VoIP)": {
+                    "description": "I explored signalling and audio transport in a working telephony setup.",
+                    "keySkill": true
+                },
+                "PBX": {
+                    "description": "I worked with PBX configuration and programmable call flows.",
+                    "keySkill": true
+                },
+                "SIP": {},
+                "RTP": {},
+                "WebSocket": {},
+                "System Integration": {},
+                "OpenAI ChatGPT": {
+                    "description": "I used ChatGPT to select a starting point and outline the initial setup."
+                },
+                "OpenAI Codex": {
+                    "description": "I used Codex to troubleshoot complex PBX and container configuration."
+                },
+                "AI-assisted Software Engineering": {}
+            }
+        },
+        {
             "id": "neoclr",
             "link": "https://marinasundstrom.github.io/neoCLR/",
             "title": "neoCLR",
@@ -2516,7 +2595,13 @@
                     "keySkill": true,
                     "description": "I explored instruction execution, typed bytecode verification and garbage collection."
                 },
-                "AI-assisted Software Engineering": {}
+                "AI-assisted Software Engineering": {},
+                "OpenAI ChatGPT": {
+                    "description": "I used ChatGPT to explore technical questions and discuss implementation approaches."
+                },
+                "OpenAI Codex": {
+                    "description": "I used Codex to assist with implementation and verification."
+                }
             }
         },
         {
@@ -2577,6 +2662,12 @@
                 "AI-assisted Software Engineering": {
                     "keySkill": true,
                     "description": "Used conversational AI to research Roslyn APIs, explore analysis algorithms and debug implementation issues. Later introduced coding agents for selected solution-wide changes, including configuration presets."
+                },
+                "OpenAI ChatGPT": {
+                    "description": "I used ChatGPT to explore technical questions and discuss implementation approaches."
+                },
+                "OpenAI Codex": {
+                    "description": "I used Codex to assist with implementation and verification."
                 }
             },
             "repositorySkills": [
@@ -2647,7 +2738,16 @@
                     "keySkill": true,
                     "description": "Evolved towards an integrated agent-based workflow for compiler implementation, refactoring, testing and verification, while retaining responsibility for language design and technical decisions."
                 },
-                "Iterative Development": {}
+                "Iterative Development": {},
+                "OpenAI ChatGPT": {
+                    "description": "I used ChatGPT to explore technical questions and discuss implementation approaches."
+                },
+                "OpenAI Codex": {
+                    "description": "I used Codex to assist with implementation and verification."
+                },
+                "Claude Code": {
+                    "description": "I briefly evaluated Claude Code, but found Codex more effective for my established workflow at the time."
+                }
             },
             "repositorySkills": [
                 "C#",
@@ -2810,7 +2910,13 @@
                 "Reverse Proxying": {},
                 "Multi-tenancy": {},
                 "Relational Data Modelling": {},
-                "Iterative Development": {}
+                "Iterative Development": {},
+                "OpenAI ChatGPT": {
+                    "description": "I used ChatGPT to explore technical questions and discuss implementation approaches."
+                },
+                "OpenAI Codex": {
+                    "description": "I used Codex to assist with implementation and verification."
+                }
             },
             "repositorySkills": [
                 "Blazor",
@@ -2926,7 +3032,13 @@
                 "AI-integrated Software Engineering": {
                     "description": "Integrated AI agents into the platform's design and development process, including collaborative UX exploration, architectural reasoning, iterative implementation, structured task delegation and verification of UI behaviour. Guided design decisions through continuous dialogue, feedback and evaluation of implemented solutions."
                 },
-                "Iterative Development": {}
+                "Iterative Development": {},
+                "OpenAI ChatGPT": {
+                    "description": "I used ChatGPT to explore technical questions and discuss implementation approaches."
+                },
+                "OpenAI Codex": {
+                    "description": "I used Codex to assist with implementation and verification."
+                }
             },
             "repositorySkills": [
                 "Blazor",
@@ -3034,6 +3146,12 @@
                 "Integration Testing": {
                     "description": "Verified messaging flows against real cloud messaging infrastructure.",
                     "keySkill": true
+                },
+                "OpenAI ChatGPT": {
+                    "description": "I used ChatGPT to explore technical questions and discuss implementation approaches."
+                },
+                "OpenAI Codex": {
+                    "description": "I used Codex to assist with implementation and verification."
                 }
             },
             "repositorySkills": [

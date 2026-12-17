@@ -618,11 +618,15 @@
         ],
         "skills": [
             "AI-integrated Software Engineering",
-            "AI-assisted Software Engineering"
+            "AI-assisted Software Engineering",
+            "OpenAI ChatGPT",
+            "OpenAI Codex",
+            "Claude Code"
         ],
         "paragraphs": [
-            "When I started writing the Raven compiler, I used conversational AI to look up algorithms and discuss how Roslyn worked. I brought the suggestions back into the code myself.",
-            "In 2025 I started giving coding agents tasks directly in the repository. I decide how a language feature should behave, then use agents to implement changes, refactor code and write tests. I review the changes against the language design."
+            "When I started writing the Raven compiler, I used ChatGPT to look up algorithms and discuss how Roslyn worked. I brought the suggestions back into the code myself.",
+            "In 2025 I started giving Codex tasks directly in the repository. I decide how a language feature should behave, then use agents to implement changes, refactor code and write tests. I review the changes against the language design.",
+            "I briefly tried Claude Code as well. At the time, I found it slower and more costly for my work, and I was already familiar with Codex, so I returned to it."
         ],
         "next": "context:Agentic development"
     },
@@ -974,6 +978,52 @@
             "My dad’s employer had a custom invoicing application built in an older version of Visual Basic, with a Microsoft Access database. He first asked me to get the old application working again. The development environment was no longer supported, and around 2012 or 2013 he asked me to try building a replacement around the existing database.",
             "I managed to migrate the Access database to SQL Server and create Entity Framework models for the data. I explored building a web-based replacement using ASP.NET MVC, but got stuck when it came to designing the application itself. Migrating the database and creating the data models had been relatively straightforward compared to designing a complete application around them.",
             "At the time, I lacked both the experience of designing larger applications and the motivation to work through all the details of the user interface and business workflows. I never finished the replacement. Looking back, it is interesting how often I would return to similar problems in my professional work."
+        ]
+    },
+    "exploring-ai-applications": {
+        "title": "Exploring how to apply AI in software",
+        "topics": [
+            "AI integration",
+            "Learning"
+        ],
+        "projects": [
+            "independent:ai-todo-demo"
+        ],
+        "skills": [
+            "Microsoft.Extensions.AI",
+            "AI Application Development",
+            "OpenAI ChatGPT",
+            "OpenAI Codex",
+            "OpenAI API"
+        ],
+        "paragraphs": [
+            "I wanted to understand how to apply AI in an application, rather than only using it to help me write software. I chose Microsoft.Extensions.AI and began exploring its API and domain model through a small project.",
+            "I started by prompting ChatGPT and used Codex when I had allowance. The exercise helped me explore where AI could fit into an application."
+        ]
+    },
+    "exploring-voip": {
+        "title": "Learning how a PBX works with AI as a development tool",
+        "topics": [
+            "Telecommunications",
+            "AI-assisted development",
+            "Learning"
+        ],
+        "period": "November 2026",
+        "sortDate": "2026-11",
+        "projects": [
+            "independent:voip-demo"
+        ],
+        "skills": [
+            "Voice over IP (VoIP)",
+            "PBX",
+            "Asterisk",
+            "Docker",
+            "OpenAI ChatGPT",
+            "OpenAI Codex"
+        ],
+        "paragraphs": [
+            "I had encountered the telecommunications domain at Telavox and wanted to understand how VoIP and PBXs worked. I went with the first practical solution ChatGPT suggested, using Asterisk, ASP.NET Core and Docker.",
+            "ChatGPT outlined the program and gave me a working starting point. I integrated samples manually until the configuration became complex enough that I turned to Codex for help getting the pieces to work together."
         ]
     }
 }

@@ -1216,6 +1216,51 @@
                 "WinForms"
             ],
             "FirstDocumentedYear": 2005
+        },
+        "Microsoft.Extensions.AI": {
+            "Comment": "I explored the .NET AI abstractions through AiTodoDemo, learning the API and its domain model.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                ".NET": {
+                    "Type": "Related"
+                },
+                "AI Application Development": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
+                "ai-engineering"
+            ]
+        },
+        "Asterisk": {
+            "Comment": "I used Asterisk in Docker to explore programmable telephony and media handling.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "PBX": {
+                    "Type": "Related"
+                },
+                "SIP": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "OpenAI API": {
+            "Comment": "I explored connecting a .NET application to OpenAI through Microsoft.Extensions.AI.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Microsoft.Extensions.AI": {
+                    "Type": "Related"
+                },
+                "AI Application Development": {
+                    "Type": "Related"
+                }
+            }
         }
     },
     "System integration and messaging": {
@@ -2752,6 +2797,12 @@
                 },
                 "Software development": {
                     "Type": "SpecializationOf"
+                },
+                "OpenAI ChatGPT": {
+                    "Type": "Related"
+                },
+                "OpenAI Codex": {
+                    "Type": "Related"
                 }
             },
             "stacks": [
@@ -2772,6 +2823,12 @@
                 },
                 "Software development": {
                     "Type": "SpecializationOf"
+                },
+                "OpenAI ChatGPT": {
+                    "Type": "Related"
+                },
+                "OpenAI Codex": {
+                    "Type": "Related"
                 }
             },
             "stacks": [
@@ -3374,6 +3431,23 @@
             "stacks": [
                 "web-frontend"
             ]
+        },
+        "AI Application Development": {
+            "Comment": "I explored integrating AI capabilities into applications through AiTodoDemo.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Microsoft.Extensions.AI": {
+                    "Type": "Related"
+                },
+                "System Integration": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
+                "ai-engineering"
+            ]
         }
     },
     "Tools": {
@@ -3548,6 +3622,65 @@
                     "Type": "Related"
                 }
             }
+        },
+        "OpenAI ChatGPT": {
+            "Comment": "My primary conversational AI tool for technical research, exploring ideas, design discussions and initial implementation guidance.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "AI-assisted Software Engineering": {
+                    "Type": "Related"
+                },
+                "AI-integrated Software Engineering": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "ChatGPT"
+            ],
+            "stacks": [
+                "ai-engineering"
+            ]
+        },
+        "OpenAI Codex": {
+            "Comment": "My primary coding agent for implementing, refactoring, testing and troubleshooting software across repositories.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "AI-assisted Software Engineering": {
+                    "Type": "Related"
+                },
+                "AI-integrated Software Engineering": {
+                    "Type": "Related"
+                },
+                "OpenAI ChatGPT": {
+                    "Type": "Related"
+                }
+            },
+            "FirstDocumentedYear": 2025,
+            "LastDocumentedYear": 2026,
+            "stacks": [
+                "ai-engineering"
+            ]
+        },
+        "Claude Code": {
+            "Comment": "I briefly evaluated Claude Code on Raven but returned to Codex, which better suited my workflow at the time.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "OpenAI Codex": {
+                    "Type": "Related"
+                },
+                "AI-integrated Software Engineering": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "Anthropic Claude Code"
+            ]
         }
     },
     "Operating systems": {
@@ -3778,6 +3911,64 @@
             "RelatedSkills": {
                 "Network Device Discovery": {
                     "Type": "UsedFor"
+                }
+            }
+        },
+        "Voice over IP (VoIP)": {
+            "Comment": "I explored IP telephony through VoipDemo.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Networking protocols": {
+                    "Type": "Related"
+                },
+                "System Integration": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "SIP": {
+            "Comment": "I explored SIP signalling using Asterisk and a softphone.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Voice over IP (VoIP)": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "RTP": {
+            "Comment": "I explored audio transport and networking in VoipDemo.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Voice over IP (VoIP)": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "PBX": {
+            "Comment": "I explored private branch exchange configuration and call handling using Asterisk.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Voice over IP (VoIP)": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "WebSocket": {
+            "Comment": "I explored real-time audio and event communication in VoipDemo.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Networking protocols": {
+                    "Type": "Related"
                 }
             }
         }

@@ -910,7 +910,10 @@
                         "ASP.NET Core": {},
                         "WordPress": {},
                         "User Experience": {},
-                        "Backend development": {}
+                        "Backend development": {},
+                        "Web Design": {
+                            "description": "I designed the customer-facing pages for two cleaning businesses."
+                        }
                     }
                 },
                 {
@@ -927,7 +930,10 @@
                         "Blazor": {
                             "keySkill": true
                         },
-                        "ASP.NET Core": {}
+                        "ASP.NET Core": {},
+                        "Web Design": {
+                            "description": "I designed the visual presentation of a storefront combining recipes and products."
+                        }
                     }
                 },
                 {
@@ -939,7 +945,10 @@
                         "WordPress": {
                             "keySkill": true
                         },
-                        "User Experience": {}
+                        "User Experience": {},
+                        "Web Design": {
+                            "description": "I designed the company website and implemented it in WordPress."
+                        }
                     }
                 }
             ],
@@ -1032,6 +1041,9 @@
                         },
                         "Authentication": {
                             "description": "Used BankID to authenticate customers before showing their policies."
+                        },
+                        "Web Design": {
+                            "description": "I worked with the business owner on the visual design of the insurance website."
                         }
                     },
                     "businessArea": "Insurance Distribution"
@@ -2401,7 +2413,7 @@
                     "note": "I was in the first group of students from John Bauer schools across Sweden to go to Jerez de la Frontera, Spain. We studied Spanish and worked on group projects. Outside class we went to the cinema and to nightclubs together. We also took a two-day trip to Tangier, Morocco."
                 }
             ],
-            "description": "Upper-secondary IT studies focused on programming, web development, computer networks, Windows Server, Linux, and project entrepreneurship. Final project: a compiler implemented in C#.",
+            "description": "Upper-secondary IT studies focused on programming, web development, computer networks, Windows Server, Linux, and an introduction to business planning. Final project: a compiler implemented in C#.",
             "courses": [
                 {
                     "title": "Computer Management"
@@ -2431,17 +2443,20 @@
                     "note": "I learned C# fundamentals, used PHP for web development and built a Sudoku solver with a WPF interface."
                 },
                 {
-                    "title": "Project and Entrepreneurship",
+                    "title": "Project & Business",
                     "skills": [
-                        "Entrepreneurship"
-                    ]
+                        "Business Planning"
+                    ],
+                    "note": "The course was taught jointly with students from the Entrepreneurship programme and introduced us to business planning."
                 },
                 {
                     "title": "Web Design",
                     "skills": [
-                        "HTML"
+                        "Web Design",
+                        "HTML",
+                        "Dreamweaver"
                     ],
-                    "note": "I learned to write and validate HTML and XHTML."
+                    "note": "I used Dreamweaver to design web pages and learned to write and validate HTML and XHTML."
                 },
                 {
                     "title": "Windows Server",

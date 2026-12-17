@@ -3346,12 +3346,34 @@
                 "Independent"
             ]
         },
-        "Entrepreneurship": {
-            "Comment": "I studied project and entrepreneurship at John Bauergymnasiet.",
+        "Business Planning": {
+            "Comment": "I was introduced to business planning in the Project & Business course at John Bauergymnasiet, taught jointly with students from the Entrepreneurship programme.",
             "Contexts": [
                 "Education"
             ],
             "RelatedSkills": {}
+        },
+        "Web Design": {
+            "Comment": "I began designing websites with Microsoft FrontPage, studied web design using Dreamweaver at John Bauergymnasiet and later designed customer-facing websites professionally at Nordengren AI.",
+            "Contexts": [
+                "Education",
+                "Independent",
+                "Professional"
+            ],
+            "RelatedSkills": {
+                "Frontend development": {
+                    "Type": "Related"
+                },
+                "Web development": {
+                    "Type": "Related"
+                },
+                "User Experience": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
+                "web-frontend"
+            ]
         }
     },
     "Tools": {
@@ -3506,9 +3528,26 @@
                 },
                 "Web development": {
                     "Type": "Related"
+                },
+                "Web Design": {
+                    "Type": "UsedFor"
                 }
             },
             "FirstDocumentedYear": 1999
+        },
+        "Dreamweaver": {
+            "Comment": "I used Dreamweaver in the Web Design course at John Bauergymnasiet.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {
+                "Web Design": {
+                    "Type": "UsedFor"
+                },
+                "HTML": {
+                    "Type": "Related"
+                }
+            }
         }
     },
     "Operating systems": {

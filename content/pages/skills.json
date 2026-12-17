@@ -267,6 +267,39 @@
                     "Type": "SpecializationOf"
                 }
             }
+        },
+        "VBScript": {
+            "Comment": "I wrote simple prompts and control flows in early scripting experiments.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Classic ASP": {
+                    "Type": "Related"
+                },
+                "HTML Applications (HTA)": {
+                    "Type": "Related"
+                }
+            },
+            "FirstDocumentedYear": 2001
+        },
+        "Visual Basic .NET": {
+            "Comment": "I experimented with Visual Basic .NET and Windows Forms in 2005.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                ".NET": {
+                    "Type": "Related"
+                },
+                "Windows Forms": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "VB.NET"
+            ],
+            "FirstDocumentedYear": 2005
         }
     },
     "Platforms and frameworks": {
@@ -364,10 +397,10 @@
             "Level": 4,
             "Comment": "Experience building HTTP integrations and backend endpoints, including enterprise search at Skanska.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
             "LastDocumentedYear": 2019,
-            "FirstDocumentedYear": 2017,
             "RelatedSkills": {
                 "ASP.NET": {
                     "Type": "PartOf"
@@ -382,13 +415,13 @@
         },
         "ASP.NET MVC": {
             "Level": 3,
-            "Comment": "Earlier experience building server-rendered web applications and business systems.",
+            "Comment": "Earlier experience building server-rendered web applications and business systems. I explored ASP.NET MVC around 2012–2013 while attempting to replace a legacy invoicing application.",
             "Contexts": [
                 "Professional",
                 "Independent"
             ],
             "LastDocumentedYear": 2016,
-            "FirstDocumentedYear": 2013,
+            "FirstDocumentedYear": 2012,
             "RelatedSkills": {
                 "ASP.NET": {
                     "Type": "PartOf"
@@ -790,11 +823,11 @@
         },
         "Entity Framework": {
             "Level": 1,
-            "Comment": "I used Entity Framework for data access in the Österlentracker community prototype.",
+            "Comment": "I used Entity Framework for data access in the Österlentracker community prototype. I also explored this in an unfinished invoicing application replacement around 2012–2013.",
             "Contexts": [
                 "Independent"
             ],
-            "FirstDocumentedYear": 2015,
+            "FirstDocumentedYear": 2012,
             "LastDocumentedYear": 2016,
             "RelatedSkills": {
                 "SQL": {
@@ -1126,6 +1159,63 @@
                     "Type": "Related"
                 }
             }
+        },
+        "Classic ASP": {
+            "Comment": "I explored Active Server Pages but struggled to set up the environment.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "VBScript": {
+                    "Type": "Related"
+                },
+                "Web development": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "Active Server Pages",
+                "ASP"
+            ],
+            "FirstDocumentedYear": 2001
+        },
+        "HTML Applications (HTA)": {
+            "Comment": "I wrapped web pages in desktop applications and experimented with VBScript.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "HTML": {
+                    "Type": "Related"
+                },
+                "VBScript": {
+                    "Type": "Related"
+                },
+                "Desktop application development": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "HTA"
+            ]
+        },
+        "Windows Forms": {
+            "Comment": "I explored building desktop applications with Visual Basic .NET.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                ".NET Framework": {
+                    "Type": "Related"
+                },
+                "Desktop application development": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "WinForms"
+            ],
+            "FirstDocumentedYear": 2005
         }
     },
     "System integration and messaging": {
@@ -2376,7 +2466,7 @@
             }
         },
         "Database Migration": {
-            "Comment": "I helped develop database upgrade tooling at Tetra Pak and automated database migrations in the YourBrand cloud rewrite.",
+            "Comment": "I migrated an Access invoicing database to SQL Server around 2012–2013, helped develop database upgrade tooling at Tetra Pak and automated database migrations in the YourBrand cloud rewrite.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2386,6 +2476,21 @@
                     "Type": "Related"
                 },
                 "CI/CD": {
+                    "Type": "Related"
+                }
+            },
+            "FirstDocumentedYear": 2012
+        },
+        "Microsoft Access": {
+            "Comment": "My first database engine; I experimented with tables, forms and Northwind, and later migrated an invoicing database.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Database Migration": {
+                    "Type": "Related"
+                },
+                "Relational Data Modelling": {
                     "Type": "Related"
                 }
             }
@@ -2614,12 +2719,13 @@
         },
         "Legacy Modernization": {
             "Level": 4,
-            "Comment": "Worked with mature systems and explored incremental modernization without wholesale replacement.",
+            "Comment": "Worked with mature systems and explored incremental modernization without wholesale replacement. I also explored this in an unfinished invoicing application replacement around 2012–2013.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
             "LastDocumentedYear": 2016,
-            "FirstDocumentedYear": 2016,
+            "FirstDocumentedYear": 2012,
             "RelatedSkills": {
                 "Monolithic Architecture": {
                     "Type": "Related"
@@ -3388,6 +3494,21 @@
             "Aliases": [
                 "Swing"
             ]
+        },
+        "Microsoft FrontPage": {
+            "Comment": "I used FrontPage to create simple websites in a visual editor.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "HTML": {
+                    "Type": "Related"
+                },
+                "Web development": {
+                    "Type": "Related"
+                }
+            },
+            "FirstDocumentedYear": 1999
         }
     },
     "Operating systems": {

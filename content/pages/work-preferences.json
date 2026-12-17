@@ -1,0 +1,38 @@
+{
+    "professionalInterests": {
+        "primary": [
+            "Business systems",
+            "Product development",
+            "Modernization",
+            "Hardware–software integration",
+            "Cross-functional team",
+            "AI-integrated development"
+        ],
+        "secondary": [
+            "Developer tooling",
+            "Greenfield development",
+            "Prototyping",
+            "Agentic development"
+        ]
+    },
+    "workEnvironment": {
+        "primary": [
+            "Defined technical responsibility",
+            "Technical autonomy",
+            "Collaborative problem-solving",
+            "Knowledge sharing",
+            "Iterative feedback",
+            "Long-term product involvement"
+        ],
+        "secondary": [
+            "Small team",
+            "Cross-functional team",
+            "Complementary technical roles",
+            "Peer learning",
+            "Collaborative technical decisions",
+            "Collaboration with product specialists",
+            "Domain expert collaboration",
+            "Shared technical responsibility"
+        ]
+    }
+}

@@ -36,19 +36,19 @@
         "description": "Working in a small delivery team, regardless of the size of the wider organization."
     },
     "Knowledge sharing": {
-        "category": "Ways of working",
-        "description": "Helping colleagues understand a system or adopt a technology through guidance and documentation."
+        "category": "Knowledge and learning",
+        "description": "Exchanging technical and domain knowledge with colleagues through discussions, guidance and documentation."
     },
     "Collaboration with dedicated testers": {
-        "category": "Ways of working",
+        "category": "Collaboration",
         "description": "Working alongside team members whose primary responsibility is testing the software."
     },
     "Collaboration with product specialists": {
-        "category": "Ways of working",
+        "category": "Collaboration",
         "description": "Working with product specialists to understand how a product is used and how it should behave."
     },
     "Joint testing with product specialists": {
-        "category": "Ways of working",
+        "category": "Collaboration",
         "description": "Validating software together with someone who knows the product and its operating environment."
     },
     "Sole developer": {
@@ -64,7 +64,7 @@
         "description": "Working with software subject to regulatory or data protection requirements."
     },
     "Direct collaboration with business owners": {
-        "category": "Ways of working",
+        "category": "Collaboration",
         "description": "Working directly with a business owner to translate business needs into software."
     },
     "Consulting assignment": {
@@ -72,19 +72,19 @@
         "description": "Working on a specific assignment for an external client."
     },
     "SAFe": {
-        "category": "Ways of working",
+        "category": "Work organization",
         "description": "Working within the Scaled Agile Framework (SAFe) to coordinate development across teams."
     },
     "Scrum trial": {
-        "category": "Ways of working",
+        "category": "Work organization",
         "description": "Trying Scrum as a team to organize development work."
     },
     "Kanban": {
-        "category": "Ways of working",
+        "category": "Work organization",
         "description": "Using Kanban to visualize and manage the flow of work."
     },
     "Cross-team collaboration": {
-        "category": "Ways of working",
+        "category": "Collaboration",
         "description": "Working with other teams to deliver changes across a shared product or programme."
     },
     "End-to-end responsibility": {
@@ -148,11 +148,11 @@
         "description": "Applications that support shared information and workflows across an organization."
     },
     "Independent development": {
-        "category": "Ways of working",
+        "category": "Work organization",
         "description": "Planning and implementing development tasks independently within a broader assignment."
     },
     "University–industry collaboration": {
-        "category": "Ways of working",
+        "category": "Collaboration",
         "description": "Developing software through a collaboration between a university and an industry partner."
     },
     "AI-assisted development": {
@@ -192,19 +192,19 @@
         "description": "Working on a codebase maintained by multiple developers or teams."
     },
     "Collaborative technical decisions": {
-        "category": "Ways of working",
+        "category": "Collaboration",
         "description": "Discussing and agreeing technical approaches with colleagues."
     },
     "Direct user collaboration": {
-        "category": "Ways of working",
+        "category": "Collaboration",
         "description": "Working directly with people who use the software."
     },
     "Domain expert collaboration": {
-        "category": "Ways of working",
+        "category": "Collaboration",
         "description": "Working with people who contribute specialist knowledge of the business or technical domain."
     },
     "Implementation of supplied designs": {
-        "category": "Ways of working",
+        "category": "Collaboration",
         "description": "Translating an existing visual design into working software."
     },
     "Shared technical responsibility": {
@@ -218,5 +218,25 @@
     "Established application expertise": {
         "category": "Responsibilities",
         "description": "Bringing established knowledge of an application’s design and implementation into a shared development environment."
+    },
+    "Collaborative problem-solving": {
+        "category": "Collaboration",
+        "description": "Exploring problems and developing solutions together with colleagues, drawing on different perspectives and areas of expertise."
+    },
+    "Peer learning": {
+        "category": "Knowledge and learning",
+        "description": "Developing knowledge through mutual exchange of experience, technical discussions and practical collaboration with colleagues."
+    },
+    "Long-term product involvement": {
+        "category": "Product lifecycle",
+        "description": "Contributing to a product over time, developing knowledge of its domain, architecture and evolving requirements."
+    },
+    "Complementary technical roles": {
+        "category": "Team structure",
+        "description": "Working alongside colleagues with different technical responsibilities and areas of expertise towards a shared outcome."
+    },
+    "Iterative feedback": {
+        "category": "Collaboration",
+        "description": "Refining software through recurring feedback from colleagues, users or product stakeholders."
     }
 }

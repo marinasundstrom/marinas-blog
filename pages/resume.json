@@ -402,6 +402,18 @@
                         "Distributed Systems": {},
                         "Message-Driven Architecture": {
                             "keySkill": true
+                        },
+                        "Apache Log4j": {
+                            "description": "I used Apache Log4j for logging in the Java data retention service."
+                        },
+                        "Application Logging": {
+                            "description": "I used Apache Log4j for logging in the Java data retention service."
+                        },
+                        "API Design": {
+                            "description": "I designed a producer and consumer API over RabbitMQ."
+                        },
+                        "Software Architecture": {
+                            "description": "I designed the messaging abstraction and service infrastructure."
                         }
                     }
                 }
@@ -491,6 +503,12 @@
                         },
                         "Backend development": {
                             "description": "Extended the product-data pipeline."
+                        },
+                        "System Integration": {
+                            "description": "I extended data contracts across the product-data pipeline and storefront."
+                        },
+                        "Full-Stack Development": {
+                            "description": "I worked across Azure Functions and the product-page interface."
                         }
                     }
                 }
@@ -659,6 +677,15 @@
                         },
                         "Data Import and Export": {
                             "description": "Imported legacy database records."
+                        },
+                        "Distributed Systems": {
+                            "description": "I integrated the team’s service with services developed by other teams."
+                        },
+                        "Microservices": {
+                            "description": "I worked within the existing microservice architecture."
+                        },
+                        "Message-Driven Architecture": {
+                            "description": "I sent and received messages using MassTransit and Azure Service Bus."
                         }
                     }
                 }
@@ -878,6 +905,15 @@
                         "Relational Data Modelling": {
                             "description": "Designed data models for the commerce platform using Entity Framework Core and SQL Server.",
                             "keySkill": true
+                        },
+                        "CQRS": {
+                            "description": "I drew on Showroom’s separation of requests and handlers."
+                        },
+                        "MediatR": {
+                            "description": "I applied the request-handler approach I had explored in Showroom."
+                        },
+                        "API Design": {
+                            "description": "I designed APIs connecting client websites to shared business services."
                         }
                     },
                     "businessArea": "Commerce & Business Operations"
@@ -913,6 +949,9 @@
                         "Backend development": {},
                         "Web Design": {
                             "description": "I designed the customer-facing pages for two cleaning businesses."
+                        },
+                        "Domain Modelling": {
+                            "description": "I adapted booking and recurring-service models to the needs of two cleaning businesses."
                         }
                     }
                 },
@@ -1389,7 +1428,10 @@
                             "keySkill": true
                         },
                         "Backbone": {},
-                        "REST APIs": {}
+                        "REST APIs": {},
+                        "Embedded systems development": {
+                            "description": "I developed web interfaces running on the device, rather than its firmware."
+                        }
                     },
                     "businessArea": "Access Control"
                 },
@@ -1422,6 +1464,9 @@
                         "Hardware Integration": {},
                         "Network Configuration": {
                             "description": "Contributed to the device network settings interface."
+                        },
+                        "Embedded systems development": {
+                            "description": "I developed web interfaces running on the device, rather than its firmware."
                         }
                     },
                     "businessArea": "Network Intercoms"
@@ -1521,6 +1566,9 @@
                         "Frontend development": {},
                         "Authentication": {
                             "description": "Used Windows authentication to retrieve protected search results."
+                        },
+                        "API Design": {
+                            "description": "I developed an API connecting the browser interface to the external search platform."
                         }
                     }
                 }
@@ -2027,6 +2075,12 @@
                         "Hardware Integration": {
                             "keySkill": true,
                             "description": "Integrated BLIS Messenger with the BLIS BOSS controller to support emergency messaging and automation, and tested functionality against real hardware."
+                        },
+                        "Domain Modelling": {
+                            "description": "I represented messaging and automation functions exposed by the controller."
+                        },
+                        "Software Design": {
+                            "description": "I designed the Windows application using WPF and MVVM."
                         }
                     },
                     "achievements": [
@@ -2074,7 +2128,13 @@
                         "Serial Communication": {
                             "description": "We usually transferred the configuration instructions to BLIS BOSS over a serial connection."
                         },
-                        "Desktop application development": {}
+                        "Desktop application development": {},
+                        "Domain Modelling": {
+                            "description": "I represented technician settings and their translation into controller instructions."
+                        },
+                        "Software Design": {
+                            "description": "I designed the Windows application using WPF and MVVM."
+                        }
                     }
                 }
             ],
@@ -2523,7 +2583,19 @@
                 "OpenAI Codex": {
                     "description": "I used Codex to help develop the sample."
                 },
-                "AI-assisted Software Engineering": {}
+                "AI-assisted Software Engineering": {},
+                "AI Function Calling": {
+                    "description": "I explored exposing todo application operations to an AI model."
+                },
+                "Natural Language Interfaces": {
+                    "description": "I explored managing todo items through natural language input."
+                },
+                "AI Document Processing": {
+                    "description": "I explored processing scanned documents according to supplied instructions."
+                },
+                "Text Summarization": {
+                    "description": "I explored generating summaries of documents using supplied instructions."
+                }
             }
         },
         {
@@ -2747,6 +2819,15 @@
                 },
                 "Claude Code": {
                     "description": "I briefly evaluated Claude Code, but found Codex more effective for my established workflow at the time."
+                },
+                "Domain Modelling": {
+                    "description": "I modelled language constructs, symbols, types and semantic relationships."
+                },
+                "SDK Development": {
+                    "description": "I developed the SDK and its integration with the compiler and developer tools."
+                },
+                "API Design": {
+                    "description": "I designed compiler-as-a-service interfaces for semantic analysis and tooling."
                 }
             },
             "repositorySkills": [
@@ -2757,7 +2838,71 @@
                 "Software Testing",
                 "Developer Experience"
             ],
-            "repository": "https://github.com/marinasundstrom/raven"
+            "repository": "https://github.com/marinasundstrom/raven",
+            "projects": [
+                {
+                    "id": "raven-nanoframework",
+                    "title": "Raven – .NET nanoFramework support",
+                    "link": "https://marinasundstrom.github.io/raven/showcases/embedded-iot.html",
+                    "description": "I added experimental support for .NET nanoFramework to Raven and designed samples demonstrating its use on microcontrollers.",
+                    "longDescription": "I extended the Raven SDK to target nanoFramework through netnano1.0, using the platform’s core library, metadata processor and deployment tools. I also worked on integrating source-level debugging in VS Code.\n\nI came up with sample applications to demonstrate Raven in an embedded setting, including a Pico LED blinky example and a temperature monitor that models sensor states with a union and uses exhaustive pattern matching to control a GPIO alarm. The Blinky deployment and source breakpoint workflow has been validated on hardware; other debugging features remain experimental.",
+                    "contexts": {
+                        "Developer tooling": {},
+                        "Embedded systems": {},
+                        "Prototyping": {}
+                    },
+                    "skills": {
+                        ".NET nanoFramework": {
+                            "keySkill": true,
+                            "description": "I added experimental nanoFramework targeting to Raven, including compact application packaging and deployment tooling."
+                        },
+                        "SDK Development": {
+                            "keySkill": true,
+                            "description": "I integrated the netnano1.0 target into the Raven SDK and its MSBuild workflow."
+                        },
+                        "Compiler Architecture": {
+                            "description": "I adapted compilation to the nanoFramework core library and target profile."
+                        },
+                        "Embedded systems development": {
+                            "description": "I explored managed microcontroller applications through Raven samples."
+                        },
+                        "Internet of things (IoT)": {},
+                        "Hardware Integration": {
+                            "description": "I developed examples using GPIO outputs and a DHT temperature sensor."
+                        },
+                        "Domain Modelling": {
+                            "description": "I used a union and exhaustive pattern matching to represent sensor states separately from hardware effects."
+                        },
+                        "Developer Experience": {
+                            "description": "I integrated build, deployment and source-level debugging workflows with existing nanoFramework tools."
+                        },
+                        "Technical Communication": {
+                            "description": "I designed and documented samples demonstrating Raven in embedded applications."
+                        },
+                        "MSBuild": {
+                            "description": "I integrated target-specific packaging into the SDK build."
+                        },
+                        "GPIO": {
+                            "description": "I used GPIO in LED and temperature alarm samples."
+                        },
+                        "VS Code": {},
+                        ".NET": {},
+                        "Programming language design": {
+                            "description": "I designed embedded samples demonstrating unions and exhaustive pattern matching."
+                        }
+                    },
+                    "achievements": [
+                        {
+                            "title": "Embedded target integration",
+                            "description": "Integrated compilation, compact metadata packaging and deployment image generation into the Raven SDK."
+                        },
+                        {
+                            "title": "Embedded application samples",
+                            "description": "Designed LED and temperature-monitor examples to demonstrate hardware interaction and Raven language features."
+                        }
+                    ]
+                }
+            ]
         },
         {
             "id": "yourbrand",
@@ -2916,6 +3061,9 @@
                 },
                 "OpenAI Codex": {
                     "description": "I used Codex to assist with implementation and verification."
+                },
+                "Application Logging": {
+                    "description": "I used Serilog for application diagnostics."
                 }
             },
             "repositorySkills": [
@@ -3038,6 +3186,15 @@
                 },
                 "OpenAI Codex": {
                     "description": "I used Codex to assist with implementation and verification."
+                },
+                "Domain Modelling": {
+                    "description": "I modelled resources, dependencies and resource providers for the control plane."
+                },
+                "SDK Development": {
+                    "description": "I developed launcher SDKs for multiple programming languages."
+                },
+                "System Integration": {
+                    "description": "I integrated resource providers for infrastructure such as SQL Server and RabbitMQ."
                 }
             },
             "repositorySkills": [
@@ -3152,6 +3309,21 @@
                 },
                 "OpenAI Codex": {
                     "description": "I used Codex to assist with implementation and verification."
+                },
+                "Apache Log4j": {
+                    "description": "I used Apache Log4j for logging in the Java implementation of MyServiceBus."
+                },
+                "Application Logging": {
+                    "description": "I used Apache Log4j for logging in the Java implementation of MyServiceBus."
+                },
+                "Domain Modelling": {
+                    "description": "I modelled messages, producers, consumers and transport abstractions."
+                },
+                "SDK Development": {
+                    "description": "I developed reusable messaging libraries and developer-facing APIs for Java and .NET."
+                },
+                "Amazon SQS": {
+                    "description": "I verified messaging flows against Amazon SQS infrastructure."
                 }
             },
             "repositorySkills": [
@@ -3189,7 +3361,8 @@
                 "Device management": {},
                 "Hardware–software integration": {
                     "comment": "Connected Raspberry Pi access points to the access control system."
-                }
+                },
+                "Embedded systems": {}
             },
             "type": "Independent",
             "openSource": true,
@@ -3197,7 +3370,7 @@
             "startDate": "2017",
             "highlight": true,
             "description": "I connected Raspberry Pi door controllers to a cloud service so I could monitor access and control doors from a browser or phone.",
-            "longDescription": "With my Access Control prototype, I could hold a tag up to a reader at the door and get a notification on my phone. From a browser, I could check the door’s status and change settings such as whether it should lock when it closed.\n\nI wanted to understand what had to happen between scanning a tag and receiving the notification. I connected an RFID reader, sensors and buttons to a Raspberry Pi, wrote the service in Azure that received the events and built the mobile app that displayed the notifications.",
+            "longDescription": "With my Access Control prototype, I could hold a tag up to a reader at the door and get a notification on my phone. From a browser, I could check the door’s status and change settings such as whether it should lock when it closed.\n\nI wanted to understand what had to happen between scanning a tag and receiving the notification. I connected an RFID reader, sensors and buttons to a Raspberry Pi, wrote the service in Azure that received the events and built the mobile app that displayed the notifications. The Raspberry Pi ran Raspbian Linux.",
             "skills": {
                 "C#": {},
                 ".NET": {},
@@ -3249,7 +3422,37 @@
                     "description": "I applied Clean Architecture in a later refactor of Access Control, when I reorganized the application into distributed services."
                 },
                 "Docker": {},
-                "MassTransit": {}
+                "MassTransit": {},
+                "Linux": {
+                    "description": "I ran the Raspberry Pi access point on Raspbian Linux."
+                },
+                "Raspbian": {
+                    "description": "I used Raspbian as the operating system on the Raspberry Pi."
+                },
+                "Raspberry Pi": {
+                    "description": "I connected RFID readers, sensors and buttons to a Raspberry Pi."
+                },
+                "Internet of things (IoT)": {
+                    "description": "I connected the physical access point to cloud services for monitoring and control."
+                },
+                "GPIO": {
+                    "description": "I used Raspberry Pi GPIO to interface with door sensors and buttons in the access point."
+                },
+                "Domain Modelling": {
+                    "description": "I modelled doors, access events, lock settings and alarm states, including how the system responds when a door opens or closes."
+                },
+                "Embedded systems development": {
+                    "description": "I developed the Raspberry Pi access point software."
+                },
+                "System Design": {
+                    "description": "I connected physical access points, cloud services and web and mobile clients."
+                },
+                "Software Architecture": {
+                    "description": "I later reorganised the application into distributed services using Clean Architecture."
+                },
+                "Message-Driven Architecture": {
+                    "description": "I used event-based device communication and later explored distributed services with MassTransit."
+                }
             },
             "repositorySkills": [
                 "Blazor",
@@ -3315,7 +3518,10 @@
                 },
                 "Dependency Injection": {},
                 "Data Access": {},
-                "SQLite": {}
+                "SQLite": {},
+                "Domain Modelling": {
+                    "description": "I represented candidates, technology requirements and candidate decisions."
+                }
             },
             "achievements": [
                 {
@@ -3378,7 +3584,10 @@
                     "description": "I used MediatR to route the checkout command to its handler."
                 },
                 "C#": {},
-                ".NET": {}
+                ".NET": {},
+                "Domain Modelling": {
+                    "description": "I modelled product variants, discounts, baskets and checkout."
+                }
             }
         },
         {
@@ -3428,7 +3637,16 @@
                 "ASP.NET Core": {},
                 "C#": {},
                 ".NET": {},
-                "Docker": {}
+                "Docker": {},
+                "Domain Modelling": {
+                    "description": "I modelled checkout responsibilities across product, cart, customer and billing services."
+                },
+                "Distributed Systems": {
+                    "description": "I explored communication between separate checkout services."
+                },
+                "System Design": {
+                    "description": "I explored how to divide checkout responsibilities between services."
+                }
             }
         },
         {
@@ -3485,8 +3703,12 @@
                 "C#": {},
                 "Docker Compose": {
                     "description": "I ran Consul locally with Docker Compose."
+                },
+                "REST APIs": {
+                    "description": "I built two ASP.NET Core APIs and connected them to a Blazor client through service discovery."
                 }
-            }
+            },
+            "contexts": {}
         },
         {
             "id": "maui-blazor-hybrid",
@@ -3555,7 +3777,13 @@
                 "ASP.NET Core": {},
                 "NSwag": {},
                 "OpenAPI": {},
-                "PostgreSQL": {}
+                "PostgreSQL": {},
+                "System Integration": {
+                    "description": "I connected the hybrid app to its ASP.NET Core backend using generated clients."
+                },
+                "REST APIs": {
+                    "description": "I connected the app to a Web API using OpenAPI and NSwag."
+                }
             }
         },
         {
@@ -3806,6 +4034,18 @@
                 },
                 "Software Architecture": {
                     "description": "Structured the compiler around language processing, code generation and diagnostics."
+                },
+                "Parsing": {
+                    "description": "I parsed Visual Basic expressions."
+                },
+                ".NET Reflection": {
+                    "description": "I used System.Reflection.Emit to generate executable assemblies."
+                },
+                "Code generation": {
+                    "description": "I compiled Visual Basic functions into executable .NET code."
+                },
+                "Common Intermediate Language (CIL)": {
+                    "description": "I generated .NET executable code using Reflection.Emit."
                 }
             }
         },
@@ -3998,6 +4238,9 @@
                         "Raspberry Pi": {},
                         "Asynchronous Programming": {
                             "description": "I used a task queue to process outgoing SMS alerts asynchronously."
+                        },
+                        "Application Logging": {
+                            "description": "I maintained logs for the SMS notification service and learned to keep them separate from the application."
                         }
                     }
                 },
@@ -4059,7 +4302,8 @@
             ],
             "repository": "https://github.com/marinasundstrom/HttpListener",
             "contexts": {
-                "Developer tooling": {}
+                "Developer tooling": {},
+                "Embedded systems": {}
             },
             "description": "I built a Windows 10 IoT app on a Raspberry Pi to adjust the colour of an RGB LED. I wanted to control it remotely, so I built an HTTP listener using the underlying Windows APIs.",
             "longDescription": "I was experimenting with Windows 10 IoT on a Raspberry Pi and had built an application that could change the colour of an RGB LED and make it fade between colours. I wanted to be able to control it remotely over HTTP.\n\nThe HttpListener API I knew from the .NET Framework wasn’t available on the Universal Windows Platform (UWP) at the time. What started as a way to control an LED grew into a small library for building HTTP servers.",
@@ -4104,7 +4348,13 @@
                 "HTTP": {
                     "keySkill": true
                 },
-                "Networking protocols": {}
+                "Networking protocols": {},
+                "Raspberry Pi": {
+                    "description": "I ran the Windows 10 IoT LED application on a Raspberry Pi."
+                },
+                "Embedded systems development": {
+                    "description": "I developed a device-hosted application for controlling an RGB LED."
+                }
             }
         },
         {
@@ -4754,9 +5004,21 @@
                 "NSwag": {},
                 "Database Migration": {
                     "description": "Configured deployment workflows to run database migrations."
+                },
+                "CI/CD": {
+                    "description": "I configured automated deployment workflows for the cloud services."
+                },
+                "Cloud-native Development": {
+                    "description": "I deployed independently scalable services to Azure Container Apps."
+                },
+                "Infrastructure as Code": {
+                    "description": "I evaluated Bicep templates for Azure resource provisioning."
                 }
             },
-            "openSource": true
+            "openSource": true,
+            "contexts": {
+                "Continuous delivery": {}
+            }
         },
         {
             "id": "invoicing-modernization",

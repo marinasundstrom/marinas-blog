@@ -15,7 +15,8 @@
             "C#",
             "Hardware Integration",
             "Serial Communication",
-            "Linux"
+            "Linux",
+            "Application Logging"
         ],
         "paragraphs": [
             "When I rewrote Österlentracker’s SMS service in C#, I ported a task queue from JavaScript to handle outgoing messages. I used Mono to run the service on Linux on my Raspberry Pi and sent AT commands to the GSM modem over a serial connection.",
@@ -994,10 +995,15 @@
             "AI Application Development",
             "OpenAI ChatGPT",
             "OpenAI Codex",
-            "OpenAI API"
+            "OpenAI API",
+            "AI Function Calling",
+            "Natural Language Interfaces",
+            "AI Document Processing",
+            "Text Summarization"
         ],
         "paragraphs": [
             "I wanted to understand how to apply AI in an application, rather than only using it to help me write software. I chose Microsoft.Extensions.AI and began exploring its API and domain model through a small project.",
+            "I first explored managing a todo list through natural language input. I then added a separate document-scanning application that processes documents according to a supplied instruction and generates a summary.",
             "I started by prompting ChatGPT and used Codex when I had allowance. The exercise helped me explore where AI could fit into an application."
         ]
     },
@@ -1024,6 +1030,32 @@
         "paragraphs": [
             "I had encountered the telecommunications domain at Telavox and wanted to understand how VoIP and PBXs worked. I went with the first practical solution ChatGPT suggested, using Asterisk, ASP.NET Core and Docker.",
             "ChatGPT outlined the program and gave me a working starting point. I integrated samples manually until the configuration became complex enough that I turned to Codex for help getting the pieces to work together."
+        ]
+    },
+    "raven-embedded-iot": {
+        "title": "Taking Raven onto microcontrollers",
+        "topics": [
+            "Developer tooling",
+            "Embedded systems",
+            "Language design"
+        ],
+        "projects": [
+            "independent:raven",
+            "independent:raven-nanoframework"
+        ],
+        "skills": [
+            ".NET nanoFramework",
+            "SDK Development",
+            "Embedded systems development",
+            "Hardware Integration",
+            "Domain Modelling",
+            "GPIO",
+            "Technical Communication"
+        ],
+        "paragraphs": [
+            "I added experimental support for .NET nanoFramework to Raven, integrating the target into the existing SDK build workflow rather than creating a separate project system.",
+            "I came up with samples to show what writing embedded applications in Raven could look like. Alongside a simple LED example, I designed a temperature monitor that represents an unavailable sensor, a comfortable temperature and an overheating condition as distinct cases of a union. Pattern matching then determines how the GPIO alarm should respond.",
+            "The examples gave me a way to demonstrate how Raven’s language features can be applied to hardware-facing software, as well as how developers can build and package applications for nanoFramework."
         ]
     }
 }

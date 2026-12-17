@@ -1,7 +1,7 @@
 {
     "Fields": {
         "Software development": {
-            "Level": 4,
+            "Level": 5,
             "Comment": "I built a parish website around 2006 and began studying C# systematically in 2007. I have worked professionally in software development since 2014.",
             "Contexts": [
                 "Professional",
@@ -76,7 +76,7 @@
             ]
         },
         "JavaScript": {
-            "Level": 3,
+            "Level": 4,
             "ExperienceSummary": "Experience across web, mobile and embedded applications",
             "Comment": "Used for browser interfaces, embedded-device applications, mobile and web projects, and as a supported resource-modelling language in CloudShell.",
             "Contexts": [
@@ -135,7 +135,7 @@
             ]
         },
         "PHP": {
-            "Level": 2,
+            "Level": 3,
             "Comment": "Earlier professional experience developing web applications and operational systems at Teleservice.",
             "Contexts": [
                 "Professional",
@@ -150,7 +150,7 @@
             }
         },
         "C++": {
-            "Level": 2,
+            "Level": 3,
             "Comment": "Experience working within a mixed native and managed medical-device software environment at CellaVision.",
             "Contexts": [
                 "Professional",
@@ -161,7 +161,7 @@
             "RelatedSkills": {}
         },
         "HTML": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "Used in web and mobile application development.",
             "Contexts": [
                 "Professional",
@@ -178,6 +178,7 @@
             ]
         },
         "CSS": {
+            "Level": 4,
             "Comment": "Used to style web interfaces, including the file upload tool for CellaVision.",
             "Contexts": [
                 "Professional"
@@ -364,7 +365,7 @@
             ]
         },
         "ASP.NET Core": {
-            "Level": 4,
+            "Level": 5,
             "Link": {
                 "Title": "Wikipedia",
                 "Href": "https://en.wikipedia.org/wiki/ASP.NET_Core"
@@ -432,7 +433,7 @@
             ]
         },
         "Blazor": {
-            "Level": 4,
+            "Level": 5,
             "Link": {
                 "Title": "Website",
                 "Href": "https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor"
@@ -458,6 +459,7 @@
             ]
         },
         "MudBlazor": {
+            "Level": 4,
             "Comment": "I used MudBlazor to build a consistent interface across the modules in YourBrand’s Blazor portal.",
             "Contexts": [
                 "Professional",
@@ -477,6 +479,7 @@
             ]
         },
         "MediatR": {
+            "Level": 4,
             "Comment": "I first used MediatR in Showroom and later used it in YourBrand to dispatch requests within application services. I also applied this approach at Nordengren AI.",
             "Contexts": [
                 "Independent",
@@ -548,7 +551,7 @@
             ]
         },
         "React": {
-            "Level": 2,
+            "Level": 3,
             "Link": {
                 "Title": "Website",
                 "Href": "https://react.dev/"
@@ -629,7 +632,7 @@
             ]
         },
         "Node.js": {
-            "Level": 2,
+            "Level": 3,
             "Link": {
                 "Title": "Website",
                 "Href": "https://nodejs.org/"
@@ -674,7 +677,7 @@
             ]
         },
         ".NET MAUI": {
-            "Level": 2,
+            "Level": 3,
             "Aliases": [
                 "MAUI",
                 "MAUI Blazor Hybrid"
@@ -710,7 +713,7 @@
             ]
         },
         "Xamarin.Forms": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "Built cross-platform mobile applications in independent projects including Commuter and Access Control.",
             "Contexts": [
                 "Professional",
@@ -837,7 +840,7 @@
             }
         },
         "Entity Framework Core": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "Used in commerce and business platform development at Nordengren AI.",
             "Contexts": [
                 "Professional",
@@ -1011,7 +1014,7 @@
             ]
         },
         "SignalR": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "Used SignalR to implement real-time communication and live updates in independent distributed applications, including YourBrand and Access Control.",
             "Contexts": [
                 "Independent"
@@ -1297,7 +1300,7 @@
             }
         },
         "System Integration": {
-            "Level": 4,
+            "Level": 5,
             "Comment": "Connected business applications, external APIs, hardware and legacy systems across several professional domains.",
             "Contexts": [
                 "Professional",
@@ -1313,7 +1316,7 @@
             ]
         },
         "API Design": {
-            "Level": 4,
+            "Level": 5,
             "Comment": "Designed service interfaces and cross-language developer-facing APIs, including resource-modelling launcher SDKs in CloudShell and messaging abstractions in MyServiceBus.",
             "Contexts": [
                 "Professional",
@@ -1336,7 +1339,7 @@
             ]
         },
         "REST APIs": {
-            "Level": 4,
+            "Level": 5,
             "Comment": "Extensive experience implementing and consuming HTTP APIs across backend services and user-facing applications.",
             "Contexts": [
                 "Professional",
@@ -1394,7 +1397,7 @@
             ]
         },
         "Hardware Integration": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "Built software interacting with automation controllers, radio communication systems and IoT devices. I developed embedded GPIO and sensor examples for Raven.",
             "Contexts": [
                 "Professional",
@@ -1415,7 +1418,7 @@
             ]
         },
         "RabbitMQ": {
-            "Level": 3,
+            "Level": 4,
             "Link": {
                 "Title": "Website",
                 "Href": "https://www.rabbitmq.com/"
@@ -1438,7 +1441,7 @@
             ]
         },
         "MassTransit": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "Used in independent distributed systems such as YourBrand, exploring messaging and coordination patterns.",
             "Contexts": [
                 "Professional",
@@ -1456,7 +1459,7 @@
             ]
         },
         "Azure Service Bus": {
-            "Level": 2,
+            "Level": 4,
             "Comment": "Experience with Azure messaging in integration work and independent distributed application projects.",
             "Contexts": [
                 "Professional",
@@ -1484,7 +1487,7 @@
             ]
         },
         "OpenAPI": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "I used OpenAPI to describe service contracts and generate typed clients across the YourBrand projects and in Office Weather.",
             "Contexts": [
                 "Independent"
@@ -1597,7 +1600,7 @@
     },
     "Architecture and design": {
         "Software Architecture": {
-            "Level": 4,
+            "Level": 5,
             "Comment": "Designed and evolved application structures across business systems, developer tools and independent products.",
             "Contexts": [
                 "Professional",
@@ -1616,6 +1619,7 @@
             ]
         },
         "CQRS": {
+            "Level": 4,
             "Comment": "I used Command Query Responsibility Segregation (CQRS) to separate operations that change application data from those that read it.",
             "Contexts": [
                 "Independent",
@@ -1634,7 +1638,7 @@
             "Aliases": [
                 "System Architecture"
             ],
-            "Level": 4,
+            "Level": 5,
             "Comment": "Experience connecting application components, data, integrations and infrastructure into working systems.",
             "RelatedSkills": {},
             "stacks": [
@@ -1642,7 +1646,7 @@
             ]
         },
         "Service Discovery": {
-            "Level": 2,
+            "Level": 3,
             "Comment": "I explored service discovery in ASP.NET Core using Steeltoe and Consul and recorded walkthroughs in English and Swedish.",
             "Contexts": [
                 "Independent"
@@ -1687,7 +1691,7 @@
             ]
         },
         "Microservices": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "Explored service boundaries, independent deployment and messaging through projects such as YourBrand.",
             "Contexts": [
                 "Independent",
@@ -1708,7 +1712,7 @@
             ]
         },
         "Event-Driven Architecture": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "Used event-based communication in independent business systems and explored its consistency trade-offs.",
             "Contexts": [
                 "Independent"
@@ -1802,6 +1806,7 @@
             }
         },
         "Clean Architecture": {
+            "Level": 4,
             "Comment": "I first tried Clean Architecture on a commerce platform and later applied it in my own projects.",
             "Contexts": [
                 "Professional",
@@ -1830,7 +1835,7 @@
             }
         },
         "Domain Modelling": {
-            "Level": 4,
+            "Level": 5,
             "Comment": "Modelled business concepts and workflows in commerce, insurance and independent enterprise software. I also modelled door and alarm behaviour in Access Control and sensor states in Raven’s embedded samples. Earlier work included BLIS controller applications; technical domains include compiler models, messaging abstractions and infrastructure resource graphs.",
             "Contexts": [
                 "Professional",
@@ -1900,7 +1905,7 @@
             ]
         },
         "Dependency Injection": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "Developed practical understanding of dependency injection at Teleservice.",
             "Contexts": [
                 "Professional"
@@ -1943,6 +1948,7 @@
             }
         },
         "Software Design": {
+            "Level": 5,
             "Comment": "I studied software design at BTH and designed applications and components in professional and independent projects.",
             "Contexts": [
                 "Education",
@@ -1956,6 +1962,7 @@
             }
         },
         "Object-Oriented Programming": {
+            "Level": 5,
             "Comment": "I have applied object-oriented programming and design in C# and other object-oriented languages.",
             "Contexts": [
                 "Education",
@@ -1975,6 +1982,7 @@
             ]
         },
         "Design Patterns": {
+            "Level": 4,
             "Comment": "I worked with patterns including MVVM, MVC, adapters and factories.",
             "Contexts": [
                 "Professional",
@@ -1995,7 +2003,7 @@
     },
     "Cloud and containers": {
         "Microsoft Azure": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "I first explored Windows Azure around 2012–2013 with Mobile Services and Web Sites. I later configured cloud resources for my own applications and developed against existing Azure environments in client projects.",
             "Contexts": [
                 "Professional",
@@ -2032,7 +2040,7 @@
             ]
         },
         "Azure Container Apps": {
-            "Level": 2,
+            "Level": 3,
             "Comment": "Explored container-based cloud deployment in the YourBrand project.",
             "Contexts": [
                 "Independent"
@@ -2059,7 +2067,7 @@
                 "Azure Active Directory",
                 "Azure AD"
             ],
-            "Level": 2,
+            "Level": 3,
             "Comment": "I integrated sign-in at Nexer’s hackathon and configured managed identities for YourBrand’s Azure services.",
             "Contexts": [
                 "Professional",
@@ -2289,7 +2297,7 @@
             ]
         },
         "Microsoft Aspire": {
-            "Level": 2,
+            "Level": 3,
             "Comment": "Used Aspire to compose and run distributed .NET applications in independent projects.",
             "Contexts": [
                 "Independent"
@@ -2316,7 +2324,7 @@
             ]
         },
         "Cloud-native Development": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "Explored containerized services, messaging, observability and deployment through independent projects.",
             "Contexts": [
                 "Independent"
@@ -2337,6 +2345,7 @@
             ]
         },
         "Infrastructure as Code": {
+            "Level": 3,
             "Aliases": [
                 "IaC"
             ],
@@ -2395,7 +2404,7 @@
                 "Azure Web Apps",
                 "Azure Web App"
             ],
-            "Level": 2,
+            "Level": 3,
             "Comment": "I hosted the Access Control web interface and API and deployed a web app for Nexer’s hackathon.",
             "Contexts": [
                 "Professional",
@@ -2458,7 +2467,7 @@
             }
         },
         "MySQL": {
-            "Level": 2,
+            "Level": 3,
             "Link": {
                 "Title": "Website",
                 "Href": "https://www.mysql.com/"
@@ -2512,6 +2521,7 @@
             ]
         },
         "Database Integration": {
+            "Level": 4,
             "Comment": "I connected applications to existing business systems through databases, queries and stored procedures at Nordengren AI, BRA, Teleservice and HSB.",
             "Contexts": [
                 "Professional"
@@ -2535,6 +2545,7 @@
             ]
         },
         "Data Access": {
+            "Level": 4,
             "Comment": "I implemented application persistence and queries using relational databases and Entity Framework.",
             "Contexts": [
                 "Professional",
@@ -2550,6 +2561,7 @@
             }
         },
         "Relational Data Modelling": {
+            "Level": 4,
             "Comment": "I designed relational data models for commerce and business applications.",
             "Contexts": [
                 "Professional",
@@ -2565,6 +2577,7 @@
             }
         },
         "Database Migration": {
+            "Level": 3,
             "Comment": "I migrated an Access invoicing database to SQL Server around 2012–2013, helped develop database upgrade tooling at Tetra Pak and automated database migrations in the YourBrand cloud rewrite.",
             "Contexts": [
                 "Professional",
@@ -2762,6 +2775,7 @@
             ]
         },
         "Application Logging": {
+            "Level": 4,
             "Comment": "I worked with application logs in Österlentracker, set up logging for the GDPR data retention service at Telavox and used logging libraries in independent projects including MyServiceBus and YourBrand.",
             "Contexts": [
                 "Professional",
@@ -2791,7 +2805,7 @@
             }
         },
         "Software Testing": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "Experience with unit, integration and contract testing across professional and independent projects.",
             "Contexts": [
                 "Professional",
@@ -2877,7 +2891,7 @@
             ]
         },
         "AI-assisted Software Engineering": {
-            "Level": 4,
+            "Level": 5,
             "Comment": "Use conversational AI and coding assistants to support technical research, problem-solving, implementation, debugging, refactoring and testing.",
             "Contexts": [
                 "Independent"
@@ -2906,7 +2920,7 @@
             ]
         },
         "AI-integrated Software Engineering": {
-            "Level": 4,
+            "Level": 5,
             "Comment": "Integrate conversational AI and autonomous coding agents into the software engineering lifecycle through iterative dialogue, context management, task delegation, architectural reasoning, implementation and verification. Establish structured workflows in which AI participates continuously while human judgement guides technical decisions and validates outcomes.",
             "Contexts": [
                 "Independent"
@@ -2932,7 +2946,7 @@
             ]
         },
         "Automated testing": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "Worked with automated testing in camera management software at Axis.",
             "Contexts": [
                 "Professional"
@@ -2965,7 +2979,7 @@
             ]
         },
         "Asynchronous Programming": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "Developed practical understanding of asynchronous programming at Teleservice.",
             "Contexts": [
                 "Professional",
@@ -2997,6 +3011,7 @@
             }
         },
         "Integration Testing": {
+            "Level": 4,
             "Comment": "I verified messaging flows against real infrastructure in MyServiceBus.",
             "Contexts": [
                 "Independent"
@@ -3008,6 +3023,7 @@
             }
         },
         "Unit Testing": {
+            "Level": 4,
             "Comment": "I wrote unit tests in Office Weather and contributed to BankID service tests at Solid Försäkring.",
             "Contexts": [
                 "Professional",
@@ -3020,6 +3036,7 @@
             }
         },
         "Requirements Engineering": {
+            "Level": 3,
             "Comment": "I worked with business requirements at Nordengren AI and defined user stories and acceptance criteria in Commuter.",
             "Contexts": [
                 "Professional",
@@ -3139,7 +3156,7 @@
             ]
         },
         "Static Analysis": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "Implemented analysis of exception propagation, declarations and handling in CheckedExceptions.",
             "Contexts": [
                 "Independent"
@@ -3159,7 +3176,7 @@
             ]
         },
         "SDK Development": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "Developed language-specific launcher SDKs for CloudShell, SDK integration for Raven, and developer-facing messaging APIs for MyServiceBus.",
             "Contexts": [
                 "Independent"
@@ -3219,6 +3236,7 @@
             }
         },
         "Parsing": {
+            "Level": 4,
             "Comment": "I first explored parsing by writing a JSON parser in C# and returned to it when building compilers.",
             "Contexts": [
                 "Independent",
@@ -3232,6 +3250,7 @@
             }
         },
         ".NET Reflection": {
+            "Level": 4,
             "Comment": "I used reflection to find and invoke controller methods at runtime in my own MVC framework.",
             "Aliases": [
                 "Reflection"
@@ -3267,6 +3286,7 @@
             "FirstDocumentedYear": 2013
         },
         "Code generation": {
+            "Level": 4,
             "Comment": "I used System.Reflection.Emit to generate executable .NET assemblies from C Micro source code.",
             "Contexts": [
                 "Education"
@@ -3279,6 +3299,7 @@
             }
         },
         "Common Intermediate Language (CIL)": {
+            "Level": 4,
             "Comment": "I emitted IL instructions in my first compiler, C Micro.",
             "Contexts": [
                 "Education"
@@ -3428,7 +3449,7 @@
     },
     "Competence areas": {
         "Full-Stack Development": {
-            "Level": 4,
+            "Level": 5,
             "Comment": "Worked across user interfaces, backend services, databases and integrations in professional and independent products.",
             "Contexts": [
                 "Professional",
@@ -3446,7 +3467,7 @@
             ]
         },
         "Product Engineering": {
-            "Level": 4,
+            "Level": 5,
             "Comment": "Experience translating business needs into working software and evolving products through feedback.",
             "Contexts": [
                 "Professional",
@@ -3462,7 +3483,7 @@
             }
         },
         "User Experience": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "Designed user-facing workflows for desktop, web and mobile applications, including iterative UX design with AI agents in CloudShell, evaluating layouts, information hierarchies and interaction patterns.",
             "Contexts": [
                 "Professional",
@@ -3519,7 +3540,7 @@
             ]
         },
         "Backend development": {
-            "Level": 4,
+            "Level": 5,
             "Comment": "Developed business logic, APIs, persistence and integrations across professional and independent systems.",
             "Contexts": [
                 "Professional",
@@ -3541,7 +3562,7 @@
             ]
         },
         "Mobile development": {
-            "Level": 3,
+            "Level": 4,
             "Comment": "I built mobile apps with Xamarin.Forms, Cordova and Windows Phone technologies, and later explored Blazor Hybrid with .NET MAUI.",
             "FirstDocumentedYear": 2012,
             "LastDocumentedYear": 2025,
@@ -3585,6 +3606,7 @@
             ]
         },
         "Technical Communication": {
+            "Level": 3,
             "Comment": "I recorded walkthroughs of service discovery in English and Swedish and a tech talk on combining .NET MAUI, Blazor and a Web API. I designed and documented embedded application samples for Raven.",
             "Contexts": [
                 "Independent"
@@ -3598,6 +3620,7 @@
             "RelatedSkills": {}
         },
         "Web Design": {
+            "Level": 4,
             "Comment": "I began designing websites with Microsoft FrontPage, studied web design using Dreamweaver at John Bauergymnasiet and later designed customer-facing websites professionally at Nordengren AI.",
             "Contexts": [
                 "Education",
@@ -3620,6 +3643,7 @@
             ]
         },
         "AI Application Development": {
+            "Level": 2,
             "Comment": "I explored integrating AI capabilities into applications through AiTodoDemo.",
             "Contexts": [
                 "Independent"
@@ -3649,6 +3673,7 @@
             ]
         },
         "Embedded systems development": {
+            "Level": 3,
             "Comment": "I explored managed microcontroller development through Raven’s nanoFramework support and samples. Earlier work included Raspberry Pi applications and embedded web interfaces at Axis, not firmware development.",
             "Contexts": [
                 "Independent",
@@ -3772,7 +3797,7 @@
             }
         },
         "NSwag": {
-            "Level": 2,
+            "Level": 4,
             "Comment": "I used NSwag to generate typed C# clients from OpenAPI specifications in Showroom, YourBrand and related projects, as well as Office Weather.",
             "Contexts": [
                 "Independent"
@@ -3842,6 +3867,7 @@
             }
         },
         "OpenAI ChatGPT": {
+            "Level": 5,
             "Comment": "My primary conversational AI tool for technical research, exploring ideas, design discussions and initial implementation guidance.",
             "Contexts": [
                 "Independent"
@@ -3862,6 +3888,7 @@
             ]
         },
         "OpenAI Codex": {
+            "Level": 5,
             "Comment": "My primary coding agent for implementing, refactoring, testing and troubleshooting software across repositories.",
             "Contexts": [
                 "Independent"
@@ -3995,6 +4022,7 @@
     },
     "Networking and communication": {
         "Network Programming": {
+            "Level": 3,
             "Comment": "I built a library that let applications accept and respond to HTTP requests.",
             "Contexts": [
                 "Independent"
@@ -4009,6 +4037,7 @@
             }
         },
         "Socket Programming": {
+            "Level": 3,
             "Comment": "I used StreamSocketListener and StreamSocket on UWP, and TcpListener and TcpClient on .NET Core.",
             "Contexts": [
                 "Independent"
@@ -4057,6 +4086,7 @@
             }
         },
         "TCP/IP": {
+            "Level": 3,
             "Comment": "I studied TCP/IP networking and used TCP-based communication in .NET.",
             "Contexts": [
                 "Education",
@@ -4095,6 +4125,7 @@
             }
         },
         "HTTP": {
+            "Level": 4,
             "Comment": "I implemented an HTTP listener and worked with HTTP APIs.",
             "Contexts": [
                 "Professional",
@@ -4336,6 +4367,7 @@
             ]
         },
         "Iterative Development": {
+            "Level": 5,
             "Comment": "I evolve independent software projects through repeated design, implementation, feedback and verification.",
             "Contexts": [
                 "Independent"

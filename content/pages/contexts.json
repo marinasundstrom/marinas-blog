@@ -166,5 +166,57 @@
     "Agentic development": {
         "category": "Development practices",
         "description": "Delegating development tasks to coding agents and reviewing their work."
+    },
+    "Technical autonomy": {
+        "category": "Responsibilities",
+        "description": "Freedom to choose the technical approach within an agreed assignment or responsibility."
+    },
+    "Defined technical responsibility": {
+        "category": "Responsibilities",
+        "description": "Responsibility for a clearly identified part of a larger solution."
+    },
+    "Working within established architecture": {
+        "category": "Engineering environment",
+        "description": "Developing or investigating software within an existing architectural structure and conventions."
+    },
+    "Integration with existing systems": {
+        "category": "Engineering environment",
+        "description": "Connecting new or changed functionality to existing applications, services or data."
+    },
+    "Distributed development teams": {
+        "category": "Team structure",
+        "description": "Working in a development organization whose team members are based in different locations."
+    },
+    "Shared codebase": {
+        "category": "Engineering environment",
+        "description": "Working on a codebase maintained by multiple developers or teams."
+    },
+    "Collaborative technical decisions": {
+        "category": "Ways of working",
+        "description": "Discussing and agreeing technical approaches with colleagues."
+    },
+    "Direct user collaboration": {
+        "category": "Ways of working",
+        "description": "Working directly with people who use the software."
+    },
+    "Domain expert collaboration": {
+        "category": "Ways of working",
+        "description": "Working with people who contribute specialist knowledge of the business or technical domain."
+    },
+    "Implementation of supplied designs": {
+        "category": "Ways of working",
+        "description": "Translating an existing visual design into working software."
+    },
+    "Shared technical responsibility": {
+        "category": "Responsibilities",
+        "description": "Sharing responsibility for developing and maintaining software with colleagues."
+    },
+    "Incremental product development": {
+        "category": "Development practices",
+        "description": "Extending a product through successive changes to its functionality."
+    },
+    "Established application expertise": {
+        "category": "Responsibilities",
+        "description": "Bringing established knowledge of an application’s design and implementation into a shared development environment."
     }
 }

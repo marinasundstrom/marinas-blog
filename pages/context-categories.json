@@ -1,0 +1,41 @@
+{
+    "Business model": {
+        "group": "Organizational context"
+    },
+    "Engagement type": {
+        "group": "Organizational context"
+    },
+    "Business constraints": {
+        "group": "Organizational context"
+    },
+    "Development context": {
+        "group": "Product context"
+    },
+    "Product lifecycle": {
+        "group": "Product context"
+    },
+    "Software domain": {
+        "group": "Product context"
+    },
+    "Team structure": {
+        "group": "Collaboration and responsibility"
+    },
+    "Collaboration": {
+        "group": "Collaboration and responsibility"
+    },
+    "Knowledge and learning": {
+        "group": "Collaboration and responsibility"
+    },
+    "Work organization": {
+        "group": "Collaboration and responsibility"
+    },
+    "Responsibilities": {
+        "group": "Collaboration and responsibility"
+    },
+    "Engineering environment": {
+        "group": "Engineering context"
+    },
+    "Development practices": {
+        "group": "Engineering context"
+    }
+}

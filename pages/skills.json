@@ -227,8 +227,79 @@
         },
         "Rust": {
             "Comment": "I used Rust to implement the runtime and interpreter for neoCLR.",
-            "Contexts": ["Independent"],
+            "Contexts": [
+                "Independent"
+            ],
             "RelatedSkills": {}
+        },
+        "C": {
+            "Comment": "I used C in my university operating systems course.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {}
+        },
+        "Assembly programming": {
+            "Comment": "I studied assembly programming in my operating systems course.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {}
+        },
+        "X86 assembly": {
+            "Comment": "I studied x86 assembly at university.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {
+                "Assembly programming": {
+                    "Type": "SpecializationOf"
+                }
+            }
+        },
+        "MIPS assembly": {
+            "Comment": "I studied MIPS assembly at university.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {
+                "Assembly programming": {
+                    "Type": "SpecializationOf"
+                }
+            }
+        },
+        "VBScript": {
+            "Comment": "I wrote simple prompts and control flows in early scripting experiments.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Classic ASP": {
+                    "Type": "Related"
+                },
+                "HTML Applications (HTA)": {
+                    "Type": "Related"
+                }
+            },
+            "FirstDocumentedYear": 2001
+        },
+        "Visual Basic .NET": {
+            "Comment": "I experimented with Visual Basic .NET and Windows Forms in 2005.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                ".NET": {
+                    "Type": "Related"
+                },
+                "Windows Forms": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "VB.NET"
+            ],
+            "FirstDocumentedYear": 2005
         }
     },
     "Platforms and frameworks": {
@@ -326,10 +397,10 @@
             "Level": 4,
             "Comment": "Experience building HTTP integrations and backend endpoints, including enterprise search at Skanska.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
             "LastDocumentedYear": 2019,
-            "FirstDocumentedYear": 2017,
             "RelatedSkills": {
                 "ASP.NET": {
                     "Type": "PartOf"
@@ -344,13 +415,13 @@
         },
         "ASP.NET MVC": {
             "Level": 3,
-            "Comment": "Earlier experience building server-rendered web applications and business systems.",
+            "Comment": "Earlier experience building server-rendered web applications and business systems. I explored ASP.NET MVC around 2012–2013 while attempting to replace a legacy invoicing application.",
             "Contexts": [
                 "Professional",
                 "Independent"
             ],
             "LastDocumentedYear": 2016,
-            "FirstDocumentedYear": 2013,
+            "FirstDocumentedYear": 2012,
             "RelatedSkills": {
                 "ASP.NET": {
                     "Type": "PartOf"
@@ -603,9 +674,14 @@
         },
         ".NET MAUI": {
             "Level": 2,
-            "Aliases": ["MAUI", "MAUI Blazor Hybrid"],
+            "Aliases": [
+                "MAUI",
+                "MAUI Blazor Hybrid"
+            ],
             "Comment": "I built a Blazor Hybrid sample for iPhone, Android and Mac Catalyst and recorded a walkthrough of the app and its Web API.",
-            "Contexts": ["Independent"],
+            "Contexts": [
+                "Independent"
+            ],
             "FirstDocumentedYear": 2024,
             "LastDocumentedYear": 2025,
             "RelatedSkills": {
@@ -628,7 +704,9 @@
                     "Type": "Related"
                 }
             },
-            "stacks": ["dotnet-mobile"]
+            "stacks": [
+                "dotnet-mobile"
+            ]
         },
         "Xamarin.Forms": {
             "Level": 3,
@@ -745,11 +823,11 @@
         },
         "Entity Framework": {
             "Level": 1,
-            "Comment": "I used Entity Framework for data access in the Österlentracker community prototype.",
+            "Comment": "I used Entity Framework for data access in the Österlentracker community prototype. I also explored this in an unfinished invoicing application replacement around 2012–2013.",
             "Contexts": [
                 "Independent"
             ],
-            "FirstDocumentedYear": 2015,
+            "FirstDocumentedYear": 2012,
             "LastDocumentedYear": 2016,
             "RelatedSkills": {
                 "SQL": {
@@ -782,11 +860,18 @@
         },
         "WordPress": {
             "Level": 3,
-            "Link": { "Title": "Website", "Href": "https://wordpress.org/" },
+            "Link": {
+                "Title": "Website",
+                "Href": "https://wordpress.org/"
+            },
             "Comment": "I used WordPress to build Nordengren AI’s company website and integrate client sites with its commerce platform.",
-            "Contexts": ["Professional"],
+            "Contexts": [
+                "Professional"
+            ],
             "RelatedSkills": {
-                "Web development": { "Type": "UsedFor" }
+                "Web development": {
+                    "Type": "UsedFor"
+                }
             }
         },
         "Episerver": {
@@ -1041,6 +1126,96 @@
                     "Type": "Related"
                 }
             }
+        },
+        "YARP": {
+            "Comment": "I switched from Nginx to YARP in YourBrand.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Reverse Proxying": {
+                    "Type": "UsedFor"
+                }
+            }
+        },
+        "Reactive Extensions": {
+            "Comment": "I applied Reactive Extensions in the Axis speaker remote.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Reactive Programming": {
+                    "Type": "UsedFor"
+                }
+            }
+        },
+        "Active Directory": {
+            "Comment": "I configured Active Directory in a school lab.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {
+                "Windows Server": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Classic ASP": {
+            "Comment": "I explored Active Server Pages but struggled to set up the environment.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "VBScript": {
+                    "Type": "Related"
+                },
+                "Web development": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "Active Server Pages",
+                "ASP"
+            ],
+            "FirstDocumentedYear": 2001
+        },
+        "HTML Applications (HTA)": {
+            "Comment": "I wrapped web pages in desktop applications and experimented with VBScript.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "HTML": {
+                    "Type": "Related"
+                },
+                "VBScript": {
+                    "Type": "Related"
+                },
+                "Desktop application development": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "HTA"
+            ]
+        },
+        "Windows Forms": {
+            "Comment": "I explored building desktop applications with Visual Basic .NET.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                ".NET Framework": {
+                    "Type": "Related"
+                },
+                "Desktop application development": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "WinForms"
+            ],
+            "FirstDocumentedYear": 2005
         }
     },
     "System integration and messaging": {
@@ -1109,6 +1284,9 @@
             "RelatedSkills": {
                 "System Integration": {
                     "Type": "UsedFor"
+                },
+                "HTTP": {
+                    "Type": "Related"
                 }
             },
             "stacks": [
@@ -1150,24 +1328,6 @@
             "stacks": [
                 "dotnet-fullstack",
                 "system-integration"
-            ]
-        },
-        "Serial Communication": {
-            "Level": 3,
-            "Comment": "Used serial communication in hardware-facing Windows applications and independent tooling.",
-            "Contexts": [
-                "Professional",
-                "Independent"
-            ],
-            "LastDocumentedYear": 2016,
-            "FirstDocumentedYear": 2014,
-            "RelatedSkills": {
-                "Hardware Integration": {
-                    "Type": "UsedFor"
-                }
-            },
-            "stacks": [
-                "iot"
             ]
         },
         "Hardware Integration": {
@@ -1301,23 +1461,6 @@
                 "system-integration"
             ]
         },
-        "Socket Programming": {
-            "Comment": "I used StreamSocketListener and StreamSocket on UWP, and TcpListener and TcpClient on .NET Core.",
-            "Contexts": [
-                "Independent"
-            ],
-            "RelatedSkills": {
-                "Network Programming": {
-                    "Type": "Related"
-                }
-            }
-        },
-        "Network Programming": {
-            "Comment": "I built a library that let applications accept and respond to HTTP requests.",
-            "Contexts": [
-                "Independent"
-            ]
-        },
         "Consul": {
             "Comment": "I used Consul as a service registry in YourBrand and in a demonstration with two ASP.NET Core APIs.",
             "Contexts": [
@@ -1335,6 +1478,36 @@
                 "Independent"
             ],
             "FirstDocumentedYear": 2008
+        },
+        "Data Import and Export": {
+            "Comment": "I imported legacy records at HSB and packaged catalogue data and images for transfer in eShop.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "System Integration": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Data Serialization": {
+            "Comment": "I explored structured data conversion by writing a JSON parser.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "JSON": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Confluent": {
+            "Comment": "Listed in my Telavox development environment.",
+            "Contexts": [
+                "Professional"
+            ],
+            "RelatedSkills": {}
         }
     },
     "Architecture and design": {
@@ -1372,7 +1545,9 @@
             ]
         },
         "System Design": {
-            "Aliases": ["System Architecture"],
+            "Aliases": [
+                "System Architecture"
+            ],
             "Level": 4,
             "Comment": "Experience connecting application components, data, integrations and infrastructure into working systems.",
             "RelatedSkills": {},
@@ -1383,13 +1558,19 @@
         "Service Discovery": {
             "Level": 2,
             "Comment": "I explored service discovery in ASP.NET Core using Steeltoe and Consul and recorded walkthroughs in English and Swedish.",
-            "Contexts": ["Independent"],
+            "Contexts": [
+                "Independent"
+            ],
             "FirstDocumentedYear": 2024,
             "LastDocumentedYear": 2024,
             "RelatedSkills": {
-                "Distributed Systems": { "Type": "UsedFor" }
+                "Distributed Systems": {
+                    "Type": "UsedFor"
+                }
             },
-            "stacks": ["cloud-native"]
+            "stacks": [
+                "cloud-native"
+            ]
         },
         "Distributed Systems": {
             "Level": 4,
@@ -1650,6 +1831,67 @@
                     "Type": "Related"
                 }
             }
+        },
+        "Multi-tenancy": {
+            "Comment": "I directed and verified database-per-tenant changes in YourBrand.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "System Design": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Software Design": {
+            "Comment": "I studied software design at BTH and designed applications and components in professional and independent projects.",
+            "Contexts": [
+                "Education",
+                "Professional",
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Software Architecture": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Object-Oriented Programming": {
+            "Comment": "I have applied object-oriented programming and design in C# and other object-oriented languages.",
+            "Contexts": [
+                "Education",
+                "Professional",
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "SOLID Design": {
+                    "Type": "Related"
+                },
+                "Software Design": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "OOP"
+            ]
+        },
+        "Design Patterns": {
+            "Comment": "I worked with patterns including MVVM, MVC, adapters and factories.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Software Design": {
+                    "Type": "Related"
+                },
+                "MVVM": {
+                    "Type": "Related"
+                },
+                "Model–View–Controller (MVC)": {
+                    "Type": "Related"
+                }
+            }
         }
     },
     "Cloud and containers": {
@@ -1712,7 +1954,12 @@
             ]
         },
         "Azure Entra": {
-            "Aliases": ["Microsoft Entra ID", "Entra ID", "Azure Active Directory", "Azure AD"],
+            "Aliases": [
+                "Microsoft Entra ID",
+                "Entra ID",
+                "Azure Active Directory",
+                "Azure AD"
+            ],
             "Level": 2,
             "Comment": "I integrated sign-in at Nexer’s hackathon and configured managed identities for YourBrand’s Azure services.",
             "Contexts": [
@@ -1734,28 +1981,49 @@
             ]
         },
         "Azure Key Vault": {
-            "Contexts": ["Independent"],
+            "Contexts": [
+                "Independent"
+            ],
             "RelatedSkills": {
-                "Microsoft Azure": { "Type": "PartOf" }
+                "Microsoft Azure": {
+                    "Type": "PartOf"
+                }
             },
-            "stacks": ["azure"]
+            "stacks": [
+                "azure"
+            ]
         },
         "Azure App Configuration": {
-            "Contexts": ["Independent"],
+            "Contexts": [
+                "Independent"
+            ],
             "RelatedSkills": {
-                "Microsoft Azure": { "Type": "PartOf" }
+                "Microsoft Azure": {
+                    "Type": "PartOf"
+                }
             },
-            "stacks": ["azure"]
+            "stacks": [
+                "azure"
+            ]
         },
         "Azure Container Registry": {
-            "Contexts": ["Independent"],
+            "Contexts": [
+                "Independent"
+            ],
             "RelatedSkills": {
-                "Microsoft Azure": { "Type": "PartOf" }
+                "Microsoft Azure": {
+                    "Type": "PartOf"
+                }
             },
-            "stacks": ["azure"]
+            "stacks": [
+                "azure"
+            ]
         },
         "Azure SQL Database": {
-            "Contexts": ["Professional", "Independent"],
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
             "RelatedSkills": {
                 "Microsoft Azure": {
                     "Type": "PartOf"
@@ -1764,7 +2032,9 @@
                     "Type": "Related"
                 }
             },
-            "stacks": ["azure"]
+            "stacks": [
+                "azure"
+            ]
         },
         "Azure Blob Storage": {
             "Level": 2,
@@ -1887,6 +2157,9 @@
             "RelatedSkills": {
                 "Backend development": {
                     "Type": "Related"
+                },
+                "Reverse Proxying": {
+                    "Type": "UsedFor"
                 }
             },
             "stacks": [
@@ -1965,7 +2238,9 @@
             ]
         },
         "Infrastructure as Code": {
-            "Aliases": ["IaC"],
+            "Aliases": [
+                "IaC"
+            ],
             "Comment": "In CloudShell, I built SDKs that let developers define infrastructure in application code. In YourBrand, I experimented with Bicep templates to recreate Azure resources.",
             "Contexts": [
                 "Independent"
@@ -2017,7 +2292,10 @@
             ]
         },
         "Azure App Service": {
-            "Aliases": ["Azure Web Apps", "Azure Web App"],
+            "Aliases": [
+                "Azure Web Apps",
+                "Azure Web App"
+            ],
             "Level": 2,
             "Comment": "I hosted the Access Control web interface and API and deployed a web app for Nexer’s hackathon.",
             "Contexts": [
@@ -2133,6 +2411,89 @@
             "stacks": [
                 "dotnet-mobile"
             ]
+        },
+        "Database Integration": {
+            "Comment": "I connected applications to existing business systems through databases, queries and stored procedures at Nordengren AI, BRA, Teleservice and HSB.",
+            "Contexts": [
+                "Professional"
+            ],
+            "RelatedSkills": {
+                "System Integration": {
+                    "Type": "SpecializationOf"
+                },
+                "SQL": {
+                    "Type": "Related"
+                },
+                "Stored Procedures": {
+                    "Type": "Related"
+                },
+                "Legacy Modernization": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
+                "system-integration"
+            ]
+        },
+        "Data Access": {
+            "Comment": "I implemented application persistence and queries using relational databases and Entity Framework.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "SQL": {
+                    "Type": "Related"
+                },
+                "Entity Framework Core": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Relational Data Modelling": {
+            "Comment": "I designed relational data models for commerce and business applications.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Domain Modelling": {
+                    "Type": "Related"
+                },
+                "SQL": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Database Migration": {
+            "Comment": "I migrated an Access invoicing database to SQL Server around 2012–2013, helped develop database upgrade tooling at Tetra Pak and automated database migrations in the YourBrand cloud rewrite.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "SQL Server": {
+                    "Type": "Related"
+                },
+                "CI/CD": {
+                    "Type": "Related"
+                }
+            },
+            "FirstDocumentedYear": 2012
+        },
+        "Microsoft Access": {
+            "Comment": "My first database engine; I experimented with tables, forms and Northwind, and later migrated an invoicing database.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Database Migration": {
+                    "Type": "Related"
+                },
+                "Relational Data Modelling": {
+                    "Type": "Related"
+                }
+            }
         }
     },
     "DevOps and observability": {
@@ -2274,22 +2635,6 @@
         }
     },
     "Engineering practices": {
-        "Kanban method": {
-            "Level": 2,
-            "Comment": "I used Kanban with development teams at Axis, CDON and Telavox to visualise the work in progress.",
-            "Contexts": ["Professional"],
-            "FirstDocumentedYear": 2017,
-            "LastDocumentedYear": 2023,
-            "RelatedSkills": {}
-        },
-        "Scrum": {
-            "Level": 2,
-            "Comment": "I tried Scrum with my student team at Ericsson and later with development teams at CellaVision and Axis.",
-            "Contexts": ["Professional", "Education"],
-            "FirstDocumentedYear": 2012,
-            "LastDocumentedYear": 2018,
-            "RelatedSkills": {}
-        },
         "Software Quality": {
             "Level": 4,
             "Comment": "Focused on maintainability, correctness and feedback through testing, refactoring and practical design decisions.",
@@ -2374,12 +2719,13 @@
         },
         "Legacy Modernization": {
             "Level": 4,
-            "Comment": "Worked with mature systems and explored incremental modernization without wholesale replacement.",
+            "Comment": "Worked with mature systems and explored incremental modernization without wholesale replacement. I also explored this in an unfinished invoicing application replacement around 2012–2013.",
             "Contexts": [
-                "Professional"
+                "Professional",
+                "Independent"
             ],
             "LastDocumentedYear": 2016,
-            "FirstDocumentedYear": 2016,
+            "FirstDocumentedYear": 2012,
             "RelatedSkills": {
                 "Monolithic Architecture": {
                     "Type": "Related"
@@ -2485,6 +2831,55 @@
                 "dotnet-desktop",
                 "system-integration"
             ]
+        },
+        "Reactive Programming": {
+            "Comment": "I used reactive programming in the Axis speaker remote.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Reactive Extensions": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Integration Testing": {
+            "Comment": "I verified messaging flows against real infrastructure in MyServiceBus.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Software Testing": {
+                    "Type": "SpecializationOf"
+                }
+            }
+        },
+        "Unit Testing": {
+            "Comment": "I wrote unit tests in Office Weather and contributed to BankID service tests at Solid Försäkring.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Software Testing": {
+                    "Type": "SpecializationOf"
+                }
+            }
+        },
+        "Requirements Engineering": {
+            "Comment": "I worked with business requirements at Nordengren AI and defined user stories and acceptance criteria in Commuter.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Product Engineering": {
+                    "Type": "Related"
+                },
+                "Software Design": {
+                    "Type": "Related"
+                }
+            }
         }
     },
     "Specialized engineering": {
@@ -2623,7 +3018,9 @@
         },
         "Virtual machines": {
             "Comment": "In neoCLR I explored how a virtual machine verifies and executes typed bytecode.",
-            "Contexts": ["Independent"],
+            "Contexts": [
+                "Independent"
+            ],
             "RelatedSkills": {
                 "Compiler Architecture": {
                     "Type": "Related"
@@ -2654,7 +3051,10 @@
         },
         "Parsing": {
             "Comment": "I first explored parsing by writing a JSON parser in C# and returned to it when building compilers.",
-            "Contexts": ["Independent", "Education"],
+            "Contexts": [
+                "Independent",
+                "Education"
+            ],
             "FirstDocumentedYear": 2008,
             "RelatedSkills": {
                 "Compiler Architecture": {
@@ -2667,7 +3067,10 @@
             "Aliases": [
                 "Reflection"
             ],
-            "Contexts": ["Independent", "Education"],
+            "Contexts": [
+                "Independent",
+                "Education"
+            ],
             "FirstDocumentedYear": 2008,
             "RelatedSkills": {
                 ".NET": {
@@ -2755,6 +3158,28 @@
             ],
             "FirstDocumentedYear": 2015,
             "LastDocumentedYear": 2016
+        },
+        "Operating System Fundamentals": {
+            "Comment": "I studied operating systems at university, including a file-system exercise.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {
+                "Computer Architecture": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "File Systems": {
+            "Comment": "I used C# for a file-system exercise in my university operating systems course.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {
+                "Operating System Fundamentals": {
+                    "Type": "Related"
+                }
+            }
         }
     },
     "Competence areas": {
@@ -2920,6 +3345,35 @@
             "Contexts": [
                 "Independent"
             ]
+        },
+        "Business Planning": {
+            "Comment": "I was introduced to business planning in the Project & Business course at John Bauergymnasiet, taught jointly with students from the Entrepreneurship programme.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {}
+        },
+        "Web Design": {
+            "Comment": "I began designing websites with Microsoft FrontPage, studied web design using Dreamweaver at John Bauergymnasiet and later designed customer-facing websites professionally at Nordengren AI.",
+            "Contexts": [
+                "Education",
+                "Independent",
+                "Professional"
+            ],
+            "RelatedSkills": {
+                "Frontend development": {
+                    "Type": "Related"
+                },
+                "Web development": {
+                    "Type": "Related"
+                },
+                "User Experience": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
+                "web-frontend"
+            ]
         }
     },
     "Tools": {
@@ -3045,6 +3499,55 @@
                 "dotnet-backend",
                 "dotnet-fullstack"
             ]
+        },
+        "Java Swing": {
+            "Comment": "I used Java Swing to build a desktop application in my university programming course.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {
+                "Java": {
+                    "Type": "DependsOn"
+                },
+                "Desktop application development": {
+                    "Type": "UsedFor"
+                }
+            },
+            "Aliases": [
+                "Swing"
+            ]
+        },
+        "Microsoft FrontPage": {
+            "Comment": "I used FrontPage to create simple websites in a visual editor.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "HTML": {
+                    "Type": "Related"
+                },
+                "Web development": {
+                    "Type": "Related"
+                },
+                "Web Design": {
+                    "Type": "UsedFor"
+                }
+            },
+            "FirstDocumentedYear": 1999
+        },
+        "Dreamweaver": {
+            "Comment": "I used Dreamweaver in the Web Design course at John Bauergymnasiet.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {
+                "Web Design": {
+                    "Type": "UsedFor"
+                },
+                "HTML": {
+                    "Type": "Related"
+                }
+            }
         }
     },
     "Operating systems": {
@@ -3073,6 +3576,333 @@
             "stacks": [
                 "cloud-native"
             ]
+        },
+        "Windows Server": {
+            "Comment": "I configured Windows Server 2003 in a school lab.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {
+                "Windows": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "System Administration": {
+            "Comment": "I configured Windows Server and Active Directory in a school lab and installed Linux alongside Windows.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {
+                "Windows Server": {
+                    "Type": "Related"
+                },
+                "Linux": {
+                    "Type": "Related"
+                },
+                "Active Directory": {
+                    "Type": "Related"
+                }
+            }
+        }
+    },
+    "Networking and communication": {
+        "Network Programming": {
+            "Comment": "I built a library that let applications accept and respond to HTTP requests.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Computer Networking": {
+                    "Type": "Related"
+                },
+                "Networking protocols": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Socket Programming": {
+            "Comment": "I used StreamSocketListener and StreamSocket on UWP, and TcpListener and TcpClient on .NET Core.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Network Programming": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Serial Communication": {
+            "Level": 3,
+            "Comment": "Used serial communication in hardware-facing Windows applications and independent tooling.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "LastDocumentedYear": 2016,
+            "FirstDocumentedYear": 2014,
+            "RelatedSkills": {
+                "Hardware Integration": {
+                    "Type": "UsedFor"
+                }
+            },
+            "stacks": [
+                "iot"
+            ]
+        },
+        "Computer Networking": {
+            "Comment": "I studied computer networks at school and university.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {}
+        },
+        "Networking protocols": {
+            "Comment": "I studied transport protocols and applied network communication in independent projects.",
+            "Contexts": [
+                "Education",
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Computer Networking": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "TCP/IP": {
+            "Comment": "I studied TCP/IP networking and used TCP-based communication in .NET.",
+            "Contexts": [
+                "Education",
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Networking protocols": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "TCP": {
+            "Comment": "I studied TCP and used TCP sockets in my HTTP listener.",
+            "Contexts": [
+                "Education",
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "TCP/IP": {
+                    "Type": "PartOf"
+                },
+                "Socket Programming": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "UDP": {
+            "Comment": "I studied UDP and how reliable delivery can be implemented over it.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {
+                "TCP/IP": {
+                    "Type": "PartOf"
+                }
+            }
+        },
+        "HTTP": {
+            "Comment": "I implemented an HTTP listener and worked with HTTP APIs.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "TCP/IP": {
+                    "Type": "Related"
+                },
+                "REST APIs": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "IP Addressing and Subnetting": {
+            "Comment": "I learned to configure subnets and calculate address ranges.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {
+                "TCP/IP": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Network Configuration": {
+            "Comment": "I contributed to network configuration screens for Axis Door Station.",
+            "Contexts": [
+                "Education",
+                "Professional"
+            ],
+            "RelatedSkills": {
+                "Computer Networking": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Network Device Discovery": {
+            "Comment": "I implemented discovery of network speakers and smart home devices.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Network Programming": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Reverse Proxying": {
+            "Comment": "I configured reverse proxies to route requests to applications and services.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "HTTP": {
+                    "Type": "Related"
+                },
+                "Nginx": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "ZeroConf": {
+            "Comment": "I used ZeroConf to discover Axis network speakers.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Network Device Discovery": {
+                    "Type": "UsedFor"
+                }
+            }
+        }
+    },
+    "Project management and development methodologies": {
+        "Project Planning": {
+            "Comment": "I practised traditional project planning in project courses at BTH.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {}
+        },
+        "Traditional Project Management": {
+            "Comment": "I worked with a classical, plan-driven approach to organising projects during my university studies.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {
+                "Project Planning": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "Plan-driven Project Management"
+            ]
+        },
+        "Software Development Lifecycle (SDLC)": {
+            "Comment": "I encountered plan-driven software development during my university project courses.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {
+                "Software development": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "SDLC"
+            ]
+        },
+        "Waterfall Model": {
+            "Comment": "My university project courses used traditional project planning, an approach associated with the waterfall model.",
+            "Contexts": [
+                "Education"
+            ],
+            "RelatedSkills": {
+                "Software Development Lifecycle (SDLC)": {
+                    "Type": "Related"
+                },
+                "Traditional Project Management": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "Waterfall"
+            ]
+        },
+        "Agile Development": {
+            "Comment": "I encountered Scrum in my student team at Ericsson and later worked with Scrum and Kanban in professional teams.",
+            "Contexts": [
+                "Education",
+                "Professional"
+            ],
+            "RelatedSkills": {
+                "Software Development Lifecycle (SDLC)": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Scrum": {
+            "Level": 2,
+            "Comment": "I tried Scrum with my student team at Ericsson and later with development teams at CellaVision and Axis.",
+            "Contexts": [
+                "Professional",
+                "Education"
+            ],
+            "FirstDocumentedYear": 2012,
+            "LastDocumentedYear": 2018,
+            "RelatedSkills": {
+                "Agile Development": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Kanban method": {
+            "Level": 2,
+            "Comment": "I used Kanban with development teams at Axis, CDON and Telavox to visualise the work in progress.",
+            "Contexts": [
+                "Professional"
+            ],
+            "FirstDocumentedYear": 2017,
+            "LastDocumentedYear": 2023,
+            "RelatedSkills": {
+                "Agile Development": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "SAFe": {
+            "Comment": "I worked in a SAFe development environment at Tetra Pak.",
+            "Contexts": [
+                "Professional"
+            ],
+            "RelatedSkills": {
+                "Agile Development": {
+                    "Type": "Related"
+                }
+            },
+            "Aliases": [
+                "Scaled Agile Framework"
+            ]
+        },
+        "Iterative Development": {
+            "Comment": "I evolve independent software projects through repeated design, implementation, feedback and verification.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Agile Development": {
+                    "Type": "Related"
+                },
+                "Software development": {
+                    "Type": "Related"
+                }
+            }
         }
     }
 }

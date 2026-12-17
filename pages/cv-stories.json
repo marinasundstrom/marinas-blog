@@ -1,11 +1,22 @@
 {
     "osterlentracker-sms-alerts": {
         "title": "Sending lightning alerts from a Raspberry Pi",
-        "topics": ["Hardware integration", "Logging"],
+        "topics": [
+            "Hardware integration",
+            "Logging"
+        ],
         "period": "2015–2016",
         "sortDate": "2016",
-        "projects": ["independent:osterlentracker-sms", "independent:osterlentracker"],
-        "skills": ["C#", "Hardware Integration", "Serial Communication", "Linux"],
+        "projects": [
+            "independent:osterlentracker-sms",
+            "independent:osterlentracker"
+        ],
+        "skills": [
+            "C#",
+            "Hardware Integration",
+            "Serial Communication",
+            "Linux"
+        ],
         "paragraphs": [
             "When I rewrote Österlentracker’s SMS service in C#, I ported a task queue from JavaScript to handle outgoing messages. I used Mono to run the service on Linux on my Raspberry Pi and sent AT commands to the GSM modem over a serial connection.",
             "One day, the person running Österlentracker asked me how many text messages we’d sent on a particular occasion. I couldn’t tell him. I’d kept the logs in the same folder as the application and had accidentally deleted them.",
@@ -55,9 +66,16 @@
     },
     "tplink-refactoring": {
         "title": "A refactoring that never made it into Git",
-        "topics": ["Refactoring"],
-        "projects": ["independent:tplink-smarthome"],
-        "skills": ["Refactoring", "SOLID Design"],
+        "topics": [
+            "Refactoring"
+        ],
+        "projects": [
+            "independent:tplink-smarthome"
+        ],
+        "skills": [
+            "Refactoring",
+            "SOLID Design"
+        ],
         "paragraphs": [
             "I think the way we structured the camera management software at Axis influenced how I approached my own TP-Link client. I went back to the library and refactored it using SOLID principles.",
             "If you look through the repository, you won’t find that version. I accidentally discarded the changes in Git."
@@ -65,8 +83,13 @@
     },
     "hsb-standardisation": {
         "title": "Learning to appreciate standardisation",
-        "topics": ["Standardisation", "Cross-team collaboration"],
-        "experiences": ["experience:HSB:2022-04-20:Software Developer"],
+        "topics": [
+            "Standardisation",
+            "Cross-team collaboration"
+        ],
+        "experiences": [
+            "experience:HSB:2022-04-20:Software Developer"
+        ],
         "paragraphs": [
             "I remember finding the uniform structure of the services somewhat repetitive. Over time, I came to appreciate the value of that consistency in a project involving several development teams.",
             "When services follow a recognisable structure, it becomes easier for developers to move between them and understand where things belong.",
@@ -75,7 +98,10 @@
     },
     "yourbrand-local-development": {
         "title": "How much of a distributed system can I run locally?",
-        "topics": ["Developer experience", "Local development"],
+        "topics": [
+            "Developer experience",
+            "Local development"
+        ],
         "period": "2022–2024",
         "sortDate": "2024-03",
         "projects": [
@@ -83,7 +109,14 @@
             "independent:yourbrand",
             "experience:HSB:2022-04-20:Software Developer:project:0:Apartment ownership transfer"
         ],
-        "skills": ["Developer Experience", "Docker", "Docker Compose", "MassTransit", "RabbitMQ", "Azure Service Bus"],
+        "skills": [
+            "Developer Experience",
+            "Docker",
+            "Docker Compose",
+            "MassTransit",
+            "RabbitMQ",
+            "Azure Service Bus"
+        ],
         "perspectives": {
             "experience:HSB:2022-04-20:Software Developer:project:0:Apartment ownership transfer": {
                 "title": "Debugging a service across team boundaries",
@@ -115,9 +148,19 @@
     },
     "yourbrand-cart-scaling": {
         "title": "Deciding when to start a service",
-        "topics": ["System design", "Cloud scaling"],
-        "projects": ["independent:yourbrand-cloud"],
-        "skills": ["System Design", "Azure Container Apps", "Azure Service Bus", "SignalR"],
+        "topics": [
+            "System design",
+            "Cloud scaling"
+        ],
+        "projects": [
+            "independent:yourbrand-cloud"
+        ],
+        "skills": [
+            "System Design",
+            "Azure Container Apps",
+            "Azure Service Bus",
+            "SignalR"
+        ],
         "paragraphs": [
             "Opening a product page in the YourBrand store didn’t necessarily mean anyone needed the cart service. I deployed each domain service as a separate Azure Container App so it could scale down to zero independently of the others.",
             "The question was what would start it again. Some requests came directly from a client. Others arrived as messages from another service. For example, when a request to look up a shopping cart landed in an Azure Service Bus queue, Azure Container Apps started an instance of the cart service. In my setup it was usually ready in about a second.",
@@ -126,9 +169,18 @@
     },
     "yourbrand-cloud-costs": {
         "title": "Why the Azure bill grew while the store was idle",
-        "topics": ["Operating costs", "Database polling"],
-        "projects": ["independent:yourbrand-cloud"],
-        "skills": ["Microsoft Azure", "Azure SQL Database", "Azure Container Apps"],
+        "topics": [
+            "Operating costs",
+            "Database polling"
+        ],
+        "projects": [
+            "independent:yourbrand-cloud"
+        ],
+        "skills": [
+            "Microsoft Azure",
+            "Azure SQL Database",
+            "Azure Container Apps"
+        ],
         "paragraphs": [
             "I expected the cost of running the YourBrand store to drop when nobody was using it. But one service kept querying an Azure SQL database every few seconds. I was paying for database activity around the clock, and the container app never scaled down to zero.",
             "It was a lot of money for a personal project. I’m still grateful to the Azure support team for waiving most of the charge.",
@@ -137,11 +189,18 @@
     },
     "testing-blis-messenger": {
         "title": "Testing BLIS Messenger from desktop to pager",
-        "topics": ["End-to-end testing"],
+        "topics": [
+            "End-to-end testing"
+        ],
         "period": "2014",
         "sortDate": "2014",
-        "experiences": ["experience:Teleservice Skåne AB:2014-01-01:Software Developer"],
-        "skills": ["Hardware Integration", "Desktop application development"],
+        "experiences": [
+            "experience:Teleservice Skåne AB:2014-01-01:Software Developer"
+        ],
+        "skills": [
+            "Hardware Integration",
+            "Desktop application development"
+        ],
         "paragraphs": [
             "During my internship at Teleservice, the product specialist would sometimes sit down beside me and sketch what he had in mind. He knew how the equipment was installed and what the person carrying a pager needed to see. I could turn his sketch into something we could try.",
             "We’d send a message from BLIS Messenger through the BLIS BOSS controller and compare the text on my screen with what arrived on a TETRA terminal on the Rakel network or a POCSAG pager. With the device in hand, we could talk through what we saw there and then.",
@@ -151,9 +210,18 @@
     },
     "teleservice-support-systems": {
         "title": "Beyond the broadband register",
-        "topics": ["Internal tools", "System integration"],
-        "experiences": ["experience:Teleservice Skåne AB:2014-08-01:System Developer"],
-        "skills": ["System Integration", "Web development", "Node.js"],
+        "topics": [
+            "Internal tools",
+            "System integration"
+        ],
+        "experiences": [
+            "experience:Teleservice Skåne AB:2014-08-01:System Developer"
+        ],
+        "skills": [
+            "System Integration",
+            "Web development",
+            "Node.js"
+        ],
         "paragraphs": [
             "Working on the broadband register, I got used to thinking in terms of customers and their connections. My colleagues in support had a wider view. A ticket might concern a fibre connection, but it could just as easily be about an IT service we managed for a business or a municipality.",
             "I helped connect the broadband register to the ticketing system.",
@@ -162,7 +230,10 @@
     },
     "blis-programmer": {
         "title": "From an Excel worksheet to BLIS Programmer",
-        "topics": ["Modernization", "Technician tools"],
+        "topics": [
+            "Modernization",
+            "Technician tools"
+        ],
         "projects": [
             "experience:Teleservice Skåne AB:2014-01-01:Software Developer:project:1:BLIS Programmer"
         ],
@@ -186,10 +257,22 @@
     },
     "axis-r-and-d-team": {
         "title": "Being part of the R&D team as a consultant",
-        "topics": ["Teamwork", "Product development"],
-        "experiences": ["experience:AXIS Communications:2017-05-01:Web Developer"],
-        "projects": ["experience:AXIS Communications:2017-05-01:Web Developer:project:1:Door Station"],
-        "skills": ["Product Engineering", "Frontend development", "React", "Redux"],
+        "topics": [
+            "Teamwork",
+            "Product development"
+        ],
+        "experiences": [
+            "experience:AXIS Communications:2017-05-01:Web Developer"
+        ],
+        "projects": [
+            "experience:AXIS Communications:2017-05-01:Web Developer:project:1:Door Station"
+        ],
+        "skills": [
+            "Product Engineering",
+            "Frontend development",
+            "React",
+            "Redux"
+        ],
         "paragraphs": [
             "What I remember most about working in Axis New Business is how easy it was to join in. I was there on a consulting assignment, and my colleagues included me in discussions about the products as readily as they did in discussions about the code.",
             "My part was the web interface. On the access controllers, that meant working out which settings an installer needed for a particular lock. On the Door Station, we were building a new installer interface in React. In both cases I needed to understand what the device could do and how someone would use it.",
@@ -199,9 +282,17 @@
     },
     "axis-trying-scrum": {
         "title": "Trying Scrum as a team",
-        "topics": ["Agile development", "Knowledge sharing"],
-        "experiences": ["experience:AXIS Communications:2017-05-01:Web Developer"],
-        "skills": ["Scrum", "Kanban method"],
+        "topics": [
+            "Agile development",
+            "Knowledge sharing"
+        ],
+        "experiences": [
+            "experience:AXIS Communications:2017-05-01:Web Developer"
+        ],
+        "skills": [
+            "Scrum",
+            "Kanban method"
+        ],
         "paragraphs": [
             "When I joined the R&D team at Axis New Business, we were trying out Scrum. We held daily stand-ups, planned our work together and demonstrated what we had been working on. When the team was below full strength, for example during the holidays, we defaulted to Kanban.",
             "I particularly enjoyed the demos. They gave me an opportunity to see what my teammates had been working on and understand how our individual contributions fitted together. Seeing the progress we were making as a team was motivating."
@@ -209,8 +300,13 @@
     },
     "axis-demos-and-fika": {
         "title": "Fika and a game of brännboll",
-        "topics": ["Team culture", "Belonging"],
-        "experiences": ["experience:AXIS Communications:2017-05-01:Web Developer"],
+        "topics": [
+            "Team culture",
+            "Belonging"
+        ],
+        "experiences": [
+            "experience:AXIS Communications:2017-05-01:Web Developer"
+        ],
         "paragraphs": [
             "Some of my fondest memories from Axis are of the time we spent together as a team.",
             "We often had lunch together and took breaks for fika, the Swedish tradition of getting together over coffee. We also organised activities outside work. On one occasion, we played brännboll, a Swedish bat-and-ball game, and had a few beers.",
@@ -219,7 +315,10 @@
     },
     "axis-door-locks": {
         "title": "What does the installer need to see?",
-        "topics": ["Hardware integration", "Cross-team collaboration"],
+        "topics": [
+            "Hardware integration",
+            "Cross-team collaboration"
+        ],
         "projects": [
             "experience:AXIS Communications:2017-05-01:Web Developer:project:0:Physical access control"
         ],
@@ -235,7 +334,10 @@
     },
     "blazor-application-structure": {
         "title": "Getting started with Blazor together",
-        "topics": ["Application design", "Knowledge sharing"],
+        "topics": [
+            "Application design",
+            "Knowledge sharing"
+        ],
         "period": "Early 2025",
         "sortDate": "2025",
         "projects": [
@@ -254,16 +356,26 @@
     },
     "coffee-shop-to-nordengren": {
         "title": "How Showroom and Coffee Shop led to two roles",
-        "topics": ["E-commerce", "Modernization"],
+        "topics": [
+            "E-commerce",
+            "Modernization"
+        ],
         "period": "2020",
         "sortDate": "2020-05",
-        "experiences": ["experience:Nordengren AI:2020-02-01:Software Developer", "experience:Nordengren AI:2020-05-01:Senior Software Developer"],
+        "experiences": [
+            "experience:Nordengren AI:2020-02-01:Software Developer",
+            "experience:Nordengren AI:2020-05-01:Senior Software Developer"
+        ],
         "projects": [
             "experience:Nordengren AI:2020-02-01:Software Developer:project:commerce-modernization",
             "independent:coffee-shop",
             "independent:showroom"
         ],
-        "skills": ["Blazor", "Legacy Modernization", "Full-Stack Development"],
+        "skills": [
+            "Blazor",
+            "Legacy Modernization",
+            "Full-Stack Development"
+        ],
         "perspectives": {
             "experience:Nordengren AI:2020-02-01:Software Developer": {
                 "title": "Showing what I could build behind the screens",
@@ -314,11 +426,18 @@
     },
     "nordengren-good-enough": {
         "title": "Deciding when the software was good enough",
-        "topics": ["Business priorities", "Iterative development"],
+        "topics": [
+            "Business priorities",
+            "Iterative development"
+        ],
         "period": "2020–2021",
         "sortDate": "2021-09",
-        "experiences": ["experience:Nordengren AI:2020-05-01:Senior Software Developer"],
-        "skills": ["Product Engineering"],
+        "experiences": [
+            "experience:Nordengren AI:2020-05-01:Senior Software Developer"
+        ],
+        "skills": [
+            "Product Engineering"
+        ],
         "paragraphs": [
             "The owner spoke to our clients, so I usually heard what they needed from him. I enjoyed talking through his ideas with him. The workload could be heavy, though, especially when priorities shifted quickly.",
             "We offered the platform as a service. Sometimes I could still see things I wanted to improve when the owner decided it was “good enough” for a client to start using it. He knew what they were waiting for and what could wait until the next release.",
@@ -327,9 +446,16 @@
     },
     "chef-storefront-design": {
         "title": "Designing for someone who came for a recipe",
-        "topics": ["Interface design", "E-commerce"],
-        "projects": ["experience:Nordengren AI:2020-05-01:Senior Software Developer:project:chef-storefront-design"],
-        "skills": ["User Experience"],
+        "topics": [
+            "Interface design",
+            "E-commerce"
+        ],
+        "projects": [
+            "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:chef-storefront-design"
+        ],
+        "skills": [
+            "User Experience"
+        ],
         "paragraphs": [
             "What I enjoyed about designing a storefront for a chef was thinking about the different reasons someone might visit. If I came looking for something to cook, how would I discover the chef’s products without losing my place in the recipe?",
             "The exercise helped me put my finger on what I enjoy about software development. I like having a concrete business problem to solve and the creative freedom to work out how the interface should look and feel."
@@ -337,7 +463,10 @@
     },
     "nordengren-customer-onboarding": {
         "title": "Signing an insurance policy with BankID",
-        "topics": ["Digital signing", "Authentication"],
+        "topics": [
+            "Digital signing",
+            "Authentication"
+        ],
         "projects": [
             "experience:Nordengren AI:2020-02-01:Software Developer:project:0:Insurance commerce website"
         ],
@@ -362,7 +491,10 @@
     },
     "solid-my-pages": {
         "title": "Testing BankID sign-in for My Pages",
-        "topics": ["Authentication", "Unit testing"],
+        "topics": [
+            "Authentication",
+            "Unit testing"
+        ],
         "projects": [
             "experience:Solid Försäkring:2025-01-20:Software Developer:project:0:My Pages"
         ],
@@ -380,7 +512,9 @@
     },
     "mapping-telavox": {
         "title": "Mapping the monolith",
-        "topics": ["Architecture documentation"],
+        "topics": [
+            "Architecture documentation"
+        ],
         "period": "2023",
         "sortDate": "2023",
         "projects": [
@@ -399,10 +533,17 @@
     },
     "customer-invoices": {
         "title": "Generating PDF invoices with Razor",
-        "topics": ["Document generation"],
+        "topics": [
+            "Document generation"
+        ],
         "period": "2020–2021",
         "sortDate": "2021",
-        "timelinePeriods": [{"start": 2020, "end": 2021}],
+        "timelinePeriods": [
+            {
+                "start": 2020,
+                "end": 2021
+            }
+        ],
         "projects": [
             "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform"
         ],
@@ -439,10 +580,16 @@
     },
     "raven-language-design": {
         "title": "Trying out language ideas in Raven",
-        "topics": ["Language design"],
+        "topics": [
+            "Language design"
+        ],
         "period": "Since late 2024",
         "sortDate": "2024-11",
-        "timelinePeriods": [{"start": 2024}],
+        "timelinePeriods": [
+            {
+                "start": 2024
+            }
+        ],
         "projects": [
             "independent:raven"
         ],
@@ -456,10 +603,16 @@
     },
     "raven-coding-agents": {
         "title": "Working with coding agents on the Raven compiler",
-        "topics": ["AI-assisted development"],
+        "topics": [
+            "AI-assisted development"
+        ],
         "period": "Since 2025",
         "sortDate": "2025",
-        "timelinePeriods": [{"start": 2025}],
+        "timelinePeriods": [
+            {
+                "start": 2025
+            }
+        ],
         "projects": [
             "independent:raven"
         ],
@@ -475,7 +628,9 @@
     },
     "charging-prototype": {
         "title": "The mobile side of a charging prototype",
-        "topics": ["Prototyping"],
+        "topics": [
+            "Prototyping"
+        ],
         "period": "January–August 2012",
         "sortDate": "2012-08",
         "projects": [
@@ -510,7 +665,9 @@
     },
     "checked-exceptions": {
         "title": "Checking exceptions without changing C#",
-        "topics": ["Static analysis"],
+        "topics": [
+            "Static analysis"
+        ],
         "period": "November 2024",
         "sortDate": "2024-11",
         "projects": [
@@ -527,9 +684,17 @@
     },
     "accounting-app-to-finance-app": {
         "title": "Designing the bookkeeping screen",
-        "topics": ["Bookkeeping", "Interface design"],
-        "projects": ["independent:finance-app"],
-        "skills": ["Domain Modelling", "User Experience"],
+        "topics": [
+            "Bookkeeping",
+            "Interface design"
+        ],
+        "projects": [
+            "independent:finance-app"
+        ],
+        "skills": [
+            "Domain Modelling",
+            "User Experience"
+        ],
         "paragraphs": [
             "I started with the Swedish BAS chart of accounts. When someone entered a transaction, how could I show them which accounts it affected?",
             "I read up on bookkeeping and looked at how Bokio and Fortnox presented it to the person entering a transaction. As I modelled accounts, vouchers and entries, I used those examples to decide what to show on the bookkeeping screen.",
@@ -539,11 +704,18 @@
     },
     "point-of-sale-receipts": {
         "title": "What goes on a receipt?",
-        "topics": ["Point of sale", "Information design"],
+        "topics": [
+            "Point of sale",
+            "Information design"
+        ],
         "period": "Summer 2021",
         "sortDate": "2021",
-        "projects": ["independent:point-of-sale"],
-        "skills": ["User Experience"],
+        "projects": [
+            "independent:point-of-sale"
+        ],
+        "skills": [
+            "User Experience"
+        ],
         "paragraphs": [
             "I spent a surprising amount of time looking at receipts that summer. I was working on my point-of-sale app, and I wanted the receipt it produced to look like one I might actually get at a till.",
             "Whenever I went shopping, I’d look at what that particular shop had put on the receipt. Comparing receipts from different shops around Sweden helped me decide which details to include on mine."
@@ -551,9 +723,19 @@
     },
     "configuring-products": {
         "title": "When is a product choice a variant?",
-        "topics": ["Product configuration", "Domain modelling"],
-        "projects": ["independent:product-catalog"],
-        "skills": ["Domain Modelling", "User Experience", "Blazor", "ASP.NET Core"],
+        "topics": [
+            "Product configuration",
+            "Domain modelling"
+        ],
+        "projects": [
+            "independent:product-catalog"
+        ],
+        "skills": [
+            "Domain Modelling",
+            "User Experience",
+            "Blazor",
+            "ASP.NET Core"
+        ],
         "paragraphs": [
             "I often went out to eat on my own. I’d sit there thinking about whatever I was building at the time. When I could order on my phone, I’d find myself looking at the restaurant’s app or website and thinking about how I’d build the same screen.",
             "Those ordering screens gave me ideas for Product Catalog that I later carried into eShop and YourBrand.",
@@ -563,9 +745,16 @@
     },
     "reporting-time-as-a-subcontractor": {
         "title": "Reporting the same hours to several companies",
-        "topics": ["Consulting", "Time reporting"],
-        "projects": ["independent:time-report"],
-        "skills": ["Domain Modelling"],
+        "topics": [
+            "Consulting",
+            "Time reporting"
+        ],
+        "projects": [
+            "independent:time-report"
+        ],
+        "skills": [
+            "Domain Modelling"
+        ],
         "paragraphs": [
             "As a subcontractor, I sometimes had to report the same hours to several companies involved in an assignment. I’d finish one timesheet and then sit down to enter the same information all over again.",
             "I worked backwards from the person filling in the timesheet. Which projects did they belong to? What activities could they report time against on each one? In the model I ended up with, each time entry belonged to an activity."
@@ -573,13 +762,27 @@
     },
     "bringing-apps-together": {
         "title": "How the separate applications became YourBrand",
-        "topics": ["Business systems", "Application integration"],
+        "topics": [
+            "Business systems",
+            "Application integration"
+        ],
         "period": "2021–2022",
         "sortDate": "2022",
-        "timelinePeriods": [{"start": 2021, "end": 2022}],
-        "experiences": ["experience:Skymill:2021-12-16:Software Engineer"],
-        "projects": ["independent:yourbrand"],
-        "skills": ["System Design"],
+        "timelinePeriods": [
+            {
+                "start": 2021,
+                "end": 2022
+            }
+        ],
+        "experiences": [
+            "experience:Skymill:2021-12-16:Software Engineer"
+        ],
+        "projects": [
+            "independent:yourbrand"
+        ],
+        "skills": [
+            "System Design"
+        ],
         "perspectives": {
             "experience:Skymill:2021-12-16:Software Engineer": {
                 "title": "How consulting gave me a starting point for YourBrand",
@@ -597,9 +800,17 @@
     },
     "forking-eshop": {
         "title": "Why I forked YourBrand and later merged eShop back in",
-        "topics": ["E-commerce", "Domain modelling"],
-        "projects": ["independent:eshop", "independent:yourbrand"],
-        "skills": ["Domain Modelling"],
+        "topics": [
+            "E-commerce",
+            "Domain modelling"
+        ],
+        "projects": [
+            "independent:eshop",
+            "independent:yourbrand"
+        ],
+        "skills": [
+            "Domain Modelling"
+        ],
         "perspectives": {
             "independent:yourbrand": {
                 "title": "Bringing sales and ordering back into YourBrand",
@@ -617,11 +828,21 @@
     },
     "showroom-to-yourbrand": {
         "title": "From Showroom to YourBrand",
-        "topics": ["Modernization", "Code reuse"],
+        "topics": [
+            "Modernization",
+            "Code reuse"
+        ],
         "period": "2018–2022",
         "sortDate": "2022",
-        "timelinePeriods": [{"start": 2018, "end": 2022}],
-        "experiences": ["experience:ESSIQ AB:2018-04-01:Software Engineer"],
+        "timelinePeriods": [
+            {
+                "start": 2018,
+                "end": 2022
+            }
+        ],
+        "experiences": [
+            "experience:ESSIQ AB:2018-04-01:Software Engineer"
+        ],
         "projects": [
             "independent:showroom",
             "independent:yourbrand"
@@ -662,10 +883,21 @@
     },
     "recurring-orders": {
         "title": "Modelling recurring orders",
-        "topics": ["Domain modelling"],
+        "topics": [
+            "Domain modelling"
+        ],
         "period": "2020–2021 and 2024–2025",
         "sortDate": "2025",
-        "timelinePeriods": [{"start": 2020, "end": 2021}, {"start": 2024, "end": 2025}],
+        "timelinePeriods": [
+            {
+                "start": 2020,
+                "end": 2021
+            },
+            {
+                "start": 2024,
+                "end": 2025
+            }
+        ],
         "projects": [
             "independent:yourbrand",
             "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform"
@@ -677,6 +909,71 @@
             "When a subscription comes due, should the system create another delivery or a new order? I used both approaches in different projects.",
             "On the commerce platform I built for Nordengren AI, I attached the subscription to an order. Each time it came due, the system generated another delivery for that order.",
             "When I revisited subscriptions in YourBrand, I had the system copy the relevant details from the original order into a new one. Each occurrence then had its own order."
+        ]
+    },
+    "early-explorations": {
+        "title": "Early explorations in programming",
+        "topics": [
+            "Learning",
+            "Early programming"
+        ],
+        "period": "1999–2005",
+        "sortDate": "2005",
+        "timelinePeriods": [
+            {
+                "start": 1999,
+                "end": 2005
+            }
+        ],
+        "projects": [],
+        "skills": [
+            "Microsoft FrontPage",
+            "Microsoft Access",
+            "VBScript",
+            "Classic ASP",
+            "HTML Applications (HTA)",
+            "Visual Basic .NET",
+            "Windows Forms"
+        ],
+        "paragraphs": [
+            "Before we had internet access at home, I discovered software through computer magazines and the CDs that came with them. Around 1999, I started making simple websites in Microsoft FrontPage, arranging text, images and tables in its visual editor without really knowing how the web worked.",
+            "Microsoft Access was my first encounter with a database engine. I experimented with tables and particularly enjoyed designing forms. I also explored the Northwind sample database.",
+            "Around 2001, I started experimenting with VBScript, writing simple prompts and control flows. I wrapped web pages in HTML Applications (HTA) so they could run as desktop applications. Through the father of one of my sister’s friends, I also got hold of a book about Active Server Pages. I found it difficult to get ASP running on my own computer.",
+            "When we got broadband in 2005, I began experimenting with Visual Basic .NET and Windows Forms. I was still unfamiliar with basic programming concepts, even though I had already used some of them in my scripts. At the time, I did not even know what a variable was."
+        ]
+    },
+    "early-invoicing-modernization": {
+        "title": "My first attempt at modernising an invoicing application",
+        "topics": [
+            "Modernization",
+            "Learning",
+            "Business systems"
+        ],
+        "period": "Around 2012–2013",
+        "sortDate": "2013",
+        "timelinePeriods": [
+            {
+                "start": 2012,
+                "end": 2013
+            }
+        ],
+        "projects": [
+            "independent:invoicing-modernization"
+        ],
+        "skills": [
+            "C#",
+            ".NET",
+            "Microsoft Access",
+            "SQL Server",
+            "Entity Framework",
+            "ASP.NET MVC",
+            "Database Migration",
+            "Legacy Modernization"
+        ],
+        "paragraphs": [
+            "My dad’s employer had a custom invoicing application built in an older version of Visual Basic, with a Microsoft Access database. He first asked me to get the old application working again. The development environment was no longer supported, and around 2012 or 2013 he asked me to try building a replacement around the existing database.",
+            "I managed to migrate the Access database to SQL Server and create Entity Framework models for the data. I explored building a web-based replacement using ASP.NET MVC, but got stuck when it came to designing the application itself. Migrating the database and creating the data models had been relatively straightforward compared to designing a complete application around them.",
+            "At the time, I lacked both the experience of designing larger applications and the motivation to work through all the details of the user interface and business workflows. I never finished the replacement. Looking back, it is interesting how often I would return to similar problems in my professional work."
         ]
     }
 }

@@ -15,7 +15,7 @@
         "System Integration",
         "Software Architecture",
         "Product Engineering",
-        "Full-stack development"
+        "Full-Stack Development"
     ],
     "companyProfiles": {
         "Solid Försäkring": {
@@ -80,15 +80,28 @@
     },
     "companyAliases": {
         "Tedsys AB": [
-            { "name": "Tedkomp", "relationship": "Parent group and trademark" }
+            {
+                "name": "Tedkomp",
+                "relationship": "Parent group and trademark"
+            }
         ]
     },
     "companyContexts": {
-        "Itm8": { "Consultancy": {} },
-        "Nexer Group": { "Consultancy": {} },
-        "Skymill": { "Consultancy": {} },
-        "ESSIQ AB": { "Consultancy": {} },
-        "Tedsys AB": { "Consultancy": {} }
+        "Itm8": {
+            "Consultancy": {}
+        },
+        "Nexer Group": {
+            "Consultancy": {}
+        },
+        "Skymill": {
+            "Consultancy": {}
+        },
+        "ESSIQ AB": {
+            "Consultancy": {}
+        },
+        "Tedsys AB": {
+            "Consultancy": {}
+        }
     },
     "people": {
         "person-01": {
@@ -114,7 +127,9 @@
             "title": "Software Developer",
             "contexts": {
                 "Small team": {},
-                "Knowledge sharing": { "comment": "Helped colleagues adopt Blazor while setting up the application structure." },
+                "Knowledge sharing": {
+                    "comment": "Helped colleagues adopt Blazor while setting up the application structure."
+                },
                 "Product development": {},
                 "Greenfield development": {},
                 "Customer self-service": {}
@@ -157,7 +172,9 @@
                         "Small team": {},
                         "Greenfield development": {},
                         "Customer self-service": {},
-                        "Knowledge sharing": { "comment": "Helped the team get started with Blazor." },
+                        "Knowledge sharing": {
+                            "comment": "Helped the team get started with Blazor."
+                        },
                         "Product development": {}
                     },
                     "description": "I built the screens and worked on the APIs that let customers sign in with BankID and view their insurance policies.",
@@ -206,6 +223,9 @@
                         },
                         "Authentication": {
                             "description": "Implemented secure customer authentication using BankID."
+                        },
+                        "Unit Testing": {
+                            "description": "Helped write unit tests for BankID services."
                         }
                     }
                 }
@@ -256,8 +276,12 @@
             "title": "Software Developer",
             "contexts": {
                 "Business systems": {},
-                "Knowledge sharing": { "comment": "Shared architecture diagrams with colleagues in Confluence." },
-                "Modernization": { "comment": "Mapped the existing monolith’s architecture and documented it in Confluence." },
+                "Knowledge sharing": {
+                    "comment": "Shared architecture diagrams with colleagues in Confluence."
+                },
+                "Modernization": {
+                    "comment": "Mapped the existing monolith’s architecture and documented it in Confluence."
+                },
                 "Established product": {},
                 "Kanban": {},
                 "Communication systems": {}
@@ -400,7 +424,9 @@
                 "Commerce platforms": {},
                 "Small team": {},
                 "Kanban": {},
-                "Product development": { "comment": "Improved product pages and the flow of product information through the marketplace." },
+                "Product development": {
+                    "comment": "Improved product pages and the flow of product information through the marketplace."
+                },
                 "Business systems": {},
                 "Continuous delivery": {}
             },
@@ -492,7 +518,9 @@
                     "role": "Participant",
                     "period": "2022",
                     "note": "I tried Azure Functions in a workshop before Nexer’s internal hackathon.",
-                    "skills": ["Azure Functions"]
+                    "skills": [
+                        "Azure Functions"
+                    ]
                 }
             ],
             "skills": {
@@ -510,7 +538,9 @@
                     "title": "Nexer Azure Hackathon – Building a business application in two days",
                     "startDate": "2022-04",
                     "endDate": "2022-04",
-                    "contexts": { "Prototyping": {} },
+                    "contexts": {
+                        "Prototyping": {}
+                    },
                     "description": "I contributed the application structure, backend and Azure deployment for our team’s winning entry at Nexer’s internal hackathon.",
                     "longDescription": "We had two days to turn a business case into a working application. One of the requirements was to make use of Azure services.\n\nI had a head start through my work on YourBrand. I brought along code and ideas from that project and put together the foundation of a Blazor application using MudBlazor. A teammate took over the frontend and developed it further while I concentrated on the backend and infrastructure.\n\nI deployed our ASP.NET Core application to Azure App Service, connected it to an Azure SQL database and integrated authentication through Azure Active Directory.\n\nBy the end of the second day, we could demonstrate the entire application running in Azure, from signing in to working with the data. That was one of the things that impressed the judges and helped us win the hackathon.",
                     "skills": {
@@ -532,9 +562,13 @@
                         "Azure DevOps": {
                             "description": "We used Azure DevOps for source control during the hackathon."
                         },
-                        "Blazor": { "keySkill": true },
+                        "Blazor": {
+                            "keySkill": true
+                        },
                         "MudBlazor": {},
-                        "ASP.NET Core": { "keySkill": true },
+                        "ASP.NET Core": {
+                            "keySkill": true
+                        },
                         "C#": {},
                         ".NET": {}
                     }
@@ -550,7 +584,9 @@
                 "Business systems": {},
                 "Small team": {},
                 "Cross-team collaboration": {},
-                "Modernization": { "comment": "Worked with legacy database imports and service integrations for the new ownership-transfer process." },
+                "Modernization": {
+                    "comment": "Worked with legacy database imports and service integrations for the new ownership-transfer process."
+                },
                 "Business process automation": {}
             },
             "employmentType": "Contract",
@@ -616,6 +652,13 @@
                         },
                         "Backend development": {
                             "description": "Contributed to backend services for apartment ownership transfer."
+                        },
+                        "Database Integration": {
+                            "description": "Imported records from existing databases into the modern business system.",
+                            "keySkill": true
+                        },
+                        "Data Import and Export": {
+                            "description": "Imported legacy database records."
                         }
                     }
                 }
@@ -718,9 +761,13 @@
             "contexts": {
                 "Business systems": {},
                 "Commerce platforms": {},
-                "Direct collaboration with business owners": { "comment": "The business owner set priorities for the development work." },
+                "Direct collaboration with business owners": {
+                    "comment": "The business owner set priorities for the development work."
+                },
                 "Sole developer": {},
-                "End-to-end responsibility": { "comment": "Worked directly with the business owner on requirements, architecture, data models and customer-facing applications." }
+                "End-to-end responsibility": {
+                    "comment": "Worked directly with the business owner on requirements, architecture, data models and customer-facing applications."
+                }
             },
             "employmentType": "Full-time",
             "company": "Nordengren AI",
@@ -757,13 +804,18 @@
                     "description": "Introduced Git into the development workflow."
                 },
                 "PHP": {},
-                "MySQL": {}
+                "MySQL": {},
+                "Requirements Engineering": {
+                    "description": "Worked directly with the business owner on requirements for the commerce platform."
+                }
             },
             "projects": [
                 {
                     "id": "0:Commerce and business platform",
                     "title": "Commerce and business management platform",
-                    "highlightedRelationships": ["clientCaseFor:reverse"],
+                    "highlightedRelationships": [
+                        "clientCaseFor:reverse"
+                    ],
                     "influencedBy": {
                         "experience:Nordengren AI:2020-02-01:Software Developer:project:commerce-modernization": "I first explored the owner’s plans for rebuilding his sales system by connecting a new storefront to the old database. When I joined Nordengren AI full time, I designed the new platform around orders, subscriptions and invoicing.",
                         "independent:showroom": "In Showroom I gave each task its own request and handler. I drew on that approach when designing the commerce platform at Nordengren AI."
@@ -821,6 +873,11 @@
                         },
                         "Frontend development": {
                             "description": "Developed customer-facing applications."
+                        },
+                        "Data Access": {},
+                        "Relational Data Modelling": {
+                            "description": "Designed data models for the commerce platform using Entity Framework Core and SQL Server.",
+                            "keySkill": true
                         }
                     },
                     "businessArea": "Commerce & Business Operations"
@@ -846,12 +903,17 @@
                         }
                     ],
                     "skills": {
-                        "System Integration": { "keySkill": true },
+                        "System Integration": {
+                            "keySkill": true
+                        },
                         "Blazor": {},
                         "ASP.NET Core": {},
                         "WordPress": {},
                         "User Experience": {},
-                        "Backend development": {}
+                        "Backend development": {},
+                        "Web Design": {
+                            "description": "I designed the customer-facing pages for two cleaning businesses."
+                        }
                     }
                 },
                 {
@@ -862,9 +924,16 @@
                     "description": "I designed and developed a storefront concept for a well-known chef, combining a recipe collection with an online shop.",
                     "longDescription": "One of the business cases we explored at Nordengren AI was an online presence for a well-known chef. The idea was to bring his recipes and products together on a website, using our commerce platform to support online sales.\n\nI took on both the visual design and the development of a prototype using Blazor and ASP.NET Core. Although the project never progressed beyond the concept stage, it gave me an opportunity to explore how shopping and browsing for inspiration could fit together.",
                     "skills": {
-                        "User Experience": { "keySkill": true },
-                        "Blazor": { "keySkill": true },
-                        "ASP.NET Core": {}
+                        "User Experience": {
+                            "keySkill": true
+                        },
+                        "Blazor": {
+                            "keySkill": true
+                        },
+                        "ASP.NET Core": {},
+                        "Web Design": {
+                            "description": "I designed the visual presentation of a storefront combining recipes and products."
+                        }
                     }
                 },
                 {
@@ -873,8 +942,13 @@
                     "description": "I designed and built Nordengren AI’s own website in WordPress.",
                     "longDescription": "Much of my work at Nordengren AI involved developing websites for the company’s clients. I also took responsibility for the company’s own presence on the web.\n\nI designed the website and implemented it in WordPress, combining visual design with web development.",
                     "skills": {
-                        "WordPress": { "keySkill": true },
-                        "User Experience": {}
+                        "WordPress": {
+                            "keySkill": true
+                        },
+                        "User Experience": {},
+                        "Web Design": {
+                            "description": "I designed the company website and implemented it in WordPress."
+                        }
                     }
                 }
             ],
@@ -904,7 +978,9 @@
             "title": "Software Developer",
             "contexts": {
                 "Commerce platforms": {},
-                "Direct collaboration with business owners": { "comment": "The business owner set priorities for the development work." },
+                "Direct collaboration with business owners": {
+                    "comment": "The business owner set priorities for the development work."
+                },
                 "Greenfield development": {}
             },
             "employmentType": "Contract",
@@ -935,7 +1011,10 @@
                 {
                     "id": "0:Insurance commerce website",
                     "title": "Online insurance sales and customer portal",
-                    "highlightedRelationships": ["clientCaseFor", "influenced"],
+                    "highlightedRelationships": [
+                        "clientCaseFor",
+                        "influenced"
+                    ],
                     "clientCaseReason": "This client case involved selling insurance online. Customers could choose a policy, sign it with BankID and view their policies in My Pages.",
                     "clientCaseFor": "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform",
                     "contexts": {
@@ -962,6 +1041,9 @@
                         },
                         "Authentication": {
                             "description": "Used BankID to authenticate customers before showing their policies."
+                        },
+                        "Web Design": {
+                            "description": "I worked with the business owner on the visual design of the insurance website."
                         }
                     },
                     "businessArea": "Insurance Distribution"
@@ -979,9 +1061,13 @@
                         "Commerce platforms": {}
                     },
                     "skills": {
-                        "Blazor": { "keySkill": true },
+                        "Blazor": {
+                            "keySkill": true
+                        },
                         "Bootstrap": {},
-                        "ASP.NET Core": { "keySkill": true },
+                        "ASP.NET Core": {
+                            "keySkill": true
+                        },
                         "SQL": {
                             "keySkill": true,
                             "description": "I queried the existing database and called stored procedures from the new application."
@@ -989,7 +1075,15 @@
                         "Stored Procedures": {},
                         "Legacy Modernization": {
                             "description": "I built a new web interface on top of the existing database."
-                        }
+                        },
+                        "Database Integration": {
+                            "description": "Connected a new Blazor storefront to an existing sales database and its stored procedures.",
+                            "keySkill": true
+                        },
+                        "System Integration": {
+                            "description": "Integrated a modern web application with an existing commerce system through its database."
+                        },
+                        "Data Access": {}
                     }
                 }
             ],
@@ -1057,7 +1151,8 @@
             "longDescription": "My assignment at Tetra Pak took me into industrial automation. For a year, I worked on PlantMaster, a software product used to manage production in processing and packaging plants.\n\nDevelopment was distributed across teams in Lund and China. I worked on-site in Lund, contributing to a new release that involved bringing together two versions of the product that had evolved separately.\n\nMy work took me across several parts of the application, from backend services and web interfaces to reporting and desktop tools used by service staff when upgrading existing installations.",
             "skills": {
                 "Azure DevOps": {},
-                "Full-Stack Development": {}
+                "Full-Stack Development": {},
+                "SAFe": {}
             },
             "projects": [
                 {
@@ -1117,6 +1212,9 @@
                         "Automated UI Testing": {
                             "title": "Automated UI testing evaluation",
                             "description": "Explored automated UI testing approaches for WPF-based tools."
+                        },
+                        "Database Migration": {
+                            "description": "Helped develop tooling to inspect and prepare customer databases before upgrades."
                         }
                     }
                 }
@@ -1194,7 +1292,8 @@
                         },
                         "Desktop application development": {
                             "description": "I developed features for the Windows camera management application."
-                        }
+                        },
+                        "Design Patterns": {}
                     },
                     "businessArea": "Video Surveillance"
                 }
@@ -1208,7 +1307,9 @@
             "contexts": {
                 "Device management": {},
                 "Collaboration with dedicated testers": {},
-                "Cross-functional team": { "comment": "Collaborated with platform developers, product specialists and hardware testers." },
+                "Cross-functional team": {
+                    "comment": "Collaborated with platform developers, product specialists and hardware testers."
+                },
                 "Collaboration with product specialists": {},
                 "Hardware–software integration": {},
                 "Product development": {},
@@ -1259,7 +1360,9 @@
                     "endDate": "2018-04",
                     "contexts": {
                         "Device management": {},
-                        "Hardware–software integration": { "comment": "Integrated support for SimonsVoss smart locks in the embedded web interface." }
+                        "Hardware–software integration": {
+                            "comment": "Integrated support for SimonsVoss smart locks in the embedded web interface."
+                        }
                     },
                     "description": "I extended the embedded web interface for Axis door controllers to support additional lock configurations and authentication methods.",
                     "longDescription": "One of the interesting aspects of developing software for Axis was how closely the work was tied to the physical product. The web application I worked on was part of the door controller itself.\n\nI developed features in JavaScript using Ractive.js and Backbone, working with an existing application that communicated with the underlying platform through REST APIs.\n\nAs support for additional hardware was introduced, the web interface needed to evolve alongside it.",
@@ -1316,7 +1419,10 @@
                             "description": "I learned how to manage application state with Redux while working on the Door Station interface."
                         },
                         "REST APIs": {},
-                        "Hardware Integration": {}
+                        "Hardware Integration": {},
+                        "Network Configuration": {
+                            "description": "Contributed to the device network settings interface."
+                        }
                     },
                     "businessArea": "Network Intercoms"
                 }
@@ -1427,7 +1533,9 @@
             "title": "Software Engineer",
             "contexts": {
                 "Healthcare software": {},
-                "Regulatory requirements": { "comment": "Worked within the established architecture of a regulated medical-device product." },
+                "Regulatory requirements": {
+                    "comment": "Worked within the established architecture of a regulated medical-device product."
+                },
                 "Established product": {},
                 "Scrum trial": {},
                 "Hardware–software integration": {}
@@ -1585,6 +1693,9 @@
                         },
                         "Stored Procedures": {
                             "description": "Used existing stored procedures in a modernization prototype."
+                        },
+                        "Database Integration": {
+                            "description": "Built a prototype using the existing SQL Server stored procedures."
                         }
                     }
                 }
@@ -1596,7 +1707,9 @@
         {
             "title": "System Developer",
             "contexts": {
-                "Product development": { "comment": "Shared development of BLIS Messenger and BLIS Programmer with other developers after the internship." },
+                "Product development": {
+                    "comment": "Shared development of BLIS Messenger and BLIS Programmer with other developers after the internship."
+                },
                 "Business systems": {},
                 "Communication systems": {},
                 "Device management": {},
@@ -1705,7 +1818,12 @@
                         "SQL": {
                             "description": "Used T-SQL for the item-register application.",
                             "keySkill": true
-                        }
+                        },
+                        "Database Integration": {
+                            "description": "Connected a custom WPF application directly to the existing FDT SQL Server database.",
+                            "keySkill": true
+                        },
+                        "Data Access": {}
                     }
                 },
                 {
@@ -1868,16 +1986,25 @@
             "projects": [
                 {
                     "title": "BLIS Messenger",
-                    "screenshots": [{"src": "/assets/blis.png", "alt": "BLIS Messenger"}],
+                    "screenshots": [
+                        {
+                            "src": "/assets/blis.png",
+                            "alt": "BLIS Messenger"
+                        }
+                    ],
                     "link": "https://www.addsecure.se/product/blis-boss/",
                     "linkTitle": "BLIS BOSS product page at AddSecure",
                     "productId": "blis-messenger",
                     "contexts": {
                         "Product development": {},
-                        "Sole developer": { "comment": "I was the sole developer during my internship. Development continued with other developers in my subsequent role." },
+                        "Sole developer": {
+                            "comment": "I was the sole developer during my internship. Development continued with other developers in my subsequent role."
+                        },
                         "Communication systems": {},
                         "Hardware–software integration": {},
-                        "Joint testing with product specialists": { "comment": "Tested messaging and automation against the BLIS BOSS controller with the product specialist." }
+                        "Joint testing with product specialists": {
+                            "comment": "Tested messaging and automation against the BLIS BOSS controller with the product specialist."
+                        }
                     },
                     "businessArea": "Radiocommunications",
                     "description": "I developed the first version of BLIS Messenger, a Windows application for emergency messaging and automation.",
@@ -1914,10 +2041,14 @@
                     "productId": "blis-programmer",
                     "contexts": {
                         "Product development": {},
-                        "Sole developer": { "comment": "I was the sole developer during my internship. Development continued with other developers in my subsequent role." },
+                        "Sole developer": {
+                            "comment": "I was the sole developer during my internship. Development continued with other developers in my subsequent role."
+                        },
                         "Device management": {},
                         "Hardware–software integration": {},
-                        "Joint testing with product specialists": { "comment": "Tested BLIS BOSS configuration with the product specialist." }
+                        "Joint testing with product specialists": {
+                            "comment": "Tested BLIS BOSS configuration with the product specialist."
+                        }
                     },
                     "businessArea": "Radiocommunications",
                     "description": "I developed a Windows application that replaced an Excel-based workflow for configuring BLIS BOSS controllers.",
@@ -1998,7 +2129,8 @@
                         },
                         "Web development": {
                             "description": "I contributed to the web portal for the same charging prototype."
-                        }
+                        },
+                        "Agile Development": {}
                     }
                 }
             ],
@@ -2062,7 +2194,8 @@
                         },
                         "HTML": {
                             "description": "Evaluated HTML-based mobile client approaches."
-                        }
+                        },
+                        "Agile Development": {}
                     },
                     "educationId": "bth-software-engineering",
                     "courseworkReason": "I worked on the charging prototype with Ericsson as part of my Software Engineering studies at Blekinge Institute of Technology.",
@@ -2080,7 +2213,9 @@
             "title": "Student Web Developer",
             "contexts": {
                 "Healthcare software": {},
-                "Cross-functional team": { "comment": "Developed the web component alongside software and healthcare collaborators." },
+                "Cross-functional team": {
+                    "comment": "Developed the web component alongside software and healthcare collaborators."
+                },
                 "Prototyping": {}
             },
             "employmentType": "Part-time",
@@ -2110,26 +2245,37 @@
         }
     ],
     "languages": {
-        "Swedish": { "proficiency": "Native" },
-        "English": { "proficiency": "Professional" },
+        "Swedish": {
+            "proficiency": "Native"
+        },
+        "English": {
+            "proficiency": "Professional"
+        },
         "Spanish": {
             "proficiency": "Intermediate",
             "comment": "After a year of Spanish at school, I kept learning through music and song lyrics."
         },
-        "German": { "includeInCv": false }
+        "German": {
+            "includeInCv": false
+        }
     },
     "awards": [
         {
             "title": "IT Student of the Year",
             "period": "2009-06",
             "note": "For my interest in computer science and programming.",
-            "nodes": ["education:john-bauergymnasiet-it"]
+            "nodes": [
+                "education:john-bauergymnasiet-it"
+            ]
         },
         {
             "title": "Project of the Year",
             "period": "2009-06",
             "note": "For C Micro, my first compiler, which I built from scratch in .NET for a C-like language.",
-            "nodes": ["independent:c-micro", "education:john-bauergymnasiet-it"]
+            "nodes": [
+                "independent:c-micro",
+                "education:john-bauergymnasiet-it"
+            ]
         }
     ],
     "independentActivityGroups": [
@@ -2184,12 +2330,66 @@
             "endDate": "2012-05-01",
             "description": "Industry-oriented Software Engineering studies covering programming, operating systems, computer networks, compiler construction, software design, and team projects; internship at Ericsson.",
             "courses": [
-                {"title": "Programming", "skills": ["C++", "Java", "Desktop application development"], "note": "I started with C++ and later used Java to build a desktop application with Swing."},
-                {"title": "Operating Systems", "skills": ["C#"], "note": "I used C# for a file-system exercise."},
-                {"title": "Computer Networking", "note": "We studied how TCP and UDP differ and how to implement reliable delivery over UDP."},
-                {"title": "Compiler Construction", "skills": ["Compiler Architecture", "C#", ".NET"], "note": "I built VB Lite and used .NET reflection to generate executable code."},
-                {"title": "Software Design"},
-                {"title": "Project courses"}
+                {
+                    "title": "Programming",
+                    "skills": [
+                        "C++",
+                        "Java",
+                        "Desktop application development",
+                        "Object-Oriented Programming",
+                        "Java Swing"
+                    ],
+                    "note": "I started with C++ and later used Java to build a desktop application with Swing."
+                },
+                {
+                    "title": "Operating Systems",
+                    "skills": [
+                        "C",
+                        "Assembly programming",
+                        "X86 assembly",
+                        "MIPS assembly",
+                        "C#",
+                        "Operating System Fundamentals",
+                        "File Systems"
+                    ],
+                    "note": "I used C# for a file-system exercise."
+                },
+                {
+                    "title": "Computer Networking",
+                    "skills": [
+                        "Computer Networking",
+                        "Networking protocols",
+                        "TCP/IP",
+                        "TCP",
+                        "UDP"
+                    ],
+                    "note": "We studied how TCP and UDP differ and how to implement reliable delivery over UDP."
+                },
+                {
+                    "title": "Compiler Construction",
+                    "skills": [
+                        "Compiler Architecture",
+                        "C#",
+                        ".NET"
+                    ],
+                    "note": "I built VB Lite and used .NET reflection to generate executable code."
+                },
+                {
+                    "title": "Software Design",
+                    "skills": [
+                        "Software Design"
+                    ]
+                },
+                {
+                    "title": "Project courses",
+                    "note": "We practised traditional, plan-driven project planning, an approach associated with the waterfall model.",
+                    "skills": [
+                        "Project Planning",
+                        "Traditional Project Management",
+                        "Waterfall Model",
+                        "Software Development Lifecycle (SDLC)"
+                    ]
+                }
             ],
             "link": "https://www.bth.se/"
         },
@@ -2213,18 +2413,80 @@
                     "note": "I was in the first group of students from John Bauer schools across Sweden to go to Jerez de la Frontera, Spain. We studied Spanish and worked on group projects. Outside class we went to the cinema and to nightclubs together. We also took a two-day trip to Tangier, Morocco."
                 }
             ],
-            "description": "Upper-secondary IT studies focused on programming, web development, computer networks, Windows Server, Linux, and project entrepreneurship. Final project: a compiler implemented in C#.",
+            "description": "Upper-secondary IT studies focused on programming, web development, computer networks, Windows Server, Linux, and an introduction to business planning. Final project: a compiler implemented in C#.",
             "courses": [
-                {"title": "Computer Management"},
-                {"title": "Computer Networking", "note": "I learned to configure subnets and calculate address ranges."},
-                {"title": "Programming", "skills": ["C#", ".NET", "PHP", "Web development", "WPF", "Desktop application development"], "note": "I learned C# fundamentals, used PHP for web development and built a Sudoku solver with a WPF interface."},
-                {"title": "Project and Entrepreneurship"},
-                {"title": "Web Design", "skills": ["HTML"], "note": "I learned to write and validate HTML and XHTML."},
-                {"title": "Windows Server", "note": "I configured Windows Server 2003 and Active Directory in a lab."},
-                {"title": "Linux", "skills": ["Linux"], "note": "I installed Linux alongside Windows and learned to use the shell."},
-                {"title": "English", "language": "English"},
-                {"title": "German", "language": "German"},
-                {"title": "Spanish", "language": "Spanish"}
+                {
+                    "title": "Computer Management"
+                },
+                {
+                    "title": "Computer Networking",
+                    "note": "I learned to configure subnets and calculate address ranges.",
+                    "skills": [
+                        "Computer Networking",
+                        "Networking protocols",
+                        "TCP/IP",
+                        "IP Addressing and Subnetting",
+                        "Network Configuration"
+                    ]
+                },
+                {
+                    "title": "Programming",
+                    "skills": [
+                        "C#",
+                        ".NET",
+                        "PHP",
+                        "Web development",
+                        "WPF",
+                        "Desktop application development",
+                        "Object-Oriented Programming"
+                    ],
+                    "note": "I learned C# fundamentals, used PHP for web development and built a Sudoku solver with a WPF interface."
+                },
+                {
+                    "title": "Project & Business",
+                    "skills": [
+                        "Business Planning"
+                    ],
+                    "note": "The course was taught jointly with students from the Entrepreneurship programme and introduced us to business planning."
+                },
+                {
+                    "title": "Web Design",
+                    "skills": [
+                        "Web Design",
+                        "HTML",
+                        "Dreamweaver"
+                    ],
+                    "note": "I used Dreamweaver to design web pages and learned to write and validate HTML and XHTML."
+                },
+                {
+                    "title": "Windows Server",
+                    "note": "I configured Windows Server 2003 and Active Directory in a lab.",
+                    "skills": [
+                        "Windows Server",
+                        "Active Directory",
+                        "System Administration"
+                    ]
+                },
+                {
+                    "title": "Linux",
+                    "skills": [
+                        "Linux",
+                        "System Administration"
+                    ],
+                    "note": "I installed Linux alongside Windows and learned to use the shell."
+                },
+                {
+                    "title": "English",
+                    "language": "English"
+                },
+                {
+                    "title": "German",
+                    "language": "German"
+                },
+                {
+                    "title": "Spanish",
+                    "language": "Spanish"
+                }
             ],
             "link": null
         }
@@ -2240,11 +2502,20 @@
             "current": true,
             "description": "I built an experimental runtime in Rust to explore how .NET-style programs execute and manage memory.",
             "longDescription": "I started neoCLR to try out ideas about how a runtime should handle values and references. In one experiment, I made values the default and required explicit references. Writing programs that way convinced me to bring back the distinction between value types and reference types. I also use the runtime as an experimental target for the Raven compiler.",
-            "repositorySkills": ["Rust", "Virtual machines"],
+            "repositorySkills": [
+                "Rust",
+                "Virtual machines"
+            ],
             "repository": "https://github.com/marinasundstrom/neoCLR",
             "skills": {
-                "Rust": { "keySkill": true, "description": "I used Rust to implement the runtime and its interpreter." },
-                "Virtual machines": { "keySkill": true, "description": "I explored instruction execution, typed bytecode verification and garbage collection." },
+                "Rust": {
+                    "keySkill": true,
+                    "description": "I used Rust to implement the runtime and its interpreter."
+                },
+                "Virtual machines": {
+                    "keySkill": true,
+                    "description": "I explored instruction execution, typed bytecode verification and garbage collection."
+                },
                 "AI-assisted Software Engineering": {}
             }
         },
@@ -2267,8 +2538,12 @@
             "title": "CheckedExceptions",
             "contexts": {
                 "Developer tooling": {},
-                "AI-assisted development": { "comment": "Explored Roslyn APIs and analysis algorithms with conversational AI." },
-                "Agentic development": { "comment": "Later delegated selected changes across the solution, including configuration presets." }
+                "AI-assisted development": {
+                    "comment": "Explored Roslyn APIs and analysis algorithms with conversational AI."
+                },
+                "Agentic development": {
+                    "comment": "Later delegated selected changes across the solution, including configuration presets."
+                }
             },
             "type": "Independent",
             "openSource": true,
@@ -2304,7 +2579,11 @@
                     "description": "Used conversational AI to research Roslyn APIs, explore analysis algorithms and debug implementation issues. Later introduced coding agents for selected solution-wide changes, including configuration presets."
                 }
             },
-            "repositorySkills": ["Roslyn", "Static Analysis", "C#"],
+            "repositorySkills": [
+                "Roslyn",
+                "Static Analysis",
+                "C#"
+            ],
             "repository": "https://github.com/marinasundstrom/CheckedExceptions"
         },
         {
@@ -2313,15 +2592,26 @@
                 "independent:c-micro": "With Raven I came back to something I first tried in C Micro, designing a language of my own and building a compiler for it.",
                 "independent:vb-lite": "In VB Lite I worked on parsing expressions and reporting errors against the original source. I revisited both problems when building Raven’s compiler and developer tools."
             },
-            "screenshots": [{"src": "/assets/raven.png", "alt": "Raven"}],
+            "screenshots": [
+                {
+                    "src": "/assets/raven.png",
+                    "alt": "Raven"
+                }
+            ],
             "link": "https://marinasundstrom.github.io/raven/",
             "timelineHighlight": true,
             "title": "Raven",
             "contexts": {
                 "Developer tooling": {},
-                "AI-assisted development": { "comment": "Explored compiler algorithms with conversational AI early in the project." },
-                "AI-integrated development": { "comment": "Integrated AI into compiler implementation, refactoring and verification." },
-                "Agentic development": { "comment": "Delegated compiler changes and tests to coding agents while retaining responsibility for language design." }
+                "AI-assisted development": {
+                    "comment": "Explored compiler algorithms with conversational AI early in the project."
+                },
+                "AI-integrated development": {
+                    "comment": "Integrated AI into compiler implementation, refactoring and verification."
+                },
+                "Agentic development": {
+                    "comment": "Delegated compiler changes and tests to coding agents while retaining responsibility for language design."
+                }
             },
             "type": "Independent",
             "openSource": true,
@@ -2356,9 +2646,17 @@
                 "AI-integrated Software Engineering": {
                     "keySkill": true,
                     "description": "Evolved towards an integrated agent-based workflow for compiler implementation, refactoring, testing and verification, while retaining responsibility for language design and technical decisions."
-                }
+                },
+                "Iterative Development": {}
             },
-            "repositorySkills": ["C#", ".NET", "Programming language design", "Compiler Architecture", "Software Testing", "Developer Experience"],
+            "repositorySkills": [
+                "C#",
+                ".NET",
+                "Programming language design",
+                "Compiler Architecture",
+                "Software Testing",
+                "Developer Experience"
+            ],
             "repository": "https://github.com/marinasundstrom/raven"
         },
         {
@@ -2367,15 +2665,28 @@
                 "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "What I learned about orders, subscriptions and invoicing at Nordengren AI shaped how I designed the sales and finance modules in YourBrand.",
                 "independent:point-of-sale": "Exploring how checkout services exchanged messages helped me decide to start the projects that became YourBrand."
             },
-            "screenshots": [{"src": "/assets/yourbrand.png", "alt": "YourBrand"}, {"src": "/assets/eshop.png", "alt": "YourBrand storefront"}],
+            "screenshots": [
+                {
+                    "src": "/assets/yourbrand.png",
+                    "alt": "YourBrand"
+                },
+                {
+                    "src": "/assets/eshop.png",
+                    "alt": "YourBrand storefront"
+                }
+            ],
             "timelineHighlight": true,
             "title": "YourBrand",
             "contexts": {
                 "Business systems": {},
                 "Commerce platforms": {},
                 "Prototyping": {},
-                "AI-integrated development": { "comment": "Reviewed and verified agent-assisted changes across the business platform." },
-                "Agentic development": { "comment": "Directed coding agents to implement database-per-tenant support." }
+                "AI-integrated development": {
+                    "comment": "Reviewed and verified agent-assisted changes across the business platform."
+                },
+                "Agentic development": {
+                    "comment": "Directed coding agents to implement database-per-tenant support."
+                }
             },
             "type": "Independent",
             "openSource": true,
@@ -2494,9 +2805,18 @@
                 },
                 "Nginx": {
                     "description": "I briefly used Nginx as a reverse proxy to expose several services under one address. I later switched to YARP."
-                }
+                },
+                "YARP": {},
+                "Reverse Proxying": {},
+                "Multi-tenancy": {},
+                "Relational Data Modelling": {},
+                "Iterative Development": {}
             },
-            "repositorySkills": ["Blazor", "ASP.NET Core", "REST APIs"],
+            "repositorySkills": [
+                "Blazor",
+                "ASP.NET Core",
+                "REST APIs"
+            ],
             "repository": "https://github.com/marinasundstrom/YourBrand"
         },
         {
@@ -2516,9 +2836,15 @@
             "title": "CloudShell",
             "contexts": {
                 "Developer tooling": {},
-                "AI-assisted development": { "comment": "Explored interface ideas and architecture through dialogue with AI." },
-                "AI-integrated development": { "comment": "Used AI during design, implementation and UI verification." },
-                "Agentic development": { "comment": "Delegated implementation tasks to agents and evaluated the resulting interface." }
+                "AI-assisted development": {
+                    "comment": "Explored interface ideas and architecture through dialogue with AI."
+                },
+                "AI-integrated development": {
+                    "comment": "Used AI during design, implementation and UI verification."
+                },
+                "Agentic development": {
+                    "comment": "Delegated implementation tasks to agents and evaluated the resulting interface."
+                }
             },
             "type": "Independent",
             "openSource": true,
@@ -2599,9 +2925,14 @@
                 },
                 "AI-integrated Software Engineering": {
                     "description": "Integrated AI agents into the platform's design and development process, including collaborative UX exploration, architectural reasoning, iterative implementation, structured task delegation and verification of UI behaviour. Guided design decisions through continuous dialogue, feedback and evaluation of implemented solutions."
-                }
+                },
+                "Iterative Development": {}
             },
-            "repositorySkills": ["Blazor", "ASP.NET Core", "Infrastructure as Code"],
+            "repositorySkills": [
+                "Blazor",
+                "ASP.NET Core",
+                "Infrastructure as Code"
+            ],
             "repository": "https://github.com/marinasundstrom/CloudShell"
         },
         {
@@ -2609,14 +2940,27 @@
             "influencedBy": {
                 "experience:Telavox:2023-03-27:Software Developer:project:1:GDPR data retention service": "When I started MyServiceBus, I wanted to recreate the messaging abstraction I had built for the GDPR data deletion project at Telavox."
             },
-            "screenshots": [{"src": "/assets/myservicebus.png", "alt": "MyServiceBus"}],
+            "screenshots": [
+                {
+                    "src": "/assets/myservicebus.png",
+                    "alt": "MyServiceBus"
+                }
+            ],
             "link": "https://marinasundstrom.github.io/MyServiceBus/",
             "title": "MyServiceBus",
             "contexts": {
-                "Messaging middleware": { "comment": "I built a common messaging API for .NET and Java applications to send and receive messages through different brokers." },
-                "AI-assisted development": { "comment": "Used AI to help implement and test the messaging framework." },
-                "AI-integrated development": { "comment": "Incorporated agents into implementation and integration testing." },
-                "Agentic development": { "comment": "Used coding agents to help verify the framework against cloud messaging infrastructure." }
+                "Messaging middleware": {
+                    "comment": "I built a common messaging API for .NET and Java applications to send and receive messages through different brokers."
+                },
+                "AI-assisted development": {
+                    "comment": "Used AI to help implement and test the messaging framework."
+                },
+                "AI-integrated development": {
+                    "comment": "Incorporated agents into implementation and integration testing."
+                },
+                "Agentic development": {
+                    "comment": "Used coding agents to help verify the framework against cloud messaging infrastructure."
+                }
             },
             "type": "Independent",
             "openSource": true,
@@ -2686,9 +3030,27 @@
                 },
                 "Kotlin": {
                     "description": "Developed an idiomatic Kotlin API on top of the Java messaging framework."
+                },
+                "Integration Testing": {
+                    "description": "Verified messaging flows against real cloud messaging infrastructure.",
+                    "keySkill": true
                 }
             },
-            "repositorySkills": ["Java", "C#", ".NET", "Kotlin", "RabbitMQ", "Message-Driven Architecture", "System Integration", "OpenTelemetry", "Azure Service Bus", "Microsoft Aspire", "Software Testing", "API Design", "Distributed Systems"],
+            "repositorySkills": [
+                "Java",
+                "C#",
+                ".NET",
+                "Kotlin",
+                "RabbitMQ",
+                "Message-Driven Architecture",
+                "System Integration",
+                "OpenTelemetry",
+                "Azure Service Bus",
+                "Microsoft Aspire",
+                "Software Testing",
+                "API Design",
+                "Distributed Systems"
+            ],
             "repository": "https://github.com/marinasundstrom/MyServiceBus"
         },
         {
@@ -2707,7 +3069,9 @@
             "title": "Access Control",
             "contexts": {
                 "Device management": {},
-                "Hardware–software integration": { "comment": "Connected Raspberry Pi access points to the access control system." }
+                "Hardware–software integration": {
+                    "comment": "Connected Raspberry Pi access points to the access control system."
+                }
             },
             "type": "Independent",
             "openSource": true,
@@ -2769,7 +3133,12 @@
                 "Docker": {},
                 "MassTransit": {}
             },
-            "repositorySkills": ["Blazor", "ASP.NET Core", "Azure Notification Hubs", "SignalR"],
+            "repositorySkills": [
+                "Blazor",
+                "ASP.NET Core",
+                "Azure Notification Hubs",
+                "SignalR"
+            ],
             "repository": "https://github.com/marinasundstrom/AccessControl"
         },
         {
@@ -2793,7 +3162,15 @@
             "endDate": "2020-02",
             "current": false,
             "highlight": false,
-            "repositorySkills": ["C#", ".NET", "Xamarin.Forms", "XAML", "Mobile development", "MVVM", "Entity Framework Core"],
+            "repositorySkills": [
+                "C#",
+                ".NET",
+                "Xamarin.Forms",
+                "XAML",
+                "Mobile development",
+                "MVVM",
+                "Entity Framework Core"
+            ],
             "repository": "https://github.com/marinasundstrom/agent-recruiter",
             "skills": {
                 "C#": {
@@ -2818,7 +3195,9 @@
                 "Entity Framework Core": {
                     "description": "Used EF Core with SQLite for local application data."
                 },
-                "Dependency Injection": {}
+                "Dependency Injection": {},
+                "Data Access": {},
+                "SQLite": {}
             },
             "achievements": [
                 {
@@ -2846,7 +3225,16 @@
             "longDescription": "During my assignment at Nordengren AI, I became curious about how online shops work. I’d already used Blazor in Showroom, and I wanted to try it in a different setting. A menu of coffee and pastries gave me a way to experiment with product variants and discounts, then follow a purchase through the basket and checkout.",
             "startDate": "2020",
             "repository": "https://github.com/marinasundstrom/coffee-shop",
-            "repositorySkills": ["Blazor", "ASP.NET Core", "C#", ".NET", "MediatR", "Bootstrap", "OpenAPI", "NSwag"],
+            "repositorySkills": [
+                "Blazor",
+                "ASP.NET Core",
+                "C#",
+                ".NET",
+                "MediatR",
+                "Bootstrap",
+                "OpenAPI",
+                "NSwag"
+            ],
             "influencedBy": {
                 "independent:showroom": "Coffee Shop followed Showroom, where I first used MediatR. I used the same approach to handle requests in Coffee Shop."
             },
@@ -2858,7 +3246,9 @@
                     "keySkill": true,
                     "description": "I built the shopping basket and checkout as Blazor components."
                 },
-                "ASP.NET Core": { "keySkill": true },
+                "ASP.NET Core": {
+                    "keySkill": true
+                },
                 "Bootstrap": {},
                 "OpenAPI": {
                     "description": "I published an OpenAPI description of the store’s ASP.NET Core API."
@@ -2882,7 +3272,17 @@
             "longDescription": "This was my first experiment with microservices and asynchronous messaging. I wanted to understand how separate services could work together, so I picked a familiar example. At a shop checkout, a cashier adds products to a basket, applies a discount and prints a receipt. How should I divide that work between services?",
             "startDate": "2021",
             "repository": "https://github.com/marinasundstrom/PointOfSale",
-            "repositorySkills": ["Microservices", "Message-Driven Architecture", "MassTransit", "RabbitMQ", "Blazor", "ASP.NET Core", "C#", ".NET", "Docker"],
+            "repositorySkills": [
+                "Microservices",
+                "Message-Driven Architecture",
+                "MassTransit",
+                "RabbitMQ",
+                "Blazor",
+                "ASP.NET Core",
+                "C#",
+                ".NET",
+                "Docker"
+            ],
             "contexts": {
                 "Business systems": {},
                 "Prototyping": {}
@@ -2900,7 +3300,9 @@
                 "MassTransit": {
                     "description": "I used MassTransit to handle messages in the services and configured RabbitMQ as the transport."
                 },
-                "RabbitMQ": { "keySkill": true },
+                "RabbitMQ": {
+                    "keySkill": true
+                },
                 "Blazor": {
                     "keySkill": true,
                     "description": "I built the checkout screen in Blazor, including the cart and the discounts applied to individual items."
@@ -2933,7 +3335,14 @@
             ],
             "startDate": "2024-02",
             "endDate": "2024-02",
-            "repositorySkills": ["Blazor", "ASP.NET Core", "Service Discovery", "Distributed Systems", "Steeltoe", "Consul"],
+            "repositorySkills": [
+                "Blazor",
+                "ASP.NET Core",
+                "Service Discovery",
+                "Distributed Systems",
+                "Steeltoe",
+                "Consul"
+            ],
             "repository": "https://github.com/marinasundstrom/service-discovery-demo",
             "skills": {
                 "Steeltoe": {},
@@ -2994,7 +3403,14 @@
             ],
             "startDate": "2024-02",
             "endDate": "2025-01",
-            "repositorySkills": ["Blazor", "ASP.NET Core", ".NET MAUI", "Mobile development", "Fluent UI", ".NET MAUI Community Toolkit"],
+            "repositorySkills": [
+                "Blazor",
+                "ASP.NET Core",
+                ".NET MAUI",
+                "Mobile development",
+                "Fluent UI",
+                ".NET MAUI Community Toolkit"
+            ],
             "repository": "https://github.com/marinasundstrom/MyMauiBlazorApp",
             "skills": {
                 ".NET MAUI": {
@@ -3045,7 +3461,13 @@
             "endDate": "2024-06",
             "current": false,
             "highlight": false,
-            "repositorySkills": ["Blazor", "ASP.NET Core", "OpenAPI", "NSwag", "Software Testing"],
+            "repositorySkills": [
+                "Blazor",
+                "ASP.NET Core",
+                "OpenAPI",
+                "NSwag",
+                "Software Testing"
+            ],
             "repository": "https://github.com/marinasundstrom/RecruitmentTest-June2024",
             "skills": {
                 "C#": {},
@@ -3080,6 +3502,9 @@
                 },
                 "Full-Stack Development": {
                     "description": "Implemented the ASP.NET Core backend and Blazor frontend as one hosted application."
+                },
+                "Unit Testing": {
+                    "keySkill": true
                 }
             },
             "achievements": [
@@ -3091,7 +3516,12 @@
         },
         {
             "id": "commuter",
-            "screenshots": [{"src": "/assets/commuter.jpg", "alt": "Commuter"}],
+            "screenshots": [
+                {
+                    "src": "/assets/commuter.jpg",
+                    "alt": "Commuter"
+                }
+            ],
             "title": "Commuter",
             "type": "Independent",
             "openSource": true,
@@ -3100,7 +3530,15 @@
             "endDate": "2021-02",
             "current": false,
             "highlight": false,
-            "repositorySkills": ["C#", ".NET", "Xamarin.Forms", "MVVM", "Mobile development", "Asynchronous Programming", "System Integration"],
+            "repositorySkills": [
+                "C#",
+                ".NET",
+                "Xamarin.Forms",
+                "MVVM",
+                "Mobile development",
+                "Asynchronous Programming",
+                "System Integration"
+            ],
             "repository": "https://github.com/marinasundstrom/commuter",
             "description": "I built a mobile app that shows upcoming departures from nearby stops in Skåne using Skånetrafiken’s API.",
             "longDescription": "During my assignment at Tetra Pak, I wanted to know when to leave for the bus stop closest to work. I built Commuter around that question. The app used my location to find nearby stops and showed departures from Skånetrafiken’s API on an automatically updated board inspired by the displays at the stops.",
@@ -3128,6 +3566,9 @@
                 },
                 "Asynchronous Programming": {
                     "description": "Implemented automatically refreshed departure information and manual refresh functionality."
+                },
+                "Requirements Engineering": {
+                    "description": "Defined user stories and acceptance criteria."
                 }
             }
         },
@@ -3135,7 +3576,12 @@
             "id": "audio-player",
             "originReason": "I started the app during my web development assignment at Axis. The team lent me a network speaker so I could test it at home.",
             "originCompany": "AXIS Communications",
-            "screenshots": [{"src": "/assets/audioplayer.png", "alt": "Audio Player app"}],
+            "screenshots": [
+                {
+                    "src": "/assets/audioplayer.png",
+                    "alt": "Audio Player app"
+                }
+            ],
             "title": "Mobile remote for Axis network speakers",
             "contexts": {
                 "Device management": {}
@@ -3146,7 +3592,10 @@
             "endDate": "2018",
             "current": false,
             "highlight": false,
-            "repositorySkills": ["Xamarin.Forms", "MVVM"],
+            "repositorySkills": [
+                "Xamarin.Forms",
+                "MVVM"
+            ],
             "repository": "https://github.com/marinasundstrom/AudioPlayer-18",
             "description": "I built a mobile remote for discovering Axis network speakers, controlling playback and managing speaker zones.",
             "longDescription": "I built a mobile remote that could find Axis speakers on the network, browse music libraries and control playback in different zones.\n\nThe app started as a side project while working as a web developer at Axis. I was curious about what I could do with the speaker APIs from a phone. Axis lent me a speaker to take home, so I could test the cross-platform app on the speaker as I built it.",
@@ -3186,7 +3635,10 @@
                 },
                 "Software Architecture": {
                     "description": "Structured the application around MVVM, reactive programming and device API integrations."
-                }
+                },
+                "Network Device Discovery": {},
+                "ZeroConf": {},
+                "Reactive Programming": {}
             }
         },
         {
@@ -3207,7 +3659,13 @@
             "endDate": "2011",
             "current": false,
             "highlight": false,
-            "repositorySkills": ["C#", ".NET", ".NET Framework", "Compiler Architecture", "Programming language design"],
+            "repositorySkills": [
+                "C#",
+                ".NET",
+                ".NET Framework",
+                "Compiler Architecture",
+                "Programming language design"
+            ],
             "repository": "https://github.com/marinasundstrom/vb-lite-compiler",
             "description": "I wrote a compiler in C# that turned a subset of Visual Basic into executable .NET programs.",
             "longDescription": "For a compiler construction course at Blekinge Institute of Technology, I chose to implement part of Visual Basic. I worked on parsing expressions, compiling functions and reporting errors against the original source code. I used .NET Framework 4.0 to generate the executable.",
@@ -3281,7 +3739,17 @@
             "startDate": "2008",
             "endDate": "2009",
             "timelineHighlight": true,
-            "repositorySkills": ["C#", ".NET", ".NET Framework", "Compiler Architecture", "Programming language design", "Parsing", ".NET Reflection", "Code generation", "Common Intermediate Language (CIL)"],
+            "repositorySkills": [
+                "C#",
+                ".NET",
+                ".NET Framework",
+                "Compiler Architecture",
+                "Programming language design",
+                "Parsing",
+                ".NET Reflection",
+                "Code generation",
+                "Common Intermediate Language (CIL)"
+            ],
             "repository": "https://github.com/marinasundstrom/cmicro-compiler",
             "contexts": {
                 "Developer tooling": {}
@@ -3449,7 +3917,8 @@
                         },
                         "PostgreSQL": {
                             "description": "I used PostgreSQL as the database for the experimental site."
-                        }
+                        },
+                        "Data Access": {}
                     }
                 }
             ]
@@ -3461,7 +3930,15 @@
             "type": "Independent",
             "startDate": "2016",
             "openSource": true,
-            "repositorySkills": ["C#", ".NET", "API Design", "Windows", "Universal Windows Platform (UWP)", "Socket Programming", "Network Programming"],
+            "repositorySkills": [
+                "C#",
+                ".NET",
+                "API Design",
+                "Windows",
+                "Universal Windows Platform (UWP)",
+                "Socket Programming",
+                "Network Programming"
+            ],
             "repository": "https://github.com/marinasundstrom/HttpListener",
             "contexts": {
                 "Developer tooling": {}
@@ -3501,7 +3978,15 @@
                 },
                 "Network Programming": {
                     "description": "I built a library that let applications accept and respond to HTTP requests."
-                }
+                },
+                "TCP/IP": {},
+                "TCP": {
+                    "keySkill": true
+                },
+                "HTTP": {
+                    "keySkill": true
+                },
+                "Networking protocols": {}
             }
         },
         {
@@ -3512,7 +3997,10 @@
                     "alt": "Showroom’s consultant gallery with filters for region, competence area and availability."
                 }
             ],
-            "highlightedRelationships": ["ledToRole", "integratedInto"],
+            "highlightedRelationships": [
+                "ledToRole",
+                "integratedInto"
+            ],
             "originReason": "When another consultant left ESSIQ, he passed the idea for a consultant presentation site on to me.",
             "integratedInto": {
                 "independent:yourbrand": "I brought Showroom’s consultant profiles into the YourBrand portal and rebuilt the interface with MudBlazor."
@@ -3526,7 +4014,10 @@
             },
             "startDate": "2018",
             "timelineHighlight": true,
-            "repositorySkills": ["Blazor", "ASP.NET Core"],
+            "repositorySkills": [
+                "Blazor",
+                "ASP.NET Core"
+            ],
             "repository": "https://github.com/marinasundstrom/showroom",
             "contexts": {
                 "Business systems": {}
@@ -3612,7 +4103,8 @@
                 },
                 "JSON": {
                     "keySkill": true
-                }
+                },
+                "Data Serialization": {}
             }
         },
         {
@@ -3639,7 +4131,9 @@
                 },
                 "Model–View–Controller (MVC)": {
                     "keySkill": true
-                }
+                },
+                "HTTP": {},
+                "Design Patterns": {}
             }
         },
         {
@@ -3771,7 +4265,12 @@
             "startDate": "2017",
             "endDate": "2018",
             "openSource": true,
-            "repositorySkills": ["C#", ".NET", "API Design", "Internet of things (IoT)"],
+            "repositorySkills": [
+                "C#",
+                ".NET",
+                "API Design",
+                "Internet of things (IoT)"
+            ],
             "repository": "https://github.com/marinasundstrom/tplink-smarthome",
             "contexts": {
                 "Device management": {}
@@ -3807,7 +4306,10 @@
                 "SOLID Design": {
                     "description": "I applied SOLID principles during the refactor. I think the way Axis structured its camera management software influenced my approach."
                 },
-                ".NET": {}
+                ".NET": {},
+                "Network Device Discovery": {},
+                "Network Programming": {},
+                "Networking protocols": {}
             }
         },
         {
@@ -3822,13 +4324,19 @@
                     "alt": "Hand-drawn diagram showing how bank transactions, invoices and accounting entries connect in Finance App."
                 }
             ],
-            "highlightedRelationships": ["influenced:reverse", "integratedInto"],
+            "highlightedRelationships": [
+                "influenced:reverse",
+                "integratedInto"
+            ],
             "title": "Finance App",
             "subtitle": "Bookkeeping and invoicing",
             "type": "Independent",
             "startDate": "2021-10",
             "endDate": "2022-05",
-            "repositorySkills": ["Blazor", "ASP.NET Core"],
+            "repositorySkills": [
+                "Blazor",
+                "ASP.NET Core"
+            ],
             "repository": "https://github.com/marinasundstrom/finance-app",
             "integratedInto": {
                 "independent:yourbrand": "Finance App became YourBrand’s module for bookkeeping and invoicing.",
@@ -3861,19 +4369,25 @@
                 "NSwag": {},
                 "Nginx": {
                     "description": "I configured Nginx to route accounting, transaction, invoice and document requests to separate services."
-                }
+                },
+                "Reverse Proxying": {}
             },
             "openSource": true
         },
         {
             "id": "product-catalog",
-            "highlightedRelationships": ["integratedInto"],
+            "highlightedRelationships": [
+                "integratedInto"
+            ],
             "title": "Product Catalog",
             "subtitle": "Configurable products and pricing",
             "type": "Independent",
             "startDate": "2021-12",
             "endDate": "2022-01",
-            "repositorySkills": ["Blazor", "ASP.NET Core"],
+            "repositorySkills": [
+                "Blazor",
+                "ASP.NET Core"
+            ],
             "repository": "https://github.com/marinasundstrom/product-catalog",
             "integratedInto": {
                 "independent:yourbrand": "Product Catalog gave YourBrand a way to define products, variants and prices.",
@@ -3914,13 +4428,19 @@
         },
         {
             "id": "time-report",
-            "highlightedRelationships": ["influenced:reverse", "integratedInto"],
+            "highlightedRelationships": [
+                "influenced:reverse",
+                "integratedInto"
+            ],
             "title": "TimeReport",
             "subtitle": "Project activities and timesheets",
             "type": "Independent",
             "startDate": "2021-12",
             "endDate": "2022-02",
-            "repositorySkills": ["Blazor", "ASP.NET Core"],
+            "repositorySkills": [
+                "Blazor",
+                "ASP.NET Core"
+            ],
             "repository": "https://github.com/marinasundstrom/TimeReport",
             "integratedInto": {
                 "independent:yourbrand": "I brought TimeReport into the shared portal so consultants could record hours against project activities."
@@ -3951,16 +4471,22 @@
                 "NSwag": {},
                 "Nginx": {
                     "description": "I configured Nginx to send requests under /api/ to the API and other requests to the web application."
-                }
+                },
+                "Reverse Proxying": {}
             },
             "openSource": true
         },
         {
             "id": "eshop",
-            "highlightedRelationships": ["forkedFrom", "mergedBackInto"],
+            "highlightedRelationships": [
+                "forkedFrom",
+                "mergedBackInto"
+            ],
             "forkedFrom": "independent:yourbrand",
             "forkYear": 2022,
-            "mergeYears": { "independent:yourbrand": 2024 },
+            "mergeYears": {
+                "independent:yourbrand": 2024
+            },
             "forkReason": "I forked YourBrand to focus on running an online store. I kept Product Catalog and Finance so I could build the storefront, ordering flow and administration portal without the unrelated business modules.",
             "influencedBy": {
                 "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "At Nordengren AI, I modelled how an order led to a delivery and an invoice. I drew on that experience when I built the sales and ordering modules that connected Product Catalog and Finance in eShop."
@@ -3970,7 +4496,10 @@
             "type": "Independent",
             "startDate": "2022-10",
             "endDate": "2024-03",
-            "repositorySkills": ["Blazor", "ASP.NET Core"],
+            "repositorySkills": [
+                "Blazor",
+                "ASP.NET Core"
+            ],
             "repository": "https://github.com/marinasundstrom/eShop",
             "integratedInto": {
                 "independent:yourbrand": "I merged eShop’s storefront, administration portal and new sales and ordering modules back into YourBrand."
@@ -3996,7 +4525,8 @@
                 "Blazor": {},
                 ".NET": {},
                 "OpenAPI": {},
-                "NSwag": {}
+                "NSwag": {},
+                "Data Import and Export": {}
             },
             "openSource": true
         },
@@ -4008,17 +4538,33 @@
                     "alt": "YourBrand storefront with colour and size options for a T-shirt and the shopping basket open alongside it."
                 }
             ],
-            "highlightedRelationships": ["rewriteOf", "partiallyMergedBackInto"],
+            "highlightedRelationships": [
+                "rewriteOf",
+                "partiallyMergedBackInto"
+            ],
             "title": "YourBrand cloud rewrite",
             "subtitle": "Running the storefront and services on Azure",
             "type": "Independent",
             "startDate": "2023-07",
             "endDate": "2024-03",
-            "repositorySkills": ["Blazor", "ASP.NET Core", "Microsoft Azure", "Azure Container Apps", "Azure Service Bus", "Azure Entra", "Azure Key Vault", "Azure Container Registry", "Bicep", "GitHub Actions"],
+            "repositorySkills": [
+                "Blazor",
+                "ASP.NET Core",
+                "Microsoft Azure",
+                "Azure Container Apps",
+                "Azure Service Bus",
+                "Azure Entra",
+                "Azure Key Vault",
+                "Azure Container Registry",
+                "Bicep",
+                "GitHub Actions"
+            ],
             "repository": "https://github.com/marinasundstrom/yourbrand_new_old",
             "rewriteOf": "independent:eshop",
             "rewriteReason": "I rewrote parts of eShop to explore what I could build with .NET 8 and learn how to run the storefront and its services on Azure.",
-            "mergeYears": { "independent:yourbrand": 2024 },
+            "mergeYears": {
+                "independent:yourbrand": 2024
+            },
             "partiallyMergedBackInto": {
                 "independent:yourbrand": "I merged the rewritten application modules back into YourBrand. The Azure deployment stayed separate."
             },
@@ -4087,9 +4633,50 @@
                 },
                 ".NET": {},
                 "OpenAPI": {},
-                "NSwag": {}
+                "NSwag": {},
+                "Database Migration": {
+                    "description": "Configured deployment workflows to run database migrations."
+                }
             },
             "openSource": true
+        },
+        {
+            "id": "invoicing-modernization",
+            "title": "Early invoicing application modernization",
+            "subtitle": "An unfinished attempt to replace a legacy Visual Basic application",
+            "type": "Exploration",
+            "startDate": "2012",
+            "endDate": "2013",
+            "description": "I migrated an existing Access invoicing database to SQL Server and created Entity Framework models while exploring a replacement web application.",
+            "longDescription": "My dad initially asked me to get a custom Visual Basic invoicing application used by his employer working again. As the original development environment was no longer supported, he later asked me to build a replacement around the existing database.\n\nI managed to migrate the database from Microsoft Access to SQL Server and create Entity Framework models. I explored building the replacement using ASP.NET MVC, but struggled with the design of the application itself. At the time, I lacked experience in designing larger business applications and their user interfaces, and I never completed the project.",
+            "contexts": {
+                "Modernization": {},
+                "Business systems": {}
+            },
+            "skills": {
+                "C#": {},
+                ".NET": {},
+                "Microsoft Access": {
+                    "description": "I worked with the database underlying the original invoicing application."
+                },
+                "SQL Server": {
+                    "description": "I used SQL Server as the database engine for the intended replacement application."
+                },
+                "Entity Framework": {
+                    "description": "I created entity models based on the migrated database."
+                },
+                "ASP.NET MVC": {
+                    "description": "I explored building a web-based replacement for the existing desktop application."
+                },
+                "Database Migration": {
+                    "keySkill": true,
+                    "description": "I migrated the existing invoicing database from Microsoft Access to SQL Server."
+                },
+                "Legacy Modernization": {
+                    "keySkill": true,
+                    "description": "I explored replacing a legacy Visual Basic application while preserving its existing business data."
+                }
+            }
         }
     ]
 }

@@ -289,7 +289,7 @@ hr {
 }
 
 .loading-progress circle:last-child {
-  stroke: #1b6ec2;
+  stroke: var(--site-accent);
   stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
   transition: stroke-dasharray 0.05s ease-in-out;
 }
@@ -331,6 +331,7 @@ hr {
 .cv-badge .skill-level {
   gap: 3px;
   margin-inline: 3px;
+  padding-right: 5px;
 }
 
 .cv-badge .skill-level-dot {
@@ -395,4 +396,5 @@ hr {
 .skill-level:focus-visible>.skill-level-flyout {
   visibility: visible;
   opacity: 1;
+  text-align: left;
 }

@@ -3359,6 +3359,12 @@
                 },
                 "Application Logging": {
                     "description": "I used Serilog for application diagnostics."
+                },
+                "Authentication": {
+                    "description": "I implemented authentication for the YourBrand platform using IdentityServer."
+                },
+                "IdentityServer": {
+                    "description": "I used IdentityServer as the identity provider for YourBrand."
                 }
             },
             "repositorySkills": [
@@ -5316,6 +5322,9 @@
                 },
                 "Infrastructure as Code": {
                     "description": "I evaluated Bicep templates for Azure resource provisioning."
+                },
+                "Authentication": {
+                    "description": "I implemented authentication for the rewritten YourBrand applications."
                 }
             },
             "openSource": true,

@@ -1015,7 +1015,7 @@
         },
         "SignalR": {
             "Level": 4,
-            "Comment": "Used SignalR to implement real-time communication and live updates in independent distributed applications, including YourBrand and Access Control.",
+            "Comment": "Used SignalR for real-time communication and live updates in independent applications, including Chat App, YourBrand and Access Control.",
             "Contexts": [
                 "Independent"
             ],
@@ -1857,7 +1857,7 @@
             }
         },
         "Vertical Slice Architecture": {
-            "Comment": "I’m exploring how to keep the code for each feature together as I refactor YourBrand.",
+            "Comment": "I organised Chat App around vertical slices in 2023 and am gradually applying the approach as I refactor YourBrand.",
             "Contexts": [
                 "Independent"
             ],
@@ -3050,7 +3050,7 @@
         },
         "Integration Testing": {
             "Level": 4,
-            "Comment": "I verified messaging flows against real infrastructure in MyServiceBus.",
+            "Comment": "I used a test host and Testcontainers in Chat App and verified messaging flows against real infrastructure in MyServiceBus.",
             "Contexts": [
                 "Independent"
             ],

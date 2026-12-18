@@ -1057,5 +1057,28 @@
             "I came up with samples to show what writing embedded applications in Raven could look like. Alongside a simple LED example, I designed a temperature monitor that represents an unavailable sensor, a comfortable temperature and an overheating condition as distinct cases of a union. Pattern matching then determines how the GPIO alarm should respond.",
             "The examples gave me a way to demonstrate how Raven’s language features can be applied to hardware-facing software, as well as how developers can build and package applications for nanoFramework."
         ]
+    },
+    "chatapp-to-yourbrand": {
+        "title": "From a standalone chat app to YourBrand",
+        "topics": [
+            "Real-time communication",
+            "Application integration"
+        ],
+        "period": "2023–2024",
+        "sortDate": "2024-08",
+        "projects": [
+            "independent:chatapp",
+            "independent:yourbrand"
+        ],
+        "skills": [
+            "SignalR",
+            "Vertical Slice Architecture",
+            "Integration Testing"
+        ],
+        "paragraphs": [
+            "I had been working on a chat application independently. A technical assessment in 2023 gave me a defined scope and an opportunity to develop it further.",
+            "I built the interface in Blazor WebAssembly and used SignalR for real-time communication with the ASP.NET Core backend. I organised the application around features and wrote tests for its logic and integrations.",
+            "In August 2024, I closed the standalone project and merged it into YourBrand."
+        ]
     }
 }

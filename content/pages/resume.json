@@ -3236,7 +3236,7 @@
             "current": true,
             "highlight": true,
             "description": "I’m building a business system that connects an online store with order handling, inventory and finance.",
-            "longDescription": "YourBrand brings several parts of running a business into one portal. A shop can manage its product catalogue, orders, inventory and finances there, while customers place orders through the storefront. For consulting work, the same portal brings together consultant profiles, time reporting and invoicing.\n\nWorking on the commerce platform at Nordengren AI left me with ideas I hadn’t had time to try. I wanted to learn how to organise a large business system by building one myself. With YourBrand, I could work through my own designs and see how well they held up as the system grew.",
+            "longDescription": "YourBrand brings several parts of running a business into one portal. A shop can manage its product catalogue, orders, inventory and finances there, while customers place orders through the storefront. For consulting work, the same portal brings together consultant profiles, time reporting and invoicing.\n\nWorking on the commerce platform at Nordengren AI left me with ideas I hadn’t had time to try. I wanted to learn how to organise a large business system by building one myself. With YourBrand, I could work through my own designs and see how well they held up as the system grew.\n\nIn 2024, I also integrated my standalone Chat App into YourBrand, bringing messaging functionality into the platform.",
             "skills": {
                 "Service Discovery": {
                     "description": "I used Steeltoe and Consul for service discovery in YourBrand."
@@ -5360,6 +5360,79 @@
                     "description": "I explored replacing a legacy Visual Basic application while preserving its existing business data."
                 }
             }
+        },
+        {
+            "id": "chatapp",
+            "screenshots": [
+                {
+                    "src": "/assets/projects/chatapp.png",
+                    "alt": "Chat App’s web interface for real-time messaging in channels."
+                }
+            ],
+            "title": "Chat App",
+            "type": "Independent",
+            "subtitle": "Real-time messaging application",
+            "startDate": "2023",
+            "endDate": "2024-08",
+            "current": false,
+            "description": "I developed a real-time chat application, worked on it for a technical assessment in 2023 and later integrated it into YourBrand.",
+            "longDescription": "Chat App began as an independent messaging application. In 2023, a technical assessment gave me an opportunity to develop it further within a defined scope.\n\nI built a Blazor WebAssembly frontend and an ASP.NET Core backend supporting channels, message editing and deletion, and administrative commands. I used SignalR for live communication and organised the application around vertical slices and domain events. I also wrote tests for the domain model, application logic and integration flows.\n\nIn August 2024, I closed the standalone project and merged it into YourBrand.",
+            "repository": "https://github.com/marinasundstrom/chatapp",
+            "integratedInto": {
+                "independent:yourbrand": "I merged the standalone chat application into YourBrand, where development of the messaging functionality continued."
+            },
+            "mergeYears": {
+                "independent:yourbrand": 2024
+            },
+            "contexts": {
+                "Communication systems": {}
+            },
+            "skills": {
+                "C#": {},
+                ".NET": {},
+                "ASP.NET Core": {
+                    "keySkill": true,
+                    "description": "I built the backend using Minimal APIs and SignalR."
+                },
+                "Blazor": {
+                    "keySkill": true,
+                    "description": "I built the chat interface in Blazor WebAssembly."
+                },
+                "MudBlazor": {},
+                "SignalR": {
+                    "keySkill": true,
+                    "description": "I used SignalR for real-time chat communication."
+                },
+                "OpenAPI": {},
+                "Azure SQL Database": {},
+                "Authentication": {
+                    "description": "I used IdentityServer for authentication."
+                },
+                "Clean Architecture": {},
+                "Vertical Slice Architecture": {
+                    "keySkill": true,
+                    "description": "I organised application logic around individual features."
+                },
+                "Domain Modelling": {
+                    "description": "I modelled channels and messages, including message editing and deletion."
+                },
+                "Event-Driven Architecture": {
+                    "description": "I used domain events within the application."
+                },
+                "OpenTelemetry": {},
+                "Software Testing": {},
+                "Integration Testing": {
+                    "keySkill": true,
+                    "description": "I used a test host and Testcontainers for integration tests."
+                }
+            },
+            "repositorySkills": [
+                "Blazor",
+                "ASP.NET Core",
+                "SignalR",
+                "Vertical Slice Architecture",
+                "Integration Testing"
+            ]
         }
     ]
 }

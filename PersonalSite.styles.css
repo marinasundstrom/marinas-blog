@@ -3864,28 +3864,6 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     .skill-description[b-3cudz3z09g] { font-size: .9375rem; }
 }
 /* /Pages/Resume/Skills/SkillLevel.razor.rz.scp.css */
-.skill-level[b-h47n21wgpr] {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    flex-shrink: 0;
-    vertical-align: middle;
-}
-
-.skill-level-dot[b-h47n21wgpr] {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: var(--bs-secondary-bg);
-    border: 1px solid var(--bs-border-color);
-    box-sizing: border-box;
-}
-
-.skill-level-dot.filled[b-h47n21wgpr] {
-    background-color: var(--bs-secondary-color);
-    border-color: transparent;
-}
 /* /Pages/Resume/Skills/SkillLevelLegend.razor.rz.scp.css */
 .skill-level-legend[b-91e4adk7ih] {
     font-size: 0.875rem;

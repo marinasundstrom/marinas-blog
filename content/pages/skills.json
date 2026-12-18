@@ -1282,6 +1282,25 @@
                     "Type": "Related"
                 }
             }
+        },
+        "CakePHP": {
+            "Level": 3,
+            "Comment": "I used CakePHP as the MVC framework for TBR at Teleservice and attended CakeFest in New York in May 2015.",
+            "Contexts": [
+                "Professional"
+            ],
+            "FirstDocumentedYear": 2015,
+            "RelatedSkills": {
+                "PHP": {
+                    "Type": "DependsOn"
+                },
+                "Model–View–Controller (MVC)": {
+                    "Type": "Related"
+                },
+                "Web development": {
+                    "Type": "UsedFor"
+                }
+            }
         }
     },
     "System integration and messaging": {
@@ -1595,6 +1614,21 @@
             "LastDocumentedYear": 2026,
             "stacks": [
                 "iot"
+            ]
+        },
+        "SOAP": {
+            "Level": 2,
+            "Comment": "I used SOAP in Node.js for web service communication in the support ticket and incident management system at Teleservice.",
+            "Contexts": [
+                "Professional"
+            ],
+            "RelatedSkills": {
+                "System Integration": {
+                    "Type": "UsedFor"
+                }
+            },
+            "stacks": [
+                "system-integration"
             ]
         }
     },
@@ -1922,16 +1956,20 @@
             ]
         },
         "Model–View–Controller (MVC)": {
-            "Comment": "I explored MVC by building a small framework that mapped HTTP requests to controller actions.",
+            "Comment": "I explored MVC by building a small framework that mapped HTTP requests to controller actions. I later worked with MVC professionally using CakePHP in TBR.",
             "Aliases": [
                 "MVC"
             ],
             "Contexts": [
-                "Independent"
+                "Independent",
+                "Professional"
             ],
             "FirstDocumentedYear": 2008,
             "RelatedSkills": {
                 "ASP.NET MVC": {
+                    "Type": "Related"
+                },
+                "CakePHP": {
                     "Type": "Related"
                 }
             }

@@ -2040,7 +2040,7 @@
                         }
                     },
                     "description": "I maintained and extended Teleservice’s internal broadband and fibre provisioning system and integrated it with other business applications.",
-                    "longDescription": "Teleservice operated its own broadband and fibre network. One of the applications supporting that part of the business was TBR, a register that my colleagues used to manage customers and their connections.\n\nI worked on the application using PHP, MySQL and JavaScript. Developing an internal business system also meant understanding how the information in the register related to the work of colleagues in other departments, particularly customer service and technical support.",
+                    "longDescription": "Teleservice operated its own broadband and fibre network. One of the applications supporting that part of the business was TBR, a register that my colleagues used to manage customers and their connections.\n\nI worked on the application using PHP, MySQL and JavaScript, with CakePHP as the MVC framework. Developing an internal business system also meant understanding how the information in the register related to the work of colleagues in other departments, particularly customer service and technical support.",
                     "achievements": [
                         {
                             "title": "System integration",
@@ -2055,7 +2055,13 @@
                         "PHP": {},
                         "MySQL": {},
                         "JavaScript": {},
-                        "Node.js": {}
+                        "Node.js": {},
+                        "CakePHP": {
+                            "description": "I used CakePHP as the MVC framework for maintaining and extending the broadband register."
+                        },
+                        "Model–View–Controller (MVC)": {
+                            "description": "I worked within the MVC structure provided by CakePHP."
+                        }
                     },
                     "businessArea": "Broadband & Fibre"
                 },
@@ -2195,7 +2201,7 @@
                         }
                     },
                     "description": "I contributed to the development and integration of an internal system for managing support tickets and incidents.",
-                    "longDescription": "A support request at Teleservice could concern anything from a customer’s broadband connection to an IT service provided to a business or municipality. Technicians used a common system to register and manage these requests.\n\nMy work included connecting the ticketing system to the broadband register and extending the existing backend, which was built using Node.js.",
+                    "longDescription": "A support request at Teleservice could concern anything from a customer’s broadband connection to an IT service provided to a business or municipality. Technicians used a common system to register and manage these requests.\n\nMy work included connecting the ticketing system to the broadband register and extending the existing backend, which was built using Node.js. I also used SOAP in Node.js for web service communication in the ticketing and incident management system.",
                     "achievements": [
                         {
                             "title": "Custom fields",
@@ -2206,15 +2212,29 @@
                         "JavaScript": {},
                         "Node.js": {
                             "keySkill": true,
-                            "description": "Extended the existing backend to read custom fields from a database."
+                            "description": "Extended the existing backend to read custom fields from a database. I also used SOAP for web service communication."
                         },
-                        "System Integration": {}
+                        "System Integration": {},
+                        "SOAP": {
+                            "description": "I used SOAP in the Node.js backend for web service communication in the ticketing and incident management system."
+                        }
                     }
                 }
             ],
             "industries": [
                 "IT Services",
                 "Telecommunications"
+            ],
+            "activities": [
+                {
+                    "title": "CakeFest 2015 – New York City, USA",
+                    "role": "Participant",
+                    "period": "2015-05",
+                    "note": "I attended CakeFest, a conference focused on the CakePHP framework, together with members of my development team.",
+                    "skills": [
+                        "CakePHP"
+                    ]
+                }
             ]
         },
         {
@@ -2707,7 +2727,7 @@
                         "C#",
                         ".NET"
                     ],
-                    "note": "I built VB Lite and used .NET reflection to generate executable code."
+                    "note": "I built VB Lite as a course project and used System.Reflection.Emit to generate executable .NET code."
                 },
                 {
                     "title": "Software Design",
@@ -4327,7 +4347,10 @@
                 "Common Intermediate Language (CIL)": {
                     "description": "I generated .NET executable code using Reflection.Emit."
                 }
-            }
+            },
+            "highlightedRelationships": [
+                "coursework:reverse"
+            ]
         },
         {
             "id": "virtual-computer",

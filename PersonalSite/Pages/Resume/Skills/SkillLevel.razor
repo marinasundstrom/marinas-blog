@@ -1,12 +1,17 @@
 @if (Level is >= 1 and <= 5)
 {
-    <span class="skill-level" role="img" aria-label="@Label" title="@Label">
+    <span class="skill-level" role="img" aria-label="@($"{Label}, level {Level} of 5")" tabindex="0">
 
         @for (var i = 1; i <= 5; i++)
         {
             <span class="skill-level-dot @(i <= Level ? "filled" : null)" aria-hidden="true">
             </span>
         }
+
+        <span class="skill-level-flyout" aria-hidden="true">
+            <strong>@Label</strong>
+            <span>Proficiency level @Level of 5</span>
+        </span>
 
     </span>
 }

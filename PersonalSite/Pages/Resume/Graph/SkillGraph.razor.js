@@ -2833,8 +2833,8 @@ function renderSkillLevel(parent, level, label) {
     const indicator = append(parent, "span");
     indicator.className = "skill-level";
     indicator.setAttribute("role", "img");
-    indicator.setAttribute("aria-label", label);
-    indicator.title = label;
+    indicator.setAttribute("aria-label", `${label}, level ${level} of 5`);
+    indicator.tabIndex = 0;
 
     for (let i = 1; i <= 5; i++) {
         const dot = append(indicator, "span");
@@ -2844,6 +2844,13 @@ function renderSkillLevel(parent, level, label) {
 
         dot.setAttribute("aria-hidden", "true");
     }
+
+    const flyout = append(indicator, "span");
+    flyout.className = "skill-level-flyout";
+    flyout.setAttribute("aria-hidden", "true");
+
+    append(flyout, "strong", label);
+    append(flyout, "span", `Proficiency level ${level} of 5`);
 
     return indicator;
 }

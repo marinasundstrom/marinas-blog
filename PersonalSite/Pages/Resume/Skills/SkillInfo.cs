@@ -9,16 +9,29 @@ public class SkillInfo
     /// </summary>
     public int Level { get; set; }
 
+    /// <summary>
+    /// General description of the technology, concept,
+    /// methodology or competency, independent of personal experience.
+    /// </summary>
+    public string? Description { get; set; }
+
+    /// <summary>
+    /// Narrative summary of personal knowledge and experience
+    /// with this competency across projects, roles and education.
+    /// </summary>
+    public string? Summary { get; set; }
+
+    /// <summary>
+    /// Concise, manually curated experience highlight
+    /// intended for compact presentations of this competency.
+    /// </summary>
+    public string? ExperienceSummary { get; set; }
+
     public string[]? Aliases { get; set; }
 
     public int? FirstDocumentedYear { get; set; }
 
     public int? LastDocumentedYear { get; set; }
-
-    /// <summary>
-    /// Manually curated summary of experience with this competency.
-    /// </summary>
-    public string? ExperienceSummary { get; set; }
 
     /// <summary>
     /// Contexts in which knowledge or experience has been acquired.
@@ -36,12 +49,6 @@ public class SkillInfo
     /// They do not imply demonstrated experience with the target.
     /// </summary>
     public Dictionary<string, SkillRelationship>? RelatedSkills { get; set; }
-
-    /// <summary>
-    /// Overall description of knowledge and experience
-    /// within this competency.
-    /// </summary>
-    public string? Comment { get; set; }
 
     public LinkInfo? Link { get; set; }
 }

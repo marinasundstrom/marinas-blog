@@ -1,6 +1,6 @@
 @inject ResumeViewState ViewState
 @{
-    var hasDetails = !string.IsNullOrWhiteSpace(Info.Comment) || Info.Link is not null
+    var hasDetails = !string.IsNullOrWhiteSpace(Info.Summary) || Info.Link is not null
         || Catalog.GetSkillExperiences(Name).Any() || Catalog.GetSkillProjects(Name).Any()
         || Catalog.GetRelatedSkills(Name).Count > 0 || Catalog.GetActivities(Name).Any()
         || Catalog.SpecializationPaths(Name) is { Length: > 0 } || Catalog.GetCourses(Name).Any();
@@ -79,9 +79,9 @@
                     </nav>
                 }
 
-                @if (!string.IsNullOrWhiteSpace(Info.Comment))
+                @if (!string.IsNullOrWhiteSpace(Info.Summary))
                 {
-                    <p>@Info.Comment</p>
+                    <p>@Info.Summary</p>
                 }
 
                 @if (Info.Link is not null)

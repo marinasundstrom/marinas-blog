@@ -40,7 +40,7 @@ internal sealed class SkillCatalog
         {
             var hint = resolver.SpecializationHint(name);
             var lines = new[] { $"{area} · {info.ProficiencyLabel()}", hint, info.ExperienceSummary,
-                info.Comment, ApplicationSummary(name) };
+                info.Summary, ApplicationSummary(name) };
             previews[name] = (name, string.Join("\n\n", lines.Where(line => !string.IsNullOrWhiteSpace(line))), hint);
         }
     }

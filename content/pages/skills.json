@@ -2,7 +2,8 @@
     "Fields": {
         "Software development": {
             "Level": 5,
-            "Comment": "I built a parish website around 2006 and began studying C# systematically in 2007. I have worked professionally in software development since 2014.",
+            "Description": "The practice of designing, implementing, testing and maintaining software systems.",
+            "Summary": "I built a parish website around 2006 and began studying C# systematically in 2007. I have worked professionally in software development since 2014.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -16,12 +17,13 @@
     "Programming languages": {
         "C#": {
             "Level": 5,
+            "Description": "A statically typed, general-purpose language designed for the .NET platform.",
+            "Summary": "My primary language for professional software development, business applications, distributed systems and compiler tooling.",
             "ExperienceSummary": "10+ years of professional experience",
             "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/C_Sharp_(programming_language)"
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/dotnet/csharp/"
             },
-            "Comment": "My primary language for professional software development, business applications, distributed systems and compiler tooling.",
             "Contexts": [
                 "Professional",
                 "Independent",
@@ -41,7 +43,8 @@
         },
         "Java": {
             "Level": 3,
-            "Comment": "Used professionally at Telavox for telecommunications backend development and independently for MyServiceBus and CloudShell launcher SDK development.",
+            "Description": "A general-purpose, object-oriented language commonly executed on the Java Virtual Machine.",
+            "Summary": "Used professionally at Telavox for telecommunications backend development and independently for MyServiceBus and CloudShell launcher SDK development.",
             "Contexts": [
                 "Professional",
                 "Independent",
@@ -59,11 +62,16 @@
             },
             "stacks": [
                 "java-backend"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.java.com/"
+            }
         },
         "Kotlin": {
             "Level": 2,
-            "Comment": "Evaluated Kotlin for a professional data-retention project and developed an idiomatic Kotlin API on top of the Java messaging framework in MyServiceBus.",
+            "Description": "A statically typed language with Java interoperability and support for functional and object-oriented programming.",
+            "Summary": "Evaluated Kotlin for a professional data-retention project and developed an idiomatic Kotlin API on top of the Java messaging framework in MyServiceBus.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -73,12 +81,17 @@
             "RelatedSkills": {},
             "stacks": [
                 "java-backend"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://kotlinlang.org/"
+            }
         },
         "JavaScript": {
             "Level": 4,
+            "Description": "A dynamic programming language used in browsers and server-side environments.",
+            "Summary": "Used for browser interfaces, embedded-device applications, mobile and web projects, and as a supported resource-modelling language in CloudShell.",
             "ExperienceSummary": "Experience across web, mobile and embedded applications",
-            "Comment": "Used for browser interfaces, embedded-device applications, mobile and web projects, and as a supported resource-modelling language in CloudShell.",
             "Contexts": [
                 "Professional",
                 "Independent",
@@ -94,11 +107,16 @@
             "stacks": [
                 "dotnet-fullstack",
                 "web-frontend"
-            ]
+            ],
+            "Link": {
+                "Title": "Specification",
+                "Href": "https://tc39.es/ecma262/"
+            }
         },
         "TypeScript": {
             "Level": 3,
-            "Comment": "Used in product-facing web applications and independent projects, including YourBrand and a typed launcher SDK for CloudShell.",
+            "Description": "A typed superset of JavaScript that compiles to JavaScript.",
+            "Summary": "Used in product-facing web applications and independent projects, including YourBrand and a typed launcher SDK for CloudShell.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -109,11 +127,16 @@
             "stacks": [
                 "dotnet-fullstack",
                 "web-frontend"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.typescriptlang.org/"
+            }
         },
         "SQL": {
             "Level": 4,
-            "Comment": "Used throughout my career for relational data modelling, queries, integrations and business application development.",
+            "Description": "A declarative language for querying and manipulating relational databases.",
+            "Summary": "Used throughout my career for relational data modelling, queries, integrations and business application development.",
             "Contexts": [
                 "Professional"
             ],
@@ -136,7 +159,8 @@
         },
         "PHP": {
             "Level": 3,
-            "Comment": "Earlier professional experience developing web applications and operational systems at Teleservice.",
+            "Description": "A general-purpose scripting language widely used for server-side web development.",
+            "Summary": "Earlier professional experience developing web applications and operational systems at Teleservice.",
             "Contexts": [
                 "Professional",
                 "Independent",
@@ -147,22 +171,32 @@
                 "Web development": {
                     "Type": "UsedFor"
                 }
+            },
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.php.net/"
             }
         },
         "C++": {
             "Level": 3,
-            "Comment": "Experience working within a mixed native and managed medical-device software environment at CellaVision.",
+            "Description": "A compiled general-purpose language supporting low-level memory control and multiple programming paradigms.",
+            "Summary": "Experience working within a mixed native and managed medical-device software environment at CellaVision.",
             "Contexts": [
                 "Professional",
                 "Education"
             ],
             "LastDocumentedYear": 2017,
             "FirstDocumentedYear": 2009,
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "Link": {
+                "Title": "Website",
+                "Href": "https://isocpp.org/"
+            }
         },
         "HTML": {
             "Level": 4,
-            "Comment": "Used in web and mobile application development.",
+            "Description": "A markup language for structuring web documents.",
+            "Summary": "Used in web and mobile application development.",
             "Contexts": [
                 "Professional",
                 "Education"
@@ -175,11 +209,16 @@
             "stacks": [
                 "dotnet-fullstack",
                 "web-frontend"
-            ]
+            ],
+            "Link": {
+                "Title": "Specification",
+                "Href": "https://html.spec.whatwg.org/"
+            }
         },
         "CSS": {
             "Level": 4,
-            "Comment": "Used to style web interfaces, including the file upload tool for CellaVision.",
+            "Description": "A stylesheet language for controlling the presentation and layout of web documents.",
+            "Summary": "Used to style web interfaces, including the file upload tool for CellaVision.",
             "Contexts": [
                 "Professional"
             ],
@@ -190,11 +229,16 @@
             },
             "stacks": [
                 "web-frontend"
-            ]
+            ],
+            "Link": {
+                "Title": "Specifications",
+                "Href": "https://www.w3.org/Style/CSS/"
+            }
         },
         "Go": {
             "Level": 1,
-            "Comment": "Limited practical experience through the development of Go launcher bindings for CloudShell, rather than general-purpose application development in the language.",
+            "Description": "A compiled language designed for simplicity, concurrency and networked software.",
+            "Summary": "Limited practical experience through the development of Go launcher bindings for CloudShell, rather than general-purpose application development in the language.",
             "Contexts": [
                 "Independent"
             ],
@@ -207,11 +251,16 @@
             },
             "stacks": [
                 "developer-platforms"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://go.dev/"
+            }
         },
         "Python": {
             "Level": 1,
-            "Comment": "Limited practical experience through the development of Python launcher bindings for CloudShell, rather than general-purpose application development in the language.",
+            "Description": "A high-level, dynamically typed language used for scripting, automation and application development.",
+            "Summary": "Limited practical experience through the development of Python launcher bindings for CloudShell, rather than general-purpose application development in the language.",
             "Contexts": [
                 "Independent"
             ],
@@ -224,31 +273,43 @@
             },
             "stacks": [
                 "developer-platforms"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.python.org/"
+            }
         },
         "Rust": {
-            "Comment": "I used Rust to implement the runtime and interpreter for neoCLR.",
+            "Description": "A systems programming language emphasizing memory safety and performance without garbage collection.",
+            "Summary": "I used Rust to implement the runtime and interpreter for neoCLR.",
             "Contexts": [
                 "Independent"
             ],
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.rust-lang.org/"
+            }
         },
         "C": {
-            "Comment": "I used C in my university operating systems course.",
+            "Description": "A compiled procedural language widely used in systems and embedded programming.",
+            "Summary": "I used C in my university operating systems course.",
             "Contexts": [
                 "Education"
             ],
             "RelatedSkills": {}
         },
         "Assembly programming": {
-            "Comment": "I studied assembly programming in my operating systems course.",
+            "Description": "Programming using symbolic instructions corresponding closely to a processor's machine instructions.",
+            "Summary": "I studied assembly programming in my operating systems course.",
             "Contexts": [
                 "Education"
             ],
             "RelatedSkills": {}
         },
         "X86 assembly": {
-            "Comment": "I studied x86 assembly at university.",
+            "Description": "Assembly programming for the x86 processor instruction set family.",
+            "Summary": "I studied x86 assembly at university.",
             "Contexts": [
                 "Education"
             ],
@@ -259,7 +320,8 @@
             }
         },
         "MIPS assembly": {
-            "Comment": "I studied MIPS assembly at university.",
+            "Description": "Assembly programming for the MIPS reduced instruction set architecture.",
+            "Summary": "I studied MIPS assembly at university.",
             "Contexts": [
                 "Education"
             ],
@@ -270,7 +332,8 @@
             }
         },
         "VBScript": {
-            "Comment": "I wrote simple prompts and control flows in early scripting experiments.",
+            "Description": "A legacy Microsoft scripting language based on Visual Basic.",
+            "Summary": "I wrote simple prompts and control flows in early scripting experiments.",
             "Contexts": [
                 "Independent"
             ],
@@ -285,7 +348,8 @@
             "FirstDocumentedYear": 2001
         },
         "Visual Basic .NET": {
-            "Comment": "I experimented with Visual Basic .NET and Windows Forms in 2005.",
+            "Description": "An object-oriented Visual Basic language targeting .NET.",
+            "Summary": "I experimented with Visual Basic .NET and Windows Forms in 2005.",
             "Contexts": [
                 "Independent"
             ],
@@ -300,18 +364,23 @@
             "Aliases": [
                 "VB.NET"
             ],
-            "FirstDocumentedYear": 2005
+            "FirstDocumentedYear": 2005,
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/dotnet/visual-basic/"
+            }
         }
     },
     "Platforms and frameworks": {
         ".NET": {
             "Level": 5,
+            "Description": "A cross-platform development platform with managed runtimes, libraries and tools for building applications.",
+            "Summary": "My primary development platform, spanning desktop, web, distributed applications and language tooling.",
             "ExperienceSummary": "Nearly 20 years of experience, including extensive professional use",
             "Link": {
                 "Title": "Website",
                 "Href": "https://dot.net/"
             },
-            "Comment": "My primary development platform, spanning desktop, web, distributed applications and language tooling.",
             "Contexts": [
                 "Professional",
                 "Independent",
@@ -343,7 +412,8 @@
         },
         ".NET Framework": {
             "Level": 4,
-            "Comment": "Extensive earlier experience building and maintaining Windows applications and enterprise systems.",
+            "Description": "The original Windows-focused .NET runtime and class library platform.",
+            "Summary": "Extensive earlier experience building and maintaining Windows applications and enterprise systems.",
             "Contexts": [
                 "Professional",
                 "Independent",
@@ -362,15 +432,20 @@
             "stacks": [
                 "dotnet-desktop",
                 "dotnet-legacy"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/dotnet/framework/"
+            }
         },
         "ASP.NET Core": {
             "Level": 5,
+            "Description": "A cross-platform .NET framework for building web applications, APIs and services.",
+            "Summary": "Used professionally and independently for backend services, APIs and web applications.",
             "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/ASP.NET_Core"
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/aspnet/core/"
             },
-            "Comment": "Used professionally and independently for backend services, APIs and web applications.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -396,7 +471,8 @@
         },
         "ASP.NET Web API": {
             "Level": 4,
-            "Comment": "Experience building HTTP integrations and backend endpoints, including enterprise search at Skanska.",
+            "Description": "A framework for building HTTP services on classic ASP.NET.",
+            "Summary": "Experience building HTTP integrations and backend endpoints, including enterprise search at Skanska.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -412,11 +488,16 @@
             },
             "stacks": [
                 "dotnet-legacy"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/aspnet/web-api/"
+            }
         },
         "ASP.NET MVC": {
             "Level": 3,
-            "Comment": "Earlier experience building server-rendered web applications and business systems. I explored ASP.NET MVC around 2012–2013 while attempting to replace a legacy invoicing application.",
+            "Description": "A classic ASP.NET web framework based on the Model–View–Controller pattern.",
+            "Summary": "Earlier experience building server-rendered web applications and business systems. I explored ASP.NET MVC around 2012–2013 while attempting to replace a legacy invoicing application.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -430,15 +511,20 @@
             },
             "stacks": [
                 "dotnet-legacy"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/aspnet/mvc/"
+            }
         },
         "Blazor": {
             "Level": 5,
+            "Description": "A .NET framework for building web interfaces with C# and Razor components, supporting server and browser execution models.",
+            "Summary": "Used since its early development in personal projects and professionally for commerce and insurance applications.",
             "Link": {
                 "Title": "Website",
                 "Href": "https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor"
             },
-            "Comment": "Used since its early development in personal projects and professionally for commerce and insurance applications.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -460,7 +546,8 @@
         },
         "MudBlazor": {
             "Level": 4,
-            "Comment": "I used MudBlazor to build a consistent interface across the modules in YourBrand’s Blazor portal.",
+            "Description": "A Material Design-inspired component library for Blazor.",
+            "Summary": "I used MudBlazor to build a consistent interface across the modules in YourBrand’s Blazor portal.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -476,11 +563,16 @@
             "stacks": [
                 "dotnet-fullstack",
                 "web-frontend"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://mudblazor.com/"
+            }
         },
         "MediatR": {
             "Level": 4,
-            "Comment": "I first used MediatR in Showroom and later used it in YourBrand to dispatch requests within application services. I also applied this approach at Nordengren AI.",
+            "Description": "A .NET library for dispatching requests and notifications to handlers in process.",
+            "Summary": "I first used MediatR in Showroom and later used it in YourBrand to dispatch requests within application services. I also applied this approach at Nordengren AI.",
             "Contexts": [
                 "Independent",
                 "Professional"
@@ -496,15 +588,20 @@
             "stacks": [
                 "dotnet-backend",
                 "dotnet-fullstack"
-            ]
+            ],
+            "Link": {
+                "Title": "Repository",
+                "Href": "https://github.com/jbogard/MediatR"
+            }
         },
         "WPF": {
             "Level": 4,
+            "Description": "Windows Presentation Foundation, a .NET framework for building Windows desktop interfaces.",
+            "Summary": "Extensive desktop application experience, including emergency response, camera management and insurance systems.",
             "Link": {
-                "Title": "Wikipedia",
-                "Href": "https://en.wikipedia.org/wiki/Windows_Presentation_Foundation"
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/dotnet/desktop/wpf/"
             },
-            "Comment": "Extensive desktop application experience, including emergency response, camera management and insurance systems.",
             "Contexts": [
                 "Professional",
                 "Independent",
@@ -533,7 +630,8 @@
         },
         "XAML": {
             "Level": 4,
-            "Comment": "Used to build desktop and mobile interfaces, particularly with WPF and Xamarin.Forms.",
+            "Description": "A declarative markup language for defining object graphs and user interfaces in frameworks such as WPF.",
+            "Summary": "Used to build desktop and mobile interfaces, particularly with WPF and Xamarin.Forms.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -552,11 +650,12 @@
         },
         "React": {
             "Level": 3,
+            "Description": "A JavaScript library for building component-based user interfaces.",
+            "Summary": "Professional experience developing component-based web interfaces at Axis and Tetra Pak.",
             "Link": {
                 "Title": "Website",
                 "Href": "https://react.dev/"
             },
-            "Comment": "Professional experience developing component-based web interfaces at Axis and Tetra Pak.",
             "Contexts": [
                 "Professional"
             ],
@@ -579,11 +678,12 @@
         },
         "Redux": {
             "Level": 2,
+            "Description": "A library for predictable application state management using stores, actions and reducers.",
+            "Summary": "Experience with predictable application state management, centralized state stores, actions and reducers in React applications.",
             "Link": {
                 "Title": "Website",
                 "Href": "https://redux.js.org/"
             },
-            "Comment": "Experience with predictable application state management, centralized state stores, actions and reducers in React applications.",
             "Contexts": [
                 "Professional"
             ],
@@ -596,7 +696,8 @@
         },
         "Angular": {
             "Level": 2,
-            "Comment": "Experience working in an Angular and ASP.NET Core environment during the HSB modernization programme.",
+            "Description": "A TypeScript-based framework for building web applications.",
+            "Summary": "Experience working in an Angular and ASP.NET Core environment during the HSB modernization programme.",
             "Contexts": [
                 "Professional"
             ],
@@ -612,10 +713,15 @@
             },
             "stacks": [
                 "web-frontend"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://angular.dev/"
+            }
         },
         "jQuery": {
-            "Comment": "Used jQuery to add interactivity to the ticketing and incident system at Teleservice.",
+            "Description": "A JavaScript library for DOM manipulation, events and asynchronous HTTP requests.",
+            "Summary": "Used jQuery to add interactivity to the ticketing and incident system at Teleservice.",
             "Contexts": [
                 "Professional"
             ],
@@ -629,15 +735,20 @@
             },
             "stacks": [
                 "web-frontend"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://jquery.com/"
+            }
         },
         "Node.js": {
             "Level": 3,
+            "Description": "A JavaScript runtime built on V8 for executing JavaScript outside the browser.",
+            "Summary": "Earlier experience with JavaScript-based services and operational applications at Teleservice.",
             "Link": {
                 "Title": "Website",
                 "Href": "https://nodejs.org/"
             },
-            "Comment": "Earlier experience with JavaScript-based services and operational applications at Teleservice.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -655,7 +766,8 @@
         },
         "Razor Pages": {
             "Level": 3,
-            "Comment": "Used in ASP.NET Core web development, including the product-page experience at CDON.",
+            "Description": "A page-oriented ASP.NET Core framework for server-rendered web applications.",
+            "Summary": "Used in ASP.NET Core web development, including the product-page experience at CDON.",
             "Contexts": [
                 "Professional"
             ],
@@ -678,11 +790,12 @@
         },
         ".NET MAUI": {
             "Level": 3,
+            "Description": "A .NET framework for building cross-platform native mobile and desktop applications.",
+            "Summary": "I built a Blazor Hybrid sample for iPhone, Android and Mac Catalyst and recorded a walkthrough of the app and its Web API.",
             "Aliases": [
                 "MAUI",
                 "MAUI Blazor Hybrid"
             ],
-            "Comment": "I built a Blazor Hybrid sample for iPhone, Android and Mac Catalyst and recorded a walkthrough of the app and its Web API.",
             "Contexts": [
                 "Independent"
             ],
@@ -710,11 +823,16 @@
             },
             "stacks": [
                 "dotnet-mobile"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://dotnet.microsoft.com/apps/maui"
+            }
         },
         "Xamarin.Forms": {
             "Level": 4,
-            "Comment": "Built cross-platform mobile applications in independent projects including Commuter and Access Control.",
+            "Description": "A cross-platform .NET UI framework for mobile applications, superseded by .NET MAUI.",
+            "Summary": "Built cross-platform mobile applications in independent projects including Commuter and Access Control.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -731,11 +849,16 @@
             },
             "stacks": [
                 "dotnet-mobile"
-            ]
+            ],
+            "Link": {
+                "Title": "Repository",
+                "Href": "https://github.com/xamarin/Xamarin.Forms"
+            }
         },
         "WCF": {
             "Level": 2,
-            "Comment": "Experience working with established service integrations in medical-device software.",
+            "Description": "Windows Communication Foundation, a .NET framework for building service-oriented applications.",
+            "Summary": "Experience working with established service integrations in medical-device software.",
             "Contexts": [
                 "Professional"
             ],
@@ -752,11 +875,16 @@
             "stacks": [
                 "dotnet-legacy",
                 "system-integration"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/dotnet/framework/wcf/"
+            }
         },
         "ASP.NET Web Forms": {
             "Level": 3,
-            "Comment": "Experience maintaining older ASP.NET business applications, including airline booking software.",
+            "Description": "A classic ASP.NET framework using server controls and an event-driven page model.",
+            "Summary": "Experience maintaining older ASP.NET business applications, including airline booking software.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -770,11 +898,16 @@
             },
             "stacks": [
                 "dotnet-legacy"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/aspnet/web-forms/"
+            }
         },
         "ASP.NET": {
             "Level": 3,
-            "Comment": "Worked with classic ASP.NET applications and APIs at Tetra Pak, Skanska and BRA.",
+            "Description": "Microsoft's original .NET Framework-based web application platform.",
+            "Summary": "Worked with classic ASP.NET applications and APIs at Tetra Pak, Skanska and BRA.",
             "Contexts": [
                 "Professional"
             ],
@@ -785,11 +918,16 @@
             },
             "stacks": [
                 "dotnet-legacy"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/aspnet/"
+            }
         },
         "Apache Cordova": {
             "Level": 2,
-            "Comment": "Used for mobile application development and evaluation at Ericsson.",
+            "Description": "A framework for packaging HTML, CSS and JavaScript applications as mobile apps with access to native capabilities.",
+            "Summary": "Used for mobile application development and evaluation at Ericsson.",
             "Contexts": [
                 "Professional"
             ],
@@ -800,11 +938,16 @@
                 "Mobile development": {
                     "Type": "UsedFor"
                 }
+            },
+            "Link": {
+                "Title": "Website",
+                "Href": "https://cordova.apache.org/"
             }
         },
         "Bootstrap": {
             "Level": 3,
-            "Comment": "I used Bootstrap in the original Showroom interface, the YourBrand storefront and the portal our Itm8 team built for Solid Försäkring.",
+            "Description": "A frontend toolkit providing responsive layouts, styles and UI components.",
+            "Summary": "I used Bootstrap in the original Showroom interface, the YourBrand storefront and the portal our Itm8 team built for Solid Försäkring.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -823,11 +966,16 @@
             "stacks": [
                 "dotnet-fullstack",
                 "web-frontend"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://getbootstrap.com/"
+            }
         },
         "Entity Framework": {
             "Level": 1,
-            "Comment": "I used Entity Framework for data access in the Österlentracker community prototype. I also explored this in an unfinished invoicing application replacement around 2012–2013.",
+            "Description": "An object-relational mapper for .NET Framework and compatible .NET environments.",
+            "Summary": "I used Entity Framework for data access in the Österlentracker community prototype. I also explored this in an unfinished invoicing application replacement around 2012–2013.",
             "Contexts": [
                 "Independent"
             ],
@@ -837,11 +985,16 @@
                 "SQL": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/ef/ef6/"
             }
         },
         "Entity Framework Core": {
             "Level": 4,
-            "Comment": "Used in commerce and business platform development at Nordengren AI.",
+            "Description": "A cross-platform object-relational mapper for .NET supporting queries, persistence and migrations.",
+            "Summary": "Used in commerce and business platform development at Nordengren AI.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -860,15 +1013,20 @@
             "stacks": [
                 "dotnet-backend",
                 "dotnet-fullstack"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/ef/core/"
+            }
         },
         "WordPress": {
             "Level": 3,
+            "Description": "An open-source content management system based on PHP.",
+            "Summary": "I used WordPress to build Nordengren AI’s company website and integrate client sites with its commerce platform.",
             "Link": {
                 "Title": "Website",
                 "Href": "https://wordpress.org/"
             },
-            "Comment": "I used WordPress to build Nordengren AI’s company website and integrate client sites with its commerce platform.",
             "Contexts": [
                 "Professional"
             ],
@@ -880,7 +1038,8 @@
         },
         "Episerver": {
             "Level": 2,
-            "Comment": "Worked with an Episerver intranet integration at Skanska.",
+            "Description": "A content management and digital experience platform now associated with Optimizely.",
+            "Summary": "Worked with an Episerver intranet integration at Skanska.",
             "Contexts": [
                 "Professional"
             ],
@@ -892,7 +1051,8 @@
         },
         "JSP": {
             "Level": 2,
-            "Comment": "Worked in a Java telecommunications application environment at Telavox.",
+            "Description": "JavaServer Pages, a server-side technology for generating dynamic web content in Java.",
+            "Summary": "Worked in a Java telecommunications application environment at Telavox.",
             "Contexts": [
                 "Professional"
             ],
@@ -907,7 +1067,8 @@
         },
         "Knockout.js": {
             "Level": 2,
-            "Comment": "I introduced Knockout.js in the BLIS alarm monitoring system and also used it in a prototype for modernizing an airline booking system.",
+            "Description": "A JavaScript library for declarative data binding and observable view models.",
+            "Summary": "I introduced Knockout.js in the BLIS alarm monitoring system and also used it in a prototype for modernizing an airline booking system.",
             "Contexts": [
                 "Professional"
             ],
@@ -921,11 +1082,16 @@
             },
             "stacks": [
                 "web-frontend"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://knockoutjs.com/"
+            }
         },
         "MFC": {
             "Level": 2,
-            "Comment": "Worked within a mixed native and managed application at CellaVision.",
+            "Description": "Microsoft Foundation Classes, a C++ library for building Windows applications.",
+            "Summary": "Worked within a mixed native and managed application at CellaVision.",
             "Contexts": [
                 "Professional"
             ],
@@ -936,11 +1102,16 @@
                 "Desktop application development": {
                     "Type": "UsedFor"
                 }
+            },
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/cpp/mfc/"
             }
         },
         "Silverlight": {
             "Level": 2,
-            "Comment": "Worked with Silverlight in medical-device software at CellaVision.",
+            "Description": "A discontinued Microsoft runtime and framework for rich browser applications.",
+            "Summary": "Worked with Silverlight in medical-device software at CellaVision.",
             "Contexts": [
                 "Professional"
             ],
@@ -958,7 +1129,8 @@
         },
         "Ractive.js": {
             "Level": 2,
-            "Comment": "Used in embedded web interfaces at Axis.",
+            "Description": "A JavaScript library for reactive, template-based user interfaces.",
+            "Summary": "Used in embedded web interfaces at Axis.",
             "Contexts": [
                 "Professional"
             ],
@@ -972,11 +1144,16 @@
             },
             "stacks": [
                 "web-frontend"
-            ]
+            ],
+            "Link": {
+                "Title": "Repository",
+                "Href": "https://github.com/ractivejs/ractive"
+            }
         },
         "Windows Phone": {
             "Level": 2,
-            "Comment": "I worked on the electric vehicle charging prototype at Ericsson and built two independent apps, a local news reader and a location-based tour guide.",
+            "Description": "A discontinued Microsoft mobile operating system and application platform.",
+            "Summary": "I worked on the electric vehicle charging prototype at Ericsson and built two independent apps, a local news reader and a location-based tour guide.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -989,7 +1166,8 @@
         },
         "Roslyn": {
             "Level": 3,
-            "Comment": "Developed diagnostic analyzers using syntax and semantic analysis APIs in CheckedExceptions.",
+            "Description": "The .NET compiler platform providing C# and Visual Basic compilers and code analysis APIs.",
+            "Summary": "Developed diagnostic analyzers using syntax and semantic analysis APIs in CheckedExceptions.",
             "Contexts": [
                 "Independent"
             ],
@@ -1011,11 +1189,16 @@
             },
             "stacks": [
                 "compiler-tooling"
-            ]
+            ],
+            "Link": {
+                "Title": "Repository",
+                "Href": "https://github.com/dotnet/roslyn"
+            }
         },
         "SignalR": {
             "Level": 4,
-            "Comment": "Used SignalR for real-time communication and live updates in independent applications, including Chat App, YourBrand and Access Control.",
+            "Description": "A .NET library for real-time communication between servers and connected clients.",
+            "Summary": "Used SignalR for real-time communication and live updates in independent applications, including Chat App, YourBrand and Access Control.",
             "Contexts": [
                 "Independent"
             ],
@@ -1040,11 +1223,16 @@
                 "dotnet-backend",
                 "system-integration",
                 "iot"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/aspnet/core/signalr/introduction"
+            }
         },
         "Backbone": {
             "Level": 2,
-            "Comment": "Worked with Backbone in embedded physical access-control web interfaces at Axis.",
+            "Description": "A JavaScript library providing models, collections, views and routing for web applications.",
+            "Summary": "Worked with Backbone in embedded physical access-control web interfaces at Axis.",
             "Contexts": [
                 "Professional"
             ],
@@ -1060,10 +1248,15 @@
             },
             "stacks": [
                 "web-frontend"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://backbonejs.org/"
+            }
         },
         "Universal Windows Platform (UWP)": {
-            "Comment": "I used Windows Runtime networking APIs to receive HTTP requests on a Raspberry Pi running Windows 10 IoT.",
+            "Description": "A Windows application platform providing common APIs across supported device families.",
+            "Summary": "I used Windows Runtime networking APIs to receive HTTP requests on a Raspberry Pi running Windows 10 IoT.",
             "Contexts": [
                 "Independent"
             ],
@@ -1074,10 +1267,15 @@
             },
             "Aliases": [
                 "UWP"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/windows/uwp/"
+            }
         },
         "Steeltoe": {
-            "Comment": "I used Steeltoe to resolve service names in .NET HTTP clients.",
+            "Description": "A collection of .NET libraries for integrating applications with cloud-native infrastructure.",
+            "Summary": "I used Steeltoe to resolve service names in .NET HTTP clients.",
             "Contexts": [
                 "Independent"
             ],
@@ -1085,10 +1283,15 @@
                 "Service Discovery": {
                     "Type": "UsedFor"
                 }
+            },
+            "Link": {
+                "Title": "Website",
+                "Href": "https://steeltoe.io/"
             }
         },
         "Fluent UI": {
-            "Comment": "I used Fluent UI components in a Blazor Hybrid app for mobile and desktop.",
+            "Description": "A family of UI component libraries based on Microsoft's Fluent design system.",
+            "Summary": "I used Fluent UI components in a Blazor Hybrid app for mobile and desktop.",
             "Contexts": [
                 "Independent"
             ],
@@ -1096,10 +1299,15 @@
                 "Blazor": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Repository",
+                "Href": "https://github.com/microsoft/fluentui"
             }
         },
         ".NET MAUI Community Toolkit": {
-            "Comment": "I used the .NET MAUI Community Toolkit in my Blazor Hybrid sample app.",
+            "Description": "A collection of reusable controls, behaviours and helpers for .NET MAUI applications.",
+            "Summary": "I used the .NET MAUI Community Toolkit in my Blazor Hybrid sample app.",
             "Contexts": [
                 "Independent"
             ],
@@ -1107,10 +1315,15 @@
                 ".NET MAUI": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/dotnet/communitytoolkit/maui/"
             }
         },
         "Mono": {
-            "Comment": "I used Mono to run Österlentracker’s C# notification service on Linux.",
+            "Description": "An open-source implementation of the .NET runtime and associated libraries.",
+            "Summary": "I used Mono to run Österlentracker’s C# notification service on Linux.",
             "Contexts": [
                 "Independent"
             ],
@@ -1118,10 +1331,15 @@
                 ".NET": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.mono-project.com/"
             }
         },
         "Raspberry Pi": {
-            "Comment": "I ran Österlentracker’s SMS service on a Raspberry Pi at home and connected it to a GSM modem. I also used Raspberry Pi hardware in Access Control.",
+            "Description": "A family of compact single-board computers used for general computing and hardware projects.",
+            "Summary": "I ran Österlentracker’s SMS service on a Raspberry Pi at home and connected it to a GSM modem. I also used Raspberry Pi hardware in Access Control.",
             "Contexts": [
                 "Independent"
             ],
@@ -1129,10 +1347,15 @@
                 "Hardware Integration": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.raspberrypi.com/"
             }
         },
         "YARP": {
-            "Comment": "I switched from Nginx to YARP in YourBrand.",
+            "Description": "Yet Another Reverse Proxy, a customizable reverse proxy library for .NET.",
+            "Summary": "I switched from Nginx to YARP in YourBrand.",
             "Contexts": [
                 "Independent"
             ],
@@ -1140,10 +1363,15 @@
                 "Reverse Proxying": {
                     "Type": "UsedFor"
                 }
+            },
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/aspnet/core/fundamentals/servers/yarp/yarp-overview"
             }
         },
         "Reactive Extensions": {
-            "Comment": "I applied Reactive Extensions in the Axis speaker remote.",
+            "Description": "Libraries for composing asynchronous and event-based programs using observable sequences.",
+            "Summary": "I applied Reactive Extensions in the Axis speaker remote.",
             "Contexts": [
                 "Independent"
             ],
@@ -1151,10 +1379,15 @@
                 "Reactive Programming": {
                     "Type": "UsedFor"
                 }
+            },
+            "Link": {
+                "Title": "Website",
+                "Href": "https://reactivex.io/"
             }
         },
         "Active Directory": {
-            "Comment": "I configured Active Directory in a school lab.",
+            "Description": "Microsoft's directory service for managing identities, computers and resources in Windows domains.",
+            "Summary": "I configured Active Directory in a school lab.",
             "Contexts": [
                 "Education"
             ],
@@ -1162,10 +1395,15 @@
                 "Windows Server": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/windows-server/identity/ad-ds/"
             }
         },
         "Classic ASP": {
-            "Comment": "I explored Active Server Pages but struggled to set up the environment.",
+            "Description": "A legacy Microsoft server-side scripting technology for dynamic web pages.",
+            "Summary": "I explored Active Server Pages but struggled to set up the environment.",
             "Contexts": [
                 "Independent"
             ],
@@ -1184,7 +1422,8 @@
             "FirstDocumentedYear": 2001
         },
         "HTML Applications (HTA)": {
-            "Comment": "I wrapped web pages in desktop applications and experimented with VBScript.",
+            "Description": "Windows applications that execute HTML and scripts through the HTML Application host.",
+            "Summary": "I wrapped web pages in desktop applications and experimented with VBScript.",
             "Contexts": [
                 "Independent"
             ],
@@ -1204,7 +1443,8 @@
             ]
         },
         "Windows Forms": {
-            "Comment": "I explored building desktop applications with Visual Basic .NET.",
+            "Description": "A .NET framework for building Windows desktop interfaces using forms and controls.",
+            "Summary": "I explored building desktop applications with Visual Basic .NET.",
             "Contexts": [
                 "Independent"
             ],
@@ -1219,10 +1459,15 @@
             "Aliases": [
                 "WinForms"
             ],
-            "FirstDocumentedYear": 2005
+            "FirstDocumentedYear": 2005,
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/dotnet/desktop/winforms/"
+            }
         },
         "Microsoft.Extensions.AI": {
-            "Comment": "I explored the .NET AI abstractions through AiTodoDemo, learning the API and its domain model.",
+            "Description": ".NET abstractions and middleware for integrating AI services into applications.",
+            "Summary": "I explored the .NET AI abstractions through AiTodoDemo, learning the API and its domain model.",
             "Contexts": [
                 "Independent"
             ],
@@ -1236,10 +1481,15 @@
             },
             "stacks": [
                 "ai-engineering"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai"
+            }
         },
         "Asterisk": {
-            "Comment": "I used Asterisk in Docker to explore programmable telephony and media handling.",
+            "Description": "An open-source telephony platform for building PBXs and programmable communications systems.",
+            "Summary": "I used Asterisk in Docker to explore programmable telephony and media handling.",
             "Contexts": [
                 "Independent"
             ],
@@ -1250,10 +1500,15 @@
                 "SIP": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.asterisk.org/"
             }
         },
         "OpenAI API": {
-            "Comment": "I explored connecting a .NET application to OpenAI through Microsoft.Extensions.AI.",
+            "Description": "Programmatic interfaces for integrating OpenAI models and AI capabilities into software.",
+            "Summary": "I explored connecting a .NET application to OpenAI through Microsoft.Extensions.AI.",
             "Contexts": [
                 "Independent"
             ],
@@ -1264,10 +1519,15 @@
                 "AI Application Development": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://platform.openai.com/docs/"
             }
         },
         ".NET nanoFramework": {
-            "Comment": "I added experimental nanoFramework support to Raven and developed embedded application samples.",
+            "Description": "A managed .NET-based platform for resource-constrained microcontrollers.",
+            "Summary": "I added experimental nanoFramework support to Raven and developed embedded application samples.",
             "Contexts": [
                 "Independent"
             ],
@@ -1281,11 +1541,16 @@
                 "SDK Development": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.nanoframework.net/"
             }
         },
         "CakePHP": {
             "Level": 3,
-            "Comment": "I used CakePHP as the MVC framework for TBR at Teleservice and attended CakeFest in New York in May 2015.",
+            "Description": "An open-source PHP web framework based on the MVC pattern.",
+            "Summary": "I used CakePHP as the MVC framework for TBR at Teleservice and attended CakeFest in New York in May 2015.",
             "Contexts": [
                 "Professional"
             ],
@@ -1300,13 +1565,18 @@
                 "Web development": {
                     "Type": "UsedFor"
                 }
+            },
+            "Link": {
+                "Title": "Website",
+                "Href": "https://cakephp.org/"
             }
         }
     },
     "System integration and messaging": {
         "Web scraping": {
             "Level": 2,
-            "Comment": "I used web scraping for a local news reader and later helped extract lightning activity from the Blitzortung website for Österlentracker.",
+            "Description": "Automated extraction of information from web pages.",
+            "Summary": "I used web scraping for a local news reader and later helped extract lightning activity from the Blitzortung website for Österlentracker.",
             "Contexts": [
                 "Independent"
             ],
@@ -1320,7 +1590,8 @@
         },
         "System Integration": {
             "Level": 5,
-            "Comment": "Connected business applications, external APIs, hardware and legacy systems across several professional domains.",
+            "Description": "Connecting separate applications, services and devices so they exchange data and work together.",
+            "Summary": "Connected business applications, external APIs, hardware and legacy systems across several professional domains.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1336,7 +1607,8 @@
         },
         "API Design": {
             "Level": 5,
-            "Comment": "Designed service interfaces and cross-language developer-facing APIs, including resource-modelling launcher SDKs in CloudShell and messaging abstractions in MyServiceBus.",
+            "Description": "Defining interfaces, contracts and behaviours through which software components interact.",
+            "Summary": "Designed service interfaces and cross-language developer-facing APIs, including resource-modelling launcher SDKs in CloudShell and messaging abstractions in MyServiceBus.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1359,7 +1631,8 @@
         },
         "REST APIs": {
             "Level": 5,
-            "Comment": "Extensive experience implementing and consuming HTTP APIs across backend services and user-facing applications.",
+            "Description": "HTTP-based interfaces designed around resources and REST architectural principles.",
+            "Summary": "Extensive experience implementing and consuming HTTP APIs across backend services and user-facing applications.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1383,7 +1656,8 @@
         },
         "Authentication": {
             "Level": 3,
-            "Comment": "Implemented authentication flows in business applications and explored identity management in independent projects.",
+            "Description": "Verifying the identity of a user, service or device.",
+            "Summary": "Implemented authentication flows in business applications and explored identity management in independent projects.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1399,7 +1673,8 @@
         },
         "BankID": {
             "Level": 3,
-            "Comment": "I integrated BankID for signing insurance policies and authenticating customers in insurance and commerce applications.",
+            "Description": "A Swedish electronic identification service supporting authentication and digital signatures.",
+            "Summary": "I integrated BankID for signing insurance policies and authenticating customers in insurance and commerce applications.",
             "Contexts": [
                 "Professional"
             ],
@@ -1413,11 +1688,16 @@
             "stacks": [
                 "dotnet-fullstack",
                 "system-integration"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.bankid.com/"
+            }
         },
         "Hardware Integration": {
             "Level": 4,
-            "Comment": "Built software interacting with automation controllers, radio communication systems and IoT devices. I developed embedded GPIO and sensor examples for Raven.",
+            "Description": "Connecting software to physical devices and their communication interfaces.",
+            "Summary": "Built software interacting with automation controllers, radio communication systems and IoT devices. I developed embedded GPIO and sensor examples for Raven.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1438,11 +1718,12 @@
         },
         "RabbitMQ": {
             "Level": 4,
+            "Description": "A message broker supporting asynchronous communication through queues and exchanges.",
+            "Summary": "Explored messaging at Telavox and used RabbitMQ extensively in independent distributed application projects.",
             "Link": {
                 "Title": "Website",
                 "Href": "https://www.rabbitmq.com/"
             },
-            "Comment": "Explored messaging at Telavox and used RabbitMQ extensively in independent distributed application projects.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1461,7 +1742,8 @@
         },
         "MassTransit": {
             "Level": 4,
-            "Comment": "Used in independent distributed systems such as YourBrand, exploring messaging and coordination patterns.",
+            "Description": "A .NET messaging framework providing abstractions for message brokers and distributed workflows.",
+            "Summary": "Used in independent distributed systems such as YourBrand, exploring messaging and coordination patterns.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1475,11 +1757,16 @@
             },
             "stacks": [
                 "system-integration"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://masstransit.io/"
+            }
         },
         "Azure Service Bus": {
             "Level": 4,
-            "Comment": "Experience with Azure messaging in integration work and independent distributed application projects.",
+            "Description": "A managed Azure messaging service supporting queues and publish-subscribe topics.",
+            "Summary": "Experience with Azure messaging in integration work and independent distributed application projects.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1503,11 +1790,16 @@
             "stacks": [
                 "azure",
                 "system-integration"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/azure/service-bus-messaging/"
+            }
         },
         "OpenAPI": {
             "Level": 4,
-            "Comment": "I used OpenAPI to describe service contracts and generate typed clients across the YourBrand projects and in Office Weather.",
+            "Description": "A specification for describing HTTP API contracts in a machine-readable format.",
+            "Summary": "I used OpenAPI to describe service contracts and generate typed clients across the YourBrand projects and in Office Weather.",
             "Contexts": [
                 "Independent"
             ],
@@ -1524,11 +1816,16 @@
             "stacks": [
                 "dotnet-backend",
                 "system-integration"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.openapis.org/"
+            }
         },
         "Amazon SQS": {
             "Level": 2,
-            "Comment": "Validated end-to-end messaging flows against real Amazon SQS infrastructure in MyServiceBus.",
+            "Description": "A managed AWS message queuing service for asynchronous communication.",
+            "Summary": "Validated end-to-end messaging flows against real Amazon SQS infrastructure in MyServiceBus.",
             "Contexts": [
                 "Independent"
             ],
@@ -1544,10 +1841,15 @@
             },
             "stacks": [
                 "system-integration"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://aws.amazon.com/sqs/"
+            }
         },
         "Consul": {
-            "Comment": "I used Consul as a service registry in YourBrand and in a demonstration with two ASP.NET Core APIs.",
+            "Description": "A service networking platform providing service discovery, health checking and related capabilities.",
+            "Summary": "I used Consul as a service registry in YourBrand and in a demonstration with two ASP.NET Core APIs.",
             "Contexts": [
                 "Independent"
             ],
@@ -1555,17 +1857,27 @@
                 "Service Discovery": {
                     "Type": "UsedFor"
                 }
+            },
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://developer.hashicorp.com/consul"
             }
         },
         "JSON": {
-            "Comment": "I wrote a parser to turn JSON text into data I could use in .NET.",
+            "Description": "A text-based data interchange format representing objects, arrays and primitive values.",
+            "Summary": "I wrote a parser to turn JSON text into data I could use in .NET.",
             "Contexts": [
                 "Independent"
             ],
-            "FirstDocumentedYear": 2008
+            "FirstDocumentedYear": 2008,
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.json.org/"
+            }
         },
         "Data Import and Export": {
-            "Comment": "I imported legacy records at HSB and packaged catalogue data and images for transfer in eShop.",
+            "Description": "Transferring data into and out of systems using defined formats and conversion processes.",
+            "Summary": "I imported legacy records at HSB and packaged catalogue data and images for transfer in eShop.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1577,7 +1889,8 @@
             }
         },
         "Data Serialization": {
-            "Comment": "I explored structured data conversion by writing a JSON parser.",
+            "Description": "Converting data structures into representations suitable for storage or transmission and back again.",
+            "Summary": "I explored structured data conversion by writing a JSON parser.",
             "Contexts": [
                 "Independent"
             ],
@@ -1588,14 +1901,20 @@
             }
         },
         "Confluent": {
-            "Comment": "Listed in my Telavox development environment.",
+            "Description": "A data streaming platform built around Apache Kafka and related services.",
+            "Summary": "Listed in my Telavox development environment.",
             "Contexts": [
                 "Professional"
             ],
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.confluent.io/"
+            }
         },
         "GPIO": {
-            "Comment": "I used GPIO to interface with sensors and buttons in Access Control and later in Raven’s embedded LED and temperature-monitor samples.",
+            "Description": "General-purpose input/output pins used to read and control digital hardware signals.",
+            "Summary": "I used GPIO to interface with sensors and buttons in Access Control and later in Raven’s embedded LED and temperature-monitor samples.",
             "Contexts": [
                 "Independent"
             ],
@@ -1618,7 +1937,8 @@
         },
         "SOAP": {
             "Level": 2,
-            "Comment": "I used SOAP in Node.js for web service communication in the support ticket and incident management system at Teleservice.",
+            "Description": "An XML-based messaging protocol for exchanging structured information between services.",
+            "Summary": "I used SOAP in Node.js for web service communication in the support ticket and incident management system at Teleservice.",
             "Contexts": [
                 "Professional"
             ],
@@ -1629,13 +1949,18 @@
             },
             "stacks": [
                 "system-integration"
-            ]
+            ],
+            "Link": {
+                "Title": "Specification",
+                "Href": "https://www.w3.org/TR/soap12-part1/"
+            }
         }
     },
     "Architecture and design": {
         "Software Architecture": {
             "Level": 5,
-            "Comment": "Designed and evolved application structures across business systems, developer tools and independent products.",
+            "Description": "The high-level organization of software components, their responsibilities and interactions.",
+            "Summary": "Designed and evolved application structures across business systems, developer tools and independent products.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1654,7 +1979,8 @@
         },
         "CQRS": {
             "Level": 4,
-            "Comment": "I used Command Query Responsibility Segregation (CQRS) to separate operations that change application data from those that read it.",
+            "Description": "Command Query Responsibility Segregation, a pattern separating write operations from read operations.",
+            "Summary": "I used Command Query Responsibility Segregation (CQRS) to separate operations that change application data from those that read it.",
             "Contexts": [
                 "Independent",
                 "Professional"
@@ -1669,11 +1995,12 @@
             ]
         },
         "System Design": {
+            "Level": 5,
+            "Description": "Defining the components, interfaces, data flows and infrastructure needed to satisfy system requirements.",
+            "Summary": "Experience connecting application components, data, integrations and infrastructure into working systems.",
             "Aliases": [
                 "System Architecture"
             ],
-            "Level": 5,
-            "Comment": "Experience connecting application components, data, integrations and infrastructure into working systems.",
             "RelatedSkills": {},
             "stacks": [
                 "developer-platforms"
@@ -1681,7 +2008,8 @@
         },
         "Service Discovery": {
             "Level": 3,
-            "Comment": "I explored service discovery in ASP.NET Core using Steeltoe and Consul and recorded walkthroughs in English and Swedish.",
+            "Description": "Mechanisms for locating service instances dynamically rather than relying on fixed addresses.",
+            "Summary": "I explored service discovery in ASP.NET Core using Steeltoe and Consul and recorded walkthroughs in English and Swedish.",
             "Contexts": [
                 "Independent"
             ],
@@ -1698,7 +2026,8 @@
         },
         "Distributed Systems": {
             "Level": 4,
-            "Comment": "Designed independent distributed applications and worked with service-based professional systems.",
+            "Description": "Systems whose components communicate across networked computing processes or machines.",
+            "Summary": "Designed independent distributed applications and worked with service-based professional systems.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1726,7 +2055,8 @@
         },
         "Microservices": {
             "Level": 4,
-            "Comment": "Explored service boundaries, independent deployment and messaging through projects such as YourBrand.",
+            "Description": "An architectural approach based on independently deployable services organized around capabilities.",
+            "Summary": "Explored service boundaries, independent deployment and messaging through projects such as YourBrand.",
             "Contexts": [
                 "Independent",
                 "Professional"
@@ -1747,7 +2077,8 @@
         },
         "Event-Driven Architecture": {
             "Level": 4,
-            "Comment": "Used event-based communication in independent business systems and explored its consistency trade-offs.",
+            "Description": "An architectural approach in which components react to events representing occurrences or state changes.",
+            "Summary": "Used event-based communication in independent business systems and explored its consistency trade-offs.",
             "Contexts": [
                 "Independent"
             ],
@@ -1768,7 +2099,8 @@
         },
         "Message-Driven Architecture": {
             "Level": 4,
-            "Comment": "Designed asynchronous service communication in YourBrand and messaging abstractions in MyServiceBus.",
+            "Description": "An architectural approach in which components communicate by exchanging messages.",
+            "Summary": "Designed asynchronous service communication in YourBrand and messaging abstractions in MyServiceBus.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1789,7 +2121,8 @@
         },
         "Distributed Monolith": {
             "Level": 4,
-            "Comment": "Explored architectural trade-offs between distributed deployment and shared application boundaries in independent projects.",
+            "Description": "A distributed application whose components remain tightly coupled in behaviour or deployment.",
+            "Summary": "Explored architectural trade-offs between distributed deployment and shared application boundaries in independent projects.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1810,7 +2143,8 @@
         },
         "Monolithic Architecture": {
             "Level": 4,
-            "Comment": "Worked with established monolithic applications and explored modularity and scaling within a shared codebase.",
+            "Description": "An architectural approach in which application functionality is packaged as a single deployable unit.",
+            "Summary": "Worked with established monolithic applications and explored modularity and scaling within a shared codebase.",
             "Contexts": [
                 "Professional"
             ],
@@ -1827,7 +2161,8 @@
         },
         "Layered Architecture": {
             "Level": 4,
-            "Comment": "Applied separation of responsibilities across application, domain and infrastructure code.",
+            "Description": "An approach that organizes software into layers with distinct responsibilities.",
+            "Summary": "Applied separation of responsibilities across application, domain and infrastructure code.",
             "Contexts": [
                 "Professional"
             ],
@@ -1841,7 +2176,8 @@
         },
         "Clean Architecture": {
             "Level": 4,
-            "Comment": "I first tried Clean Architecture on a commerce platform and later applied it in my own projects.",
+            "Description": "An architectural approach that keeps business rules independent of infrastructure through inward-facing dependencies.",
+            "Summary": "I first tried Clean Architecture on a commerce platform and later applied it in my own projects.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1857,7 +2193,8 @@
             }
         },
         "Vertical Slice Architecture": {
-            "Comment": "I organised Chat App around vertical slices in 2023 and am gradually applying the approach as I refactor YourBrand.",
+            "Description": "An approach that groups application code by feature or use case rather than technical layer.",
+            "Summary": "I organised Chat App around vertical slices in 2023 and am gradually applying the approach as I refactor YourBrand.",
             "Contexts": [
                 "Independent"
             ],
@@ -1870,7 +2207,8 @@
         },
         "Domain Modelling": {
             "Level": 5,
-            "Comment": "Modelled business concepts and workflows in commerce, insurance and independent enterprise software. I also modelled door and alarm behaviour in Access Control and sensor states in Raven’s embedded samples. Earlier work included BLIS controller applications; technical domains include compiler models, messaging abstractions and infrastructure resource graphs.",
+            "Description": "Representing the concepts, rules and relationships of a problem domain in software.",
+            "Summary": "Modelled business concepts and workflows in commerce, insurance and independent enterprise software. I also modelled door and alarm behaviour in Access Control and sensor states in Raven’s embedded samples. Earlier work included BLIS controller applications; technical domains include compiler models, messaging abstractions and infrastructure resource graphs.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1903,7 +2241,8 @@
         },
         "SOLID Design": {
             "Level": 4,
-            "Comment": "Applied object-oriented design principles to maintainable application code and reusable components.",
+            "Description": "Five object-oriented design principles intended to improve modularity and maintainability.",
+            "Summary": "Applied object-oriented design principles to maintainable application code and reusable components.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1918,7 +2257,8 @@
         },
         "MVVM": {
             "Level": 4,
-            "Comment": "Used extensively in WPF applications and explored reusable MVVM tooling in independent projects.",
+            "Description": "Model–View–ViewModel, a pattern separating UI presentation from presentation logic and domain data.",
+            "Summary": "Used extensively in WPF applications and explored reusable MVVM tooling in independent projects.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1940,7 +2280,8 @@
         },
         "Dependency Injection": {
             "Level": 4,
-            "Comment": "Developed practical understanding of dependency injection at Teleservice.",
+            "Description": "A technique in which dependencies are supplied to components rather than constructed internally.",
+            "Summary": "Developed practical understanding of dependency injection at Teleservice.",
             "Contexts": [
                 "Professional"
             ],
@@ -1956,7 +2297,8 @@
             ]
         },
         "Model–View–Controller (MVC)": {
-            "Comment": "I explored MVC by building a small framework that mapped HTTP requests to controller actions. I later worked with MVC professionally using CakePHP in TBR.",
+            "Description": "A pattern separating application data, presentation and input-handling responsibilities.",
+            "Summary": "I explored MVC by building a small framework that mapped HTTP requests to controller actions. I later worked with MVC professionally using CakePHP in TBR.",
             "Aliases": [
                 "MVC"
             ],
@@ -1975,7 +2317,8 @@
             }
         },
         "Multi-tenancy": {
-            "Comment": "I directed and verified database-per-tenant changes in YourBrand.",
+            "Description": "An architecture in which one application serves multiple tenants while maintaining appropriate isolation.",
+            "Summary": "I directed and verified database-per-tenant changes in YourBrand.",
             "Contexts": [
                 "Independent"
             ],
@@ -1987,7 +2330,8 @@
         },
         "Software Design": {
             "Level": 5,
-            "Comment": "I studied software design at BTH and designed applications and components in professional and independent projects.",
+            "Description": "Defining software components, abstractions and interactions to satisfy functional and quality requirements.",
+            "Summary": "I studied software design at BTH and designed applications and components in professional and independent projects.",
             "Contexts": [
                 "Education",
                 "Professional",
@@ -2001,7 +2345,8 @@
         },
         "Object-Oriented Programming": {
             "Level": 5,
-            "Comment": "I have applied object-oriented programming and design in C# and other object-oriented languages.",
+            "Description": "A programming paradigm organizing behaviour and state around objects.",
+            "Summary": "I have applied object-oriented programming and design in C# and other object-oriented languages.",
             "Contexts": [
                 "Education",
                 "Professional",
@@ -2021,7 +2366,8 @@
         },
         "Design Patterns": {
             "Level": 4,
-            "Comment": "I worked with patterns including MVVM, MVC, adapters and factories.",
+            "Description": "Reusable approaches to recurring software design problems.",
+            "Summary": "I worked with patterns including MVVM, MVC, adapters and factories.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2042,7 +2388,8 @@
     "Cloud and containers": {
         "Microsoft Azure": {
             "Level": 4,
-            "Comment": "I first explored Windows Azure around 2012–2013 with Mobile Services and Web Sites. I later configured cloud resources for my own applications and developed against existing Azure environments in client projects.",
+            "Description": "Microsoft's cloud computing platform providing infrastructure and managed application services.",
+            "Summary": "I first explored Windows Azure around 2012–2013 with Mobile Services and Web Sites. I later configured cloud resources for my own applications and developed against existing Azure environments in client projects.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2054,11 +2401,16 @@
             "stacks": [
                 "azure",
                 "iot"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://azure.microsoft.com/"
+            }
         },
         "Azure Functions": {
             "Level": 3,
-            "Comment": "Worked with independently deployed data-processing functions in CDON's product-data pipeline.",
+            "Description": "An event-driven serverless compute service for running application functions.",
+            "Summary": "Worked with independently deployed data-processing functions in CDON's product-data pipeline.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2075,11 +2427,16 @@
             },
             "stacks": [
                 "azure"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/azure/azure-functions/"
+            }
         },
         "Azure Container Apps": {
             "Level": 3,
-            "Comment": "Explored container-based cloud deployment in the YourBrand project.",
+            "Description": "A managed Azure platform for deploying and scaling containerized applications.",
+            "Summary": "Explored container-based cloud deployment in the YourBrand project.",
             "Contexts": [
                 "Independent"
             ],
@@ -2096,17 +2453,22 @@
             "stacks": [
                 "azure",
                 "cloud-native"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/azure/container-apps/"
+            }
         },
         "Azure Entra": {
+            "Level": 3,
+            "Description": "Microsoft Entra ID, formerly Azure Active Directory, a cloud identity and access management service.",
+            "Summary": "I integrated sign-in at Nexer’s hackathon and configured managed identities for YourBrand’s Azure services.",
             "Aliases": [
                 "Microsoft Entra ID",
                 "Entra ID",
                 "Azure Active Directory",
                 "Azure AD"
             ],
-            "Level": 3,
-            "Comment": "I integrated sign-in at Nexer’s hackathon and configured managed identities for YourBrand’s Azure services.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2123,9 +2485,14 @@
             },
             "stacks": [
                 "azure"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/entra/identity/"
+            }
         },
         "Azure Key Vault": {
+            "Description": "A managed service for storing and controlling access to secrets, keys and certificates.",
             "Contexts": [
                 "Independent"
             ],
@@ -2136,9 +2503,14 @@
             },
             "stacks": [
                 "azure"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/azure/key-vault/"
+            }
         },
         "Azure App Configuration": {
+            "Description": "A managed service for centralizing application configuration and feature flags.",
             "Contexts": [
                 "Independent"
             ],
@@ -2149,9 +2521,14 @@
             },
             "stacks": [
                 "azure"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/azure/azure-app-configuration/"
+            }
         },
         "Azure Container Registry": {
+            "Description": "A managed registry for container images and related artifacts.",
             "Contexts": [
                 "Independent"
             ],
@@ -2162,9 +2539,14 @@
             },
             "stacks": [
                 "azure"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/azure/container-registry/"
+            }
         },
         "Azure SQL Database": {
+            "Description": "A managed relational database service based on SQL Server technology.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2179,11 +2561,16 @@
             },
             "stacks": [
                 "azure"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/azure/azure-sql/database/"
+            }
         },
         "Azure Blob Storage": {
             "Level": 2,
-            "Comment": "Used cloud object storage in independent business application development.",
+            "Description": "A cloud object storage service for unstructured data.",
+            "Summary": "Used cloud object storage in independent business application development.",
             "Contexts": [
                 "Independent"
             ],
@@ -2196,11 +2583,16 @@
             },
             "stacks": [
                 "azure"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/azure/storage/blobs/"
+            }
         },
         "Azure Event Hubs": {
             "Level": 2,
-            "Comment": "Used event-based cloud communication in the independent Access Control project.",
+            "Description": "A managed event ingestion and streaming service.",
+            "Summary": "Used event-based cloud communication in the independent Access Control project.",
             "Contexts": [
                 "Independent"
             ],
@@ -2218,11 +2610,16 @@
                 "azure",
                 "system-integration",
                 "iot"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/azure/event-hubs/"
+            }
         },
         "Azure Notification Hubs": {
             "Level": 2,
-            "Comment": "Used Azure Notification Hubs to deliver push notifications about access-related events to the mobile application in the independent Access Control project.",
+            "Description": "A managed service for delivering push notifications to client devices.",
+            "Summary": "Used Azure Notification Hubs to deliver push notifications about access-related events to the mobile application in the independent Access Control project.",
             "Contexts": [
                 "Independent"
             ],
@@ -2243,15 +2640,20 @@
             "stacks": [
                 "azure",
                 "iot"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/azure/notification-hubs/"
+            }
         },
         "Docker": {
             "Level": 4,
+            "Description": "A platform for packaging and running applications in isolated containers.",
+            "Summary": "Used containers for application development, legacy modernization and independent hosting infrastructure.",
             "Link": {
                 "Title": "Website",
                 "Href": "https://www.docker.com/"
             },
-            "Comment": "Used containers for application development, legacy modernization and independent hosting infrastructure.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2275,7 +2677,8 @@
         },
         "Docker Compose": {
             "Level": 4,
-            "Comment": "Used declarative multi-container environments for local development and integration testing.",
+            "Description": "A tool for defining and running multi-container Docker applications using configuration files.",
+            "Summary": "Used declarative multi-container environments for local development and integration testing.",
             "Contexts": [
                 "Independent"
             ],
@@ -2289,11 +2692,16 @@
             "stacks": [
                 "cloud-native",
                 "developer-platforms"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://docs.docker.com/compose/"
+            }
         },
         "Nginx": {
             "Level": 2,
-            "Comment": "I configured Nginx as a reverse proxy to route requests by path to web applications and backend services.",
+            "Description": "A web server and reverse proxy supporting HTTP routing and load balancing.",
+            "Summary": "I configured Nginx as a reverse proxy to route requests by path to web applications and backend services.",
             "Contexts": [
                 "Independent"
             ],
@@ -2309,15 +2717,20 @@
             },
             "stacks": [
                 "cloud-native"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://nginx.org/"
+            }
         },
         "Kubernetes": {
             "Level": 2,
+            "Description": "An orchestration platform for deploying, scaling and managing containerized workloads.",
+            "Summary": "Containerized a legacy application at Telavox as a proof of concept and explored orchestration independently.",
             "Link": {
                 "Title": "Website",
                 "Href": "https://kubernetes.io/"
             },
-            "Comment": "Containerized a legacy application at Telavox as a proof of concept and explored orchestration independently.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2336,7 +2749,8 @@
         },
         "Microsoft Aspire": {
             "Level": 3,
-            "Comment": "Used Aspire to compose and run distributed .NET applications in independent projects.",
+            "Description": "A development toolchain for composing, running and observing distributed applications.",
+            "Summary": "Used Aspire to compose and run distributed .NET applications in independent projects.",
             "Contexts": [
                 "Independent"
             ],
@@ -2359,11 +2773,16 @@
             "stacks": [
                 "cloud-native",
                 "developer-platforms"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://aspire.dev/"
+            }
         },
         "Cloud-native Development": {
             "Level": 4,
-            "Comment": "Explored containerized services, messaging, observability and deployment through independent projects.",
+            "Description": "Building applications designed to take advantage of cloud infrastructure, automation and scalable services.",
+            "Summary": "Explored containerized services, messaging, observability and deployment through independent projects.",
             "Contexts": [
                 "Independent"
             ],
@@ -2384,10 +2803,11 @@
         },
         "Infrastructure as Code": {
             "Level": 3,
+            "Description": "Defining and managing infrastructure through versionable machine-readable definitions.",
+            "Summary": "In CloudShell, I built SDKs that let developers define infrastructure in application code. In YourBrand, I experimented with Bicep templates to recreate Azure resources.",
             "Aliases": [
                 "IaC"
             ],
-            "Comment": "In CloudShell, I built SDKs that let developers define infrastructure in application code. In YourBrand, I experimented with Bicep templates to recreate Azure resources.",
             "Contexts": [
                 "Independent"
             ],
@@ -2399,7 +2819,8 @@
         },
         "Bicep": {
             "Level": 1,
-            "Comment": "Evaluated infrastructure-as-code templates for provisioning Azure resources in YourBrand.",
+            "Description": "A declarative language for provisioning Azure resources through Azure Resource Manager.",
+            "Summary": "Evaluated infrastructure-as-code templates for provisioning Azure resources in YourBrand.",
             "Contexts": [
                 "Independent"
             ],
@@ -2414,11 +2835,16 @@
             "stacks": [
                 "azure",
                 "cloud-native"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/azure/azure-resource-manager/bicep/"
+            }
         },
         "Azure IoT Hub": {
             "Level": 2,
-            "Comment": "Connected Raspberry Pi-based access points to cloud services in Access Control.",
+            "Description": "A managed service for bidirectional communication between IoT devices and cloud applications.",
+            "Summary": "Connected Raspberry Pi-based access points to cloud services in Access Control.",
             "Contexts": [
                 "Independent"
             ],
@@ -2435,15 +2861,20 @@
             "stacks": [
                 "azure",
                 "iot"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/azure/iot-hub/"
+            }
         },
         "Azure App Service": {
+            "Level": 3,
+            "Description": "A managed Azure hosting platform for web applications and APIs.",
+            "Summary": "I hosted the Access Control web interface and API and deployed a web app for Nexer’s hackathon.",
             "Aliases": [
                 "Azure Web Apps",
                 "Azure Web App"
             ],
-            "Level": 3,
-            "Comment": "I hosted the Access Control web interface and API and deployed a web app for Nexer’s hackathon.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2461,17 +2892,22 @@
             "stacks": [
                 "azure",
                 "dotnet-backend"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/azure/app-service/"
+            }
         }
     },
     "Databases": {
         "SQL Server": {
             "Level": 4,
+            "Description": "Microsoft's relational database management system.",
+            "Summary": "Extensive experience with relational persistence in professional business applications and independent projects.",
             "Link": {
                 "Title": "Website",
                 "Href": "https://www.microsoft.com/en-us/sql-server"
             },
-            "Comment": "Extensive experience with relational persistence in professional business applications and independent projects.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2492,7 +2928,8 @@
         },
         "PostgreSQL": {
             "Level": 1,
-            "Comment": "I used PostgreSQL in an experimental rewrite of Österlentracker.",
+            "Description": "An open-source object-relational database management system.",
+            "Summary": "I used PostgreSQL in an experimental rewrite of Österlentracker.",
             "Contexts": [
                 "Independent"
             ],
@@ -2502,15 +2939,20 @@
                 "SQL": {
                     "Type": "Implements"
                 }
+            },
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.postgresql.org/"
             }
         },
         "MySQL": {
             "Level": 3,
+            "Description": "An open-source relational database management system.",
+            "Summary": "Used in telecommunications backend development and earlier operational systems.",
             "Link": {
                 "Title": "Website",
                 "Href": "https://www.mysql.com/"
             },
-            "Comment": "Used in telecommunications backend development and earlier operational systems.",
             "Contexts": [
                 "Professional"
             ],
@@ -2527,7 +2969,8 @@
         },
         "Stored Procedures": {
             "Level": 3,
-            "Comment": "Worked with database-side business logic in established enterprise applications.",
+            "Description": "Named database routines containing executable SQL and procedural logic.",
+            "Summary": "Worked with database-side business logic in established enterprise applications.",
             "Contexts": [
                 "Professional"
             ],
@@ -2540,7 +2983,8 @@
         },
         "SQLite": {
             "Level": 2,
-            "Comment": "Used SQLite with Entity Framework Core for local application data in the Agent Recruiter technical assessment.",
+            "Description": "An embedded relational database engine that operates without a separate database server.",
+            "Summary": "Used SQLite with Entity Framework Core for local application data in the Agent Recruiter technical assessment.",
             "Contexts": [
                 "Independent"
             ],
@@ -2556,11 +3000,16 @@
             },
             "stacks": [
                 "dotnet-mobile"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.sqlite.org/"
+            }
         },
         "Database Integration": {
             "Level": 4,
-            "Comment": "I connected applications to existing business systems through databases, queries and stored procedures at Nordengren AI, BRA, Teleservice and HSB.",
+            "Description": "Connecting applications and systems through database interfaces and shared or transferred data.",
+            "Summary": "I connected applications to existing business systems through databases, queries and stored procedures at Nordengren AI, BRA, Teleservice and HSB.",
             "Contexts": [
                 "Professional"
             ],
@@ -2584,7 +3033,8 @@
         },
         "Data Access": {
             "Level": 4,
-            "Comment": "I implemented application persistence and queries using relational databases and Entity Framework.",
+            "Description": "Retrieving, modifying and persisting data through application-facing storage interfaces.",
+            "Summary": "I implemented application persistence and queries using relational databases and Entity Framework.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2600,7 +3050,8 @@
         },
         "Relational Data Modelling": {
             "Level": 4,
-            "Comment": "I designed relational data models for commerce and business applications.",
+            "Description": "Representing data using relational tables, keys, constraints and relationships.",
+            "Summary": "I designed relational data models for commerce and business applications.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2616,7 +3067,8 @@
         },
         "Database Migration": {
             "Level": 3,
-            "Comment": "I migrated an Access invoicing database to SQL Server around 2012–2013, helped develop database upgrade tooling at Tetra Pak and automated database migrations in the YourBrand cloud rewrite.",
+            "Description": "Moving data or evolving database schemas between versions or environments.",
+            "Summary": "I migrated an Access invoicing database to SQL Server around 2012–2013, helped develop database upgrade tooling at Tetra Pak and automated database migrations in the YourBrand cloud rewrite.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2632,7 +3084,8 @@
             "FirstDocumentedYear": 2012
         },
         "Microsoft Access": {
-            "Comment": "My first database engine; I experimented with tables, forms and Northwind, and later migrated an invoicing database.",
+            "Description": "A desktop relational database application with tools for forms, queries and reports.",
+            "Summary": "My first database engine; I experimented with tables, forms and Northwind, and later migrated an invoicing database.",
             "Contexts": [
                 "Independent"
             ],
@@ -2643,13 +3096,18 @@
                 "Relational Data Modelling": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.microsoft.com/microsoft-365/access"
             }
         }
     },
     "DevOps and observability": {
         "CI/CD": {
             "Level": 3,
-            "Comment": "Experience with automated builds and deployment in professional and independent software projects.",
+            "Description": "Continuous integration and continuous delivery or deployment through automated build, test and release workflows.",
+            "Summary": "Experience with automated builds and deployment in professional and independent software projects.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2664,7 +3122,8 @@
         },
         "GitHub Actions": {
             "Level": 3,
-            "Comment": "Used automated workflows for independent projects, including website publishing and application builds.",
+            "Description": "GitHub's workflow automation service for building, testing and deploying software.",
+            "Summary": "Used automated workflows for independent projects, including website publishing and application builds.",
             "Contexts": [
                 "Independent"
             ],
@@ -2683,11 +3142,16 @@
             },
             "stacks": [
                 "cloud-native"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://docs.github.com/actions"
+            }
         },
         "Azure DevOps": {
             "Level": 3,
-            "Comment": "Used in professional .NET development environments for source control and delivery workflows.",
+            "Description": "Microsoft's suite of tools for source control, work tracking and software delivery.",
+            "Summary": "Used in professional .NET development environments for source control and delivery workflows.",
             "Contexts": [
                 "Professional"
             ],
@@ -2701,11 +3165,16 @@
             "stacks": [
                 "azure",
                 "cloud-native"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/azure/devops/"
+            }
         },
         "OpenTelemetry": {
             "Level": 2,
-            "Comment": "Practical experience instrumenting independent distributed applications for observability.",
+            "Description": "An open standard and toolkit for collecting traces, metrics and logs from software systems.",
+            "Summary": "Practical experience instrumenting independent distributed applications for observability.",
             "Contexts": [
                 "Independent"
             ],
@@ -2721,11 +3190,16 @@
             },
             "stacks": [
                 "cloud-native"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://opentelemetry.io/"
+            }
         },
         "Distributed Tracing": {
             "Level": 2,
-            "Comment": "Explored tracing service interactions and diagnosing distributed application behaviour in independent projects.",
+            "Description": "Tracking requests across distributed components using correlated spans.",
+            "Summary": "Explored tracing service interactions and diagnosing distributed application behaviour in independent projects.",
             "Contexts": [
                 "Independent"
             ],
@@ -2738,7 +3212,8 @@
         },
         "Structured Logging": {
             "Level": 3,
-            "Comment": "Used structured application logging to improve diagnostics in distributed software.",
+            "Description": "Recording log events as structured fields rather than only unstructured text.",
+            "Summary": "Used structured application logging to improve diagnostics in distributed software.",
             "Contexts": [
                 "Independent"
             ],
@@ -2755,7 +3230,8 @@
         },
         "Serilog": {
             "Level": 2,
-            "Comment": "Used structured logging in independent .NET applications, including YourBrand.",
+            "Description": "A structured logging library for .NET applications.",
+            "Summary": "Used structured logging in independent .NET applications, including YourBrand.",
             "Contexts": [
                 "Independent"
             ],
@@ -2771,11 +3247,16 @@
             },
             "stacks": [
                 "cloud-native"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://serilog.net/"
+            }
         },
         "Grafana": {
             "Level": 2,
-            "Comment": "Explored visualization of application telemetry in independent cloud-native projects.",
+            "Description": "A platform for querying and visualizing metrics, logs and other operational data.",
+            "Summary": "Explored visualization of application telemetry in independent cloud-native projects.",
             "Contexts": [
                 "Independent"
             ],
@@ -2788,10 +3269,15 @@
             },
             "stacks": [
                 "cloud-native"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://grafana.com/oss/grafana/"
+            }
         },
         "Apache Log4j": {
-            "Comment": "I used Apache Log4j in the Java GDPR data retention service at Telavox and later in MyServiceBus.",
+            "Description": "A logging framework for Java applications.",
+            "Summary": "I used Apache Log4j in the Java GDPR data retention service at Telavox and later in MyServiceBus.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2810,11 +3296,16 @@
             },
             "stacks": [
                 "java-backend"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://logging.apache.org/log4j/2.x/"
+            }
         },
         "Application Logging": {
             "Level": 4,
-            "Comment": "I worked with application logs in Österlentracker, set up logging for the GDPR data retention service at Telavox and used logging libraries in independent projects including MyServiceBus and YourBrand.",
+            "Description": "Recording application events and diagnostic information to support monitoring and troubleshooting.",
+            "Summary": "I worked with application logs in Österlentracker, set up logging for the GDPR data retention service at Telavox and used logging libraries in independent projects including MyServiceBus and YourBrand.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2830,7 +3321,8 @@
     "Engineering practices": {
         "Software Quality": {
             "Level": 4,
-            "Comment": "Focused on maintainability, correctness and feedback through testing, refactoring and practical design decisions.",
+            "Description": "The degree to which software satisfies requirements and quality attributes such as reliability and maintainability.",
+            "Summary": "Focused on maintainability, correctness and feedback through testing, refactoring and practical design decisions.",
             "Contexts": [
                 "Professional"
             ],
@@ -2844,7 +3336,8 @@
         },
         "Software Testing": {
             "Level": 4,
-            "Comment": "Experience with unit, integration and contract testing across professional and independent projects.",
+            "Description": "Evaluating software behaviour to identify defects and verify requirements.",
+            "Summary": "Experience with unit, integration and contract testing across professional and independent projects.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2864,12 +3357,13 @@
         },
         "Automated UI Testing": {
             "Level": 2,
+            "Description": "Automatically exercising user interfaces to verify interactions and expected behaviour.",
+            "Summary": "Explored automated UI testing for WPF tools at Tetra Pak.",
             "RelatedSkills": {
                 "Automated testing": {
                     "Type": "SpecializationOf"
                 }
             },
-            "Comment": "Explored automated UI testing for WPF tools at Tetra Pak.",
             "Contexts": [
                 "Professional"
             ],
@@ -2881,7 +3375,8 @@
         },
         "Test-Driven Development": {
             "Level": 2,
-            "Comment": "Familiar with test-first development and its application to software design.",
+            "Description": "A development practice in which tests are written before the corresponding implementation.",
+            "Summary": "Familiar with test-first development and its application to software design.",
             "RelatedSkills": {
                 "Software Testing": {
                     "Type": "UsedFor"
@@ -2890,7 +3385,8 @@
         },
         "Refactoring": {
             "Level": 4,
-            "Comment": "Improved existing code structures, including consolidation of diverged repositories at Tetra Pak.",
+            "Description": "Improving the internal structure of code without intentionally changing its observable behaviour.",
+            "Summary": "Improved existing code structures, including consolidation of diverged repositories at Tetra Pak.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2908,11 +3404,16 @@
             "stacks": [
                 "dotnet-legacy",
                 "ai-engineering"
-            ]
+            ],
+            "Link": {
+                "Title": "Reference",
+                "Href": "https://refactoring.com/"
+            }
         },
         "Legacy Modernization": {
             "Level": 4,
-            "Comment": "Worked with mature systems and explored incremental modernization without wholesale replacement. I also explored this in an unfinished invoicing application replacement around 2012–2013.",
+            "Description": "Updating existing software and infrastructure to improve maintainability, capabilities or compatibility.",
+            "Summary": "Worked with mature systems and explored incremental modernization without wholesale replacement. I also explored this in an unfinished invoicing application replacement around 2012–2013.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -2930,7 +3431,8 @@
         },
         "AI-assisted Software Engineering": {
             "Level": 5,
-            "Comment": "Use conversational AI and coding assistants to support technical research, problem-solving, implementation, debugging, refactoring and testing.",
+            "Description": "Using AI tools to assist engineering tasks such as research, coding, debugging and testing.",
+            "Summary": "Use conversational AI and coding assistants to support technical research, problem-solving, implementation, debugging, refactoring and testing.",
             "Contexts": [
                 "Independent"
             ],
@@ -2959,7 +3461,8 @@
         },
         "AI-integrated Software Engineering": {
             "Level": 5,
-            "Comment": "Integrate conversational AI and autonomous coding agents into the software engineering lifecycle through iterative dialogue, context management, task delegation, architectural reasoning, implementation and verification. Establish structured workflows in which AI participates continuously while human judgement guides technical decisions and validates outcomes.",
+            "Description": "An engineering approach that incorporates AI continuously into design, implementation and verification workflows under human direction.",
+            "Summary": "Integrate conversational AI and autonomous coding agents into the software engineering lifecycle through iterative dialogue, context management, task delegation, architectural reasoning, implementation and verification. Establish structured workflows in which AI participates continuously while human judgement guides technical decisions and validates outcomes.",
             "Contexts": [
                 "Independent"
             ],
@@ -2985,7 +3488,8 @@
         },
         "Automated testing": {
             "Level": 4,
-            "Comment": "Worked with automated testing in camera management software at Axis.",
+            "Description": "Executing software checks programmatically to verify behaviour and detect regressions.",
+            "Summary": "Worked with automated testing in camera management software at Axis.",
             "Contexts": [
                 "Professional"
             ],
@@ -3003,7 +3507,8 @@
         },
         "Contract testing": {
             "Level": 2,
-            "Comment": "Investigated contract testing of service integrations at Axis.",
+            "Description": "Verifying that communicating software components conform to agreed interface expectations.",
+            "Summary": "Investigated contract testing of service integrations at Axis.",
             "Contexts": [
                 "Professional"
             ],
@@ -3018,7 +3523,8 @@
         },
         "Asynchronous Programming": {
             "Level": 4,
-            "Comment": "Developed practical understanding of asynchronous programming at Teleservice.",
+            "Description": "Programming techniques that allow operations to progress without blocking execution while awaiting completion.",
+            "Summary": "Developed practical understanding of asynchronous programming at Teleservice.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -3038,7 +3544,8 @@
             ]
         },
         "Reactive Programming": {
-            "Comment": "I used reactive programming in the Axis speaker remote.",
+            "Description": "A programming paradigm centered on reacting to changes and asynchronous data streams.",
+            "Summary": "I used reactive programming in the Axis speaker remote.",
             "Contexts": [
                 "Independent"
             ],
@@ -3050,7 +3557,8 @@
         },
         "Integration Testing": {
             "Level": 4,
-            "Comment": "I used a test host and Testcontainers in Chat App and verified messaging flows against real infrastructure in MyServiceBus.",
+            "Description": "Testing interactions between software components and their dependencies.",
+            "Summary": "I used a test host and Testcontainers in Chat App and verified messaging flows against real infrastructure in MyServiceBus.",
             "Contexts": [
                 "Independent"
             ],
@@ -3062,7 +3570,8 @@
         },
         "Unit Testing": {
             "Level": 4,
-            "Comment": "I wrote unit tests in Office Weather and contributed to BankID service tests at Solid Försäkring.",
+            "Description": "Testing individual units of software in isolation or with controlled dependencies.",
+            "Summary": "I wrote unit tests in Office Weather and contributed to BankID service tests at Solid Försäkring.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -3075,7 +3584,8 @@
         },
         "Requirements Engineering": {
             "Level": 3,
-            "Comment": "I worked with business requirements at Nordengren AI and defined user stories and acceptance criteria in Commuter.",
+            "Description": "Identifying, analyzing, documenting and validating software requirements.",
+            "Summary": "I worked with business requirements at Nordengren AI and defined user stories and acceptance criteria in Commuter.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -3096,7 +3606,8 @@
     "Specialized engineering": {
         "Developer Experience": {
             "Level": 4,
-            "Comment": "I’ve worked on tooling and SDKs for Raven, CloudShell and MyServiceBus. In YourBrand, I focused on making it possible to run a distributed application locally.",
+            "Description": "The usability and effectiveness of tools, APIs and workflows from a developer's perspective.",
+            "Summary": "I’ve worked on tooling and SDKs for Raven, CloudShell and MyServiceBus. In YourBrand, I focused on making it possible to run a distributed application locally.",
             "Contexts": [
                 "Independent"
             ],
@@ -3110,7 +3621,8 @@
         },
         "Developer Platforms": {
             "Level": 4,
-            "Comment": "Designed CloudShell as an independent platform for resource modelling and application orchestration.",
+            "Description": "Platforms that provide reusable infrastructure, tooling and workflows for software development and delivery.",
+            "Summary": "Designed CloudShell as an independent platform for resource modelling and application orchestration.",
             "Contexts": [
                 "Independent"
             ],
@@ -3130,7 +3642,8 @@
         },
         "Programming language design": {
             "Level": 4,
-            "Comment": "Designed Raven, exploring syntax, type systems, pattern matching and language semantics.",
+            "Description": "Defining a programming language's syntax, semantics, type system and programming model.",
+            "Summary": "Designed Raven, exploring syntax, type systems, pattern matching and language semantics.",
             "Contexts": [
                 "Independent",
                 "Education"
@@ -3154,7 +3667,8 @@
         },
         "Compiler Architecture": {
             "Level": 4,
-            "Comment": "Built Raven's compiler and tooling around a compiler-as-a-service architecture.",
+            "Description": "Structuring compiler components for source analysis, transformation and code generation.",
+            "Summary": "Built Raven's compiler and tooling around a compiler-as-a-service architecture.",
             "Contexts": [
                 "Independent",
                 "Education"
@@ -3178,7 +3692,8 @@
         },
         "Batch Processing": {
             "Level": 3,
-            "Comment": "Experience with scheduled and batch-oriented processing in established business systems.",
+            "Description": "Processing groups of data or tasks together rather than individually in real time.",
+            "Summary": "Experience with scheduled and batch-oriented processing in established business systems.",
             "Contexts": [
                 "Professional"
             ],
@@ -3195,7 +3710,8 @@
         },
         "Static Analysis": {
             "Level": 4,
-            "Comment": "Implemented analysis of exception propagation, declarations and handling in CheckedExceptions.",
+            "Description": "Analyzing software without executing it to identify properties, defects or rule violations.",
+            "Summary": "Implemented analysis of exception propagation, declarations and handling in CheckedExceptions.",
             "Contexts": [
                 "Independent"
             ],
@@ -3215,7 +3731,8 @@
         },
         "SDK Development": {
             "Level": 4,
-            "Comment": "Developed language-specific launcher SDKs for CloudShell, SDK integration for Raven, and developer-facing messaging APIs for MyServiceBus.",
+            "Description": "Building libraries, tools and documentation that enable developers to target a platform or service.",
+            "Summary": "Developed language-specific launcher SDKs for CloudShell, SDK integration for Raven, and developer-facing messaging APIs for MyServiceBus.",
             "Contexts": [
                 "Independent"
             ],
@@ -3241,7 +3758,8 @@
             ]
         },
         "Virtual machines": {
-            "Comment": "In neoCLR I explored how a virtual machine verifies and executes typed bytecode.",
+            "Description": "Software execution environments that implement an abstract machine or instruction set.",
+            "Summary": "In neoCLR I explored how a virtual machine verifies and executes typed bytecode.",
             "Contexts": [
                 "Independent"
             ],
@@ -3255,14 +3773,16 @@
             }
         },
         "Computer Architecture": {
-            "Comment": "I explored how instructions affect registers by building a virtual computer in C#.",
+            "Description": "The organization and behaviour of computer processors, memory and related hardware.",
+            "Summary": "I explored how instructions affect registers by building a virtual computer in C#.",
             "Contexts": [
                 "Independent"
             ],
             "FirstDocumentedYear": 2008
         },
         "Instruction Set Design": {
-            "Comment": "I designed a small instruction set for my CPU simulator and implemented it in C#.",
+            "Description": "Defining the instructions, operands and execution semantics of a processor or virtual machine.",
+            "Summary": "I designed a small instruction set for my CPU simulator and implemented it in C#.",
             "Contexts": [
                 "Independent"
             ],
@@ -3275,7 +3795,8 @@
         },
         "Parsing": {
             "Level": 4,
-            "Comment": "I first explored parsing by writing a JSON parser in C# and returned to it when building compilers.",
+            "Description": "Analyzing structured input according to a grammar to produce a usable representation.",
+            "Summary": "I first explored parsing by writing a JSON parser in C# and returned to it when building compilers.",
             "Contexts": [
                 "Independent",
                 "Education"
@@ -3289,7 +3810,8 @@
         },
         ".NET Reflection": {
             "Level": 4,
-            "Comment": "I used reflection to find and invoke controller methods at runtime in my own MVC framework.",
+            "Description": ".NET APIs for inspecting metadata and interacting with types and members at runtime.",
+            "Summary": "I used reflection to find and invoke controller methods at runtime in my own MVC framework.",
             "Aliases": [
                 "Reflection"
             ],
@@ -3302,10 +3824,15 @@
                 ".NET": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/dotnet/fundamentals/reflection/reflection"
             }
         },
         "Geofencing": {
-            "Comment": "I used geofencing to detect when a visitor entered a defined area in my Windows Phone tour guide.",
+            "Description": "Detecting entry into or exit from a defined geographical boundary.",
+            "Summary": "I used geofencing to detect when a visitor entered a defined area in my Windows Phone tour guide.",
             "Contexts": [
                 "Independent"
             ],
@@ -3317,7 +3844,8 @@
             }
         },
         "Location-based services": {
-            "Comment": "I built a tour guide that presented information based on the visitor’s location.",
+            "Description": "Applications and services that use geographical position to provide relevant functionality.",
+            "Summary": "I built a tour guide that presented information based on the visitor’s location.",
             "Contexts": [
                 "Independent"
             ],
@@ -3325,7 +3853,8 @@
         },
         "Code generation": {
             "Level": 4,
-            "Comment": "I used System.Reflection.Emit to generate executable .NET assemblies from C Micro source code.",
+            "Description": "Producing executable code or another target representation from an intermediate or source representation.",
+            "Summary": "I used System.Reflection.Emit to generate executable .NET assemblies from C Micro source code.",
             "Contexts": [
                 "Education"
             ],
@@ -3338,7 +3867,8 @@
         },
         "Common Intermediate Language (CIL)": {
             "Level": 4,
-            "Comment": "I emitted IL instructions in my first compiler, C Micro.",
+            "Description": "The standardized intermediate instruction language used by CLI-compatible managed runtimes.",
+            "Summary": "I emitted IL instructions in my first compiler, C Micro.",
             "Contexts": [
                 "Education"
             ],
@@ -3353,14 +3883,16 @@
             ]
         },
         "Algorithms": {
-            "Comment": "I implemented a Sudoku solver in C# for a school assignment.",
+            "Description": "Defined computational procedures for solving problems or performing tasks.",
+            "Summary": "I implemented a Sudoku solver in C# for a school assignment.",
             "Contexts": [
                 "Education"
             ],
             "FirstDocumentedYear": 2008
         },
         "Algorithm design": {
-            "Comment": "I translated the rules of Sudoku into an algorithm for filling the empty cells.",
+            "Description": "Developing computational procedures with consideration for correctness and efficiency.",
+            "Summary": "I translated the rules of Sudoku into an algorithm for filling the empty cells.",
             "Contexts": [
                 "Education"
             ],
@@ -3372,7 +3904,8 @@
             }
         },
         "Data visualisation": {
-            "Comment": "I helped build a live map of lightning activity in and around Österlen.",
+            "Description": "Representing data graphically to communicate patterns, relationships and trends.",
+            "Summary": "I helped build a live map of lightning activity in and around Österlen.",
             "Contexts": [
                 "Independent"
             ],
@@ -3380,7 +3913,8 @@
             "LastDocumentedYear": 2016
         },
         "Geospatial data": {
-            "Comment": "We used lightning strike locations from Blitzortung to show where storms were active on Österlentracker’s map.",
+            "Description": "Data associated with geographical locations, shapes or spatial relationships.",
+            "Summary": "We used lightning strike locations from Blitzortung to show where storms were active on Österlentracker’s map.",
             "Contexts": [
                 "Independent"
             ],
@@ -3388,7 +3922,8 @@
             "LastDocumentedYear": 2016
         },
         "Operating System Fundamentals": {
-            "Comment": "I studied operating systems at university, including a file-system exercise.",
+            "Description": "Core operating system concepts including processes, scheduling, memory and resource management.",
+            "Summary": "I studied operating systems at university, including a file-system exercise.",
             "Contexts": [
                 "Education"
             ],
@@ -3399,7 +3934,8 @@
             }
         },
         "File Systems": {
-            "Comment": "I used C# for a file-system exercise in my university operating systems course.",
+            "Description": "Mechanisms for organizing, storing and retrieving files on storage media.",
+            "Summary": "I used C# for a file-system exercise in my university operating systems course.",
             "Contexts": [
                 "Education"
             ],
@@ -3410,7 +3946,8 @@
             }
         },
         "AI Function Calling": {
-            "Comment": "I explored exposing todo application operations to an AI model.",
+            "Description": "Allowing AI models to request execution of application-defined functions through structured interfaces.",
+            "Summary": "I explored exposing todo application operations to an AI model.",
             "Contexts": [
                 "Independent"
             ],
@@ -3431,7 +3968,8 @@
             ]
         },
         "Natural Language Interfaces": {
-            "Comment": "I explored managing todo items through natural language input.",
+            "Description": "Interfaces that allow users to interact with software using ordinary human language.",
+            "Summary": "I explored managing todo items through natural language input.",
             "Contexts": [
                 "Independent"
             ],
@@ -3452,7 +3990,8 @@
             ]
         },
         "AI Document Processing": {
-            "Comment": "I explored processing scanned documents according to supplied instructions.",
+            "Description": "Applying AI to extract, interpret or transform information from documents.",
+            "Summary": "I explored processing scanned documents according to supplied instructions.",
             "Contexts": [
                 "Independent"
             ],
@@ -3470,7 +4009,8 @@
             ]
         },
         "Text Summarization": {
-            "Comment": "I explored generating summaries of documents using supplied instructions.",
+            "Description": "Condensing text into a shorter representation that retains its essential information.",
+            "Summary": "I explored generating summaries of documents using supplied instructions.",
             "Contexts": [
                 "Independent"
             ],
@@ -3488,7 +4028,8 @@
     "Competence areas": {
         "Full-Stack Development": {
             "Level": 5,
-            "Comment": "Worked across user interfaces, backend services, databases and integrations in professional and independent products.",
+            "Description": "Developing both user-facing interfaces and the backend components that support them.",
+            "Summary": "Worked across user interfaces, backend services, databases and integrations in professional and independent products.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -3506,7 +4047,8 @@
         },
         "Product Engineering": {
             "Level": 5,
-            "Comment": "Experience translating business needs into working software and evolving products through feedback.",
+            "Description": "Applying engineering practices to design, build and evolve products around user and business needs.",
+            "Summary": "Experience translating business needs into working software and evolving products through feedback.",
             "Contexts": [
                 "Professional",
                 "Independent",
@@ -3522,7 +4064,8 @@
         },
         "User Experience": {
             "Level": 4,
-            "Comment": "Designed user-facing workflows for desktop, web and mobile applications, including iterative UX design with AI agents in CloudShell, evaluating layouts, information hierarchies and interaction patterns.",
+            "Description": "The overall experience of interacting with a product, including usability, accessibility and usefulness.",
+            "Summary": "Designed user-facing workflows for desktop, web and mobile applications, including iterative UX design with AI agents in CloudShell, evaluating layouts, information hierarchies and interaction patterns.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -3540,7 +4083,8 @@
         },
         "Desktop application development": {
             "Level": 4,
-            "Comment": "Designed, developed and maintained desktop applications, primarily for Windows using C# and WPF. Experience includes industrial software, device configuration tools, emergency messaging systems and enterprise applications, with an emphasis on maintainable application architecture, user interfaces and system integration.",
+            "Description": "Building applications that run in desktop operating system environments.",
+            "Summary": "Designed, developed and maintained desktop applications, primarily for Windows using C# and WPF. Experience includes industrial software, device configuration tools, emergency messaging systems and enterprise applications, with an emphasis on maintainable application architecture, user interfaces and system integration.",
             "Contexts": [
                 "Professional",
                 "Independent",
@@ -3557,7 +4101,8 @@
         },
         "Frontend development": {
             "Level": 4,
-            "Comment": "Built web and desktop interfaces using Blazor, WPF, JavaScript and other UI frameworks.",
+            "Description": "Developing the user-facing presentation and interaction layers of software.",
+            "Summary": "Built web and desktop interfaces using Blazor, WPF, JavaScript and other UI frameworks.",
             "RelatedSkills": {
                 "Full-Stack Development": {
                     "Type": "PartOf"
@@ -3579,7 +4124,8 @@
         },
         "Backend development": {
             "Level": 5,
-            "Comment": "Developed business logic, APIs, persistence and integrations across professional and independent systems.",
+            "Description": "Developing server-side logic, APIs, persistence and service integrations.",
+            "Summary": "Developed business logic, APIs, persistence and integrations across professional and independent systems.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -3601,7 +4147,8 @@
         },
         "Mobile development": {
             "Level": 4,
-            "Comment": "I built mobile apps with Xamarin.Forms, Cordova and Windows Phone technologies, and later explored Blazor Hybrid with .NET MAUI.",
+            "Description": "Building software for mobile devices and their operating systems.",
+            "Summary": "I built mobile apps with Xamarin.Forms, Cordova and Windows Phone technologies, and later explored Blazor Hybrid with .NET MAUI.",
             "FirstDocumentedYear": 2012,
             "LastDocumentedYear": 2025,
             "Contexts": [
@@ -3619,7 +4166,8 @@
         },
         "Internet of things (IoT)": {
             "Level": 3,
-            "Comment": "Explored connected devices, sensors and cloud communication through Access Control and related projects. I also explored microcontroller applications through Raven’s nanoFramework samples.",
+            "Description": "Connected physical devices that collect, exchange or act on data through networks.",
+            "Summary": "Explored connected devices, sensors and cloud communication through Access Control and related projects. I also explored microcontroller applications through Raven’s nanoFramework samples.",
             "RelatedSkills": {},
             "stacks": [
                 "iot"
@@ -3627,7 +4175,8 @@
         },
         "Web development": {
             "Level": 4,
-            "Comment": "Developed web applications and interfaces for independent projects and professional assignments.",
+            "Description": "Building websites and web applications using browser and server technologies.",
+            "Summary": "Developed web applications and interfaces for independent projects and professional assignments.",
             "Contexts": [
                 "Professional",
                 "Independent",
@@ -3645,13 +4194,15 @@
         },
         "Technical Communication": {
             "Level": 3,
-            "Comment": "I recorded walkthroughs of service discovery in English and Swedish and a tech talk on combining .NET MAUI, Blazor and a Web API. I designed and documented embedded application samples for Raven.",
+            "Description": "Communicating technical concepts through documentation, presentations and demonstrations.",
+            "Summary": "I recorded walkthroughs of service discovery in English and Swedish and a tech talk on combining .NET MAUI, Blazor and a Web API. I designed and documented embedded application samples for Raven.",
             "Contexts": [
                 "Independent"
             ]
         },
         "Business Planning": {
-            "Comment": "I was introduced to business planning in the Project & Business course at John Bauergymnasiet, taught jointly with students from the Entrepreneurship programme.",
+            "Description": "Defining business objectives, strategies, resources and operational plans.",
+            "Summary": "I was introduced to business planning in the Project & Business course at John Bauergymnasiet, taught jointly with students from the Entrepreneurship programme.",
             "Contexts": [
                 "Education"
             ],
@@ -3659,7 +4210,8 @@
         },
         "Web Design": {
             "Level": 4,
-            "Comment": "I began designing websites with Microsoft FrontPage, studied web design using Dreamweaver at John Bauergymnasiet and later designed customer-facing websites professionally at Nordengren AI.",
+            "Description": "Designing the visual presentation, layout and interaction of websites.",
+            "Summary": "I began designing websites with Microsoft FrontPage, studied web design using Dreamweaver at John Bauergymnasiet and later designed customer-facing websites professionally at Nordengren AI.",
             "Contexts": [
                 "Education",
                 "Independent",
@@ -3682,7 +4234,8 @@
         },
         "AI Application Development": {
             "Level": 2,
-            "Comment": "I explored integrating AI capabilities into applications through AiTodoDemo.",
+            "Description": "Building applications that integrate AI models and capabilities into user-facing or automated workflows.",
+            "Summary": "I explored integrating AI capabilities into applications through AiTodoDemo.",
             "Contexts": [
                 "Independent"
             ],
@@ -3712,7 +4265,8 @@
         },
         "Embedded systems development": {
             "Level": 3,
-            "Comment": "I explored managed microcontroller development through Raven’s nanoFramework support and samples. Earlier work included Raspberry Pi applications and embedded web interfaces at Axis, not firmware development.",
+            "Description": "Developing software for dedicated computing devices and hardware-constrained environments.",
+            "Summary": "I explored managed microcontroller development through Raven’s nanoFramework support and samples. Earlier work included Raspberry Pi applications and embedded web interfaces at Axis, not firmware development.",
             "Contexts": [
                 "Independent",
                 "Professional"
@@ -3734,11 +4288,12 @@
     "Tools": {
         "Visual Studio": {
             "Level": 4,
+            "Description": "Microsoft's integrated development environment for building and debugging software.",
+            "Summary": "Long-standing development environment for C#, .NET and Windows applications.",
             "Link": {
                 "Title": "Website",
                 "Href": "https://visualstudio.microsoft.com/"
             },
-            "Comment": "Long-standing development environment for C#, .NET and Windows applications.",
             "FirstDocumentedYear": 2016,
             "LastDocumentedYear": 2017,
             "Contexts": [
@@ -3755,11 +4310,12 @@
         },
         "VS Code": {
             "Level": 4,
+            "Description": "A cross-platform extensible source code editor with development and debugging support.",
+            "Summary": "Used for application development and programming language tooling, including Raven.",
             "Link": {
                 "Title": "Website",
                 "Href": "https://code.visualstudio.com/"
             },
-            "Comment": "Used for application development and programming language tooling, including Raven.",
             "Contexts": [
                 "Independent"
             ],
@@ -3777,11 +4333,12 @@
         },
         "Git": {
             "Level": 4,
+            "Description": "A distributed version control system for tracking changes to files and source code.",
+            "Summary": "Used version control throughout professional and independent software development.",
             "Link": {
                 "Title": "Website",
                 "Href": "https://git-scm.com/"
             },
-            "Comment": "Used version control throughout professional and independent software development.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -3792,7 +4349,8 @@
         },
         "Pact": {
             "Level": 1,
-            "Comment": "Investigated Pact for contract testing at Axis.",
+            "Description": "A consumer-driven contract testing framework for verifying service interactions.",
+            "Summary": "Investigated Pact for contract testing at Axis.",
             "Contexts": [
                 "Professional"
             ],
@@ -3800,11 +4358,16 @@
                 "Contract testing": {
                     "Type": "UsedFor"
                 }
+            },
+            "Link": {
+                "Title": "Website",
+                "Href": "https://pact.io/"
             }
         },
         "GitHub": {
             "Level": 3,
-            "Comment": "Used in professional development at Telavox.",
+            "Description": "A platform for hosting Git repositories and collaborating on software development.",
+            "Summary": "Used in professional development at Telavox.",
             "Contexts": [
                 "Professional"
             ],
@@ -3812,19 +4375,29 @@
                 "Git": {
                     "Type": "DependsOn"
                 }
+            },
+            "Link": {
+                "Title": "Website",
+                "Href": "https://github.com/"
             }
         },
         "Jira": {
             "Level": 2,
-            "Comment": "Used in the Telavox development environment.",
+            "Description": "A work and issue tracking tool for managing projects and development tasks.",
+            "Summary": "Used in the Telavox development environment.",
             "Contexts": [
                 "Professional"
             ],
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.atlassian.com/software/jira"
+            }
         },
         "Confluence": {
             "Level": 2,
-            "Comment": "Published architecture diagrams at Telavox.",
+            "Description": "A collaborative documentation and knowledge management platform.",
+            "Summary": "Published architecture diagrams at Telavox.",
             "Contexts": [
                 "Professional"
             ],
@@ -3832,11 +4405,16 @@
                 "Jira": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.atlassian.com/software/confluence"
             }
         },
         "NSwag": {
             "Level": 4,
-            "Comment": "I used NSwag to generate typed C# clients from OpenAPI specifications in Showroom, YourBrand and related projects, as well as Office Weather.",
+            "Description": "A .NET toolchain for generating OpenAPI documents and API client code.",
+            "Summary": "I used NSwag to generate typed C# clients from OpenAPI specifications in Showroom, YourBrand and related projects, as well as Office Weather.",
             "Contexts": [
                 "Independent"
             ],
@@ -3853,10 +4431,15 @@
             "stacks": [
                 "dotnet-backend",
                 "dotnet-fullstack"
-            ]
+            ],
+            "Link": {
+                "Title": "Repository",
+                "Href": "https://github.com/RicoSuter/NSwag"
+            }
         },
         "Java Swing": {
-            "Comment": "I used Java Swing to build a desktop application in my university programming course.",
+            "Description": "A Java GUI toolkit for building desktop applications.",
+            "Summary": "I used Java Swing to build a desktop application in my university programming course.",
             "Contexts": [
                 "Education"
             ],
@@ -3873,7 +4456,8 @@
             ]
         },
         "Microsoft FrontPage": {
-            "Comment": "I used FrontPage to create simple websites in a visual editor.",
+            "Description": "A discontinued Microsoft visual web authoring and site management tool.",
+            "Summary": "I used FrontPage to create simple websites in a visual editor.",
             "Contexts": [
                 "Independent"
             ],
@@ -3891,7 +4475,8 @@
             "FirstDocumentedYear": 1999
         },
         "Dreamweaver": {
-            "Comment": "I used Dreamweaver in the Web Design course at John Bauergymnasiet.",
+            "Description": "Adobe's web authoring tool combining visual design and source code editing.",
+            "Summary": "I used Dreamweaver in the Web Design course at John Bauergymnasiet.",
             "Contexts": [
                 "Education"
             ],
@@ -3902,11 +4487,16 @@
                 "HTML": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.adobe.com/products/dreamweaver.html"
             }
         },
         "OpenAI ChatGPT": {
             "Level": 5,
-            "Comment": "My primary conversational AI tool for technical research, exploring ideas, design discussions and initial implementation guidance.",
+            "Description": "A conversational AI assistant supporting natural language interaction and a range of knowledge and creative tasks.",
+            "Summary": "My primary conversational AI tool for technical research, exploring ideas, design discussions and initial implementation guidance.",
             "Contexts": [
                 "Independent"
             ],
@@ -3923,11 +4513,16 @@
             ],
             "stacks": [
                 "ai-engineering"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://chatgpt.com/"
+            }
         },
         "OpenAI Codex": {
             "Level": 5,
-            "Comment": "My primary coding agent for implementing, refactoring, testing and troubleshooting software across repositories.",
+            "Description": "An AI coding agent designed to assist with software implementation, analysis and verification.",
+            "Summary": "My primary coding agent for implementing, refactoring, testing and troubleshooting software across repositories.",
             "Contexts": [
                 "Independent"
             ],
@@ -3946,10 +4541,15 @@
             "LastDocumentedYear": 2026,
             "stacks": [
                 "ai-engineering"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://openai.com/codex/"
+            }
         },
         "Claude Code": {
-            "Comment": "I briefly evaluated Claude Code on Raven but returned to Codex, which better suited my workflow at the time.",
+            "Description": "Anthropic's AI coding agent for working with codebases and development tools.",
+            "Summary": "I briefly evaluated Claude Code on Raven but returned to Codex, which better suited my workflow at the time.",
             "Contexts": [
                 "Independent"
             ],
@@ -3963,10 +4563,15 @@
             },
             "Aliases": [
                 "Anthropic Claude Code"
-            ]
+            ],
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://code.claude.com/docs/"
+            }
         },
         "MSBuild": {
-            "Comment": "I integrated nanoFramework targeting and packaging into the Raven SDK build workflow.",
+            "Description": "Microsoft's build engine for compiling and packaging software using project definitions.",
+            "Summary": "I integrated nanoFramework targeting and packaging into the Raven SDK build workflow.",
             "Contexts": [
                 "Independent"
             ],
@@ -3977,26 +4582,41 @@
                 ".NET": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/visualstudio/msbuild/"
             }
         }
     },
     "Operating systems": {
         "macOS": {
             "Level": 4,
-            "Comment": "Daily development environment for cross-platform software projects.",
-            "RelatedSkills": {}
+            "Description": "Apple's operating system for Mac computers.",
+            "Summary": "Daily development environment for cross-platform software projects.",
+            "RelatedSkills": {},
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.apple.com/macos/"
+            }
         },
         "Windows": {
             "Level": 4,
-            "Comment": "Extensive experience developing and running Windows-based software and development tools.",
+            "Description": "Microsoft's family of operating systems for personal computers and other devices.",
+            "Summary": "Extensive experience developing and running Windows-based software and development tools.",
             "RelatedSkills": {},
             "stacks": [
                 "dotnet-desktop"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.microsoft.com/windows/"
+            }
         },
         "Linux": {
             "Level": 3,
-            "Comment": "Used Linux environments for development, containers and hosting experiments. I ran the Österlentracker SMS service on Linux and used Raspbian in Access Control.",
+            "Description": "An open-source operating system kernel used in a wide range of distributions.",
+            "Summary": "Used Linux environments for development, containers and hosting experiments. I ran the Österlentracker SMS service on Linux and used Raspbian in Access Control.",
             "LastDocumentedYear": 2018,
             "Contexts": [
                 "Independent",
@@ -4009,10 +4629,15 @@
             },
             "stacks": [
                 "cloud-native"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.kernel.org/"
+            }
         },
         "Windows Server": {
-            "Comment": "I configured Windows Server 2003 in a school lab.",
+            "Description": "Microsoft's Windows operating system family for server infrastructure.",
+            "Summary": "I configured Windows Server 2003 in a school lab.",
             "Contexts": [
                 "Education"
             ],
@@ -4020,10 +4645,15 @@
                 "Windows": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Documentation",
+                "Href": "https://learn.microsoft.com/windows-server/"
             }
         },
         "System Administration": {
-            "Comment": "I configured Windows Server and Active Directory in a school lab and installed Linux alongside Windows.",
+            "Description": "Configuring, maintaining and operating computer systems and their services.",
+            "Summary": "I configured Windows Server and Active Directory in a school lab and installed Linux alongside Windows.",
             "Contexts": [
                 "Education"
             ],
@@ -4040,7 +4670,8 @@
             }
         },
         "Raspbian": {
-            "Comment": "I ran Raspbian on the Raspberry Pi in Access Control.",
+            "Description": "A Debian-based Linux distribution for Raspberry Pi, now known as Raspberry Pi OS.",
+            "Summary": "I ran Raspbian on the Raspberry Pi in Access Control.",
             "Contexts": [
                 "Independent"
             ],
@@ -4055,13 +4686,18 @@
             },
             "Aliases": [
                 "Raspberry Pi OS"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.raspbian.org/"
+            }
         }
     },
     "Networking and communication": {
         "Network Programming": {
             "Level": 3,
-            "Comment": "I built a library that let applications accept and respond to HTTP requests.",
+            "Description": "Developing software that communicates with other processes or devices over networks.",
+            "Summary": "I built a library that let applications accept and respond to HTTP requests.",
             "Contexts": [
                 "Independent"
             ],
@@ -4076,7 +4712,8 @@
         },
         "Socket Programming": {
             "Level": 3,
-            "Comment": "I used StreamSocketListener and StreamSocket on UWP, and TcpListener and TcpClient on .NET Core.",
+            "Description": "Using socket interfaces to establish connections and exchange network data.",
+            "Summary": "I used StreamSocketListener and StreamSocket on UWP, and TcpListener and TcpClient on .NET Core.",
             "Contexts": [
                 "Independent"
             ],
@@ -4088,7 +4725,8 @@
         },
         "Serial Communication": {
             "Level": 3,
-            "Comment": "Used serial communication in hardware-facing Windows applications and independent tooling.",
+            "Description": "Transmitting data sequentially over a communication interface, often between hardware devices.",
+            "Summary": "Used serial communication in hardware-facing Windows applications and independent tooling.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -4105,14 +4743,16 @@
             ]
         },
         "Computer Networking": {
-            "Comment": "I studied computer networks at school and university.",
+            "Description": "Connecting computing devices to exchange data using network infrastructure and protocols.",
+            "Summary": "I studied computer networks at school and university.",
             "Contexts": [
                 "Education"
             ],
             "RelatedSkills": {}
         },
         "Networking protocols": {
-            "Comment": "I studied transport protocols and applied network communication in independent projects.",
+            "Description": "Rules and formats governing communication between networked systems.",
+            "Summary": "I studied transport protocols and applied network communication in independent projects.",
             "Contexts": [
                 "Education",
                 "Independent"
@@ -4125,7 +4765,8 @@
         },
         "TCP/IP": {
             "Level": 3,
-            "Comment": "I studied TCP/IP networking and used TCP-based communication in .NET.",
+            "Description": "The Internet protocol suite providing addressing, routing and transport mechanisms.",
+            "Summary": "I studied TCP/IP networking and used TCP-based communication in .NET.",
             "Contexts": [
                 "Education",
                 "Independent"
@@ -4137,7 +4778,8 @@
             }
         },
         "TCP": {
-            "Comment": "I studied TCP and used TCP sockets in my HTTP listener.",
+            "Description": "Transmission Control Protocol, a connection-oriented transport protocol providing reliable ordered byte streams.",
+            "Summary": "I studied TCP and used TCP sockets in my HTTP listener.",
             "Contexts": [
                 "Education",
                 "Independent"
@@ -4149,10 +4791,15 @@
                 "Socket Programming": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Specification",
+                "Href": "https://www.rfc-editor.org/rfc/rfc9293"
             }
         },
         "UDP": {
-            "Comment": "I studied UDP and how reliable delivery can be implemented over it.",
+            "Description": "User Datagram Protocol, a connectionless transport protocol without built-in delivery guarantees.",
+            "Summary": "I studied UDP and how reliable delivery can be implemented over it.",
             "Contexts": [
                 "Education"
             ],
@@ -4160,11 +4807,16 @@
                 "TCP/IP": {
                     "Type": "PartOf"
                 }
+            },
+            "Link": {
+                "Title": "Specification",
+                "Href": "https://www.rfc-editor.org/rfc/rfc768"
             }
         },
         "HTTP": {
             "Level": 4,
-            "Comment": "I implemented an HTTP listener and worked with HTTP APIs.",
+            "Description": "Hypertext Transfer Protocol, an application-layer protocol for exchanging requests and responses.",
+            "Summary": "I implemented an HTTP listener and worked with HTTP APIs.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -4176,10 +4828,15 @@
                 "REST APIs": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Specification",
+                "Href": "https://www.rfc-editor.org/rfc/rfc9110"
             }
         },
         "IP Addressing and Subnetting": {
-            "Comment": "I learned to configure subnets and calculate address ranges.",
+            "Description": "Assigning IP addresses and dividing networks into logical address ranges.",
+            "Summary": "I learned to configure subnets and calculate address ranges.",
             "Contexts": [
                 "Education"
             ],
@@ -4190,7 +4847,8 @@
             }
         },
         "Network Configuration": {
-            "Comment": "I contributed to network configuration screens for Axis Door Station.",
+            "Description": "Setting network parameters such as addresses, routes and connectivity options.",
+            "Summary": "I contributed to network configuration screens for Axis Door Station.",
             "Contexts": [
                 "Education",
                 "Professional"
@@ -4202,7 +4860,8 @@
             }
         },
         "Network Device Discovery": {
-            "Comment": "I implemented discovery of network speakers and smart home devices.",
+            "Description": "Identifying devices and services available on a network.",
+            "Summary": "I implemented discovery of network speakers and smart home devices.",
             "Contexts": [
                 "Independent"
             ],
@@ -4213,7 +4872,8 @@
             }
         },
         "Reverse Proxying": {
-            "Comment": "I configured reverse proxies to route requests to applications and services.",
+            "Description": "Receiving client requests and forwarding them to appropriate upstream servers.",
+            "Summary": "I configured reverse proxies to route requests to applications and services.",
             "Contexts": [
                 "Independent"
             ],
@@ -4227,7 +4887,8 @@
             }
         },
         "ZeroConf": {
-            "Comment": "I used ZeroConf to discover Axis network speakers.",
+            "Description": "A set of techniques for automatic network configuration and service discovery without manual setup.",
+            "Summary": "I used ZeroConf to discover Axis network speakers.",
             "Contexts": [
                 "Independent"
             ],
@@ -4238,7 +4899,8 @@
             }
         },
         "Voice over IP (VoIP)": {
-            "Comment": "I explored IP telephony through VoipDemo.",
+            "Description": "Technology for transmitting voice communications over IP networks.",
+            "Summary": "I explored IP telephony through VoipDemo.",
             "Contexts": [
                 "Independent"
             ],
@@ -4252,7 +4914,8 @@
             }
         },
         "SIP": {
-            "Comment": "I explored SIP signalling using Asterisk and a softphone.",
+            "Description": "Session Initiation Protocol, used to establish, modify and terminate multimedia communication sessions.",
+            "Summary": "I explored SIP signalling using Asterisk and a softphone.",
             "Contexts": [
                 "Independent"
             ],
@@ -4260,10 +4923,15 @@
                 "Voice over IP (VoIP)": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Specification",
+                "Href": "https://www.rfc-editor.org/rfc/rfc3261"
             }
         },
         "RTP": {
-            "Comment": "I explored audio transport and networking in VoipDemo.",
+            "Description": "Real-time Transport Protocol, used to carry real-time media such as audio and video.",
+            "Summary": "I explored audio transport and networking in VoipDemo.",
             "Contexts": [
                 "Independent"
             ],
@@ -4271,10 +4939,15 @@
                 "Voice over IP (VoIP)": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Specification",
+                "Href": "https://www.rfc-editor.org/rfc/rfc3550"
             }
         },
         "PBX": {
-            "Comment": "I explored private branch exchange configuration and call handling using Asterisk.",
+            "Description": "Private Branch Exchange, a system for routing calls within an organization and to external networks.",
+            "Summary": "I explored private branch exchange configuration and call handling using Asterisk.",
             "Contexts": [
                 "Independent"
             ],
@@ -4285,7 +4958,8 @@
             }
         },
         "WebSocket": {
-            "Comment": "I explored real-time audio and event communication in VoipDemo.",
+            "Description": "A protocol providing persistent bidirectional communication between clients and servers.",
+            "Summary": "I explored real-time audio and event communication in VoipDemo.",
             "Contexts": [
                 "Independent"
             ],
@@ -4293,19 +4967,25 @@
                 "Networking protocols": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Specification",
+                "Href": "https://www.rfc-editor.org/rfc/rfc6455"
             }
         }
     },
     "Project management and development methodologies": {
         "Project Planning": {
-            "Comment": "I practised traditional project planning in project courses at BTH.",
+            "Description": "Defining project objectives, tasks, dependencies, schedules and resource needs.",
+            "Summary": "I practised traditional project planning in project courses at BTH.",
             "Contexts": [
                 "Education"
             ],
             "RelatedSkills": {}
         },
         "Traditional Project Management": {
-            "Comment": "I worked with a classical, plan-driven approach to organising projects during my university studies.",
+            "Description": "A plan-driven approach to managing project scope, schedule, resources and delivery.",
+            "Summary": "I worked with a classical, plan-driven approach to organising projects during my university studies.",
             "Contexts": [
                 "Education"
             ],
@@ -4319,7 +4999,8 @@
             ]
         },
         "Software Development Lifecycle (SDLC)": {
-            "Comment": "I encountered plan-driven software development during my university project courses.",
+            "Description": "The stages and activities involved in developing, delivering and maintaining software.",
+            "Summary": "I encountered plan-driven software development during my university project courses.",
             "Contexts": [
                 "Education"
             ],
@@ -4333,7 +5014,8 @@
             ]
         },
         "Waterfall Model": {
-            "Comment": "My university project courses used traditional project planning, an approach associated with the waterfall model.",
+            "Description": "A sequential development model in which work progresses through defined phases.",
+            "Summary": "My university project courses used traditional project planning, an approach associated with the waterfall model.",
             "Contexts": [
                 "Education"
             ],
@@ -4350,7 +5032,8 @@
             ]
         },
         "Agile Development": {
-            "Comment": "I encountered Scrum in my student team at Ericsson and later worked with Scrum and Kanban in professional teams.",
+            "Description": "An approach to software development emphasizing adaptation, collaboration and incremental delivery.",
+            "Summary": "I encountered Scrum in my student team at Ericsson and later worked with Scrum and Kanban in professional teams.",
             "Contexts": [
                 "Education",
                 "Professional"
@@ -4359,11 +5042,16 @@
                 "Software Development Lifecycle (SDLC)": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Manifesto",
+                "Href": "https://agilemanifesto.org/"
             }
         },
         "Scrum": {
             "Level": 2,
-            "Comment": "I tried Scrum with my student team at Ericsson and later with development teams at CellaVision and Axis.",
+            "Description": "An agile framework organizing work through defined accountabilities, events and time-boxed sprints.",
+            "Summary": "I tried Scrum with my student team at Ericsson and later with development teams at CellaVision and Axis.",
             "Contexts": [
                 "Professional",
                 "Education"
@@ -4374,11 +5062,16 @@
                 "Agile Development": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Guide",
+                "Href": "https://scrumguides.org/"
             }
         },
         "Kanban method": {
             "Level": 2,
-            "Comment": "I used Kanban with development teams at Axis, CDON and Telavox to visualise the work in progress.",
+            "Description": "A method for managing workflow through visualization, work-in-progress limits and continuous improvement.",
+            "Summary": "I used Kanban with development teams at Axis, CDON and Telavox to visualise the work in progress.",
             "Contexts": [
                 "Professional"
             ],
@@ -4388,10 +5081,15 @@
                 "Agile Development": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Website",
+                "Href": "https://kanban.university/"
             }
         },
         "SAFe": {
-            "Comment": "I worked in a SAFe development environment at Tetra Pak.",
+            "Description": "Scaled Agile Framework, an approach to coordinating agile development across larger organizations.",
+            "Summary": "I worked in a SAFe development environment at Tetra Pak.",
             "Contexts": [
                 "Professional"
             ],
@@ -4402,11 +5100,16 @@
             },
             "Aliases": [
                 "Scaled Agile Framework"
-            ]
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://scaledagileframework.com/"
+            }
         },
         "Iterative Development": {
             "Level": 5,
-            "Comment": "I evolve independent software projects through repeated design, implementation, feedback and verification.",
+            "Description": "Developing and refining software through repeated cycles of implementation, evaluation and feedback.",
+            "Summary": "I evolve independent software projects through repeated design, implementation, feedback and verification.",
             "Contexts": [
                 "Independent"
             ],

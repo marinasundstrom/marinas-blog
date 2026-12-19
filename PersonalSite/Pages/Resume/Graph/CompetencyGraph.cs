@@ -18,6 +18,7 @@ public record GraphNode(
     string Type,
     string? Category = null,
     string? Description = null,
+    string? Summary = null,
     int? Level = null,
     string? Period = null,
     bool Current = false,

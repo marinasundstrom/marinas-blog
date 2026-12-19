@@ -2602,17 +2602,44 @@
     ],
     "languages": {
         "Swedish": {
-            "proficiency": "Native"
+            "proficiency": "Native",
+            "comment": "My native language."
         },
         "English": {
-            "proficiency": "Professional"
+            "proficiency": "Professional",
+            "proficiencyDescription": "Comfortable using English in both professional and everyday contexts, including technical communication, reading, writing and conversation.",
+            "comment": "English is my second language and, after Swedish, the language I am most exposed to and most comfortable using."
         },
         "Spanish": {
             "proficiency": "Intermediate",
-            "comment": "After a year of Spanish at school, I kept learning through music and song lyrics."
+            "proficiencyDescription": "Established grammatical and structural understanding developed through grammar studies and sustained exposure to the language. Able to interpret written texts and infer unfamiliar vocabulary from context. Receptive skills are stronger than productive skills, with limited recent practice in writing and spontaneous conversation. Listening comprehension varies with speech rate, register and colloquial expressions.",
+            "competencies": {
+                "grammaticalUnderstanding": "Good",
+                "readingComprehension": "Good",
+                "listeningComprehension": "Moderate",
+                "writtenExpression": "Moderate",
+                "spokenExpression": "Limited fluency"
+            },
+            "activeUsage": "Occasional",
+            "comment": "I began studying Spanish in grade 8. After a year of formal instruction, I continued learning independently through music and song lyrics, developing my vocabulary, grammatical understanding and familiarity with authentic language usage."
+        },
+        "Italian": {
+            "includeInCv": false,
+            "proficiency": "Intermediate",
+            "proficiencyDescription": "Established grammatical and structural understanding, supported by comparative knowledge of Spanish and sustained exposure to Italian. Able to interpret written texts, recognise linguistic patterns and infer unfamiliar vocabulary from context. Receptive skills are stronger than productive skills, with limited recent practice in writing and spontaneous conversation. Listening comprehension varies with speech rate, register and colloquial expressions.",
+            "competencies": {
+                "grammaticalUnderstanding": "Good",
+                "readingComprehension": "Good",
+                "listeningComprehension": "Moderate",
+                "writtenExpression": "Moderate",
+                "spokenExpression": "Limited fluency"
+            },
+            "activeUsage": "Occasional",
+            "comment": "I began learning Italian independently during my first year of upper secondary school, outside the formal curriculum. My introduction to the language was through music and song lyrics, drawing on my existing knowledge of Spanish. I developed my understanding of Italian grammar and vocabulary through independent study, language exposure and comparison between the two languages."
         },
         "German": {
-            "includeInCv": false
+            "includeInCv": false,
+            "comment": "I was first introduced to German in grade 6 and have since continued learning independently through music and other media."
         }
     },
     "awards": [

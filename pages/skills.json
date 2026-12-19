@@ -11,7 +11,11 @@
             "FirstDocumentedYear": 2006,
             "LastDocumentedYear": 2026,
             "ExperienceSummary": "Professional software development since 2014",
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Software_development"
+            }
         }
     },
     "Programming languages": {
@@ -155,7 +159,11 @@
                 "dotnet-backend",
                 "dotnet-fullstack",
                 "java-backend"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/SQL"
+            }
         },
         "PHP": {
             "Level": 3,
@@ -297,7 +305,11 @@
             "Contexts": [
                 "Education"
             ],
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/C_(programming_language)"
+            }
         },
         "Assembly programming": {
             "Description": "Programming using symbolic instructions corresponding closely to a processor's machine instructions.",
@@ -305,7 +317,11 @@
             "Contexts": [
                 "Education"
             ],
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Assembly_language"
+            }
         },
         "X86 assembly": {
             "Description": "Assembly programming for the x86 processor instruction set family.",
@@ -317,6 +333,10 @@
                 "Assembly programming": {
                     "Type": "SpecializationOf"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/X86_assembly_language"
             }
         },
         "MIPS assembly": {
@@ -329,6 +349,10 @@
                 "Assembly programming": {
                     "Type": "SpecializationOf"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/MIPS_architecture"
             }
         },
         "VBScript": {
@@ -345,7 +369,11 @@
                     "Type": "Related"
                 }
             },
-            "FirstDocumentedYear": 2001
+            "FirstDocumentedYear": 2001,
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/VBScript"
+            }
         },
         "Visual Basic .NET": {
             "Description": "An object-oriented Visual Basic language targeting .NET.",
@@ -646,7 +674,11 @@
             "stacks": [
                 "dotnet-desktop",
                 "dotnet-mobile"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Extensible_Application_Markup_Language"
+            }
         },
         "React": {
             "Level": 3,
@@ -1038,7 +1070,7 @@
         },
         "Episerver": {
             "Level": 2,
-            "Description": "A content management and digital experience platform now associated with Optimizely.",
+            "Description": "A content management and digital experience platform, now known as Optimizely CMS.",
             "Summary": "Worked with an Episerver intranet integration at Skanska.",
             "Contexts": [
                 "Professional"
@@ -1047,6 +1079,15 @@
                 "Web development": {
                     "Type": "UsedFor"
                 }
+            },
+            "Aliases": [
+                "Optimizely",
+                "Optimizely CMS",
+                "Episerver CMS"
+            ],
+            "Link": {
+                "Title": "Website",
+                "Href": "https://www.optimizely.com/"
             }
         },
         "JSP": {
@@ -1063,6 +1104,10 @@
                 "Web development": {
                     "Type": "UsedFor"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Jakarta_Server_Pages"
             }
         },
         "Knockout.js": {
@@ -1125,6 +1170,10 @@
                 "WPF": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Microsoft_Silverlight"
             }
         },
         "Ractive.js": {
@@ -1170,7 +1219,11 @@
             "LastDocumentedYear": 2013,
             "stacks": [
                 "dotnet-mobile"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Windows_Phone"
+            }
         },
         "Roslyn": {
             "Level": 3,
@@ -1427,7 +1480,11 @@
                 "Active Server Pages",
                 "ASP"
             ],
-            "FirstDocumentedYear": 2001
+            "FirstDocumentedYear": 2001,
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Active_Server_Pages"
+            }
         },
         "HTML Applications (HTA)": {
             "Description": "Windows applications that execute HTML and scripts through the HTML Application host.",
@@ -1448,7 +1505,11 @@
             },
             "Aliases": [
                 "HTA"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/HTML_Application"
+            }
         },
         "Windows Forms": {
             "Description": "A .NET framework for building Windows desktop interfaces using forms and controls.",
@@ -1594,6 +1655,10 @@
                 "System Integration": {
                     "Type": "UsedFor"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Web_scraping"
             }
         },
         "System Integration": {
@@ -1611,7 +1676,11 @@
             "stacks": [
                 "system-integration",
                 "iot"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/System_integration"
+            }
         },
         "API Design": {
             "Level": 5,
@@ -1635,7 +1704,11 @@
                 "dotnet-backend",
                 "system-integration",
                 "developer-platforms"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/API"
+            }
         },
         "REST APIs": {
             "Level": 5,
@@ -1660,7 +1733,11 @@
                 "dotnet-fullstack",
                 "dotnet-mobile",
                 "system-integration"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/REST"
+            }
         },
         "Authentication": {
             "Level": 3,
@@ -1677,7 +1754,11 @@
                 "dotnet-backend",
                 "dotnet-fullstack",
                 "system-integration"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Authentication"
+            }
         },
         "BankID": {
             "Level": 3,
@@ -1906,6 +1987,10 @@
                 "JSON": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Serialization"
             }
         },
         "Confluent": {
@@ -1941,7 +2026,11 @@
             "LastDocumentedYear": 2026,
             "stacks": [
                 "iot"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/General-purpose_input/output"
+            }
         },
         "SOAP": {
             "Level": 2,
@@ -1978,6 +2067,10 @@
                 "Mobile development": {
                     "Type": "UsedFor"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Web_feed"
             }
         }
     },
@@ -2000,7 +2093,11 @@
             "stacks": [
                 "compiler-tooling",
                 "ai-engineering"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Software_architecture"
+            }
         },
         "CQRS": {
             "Level": 4,
@@ -2029,7 +2126,11 @@
             "RelatedSkills": {},
             "stacks": [
                 "developer-platforms"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Systems_design"
+            }
         },
         "Service Discovery": {
             "Level": 3,
@@ -2047,7 +2148,11 @@
             },
             "stacks": [
                 "cloud-native"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Service_discovery"
+            }
         },
         "Distributed Systems": {
             "Level": 4,
@@ -2076,7 +2181,11 @@
             "stacks": [
                 "cloud-native",
                 "system-integration"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Distributed_computing"
+            }
         },
         "Microservices": {
             "Level": 4,
@@ -2098,7 +2207,11 @@
             },
             "stacks": [
                 "cloud-native"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Microservices"
+            }
         },
         "Event-Driven Architecture": {
             "Level": 4,
@@ -2120,7 +2233,11 @@
             "stacks": [
                 "system-integration",
                 "iot"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Event-driven_architecture"
+            }
         },
         "Message-Driven Architecture": {
             "Level": 4,
@@ -2182,7 +2299,11 @@
             },
             "stacks": [
                 "java-backend"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Monolithic_application"
+            }
         },
         "Layered Architecture": {
             "Level": 4,
@@ -2215,6 +2336,10 @@
                 "Vertical Slice Architecture": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Article by Robert C. Martin",
+                "Href": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html"
             }
         },
         "Vertical Slice Architecture": {
@@ -2228,6 +2353,10 @@
                 "Software Architecture": {
                     "Type": "SpecializationOf"
                 }
+            },
+            "Link": {
+                "Title": "Article by Jimmy Bogard",
+                "Href": "https://www.jimmybogard.com/vertical-slice-architecture/"
             }
         },
         "Domain Modelling": {
@@ -2262,7 +2391,11 @@
             },
             "stacks": [
                 "dotnet-backend"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Domain_model"
+            }
         },
         "SOLID Design": {
             "Level": 4,
@@ -2278,6 +2411,10 @@
                 "Software Architecture": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/SOLID"
             }
         },
         "MVVM": {
@@ -2301,7 +2438,11 @@
             "stacks": [
                 "dotnet-desktop",
                 "dotnet-mobile"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel"
+            }
         },
         "Dependency Injection": {
             "Level": 4,
@@ -2319,7 +2460,11 @@
                 "dotnet-backend",
                 "dotnet-desktop",
                 "dotnet-mobile"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Dependency_injection"
+            }
         },
         "Model–View–Controller (MVC)": {
             "Description": "A pattern separating application data, presentation and input-handling responsibilities.",
@@ -2339,6 +2484,10 @@
                 "CakePHP": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller"
             }
         },
         "Multi-tenancy": {
@@ -2351,6 +2500,10 @@
                 "System Design": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Multitenancy"
             }
         },
         "Software Design": {
@@ -2366,6 +2519,10 @@
                 "Software Architecture": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Software_design"
             }
         },
         "Object-Oriented Programming": {
@@ -2387,7 +2544,11 @@
             },
             "Aliases": [
                 "OOP"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Object-oriented_programming"
+            }
         },
         "Design Patterns": {
             "Level": 4,
@@ -2407,6 +2568,10 @@
                 "Model–View–Controller (MVC)": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Software_design_pattern"
             }
         }
     },
@@ -2824,7 +2989,11 @@
             "stacks": [
                 "cloud-native",
                 "developer-platforms"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Cloud-native_computing"
+            }
         },
         "Infrastructure as Code": {
             "Level": 3,
@@ -2840,7 +3009,11 @@
             "stacks": [
                 "cloud-native",
                 "developer-platforms"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Infrastructure_as_code"
+            }
         },
         "Bicep": {
             "Level": 1,
@@ -3004,7 +3177,11 @@
             "RelatedSkills": {},
             "stacks": [
                 "dotnet-legacy"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Stored_procedure"
+            }
         },
         "SQLite": {
             "Level": 2,
@@ -3071,6 +3248,10 @@
                 "Entity Framework Core": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Data_access"
             }
         },
         "Relational Data Modelling": {
@@ -3088,6 +3269,10 @@
                 "SQL": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Relational_model"
             }
         },
         "Database Migration": {
@@ -3143,7 +3328,11 @@
             "stacks": [
                 "cloud-native",
                 "developer-platforms"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/CI/CD"
+            }
         },
         "GitHub Actions": {
             "Level": 3,
@@ -3340,6 +3529,10 @@
                 "Structured Logging": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Logging_(computing)"
             }
         }
     },
@@ -3357,6 +3550,10 @@
                 "Software development": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Software_quality"
             }
         },
         "Software Testing": {
@@ -3378,7 +3575,11 @@
                 "dotnet-backend",
                 "compiler-tooling",
                 "ai-engineering"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Software_testing"
+            }
         },
         "Automated UI Testing": {
             "Level": 2,
@@ -3396,7 +3597,11 @@
             "LastDocumentedYear": 2019,
             "stacks": [
                 "dotnet-desktop"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Graphical_user_interface_testing"
+            }
         },
         "Test-Driven Development": {
             "Level": 2,
@@ -3406,6 +3611,10 @@
                 "Software Testing": {
                     "Type": "UsedFor"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Test-driven_development"
             }
         },
         "Refactoring": {
@@ -3528,7 +3737,11 @@
             },
             "stacks": [
                 "ai-engineering"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Test_automation"
+            }
         },
         "Contract testing": {
             "Level": 2,
@@ -3566,7 +3779,11 @@
                 "dotnet-backend",
                 "dotnet-desktop",
                 "system-integration"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Asynchrony_(computer_programming)"
+            }
         },
         "Reactive Programming": {
             "Description": "A programming paradigm centered on reacting to changes and asynchronous data streams.",
@@ -3578,6 +3795,10 @@
                 "Reactive Extensions": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Reactive_programming"
             }
         },
         "Integration Testing": {
@@ -3591,6 +3812,10 @@
                 "Software Testing": {
                     "Type": "SpecializationOf"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Integration_testing"
             }
         },
         "Unit Testing": {
@@ -3605,6 +3830,10 @@
                 "Software Testing": {
                     "Type": "SpecializationOf"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Unit_testing"
             }
         },
         "Requirements Engineering": {
@@ -3625,6 +3854,10 @@
                 "Domain Modelling": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Requirements_engineering"
             }
         }
     },
@@ -3688,7 +3921,11 @@
             },
             "stacks": [
                 "compiler-tooling"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Programming_language"
+            }
         },
         "Compiler Architecture": {
             "Level": 4,
@@ -3713,7 +3950,11 @@
             },
             "stacks": [
                 "compiler-tooling"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Compiler"
+            }
         },
         "Batch Processing": {
             "Level": 3,
@@ -3731,7 +3972,11 @@
             },
             "stacks": [
                 "system-integration"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Batch_processing"
+            }
         },
         "Static Analysis": {
             "Level": 4,
@@ -3752,7 +3997,11 @@
             },
             "stacks": [
                 "compiler-tooling"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Static_program_analysis"
+            }
         },
         "SDK Development": {
             "Level": 4,
@@ -3780,7 +4029,11 @@
             "stacks": [
                 "developer-platforms",
                 "compiler-tooling"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Software_development_kit"
+            }
         },
         "Virtual machines": {
             "Description": "Software execution environments that implement an abstract machine or instruction set.",
@@ -3795,6 +4048,10 @@
                 "Rust": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Virtual_machine"
             }
         },
         "Computer Architecture": {
@@ -3803,7 +4060,11 @@
             "Contexts": [
                 "Independent"
             ],
-            "FirstDocumentedYear": 2008
+            "FirstDocumentedYear": 2008,
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Computer_architecture"
+            }
         },
         "Instruction Set Design": {
             "Description": "Defining the instructions, operands and execution semantics of a processor or virtual machine.",
@@ -3816,6 +4077,10 @@
                 "Computer Architecture": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Instruction_set_architecture"
             }
         },
         "Parsing": {
@@ -3831,6 +4096,10 @@
                 "Compiler Architecture": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Parsing"
             }
         },
         ".NET Reflection": {
@@ -3866,6 +4135,10 @@
                 "Location-based services": {
                     "Type": "UsedFor"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Geofence"
             }
         },
         "Location-based services": {
@@ -3874,7 +4147,11 @@
             "Contexts": [
                 "Independent"
             ],
-            "FirstDocumentedYear": 2013
+            "FirstDocumentedYear": 2013,
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Location-based_service"
+            }
         },
         "Code generation": {
             "Level": 4,
@@ -3888,6 +4165,10 @@
                 "Compiler Architecture": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Code_generation_(compiler)"
             }
         },
         "Common Intermediate Language (CIL)": {
@@ -3905,7 +4186,11 @@
             },
             "Aliases": [
                 "CIL"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Common_Intermediate_Language"
+            }
         },
         "Algorithms": {
             "Description": "Defined computational procedures for solving problems or performing tasks.",
@@ -3913,7 +4198,11 @@
             "Contexts": [
                 "Education"
             ],
-            "FirstDocumentedYear": 2008
+            "FirstDocumentedYear": 2008,
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Algorithm"
+            }
         },
         "Algorithm design": {
             "Description": "Developing computational procedures with consideration for correctness and efficiency.",
@@ -3926,6 +4215,10 @@
                 "Algorithms": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Algorithm_design"
             }
         },
         "Data visualisation": {
@@ -3935,7 +4228,11 @@
                 "Independent"
             ],
             "FirstDocumentedYear": 2015,
-            "LastDocumentedYear": 2016
+            "LastDocumentedYear": 2016,
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Data_and_information_visualization"
+            }
         },
         "Geospatial data": {
             "Description": "Data associated with geographical locations, shapes or spatial relationships.",
@@ -3956,6 +4253,10 @@
                 "Computer Architecture": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Operating_system"
             }
         },
         "File Systems": {
@@ -3968,6 +4269,10 @@
                 "Operating System Fundamentals": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/File_system"
             }
         },
         "AI Function Calling": {
@@ -4012,7 +4317,11 @@
             },
             "stacks": [
                 "ai-engineering"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Natural-language_user_interface"
+            }
         },
         "AI Document Processing": {
             "Description": "Applying AI to extract, interpret or transform information from documents.",
@@ -4047,7 +4356,11 @@
             },
             "stacks": [
                 "ai-engineering"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Automatic_summarization"
+            }
         }
     },
     "Competence areas": {
@@ -4104,7 +4417,11 @@
             },
             "stacks": [
                 "web-frontend"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/User_experience"
+            }
         },
         "Desktop application development": {
             "Level": 4,
@@ -4145,7 +4462,11 @@
             "stacks": [
                 "dotnet-fullstack",
                 "web-frontend"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Frontend_and_backend"
+            }
         },
         "Backend development": {
             "Level": 5,
@@ -4168,7 +4489,11 @@
                 "dotnet-backend",
                 "dotnet-fullstack",
                 "java-backend"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Frontend_and_backend"
+            }
         },
         "Mobile development": {
             "Level": 4,
@@ -4187,7 +4512,11 @@
             },
             "stacks": [
                 "dotnet-mobile"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Mobile_app_development"
+            }
         },
         "Internet of things (IoT)": {
             "Level": 3,
@@ -4196,7 +4525,11 @@
             "RelatedSkills": {},
             "stacks": [
                 "iot"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Internet_of_things"
+            }
         },
         "Web development": {
             "Level": 4,
@@ -4215,7 +4548,11 @@
             "stacks": [
                 "dotnet-fullstack",
                 "web-frontend"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Web_development"
+            }
         },
         "Technical Communication": {
             "Level": 3,
@@ -4223,7 +4560,11 @@
             "Summary": "I recorded walkthroughs of service discovery in English and Swedish and a tech talk on combining .NET MAUI, Blazor and a Web API. I designed and documented embedded application samples for Raven.",
             "Contexts": [
                 "Independent"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Technical_communication"
+            }
         },
         "Business Planning": {
             "Description": "Defining business objectives, strategies, resources and operational plans.",
@@ -4231,7 +4572,11 @@
             "Contexts": [
                 "Education"
             ],
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Business_plan"
+            }
         },
         "Web Design": {
             "Level": 4,
@@ -4255,7 +4600,11 @@
             },
             "stacks": [
                 "web-frontend"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Web_design"
+            }
         },
         "AI Application Development": {
             "Level": 2,
@@ -4307,7 +4656,11 @@
                     "Type": "Related"
                 }
             },
-            "FirstDocumentedYear": 2016
+            "FirstDocumentedYear": 2016,
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Embedded_system"
+            }
         },
         "Metro UI": {
             "Description": "Microsoft’s design language used in Windows Phone and Windows 8, emphasizing typography and content-focused layouts.",
@@ -4328,7 +4681,11 @@
             },
             "stacks": [
                 "dotnet-mobile"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Metro_(design_language)"
+            }
         }
     },
     "Tools": {
@@ -4499,7 +4856,11 @@
             },
             "Aliases": [
                 "Swing"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Swing_(Java)"
+            }
         },
         "Microsoft FrontPage": {
             "Description": "A discontinued Microsoft visual web authoring and site management tool.",
@@ -4518,7 +4879,11 @@
                     "Type": "UsedFor"
                 }
             },
-            "FirstDocumentedYear": 1999
+            "FirstDocumentedYear": 1999,
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Microsoft_FrontPage"
+            }
         },
         "Dreamweaver": {
             "Description": "Adobe's web authoring tool combining visual design and source code editing.",
@@ -4713,6 +5078,10 @@
                 "Active Directory": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/System_administrator"
             }
         },
         "Raspbian": {
@@ -4767,6 +5136,10 @@
                 "Network Programming": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Network_socket"
             }
         },
         "Serial Communication": {
@@ -4786,7 +5159,11 @@
             },
             "stacks": [
                 "iot"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Serial_communication"
+            }
         },
         "Computer Networking": {
             "Description": "Connecting computing devices to exchange data using network infrastructure and protocols.",
@@ -4794,7 +5171,11 @@
             "Contexts": [
                 "Education"
             ],
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Computer_network"
+            }
         },
         "Networking protocols": {
             "Description": "Rules and formats governing communication between networked systems.",
@@ -4807,6 +5188,10 @@
                 "Computer Networking": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Communication_protocol"
             }
         },
         "TCP/IP": {
@@ -4821,6 +5206,10 @@
                 "Networking protocols": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Internet_protocol_suite"
             }
         },
         "TCP": {
@@ -4890,6 +5279,10 @@
                 "TCP/IP": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Subnetwork"
             }
         },
         "Network Configuration": {
@@ -4930,6 +5323,10 @@
                 "Nginx": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Reverse_proxy"
             }
         },
         "ZeroConf": {
@@ -4942,6 +5339,10 @@
                 "Network Device Discovery": {
                     "Type": "UsedFor"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Zero-configuration_networking"
             }
         },
         "Voice over IP (VoIP)": {
@@ -4957,6 +5358,10 @@
                 "System Integration": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Voice_over_IP"
             }
         },
         "SIP": {
@@ -5001,6 +5406,10 @@
                 "Voice over IP (VoIP)": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Business_telephone_system"
             }
         },
         "WebSocket": {
@@ -5027,7 +5436,11 @@
             "Contexts": [
                 "Education"
             ],
-            "RelatedSkills": {}
+            "RelatedSkills": {},
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Project_planning"
+            }
         },
         "Traditional Project Management": {
             "Description": "A plan-driven approach to managing project scope, schedule, resources and delivery.",
@@ -5042,7 +5455,11 @@
             },
             "Aliases": [
                 "Plan-driven Project Management"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Project_management"
+            }
         },
         "Software Development Lifecycle (SDLC)": {
             "Description": "The stages and activities involved in developing, delivering and maintaining software.",
@@ -5057,7 +5474,11 @@
             },
             "Aliases": [
                 "SDLC"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Systems_development_life_cycle"
+            }
         },
         "Waterfall Model": {
             "Description": "A sequential development model in which work progresses through defined phases.",
@@ -5075,7 +5496,11 @@
             },
             "Aliases": [
                 "Waterfall"
-            ]
+            ],
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Waterfall_model"
+            }
         },
         "Agile Development": {
             "Description": "An approach to software development emphasizing adaptation, collaboration and incremental delivery.",
@@ -5166,6 +5591,10 @@
                 "Software development": {
                     "Type": "Related"
                 }
+            },
+            "Link": {
+                "Title": "Wikipedia",
+                "Href": "https://en.wikipedia.org/wiki/Iterative_and_incremental_development"
             }
         }
     }

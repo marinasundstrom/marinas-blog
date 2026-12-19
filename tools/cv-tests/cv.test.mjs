@@ -29,6 +29,12 @@ async function match(t, terms) {
     return page;
 }
 
+// Contextual role headings are not selected CV entries. Each entry has
+// separate screen and print links, so only inspect the active media variant.
+function cvEntries(page) {
+    return page.locator(".cv-document .cv-entry > .result a:visible");
+}
+
 test("a missing requirement can exclude partial matches and the filter is reversible", async t => {
     const page = await match(t, "Blazor, MissingSkillForTest");
     const together = page.getByLabel("Show only roles or projects that meet all requirements");
@@ -62,16 +68,16 @@ test("professional scope narrows evidence and preserves manual CV choices throug
     assert.match(await status.innerText(), /covers 0 of 2/);
     const choice = page.locator(".picker input").first();
     await choice.check();
-    const title = await page.locator(".report .result a:visible").innerText();
+    const title = await cvEntries(page).innerText();
     await scope.uncheck();
     await scope.check();
-    assert.equal(await page.locator(".report .result a:visible").innerText(), title);
+    assert.equal(await cvEntries(page).innerText(), title);
     assert.match(await status.innerText(), /covers 2 of 2/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
     await page.emulateMedia({ media: "print" });
     assert.ok(await page.locator('.contact [href^="mailto:"]').isVisible());
-    assert.equal(await page.locator(".report .result a:visible").innerText(), title);
+    assert.equal(await cvEntries(page).innerText(), title);
     assert.ok(await page.locator(".picker:visible").count() === 0);
     assert.ok(await scope.isHidden());
     const pdf = await page.pdf({ format: "A4", preferCSSPageSize: true });
@@ -117,14 +123,14 @@ test("Tailor CV can add missing evidence without replacing chosen entries", asyn
     await page.getByRole("button", { name: "Clear selection" }).click();
     const partial = page.locator(".picker:not(.sample-picker) label").filter({ hasText: "ASP.NET Core" }).filter({ hasNotText: "Blazor" }).first();
     await partial.getByRole("checkbox").check();
-    const selected = await page.locator(".report .result a:visible").innerText();
+    const selected = await cvEntries(page).innerText();
     assert.match(await status.innerText(), /Available but not selected — Blazor/);
     const suggestion = page.locator(".suggestion");
     assert.equal(await suggestion.locator("small").innerText(), "Adds Blazor");
     await suggestion.getByRole("button").click();
     assert.ok(await suggestion.isHidden());
     assert.match(await status.innerText(), /covers 2 of 3/);
-    assert.ok((await page.locator(".report .result a:visible").allInnerTexts()).includes(selected));
+    assert.ok((await cvEntries(page).allInnerTexts()).includes(selected));
     await page.emulateMedia({ media: "print" });
     assert.ok(await status.isHidden());
     assert.doesNotMatch(await page.locator("body").innerText(), /MissingSkillForTest/);
@@ -147,7 +153,7 @@ test("choosing evidence in Match updates every copy and carries over to the CV",
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
     await page.getByRole("button", { name: "Tailor CV from these matches" }).click();
-    assert.equal(await page.locator(".report .result a:visible").innerText(), title);
+    assert.equal(await cvEntries(page).innerText(), title);
     await page.getByText("Choose roles and projects", { exact: true }).click();
     await page.locator(".picker input:checked").uncheck();
     await page.getByRole("button", { name: "Check requirements" }).click();
@@ -375,4 +381,74 @@ test("dense selections use a fixed zoom and show relationships in previews", asy
     assert.ok(await fact.isVisible(), "Pointer transitions should preserve the focused preview");
     await neighbor.press("Escape");
     assert.ok(await fact.isHidden());
+});
+
+
+test("CV structures preserve selected entries and coverage, with contextual roles only in role-based layout", async t => {
+    const page = await match(t, "Blazor, ASP.NET Core");
+    await page.getByRole("button", { name: "Tailor CV from these matches" }).click();
+    const presentation = page.locator(".cv-presentation");
+    await presentation.waitFor();
+    await presentation.locator("summary").click();
+    const structure = page.getByLabel("CV structure", { exact: true });
+    assert.equal(await structure.inputValue(), "RoleBased");
+    await page.getByText("Choose roles and projects", { exact: true }).click();
+    await page.getByRole("button", { name: "Clear selection" }).click();
+    const project = page.locator(".picker:not(.sample-picker) label").filter({ hasText: "Work project" }).first();
+    await project.getByRole("checkbox").check();
+    const entries = cvEntries(page);
+    const selected = await entries.allInnerTexts();
+    assert.equal(selected.length, 1);
+    const document = page.locator(".cv-document");
+    assert.equal(await document.locator(".cv-role-context").count(), 1);
+    assert.equal(await document.locator(".cv-role-group .cv-nested-project .cv-entry").count(), 1);
+    const status = page.locator(".report .status");
+    const coverage = await status.innerText();
+    assert.ok(await presentation.evaluate(el => !!(el.compareDocumentPosition(window.document.querySelector(".cv-document")) & Node.DOCUMENT_POSITION_FOLLOWING)));
+    for (const [value, heading] of [["ProjectBased", "Selected projects"], ["SeparateSections", "Work projects"], ["Chronological", "Experience and projects"], ["RoleBased", "Professional experience"]]) {
+        await structure.selectOption(value);
+        await document.getByRole("heading", { name: heading, exact: true }).waitFor();
+        assert.deepEqual(await entries.allInnerTexts(), selected);
+        assert.equal(await status.innerText(), coverage);
+        assert.equal(await document.locator(".cv-role-context").count(), value === "RoleBased" ? 1 : 0);
+        assert.equal(await page.locator(".picker:not(.sample-picker) input:checked").count(), 1);
+    }
+    await page.setViewportSize({ width: 375, height: 820 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.emulateMedia({ media: "print" });
+    assert.ok(await presentation.isHidden());
+    assert.deepEqual(await entries.allInnerTexts(), selected);
+    assert.equal(await document.locator(".cv-role-context").count(), 1);
+});
+
+test("CV presentation toggles skill levels and languages in preview and print", async t => {
+    const page = await match(t, "Blazor");
+    await page.getByRole("button", { name: "Tailor CV from these matches" }).click();
+    const presentation = page.locator(".cv-presentation");
+    await presentation.locator("summary").click();
+    const levels = presentation.getByLabel("Include skill levels in CV");
+    const languages = presentation.getByLabel("Include languages in CV");
+    const dots = page.locator(".cv-document .cv-focus-skills .skill-level");
+    const languageSection = page.locator(".cv-document .cv-languages");
+    assert.ok(await levels.isChecked());
+    assert.ok(await dots.count() > 0);
+    const selected = await cvEntries(page).allInnerTexts();
+    await levels.uncheck();
+    assert.equal(await dots.count(), 0);
+    await languages.check();
+    assert.ok(await languageSection.isVisible());
+    await page.emulateMedia({ media: "print" });
+    assert.ok(await presentation.isHidden());
+    assert.equal(await dots.count(), 0);
+    assert.ok(await languageSection.isVisible());
+    assert.deepEqual(await cvEntries(page).allInnerTexts(), selected);
+    await page.emulateMedia({ media: "screen" });
+    await levels.check();
+    await languages.uncheck();
+    assert.ok(await dots.count() > 0);
+    assert.equal(await languageSection.count(), 0);
+    await page.emulateMedia({ media: "print" });
+    assert.ok(await dots.first().isVisible());
+    assert.equal(await languageSection.count(), 0);
+    assert.deepEqual(await cvEntries(page).allInnerTexts(), selected);
 });

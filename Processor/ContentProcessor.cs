@@ -152,6 +152,7 @@ internal sealed class ContentProcessor(string content, string output)
         if (!postsChanged) return;
         var published = next.Values.Select(s => s.Post).OfType<PostInfo>()
             .OrderByDescending(p => p.Published).ThenBy(p => p.Slug, StringComparer.Ordinal).ToArray();
+        WriteFeeds(published);
         var topics = published.SelectMany(post => post.Topics.Select(topic => (topic, post)))
             .ToLookup(pair => pair.topic, pair => pair.post);
         WriteIndex(postOutput, "_index", null, published, expected);
@@ -179,6 +180,16 @@ internal sealed class ContentProcessor(string content, string output)
             var summary = Path.Combine(topicOutput, "index.json");
             expected.Add(summary);
             WriteIfChanged(summary, JsonSerializer.SerializeToUtf8Bytes(counts));
+        }
+    }
+
+    private void WriteFeeds(PostInfo[] published)
+    {
+        foreach (var language in new string?[] { null, "en", "sv" })
+        {
+            var filename = language is null ? "rss.xml" : $"rss.{language}.xml";
+            WriteIfChanged(Path.Combine(output, filename),
+                RssFeedGenerator.Generate(published, language));
         }
     }
 

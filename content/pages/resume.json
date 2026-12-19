@@ -407,6 +407,7 @@
                     "id": "1:GDPR data retention service",
                     "title": "GDPR data retention service",
                     "selected": true,
+                    "selectionReason": "A colleague worked out which customer records were due for deletion. I built the Java messaging layer that let our service send deletion requests to the systems holding those records.",
                     "selectedOrder": 7,
                     "contexts": {
                         "Regulatory requirements": {},
@@ -518,6 +519,7 @@
                 {
                     "title": "CDON Marketplace – Product pages",
                     "selected": true,
+                    "selectionReason": "Ahead of Black Friday, shoppers needed more information about advertised discounts. I carried a new price field through the product update pipeline so we could display it on the product page.",
                     "selectedOrder": 5,
                     "contexts": {
                         "Small team": {},
@@ -669,14 +671,14 @@
                     "comment": "I helped colleagues debug messages exchanged with services developed by other teams."
                 },
                 "Modernization": {
-                    "comment": "Worked with legacy database imports and service integrations for the new ownership-transfer process."
+                    "comment": "I implemented backend logic for the new ownership-transfer service."
                 },
                 "Business process automation": {},
                 "Working within established architecture": {
                     "comment": "I worked within an established microservice architecture and shared service conventions."
                 },
                 "Integration with existing systems": {
-                    "comment": "I imported existing database records and integrated our service with shared services."
+                    "comment": "I connected the ownership-transfer service to shared services maintained by other teams."
                 }
             },
             "employmentType": "Contract",
@@ -690,7 +692,7 @@
             "current": false,
             "startDate": "2022-04-20",
             "endDate": "2022-09-12",
-            "description": "I worked on apartment ownership transfers as part of HSB’s business systems modernisation programme, integrating existing data and services developed by other teams.",
+            "description": "I worked on apartment ownership transfers as part of HSB’s business systems modernisation programme, developing the backend service used by our frontend team.",
             "longDescription": "My assignment at HSB was my first substantial professional experience of developing applications for Azure. Several teams were working in parallel to replace existing business systems with a new architecture based on microservices.\n\nOur team was responsible for the service handling apartment ownership transfers. We worked with an Angular frontend and an ASP.NET Core backend, integrating with shared services and data from existing systems.\n\nSome of the architectural ideas were already familiar to me through YourBrand. I had worked with asynchronous messaging and MassTransit in my own projects. At HSB, I got to see how those technologies were used in a much larger development organisation.",
             "skills": {
                 "Entity Framework Core": {},
@@ -701,6 +703,7 @@
                 {
                     "title": "Apartment ownership transfer",
                     "selected": true,
+                    "selectionReason": "I implemented the backend logic for apartment ownership transfers and connected the service to other teams’ services. The frontend developers used our API to build the transfer workflow.",
                     "selectedOrder": 9,
                     "contexts": {
                         "Small team": {},
@@ -714,11 +717,11 @@
                             "comment": "I worked within an established microservice architecture and shared service conventions."
                         },
                         "Integration with existing systems": {
-                            "comment": "I imported existing database records and integrated our service with shared services."
+                            "comment": "I connected the ownership-transfer service to shared services maintained by other teams."
                         }
                     },
-                    "description": "I worked on integrating HSB’s apartment ownership transfer service with existing databases and other services in its new business system.",
-                    "longDescription": "Transferring ownership of an apartment was one of several business processes being modernised at HSB. Our team was responsible for the application supporting that process.\n\nMuch of the backend had already been designed by the time I came on board. My work involved importing records from existing databases and integrating our service with other parts of the system, including shared services for customer information.\n\nEach team developed its own services, and much of the communication between them was asynchronous. This also influenced how we worked together when developing and testing new functionality.",
+                    "description": "I developed the backend for apartment ownership transfers and the API used by the Angular frontend.",
+                    "longDescription": "Transferring ownership of an apartment was one of several business processes being modernised at HSB. Our team was responsible for the application supporting that process.\n\nMuch of the backend had already been designed by the time I came on board. I implemented the transfer logic within that architecture. Our service used shared services for customer information and exposed an API that the frontend developers called from Angular.\n\nEach team developed its own services, and much of the communication between them was asynchronous. This also influenced how we worked together when developing and testing new functionality.",
                     "achievements": [
                         {
                             "title": "Service messaging",
@@ -744,21 +747,14 @@
                             "description": "I used MassTransit in the application code to send and receive messages over Azure Service Bus."
                         },
                         "System Integration": {
-                            "description": "Worked on legacy database imports and service integrations for apartment ownership transfer.",
+                            "description": "I integrated the transfer service with other teams’ services.",
                             "keySkill": true
                         },
                         "SQL Server": {
                             "keySkill": true
                         },
                         "Backend development": {
-                            "description": "Contributed to backend services for apartment ownership transfer."
-                        },
-                        "Database Integration": {
-                            "description": "Imported records from existing databases into the modern business system.",
-                            "keySkill": true
-                        },
-                        "Data Import and Export": {
-                            "description": "Imported legacy database records."
+                            "description": "I implemented the transfer logic behind the API used by the frontend team."
                         },
                         "Distributed Systems": {
                             "description": "I integrated the team’s service with services developed by other teams."
@@ -1336,6 +1332,7 @@
                     "id": "0:PlantMaster",
                     "title": "PlantMaster",
                     "selected": true,
+                    "selectionReason": "I helped bring two versions of PlantMaster back into one codebase. With customers already running the software, I also worked with a colleague on tools to upgrade their databases.",
                     "selectedOrder": 10,
                     "contexts": {
                         "SAFe": {},
@@ -1563,6 +1560,7 @@
                     "id": "0:Physical access control",
                     "title": "Axis Door Controller – Web interface",
                     "selected": true,
+                    "selectionReason": "As the door controller gained support for more hardware, installers needed a way to configure it. I extended the controller’s built-in web interface so they could choose lock settings and authentication methods.",
                     "selectedOrder": 11,
                     "startDate": "2017-05",
                     "endDate": "2018-04",
@@ -2319,6 +2317,7 @@
                 {
                     "title": "BLIS Messenger",
                     "selected": true,
+                    "selectionReason": "During my internship, I built a Windows application that operators could use to send messages to emergency personnel and control equipment. I tested it with a product specialist who knew the hardware.",
                     "selectedOrder": 13,
                     "screenshots": [
                         {
@@ -3106,6 +3105,7 @@
             "timelineHighlight": true,
             "title": "Raven",
             "selected": true,
+            "selectionReason": "When I read a program, I want to be able to tell where a value might be missing or an operation might fail. I’m building a .NET language and compiler so I can try out those ideas in programs I write myself.",
             "selectedOrder": 4,
             "contexts": {
                 "Developer tooling": {},
@@ -3266,6 +3266,7 @@
             "timelineHighlight": true,
             "title": "YourBrand",
             "selected": true,
+            "selectionReason": "Building a commerce platform for clients left me with ideas I wanted time to explore. I brought my product catalogue and finance projects together and built out the path from a customer placing an order to the business invoicing it.",
             "selectedOrder": 8,
             "contexts": {
                 "Business systems": {},
@@ -3572,6 +3573,7 @@
             "link": "https://marinasundstrom.github.io/MyServiceBus/",
             "title": "MyServiceBus",
             "selected": true,
+            "selectionReason": "After building a messaging abstraction in Java, I wanted to see how much application code could stay the same if I switched message brokers. I explored that question by building a messaging framework for Java and .NET.",
             "selectedOrder": 6,
             "contexts": {
                 "Messaging middleware": {
@@ -5493,6 +5495,7 @@
             ],
             "title": "Chat App",
             "selected": true,
+            "selectionReason": "A technical assessment gave me a reason to take my chat application further. I built live messaging with Blazor and SignalR, then later brought it into YourBrand so people could use chat within the business system.",
             "selectedOrder": 12,
             "type": "Independent",
             "subtitle": "Real-time messaging application",

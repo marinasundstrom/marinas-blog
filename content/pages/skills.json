@@ -1966,7 +1966,7 @@
         },
         "Data Import and Export": {
             "Description": "Transferring data into and out of systems using defined formats and conversion processes.",
-            "Summary": "I imported legacy records at HSB and packaged catalogue data and images for transfer in eShop.",
+            "Summary": "I packaged catalogue data and images for transfer in eShop.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -3211,7 +3211,7 @@
         "Database Integration": {
             "Level": 4,
             "Description": "Connecting applications and systems through database interfaces and shared or transferred data.",
-            "Summary": "I connected applications to existing business systems through databases, queries and stored procedures at Nordengren AI, BRA, Teleservice and HSB.",
+            "Summary": "I connected applications to existing business systems through databases, queries and stored procedures at Nordengren AI, BRA and Teleservice.",
             "Contexts": [
                 "Professional"
             ],

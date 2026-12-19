@@ -328,7 +328,7 @@
             "current": false,
             "selectedOrder": 3,
             "selectedStory": "mapping-telavox",
-            "selectionReason": "I worked on a business-critical Java application shared across several products and teams. I mapped its modules and dependencies and built the messaging infrastructure for a GDPR data retention service.",
+            "selectionReason": "I worked on customer accounts and service provisioning in a Java application shared across several products. I mapped its modules and dependencies so colleagues could trace how a change in one part might affect another.",
             "startDate": "2023-03-27",
             "endDate": "2023-12-27",
             "description": "I developed features for customer accounts and service provisioning in Telavox’s core Java application and helped build a service for coordinating the deletion of personal data across business systems.",
@@ -939,7 +939,7 @@
                 {
                     "id": "0:Commerce and business platform",
                     "title": "Commerce and business management platform",
-                    "selectionReason": "A window-cleaning business gave me a concrete question to work through. How should the system handle one order for work that repeats? I modelled subscriptions and recurring deliveries for that client as part of the commerce platform I built for several businesses.",
+                    "selectionReason": "A window-cleaning business needed to take one order for work that would repeat. I modelled the subscription so each time the work came due, the system created a new delivery against the original order.",
                     "selected": true,
                     "selectedOrder": 3,
                     "highlightedRelationships": [
@@ -3573,7 +3573,7 @@
             "link": "https://marinasundstrom.github.io/MyServiceBus/",
             "title": "MyServiceBus",
             "selected": true,
-            "selectionReason": "After building a messaging abstraction in Java, I wanted to see how much application code could stay the same if I switched message brokers. I explored that question by building a messaging framework for Java and .NET.",
+            "selectionReason": "How much application code would I need to change if I switched message brokers? I built versions of the same messaging framework for Java and .NET to explore that question.",
             "selectedOrder": 6,
             "contexts": {
                 "Messaging middleware": {

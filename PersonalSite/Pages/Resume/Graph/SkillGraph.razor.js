@@ -2230,10 +2230,10 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 for (const { node, matches, ids } of branches) {
                     branchesById.set(node.id, { matches, ids });
                     const item = list.append("li");
-                    nodeLink(item, node).append("span").text(node.label);
-                    renderSkillLevel(
-                        item.node(), node.level, node.proficiencyLabel);
-                    item.append("div").attr("class", "graph-meta").attr("class", "graph-reference").text(workBreakdown(matches));
+                    const heading = item.append("div").attr("class", "graph-specialization-heading");
+                    nodeLink(heading, node).attr("class", "graph-specialization-name").text(node.label);
+                    renderSkillLevel(heading.node(), node.level, node.proficiencyLabel);
+                    item.append("div").attr("class", "graph-meta graph-specialization-count").text(workBreakdown(matches));
                 }
                 overview.append("small").attr("class", "text-body-secondary")
                     .text("Each role or project counts once in the overview and can appear under several specializations.");

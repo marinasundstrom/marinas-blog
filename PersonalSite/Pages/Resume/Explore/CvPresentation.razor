@@ -1,0 +1,35 @@
+<details class="cv-presentation d-print-none">
+    <summary>
+        <span class="cv-presentation-heading">CV presentation</span>
+        <small>@(cvStructure switch { ExploreCvPage.CvStructure.RoleBased => "Role-based", ExploreCvPage.CvStructure.ProjectBased => "Project-based", ExploreCvPage.CvStructure.SeparateSections => "Separate sections", _ => "Chronological" })@(includeSkillLevels ? " · Skill levels" : "")@(includeLanguages && languages.Length > 0 ? " · Languages" : "")</small>
+    </summary>
+    <div class="cv-presentation-options">
+    <label for="cv-structure" class="form-label">CV structure</label>
+    <select id="cv-structure" class="form-select" @bind="cvStructure" aria-describedby="cv-structure-hint">
+        <option value="@ExploreCvPage.CvStructure.RoleBased">Role-based (default)</option>
+        <option value="@ExploreCvPage.CvStructure.ProjectBased">Project-based</option>
+        <option value="@ExploreCvPage.CvStructure.SeparateSections">Separate sections</option>
+        <option value="@ExploreCvPage.CvStructure.Chronological">Chronological</option>
+    </select>
+    <small id="cv-structure-hint" class="d-block mt-2">@StructureHint</small>
+    <label class="form-check">
+        <input type="checkbox" class="form-check-input" @bind="includeSkillLevels" />
+        Include skill levels in CV
+    </label>
+    @if (languages.Length > 0)
+    {
+        <label class="form-check">
+            <input type="checkbox" class="form-check-input" @bind="includeLanguages" />
+            Include languages in CV
+        </label>
+    }
+    </div>
+</details>
+@code {
+    [Parameter, EditorRequired] public ExploreCvPage Page { get; set; } = default!;
+    private ExploreCvPage.CvStructure cvStructure { get => Page.cvStructure; set { Page.cvStructure = value; Page.RefreshPresentation(); } }
+    private bool includeSkillLevels { get => Page.includeSkillLevels; set { Page.includeSkillLevels = value; Page.RefreshPresentation(); } }
+    private bool includeLanguages { get => Page.includeLanguages; set { Page.includeLanguages = value; Page.RefreshPresentation(); } }
+    private KeyValuePair<string, Language>[] languages => Page.languages;
+    private string StructureHint => Page.StructureHint;
+}

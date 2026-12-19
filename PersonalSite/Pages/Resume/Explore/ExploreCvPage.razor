@@ -48,7 +48,7 @@
                         <label class="search-label" for="interests">@(tailor ? "Skills, interests or work contexts" : "Skills, work contexts, industries, companies or projects")</label>
                         <div class="search-row">
                             <SkillInput @bind-Value="input" @bind-Value:after="ClearResults" Complete="search.Complete" Parse="search.Parse" Submit="Run" />
-                            <button class="action" disabled="@(entered.Length == 0)" @onclick="Run">@(tailor ? "Preview CV" : "Check matches")</button>
+                            <button class="action" disabled="@(entered.Length == 0)" @onclick="Run">@(tailor ? "Find matches" : "Check matches")</button>
                         </div>
                         <small id="hint">@(OperatingSystem.IsBrowser()
                             ? "Separate terms with commas. Your search stays in this browser."
@@ -181,423 +181,20 @@
                             </fieldset>
                         </details>
                     }
-                    @if (tailor)
-                    {
-                        <details class="cv-presentation d-print-none">
-                            <summary>
-                                <span class="cv-presentation-heading">CV presentation</span>
-                                <small>@(cvStructure switch { CvStructure.RoleBased => "Role-based", CvStructure.ProjectBased => "Project-based", CvStructure.SeparateSections => "Separate sections", _ => "Chronological" })@(includeSkillLevels ? " · Skill levels" : "")@(includeLanguages && languages.Length > 0 ? " · Languages" : "")</small>
-                            </summary>
-                            <div class="cv-presentation-options">
-                            <label for="cv-structure" class="form-label">CV structure</label>
-                            <select id="cv-structure" class="form-select" @bind="cvStructure" aria-describedby="cv-structure-hint">
-                                <option value="@CvStructure.RoleBased">Role-based (default)</option>
-                                <option value="@CvStructure.ProjectBased">Project-based</option>
-                                <option value="@CvStructure.SeparateSections">Separate sections</option>
-                                <option value="@CvStructure.Chronological">Chronological</option>
-                            </select>
-                            <small id="cv-structure-hint" class="d-block mt-2">@StructureHint</small>
-                            <label class="form-check">
-                                <input type="checkbox" class="form-check-input" @bind="includeSkillLevels" />
-                                Include skill levels in CV
-                            </label>
-                            @if (languages.Length > 0)
-                            {
-                                <label class="form-check">
-                                    <input type="checkbox" class="form-check-input" @bind="includeLanguages" />
-                                    Include languages in CV
-                                </label>
-                            }
-                            </div>
-                        </details>
-                    }
                 </fieldset>
             }
         </div>
 
         @if (terms.Length > 0)
         {
-            var selectedSamples = samples.Where(s => sampleChoices.Contains(s.Sample.Url)).ToArray();
-            var hasContent = included.Count > 0 || selectedSamples.Length > 0;
-            <div class="report @(tailor && hasContent ? null : "d-print-none")">
-                @{
-                    var selected = matches.Where(m => included.Contains(m.Entry.Node.Id)).ToArray();
-                    var together = report!.Together;
-                    var filters = report.Filters;
-                    var requirements = report.Requirements;
-                    var matchedCount = report.Covered;
-                    var coverage = tailor && requirements.Length > 0 ? report.AssessSelection(included) : null;
-                }
-                <div class="report-heading">
-                    <div>
-                        <h2 tabindex="-1" @ref="reportTitle">
-                            <span class="d-print-none"><ResumeSectionLabel Icon="@(tailor ? "document" : "briefcase")">@(tailor ? "CV preview" : "Relevant experience")</ResumeSectionLabel></span>
-                            <span class="d-none d-print-inline">@SiteMetadata.Name</span>
-                        </h2>
-                    </div>
-                    @if (!tailor && matches.Length > 0)
-                    {
-                        <button class="secondary d-print-none" @onclick="() => ChangeMode(true)">Tailor CV from these matches</button>
-                    }
-                    else if (tailor && hasContent)
-                    {
-                        <button class="secondary d-print-none" @onclick="Print">Print / Save PDF</button>
-                    }
-                </div>
-                @if (requirements.Length > 1)
-                {
-                    <label class="form-check mt-3 d-print-none">
-                        <input type="checkbox" class="form-check-input" @bind="requireTogether" @bind:after="ScopeChanged" />
-                        Show only roles or projects that meet all requirements
-                    </label>
-                }
-                <div role="status" class="status d-print-none">
-                    @if (professionalOnly)
-                    {
-                        <small class="d-block">Professional experience only</small>
-                    }
-                    @if (requireTogether && matches.Length == 0)
-                    {
-                        <p>No single role or project meets all requirements with these filters. Uncheck the option above to see separate examples.</p>
-                    }
-                    else if (tailor)
-                    {
-                        <strong>@selected.Length of @matches.Length matching entries selected</strong>
-                        @if (coverage is not null)
-                        {
-                            <span class="d-block">This selection covers @coverage.Covered of @requirements.Length @(requirements.Length == 1 ? "requirement" : "requirements").</span>
-                            @if (coverage.Available.Length > 0)
-                            {
-                                <span class="d-block">Available but not selected — @string.Join(", ", coverage.Available)</span>
-                            }
-                            @foreach (var group in coverage.Unavailable.GroupBy(r => r.Status))
-                            {
-                                <span class="d-block">@StatusLabel(group.Key) — @string.Join(", ", group.Select(r => r.Term))</span>
-                            }
-                        }
-                        @if (hasContent)
-                        {
-                            <small class="d-block">The PDF includes my profile, contact details and your selection.</small>
-                        }
-                    }
-                    else
-                    {
-                        @if (requirements.Length == 0)
-                        {
-                            <span>@matches.Length @(matches.Length == 1 ? "example" : "examples") in the selected context.</span>
-                        }
-                        else
-                        {
-                            <span><strong>@matchedCount of @requirements.Length</strong> @(requirements.Length == 1 ? "requirement" : "requirements") documented@(filters.Length > 0 ? " in the selected context" : "").</span>
-                        }
-                        @if (matches.Length == 0)
-                        {
-                            <p>No examples match these filters. Try a broader search term, a different context or a lower minimum skill level.</p>
-                        }
-                        else if (requirements.Length > 1 && matchedCount == requirements.Length)
-                        {
-                            <span class="d-block">@(together switch {
-                                0 => "These requirements are covered across separate roles or projects.",
-                                1 => "One role or project covers them all.",
-                                _ => $"{together} roles or projects each cover them all."
-                            })</span>
-                        }
-                    }
-                </div>
-                @if (!tailor && matches.Length > 0)
-                {
-                    <div class="selection-summary">
-                        <small role="status">@selected.Length of @matches.Length entries selected for the tailored CV@if (selectedSamples.Length > 0)
-                            {
-                                <text> · @selectedSamples.Length @(selectedSamples.Length == 1 ? "work sample" : "work samples")</text>
-                            }</small>
-                        @if (hasContent)
-                        {
-                            <button type="button" class="btn btn-link btn-sm p-0" @onclick="ClearSelection">Clear selection</button>
-                        }
-                        else
-                        {
-                            <button type="button" class="btn btn-link btn-sm p-0" @onclick="Suggest">Use suggested selection</button>
-                        }
-                    </div>
-                }
-                @if (coverage?.Suggestion is { } suggestion)
-                {
-                    var adds = coverage.Available.Where(suggestion.ByTerm.ContainsKey);
-                    <div class="suggestion d-print-none">
-                        <div>
-                            <strong>@suggestion.Entry.Title</strong>
-                            <small class="d-block">Adds @string.Join(", ", adds)</small>
-                        </div>
-                        <button class="secondary" type="button" aria-label="Add @suggestion.Entry.Title to CV"
-                                @onclick="() => SetIncluded(suggestion.Entry.Node.Id, true)">Add to CV</button>
-                    </div>
-                }
-                @if (printFailed)
-                {
-                    <p class="d-print-none" role="alert">Use the Print command in your browser menu.</p>
-                }
-                @if (!tailor)
-                {
-                    var featured = CvMatchEngine.SelectExamples(matches, 3);
-                    var remaining = matches.Except(featured).ToArray();
-                    @if (filters.Length > 0)
-                    {
-                        <div class="contexts">
-                            <span>Work context</span>
-                            @foreach (var filter in filters)
-                            {
-                                var context = search!.Context(filter)!;
-                                <a href="@InteractiveCvPage.ArticleUrl(context.Id)">@context.Label</a>
-                            }
-                        </div>
-                    }
-                    @foreach (var hit in featured)
-                    {
-                        @WorkExample(hit)
-                    }
-                    @if (remaining.Length > 0)
-                    {
-                        <details class="more-work" @key="terms">
-                            <summary>More roles and projects (@remaining.Length)</summary>
-                            @foreach (var hit in remaining)
-                            {
-                                @WorkExample(hit)
-                            }
-                        </details>
-                    }
-                    @if (samples.Length > 0)
-                    {
-                        <section class="matched-samples" @key="samples">
-                            <h3><ResumeSectionLabel Icon="folder">Relevant work samples</ResumeSectionLabel></h3>
-                            @foreach (var sample in samples.Take(3))
-                            {
-                                @SampleLink(sample)
-                            }
-                            @if (samples.Length > 3)
-                            {
-                                <details>
-                                    <summary>More work samples (@(samples.Length - 3))</summary>
-                                    @foreach (var sample in samples.Skip(3))
-                                    {
-                                        @SampleLink(sample)
-                                    }
-                                </details>
-                            }
-                        </section>
-                    }
-                    @if (requirements.Length > 0)
-                    {
-                        <section class="coverage">
-                            <h3><ResumeSectionLabel Icon="task">Evidence by requirement</ResumeSectionLabel></h3>
-                            @if (requirements.Any(r => r.Skill != null))
-                            {
-                                <small>Skill levels are my overall self-assessments. Examples reflect the filters you selected.</small>
-                            }
-                            <ul class="outcomes">
-                                @foreach (var requirement in requirements)
-                                {
-                                    var (term, skill, minimum, status, examples) = requirement;
-                                    var outcome = examples.Length == 0 ? StatusLabel(status)
-                                        : examples.Length == 1 ? "1 example" : $"{examples.Length} examples";
-                                    <li>
-                                        <div>
-                                            @if (skill != null)
-                                            {
-                                                <div class="skill-name">
-                                                    <a href="@InteractiveCvPage.ArticleUrl(skill.Id)">@skill.Label</a>
-                                                    <SkillCategory Name="@skill.Category" />
-                                                    <SkillLevel Level="@(Convert.ToInt32(skill.Level))" />
-                                                </div>
-                                                <small>@(skill.ProficiencyLabel ?? "Unrated")@(minimum > 0 ? $" · Minimum {SkillLabels.ProficiencyLabel(minimum)}" : "")</small>
-                                            }
-                                            else
-                                            {
-                                                <strong>@term</strong>
-                                            }
-                                        </div>
-                                        @if (examples.Length == 0)
-                                        {
-                                            <span class="outcome">@outcome</span>
-                                        }
-                                        else
-                                        {
-                                            <details class="requirement-examples" @key="requirement">
-                                                <summary>@outcome@if (!professionalOnly) {<text> · @examples.Count(e => e.Entry.Professional) professional</text>}</summary>
-                                                @foreach (var example in examples)
-                                                {
-                                                    @WorkExample(example, term)
-                                                }
-                                            </details>
-                                        }
-                                    </li>
-                                }
-                            </ul>
-                        </section>
-                    }
-                }
-                else if (matches.Length == 0)
-                {
-                    @if (!requireTogether)
-                    {
-                        <p>Try a broader term or remove a work context.</p>
-                    }
-                }
-                else
-                {
-                    <details class="picker d-print-none">
-                        <summary>Choose roles and projects</summary>
-                        <div class="examples">
-                            <button @onclick="Suggest">Suggested selection</button>
-                            <button @onclick="() => SelectAll(true)">Select all</button>
-                            <button @onclick="() => SelectAll(false)">Clear selection</button>
-                        </div>
-                        @foreach (var match in matches)
-                        {
-                            var entry = match.Entry;
-                            <label>
-                                <input type="checkbox" checked="@included.Contains(entry.Node.Id)"
-                                       @onchange="e => SetIncluded(entry.Node.Id, e.Value is true)" />
-                                <span>
-                                    @entry.Title <small>@entry.Kind · @entry.Period</small>
-                                    @if (requirements.Length > 0)
-                                    {
-                                        <small class="evidence">@string.Join(" · ", match.Evidence.Where(e => !e.IsContext).Select(e => e.Label).Distinct())</small>
-                                    }
-                                </span>
-                            </label>
-                        }
-                    </details>
-                    @if (samples.Length > 0)
-                    {
-                        <details class="picker sample-picker d-print-none">
-                            <summary>Choose work samples (@selectedSamples.Length of @samples.Length)</summary>
-                            <small>Include links to selected work samples in the CV. Only roles and projects count towards requirement coverage.</small>
-                            @foreach (var hit in samples)
-                            {
-                                <label>
-                                    @SampleCheckbox(hit.Sample)
-                                    <span>
-                                        @hit.Sample.Title
-                                        <small>@SampleKind(hit.Sample)@if (hit.Project is { } project) {<text> · @project.Title</text>}</small>
-                                        @if (hit.Skills.Length > 0)
-                                        {
-                                            <small class="evidence">@string.Join(" · ", hit.Skills)</small>
-                                        }
-                                    </span>
-                                </label>
-                            }
-                        </details>
-                    }
-                    @if (hasContent)
-                    {
-                        <header class="cv-identity">
-                            <h3 class="d-print-none">@SiteMetadata.Name</h3>
-                            <div>@headline</div>
-                            <div class="contact">
-                                @if (!string.IsNullOrWhiteSpace(profileEmail))
-                                {
-                                    <a href="mailto:@profileEmail">@profileEmail</a>
-                                }
-                                <a href="@(SiteMetadata.SiteUrl)/cv">sundstrom.dev/cv</a>
-                                <a href="@SiteMetadata.LinkedInUrl">linkedin.com/in/marinasundstrom</a>
-                            </div>
-                            <p>@profile</p>
-                            @if (includeLanguages && languages.Length > 0)
-                            {
-                                <div class="cv-languages">
-                                    <h3>Languages</h3>
-                                    <SpokenLanguages Items="@languages" />
-                                </div>
-                            }
-                        </header>
-                    }
-                    @if (selected.Length > 0)
-                    {
-                        <h3>Skills</h3>
-                        var focusLabels = selected.SelectMany(m => m.Evidence).Select(e => e.Label).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
-                        <div class="focus cv-focus-skills">
-                            @foreach (var label in focusLabels)
-                            {
-                                var skill = search!.Skill(label);
-                                <span class="cv-focus-skill">
-                                    @label
-                                    @if (includeSkillLevels && skill is not null)
-                                    {
-                                        <SkillLevel Level="@(Convert.ToInt32(skill.Level))" Interactive="false" />
-                                    }
-                                </span>
-                            }
-                        </div>
-                        @if (includeSkillLevels && focusLabels.Any(label => search!.Skill(label)?.Level is >= 1 and <= 5))
-                        {
-                            <small class="cv-level-note">Overall self-assessed proficiency (1–5)</small>
-                            <div class="d-print-none"><SkillLevelLegend /></div>
-                            <small class="d-none d-print-block cv-level-note">1 Familiarity · 2 Working Knowledge · 3 Applied Experience · 4 Advanced Experience · 5 Core Expertise</small>
-                        }
-                    }
-                    @if (cvStructure == CvStructure.RoleBased)
-                    {
-                        var professional = selected.Where(m => m.Entry.Node.Type is "experience" or "project").ToArray();
-                        var independent = selected.Where(m => m.Entry.Node.Type == "independent-project").ToArray();
-                        if (professional.Length > 0)
-                        {
-                            <h3 class="mt-4">Professional experience</h3>
-                            @foreach (var group in professional.GroupBy(RoleKey).OrderByDescending(g => g.Max(m => SortDate(m.Entry))))
-                            {
-                                var role = group.FirstOrDefault(m => m.Entry.Node.Type == "experience");
-                                var context = matches.FirstOrDefault(m => m.Entry.Node.Id == group.Key && m.Entry.Node.Type == "experience");
-                                <div class="cv-role-group">
-                                    @if (role is not null)
-                                    {
-                                        @CvEntryContent(role)
-                                    }
-                                    else if (context is not null)
-                                    {
-                                        <div class="cv-role-context">@EntryLink(context.Entry)</div>
-                                    }
-                                    else if (RoleContext(group.Key) is { } heading)
-                                    {
-                                        <div class="cv-role-context"><strong>@heading</strong></div>
-                                    }
-                                    @foreach (var project in Ordered(group.Where(m => m.Entry.Node.Type == "project")))
-                                    {
-                                        <div class="cv-nested-project">@CvEntryContent(project)</div>
-                                    }
-                                </div>
-                            }
-                        }
-                        @CvSection("Independent projects", independent)
-                        @CvSection("Other experience", selected.Except(professional).Except(independent))
-                    }
-                    else if (cvStructure == CvStructure.ProjectBased)
-                    {
-                        @CvSection("Selected projects", selected.Where(m => m.Entry.Node.Type is "project" or "independent-project"), true)
-                        @CvSection("Additional experience", selected.Where(m => m.Entry.Node.Type is not ("project" or "independent-project")))
-                    }
-                    else if (cvStructure == CvStructure.SeparateSections)
-                    {
-                        @CvSection("Professional experience", selected.Where(m => m.Entry.Node.Type == "experience"))
-                        @CvSection("Work projects", selected.Where(m => m.Entry.Node.Type == "project"), true)
-                        @CvSection("Independent projects", selected.Where(m => m.Entry.Node.Type == "independent-project"))
-                        @CvSection("Other experience", selected.Where(m => m.Entry.Node.Type is not ("experience" or "project" or "independent-project")))
-                    }
-                    else
-                    {
-                        @CvSection("Experience and projects", selected, true)
-                    }
-                    @if (selectedSamples.Length > 0)
-                    {
-                        <div class="cv-samples">
-                            <h3 class="mt-4">Work samples</h3>
-                            @foreach (var sample in selectedSamples)
-                            {
-                                @SampleLink(sample)
-                            }
-                        </div>
-                    }
-                }
-            </div>
+            @if (tailor)
+            {
+                <TailorCv Page="this" />
+            }
+            else
+            {
+                <MatchRequirements Page="this" />
+            }
         }
     </article>
 </ResumeContainer>
@@ -606,14 +203,14 @@
     public const string CanonicalPath = "/cv/match";
 
     private const int Limit = 6;
-    private CvSearch? search;
-    private bool failed, tailor, printFailed, includeLanguages;
-    private KeyValuePair<string, Language>[] languages = [];
-    private bool professionalOnly, requireTogether;
-    private bool includeSkillLevels = true;
-    private enum CvStructure { RoleBased, ProjectBased, SeparateSections, Chronological }
-    private CvStructure cvStructure = CvStructure.RoleBased;
-    private string StructureHint => cvStructure switch
+    internal CvSearch? search;
+    internal bool failed, tailor, printFailed, includeLanguages;
+    internal KeyValuePair<string, Language>[] languages = [];
+    internal bool professionalOnly, requireTogether;
+    internal bool includeSkillLevels = true;
+    internal enum CvStructure { RoleBased, ProjectBased, SeparateSections, Chronological }
+    internal CvStructure cvStructure = CvStructure.RoleBased;
+    internal string StructureHint => cvStructure switch
     {
         CvStructure.RoleBased => "Group work projects under their professional roles, with independent projects separately.",
         CvStructure.ProjectBased => "Lead with projects and retain selected role-level experience in a separate section.",
@@ -621,37 +218,18 @@
         _ => "Combine selected roles and projects in reverse chronological order."
     };
 
-    // Work project IDs use the owning experience ID followed by :project:.
-    // Never infer ownership from a shared company or skill.
-    private static string RoleKey(CvMatch hit)
-    {
-        var id = hit.Entry.Node.Id;
-        var marker = id.IndexOf(":project:", StringComparison.Ordinal);
-        return hit.Entry.Node.Type == "project" && id.StartsWith("experience:", StringComparison.Ordinal) && marker >= 0
-            ? id[..marker] : id;
-    }
+    internal static string RoleKey(CvMatch hit) => hit.Entry.ContextId;
 
-    private static string? RoleContext(string id)
-    {
-        if (!id.StartsWith("experience:", StringComparison.Ordinal)) return null;
-        var parts = id.Split(':', 4);
-        return parts.Length == 4 ? $"{parts[3]} · {parts[1]} · {parts[2]}" : null;
-    }
+    internal CvEntry? ParentRole(string id) => search?.Entries.FirstOrDefault(e => e.Node.Id == id && e.Node.Type == "experience");
 
-    private static string SortDate(CvEntry entry)
-    {
-        // Period is already displayed in the report. Extract its latest ISO-style date.
-        var period = entry.Period ?? "";
-        if (System.Text.RegularExpressions.Regex.IsMatch(period, @"\b(present|current|ongoing|now)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
-            return "9999-12-31";
-        var dates = System.Text.RegularExpressions.Regex.Matches(period, @"\b(?:19|20)\d{2}(?:-\d{2}(?:-\d{2})?)?\b");
-        return dates.Count > 0 ? dates[dates.Count - 1].Value : "";
-    }
+    internal string? RoleContext(string id) => ParentRole(id)?.Title;
 
-    private static IEnumerable<CvMatch> Ordered(IEnumerable<CvMatch> entries) => entries
+    internal static string SortDate(CvEntry entry) => entry.Current ? "9999-12-31" : entry.LastDate ?? "";
+
+    internal static IEnumerable<CvMatch> Ordered(IEnumerable<CvMatch> entries) => entries
         .OrderByDescending(m => SortDate(m.Entry), StringComparer.Ordinal);
 
-    private RenderFragment CvSection(string title, IEnumerable<CvMatch> entries, bool showRole = false) => @<text>
+    internal RenderFragment CvSection(string title, IEnumerable<CvMatch> entries, bool showRole = false) => @<text>
         @if (entries.Any())
         {
             <h3 class="mt-4">@title</h3>
@@ -662,13 +240,12 @@
         }
     </text>;
 
-    private RenderFragment CvEntryContent(CvMatch hit, bool showRole = false) => @<section class="cv-entry">
+    internal RenderFragment CvEntryContent(CvMatch hit, bool showRole = false) => @<section class="cv-entry">
         @EntryLink(hit.Entry)
         @if (showRole && hit.Entry.Node.Type == "project")
         {
             var key = RoleKey(hit);
-            var parent = matches.FirstOrDefault(m => m.Entry.Node.Id == key && m.Entry.Node.Type == "experience");
-            var context = parent?.Entry.Title ?? RoleContext(key);
+            var context = ParentRole(key)?.Title;
             if (context is not null)
             {
                 <small class="d-block">@context</small>
@@ -682,32 +259,34 @@
         }
     </section>;
 
-    private string? profileLocation, profileEmail;
-    private RenderFragment headline => @<text>Software Engineer
+    internal string? profileLocation, profileEmail;
+    internal RenderFragment headline => @<text>Software Engineer
         @if (!string.IsNullOrWhiteSpace(profileLocation))
         {
             <text> · </text><ResumeSectionLabel Icon="map-marker">@profileLocation</ResumeSectionLabel>
         }</text>;
-    private string profile = "";
-    private HashSet<string> included = [];
+    internal string profile = "";
+    internal HashSet<string> included = [];
     // Only samples in the current report can be printed. Keep choices across filter changes.
-    private readonly HashSet<string> sampleChoices = new(StringComparer.Ordinal);
+    internal readonly HashSet<string> sampleChoices = new(StringComparer.Ordinal);
 
-    private void ClearSelection()
+    internal void ClearSelection()
     {
         SelectAll(false);
         sampleChoices.Clear();
+        StateHasChanged();
     }
 
-    private void SetSample(string url, bool include)
+    internal void SetSample(string url, bool include)
     {
         if (include) sampleChoices.Add(url);
         else sampleChoices.Remove(url);
+        StateHasChanged();
     }
 
     private readonly Dictionary<string, bool> choices = new();
 
-    private static string StatusLabel(MatchStatus status) => status switch
+    internal static string StatusLabel(MatchStatus status) => status switch
     {
         MatchStatus.NoAssessment => "No self-assessment",
         MatchStatus.BelowMinimum => "Below selected level",
@@ -715,10 +294,11 @@
         _ => "No documented example"
     };
 
-    private void Suggest()
+    internal void Suggest()
     {
         choices.Clear();
         RefreshSelection();
+        StateHasChanged();
     }
 
     private void RefreshSelection()
@@ -733,21 +313,24 @@
         }
     }
 
-    private void SelectAll(bool value)
+    internal void SelectAll(bool value)
     {
         foreach (var match in matches) SetIncluded(match.Entry.Node.Id, value);
+        StateHasChanged();
     }
 
-    private void SetIncluded(string id, bool value)
+    internal void SetIncluded(string id, bool value)
     {
         choices[id] = value;
         if (value) included.Add(id);
         else included.Remove(id);
+        StateHasChanged();
     }
-    private ElementReference reportTitle;
+    internal ElementReference reportTitle;
     private bool focusReport;
+    internal void RefreshPresentation() => StateHasChanged();
 
-    private RenderFragment WorkExample(CvMatch hit, string? term = null) => @<section class="work-example">
+    internal RenderFragment WorkExample(CvMatch hit, string? term = null) => @<section class="work-example">
         @EntryLink(hit.Entry)
         @{
             var evidence = term == null ? hit.Evidence.ToArray() : hit.ByTerm[term];
@@ -793,7 +376,7 @@
         </div>
     </section>;
 
-    private static string SampleKind(WorkSample sample) => sample.Type switch
+    internal static string SampleKind(WorkSample sample) => sample.Type switch
     {
         WorkSampleType.SourceCode => "Source code",
         WorkSampleType.TechnicalVideo => "Video",
@@ -801,11 +384,11 @@
         _ => sample.Type.ToString()
     };
 
-    private RenderFragment SampleCheckbox(WorkSample sample) => @<input type="checkbox"
+    internal RenderFragment SampleCheckbox(WorkSample sample) => @<input type="checkbox"
         aria-label="Include in tailored CV — @sample.Title" checked="@sampleChoices.Contains(sample.Url)"
         @onchange="e => SetSample(sample.Url, e.Value is true)" />;
 
-    private RenderFragment SampleLink(MatchedSample hit) => @<div class="sample">
+    internal RenderFragment SampleLink(MatchedSample hit) => @<div class="sample">
         <small>@SampleKind(hit.Sample)@foreach (var skill in hit.Skills) {<span> · @skill</span>}</small>
         <a href="@hit.Sample.Url" aria-haspopup="@(hit.Sample.Type == WorkSampleType.TechnicalVideo ? "dialog" : null)" target="_blank" rel="noopener noreferrer">
             <ResumeSectionLabel Icon="@hit.Sample.Icon">@hit.Sample.Title</ResumeSectionLabel>
@@ -830,7 +413,7 @@
         }
     </div>;
 
-    private static RenderFragment EntryLink(CvEntry entry) => @<div class="result">
+    internal static RenderFragment EntryLink(CvEntry entry) => @<div class="result">
         <a class="d-print-none" href="@entry.Link" target="_blank" rel="noopener">@entry.Title</a>
         <a class="d-none d-print-inline" href="@SiteMetadata.AbsoluteUrl(entry.Link)">@entry.Title</a>
         <small class="entry-kind @entry.Node.Type">@entry.Kind@if (entry.Period is not null) {<span> · @entry.Period</span>}</small>
@@ -840,10 +423,10 @@
     private string browseCategory = "Competence areas";
     private string input = "";
     private CvMatchEngine? engine;
-    private MatchReport? report;
-    private string[] terms => report?.Terms ?? [];
-    private CvMatch[] matches => report?.Matches ?? [];
-    private MatchedSample[] samples => report?.Samples ?? [];
+    internal MatchReport? report;
+    internal string[] terms => report?.Terms ?? [];
+    internal CvMatch[] matches => report?.Matches ?? [];
+    internal MatchedSample[] samples => report?.Samples ?? [];
 
     protected override Task OnInitializedAsync() => LoadAsync();
 
@@ -895,11 +478,12 @@
         ClearResults();
     }
 
-    private void ScopeChanged()
+    internal void ScopeChanged()
     {
         if (report is null) return;
         Run();
         focusReport = false;
+        StateHasChanged();
     }
 
     private void Toggle(string term)
@@ -919,12 +503,13 @@
         focusReport = terms.Length > 0;
     }
 
-    private void ChangeMode(bool value)
+    internal void ChangeMode(bool value)
     {
         if (tailor == value) return;
         tailor = value;
         printFailed = false;
         focusReport = terms.Length > 0;
+        StateHasChanged();
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -934,9 +519,9 @@
         await reportTitle.FocusAsync();
     }
 
-    private async Task Print()
+    internal async Task Print()
     {
         try { await JS.InvokeVoidAsync("window.print"); }
-        catch (JSException) { printFailed = true; }
+        catch (JSException) { printFailed = true; StateHasChanged(); }
     }
 }

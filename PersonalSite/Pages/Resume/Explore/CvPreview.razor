@@ -1,0 +1,133 @@
+@{ var selectedSamples = Page.samples.Where(s => Page.sampleChoices.Contains(s.Sample.Url)).ToArray();
+   var selected = Page.matches.Where(m => Page.included.Contains(m.Entry.Node.Id)).ToArray();
+   var hasContent = selected.Length > 0 || selectedSamples.Length > 0; }
+<div class="cv-document">
+    <h2 class="d-none d-print-block">@SiteMetadata.Name</h2>
+    @if (hasContent)
+    {
+        <header class="cv-identity">
+            <h3 class="d-print-none">@SiteMetadata.Name</h3>
+            <div>@headline</div>
+            <div class="contact">
+                @if (!string.IsNullOrWhiteSpace(profileEmail))
+                {
+                    <a href="mailto:@profileEmail">@profileEmail</a>
+                }
+                <a href="@(SiteMetadata.SiteUrl)/cv">sundstrom.dev/cv</a>
+                <a href="@SiteMetadata.LinkedInUrl">linkedin.com/in/marinasundstrom</a>
+            </div>
+            <p>@profile</p>
+            @if (includeLanguages && languages.Length > 0)
+            {
+                <div class="cv-languages">
+                    <h3>Languages</h3>
+                    <SpokenLanguages Items="@languages" />
+                </div>
+            }
+        </header>
+    }
+    @if (selected.Length > 0)
+    {
+        <h3>Skills</h3>
+        var focusLabels = selected.SelectMany(m => m.Evidence).Select(e => e.Label).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+        <div class="focus cv-focus-skills">
+            @foreach (var label in focusLabels)
+            {
+                var skill = search!.Skill(label);
+                <span class="cv-focus-skill">
+                    @label
+                    @if (includeSkillLevels && skill is not null)
+                    {
+                        <SkillLevel Level="@(Convert.ToInt32(skill.Level))" Interactive="false" />
+                    }
+                </span>
+            }
+        </div>
+        @if (includeSkillLevels && focusLabels.Any(label => search!.Skill(label)?.Level is >= 1 and <= 5))
+        {
+            <small class="cv-level-note">Overall self-assessed proficiency (1–5)</small>
+            <div class="d-print-none"><SkillLevelLegend /></div>
+            <small class="d-none d-print-block cv-level-note">1 Familiarity · 2 Working Knowledge · 3 Applied Experience · 4 Advanced Experience · 5 Core Expertise</small>
+        }
+    }
+    @if (cvStructure == ExploreCvPage.CvStructure.RoleBased)
+    {
+        var professional = selected.Where(m => m.Entry.Node.Type is "experience" or "project").ToArray();
+        var independent = selected.Where(m => m.Entry.Node.Type == "independent-project").ToArray();
+        if (professional.Length > 0)
+        {
+            <h3 class="mt-4">Professional experience</h3>
+            @foreach (var group in professional.GroupBy(RoleKey).OrderByDescending(g => g.Max(m => SortDate(m.Entry))))
+            {
+                var role = group.FirstOrDefault(m => m.Entry.Node.Type == "experience");
+                var context = Page.ParentRole(group.Key);
+                <div class="cv-role-group">
+                    @if (role is not null)
+                    {
+                        @CvEntryContent(role)
+                    }
+                    else if (context is not null)
+                    {
+                        <div class="cv-role-context">@EntryLink(context)</div>
+                    }
+                    else if (RoleContext(group.Key) is { } heading)
+                    {
+                        <div class="cv-role-context"><strong>@heading</strong></div>
+                    }
+                    @foreach (var project in Ordered(group.Where(m => m.Entry.Node.Type == "project")))
+                    {
+                        <div class="cv-nested-project">@CvEntryContent(project)</div>
+                    }
+                </div>
+            }
+        }
+        @CvSection("Independent projects", independent)
+        @CvSection("Other experience", selected.Except(professional).Except(independent))
+    }
+    else if (cvStructure == ExploreCvPage.CvStructure.ProjectBased)
+    {
+        @CvSection("Selected projects", selected.Where(m => m.Entry.Node.Type is "project" or "independent-project"), true)
+        @CvSection("Additional experience", selected.Where(m => m.Entry.Node.Type is not ("project" or "independent-project")))
+    }
+    else if (cvStructure == ExploreCvPage.CvStructure.SeparateSections)
+    {
+        @CvSection("Professional experience", selected.Where(m => m.Entry.Node.Type == "experience"))
+        @CvSection("Work projects", selected.Where(m => m.Entry.Node.Type == "project"), true)
+        @CvSection("Independent projects", selected.Where(m => m.Entry.Node.Type == "independent-project"))
+        @CvSection("Other experience", selected.Where(m => m.Entry.Node.Type is not ("experience" or "project" or "independent-project")))
+    }
+    else
+    {
+        @CvSection("Experience and projects", selected, true)
+    }
+    @if (selectedSamples.Length > 0)
+    {
+        <div class="cv-samples">
+            <h3 class="mt-4">Work samples</h3>
+            @foreach (var sample in selectedSamples)
+            {
+                @SampleLink(sample)
+            }
+        </div>
+    }
+</div>
+@code {
+    [Parameter, EditorRequired] public ExploreCvPage Page { get; set; } = default!;
+    private CvMatch[] matches => Page.matches;
+    private CvSearch? search => Page.search;
+    private bool includeLanguages => Page.includeLanguages;
+    private bool includeSkillLevels => Page.includeSkillLevels;
+    private KeyValuePair<string, Language>[] languages => Page.languages;
+    private string? profileEmail => Page.profileEmail;
+    private string profile => Page.profile;
+    private RenderFragment headline => Page.headline;
+    private ExploreCvPage.CvStructure cvStructure => Page.cvStructure;
+    private static string RoleKey(CvMatch hit) => ExploreCvPage.RoleKey(hit);
+    private static string SortDate(CvEntry entry) => ExploreCvPage.SortDate(entry);
+    private string? RoleContext(string id) => Page.RoleContext(id);
+    private static IEnumerable<CvMatch> Ordered(IEnumerable<CvMatch> entries) => ExploreCvPage.Ordered(entries);
+    private RenderFragment CvEntryContent(CvMatch hit, bool showRole = false) => Page.CvEntryContent(hit, showRole);
+    private RenderFragment CvSection(string title, IEnumerable<CvMatch> entries, bool showRole = false) => Page.CvSection(title, entries, showRole);
+    private static RenderFragment EntryLink(CvEntry entry) => ExploreCvPage.EntryLink(entry);
+    private RenderFragment SampleLink(MatchedSample hit) => Page.SampleLink(hit);
+}

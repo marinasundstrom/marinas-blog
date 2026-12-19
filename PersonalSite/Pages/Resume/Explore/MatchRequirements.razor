@@ -1,0 +1,183 @@
+@{ var selectedSamples = samples.Where(s => sampleChoices.Contains(s.Sample.Url)).ToArray();
+   var selected = matches.Where(m => included.Contains(m.Entry.Node.Id)).ToArray();
+   var hasContent = selected.Length > 0 || selectedSamples.Length > 0;
+   var report = Page.report!;
+   var together = report.Together; var filters = report.Filters; var requirements = report.Requirements; var matchedCount = report.Covered; }
+<div class="report d-print-none">
+    <div class="report-heading">
+        <h2 tabindex="-1" @ref="Page.reportTitle"><ResumeSectionLabel Icon="briefcase">Relevant experience</ResumeSectionLabel></h2>
+        @if (matches.Length > 0) { <button class="secondary" @onclick="() => Page.ChangeMode(true)">Tailor CV from these matches</button> }
+    </div>
+    @if (requirements.Length > 1)
+    {
+        <label class="form-check mt-3 d-print-none">
+            <input type="checkbox" class="form-check-input" @bind="requireTogether" @bind:after="ScopeChanged" />
+            Show only roles or projects that meet all requirements
+        </label>
+    }
+    <div role="status" class="status d-print-none">
+        @if (professionalOnly)
+        {
+            <small class="d-block">Professional experience only</small>
+        }
+        @if (requireTogether && matches.Length == 0)
+        {
+            <p>No single role or project meets all requirements with these filters. Uncheck the option above to see separate examples.</p>
+        }
+        else
+        {
+            @if (requirements.Length == 0)
+            {
+                <span>@matches.Length @(matches.Length == 1 ? "example" : "examples") in the selected context.</span>
+            }
+            else
+            {
+                <span><strong>@matchedCount of @requirements.Length</strong> @(requirements.Length == 1 ? "requirement" : "requirements") documented@(filters.Length > 0 ? " in the selected context" : "").</span>
+            }
+            @if (matches.Length == 0)
+            {
+                <p>No examples match these filters. Try a broader search term, a different context or a lower minimum skill level.</p>
+            }
+            else if (requirements.Length > 1 && matchedCount == requirements.Length)
+            {
+                <span class="d-block">@(together switch {
+                    0 => "These requirements are covered across separate roles or projects.",
+                    1 => "One role or project covers them all.",
+                    _ => $"{together} roles or projects each cover them all."
+                })</span>
+            }
+        }
+    </div>
+    @if (matches.Length > 0)
+    {
+        <div class="selection-summary">
+            <small role="status">@selected.Length of @matches.Length entries selected for the tailored CV@if (selectedSamples.Length > 0)
+                {
+                    <text> · @selectedSamples.Length @(selectedSamples.Length == 1 ? "work sample" : "work samples")</text>
+                }</small>
+            @if (hasContent)
+            {
+                <button type="button" class="btn btn-link btn-sm p-0" @onclick="ClearSelection">Clear selection</button>
+            }
+            else
+            {
+                <button type="button" class="btn btn-link btn-sm p-0" @onclick="Suggest">Use suggested selection</button>
+            }
+        </div>
+    }
+    @{ var featured = CvMatchEngine.SelectExamples(matches, 3);
+       var remaining = matches.Except(featured).ToArray(); }
+    @if (filters.Length > 0)
+    {
+        <div class="contexts">
+            <span>Work context</span>
+            @foreach (var filter in filters)
+            {
+                var context = search!.Context(filter)!;
+                <a href="@InteractiveCvPage.ArticleUrl(context.Id)">@context.Label</a>
+            }
+        </div>
+    }
+    @foreach (var hit in featured)
+    {
+        @WorkExample(hit)
+    }
+    @if (remaining.Length > 0)
+    {
+        <details class="more-work" @key="terms">
+            <summary>More roles and projects (@remaining.Length)</summary>
+            @foreach (var hit in remaining)
+            {
+                @WorkExample(hit)
+            }
+        </details>
+    }
+    @if (samples.Length > 0)
+    {
+        <section class="matched-samples" @key="samples">
+            <h3><ResumeSectionLabel Icon="folder">Relevant work samples</ResumeSectionLabel></h3>
+            @foreach (var sample in samples.Take(3))
+            {
+                @SampleLink(sample)
+            }
+            @if (samples.Length > 3)
+            {
+                <details>
+                    <summary>More work samples (@(samples.Length - 3))</summary>
+                    @foreach (var sample in samples.Skip(3))
+                    {
+                        @SampleLink(sample)
+                    }
+                </details>
+            }
+        </section>
+    }
+    @if (requirements.Length > 0)
+    {
+        <section class="coverage">
+            <h3><ResumeSectionLabel Icon="task">Evidence by requirement</ResumeSectionLabel></h3>
+            @if (requirements.Any(r => r.Skill != null))
+            {
+                <small>Skill levels are my overall self-assessments. Examples reflect the filters you selected.</small>
+            }
+            <ul class="outcomes">
+                @foreach (var requirement in requirements)
+                {
+                    var (term, skill, minimum, status, examples) = requirement;
+                    var outcome = examples.Length == 0 ? StatusLabel(status)
+                        : examples.Length == 1 ? "1 example" : $"{examples.Length} examples";
+                    <li>
+                        <div>
+                            @if (skill != null)
+                            {
+                                <div class="skill-name">
+                                    <a href="@InteractiveCvPage.ArticleUrl(skill.Id)">@skill.Label</a>
+                                    <SkillCategory Name="@skill.Category" />
+                                    <SkillLevel Level="@(Convert.ToInt32(skill.Level))" />
+                                </div>
+                                <small>@(skill.ProficiencyLabel ?? "Unrated")@(minimum > 0 ? $" · Minimum {SkillLabels.ProficiencyLabel(minimum)}" : "")</small>
+                            }
+                            else
+                            {
+                                <strong>@term</strong>
+                            }
+                        </div>
+                        @if (examples.Length == 0)
+                        {
+                            <span class="outcome">@outcome</span>
+                        }
+                        else
+                        {
+                            <details class="requirement-examples" @key="requirement">
+                                <summary>@outcome@if (!professionalOnly) {<text> · @examples.Count(e => e.Entry.Professional) professional</text>}</summary>
+                                @foreach (var example in examples)
+                                {
+                                    @WorkExample(example, term)
+                                }
+                            </details>
+                        }
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+</div>
+@code {
+    [Parameter, EditorRequired] public ExploreCvPage Page { get; set; } = default!;
+    private CvMatch[] matches => Page.matches;
+    private MatchedSample[] samples => Page.samples;
+    private string[] terms => Page.terms;
+    private CvSearch? search => Page.search;
+    private bool professionalOnly => Page.professionalOnly;
+    private HashSet<string> included => Page.included;
+    private HashSet<string> sampleChoices => Page.sampleChoices;
+    private bool requireTogether { get => Page.requireTogether; set => Page.requireTogether = value; }
+    private void ScopeChanged() => Page.ScopeChanged();
+    private void SetIncluded(string id, bool value) => Page.SetIncluded(id, value);
+    private void Suggest() => Page.Suggest();
+    private void SelectAll(bool value) => Page.SelectAll(value);
+    private static string StatusLabel(MatchStatus status) => ExploreCvPage.StatusLabel(status);
+    private void ClearSelection() => Page.ClearSelection();
+    private RenderFragment WorkExample(CvMatch hit, string? term = null) => Page.WorkExample(hit, term);
+    private RenderFragment SampleLink(MatchedSample hit) => Page.SampleLink(hit);
+}

@@ -1,0 +1,478 @@
+.explore-cv .profile, .explore-cv .picker label, .explore-cv .levels label, .explore-cv .outcomes li {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.explore-cv .profile img { border-radius: 50%; }
+
+.explore-cv .profile h2, .explore-cv .report-heading h2 { margin: 0; font-size: 1.5rem; }
+
+.explore-cv .profile span, .explore-cv .instructions { color: var(--bs-secondary-color); }
+
+.explore-cv .match-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.explore-cv .match-intro p { margin: 0; }
+
+.explore-cv .match-intro strong { color: var(--bs-body-color); }
+
+@media (min-width: 992px) {
+.explore-cv .match-intro {
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+    }
+
+.explore-cv .profile { flex: none; }
+
+.explore-cv .profile img { width: 3.5rem; height: 3.5rem; }
+
+.explore-cv .profile h2 { font-size: 1.125rem; }
+
+.explore-cv .profile span { font-size: .875rem; }
+}
+
+.explore-cv .instructions { margin: 1rem 0; max-width: 74ch; line-height: 1.65; }
+
+.explore-cv select { min-height: 2.75rem; width: auto; }
+
+.explore-cv .action, .explore-cv .secondary {
+    min-height: 2.75rem;
+    border-radius: var(--bs-border-radius);
+    padding-inline: 1rem;
+    border: 1px solid var(--site-rule);
+    color: var(--site-accent);
+    background: var(--bs-body-bg);
+}
+
+.explore-cv .action, .explore-cv .secondary { font-weight: 600; }
+
+.explore-cv .action { background: var(--site-accent); color: var(--bs-body-bg); border: none; }
+
+.explore-cv .action:disabled { opacity: .6; }
+
+.explore-cv .action:enabled:hover { filter: brightness(1.12); }
+
+.explore-cv .secondary:hover { background: var(--site-tint); }
+
+.explore-cv .selected-skills, .explore-cv .skill-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .65rem;
+}
+
+.explore-cv .selected-skills {
+    padding: 0;
+    margin: 1rem 0 0;
+    gap: .75rem 1.5rem;
+}
+
+.explore-cv .skill-name {
+    font-weight: 600;
+    margin-block: .15rem;
+}
+
+.explore-cv .levels, .explore-cv .picker, .explore-cv .status { margin-top: 1.25rem; }
+
+.explore-cv .levels legend { font-weight: 600; font-size: 1rem; }
+
+.explore-cv .levels label, .explore-cv .outcomes li {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding-block: .6rem;
+    border-bottom: 1px solid var(--site-rule);
+}
+
+.explore-cv .levels select { min-width: 14rem; font-size: .9rem; }
+
+.explore-cv .outcomes { list-style: none; padding: 0; margin: .75rem 0 2rem; }
+
+.explore-cv .requirement-examples { flex-basis: 100%; }
+
+.explore-cv .requirement-examples > summary { color: var(--site-accent); font-weight: 600; font-size: .9rem; }
+
+.explore-cv .outcome {
+    color: var(--bs-secondary-color);
+    font-size: .9rem;
+    font-weight: 500;
+}
+
+.explore-cv .coverage a, .explore-cv .result a, .explore-cv .picker summary { color: var(--site-accent); }
+
+.explore-cv .report h3 { font-size: clamp(1.1rem, 2vw, 1.2rem); font-weight: 650; }
+
+@media screen {
+.explore-cv .entry-kind { font-variant-numeric: tabular-nums; }
+
+.explore-cv .entry-kind::before {
+        content: "";
+        display: inline-block;
+        width: .625rem;
+        height: .625rem;
+        margin-inline-end: .45rem;
+        border-radius: 50%;
+        background: #c276a0;
+    }
+
+.explore-cv .entry-kind.experience::before { background: #389782; }
+
+.explore-cv .entry-kind.project::before { background: #9575bd; }
+
+.explore-cv .result a::after { content: " →" / ""; font-size: .85em; }
+
+.explore-cv .report .result a { font-size: 1rem; }
+}
+
+.explore-cv .suggestion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--site-tint);
+    border-radius: var(--bs-border-radius);
+}
+
+.explore-cv .picker summary { font-weight: 600; }
+
+.explore-cv .picker label { padding-block: .6rem; cursor: pointer; }
+
+.explore-cv .picker input, .explore-cv .example-actions input { flex: none; width: 1.15rem; height: 1.15rem; accent-color: var(--site-accent); }
+
+.explore-cv .picker small { display: block; }
+
+.explore-cv .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.25rem;
+    font-size: .9rem;
+}
+
+.explore-cv .contact a { color: var(--site-accent); }
+
+.explore-cv .cv-languages { margin-block: 1rem; break-inside: avoid; }
+
+.explore-cv .cv-languages h3 { font-size: 1rem; }
+
+.explore-cv .cv-identity p { max-width: 76ch; margin-top: 1rem; }
+
+@media screen {
+.explore-cv .cv-identity {
+        border-top: 1px solid var(--site-rule);
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+    }
+}
+
+.explore-cv .report {
+    margin-top: 2rem;
+}
+
+.explore-cv .examples, .explore-cv .search-row, .explore-cv .result, .explore-cv .report-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+.explore-cv .search-label { font-weight: 600; font-size: .875rem; }
+
+.explore-cv .search-row {
+    margin: .3rem 0;
+}
+
+.explore-cv .examples {
+    margin-top: 1rem;
+}
+
+.explore-cv .browse { margin-top: .5rem; }
+
+.explore-cv .browse summary { color: var(--site-accent); font-weight: 600; }
+
+.explore-cv .browse select { max-width: 100%; font-size: .925rem; padding-inline-start: .5rem; }
+
+.explore-cv .browse .examples { margin-top: .65rem; }
+
+.explore-cv .examples button {
+    border: 1px solid var(--skill-tag-border);
+    border-radius: .45rem;
+    color: var(--skill-tag-text);
+    background: var(--card-surface);
+    padding: .35rem .65rem;
+    font-size: .875rem;
+}
+
+.explore-cv .examples button:hover, .explore-cv .examples button[aria-pressed="true"] {
+    background: var(--skill-tag-bg);
+}
+
+.explore-cv .report-heading, .explore-cv .result {
+    justify-content: space-between;
+}
+
+.explore-cv .result {
+    padding-block: .35rem;
+    gap: .1rem 1rem;
+}
+
+.explore-cv .result a, .explore-cv .focus {
+    font-weight: 600;
+}
+
+.explore-cv small {
+    font-size: .875rem;
+    color: var(--bs-secondary-color);
+}
+
+.explore-cv section {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--site-rule);
+}
+
+.explore-cv section p, .explore-cv .focus {
+    margin: .4rem 0 0;
+    font-size: .9375rem;
+}
+
+.explore-cv .focus, .explore-cv summary {
+    color: var(--skill-tag-text);
+}
+
+.explore-cv summary {
+    padding-block: .5rem;
+}
+
+@media (max-width: 575px) {
+.explore-cv .examples button, .explore-cv .result a { min-height: 44px; align-content: center; }
+
+.explore-cv .search-row .action { width: 100%; }
+
+.explore-cv .levels select { width: 100%; min-width: 0; max-width: 100%; padding-inline-start: .5rem; }
+
+.explore-cv .profile img { width: 3.25rem; height: 3.25rem; }
+
+.explore-cv .profile h2, .explore-cv .report-heading h2 { font-size: var(--text-h2); }
+
+.explore-cv .profile span { font-size: var(--text-sm); }
+
+.explore-cv .levels select, .explore-cv .browse select { font-size: 1rem; }
+}
+
+.explore-cv .contexts, .explore-cv .evidence {
+    font-size: .875rem;
+    color: var(--skill-tag-text);
+    font-weight: 500;
+}
+
+.explore-cv .contexts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .85rem;
+    margin-top: .5rem;
+}
+
+.explore-cv .contexts a, .explore-cv .work-example summary, .explore-cv .more-work > summary { color: var(--site-accent); }
+
+.explore-cv .example-actions, .explore-cv .selection-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem 1rem;
+    margin-top: .5rem;
+    font-size: .875rem;
+}
+
+.explore-cv .example-actions label {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2rem;
+    cursor: pointer;
+}
+
+.explore-cv .selection-summary button { color: var(--site-accent); }
+
+.explore-cv .work-example p { max-width: 74ch; line-height: 1.65; }
+
+.explore-cv .work-example summary { font-size: .9rem; }
+
+.explore-cv .matched-samples { margin-top: 1.75rem; }
+
+.explore-cv .sample { margin-block: 1rem; }
+
+.explore-cv .sample small { display: block; color: var(--bs-secondary-color); }
+
+.explore-cv .sample a, .explore-cv .matched-samples summary { color: var(--site-accent); }
+
+.explore-cv .sample > a { display: inline-block; font-weight: 600; padding-block: .2rem; }
+
+.explore-cv .sample p { margin: 0 0 .25rem; max-width: 70ch; }
+
+.explore-cv .more-work, .explore-cv .coverage { margin-top: 1.5rem; }
+
+.explore-cv .more-work > summary { font-weight: 600; }
+
+.explore-cv .coverage h3 { margin-bottom: .35rem; }
+
+@page cv-report {
+    margin: 15mm;
+
+    @bottom-left {
+        content: "Marina Sundström  ·  sundstrom.dev/cv";
+        font: 9pt sans-serif;
+        color: #536474;
+    }
+
+    @bottom-right {
+        content: counter(page) " / " counter(pages);
+        font: 9pt sans-serif;
+        color: #536474;
+    }
+}
+
+@media print {
+.explore-cv { page: cv-report; max-width: none; }
+
+.explore-cv .result { padding-block: .1rem; }
+
+.explore-cv .result a { font-size: 11pt; }
+
+.explore-cv .cv-identity p { max-width: none; }
+
+.explore-cv .report .focus { color: #385e80; }
+
+.explore-cv .report .contact { font-size: 10pt; }
+
+.explore-cv .report-heading h2 { font-size: 19pt; }
+
+.explore-cv .report h3 { font-size: 13pt; }
+
+.explore-cv .report {
+        display: block;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        font-size: 10.5pt;
+        line-height: 1.5;
+    }
+
+.explore-cv .report, .explore-cv .report * {
+        color: black;
+        background: white;
+        text-decoration: none;
+    }
+
+.explore-cv h3, .explore-cv .report-heading { break-after: avoid; }
+
+.explore-cv section, .explore-cv .result, .explore-cv .sample { break-inside: avoid; }
+
+.explore-cv .sample small { overflow-wrap: anywhere; }
+
+.explore-cv section p { font-size: 10.5pt; orphans: 3; widows: 3; }
+
+.explore-cv .focus, .explore-cv small { font-size: 9.5pt; }
+
+.explore-cv section { margin-top: .85rem; padding-top: .6rem; }
+}
+
+.explore-cv .report-heading h2 {
+    scroll-margin-top: var(--header-offset);
+    outline: none;
+}
+
+.explore-cv .cv-focus-skills { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+
+.explore-cv .cv-focus-skill { display: inline-flex; align-items: center; gap: .4rem; break-inside: avoid; }
+
+.explore-cv .cv-level-note { display: block; margin-top: .35rem; }
+
+.explore-cv .skill-level-static { cursor: default; }
+
+@media print {
+.explore-cv .report .skill-level-dot {
+        background: white;
+        border: 1px solid #444;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+.explore-cv .report .skill-level-dot.filled { background: #444; border-color: #444; }
+
+.explore-cv .report .skill-level-flyout { display: none; }
+}
+
+/* Skill selection and requirement configuration */
+
+.explore-cv .selected-skills-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin-top: 1.25rem; }
+
+.explore-cv .selected-skills-heading + .selected-skills { margin-top: .25rem; }
+
+.explore-cv .selected-skills-heading .skill-level-legend, .explore-cv .levels-legend .skill-level-legend { margin: 0; }
+
+.explore-cv .minimum-levels { margin-top: 1.25rem; }
+
+.explore-cv .minimum-levels > summary { color: var(--site-accent); font-weight: 600; }
+
+.explore-cv .minimum-levels-check > summary { display: none; }
+
+.explore-cv .minimum-levels .levels { margin-top: 0; }
+
+.explore-cv .levels-legend { margin-bottom: .35rem; }
+
+.explore-cv .requirement-skill { display: flex; flex-direction: column; gap: .15rem; }
+
+.explore-cv .requirement-proficiency { display: flex; align-items: center; gap: .5rem; }
+
+.explore-cv .examples button .skill-level { margin-inline-start: .25rem; }
+
+/* Tailored CV presentation */
+
+.explore-cv .cv-role-group { margin-top: 1rem; }
+
+.explore-cv .cv-role-context { padding-top: .75rem; border-top: 1px solid var(--site-rule); }
+
+.explore-cv .cv-nested-project { margin-inline-start: 1rem; padding-inline-start: .85rem; border-inline-start: 2px solid var(--site-rule); }
+
+@media print {
+.explore-cv .cv-role-group { break-inside: auto; }
+
+.explore-cv .cv-role-context { break-after: avoid; }
+
+.explore-cv .cv-nested-project { margin-inline-start: .5rem; padding-inline-start: .6rem; }
+}
+
+/* Compact document presentation settings */
+
+.explore-cv .cv-presentation { margin-block: 1.25rem; border-block: 1px solid var(--site-rule); }
+
+.explore-cv .cv-presentation > summary { cursor: pointer; color: var(--site-accent); padding: .8rem 0; }
+
+.explore-cv .cv-presentation-heading { font-weight: 600; }
+
+.explore-cv .cv-presentation > summary small { display: block; margin-inline-start: 1rem; font-weight: 400; }
+
+.explore-cv .cv-presentation-options { display: grid; gap: .65rem; padding: .25rem 1rem 1rem; }
+
+.explore-cv .cv-presentation-options .form-label { margin: 0; font-weight: 600; font-size: .875rem; }
+
+.explore-cv .cv-presentation-options .form-select { width: min(100%, 22rem); }
+
+.explore-cv .cv-presentation-options .form-check { margin: 0; }
+
+.explore-cv .cv-presentation-options .form-check-input { accent-color: var(--site-accent); }
+
+@media print {
+.explore-cv .cv-presentation { display: none !important; }
+}
+
+.explore-cv .cv-preview-heading { margin-top: 1.5rem; }

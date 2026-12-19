@@ -1,0 +1,144 @@
+@{ var selectedSamples = samples.Where(s => sampleChoices.Contains(s.Sample.Url)).ToArray();
+   var selected = matches.Where(m => included.Contains(m.Entry.Node.Id)).ToArray();
+   var hasContent = selected.Length > 0 || selectedSamples.Length > 0;
+   var requirements = Page.report!.Requirements;
+   var coverage = requirements.Length > 0 ? Page.report.AssessSelection(included) : null; }
+<div class="report @(hasContent ? null : "d-print-none")">
+    <div class="d-print-none">
+        <div class="report-heading"><h2 tabindex="-1" @ref="Page.reportTitle">Customize CV</h2></div>
+        @if (requirements.Length > 1)
+        {
+            <label class="form-check mt-3 d-print-none">
+                <input type="checkbox" class="form-check-input" @bind="requireTogether" @bind:after="ScopeChanged" />
+                Show only roles or projects that meet all requirements
+            </label>
+        }
+        <div role="status" class="status d-print-none">
+            @if (professionalOnly)
+            {
+                <small class="d-block">Professional experience only</small>
+            }
+            @if (requireTogether && matches.Length == 0)
+            {
+                <p>No single role or project meets all requirements with these filters. Uncheck the option above to see separate examples.</p>
+            }
+            else
+            {
+                <strong>@selected.Length of @matches.Length matching entries selected</strong>
+                @if (coverage is not null)
+                {
+                    <span class="d-block">This selection covers @coverage.Covered of @requirements.Length @(requirements.Length == 1 ? "requirement" : "requirements").</span>
+                    @if (coverage.Available.Length > 0)
+                    {
+                        <span class="d-block">Available but not selected — @string.Join(", ", coverage.Available)</span>
+                    }
+                    @foreach (var group in coverage.Unavailable.GroupBy(r => r.Status))
+                    {
+                        <span class="d-block">@StatusLabel(group.Key) — @string.Join(", ", group.Select(r => r.Term))</span>
+                    }
+                }
+                @if (hasContent)
+                {
+                    <small class="d-block">The PDF includes my profile, contact details and your selection.</small>
+                }
+            }
+        </div>
+        @if (coverage?.Suggestion is { } suggestion)
+        {
+            var adds = coverage.Available.Where(suggestion.ByTerm.ContainsKey);
+            <div class="suggestion d-print-none">
+                <div>
+                    <strong>@suggestion.Entry.Title</strong>
+                    <small class="d-block">Adds @string.Join(", ", adds)</small>
+                </div>
+                <button class="secondary" type="button" aria-label="Add @suggestion.Entry.Title to CV"
+                        @onclick="() => SetIncluded(suggestion.Entry.Node.Id, true)">Add to CV</button>
+            </div>
+        }
+        @if (Page.printFailed)
+        {
+            <p class="d-print-none" role="alert">Use the Print command in your browser menu.</p>
+        }
+        @if (matches.Length == 0)
+        {
+            @if (!requireTogether) { <p>Try a broader term or remove a work context.</p> }
+        }
+        else
+        {
+        <details class="picker d-print-none">
+            <summary>Choose roles and projects</summary>
+            <div class="examples">
+                <button @onclick="Suggest">Suggested selection</button>
+                <button @onclick="() => SelectAll(true)">Select all</button>
+                <button @onclick="() => SelectAll(false)">Clear selection</button>
+            </div>
+            @foreach (var match in matches)
+            {
+                var entry = match.Entry;
+                <label>
+                    <input type="checkbox" checked="@included.Contains(entry.Node.Id)"
+                           @onchange="e => SetIncluded(entry.Node.Id, e.Value is true)" />
+                    <span>
+                        @entry.Title <small>@entry.Kind · @entry.Period</small>
+                        @if (requirements.Length > 0)
+                        {
+                            <small class="evidence">@string.Join(" · ", match.Evidence.Where(e => !e.IsContext).Select(e => e.Label).Distinct())</small>
+                        }
+                    </span>
+                </label>
+            }
+        </details>
+        @if (samples.Length > 0)
+        {
+            <details class="picker sample-picker d-print-none">
+                <summary>Choose work samples (@selectedSamples.Length of @samples.Length)</summary>
+                <small>Include links to selected work samples in the CV. Only roles and projects count towards requirement coverage.</small>
+                @foreach (var hit in samples)
+                {
+                    <label>
+                        @SampleCheckbox(hit.Sample)
+                        <span>
+                            @hit.Sample.Title
+                            <small>@SampleKind(hit.Sample)@if (hit.Project is { } project) {<text> · @project.Title</text>}</small>
+                            @if (hit.Skills.Length > 0)
+                            {
+                                <small class="evidence">@string.Join(" · ", hit.Skills)</small>
+                            }
+                        </span>
+                    </label>
+                }
+            </details>
+        }
+            <CvPresentation Page="Page" />
+        }
+        @if (hasContent)
+        {
+            <div class="report-heading cv-preview-heading">
+                <h2><ResumeSectionLabel Icon="document">CV preview</ResumeSectionLabel></h2>
+                <button class="secondary" @onclick="Page.Print">Print / Save PDF</button>
+            </div>
+        }
+    </div>
+    @if (hasContent)
+    {
+        <CvPreview Page="Page" />
+    }
+</div>
+@code {
+    [Parameter, EditorRequired] public ExploreCvPage Page { get; set; } = default!;
+    private CvMatch[] matches => Page.matches;
+    private MatchedSample[] samples => Page.samples;
+    private string[] terms => Page.terms;
+    private CvSearch? search => Page.search;
+    private bool professionalOnly => Page.professionalOnly;
+    private HashSet<string> included => Page.included;
+    private HashSet<string> sampleChoices => Page.sampleChoices;
+    private bool requireTogether { get => Page.requireTogether; set => Page.requireTogether = value; }
+    private void ScopeChanged() => Page.ScopeChanged();
+    private void SetIncluded(string id, bool value) => Page.SetIncluded(id, value);
+    private void Suggest() => Page.Suggest();
+    private void SelectAll(bool value) => Page.SelectAll(value);
+    private static string StatusLabel(MatchStatus status) => ExploreCvPage.StatusLabel(status);
+    private RenderFragment SampleCheckbox(WorkSample sample) => Page.SampleCheckbox(sample);
+    private static string SampleKind(WorkSample sample) => ExploreCvPage.SampleKind(sample);
+}

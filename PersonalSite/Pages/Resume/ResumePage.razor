@@ -29,24 +29,29 @@
             <CascadingValue Value="@resume.WorkSamples" IsFixed="true">
             <CascadingValue Value="@resume.Awards" IsFixed="true">
             <CascadingValue Value="@catalog" IsFixed="true" @key="catalog">
-                <nav class="mobile-sections" aria-label="CV sections">
-                    <select class="form-select form-select-sm" aria-label="Jump to CV section"
-                            @bind:get="string.Empty" @bind:set="JumpToSection">
-                        <option value="" disabled>Jump to section…</option>
-                        <option value="summary">Summary</option>
-                        <option value="experience">Experience</option>
-                        <option value="education">Education</option>
-                        @if (resume.SpokenLanguages.Any())
-                        {
-                            <option value="languages">Languages</option>
-                        }
-                        @if (resume.Projects is { Length: > 0 })
-                        {
-                            <option value="projects">Standalone projects</option>
-                        }
-                        <option value="skills">Skills</option>
-                    </select>
-                </nav>
+                <div class="resume-toc">
+                    <button type="button" class="resume-toc-toggle" aria-expanded="@(sectionsExpanded ? "true" : "false")"
+                            aria-controls="resume-toc-nav" @onclick="() => sectionsExpanded = !sectionsExpanded">
+                        Jump to section
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <nav id="resume-toc-nav" aria-label="CV sections">
+                        <ul>
+                            <li><button type="button" @onclick='() => JumpToSection("summary")'>Summary</button></li>
+                            <li><button type="button" @onclick='() => JumpToSection("experience")'>Experience</button></li>
+                            <li><button type="button" @onclick='() => JumpToSection("education")'>Education</button></li>
+                            @if (resume.SpokenLanguages.Any())
+                            {
+                                <li><button type="button" @onclick='() => JumpToSection("languages")'>Languages</button></li>
+                            }
+                            @if (resume.Projects is { Length: > 0 })
+                            {
+                                <li><button type="button" @onclick='() => JumpToSection("projects")'>Standalone projects</button></li>
+                            }
+                            <li><button type="button" @onclick='() => JumpToSection("skills")'>Skills</button></li>
+                        </ul>
+                    </nav>
+                </div>
                 <header class="resume-intro">
 
                     <section class="resume-summary" aria-label="Professional summary">
@@ -311,7 +316,13 @@
         _ => "All roles, including consulting firms and their client assignments."
     };
 
-    private void JumpToSection(string section) => Navigation.NavigateTo($"/cv#{section}");
+    private bool sectionsExpanded;
+
+    private void JumpToSection(string section)
+    {
+        sectionsExpanded = false;
+        Navigation.NavigateTo($"/cv#{section}");
+    }
 
     protected override Task OnInitializedAsync() => LoadAsync();
 

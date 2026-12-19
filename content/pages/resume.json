@@ -175,6 +175,7 @@
                 {
                     "id": "0:My Pages",
                     "title": "Mina sidor – Customer self-service portal",
+                    "selectionReason": "I drew on earlier work with Blazor and BankID to help build the replacement customer portal. I turned the design into reusable components and helped write tests for the sign-in flow.",
                     "selected": true,
                     "selectedOrder": 1,
                     "influencedBy": {

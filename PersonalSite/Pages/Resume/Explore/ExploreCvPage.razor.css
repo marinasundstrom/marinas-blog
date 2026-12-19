@@ -318,3 +318,54 @@ summary {
     scroll-margin-top: var(--header-offset);
     outline: none;
 }
+
+
+.cv-focus-skills { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+.cv-focus-skill { display: inline-flex; align-items: center; gap: .4rem; break-inside: avoid; }
+.cv-level-note { display: block; margin-top: .35rem; }
+.explore-cv ::deep .skill-level-static { cursor: default; }
+@media print {
+    .report ::deep .skill-level-dot {
+        background: white;
+        border: 1px solid #444;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .report ::deep .skill-level-dot.filled { background: #444; border-color: #444; }
+    .report ::deep .skill-level-flyout { display: none; }
+}
+
+/* Skill selection and requirement configuration */
+.selected-skills-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin-top: 1.25rem; }
+.selected-skills-heading + .selected-skills { margin-top: .25rem; }
+.selected-skills-heading ::deep .skill-level-legend, .levels-legend ::deep .skill-level-legend { margin: 0; }
+.minimum-levels { margin-top: 1.25rem; }
+.minimum-levels > summary { color: var(--site-accent); font-weight: 600; }
+.minimum-levels-check > summary { display: none; }
+.minimum-levels .levels { margin-top: 0; }
+.levels-legend { margin-bottom: .35rem; }
+.requirement-skill { display: flex; flex-direction: column; gap: .15rem; }
+.requirement-proficiency { display: flex; align-items: center; gap: .5rem; }
+.examples button ::deep .skill-level { margin-inline-start: .25rem; }
+
+/* Tailored CV presentation */
+.cv-role-group { margin-top: 1rem; }
+.cv-role-context { padding-top: .75rem; border-top: 1px solid var(--site-rule); }
+.cv-nested-project { margin-inline-start: 1rem; padding-inline-start: .85rem; border-inline-start: 2px solid var(--site-rule); }
+@media print {
+    .cv-role-group { break-inside: auto; }
+    .cv-role-context { break-after: avoid; }
+    .cv-nested-project { margin-inline-start: .5rem; padding-inline-start: .6rem; }
+}
+
+/* Compact document presentation settings */
+.cv-presentation { margin-block: 1.25rem; border-block: 1px solid var(--site-rule); }
+.cv-presentation > summary { cursor: pointer; color: var(--site-accent); padding: .8rem 0; }
+.cv-presentation-heading { font-weight: 600; }
+.cv-presentation > summary small { display: block; margin-inline-start: 1rem; font-weight: 400; }
+.cv-presentation-options { display: grid; gap: .65rem; padding: .25rem 1rem 1rem; }
+.cv-presentation-options .form-label { margin: 0; font-weight: 600; font-size: .875rem; }
+.cv-presentation-options .form-select { width: min(100%, 22rem); }
+.cv-presentation-options .form-check { margin: 0; }
+.cv-presentation-options .form-check-input { accent-color: var(--site-accent); }
+@media print { .cv-presentation { display: none !important; } }

@@ -11,8 +11,16 @@
             <button type="button" role="option" id="skill-option-@index" tabindex="-1"
                     aria-selected="@(active == index ? "true" : "false")" @onmousedown:preventDefault
                     @onclick="() => Choose(index)">
-                <span>@options[index].Label</span>
-                <SkillCategory Name="@options[index].Category" />
+                <span class="suggestion-meta">
+                    <span>@options[index].Label</span>
+                    <SkillCategory Name="@options[index].Category" />
+                </span>
+                <span class="suggestion-level">
+                    @if (options[index].Type == "skill")
+                    {
+                        <SkillLevel Level="@(Convert.ToInt32(options[index].Level))" Interactive="false" />
+                    }
+                </span>
             </button>
         }
     </div>

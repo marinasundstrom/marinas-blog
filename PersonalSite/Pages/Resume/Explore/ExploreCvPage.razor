@@ -87,7 +87,7 @@
                                 {
                                     var active = entered.Contains(name, StringComparer.OrdinalIgnoreCase);
                                     <button type="button" aria-pressed="@Pressed(active)" @onclick="() => Toggle(name)">
-                                        @(active ? "✓" : "+") @name
+                                        @(active ? "✓" : "+") @name <SkillLevel Level="@(Convert.ToInt32(search.Skill(name)?.Level))" Interactive="false" />
                                     </button>
                                 }
                             </div>
@@ -129,11 +129,12 @@
                     }
                     @if (tailor && entered.Any(t => search.Skill(t) != null))
                     {
+                        <div class="selected-skills-heading"><strong>Selected skills</strong><SkillLevelLegend /></div>
                         <ul class="selected-skills">
                             @foreach (var term in entered)
                             {
                                 if (search.Skill(term) is not { } skill) continue;
-                                <li class="skill-name">@skill.Label <SkillCategory Name="@skill.Category" /></li>
+                                <li class="skill-name">@skill.Label <SkillCategory Name="@skill.Category" /> <SkillLevel Level="@(Convert.ToInt32(skill.Level))" /></li>
                             }
                         </ul>
                         var suggestions = search.Suggestions(entered).ToArray();
@@ -144,22 +145,31 @@
                                 @foreach (var suggestion in suggestions)
                                 {
                                     <button type="button" class="skill-name" @onclick="() => Toggle(suggestion.Label)">
-                                        + @suggestion.Label <SkillCategory Name="@suggestion.Category" />
+                                        + @suggestion.Label <SkillCategory Name="@suggestion.Category" /> <SkillLevel Level="@(Convert.ToInt32(suggestion.Level))" Interactive="false" />
                                     </button>
                                 }
                             </div>
                         }
                     }
-                    @if ((!tailor || minimums.Values.Any(level => level > 0)) && entered.Any(t => search.Skill(t) != null))
+                    @if (entered.Any(t => search.Skill(t) != null))
                     {
-                        <fieldset class="levels">
-                            <legend>Minimum skill levels <small>(optional)</small></legend>
+                        <details @key="tailor" class="minimum-levels @(tailor ? "minimum-levels-tailor" : "minimum-levels-check")" open="@(!tailor || minimums.Values.Any(level => level > 0))">
+                            <summary>Minimum skill levels <small>(optional)</small></summary>
+                            <fieldset class="levels">
+                                <legend class="@(tailor ? "visually-hidden" : "")">Minimum skill levels <small>(optional)</small></legend>
+                                @if (!tailor)
+                                {
+                                    <div class="levels-legend"><SkillLevelLegend /></div>
+                                }
                             @foreach (var term in entered)
                             {
                                 if (search.Skill(term) is not { } skill) continue;
                                 <label>
-                                    <span class="skill-name">@skill.Label <SkillCategory Name="@skill.Category" /></span>
-                                    <select class="form-select" value="@minimums.GetValueOrDefault(term)" @onchange="e => SetMinimum(term, e)">
+                                    <span class="requirement-skill">
+                                        <span class="skill-name">@skill.Label <SkillCategory Name="@skill.Category" /></span>
+                                        <span class="requirement-proficiency"><SkillLevel Level="@(Convert.ToInt32(skill.Level))" Interactive="false" /> <small>@(skill.ProficiencyLabel ?? "Unrated")</small></span>
+                                    </span>
+                                    <select class="form-select" aria-label="Minimum level for @skill.Label" value="@minimums.GetValueOrDefault(term)" @onchange="e => SetMinimum(term, e)">
                                         <option value="0">Any level</option>
                                         @for (int level = 1; level <= 5; level++)
                                         {
@@ -168,7 +178,38 @@
                                     </select>
                                 </label>
                             }
-                        </fieldset>
+                            </fieldset>
+                        </details>
+                    }
+                    @if (tailor)
+                    {
+                        <details class="cv-presentation d-print-none">
+                            <summary>
+                                <span class="cv-presentation-heading">CV presentation</span>
+                                <small>@(cvStructure switch { CvStructure.RoleBased => "Role-based", CvStructure.ProjectBased => "Project-based", CvStructure.SeparateSections => "Separate sections", _ => "Chronological" })@(includeSkillLevels ? " · Skill levels" : "")@(includeLanguages && languages.Length > 0 ? " · Languages" : "")</small>
+                            </summary>
+                            <div class="cv-presentation-options">
+                            <label for="cv-structure" class="form-label">CV structure</label>
+                            <select id="cv-structure" class="form-select" @bind="cvStructure" aria-describedby="cv-structure-hint">
+                                <option value="@CvStructure.RoleBased">Role-based (default)</option>
+                                <option value="@CvStructure.ProjectBased">Project-based</option>
+                                <option value="@CvStructure.SeparateSections">Separate sections</option>
+                                <option value="@CvStructure.Chronological">Chronological</option>
+                            </select>
+                            <small id="cv-structure-hint" class="d-block mt-2">@StructureHint</small>
+                            <label class="form-check">
+                                <input type="checkbox" class="form-check-input" @bind="includeSkillLevels" />
+                                Include skill levels in CV
+                            </label>
+                            @if (languages.Length > 0)
+                            {
+                                <label class="form-check">
+                                    <input type="checkbox" class="form-check-input" @bind="includeLanguages" />
+                                    Include languages in CV
+                                </label>
+                            }
+                            </div>
+                        </details>
                     }
                 </fieldset>
             }
@@ -366,6 +407,7 @@
                                                 <div class="skill-name">
                                                     <a href="@InteractiveCvPage.ArticleUrl(skill.Id)">@skill.Label</a>
                                                     <SkillCategory Name="@skill.Category" />
+                                                    <SkillLevel Level="@(Convert.ToInt32(skill.Level))" />
                                                 </div>
                                                 <small>@(skill.ProficiencyLabel ?? "Unrated")@(minimum > 0 ? $" · Minimum {SkillLabels.ProficiencyLabel(minimum)}" : "")</small>
                                             }
@@ -403,13 +445,6 @@
                 }
                 else
                 {
-                    @if (languages.Length > 0)
-                    {
-                        <label class="form-check d-print-none my-3">
-                            <input type="checkbox" class="form-check-input" @bind="includeLanguages" />
-                            Include languages in CV
-                        </label>
-                    }
                     <details class="picker d-print-none">
                         <summary>Choose roles and projects</summary>
                         <div class="examples">
@@ -479,25 +514,77 @@
                     }
                     @if (selected.Length > 0)
                     {
-                        <p class="focus">@string.Join(" · ", selected.SelectMany(m => m.Evidence).Select(e => e.Label).Distinct(StringComparer.OrdinalIgnoreCase))</p>
-                    }
-                    @foreach (var group in selected
-                        .GroupBy(m => m.Entry.Node.Type == "experience" ? "Experience" : "Projects").OrderBy(g => g.Key))
-                    {
-                        <h3 class="mt-4">@group.Key</h3>
-                        @foreach (var hit in group)
+                        <h3>Skills</h3>
+                        var focusLabels = selected.SelectMany(m => m.Evidence).Select(e => e.Label).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+                        <div class="focus cv-focus-skills">
+                            @foreach (var label in focusLabels)
+                            {
+                                var skill = search!.Skill(label);
+                                <span class="cv-focus-skill">
+                                    @label
+                                    @if (includeSkillLevels && skill is not null)
+                                    {
+                                        <SkillLevel Level="@(Convert.ToInt32(skill.Level))" Interactive="false" />
+                                    }
+                                </span>
+                            }
+                        </div>
+                        @if (includeSkillLevels && focusLabels.Any(label => search!.Skill(label)?.Level is >= 1 and <= 5))
                         {
-                            var entry = hit.Entry;
-                            <section>
-                                @EntryLink(entry)
-                                <div class="focus">@string.Join(" · ", hit.Evidence.Select(e => e.Label).Distinct())</div>
-                                <p>@entry.Node.Description</p>
-                                @foreach (var item in hit.Evidence.Where(e => !string.IsNullOrWhiteSpace(e.Note)))
-                                {
-                                    <p><strong>@item.Label</strong> — @item.Note</p>
-                                }
-                            </section>
+                            <small class="cv-level-note">Overall self-assessed proficiency (1–5)</small>
+                            <div class="d-print-none"><SkillLevelLegend /></div>
+                            <small class="d-none d-print-block cv-level-note">1 Familiarity · 2 Working Knowledge · 3 Applied Experience · 4 Advanced Experience · 5 Core Expertise</small>
                         }
+                    }
+                    @if (cvStructure == CvStructure.RoleBased)
+                    {
+                        var professional = selected.Where(m => m.Entry.Node.Type is "experience" or "project").ToArray();
+                        var independent = selected.Where(m => m.Entry.Node.Type == "independent-project").ToArray();
+                        if (professional.Length > 0)
+                        {
+                            <h3 class="mt-4">Professional experience</h3>
+                            @foreach (var group in professional.GroupBy(RoleKey).OrderByDescending(g => g.Max(m => SortDate(m.Entry))))
+                            {
+                                var role = group.FirstOrDefault(m => m.Entry.Node.Type == "experience");
+                                var context = matches.FirstOrDefault(m => m.Entry.Node.Id == group.Key && m.Entry.Node.Type == "experience");
+                                <div class="cv-role-group">
+                                    @if (role is not null)
+                                    {
+                                        @CvEntryContent(role)
+                                    }
+                                    else if (context is not null)
+                                    {
+                                        <div class="cv-role-context">@EntryLink(context.Entry)</div>
+                                    }
+                                    else if (RoleContext(group.Key) is { } heading)
+                                    {
+                                        <div class="cv-role-context"><strong>@heading</strong></div>
+                                    }
+                                    @foreach (var project in Ordered(group.Where(m => m.Entry.Node.Type == "project")))
+                                    {
+                                        <div class="cv-nested-project">@CvEntryContent(project)</div>
+                                    }
+                                </div>
+                            }
+                        }
+                        @CvSection("Independent projects", independent)
+                        @CvSection("Other experience", selected.Except(professional).Except(independent))
+                    }
+                    else if (cvStructure == CvStructure.ProjectBased)
+                    {
+                        @CvSection("Selected projects", selected.Where(m => m.Entry.Node.Type is "project" or "independent-project"), true)
+                        @CvSection("Additional experience", selected.Where(m => m.Entry.Node.Type is not ("project" or "independent-project")))
+                    }
+                    else if (cvStructure == CvStructure.SeparateSections)
+                    {
+                        @CvSection("Professional experience", selected.Where(m => m.Entry.Node.Type == "experience"))
+                        @CvSection("Work projects", selected.Where(m => m.Entry.Node.Type == "project"), true)
+                        @CvSection("Independent projects", selected.Where(m => m.Entry.Node.Type == "independent-project"))
+                        @CvSection("Other experience", selected.Where(m => m.Entry.Node.Type is not ("experience" or "project" or "independent-project")))
+                    }
+                    else
+                    {
+                        @CvSection("Experience and projects", selected, true)
                     }
                     @if (selectedSamples.Length > 0)
                     {
@@ -523,6 +610,78 @@
     private bool failed, tailor, printFailed, includeLanguages;
     private KeyValuePair<string, Language>[] languages = [];
     private bool professionalOnly, requireTogether;
+    private bool includeSkillLevels = true;
+    private enum CvStructure { RoleBased, ProjectBased, SeparateSections, Chronological }
+    private CvStructure cvStructure = CvStructure.RoleBased;
+    private string StructureHint => cvStructure switch
+    {
+        CvStructure.RoleBased => "Group work projects under their professional roles, with independent projects separately.",
+        CvStructure.ProjectBased => "Lead with projects and retain selected role-level experience in a separate section.",
+        CvStructure.SeparateSections => "List professional experience, work projects and independent projects separately.",
+        _ => "Combine selected roles and projects in reverse chronological order."
+    };
+
+    // Work project IDs use the owning experience ID followed by :project:.
+    // Never infer ownership from a shared company or skill.
+    private static string RoleKey(CvMatch hit)
+    {
+        var id = hit.Entry.Node.Id;
+        var marker = id.IndexOf(":project:", StringComparison.Ordinal);
+        return hit.Entry.Node.Type == "project" && id.StartsWith("experience:", StringComparison.Ordinal) && marker >= 0
+            ? id[..marker] : id;
+    }
+
+    private static string? RoleContext(string id)
+    {
+        if (!id.StartsWith("experience:", StringComparison.Ordinal)) return null;
+        var parts = id.Split(':', 4);
+        return parts.Length == 4 ? $"{parts[3]} · {parts[1]} · {parts[2]}" : null;
+    }
+
+    private static string SortDate(CvEntry entry)
+    {
+        // Period is already displayed in the report. Extract its latest ISO-style date.
+        var period = entry.Period ?? "";
+        if (System.Text.RegularExpressions.Regex.IsMatch(period, @"\b(present|current|ongoing|now)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+            return "9999-12-31";
+        var dates = System.Text.RegularExpressions.Regex.Matches(period, @"\b(?:19|20)\d{2}(?:-\d{2}(?:-\d{2})?)?\b");
+        return dates.Count > 0 ? dates[dates.Count - 1].Value : "";
+    }
+
+    private static IEnumerable<CvMatch> Ordered(IEnumerable<CvMatch> entries) => entries
+        .OrderByDescending(m => SortDate(m.Entry), StringComparer.Ordinal);
+
+    private RenderFragment CvSection(string title, IEnumerable<CvMatch> entries, bool showRole = false) => @<text>
+        @if (entries.Any())
+        {
+            <h3 class="mt-4">@title</h3>
+            @foreach (var hit in Ordered(entries))
+            {
+                @CvEntryContent(hit, showRole)
+            }
+        }
+    </text>;
+
+    private RenderFragment CvEntryContent(CvMatch hit, bool showRole = false) => @<section class="cv-entry">
+        @EntryLink(hit.Entry)
+        @if (showRole && hit.Entry.Node.Type == "project")
+        {
+            var key = RoleKey(hit);
+            var parent = matches.FirstOrDefault(m => m.Entry.Node.Id == key && m.Entry.Node.Type == "experience");
+            var context = parent?.Entry.Title ?? RoleContext(key);
+            if (context is not null)
+            {
+                <small class="d-block">@context</small>
+            }
+        }
+        <div class="focus">@string.Join(" · ", hit.Evidence.Select(e => e.Label).Distinct())</div>
+        <p>@hit.Entry.Node.Description</p>
+        @foreach (var item in hit.Evidence.Where(e => !string.IsNullOrWhiteSpace(e.Note)))
+        {
+            <p><strong>@item.Label</strong> — @item.Note</p>
+        }
+    </section>;
+
     private string? profileLocation, profileEmail;
     private RenderFragment headline => @<text>Software Engineer
         @if (!string.IsNullOrWhiteSpace(profileLocation))

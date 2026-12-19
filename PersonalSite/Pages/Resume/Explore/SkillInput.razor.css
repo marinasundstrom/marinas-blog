@@ -39,3 +39,10 @@ button:hover, button[aria-selected="true"] {
     background: var(--site-tint);
     color: var(--site-accent);
 }
+
+.suggestion-meta { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.suggestion-meta ::deep .skill-level-static { cursor: default; }
+
+.suggestion-meta { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: flex-start; gap: .2rem; }
+.suggestion-level { flex: 0 0 auto; display: inline-flex; align-items: center; }
+.suggestion-level ::deep .skill-level-static { cursor: default; }

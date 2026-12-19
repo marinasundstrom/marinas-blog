@@ -1,6 +1,6 @@
 @if (Level is >= 1 and <= 5)
 {
-    <span class="skill-level" role="img" aria-label="@($"{Label}, level {Level} of 5")" tabindex="0">
+    <span class="skill-level @(Interactive ? null : "skill-level-static")" role="img" aria-label="@($"{Label}, level {Level} of 5")" tabindex="@(Interactive ? "0" : null)">
 
         @for (var i = 1; i <= 5; i++)
         {
@@ -8,10 +8,13 @@
             </span>
         }
 
+        @if (Interactive)
+        {
         <span class="skill-level-flyout" aria-hidden="true">
             <strong>@Label</strong>
             <span>Proficiency level @Level of 5</span>
         </span>
+        }
 
     </span>
 }
@@ -19,6 +22,8 @@
 @code {
     [Parameter, EditorRequired]
     public int Level { get; set; }
+
+    [Parameter] public bool Interactive { get; set; } = true;
 
     private string Label => Level switch
     {

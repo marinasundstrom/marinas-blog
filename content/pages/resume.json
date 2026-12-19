@@ -3438,6 +3438,7 @@
             "link": "https://marinasundstrom.github.io/CloudShell/",
             "timelineHighlight": true,
             "title": "CloudShell",
+            "selectionReason": "I wanted developers running their own infrastructure to have some of the conveniences of a cloud platform. I built libraries that let them use a language they already know to describe what their application needs, from a database to a message broker.",
             "selected": true,
             "selectedOrder": 2,
             "contexts": {

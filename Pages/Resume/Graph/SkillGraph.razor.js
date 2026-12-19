@@ -148,21 +148,12 @@ function appendMetadata(header, node, { nodes, open, includeProjectType = true }
     if (node.type === "company")
         for (const alias of node.aliases ?? [])
             fields.push(alias.relationship ? `${alias.name} (${alias.relationship})` : alias.name);
-    const hasLevel = open && node.type === "skill"
-        && Number.isInteger(node.level)
-        && node.level >= 1 && node.level <= 5;
-
-    if (fields.length || node.period || hasLevel) {
+    if (fields.length || node.period) {
         const line = append(header, "div");
         line.className = "graph-meta";
 
         fields.forEach((field, index) =>
             line.append(index ? " · " : "", field));
-
-        if (hasLevel) {
-            if (fields.length) line.append(" · ");
-            renderSkillLevel(line, node.level, node.proficiencyLabel);
-        }
 
         if (node.period)
             append(line, "span", node.period).className = "graph-period";
@@ -502,9 +493,19 @@ function appendNarrative(header, node, nodes, open) {
     if (description) {
         for (const paragraph of description.split(/\n\s*\n/)) append(header, "p", paragraph);
     }
+    if (node.type === "skill") {
+        appendLinks(header, node, node.article?.reference);
+        const summary = (node.article?.summary ?? node.summary)?.trim();
+        if (summary) {
+            const section = append(header, "section");
+            section.className = "graph-skill-summary";
+            sectionHeading(section, "My experience");
+            for (const paragraph of summary.split(/\n\s*\n/)) append(section, "p", paragraph);
+        }
+    }
     if (node.article?.departureNote?.trim())
         append(header, "p", node.article.departureNote).className = "small text-body-secondary";
-    if (!project) appendLinks(header, node, node.article?.reference);
+    if (!project && node.type !== "skill") appendLinks(header, node, node.article?.reference);
     const hiring = node.article?.hiringNote;
     if (hiring) {
         const section = append(header, "section");
@@ -587,6 +588,11 @@ function articleReader(container, nodes, stories, routes) {
         append(header, "div", nodeKind(node)).className = "graph-kind";
         const title = appendArticleTitle(header, node);
         appendMetadata(header, node, { nodes, open, includeProjectType: node.type !== "independent-project" });
+        if (node.type === "skill") {
+            renderSkillLevel(header, node.level, node.proficiencyLabel, { expanded: true });
+            if (node.article?.experienceSummary)
+                append(header, "div", node.article.experienceSummary).className = "graph-summary";
+        }
         appendNarrative(header, node, nodes, open);
         mediaObserver = appendEvidence(article, node, nodes, open);
         if (focusStory()) return;
@@ -1393,12 +1399,16 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     }
 
     function appendPreviewSummary(body, d) {
-        renderSkillLevel(body.node(), d.level, d.proficiencyLabel);
+        if (d.type === "skill")
+            renderSkillLevel(body.node(), d.level, d.proficiencyLabel, { expanded: true });
         appendMetadata(body.node(), d, { includeProjectType: d.type !== "independent-project" });
         if (d.article?.specializationHint)
             body.append("div").attr("class", "graph-preview-fact").text(d.article.specializationHint);
         if (d.description)
             body.append("p").attr("class", "graph-preview-description").text(d.description);
+        const summary = d.type === "skill" && d.article?.experienceSummary?.trim();
+        if (summary)
+            body.append("p").attr("class", "graph-preview-description").text(summary);
         appendPreviewFacts(body, d);
     }
 
@@ -1969,6 +1979,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 }
             }
         }
+        if (selected.type === "skill")
+            renderSkillLevel(header.node(), selected.level, selected.proficiencyLabel, { expanded: true });
         if (articleData?.languageSummary) header.append("div").attr("class", "graph-meta").text(articleData.languageSummary);
         if (articleData?.experienceSummary) header.append("div").attr("class", "graph-summary").text(articleData.experienceSummary);
         function roleNavigation(parent) {
@@ -2180,7 +2192,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 ? [...edge.sources.map(({ source, description }) => [evidenceLabel(source), description].filter(Boolean).join(" — ")), hint]
                 : edge.description ? [edge.description, hint] : [
                 other.category,
-                hint, other.article?.experienceSummary, other.description, applicationSummary(other.id)
+                hint, other.article?.experienceSummary, other.description,
+                other.type === "skill" && (other.article?.summary ?? other.summary), applicationSummary(other.id)
             ];
             const preview = lines.filter(Boolean).join("\n\n");
 
@@ -2826,15 +2839,21 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     };
 }
 
-function renderSkillLevel(parent, level, label) {
+function renderSkillLevel(parent, level, label, { expanded = false } = {}) {
     if (!Number.isInteger(level) || level < 1 || level > 5)
         return;
 
-    const indicator = append(parent, "span");
+    label = label || ["Familiarity", "Working Knowledge", "Applied Experience", "Advanced Experience", "Core Expertise"][level - 1];
+    const wrapper = expanded ? append(parent, "div") : parent;
+    if (expanded) wrapper.className = "skill-level-expanded";
+    const row = expanded ? append(wrapper, "div") : parent;
+    if (expanded) row.className = "skill-level-expanded-row";
+    const indicator = append(row, "span");
     indicator.className = "skill-level";
     indicator.setAttribute("role", "img");
     indicator.setAttribute("aria-label", `${label}, level ${level} of 5`);
-    indicator.tabIndex = 0;
+    if (expanded) indicator.setAttribute("aria-hidden", "true");
+    else indicator.tabIndex = 0;
 
     for (let i = 1; i <= 5; i++) {
         const dot = append(indicator, "span");
@@ -2843,6 +2862,12 @@ function renderSkillLevel(parent, level, label) {
             : "skill-level-dot";
 
         dot.setAttribute("aria-hidden", "true");
+    }
+
+    if (expanded) {
+        append(row, "strong", label);
+        append(wrapper, "div", `Self-assessed proficiency · ${level} of 5`).className = "skill-level-caption";
+        return wrapper;
     }
 
     const flyout = append(indicator, "span");

@@ -45,3 +45,17 @@
     font-size: .8em;
     vertical-align: baseline;
 }
+
+.project-dot {
+    align-self: flex-start;
+    flex: none;
+    width: .625rem;
+    height: .625rem;
+    margin-top: .4rem;
+    border-radius: 50%;
+    background: #c276a0;
+}
+
+.project-dot.work { background: #9575bd; }
+.project-dot.education { background: #72849e; }
+.project-dot.open-source { background: #d0793c; }

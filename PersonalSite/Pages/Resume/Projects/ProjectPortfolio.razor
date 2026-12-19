@@ -50,19 +50,32 @@
         {
             var key = (ViewState.ProjectView, group.Key);
             var expanded = ViewState.ExpandedProjectGroups.Contains(key);
+            RenderFragment rows = @<div>
+                @foreach (var entry in expanded ? group : group.Take(PreviewCount))
+                {
+                    <ResumeProjectView @key="entry" Model="@entry.Project" Role="@entry.Role"
+                                       Origin="@entry.Origin" FallbackPeriod="@entry.FallbackPeriod"
+                                       ShowType="@(!individual)"
+                                       SelectionReason="@(ViewState.ProjectView == ProjectMode.Selected ? entry.Project.SelectionReason : null)"
+                                       FallbackType="@(ViewState.ProjectView == ProjectMode.Selected ? entry.FallbackType : null)" />
+                }
+                <ResumeListToggle Remaining="@(group.Count() - PreviewCount)" Expanded="@expanded"
+                                  ExpandedChanged="value => SetExpanded(key, value)" />
+            </div>;
             @if (individual)
             {
-                <h3 class="h5 mt-4">@TypeLabel(group.Key) <span class="text-body-secondary">(@group.Count())</span></h3>
+                <details open @key="(group.Key, ViewState.IndividualProjectType)">
+                    <summary class="section-toggle mt-3">
+                        <h3 class="h5 mb-0">@TypeLabel(group.Key) <span class="text-body-secondary">(@group.Count())</span></h3>
+                        <span class="resume-chevron" aria-hidden="true"></span>
+                    </summary>
+                    @rows
+                </details>
             }
-            @foreach (var entry in expanded ? group : group.Take(PreviewCount))
+            else
             {
-                <ResumeProjectView @key="entry" Model="@entry.Project" Role="@entry.Role"
-                                   Origin="@entry.Origin" FallbackPeriod="@entry.FallbackPeriod"
-                                   ShowType="@(!individual)"
-                                   FallbackType="@(ViewState.ProjectView == ProjectMode.Selected ? entry.FallbackType : null)" />
+                @rows
             }
-            <ResumeListToggle Remaining="@(group.Count() - PreviewCount)" Expanded="@expanded"
-                              ExpandedChanged="value => SetExpanded(key, value)" />
         }
     }
 </section>

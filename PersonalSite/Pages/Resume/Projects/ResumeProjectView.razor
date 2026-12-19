@@ -9,9 +9,13 @@
         {
             <img class="resume-logo" src="@Model.Logo" alt="" />
         }
+        else
+        {
+            <span class="project-dot @(Role is not null ? "work" : Model.Type == ExperienceProjectType.Educational ? "education" : Model.OpenSource ? "open-source" : null)" aria-hidden="true"></span>
+        }
         <span class="resume-heading">
             <span class="resume-name">
-                <ArticleTitle Text="@Model.Title" NodeId="@NodeId" />
+                <ArticleTitle AlwaysLink="true" Text="@Model.Title" NodeId="@NodeId" />
                 @if (Model.Highlight)
                 {
                     <span class="project-highlight" title="Featured project" role="img" aria-label="Featured project">
@@ -25,7 +29,16 @@
             }
             @if (!string.IsNullOrWhiteSpace(Origin))
             {
-                <span class="resume-meta">@Origin</span>
+                <span class="resume-meta">
+                    @if (Role is not null)
+                    {
+                        <ArticleTitle AlwaysLink="true" Text="@Role.Company" NodeId="@CompetencyGraphBuilder.CompanyId(Role.Company)" />
+                    }
+                    else
+                    {
+                        @Origin
+                    }
+                </span>
             }
             @if (!string.IsNullOrWhiteSpace(Model.BusinessArea))
             {
@@ -47,6 +60,10 @@
                         <span class="project-classification">Open source</span>
                     }
                 </span>
+            }
+            @if (!string.IsNullOrWhiteSpace(SelectionReason))
+            {
+                <span class="selection-reason small text-body-secondary mt-1">@SelectionReason</span>
             }
         </span>
         <span class="resume-chevron" aria-hidden="true"></span>
@@ -114,6 +131,7 @@
     [Parameter] public bool ShowType { get; set; } = true;
 
     // The portfolio supplies context that is already visible in nested role/project lists.
+    [Parameter] public string? SelectionReason { get; set; }
     [Parameter] public string? FallbackType { get; set; }
     [Parameter] public string? Origin { get; set; }
     [Parameter] public string? FallbackPeriod { get; set; }

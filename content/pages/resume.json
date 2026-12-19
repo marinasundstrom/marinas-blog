@@ -943,6 +943,7 @@
                 {
                     "id": "0:Commerce and business platform",
                     "title": "Commerce and business management platform",
+                    "selectionReason": "A window-cleaning business gave me a concrete question to work through. How should the system handle one order for work that repeats? I modelled subscriptions and recurring deliveries for that client as part of the commerce platform I built for several businesses.",
                     "selected": true,
                     "selectedOrder": 3,
                     "highlightedRelationships": [

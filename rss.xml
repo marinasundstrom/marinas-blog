@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Marina Sundström – Articles</title>
+    <link>https://sundstrom.dev/articles/</link>
+    <description>Articles about software engineering, AI and technology.</description>
+    <atom:link href="https://sundstrom.dev/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hur jag använder AI som kreativt redskap</title>
+      <link>https://sundstrom.dev/articles/hur-jag-anvander-ai-som-kreativt-redskap</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/hur-jag-anvander-ai-som-kreativt-redskap</guid>
+      <description>Utifrån mina erfarenheter av programvaruutveckling beskriver jag hur jag använder AI som en integrerad del av mitt kreativa arbetssätt. Jag reflekterar kring iterativ utveckling, kognitiv belastning, tekniskt utforskande och automatisering av utvecklingsprocessen, samt AI:s roll i lärande och kommunikation. Jag beskriver också hur mitt sätt att arbeta med AI speglar det arbetssätt jag värdesätter i gemensamma utvecklingssammanhang.
+</description>
+      <pubDate>Tue, 15 Dec 2026 23:00:00 GMT</pubDate>
+      <dc:creator>Marina Sundström</dc:creator>
+      <dc:language>sv</dc:language>
+      <category>AI and development</category>
+      <category>Software engineering</category>
+      <category>Creativity</category>
+      <category>Iterative development</category>
+      <category>Product development</category>
+      <category>User experience</category>
+      <category>Software architecture</category>
+      <category>AI agents</category>
+      <category>Learning</category>
+      <category>Collaboration</category>
+      <category>Communication</category>
+      <category>Cognitive load</category>
+      <category>Automated testing</category>
+    </item>
+    <item>
+      <title>AI, utvecklarens drivkrafter och branschens kompetensförsörjning</title>
+      <link>https://sundstrom.dev/articles/ai-och-branschens-kompetensforsorjning</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/ai-och-branschens-kompetensforsorjning</guid>
+      <description>Utifrån mina erfarenheter av programvaruutveckling och självständigt tekniskt utforskande reflekterar jag kring utvecklares drivkrafter och hur AI förändrar förutsättningarna för lärande och kompetensutveckling. Jag diskuterar nyutexaminerades väg in i branschen, betydelsen av en gedigen teknisk grund och arbetsplatsens roll i lärandet, samt spänningen mellan kortsiktig leveransförmåga och långsiktig kompetensförsörjning.
+</description>
+      <pubDate>Mon, 14 Dec 2026 23:00:00 GMT</pubDate>
+      <dc:creator>Marina Sundström</dc:creator>
+      <dc:language>sv</dc:language>
+      <category>AI and development</category>
+      <category>Software engineering</category>
+      <category>Education</category>
+      <category>Learning</category>
+      <category>Competence development</category>
+      <category>Organization</category>
+    </item>
+    <item>
+      <title>Att arbeta iterativt – bortom den enskilda uppgiften</title>
+      <link>https://sundstrom.dev/articles/att-arbeta-iterativt</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/att-arbeta-iterativt</guid>
+      <description>Utifrån mina erfarenheter av programvaruutveckling och egna projekt reflekterar jag kring värdet av ett agilt och iterativt arbetssätt och hur uppgiftscentrerad utveckling kan begränsa detta. Jag diskuterar betydelsen av ett gemensamt produktfokus, utvecklarnas mandat och hur AI kan minska den kognitiva belastningen och skapa utrymme för utveckling på en högre abstraktionsnivå.
+</description>
+      <pubDate>Mon, 14 Dec 2026 23:00:00 GMT</pubDate>
+      <dc:creator>Marina Sundström</dc:creator>
+      <dc:language>sv</dc:language>
+      <category>AI and development</category>
+      <category>Software engineering</category>
+      <category>Agile</category>
+      <category>Iterative development</category>
+      <category>Product development</category>
+      <category>Abstraction</category>
+      <category>Organization</category>
+      <category>Team collaboration</category>
+      <category>Developer autonomy</category>
+      <category>Cognitive load</category>
+      <category>AI</category>
+    </item>
+    <item>
+      <title>Introducing Raven</title>
+      <link>https://sundstrom.dev/articles/introducing-raven-programming-language</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/introducing-raven-programming-language</guid>
+      <description>An introduction to Raven, a modern, function-oriented programming language for .NET. We explore its approach to functions, type inference, pattern matching, error handling, and macros.
+</description>
+      <pubDate>Sun, 06 Dec 2026 23:00:00 GMT</pubDate>
+      <dc:creator>Marina Sundström</dc:creator>
+      <dc:language>en</dc:language>
+      <category>Programming languages</category>
+      <category>Projects</category>
+      <category>.NET</category>
+      <category>Raven</category>
+    </item>
+    <item>
+      <title>När AI möter etablerade utvecklingsorganisationer</title>
+      <link>https://sundstrom.dev/articles/nar-ai-moter-etablerade-utvecklingsorganisationer</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/nar-ai-moter-etablerade-utvecklingsorganisationer</guid>
+      <description>Utifrån mina erfarenheter av programvaruutveckling och mitt eget utforskande av AI reflekterar jag kring vad tekniken skulle kunna bidra med i etablerade utvecklingsteam och befintliga programvarusystem. Jag utforskar möjligheterna till förändrade arbetssätt, ökad verksamhetsförståelse och tydligare ansvarsområden, samt de tekniska, organisatoriska och mänskliga utmaningar som en sådan omställning kan innebära.
+</description>
+      <pubDate>Sun, 06 Dec 2026 23:00:00 GMT</pubDate>
+      <dc:creator>Marina Sundström</dc:creator>
+      <dc:language>sv</dc:language>
+      <category>AI and development</category>
+      <category>Software engineering</category>
+      <category>Agile</category>
+      <category>Organization</category>
+    </item>
+    <item>
+      <title>Mina erfarenheter av Azure</title>
+      <link>https://sundstrom.dev/articles/my-experiences-with-azure</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/my-experiences-with-azure</guid>
+      <description>I denna artikel berättar jag om min resa som systemutvecklare med Azure, från mina första experiment till mina erfarenheter av att bygga molnbaserade och distribuerade system, både i yrkeslivet och genom egna projekt.
+</description>
+      <pubDate>Sat, 05 Dec 2026 23:00:00 GMT</pubDate>
+      <dc:creator>Marina Sundström</dc:creator>
+      <dc:language>sv</dc:language>
+      <category>Software architecture</category>
+      <category>Distributed systems</category>
+      <category>Azure</category>
+      <category>Cloud</category>
+    </item>
+    <item>
+      <title>Min resa med AI</title>
+      <link>https://sundstrom.dev/articles/min-resa-med-ai</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/min-resa-med-ai</guid>
+      <description>En personlig berättelse om hur jag genom mina egna projekt har utforskat AI och successivt förändrat mitt sätt att utveckla programvara.
+</description>
+      <pubDate>Fri, 04 Dec 2026 23:00:00 GMT</pubDate>
+      <dc:creator>Marina Sundström</dc:creator>
+      <dc:language>sv</dc:language>
+      <category>AI and development</category>
+      <category>Career and personal experiences</category>
+    </item>
+    <item>
+      <title>What is new in C# 12</title>
+      <link>https://sundstrom.dev/articles/what-is-new-in-csharp-12</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/what-is-new-in-csharp-12</guid>
+      <description>A look at selected features introduced in C# 12 with .NET 8, including primary constructors, collection expressions, expanded type aliases and default parameters for lambda expressions. Illustrated with practical code examples and personal reflections on the evolution of the language.
+</description>
+      <pubDate>Sun, 12 Nov 2023 23:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>.NET</category>
+      <category>Programming languages</category>
+      <category>C#</category>
+    </item>
+    <item>
+      <title>Generics in Java vs .NET</title>
+      <link>https://sundstrom.dev/articles/generics-in-java-vs-dotnet</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/generics-in-java-vs-dotnet</guid>
+      <description>An in-depth comparison of generics in Java and .NET from a C# developer's perspective. The article explores syntax, type constraints, type erasure, reified generics and reflection, using practical code examples to demonstrate how differences in runtime design affect type safety, expressiveness and framework development.
+</description>
+      <pubDate>Fri, 10 Nov 2023 23:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Programming languages</category>
+      <category>.NET</category>
+      <category>C#</category>
+      <category>Java</category>
+      <category>Generics</category>
+    </item>
+    <item>
+      <title>Building distributed apps in .NET with MassTransit</title>
+      <link>https://sundstrom.dev/articles/building-distributed-apps-with-masstransit</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/building-distributed-apps-with-masstransit</guid>
+      <description>A practical guide to building distributed applications in .NET using MassTransit and RabbitMQ. The article introduces asynchronous messaging, message producers and consumers, request-response communication, error handling, sagas and the transactional outbox pattern, alongside examples of testing, scaling and distributed tracing with OpenTelemetry.
+</description>
+      <pubDate>Thu, 09 Nov 2023 23:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Distributed systems</category>
+      <category>.NET</category>
+      <category>C#</category>
+      <category>Microservices</category>
+      <category>MassTransit</category>
+      <category>RabbitMQ</category>
+    </item>
+    <item>
+      <title>Exploring dependency injection in .NET</title>
+      <link>https://sundstrom.dev/articles/exploring-dependency-injection-in-dotnet</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/exploring-dependency-injection-in-dotnet</guid>
+      <description>A practical exploration of dependency injection and inversion of control in .NET, covering service registration, resolution, lifetimes, scopes and keyed services introduced in .NET 8. The article also demonstrates integration with ASP.NET Core and alternative service containers such as Autofac.
+</description>
+      <pubDate>Wed, 08 Nov 2023 23:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>.NET</category>
+      <category>Software architecture</category>
+      <category>C#</category>
+      <category>Dependency injection</category>
+    </item>
+    <item>
+      <title>The anatomy of an ASP.NET Core app</title>
+      <link>https://sundstrom.dev/articles/the-anatomy-of-an-aspnetcore-app</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/the-anatomy-of-an-aspnetcore-app</guid>
+      <description>An introduction to the fundamental concepts of ASP.NET Core, covering the application model, dependency injection, HTTP request processing, routing, middleware and Razor components. Practical code examples demonstrate how these concepts fit together when building web applications with .NET 8.
+</description>
+      <pubDate>Wed, 06 Sep 2023 22:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Web development</category>
+      <category>.NET</category>
+      <category>ASP.NET Core</category>
+      <category>Blazor</category>
+      <category>Razor</category>
+    </item>
+    <item>
+      <title>Blazor Web Apps in ASP.NET Core 8</title>
+      <link>https://sundstrom.dev/articles/blazor-web-apps-in-aspnet-core-8</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/blazor-web-apps-in-aspnet-core-8</guid>
+      <description>An exploration of the unified Blazor Web App architecture introduced in ASP.NET Core 8, combining server-side rendering with optional interactivity. The article covers render modes, enhanced navigation, stream rendering, form binding and pre-rendering, demonstrating how Blazor enables flexible web application architectures.
+</description>
+      <pubDate>Fri, 01 Sep 2023 22:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Web development</category>
+      <category>.NET</category>
+      <category>Blazor</category>
+      <category>ASP.NET Core</category>
+    </item>
+    <item>
+      <title>C# features that Java doesn't have</title>
+      <link>https://sundstrom.dev/articles/csharp-features-java-doesnt-have</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/csharp-features-java-doesnt-have</guid>
+      <description>An overview of distinctive features in C# and .NET that have no direct equivalent in Java, including value types, delegates, extension methods, LINQ, async/await, generics and expression trees. Illustrated with code examples and comparisons between the two languages.
+</description>
+      <pubDate>Thu, 13 Apr 2023 22:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Programming languages</category>
+      <category>.NET</category>
+      <category>C#</category>
+      <category>Java</category>
+    </item>
+    <item>
+      <title>My Programming Timeline</title>
+      <link>https://sundstrom.dev/articles/my-programming-timeline</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/my-programming-timeline</guid>
+      <description>A personal timeline of my journey as a programmer and software developer, from my childhood fascination with computers to professional software development, personal projects, programming language design and AI-assisted development. A look at the experiences, technologies and projects that have shaped my skills and interests over the years.
+</description>
+      <pubDate>Thu, 19 Jan 2023 23:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Career and personal experiences</category>
+    </item>
+    <item>
+      <title>Coder or Software Developer?</title>
+      <link>https://sundstrom.dev/articles/coder-or-software-developer</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/coder-or-software-developer</guid>
+      <description>A personal reflection on the distinctions between coders, software developers and software engineers, exploring how professional titles, workplace expectations and team autonomy shape our identity. The article discusses why developing software is about more than simply writing code.
+</description>
+      <pubDate>Wed, 18 Jan 2023 23:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Software engineering</category>
+    </item>
+    <item>
+      <title>Analysis of an online marketplace</title>
+      <link>https://sundstrom.dev/articles/analysis-of-an-online-marketplace</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/analysis-of-an-online-marketplace</guid>
+      <description>A consumer-focused analysis of the CDON Marketplace as it operated in 2022, exploring the challenges of transitioning from retailer to marketplace. The article examines merchant visibility, brand recognition and consumer trust, proposing improvements to clarify merchant responsibilities and enhance the shopping experience.
+</description>
+      <pubDate>Tue, 17 Jan 2023 23:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Software engineering</category>
+      <category>Business analysis</category>
+    </item>
+    <item>
+      <title>The truth about my first employment</title>
+      <link>https://sundstrom.dev/articles/the-truth-about-my-first-employment</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/the-truth-about-my-first-employment</guid>
+      <description>A personal reflection on my first employment as a software developer, the friendships and experiences that shaped my early career, and how a change in management transformed a supportive work environment, leaving a lasting impact on my professional confidence.
+</description>
+      <pubDate>Mon, 16 Jan 2023 23:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Career and personal experiences</category>
+    </item>
+    <item>
+      <title>Building software for emergency response</title>
+      <link>https://sundstrom.dev/articles/building-software-for-emergency-response</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/building-software-for-emergency-response</guid>
+      <description>A personal account of how my software development career began in 2014, building a Windows application for emergency response and radio communication. The article reflects on hardware integration, close collaboration with the product owner, rapid feedback loops and the rewarding experience of developing software that helps save lives.
+</description>
+      <pubDate>Wed, 05 Oct 2022 22:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Career and personal experiences</category>
+      <category>Projects</category>
+    </item>
+    <item>
+      <title>Project Highlight: Access Control</title>
+      <link>https://sundstrom.dev/articles/access-control</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/access-control</guid>
+      <description>A highlight of my personal Access Control project, an IoT-based security system built with Raspberry Pi, C#, .NET and Azure. The article explores its origins, hardware integration, distributed architecture, web and mobile interfaces, and its evolution into an open-source learning project.
+</description>
+      <pubDate>Mon, 15 Nov 2021 23:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Projects</category>
+      <category>.NET</category>
+      <category>Distributed systems</category>
+    </item>
+    <item>
+      <title>Scaling a Monolith - without Microservices</title>
+      <link>https://sundstrom.dev/articles/scaling-a-monolith-without-microservices</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/scaling-a-monolith-without-microservices</guid>
+      <description>An exploration of how monolithic applications can be scaled horizontally without adopting a microservices architecture. The article discusses bounded contexts, modular design, asynchronous messaging and database boundaries as ways to achieve scalability, fault tolerance and maintainability within a single codebase.
+</description>
+      <pubDate>Sun, 05 Sep 2021 22:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Software architecture</category>
+      <category>Distributed systems</category>
+      <category>Software engineering</category>
+      <category>Microservices</category>
+    </item>
+    <item>
+      <title>Docker and Kubernetes</title>
+      <link>https://sundstrom.dev/articles/docker-and-kubernetes-an-introduction</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/docker-and-kubernetes-an-introduction</guid>
+      <description>An introduction to Docker and Kubernetes, explaining containerization, layered images, networking and container orchestration. The article explores how these technologies relate to microservices and distributed applications, and how Kubernetes enables scalable and resilient deployments in production environments.
+</description>
+      <pubDate>Tue, 31 Aug 2021 22:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Distributed systems</category>
+      <category>Docker</category>
+      <category>Kubernetes</category>
+      <category>DevOps</category>
+    </item>
+    <item>
+      <title>Microservices - What are they?</title>
+      <link>https://sundstrom.dev/articles/microservices-what-are-they</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/microservices-what-are-they</guid>
+      <description>An introduction to microservices and the architectural principles behind them, covering service autonomy, bounded contexts, scalability and independent deployment. The article explores both the technical and organizational implications of adopting microservices, emphasizing the mindset rather than the tools or size of individual services.
+</description>
+      <pubDate>Tue, 31 Aug 2021 22:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Distributed systems</category>
+      <category>Software architecture</category>
+      <category>Microservices</category>
+    </item>
+    <item>
+      <title>Introduction to .NET</title>
+      <link>https://sundstrom.dev/articles/introduction-to-dotnet</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/introduction-to-dotnet</guid>
+      <description>An introduction to the .NET platform, its runtime, programming languages, development tools and application frameworks. The article explores the evolution from the Windows-specific .NET Framework to cross-platform .NET, and the ongoing unification of the ecosystem from a 2021 perspective.
+</description>
+      <pubDate>Sat, 24 Apr 2021 22:00:00 GMT</pubDate>
+      <dc:creator>Marina Sundström</dc:creator>
+      <dc:language>en</dc:language>
+      <category>.NET</category>
+      <category>C#</category>
+    </item>
+    <item>
+      <title>JavaScript interop in .NET on WebAssembly</title>
+      <link>https://sundstrom.dev/articles/js-interop-in-dotnet-wasm</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/js-interop-in-dotnet-wasm</guid>
+      <description>An exploration of JavaScript interoperability in .NET on WebAssembly using Blazor, covering bidirectional method invocation, object references and DOM manipulation. The article also examines early developments in the Mono WebAssembly SDK and the potential for .NET bindings to browser APIs as envisioned in 2019.
+</description>
+      <pubDate>Sat, 19 Oct 2019 22:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Web development</category>
+      <category>.NET</category>
+      <category>WebAssembly</category>
+      <category>JavaScript</category>
+      <category>Blazor</category>
+    </item>
+    <item>
+      <title>Introduction to Blazor</title>
+      <link>https://sundstrom.dev/articles/introduction-to-blazor</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/introduction-to-blazor</guid>
+      <description>An introduction to Blazor from its early days in 2019, exploring its origins, component model, Razor syntax and rendering architecture. The article compares client-side WebAssembly and server-side hosting models, demonstrating how developers can build interactive web applications using C# and .NET.
+</description>
+      <pubDate>Wed, 29 May 2019 22:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Web development</category>
+      <category>.NET</category>
+      <category>Blazor</category>
+      <category>WebAssembly</category>
+    </item>
+    <item>
+      <title>Explaining WebAssembly</title>
+      <link>https://sundstrom.dev/articles/explaining-webassembly</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/explaining-webassembly</guid>
+      <description>An introduction to WebAssembly from a 2019 perspective, exploring its origins, execution model and role as a portable compilation target. The article discusses JavaScript interoperability, supported programming languages, practical use cases and the potential of WebAssembly beyond the browser.
+</description>
+      <pubDate>Fri, 24 May 2019 22:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Web development</category>
+      <category>WebAssembly</category>
+    </item>
+    <item>
+      <title>Hello, World!</title>
+      <link>https://sundstrom.dev/articles/hello-world</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/hello-world</guid>
+      <description>The first post on my blog, marking the beginning of my writing journey with a simple welcome message and a C# code sample.
+</description>
+      <pubDate>Sun, 23 Sep 2018 22:00:00 GMT</pubDate>
+      <dc:language>en</dc:language>
+      <category>Career and personal experiences</category>
+      <category>C#</category>
+    </item>
+  </channel>
+</rss>

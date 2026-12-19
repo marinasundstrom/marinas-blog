@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Marina Sundström – Artiklar</title>
+    <link>https://sundstrom.dev/articles/</link>
+    <description>Artiklar om mjukvaruutveckling, AI och teknik.</description>
+    <atom:link href="https://sundstrom.dev/rss.sv.xml" rel="self" type="application/rss+xml" />
+    <language>sv</language>
+    <item>
+      <title>Hur jag använder AI som kreativt redskap</title>
+      <link>https://sundstrom.dev/articles/hur-jag-anvander-ai-som-kreativt-redskap</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/hur-jag-anvander-ai-som-kreativt-redskap</guid>
+      <description>Utifrån mina erfarenheter av programvaruutveckling beskriver jag hur jag använder AI som en integrerad del av mitt kreativa arbetssätt. Jag reflekterar kring iterativ utveckling, kognitiv belastning, tekniskt utforskande och automatisering av utvecklingsprocessen, samt AI:s roll i lärande och kommunikation. Jag beskriver också hur mitt sätt att arbeta med AI speglar det arbetssätt jag värdesätter i gemensamma utvecklingssammanhang.
+</description>
+      <pubDate>Tue, 15 Dec 2026 23:00:00 GMT</pubDate>
+      <dc:creator>Marina Sundström</dc:creator>
+      <dc:language>sv</dc:language>
+      <category>AI and development</category>
+      <category>Software engineering</category>
+      <category>Creativity</category>
+      <category>Iterative development</category>
+      <category>Product development</category>
+      <category>User experience</category>
+      <category>Software architecture</category>
+      <category>AI agents</category>
+      <category>Learning</category>
+      <category>Collaboration</category>
+      <category>Communication</category>
+      <category>Cognitive load</category>
+      <category>Automated testing</category>
+    </item>
+    <item>
+      <title>AI, utvecklarens drivkrafter och branschens kompetensförsörjning</title>
+      <link>https://sundstrom.dev/articles/ai-och-branschens-kompetensforsorjning</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/ai-och-branschens-kompetensforsorjning</guid>
+      <description>Utifrån mina erfarenheter av programvaruutveckling och självständigt tekniskt utforskande reflekterar jag kring utvecklares drivkrafter och hur AI förändrar förutsättningarna för lärande och kompetensutveckling. Jag diskuterar nyutexaminerades väg in i branschen, betydelsen av en gedigen teknisk grund och arbetsplatsens roll i lärandet, samt spänningen mellan kortsiktig leveransförmåga och långsiktig kompetensförsörjning.
+</description>
+      <pubDate>Mon, 14 Dec 2026 23:00:00 GMT</pubDate>
+      <dc:creator>Marina Sundström</dc:creator>
+      <dc:language>sv</dc:language>
+      <category>AI and development</category>
+      <category>Software engineering</category>
+      <category>Education</category>
+      <category>Learning</category>
+      <category>Competence development</category>
+      <category>Organization</category>
+    </item>
+    <item>
+      <title>Att arbeta iterativt – bortom den enskilda uppgiften</title>
+      <link>https://sundstrom.dev/articles/att-arbeta-iterativt</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/att-arbeta-iterativt</guid>
+      <description>Utifrån mina erfarenheter av programvaruutveckling och egna projekt reflekterar jag kring värdet av ett agilt och iterativt arbetssätt och hur uppgiftscentrerad utveckling kan begränsa detta. Jag diskuterar betydelsen av ett gemensamt produktfokus, utvecklarnas mandat och hur AI kan minska den kognitiva belastningen och skapa utrymme för utveckling på en högre abstraktionsnivå.
+</description>
+      <pubDate>Mon, 14 Dec 2026 23:00:00 GMT</pubDate>
+      <dc:creator>Marina Sundström</dc:creator>
+      <dc:language>sv</dc:language>
+      <category>AI and development</category>
+      <category>Software engineering</category>
+      <category>Agile</category>
+      <category>Iterative development</category>
+      <category>Product development</category>
+      <category>Abstraction</category>
+      <category>Organization</category>
+      <category>Team collaboration</category>
+      <category>Developer autonomy</category>
+      <category>Cognitive load</category>
+      <category>AI</category>
+    </item>
+    <item>
+      <title>När AI möter etablerade utvecklingsorganisationer</title>
+      <link>https://sundstrom.dev/articles/nar-ai-moter-etablerade-utvecklingsorganisationer</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/nar-ai-moter-etablerade-utvecklingsorganisationer</guid>
+      <description>Utifrån mina erfarenheter av programvaruutveckling och mitt eget utforskande av AI reflekterar jag kring vad tekniken skulle kunna bidra med i etablerade utvecklingsteam och befintliga programvarusystem. Jag utforskar möjligheterna till förändrade arbetssätt, ökad verksamhetsförståelse och tydligare ansvarsområden, samt de tekniska, organisatoriska och mänskliga utmaningar som en sådan omställning kan innebära.
+</description>
+      <pubDate>Sun, 06 Dec 2026 23:00:00 GMT</pubDate>
+      <dc:creator>Marina Sundström</dc:creator>
+      <dc:language>sv</dc:language>
+      <category>AI and development</category>
+      <category>Software engineering</category>
+      <category>Agile</category>
+      <category>Organization</category>
+    </item>
+    <item>
+      <title>Mina erfarenheter av Azure</title>
+      <link>https://sundstrom.dev/articles/my-experiences-with-azure</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/my-experiences-with-azure</guid>
+      <description>I denna artikel berättar jag om min resa som systemutvecklare med Azure, från mina första experiment till mina erfarenheter av att bygga molnbaserade och distribuerade system, både i yrkeslivet och genom egna projekt.
+</description>
+      <pubDate>Sat, 05 Dec 2026 23:00:00 GMT</pubDate>
+      <dc:creator>Marina Sundström</dc:creator>
+      <dc:language>sv</dc:language>
+      <category>Software architecture</category>
+      <category>Distributed systems</category>
+      <category>Azure</category>
+      <category>Cloud</category>
+    </item>
+    <item>
+      <title>Min resa med AI</title>
+      <link>https://sundstrom.dev/articles/min-resa-med-ai</link>
+      <guid isPermaLink="true">https://sundstrom.dev/articles/min-resa-med-ai</guid>
+      <description>En personlig berättelse om hur jag genom mina egna projekt har utforskat AI och successivt förändrat mitt sätt att utveckla programvara.
+</description>
+      <pubDate>Fri, 04 Dec 2026 23:00:00 GMT</pubDate>
+      <dc:creator>Marina Sundström</dc:creator>
+      <dc:language>sv</dc:language>
+      <category>AI and development</category>
+      <category>Career and personal experiences</category>
+    </item>
+  </channel>
+</rss>

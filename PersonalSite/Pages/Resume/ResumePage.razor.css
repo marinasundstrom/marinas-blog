@@ -14,8 +14,8 @@
     font-size: clamp(1.45rem, 1.1rem + 1vw, 1.8rem);
 }
 
-/* Shared layout for experience, education and standalone project entries. */
-.resume-hint {
+/* Shared layout for experience, education and project entries. */
+.resume-page ::deep .resume-hint {
     font-size: .875rem;
     color: var(--bs-secondary-color);
     margin-bottom: 1rem;

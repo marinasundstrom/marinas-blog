@@ -175,6 +175,8 @@
                 {
                     "id": "0:My Pages",
                     "title": "Mina sidor – Customer self-service portal",
+                    "selected": true,
+                    "selectedOrder": 1,
                     "influencedBy": {
                         "independent:yourbrand": "I drew on YourBrand’s application structure when setting up the portal.",
                         "independent:yourbrand-cloud": "I drew on what I learned about Blazor’s static server-side rendering during the storefront rewrite when I set up Mina sidor.",
@@ -403,6 +405,8 @@
                 {
                     "id": "1:GDPR data retention service",
                     "title": "GDPR data retention service",
+                    "selected": true,
+                    "selectedOrder": 7,
                     "contexts": {
                         "Regulatory requirements": {},
                         "Defined technical responsibility": {
@@ -512,6 +516,8 @@
             "projects": [
                 {
                     "title": "CDON Marketplace – Product pages",
+                    "selected": true,
+                    "selectedOrder": 5,
                     "contexts": {
                         "Small team": {},
                         "Kanban": {},
@@ -693,6 +699,8 @@
             "projects": [
                 {
                     "title": "Apartment ownership transfer",
+                    "selected": true,
+                    "selectedOrder": 9,
                     "contexts": {
                         "Small team": {},
                         "Cross-team collaboration": {
@@ -934,6 +942,8 @@
                 {
                     "id": "0:Commerce and business platform",
                     "title": "Commerce and business management platform",
+                    "selected": true,
+                    "selectedOrder": 3,
                     "highlightedRelationships": [
                         "clientCaseFor:reverse"
                     ],
@@ -1323,6 +1333,8 @@
                 {
                     "id": "0:PlantMaster",
                     "title": "PlantMaster",
+                    "selected": true,
+                    "selectedOrder": 10,
                     "contexts": {
                         "SAFe": {},
                         "Industrial systems": {},
@@ -1548,6 +1560,8 @@
                 {
                     "id": "0:Physical access control",
                     "title": "Axis Door Controller – Web interface",
+                    "selected": true,
+                    "selectedOrder": 11,
                     "startDate": "2017-05",
                     "endDate": "2018-04",
                     "contexts": {
@@ -2302,6 +2316,8 @@
             "projects": [
                 {
                     "title": "BLIS Messenger",
+                    "selected": true,
+                    "selectedOrder": 13,
                     "screenshots": [
                         {
                             "src": "/assets/blis.png",
@@ -3087,6 +3103,8 @@
             "link": "https://marinasundstrom.github.io/raven/",
             "timelineHighlight": true,
             "title": "Raven",
+            "selected": true,
+            "selectedOrder": 4,
             "contexts": {
                 "Developer tooling": {},
                 "AI-assisted development": {
@@ -3245,6 +3263,8 @@
             ],
             "timelineHighlight": true,
             "title": "YourBrand",
+            "selected": true,
+            "selectedOrder": 8,
             "contexts": {
                 "Business systems": {},
                 "Commerce platforms": {},
@@ -3417,6 +3437,8 @@
             "link": "https://marinasundstrom.github.io/CloudShell/",
             "timelineHighlight": true,
             "title": "CloudShell",
+            "selected": true,
+            "selectedOrder": 2,
             "contexts": {
                 "Developer tooling": {},
                 "AI-assisted development": {
@@ -3546,6 +3568,8 @@
             ],
             "link": "https://marinasundstrom.github.io/MyServiceBus/",
             "title": "MyServiceBus",
+            "selected": true,
+            "selectedOrder": 6,
             "contexts": {
                 "Messaging middleware": {
                     "comment": "I built a common messaging API for .NET and Java applications to send and receive messages through different brokers."
@@ -5465,6 +5489,8 @@
                 }
             ],
             "title": "Chat App",
+            "selected": true,
+            "selectedOrder": 12,
             "type": "Independent",
             "subtitle": "Real-time messaging application",
             "startDate": "2023",

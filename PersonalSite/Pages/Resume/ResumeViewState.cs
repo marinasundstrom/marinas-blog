@@ -1,3 +1,4 @@
+using PersonalSite.Pages.Resume.Projects;
 using PersonalSite.Pages.Resume.Skills;
 
 namespace PersonalSite.Pages.Resume;
@@ -7,9 +8,10 @@ internal sealed class ResumeViewState
 {
     public ExperienceMode ExperienceView { get; set; }
     public bool ShowAllRoles { get; set; }
-    public bool GroupProjectsByType { get; set; }
+    public ExperienceProjectType? IndividualProjectType { get; set; }
     public bool HighlightedProjectsFirst { get; set; }
-    public bool ShowAllProjects { get; set; }
+    public ProjectMode ProjectView { get; set; }
+    public HashSet<(ProjectMode View, ExperienceProjectType Type)> ExpandedProjectGroups { get; } = [];
     // Previously opened entries need their nested details in place before scroll restoration.
     public HashSet<string> LoadedDetails { get; } = [];
     public SkillCatalog? Catalog { get; set; }
@@ -20,3 +22,5 @@ internal sealed class ResumeViewState
 }
 
 internal enum ExperienceMode { Selected, Concrete, Employments, All }
+
+internal enum ProjectMode { Selected, Work, Individual }

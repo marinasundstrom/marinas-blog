@@ -134,6 +134,14 @@ public class ExperienceProject
     [JsonPropertyName("current")]
     public bool Current { get; set; }
 
+    [JsonPropertyName("selected")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Selected { get; set; }
+
+    [JsonPropertyName("selectedOrder")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? SelectedOrder { get; set; }
+
     [JsonPropertyName("highlight")]
     public bool Highlight { get; set; }
 

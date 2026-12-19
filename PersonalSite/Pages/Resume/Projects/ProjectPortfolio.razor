@@ -1,0 +1,157 @@
+@using System.Globalization
+@using System.Linq
+@inject ResumeViewState ViewState
+
+<section class="resume-section">
+    <h2 class="mb-3" id="projects"><ResumeSectionLabel Icon="code">Projects</ResumeSectionLabel></h2>
+    <div class="d-flex flex-wrap align-items-center gap-2 d-print-none">
+        <ResumeViewSwitch Label="Project view" Options="ProjectViews" @bind-Value="ViewState.ProjectView" />
+        @if (ViewState.ProjectView == ProjectMode.Individual)
+        {
+            <select class="form-select form-select-sm w-auto" aria-label="Filter by project type"
+                    @bind="ViewState.IndividualProjectType">
+                <option value="">All types (@individualProjects.Length)</option>
+                @foreach (var type in individualProjects.GroupBy(entry => entry.Type).OrderBy(group => TypeLabel(group.Key)))
+                {
+                    <option value="@type.Key">@TypeLabel(type.Key) (@type.Count())</option>
+                }
+            </select>
+        }
+        else if (ViewState.ProjectView == ProjectMode.Work)
+        {
+            <label class="form-check mb-0">
+                <input type="checkbox" class="form-check-input" @bind="ViewState.HighlightedProjectsFirst" />
+                Highlighted first
+            </label>
+        }
+    </div>
+    <p class="resume-hint mt-2" aria-live="polite">@Hint</p>
+
+    @{
+        var individual = ViewState.ProjectView == ProjectMode.Individual;
+        var highlightedFirst = ViewState.ProjectView == ProjectMode.Work && ViewState.HighlightedProjectsFirst;
+        var groups = VisibleProjects
+            .OrderBy(entry => ViewState.ProjectView == ProjectMode.Selected ? entry.Project.SelectedOrder ?? int.MaxValue : 0)
+            .ThenByDescending(entry => highlightedFirst && entry.Project.Highlight)
+            .ThenByDescending(entry => entry.Current)
+            .ThenByDescending(entry => entry.EndDate ?? entry.StartDate, StringComparer.Ordinal)
+            .ThenByDescending(entry => entry.StartDate, StringComparer.Ordinal)
+            .ThenBy(entry => entry.Project.Title, StringComparer.OrdinalIgnoreCase)
+            .GroupBy(entry => individual ? entry.Type : ExperienceProjectType.Unspecified)
+            .ToArray();
+    }
+    @if (groups.Length == 0)
+    {
+        <p class="resume-meta">@(ViewState.ProjectView == ProjectMode.Selected ? "No projects have been selected yet. Browse Work or Individual to see more projects." : "No projects in this view.")</p>
+    }
+    else
+    {
+        @foreach (var group in groups)
+        {
+            var key = (ViewState.ProjectView, group.Key);
+            var expanded = ViewState.ExpandedProjectGroups.Contains(key);
+            @if (individual)
+            {
+                <h3 class="h5 mt-4">@TypeLabel(group.Key) <span class="text-body-secondary">(@group.Count())</span></h3>
+            }
+            @foreach (var entry in expanded ? group : group.Take(PreviewCount))
+            {
+                <ResumeProjectView @key="entry" Model="@entry.Project" Role="@entry.Role"
+                                   Origin="@entry.Origin" FallbackPeriod="@entry.FallbackPeriod"
+                                   ShowType="@(!individual)"
+                                   FallbackType="@(ViewState.ProjectView == ProjectMode.Selected ? entry.FallbackType : null)" />
+            }
+            <ResumeListToggle Remaining="@(group.Count() - PreviewCount)" Expanded="@expanded"
+                              ExpandedChanged="value => SetExpanded(key, value)" />
+        }
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public IEnumerable<Experience> Roles { get; set; } = [];
+    [Parameter, EditorRequired] public IEnumerable<StandaloneProject> Projects { get; set; } = [];
+
+    [Parameter, EditorRequired] public int PreviewCount { get; set; }
+
+    private static readonly (ProjectMode, string)[] ProjectViews =
+    [
+        (ProjectMode.Selected, "Selected"),
+        (ProjectMode.Work, "Work"),
+        (ProjectMode.Individual, "Individual")
+    ];
+
+    private void SetExpanded((ProjectMode View, ExperienceProjectType Type) key, bool expanded)
+    {
+        if (expanded) ViewState.ExpandedProjectGroups.Add(key);
+        else ViewState.ExpandedProjectGroups.Remove(key);
+    }
+
+    private ProjectEntry[] workProjects = [];
+    private ProjectEntry[] individualProjects = [];
+    private ProjectEntry[] selectedProjects = [];
+
+    protected override void OnParametersSet()
+    {
+        workProjects = Roles.SelectMany(role => role.Projects
+            .Select(project => new ProjectEntry(project, Role: role))).ToArray();
+
+        individualProjects = Projects
+            .Select(project => new ProjectEntry(project)).ToArray();
+
+        // Sub-projects remain nested in Individual, but can be selected in their own right.
+        selectedProjects = workProjects.Concat(individualProjects)
+            .Concat(Projects.SelectMany(parent => parent.Projects
+                .Select(child => new ProjectEntry(child, Parent: parent))))
+            .Where(entry => entry.Project.Selected)
+            .ToArray();
+    }
+
+    private static string TypeLabel(ExperienceProjectType type) =>
+        type.Label() is { } label ? $"{label}s" : "Other projects";
+
+    private ProjectEntry[] VisibleProjects => ViewState.ProjectView switch
+    {
+        ProjectMode.Work => workProjects,
+        ProjectMode.Individual when ViewState.IndividualProjectType is { } type =>
+            individualProjects.Where(entry => entry.Type == type).ToArray(),
+        ProjectMode.Individual => individualProjects,
+        _ => selectedProjects
+    };
+
+    private string Hint => ViewState.ProjectView switch
+    {
+        ProjectMode.Work => "Projects undertaken through employment and client assignments.",
+        ProjectMode.Individual => "Independent, educational and other standalone projects.",
+        _ => "A selection of projects across professional and individual software development."
+    };
+
+    private sealed record ProjectEntry(ExperienceProject Project, Experience? Role = null, StandaloneProject? Parent = null)
+    {
+        public string FallbackType => Role is null ? "Individual project" : "Work project";
+        public string? Origin => Role?.Company ?? Parent?.Title;
+        public ExperienceProjectType Type => Project.Type;
+
+        // Only inherit dates when the project has no period of its own.
+        private bool HasOwnPeriod => Project.FormatPeriod() is not null;
+        private string? RoleStart => Role?.StartDate is DateTime start
+            ? start.ToString("yyyy-MM", CultureInfo.InvariantCulture) : null;
+        private string? RoleEnd => Role?.EndDate is DateTime end
+            ? end.ToString("yyyy-MM", CultureInfo.InvariantCulture) : null;
+        public bool Current => HasOwnPeriod ? Project.Current
+            : Parent is not null ? Parent.Current : Role is not null && Role.EndDate is null;
+        public string? StartDate => HasOwnPeriod ? Project.StartDate : Parent?.StartDate ?? RoleStart;
+        public string? EndDate => HasOwnPeriod ? Project.EndDate : Parent?.EndDate ?? RoleEnd;
+
+        public string? FallbackPeriod => Parent?.FormatPeriod() ?? FormatRolePeriod();
+
+        private string? FormatRolePeriod()
+        {
+            if (Role is null)
+                return null;
+
+            var start = RoleStart;
+            var end = Role.EndDate is null ? "Present" : RoleEnd;
+            return start is null ? end : end is null || start == end ? start : $"{start} – {end}";
+        }
+    }
+}

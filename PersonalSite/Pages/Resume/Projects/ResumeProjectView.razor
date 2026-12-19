@@ -1,7 +1,7 @@
 @inject ResumeViewState ViewState
 @using PersonalSite.Markdown
 
-@{ var projectTypeLabel = ShowType ? Model.Type.Label() : null; }
+@{ var projectTypeLabel = ShowType ? Model.Type.Label() ?? FallbackType : null; }
 
 <details class="resume-item resume-project-item">
     <summary class="resume-row" @onclick="() => ViewState.LoadedDetails.Add(NodeId)">
@@ -23,11 +23,15 @@
             {
                 <span class="resume-meta">@Model.Subtitle</span>
             }
+            @if (!string.IsNullOrWhiteSpace(Origin))
+            {
+                <span class="resume-meta">@Origin</span>
+            }
             @if (!string.IsNullOrWhiteSpace(Model.BusinessArea))
             {
                 <span class="project-business-area">@Model.BusinessArea</span>
             }
-            @if (Model.FormatPeriod() is { } period)
+            @if ((Model.FormatPeriod() ?? FallbackPeriod) is { } period)
             {
                 <span class="resume-meta">@period</span>
             }
@@ -108,6 +112,11 @@
         : CompetencyGraphBuilder.WorkProjectId(Role, Model);
 
     [Parameter] public bool ShowType { get; set; } = true;
+
+    // The portfolio supplies context that is already visible in nested role/project lists.
+    [Parameter] public string? FallbackType { get; set; }
+    [Parameter] public string? Origin { get; set; }
+    [Parameter] public string? FallbackPeriod { get; set; }
 
     [Parameter, EditorRequired]
     public ExperienceProject Model { get; set; } = null!;

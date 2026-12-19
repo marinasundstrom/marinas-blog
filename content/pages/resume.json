@@ -3105,7 +3105,7 @@
             "timelineHighlight": true,
             "title": "Raven",
             "selected": true,
-            "selectionReason": "When I read a program, I want to be able to tell where a value might be missing or an operation might fail. I’m building a .NET language and compiler so I can try out those ideas in programs I write myself.",
+            "selectionReason": "I developed my own programming language and compiler for .NET to learn about compiler and language design and to test new ideas.",
             "selectedOrder": 4,
             "contexts": {
                 "Developer tooling": {},

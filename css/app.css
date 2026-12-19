@@ -449,3 +449,40 @@ hr {
 .graph-node-preview .skill-level-expanded {
   margin-block: 0 var(--space-2);
 }
+
+/* Specialization overview: keep proficiency with the name, not the evidence count. */
+.graph-info .graph-specializations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-6);
+  list-style: none;
+  padding-inline-start: 0;
+}
+.graph-info .graph-specializations > li {
+  display: block;
+  min-width: 0;
+  border-top: 1px solid var(--site-rule);
+  padding-block: var(--space-3);
+}
+.graph-info .graph-specialization-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem var(--space-2);
+}
+.graph-info .graph-specialization-name {
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.graph-info .graph-specialization-count {
+  display: block;
+  margin-block-start: .25rem;
+  color: var(--bs-secondary-color);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.5;
+}
+@media (max-width: 767.98px) {
+  .graph-info .graph-specializations { grid-template-columns: minmax(0, 1fr); }
+}

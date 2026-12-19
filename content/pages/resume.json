@@ -2544,7 +2544,8 @@
                         "HTML": {
                             "description": "Evaluated HTML-based mobile client approaches."
                         },
-                        "Agile Development": {}
+                        "Agile Development": {},
+                        "Metro UI": {}
                     },
                     "educationId": "bth-software-engineering",
                     "courseworkReason": "I worked on the charging prototype with Ericsson as part of my Software Engineering studies at Blekinge Institute of Technology.",
@@ -4850,6 +4851,62 @@
             }
         },
         {
+            "id": "university-windows-phone",
+            "title": "Unofficial university app",
+            "subtitle": "University website content on Windows Phone",
+            "type": "Exploration",
+            "startDate": "2010",
+            "endDate": "2010",
+            "description": "I began developing an unofficial Windows Phone app for Blekinge Institute of Technology, combining Metro UI with the university’s visual identity.",
+            "longDescription": "After getting my first Windows Phone in 2010, I began developing an unofficial app for Blekinge Institute of Technology. I organised content into sections corresponding to those on the university’s website and recall exploring the use of content feeds. I had ideas for extending the application beyond what I had the technical experience to implement at the time.",
+            "contexts": {
+                "Prototyping": {}
+            },
+            "skills": {
+                "Windows Phone": {
+                    "keySkill": true
+                },
+                "Mobile development": {
+                    "keySkill": true
+                },
+                "User Experience": {
+                    "description": "I adapted existing website content and branding to the Metro design language."
+                },
+                "Frontend development": {},
+                "Metro UI": {}
+            }
+        },
+        {
+            "id": "community-windows-phone",
+            "title": "Community and podcast app",
+            "subtitle": "Feed-based content and media on Windows Phone",
+            "type": "Independent",
+            "startDate": "2013",
+            "endDate": "2013",
+            "description": "I built a Metro-style Windows Phone app for an online community, retrieving content feeds and loading podcast media.",
+            "longDescription": "I developed a Windows Phone application for an online community. The interface followed the Metro design language and brought content from the community’s feeds into a mobile application, including a podcast feed and its associated media.",
+            "contexts": {},
+            "skills": {
+                "Windows Phone": {
+                    "keySkill": true
+                },
+                "Mobile development": {
+                    "keySkill": true
+                },
+                "User Experience": {
+                    "description": "I presented community content using the Metro design language."
+                },
+                "Frontend development": {},
+                "Metro UI": {},
+                "Content Feed Integration": {
+                    "keySkill": true
+                },
+                "System Integration": {
+                    "description": "I retrieved community and podcast feeds and loaded associated media."
+                }
+            }
+        },
+        {
             "id": "local-news-reader",
             "title": "Local news reader",
             "subtitle": "An unpublished app for Windows 8 and Windows Phone",
@@ -4889,7 +4946,8 @@
                 "Windows": {
                     "description": "I also built the reader for Windows 8."
                 },
-                "System Integration": {}
+                "System Integration": {},
+                "Metro UI": {}
             }
         },
         {
@@ -4931,7 +4989,8 @@
                 },
                 "SQL Server": {},
                 "Geofencing": {},
-                "Location-based services": {}
+                "Location-based services": {},
+                "Metro UI": {}
             }
         },
         {

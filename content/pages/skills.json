@@ -1153,7 +1153,7 @@
         "Windows Phone": {
             "Level": 2,
             "Description": "A discontinued Microsoft mobile operating system and application platform.",
-            "Summary": "I worked on the electric vehicle charging prototype at Ericsson and built two independent apps, a local news reader and a location-based tour guide.",
+            "Summary": "I began exploring Windows Phone in 2010 with an unofficial university app, built a native payment prototype at Ericsson in 2012, and developed independent news, community and podcast, and location-based tour guide apps in 2013.",
             "Contexts": [
                 "Professional",
                 "Independent"
@@ -1161,8 +1161,16 @@
             "RelatedSkills": {
                 "Mobile development": {
                     "Type": "UsedFor"
+                },
+                "Metro UI": {
+                    "Type": "Related"
                 }
-            }
+            },
+            "FirstDocumentedYear": 2010,
+            "LastDocumentedYear": 2013,
+            "stacks": [
+                "dotnet-mobile"
+            ]
         },
         "Roslyn": {
             "Level": 3,
@@ -1953,6 +1961,23 @@
             "Link": {
                 "Title": "Specification",
                 "Href": "https://www.w3.org/TR/soap12-part1/"
+            }
+        },
+        "Content Feed Integration": {
+            "Description": "Retrieving and presenting syndicated content from external feeds in an application.",
+            "Summary": "I retrieved community and podcast feeds in a Windows Phone app and loaded associated media.",
+            "Contexts": [
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2013,
+            "LastDocumentedYear": 2013,
+            "RelatedSkills": {
+                "System Integration": {
+                    "Type": "SpecializationOf"
+                },
+                "Mobile development": {
+                    "Type": "UsedFor"
+                }
             }
         }
     },
@@ -4065,13 +4090,13 @@
         "User Experience": {
             "Level": 4,
             "Description": "The overall experience of interacting with a product, including usability, accessibility and usefulness.",
-            "Summary": "Designed user-facing workflows for desktop, web and mobile applications, including iterative UX design with AI agents in CloudShell, evaluating layouts, information hierarchies and interaction patterns.",
+            "Summary": "Designed user-facing workflows for desktop, web and mobile applications, including iterative UX design with AI agents in CloudShell, evaluating layouts, information hierarchies and interaction patterns. My early mobile projects explored adapting website branding and content to the Metro design language.",
             "Contexts": [
                 "Professional",
                 "Independent"
             ],
             "LastDocumentedYear": 2026,
-            "FirstDocumentedYear": 2011,
+            "FirstDocumentedYear": 2010,
             "RelatedSkills": {
                 "Product Engineering": {
                     "Type": "UsedFor"
@@ -4102,7 +4127,7 @@
         "Frontend development": {
             "Level": 4,
             "Description": "Developing the user-facing presentation and interaction layers of software.",
-            "Summary": "Built web and desktop interfaces using Blazor, WPF, JavaScript and other UI frameworks.",
+            "Summary": "Built web, desktop and mobile interfaces using Blazor, WPF, JavaScript, Windows Phone and other UI frameworks.",
             "RelatedSkills": {
                 "Full-Stack Development": {
                     "Type": "PartOf"
@@ -4148,8 +4173,8 @@
         "Mobile development": {
             "Level": 4,
             "Description": "Building software for mobile devices and their operating systems.",
-            "Summary": "I built mobile apps with Xamarin.Forms, Cordova and Windows Phone technologies, and later explored Blazor Hybrid with .NET MAUI.",
-            "FirstDocumentedYear": 2012,
+            "Summary": "I began exploring native mobile development on Windows Phone in 2010, later building mobile apps with Cordova and Xamarin.Forms and exploring Blazor Hybrid with .NET MAUI.",
+            "FirstDocumentedYear": 2010,
             "LastDocumentedYear": 2025,
             "Contexts": [
                 "Professional",
@@ -4283,6 +4308,27 @@
                 }
             },
             "FirstDocumentedYear": 2016
+        },
+        "Metro UI": {
+            "Description": "Microsoft’s design language used in Windows Phone and Windows 8, emphasizing typography and content-focused layouts.",
+            "Summary": "I used the Metro design language in my early Windows Phone applications, including an unofficial university app, a native payment prototype at Ericsson, a local news reader, a community and podcast app, and a location-based tour guide.",
+            "Contexts": [
+                "Professional",
+                "Independent"
+            ],
+            "FirstDocumentedYear": 2010,
+            "LastDocumentedYear": 2013,
+            "RelatedSkills": {
+                "Windows Phone": {
+                    "Type": "Related"
+                },
+                "User Experience": {
+                    "Type": "Related"
+                }
+            },
+            "stacks": [
+                "dotnet-mobile"
+            ]
         }
     },
     "Tools": {

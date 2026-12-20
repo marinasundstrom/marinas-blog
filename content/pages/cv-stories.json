@@ -1080,5 +1080,24 @@
             "I built the interface in Blazor WebAssembly and used SignalR for real-time communication with the ASP.NET Core backend. I organised the application around features and wrote tests for its logic and integrations.",
             "In August 2024, I closed the standalone project and merged it into YourBrand."
         ]
+    },
+    "cloudshell-dashboard-design": {
+        "title": "Keeping the CloudShell dashboard consistent as it grew",
+        "topics": [
+            "User experience",
+            "AI-assisted development"
+        ],
+        "projects": [
+            "independent:cloudshell"
+        ],
+        "skills": [
+            "User Experience",
+            "OpenAI Codex",
+            "AI-integrated Software Engineering"
+        ],
+        "paragraphs": [
+            "When I started CloudShell, I had a picture of how I wanted people to use the dashboard. I also had ideas about how the platform underneath it should be structured. As I chose each new feature, I described the interaction I had in mind and gave Codex the technical direction it needed. I left much of the implementation to the agent, tried the result and gave it feedback. The design took shape that way, one feature at a time.",
+            "Lately I’ve been spending more time looking at the dashboard as a whole. I asked Codex to go through every view and check whether similar interactions worked the same way across pages. I wanted someone who had learned their way around one view to be able to use that experience in the next."
+        ]
     }
 }

@@ -3576,14 +3576,14 @@
                     "description": "Developed an idiomatic Python launcher SDK for defining application resource graphs."
                 },
                 "AI-integrated Software Engineering": {
-                    "description": "Integrated AI agents into the platform's design and development process, including collaborative UX exploration, architectural reasoning, iterative implementation, structured task delegation and verification of UI behaviour. Guided design decisions through continuous dialogue, feedback and evaluation of implemented solutions."
+                    "description": "I set the direction for each feature and reviewed the agent’s implementation as the dashboard and underlying platform evolved."
                 },
                 "Iterative Development": {},
                 "OpenAI ChatGPT": {
                     "description": "I used ChatGPT to explore technical questions and discuss implementation approaches."
                 },
                 "OpenAI Codex": {
-                    "description": "I used Codex to assist with implementation and verification."
+                    "description": "I used Codex to implement features and review interactions across dashboard views."
                 },
                 "Domain Modelling": {
                     "description": "I modelled resources, dependencies and resource providers for the control plane."
@@ -3600,7 +3600,8 @@
                 "ASP.NET Core",
                 "Infrastructure as Code"
             ],
-            "repository": "https://github.com/marinasundstrom/CloudShell"
+            "repository": "https://github.com/marinasundstrom/CloudShell",
+            "selectedStory": "cloudshell-dashboard-design"
         },
         {
             "id": "myservicebus",

@@ -488,7 +488,7 @@ const sectionIcons = {
     "Employer": "briefcase", "Client company": "briefcase", "Consulting employer": "briefcase",
     "How I got hired": "person", "How I got the assignment": "person",
     "Professional roles": "briefcase", "Positions and projects": "briefcase", "Roles on projects": "code",
-    "Skills used in this role": "layers", "Roles where I used this skill": "briefcase",
+    "Work contexts in this role": "people", "Skills used in this role": "layers", "Roles where I used this skill": "briefcase",
     "Specializations": "layers", "Where I used this skill": "briefcase", "Positions": "briefcase",
     "Client assignments": "briefcase", "Consulting assignments": "briefcase",
     "Positions in this industry": "briefcase", "Work in this context": "briefcase",
@@ -2775,6 +2775,26 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 setMode(expanded);
             } else {
                 renderSkills(false);
+            }
+        }
+        if (selected.type === "role") {
+            const performedOn = new Set(connections
+                .filter(edge => edge.type === "roleAssignment" && edge.assignment?.performed)
+                .map(edge => edge.source.id));
+            const counts = d3.rollups(
+                articleEdges.filter(edge => edge.type === "context" && performedOn.has(edge.source.id)),
+                edges => new Set(edges.map(edge => edge.source.id)).size,
+                edge => edge.target.label
+            ).sort(([a, aCount], [b, bCount]) => bCount - aCount || a.localeCompare(b));
+            if (counts.length) {
+                const section = body.append("section").attr("class", "graph-wide");
+                sectionHeading(section.append("div").attr("class", "graph-group-heading").node(), "Work contexts in this role");
+                const links = section.append("div").attr("class", "graph-tags");
+                for (const [context, count] of counts) {
+                    const query = new URLSearchParams({ role: selected.label, context });
+                    links.append("a").attr("class", "graph-reference").attr("href", "/cv/match?" + query)
+                        .text(`${context} (${count})`);
+                }
             }
         }
         // Keep role and project activities after project lists, before skills.

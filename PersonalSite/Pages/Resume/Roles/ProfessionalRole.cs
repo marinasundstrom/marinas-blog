@@ -1,6 +1,7 @@
 namespace PersonalSite.Pages.Resume;
 
-public record ProfessionalRole(string Name, string Description, string[]? Aliases = null, string[]? RelatedRoles = null);
+public record ProfessionalRole(string Name, string Description, string[]? Aliases = null, string[]? RelatedRoles = null,
+    string? LongDescription = null);
 
 public record RoleAssignment(string? Description = null, bool? FormallyAssigned = null, bool? Performed = null,
     bool? EmergedInformally = null, RoleResponsibility[]? Responsibilities = null, string? Scope = null,

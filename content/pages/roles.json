@@ -10,7 +10,8 @@
     },
     "consultant": {
         "name": "Consultant",
-        "description": "Brings expertise to a client engagement, working with the client to understand its needs and deliver an agreed piece of work."
+        "description": "Brings expertise to a client engagement, working with the client to understand its needs and deliver an agreed piece of work.",
+        "longDescription": "My title was consultant. On some assignments, I worked as a contractor within the client’s development team. I joined through a consulting company and worked alongside the client’s engineers to build and maintain their software.\n\nSometimes I was brought in for experience with a particular technology. On other assignments, I got to know the product over time and contributed as part of the team."
     },
     "backend-developer": {
         "name": "Backend Developer",

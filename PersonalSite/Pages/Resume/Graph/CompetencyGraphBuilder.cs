@@ -88,7 +88,8 @@ public static class CompetencyGraphBuilder
         }
 
         foreach (var (key, role) in resume.RoleCatalog)
-            AddNode(new GraphNode($"role:{key}", role.Name, "role", Description: role.Description, RoleAliases: role.Aliases));
+            AddNode(new GraphNode($"role:{key}", role.Name, "role", Description: role.Description, RoleAliases: role.Aliases,
+                Article: role.LongDescription is null ? null : new ArticleDetails(LongDescription: role.LongDescription)));
 
         foreach (var (key, role) in resume.RoleCatalog)
         foreach (var related in role.RelatedRoles ?? [])

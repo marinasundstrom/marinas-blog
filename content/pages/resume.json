@@ -1178,6 +1178,7 @@
                     "roleAssignments": {
                         "software-architect": {
                             "performed": true,
+                            "formallyAssigned": false,
                             "description": "I designed how client websites would use a shared platform for orders, subscriptions, deliveries and invoices.",
                             "skills": [
                                 "Software Architecture",

@@ -1,5 +1,9 @@
 {
     "projectLinks": {
+        "independent:access-control": {
+            "label": "Watch an RFID scan trigger a phone notification",
+            "sampleKey": "access-control-push"
+        },
         "independent:neoclr": {
             "label": "Explore Raven unions and intersections on neoCLR",
             "url": "https://github.com/marinasundstrom/neoCLR/tree/main/samples/structural-values"

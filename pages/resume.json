@@ -520,7 +520,7 @@
                 {
                     "title": "CDON Marketplace – Product pages",
                     "selected": true,
-                    "selectionReason": "Ahead of Black Friday, shoppers needed more information about advertised discounts. I carried a new price field through the product update pipeline so we could display it on the product page.",
+                    "selectionReason": "When a marketplace shows a discount, which price should shoppers compare it with? I carried a new price field through the product update pipeline so it could be displayed on the product page.",
                     "selectedOrder": 5,
                     "contexts": {
                         "Small team": {},
@@ -537,7 +537,7 @@
                         }
                     },
                     "description": "I developed features for CDON’s product pages and extended the Azure-based pipeline that supplied them with product information.",
-                    "longDescription": "Black Friday was approaching when I started working at CDON in November 2022. New regulations around the advertising of discounts meant that we needed to display additional pricing information on product pages.\n\nWhat might appear to be a small change on a website involved several parts of the underlying system. Before a new price could appear on a product page, it had to make its way through the pipeline that processed product updates.\n\nI worked across that pipeline and the storefront, using Azure Functions, ASP.NET Core and Razor Pages.",
+                    "longDescription": "At CDON, I remember Black Friday coming up in discussions about the rules for advertising discounts. One question was which price shoppers should see alongside the discounted price.\n\nWhat might appear to be a small change on a website involved several parts of the underlying system. Before a new price could appear on a product page, it had to make its way through the pipeline that processed product updates.\n\nI worked across that pipeline and the storefront, using Azure Functions, ASP.NET Core and Razor Pages.",
                     "achievements": [
                         {
                             "title": "Product data contracts",

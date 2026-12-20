@@ -452,3 +452,41 @@ test("CV presentation toggles skill levels and languages in preview and print", 
     assert.equal(await languageSection.count(), 0);
     assert.deepEqual(await cvEntries(page).allInnerTexts(), selected);
 });
+
+test("role pages distinguish direct assignments, project evidence and preferences", async t => {
+    const page = await open(t, "/");
+    await page.route("**/pages/resume.json", route => route.fulfill({ json: {
+        profile: { location: "", email: "", jobSearch: { active: true, preferences: "" }, preferredRoleIds: ["consultant"] },
+        experience: [{
+            title: "Test position", company: "Example", startDate: "2020-01-01", endDate: "2020-12-31",
+            roleAssignments: { consultant: { performed: true }, "technical-lead": { formallyAssigned: true } },
+            projects: [{
+                id: "example", title: "Example project", skills: { "C#": {}, Blazor: {} },
+                roleAssignments: { "backend-developer": {
+                    performed: true, emergedInformally: true, skills: ["C#"],
+                    responsibilities: [{ description: "Maintain the test endpoint.", actuallyHeld: true }]
+                } }
+            }]
+        }], education: [], projects: []
+    } }));
+    await page.goto("/cv");
+    const held = page.getByRole("region", { name: "Roles I’ve held" });
+    await held.getByRole("link", { name: /Backend Developer/ }).waitFor();
+    assert.equal(await held.getByRole("link").count(), 2);
+    assert.equal(await held.getByRole("link", { name: /Technical Lead/ }).count(), 0);
+    await page.getByRole("navigation", { name: "CV navigation" }).getByRole("link", { name: "Roles", exact: true }).click();
+    await page.getByRole("heading", { name: "Roles of interest" }).waitFor();
+    await page.getByRole("link", { name: /Backend Developer/ }).click();
+    const article = page.locator("article.graph-info");
+    await article.getByRole("heading", { name: "Contextual assignments" }).waitFor();
+    await article.locator("summary").filter({ hasText: "Assignment details" }).click();
+    assert.match(await article.innerText(), /Maintain the test endpoint/);
+    assert.match(await article.innerText(), /Held in practice/);
+    assert.doesNotMatch(await article.innerText(), /Not formally assigned|Blazor/);
+    await article.getByRole("link", { name: "Example project" }).click();
+    await article.getByRole("heading", { name: "Professional roles" }).waitFor();
+    await page.goto("/cv/graph/experience/example-2020-01-01-test-position");
+    await article.getByRole("heading", { name: "Roles documented in projects" }).waitFor();
+    assert.equal(await article.getByRole("link", { name: "Via Example project" }).count(), 1);
+    assert.equal(await article.getByRole("link", { name: "Consultant", exact: true }).count(), 1);
+});

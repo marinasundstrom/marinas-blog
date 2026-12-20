@@ -106,7 +106,7 @@ weight of an equally common topic. Ties favor the same language, then newer post
 
 ## CV views and profile
 
-Use CV (`/cv`), Graph (`/cv/graph`), Timeline (`/cv/timeline`) and Match (`/cv/match`)
+Use CV (`/cv`), Roles (`/cv/roles`), Graph (`/cv/graph`), Timeline (`/cv/timeline`) and Match (`/cv/match`)
 for new site links. Graph articles use `/cv/graph/{kind}/{slug}`. Older links
 under `/cv/interactive` and bookmarks for `/cv/competency-graph` and `/cv/explore`
 redirect in the browser, preserving query parameters and fragments.
@@ -134,6 +134,38 @@ For experiences, work projects and standalone projects, write a short
 when the graph article needs more context. It replaces the short text on the
 article, so it should stand on its own. Separate paragraphs with `\n\n`.
 If the longer text is missing or blank, the article uses `description`.
+
+## Professional roles
+
+The [role catalog](content/pages/roles.json) defines professional functions by stable, lowercase, hyphenated ID.
+A definition can have aliases and related role IDs. Position titles stay free text. In `resume.json`,
+add reviewed `roleAssignments` to an experience or project, keyed by catalog ID. Standalone projects use the same structure.
+For example, the following illustrates the format with fictional data:
+
+```json
+{
+  "roleAssignments": {
+    "backend-developer": {
+        "description": "Worked on a reporting API.",
+        "performed": true,
+        "emergedInformally": true,
+        "scope": "Reporting API",
+        "responsibilities": [
+            { "description": "Maintain the report endpoint.", "actuallyHeld": true }
+        ],
+        "contributions": ["Added an export endpoint."],
+        "skills": ["ASP.NET Core"]
+    }
+  }
+}
+```
+
+Record `formallyAssigned`, `performed` and `emergedInformally` independently. Each responsibility can record
+`formallyAssigned`, `actuallyHeld` and an `explanation`. Omit unknown values. Use `mandate` for decision authority.
+Only explicitly listed skills on a performed assignment with matching skill evidence on its owner appear as role competencies.
+The CV summary lists performed roles once, between highlighted skills and work contexts.
+The Roles view links to the graph article for each definition. Experience pages distinguish their own assignments from project evidence.
+Optional `profile.preferredRoleIds` display separately during an active job search. Preferences do not create assignments.
 
 ## CV work contexts
 

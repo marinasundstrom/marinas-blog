@@ -2517,6 +2517,20 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     font-size: .8em;
     vertical-align: baseline;
 }
+
+.project-dot[b-wn7wq9f9m3] {
+    align-self: flex-start;
+    flex: none;
+    width: .625rem;
+    height: .625rem;
+    margin-top: .4rem;
+    border-radius: 50%;
+    background: #c276a0;
+}
+
+.project-dot.work[b-wn7wq9f9m3] { background: #9575bd; }
+.project-dot.education[b-wn7wq9f9m3] { background: #72849e; }
+.project-dot.open-source[b-wn7wq9f9m3] { background: #d0793c; }
 /* /Pages/Resume/ResumeContainer.razor.rz.scp.css */
 .resume-container[b-znm5ycdx5b] {
     --cv-reading-width: 57.5rem;
@@ -2773,8 +2787,8 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     font-size: clamp(1.45rem, 1.1rem + 1vw, 1.8rem);
 }
 
-/* Shared layout for experience, education and standalone project entries. */
-.resume-hint[b-duje4fbsg8] {
+/* Shared layout for experience, education and project entries. */
+.resume-page[b-duje4fbsg8]  .resume-hint {
     font-size: .875rem;
     color: var(--bs-secondary-color);
     margin-bottom: 1rem;

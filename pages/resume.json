@@ -175,6 +175,10 @@
                 {
                     "id": "0:My Pages",
                     "title": "Mina sidor – Customer self-service portal",
+                    "selectionReason": "I drew on earlier work with Blazor and BankID to help build the replacement customer portal. I turned the design into reusable components and helped write tests for the sign-in flow.",
+                    "selected": true,
+                    "selectedStory": "solid-my-pages",
+                    "selectedOrder": 1,
                     "influencedBy": {
                         "independent:yourbrand": "I drew on YourBrand’s application structure when setting up the portal.",
                         "independent:yourbrand-cloud": "I drew on what I learned about Blazor’s static server-side rendering during the storefront rewrite when I set up Mina sidor.",
@@ -325,7 +329,7 @@
             "current": false,
             "selectedOrder": 3,
             "selectedStory": "mapping-telavox",
-            "selectionReason": "I worked on a business-critical Java application shared across several products and teams. I mapped its modules and dependencies and built the messaging infrastructure for a GDPR data retention service.",
+            "selectionReason": "I worked on customer accounts and service provisioning in a Java application shared across several products. I mapped its modules and dependencies so colleagues could trace how a change in one part might affect another.",
             "startDate": "2023-03-27",
             "endDate": "2023-12-27",
             "description": "I developed features for customer accounts and service provisioning in Telavox’s core Java application and helped build a service for coordinating the deletion of personal data across business systems.",
@@ -403,6 +407,9 @@
                 {
                     "id": "1:GDPR data retention service",
                     "title": "GDPR data retention service",
+                    "selected": true,
+                    "selectionReason": "A colleague worked out which customer records were due for deletion. I built the Java messaging layer that let our service send deletion requests to the systems holding those records.",
+                    "selectedOrder": 7,
                     "contexts": {
                         "Regulatory requirements": {},
                         "Defined technical responsibility": {
@@ -512,6 +519,9 @@
             "projects": [
                 {
                     "title": "CDON Marketplace – Product pages",
+                    "selected": true,
+                    "selectionReason": "Ahead of Black Friday, shoppers needed more information about advertised discounts. I carried a new price field through the product update pipeline so we could display it on the product page.",
+                    "selectedOrder": 5,
                     "contexts": {
                         "Small team": {},
                         "Kanban": {},
@@ -662,14 +672,14 @@
                     "comment": "I helped colleagues debug messages exchanged with services developed by other teams."
                 },
                 "Modernization": {
-                    "comment": "Worked with legacy database imports and service integrations for the new ownership-transfer process."
+                    "comment": "I implemented backend logic for the new ownership-transfer service."
                 },
                 "Business process automation": {},
                 "Working within established architecture": {
                     "comment": "I worked within an established microservice architecture and shared service conventions."
                 },
                 "Integration with existing systems": {
-                    "comment": "I imported existing database records and integrated our service with shared services."
+                    "comment": "I connected the ownership-transfer service to shared services maintained by other teams."
                 }
             },
             "employmentType": "Contract",
@@ -683,7 +693,7 @@
             "current": false,
             "startDate": "2022-04-20",
             "endDate": "2022-09-12",
-            "description": "I worked on apartment ownership transfers as part of HSB’s business systems modernisation programme, integrating existing data and services developed by other teams.",
+            "description": "I worked on apartment ownership transfers as part of HSB’s business systems modernisation programme, developing the backend service used by our frontend team.",
             "longDescription": "My assignment at HSB was my first substantial professional experience of developing applications for Azure. Several teams were working in parallel to replace existing business systems with a new architecture based on microservices.\n\nOur team was responsible for the service handling apartment ownership transfers. We worked with an Angular frontend and an ASP.NET Core backend, integrating with shared services and data from existing systems.\n\nSome of the architectural ideas were already familiar to me through YourBrand. I had worked with asynchronous messaging and MassTransit in my own projects. At HSB, I got to see how those technologies were used in a much larger development organisation.",
             "skills": {
                 "Entity Framework Core": {},
@@ -693,6 +703,9 @@
             "projects": [
                 {
                     "title": "Apartment ownership transfer",
+                    "selected": true,
+                    "selectionReason": "I implemented the backend logic for apartment ownership transfers and connected the service to other teams’ services. The frontend developers used our API to build the transfer workflow.",
+                    "selectedOrder": 9,
                     "contexts": {
                         "Small team": {},
                         "Cross-team collaboration": {
@@ -705,11 +718,11 @@
                             "comment": "I worked within an established microservice architecture and shared service conventions."
                         },
                         "Integration with existing systems": {
-                            "comment": "I imported existing database records and integrated our service with shared services."
+                            "comment": "I connected the ownership-transfer service to shared services maintained by other teams."
                         }
                     },
-                    "description": "I worked on integrating HSB’s apartment ownership transfer service with existing databases and other services in its new business system.",
-                    "longDescription": "Transferring ownership of an apartment was one of several business processes being modernised at HSB. Our team was responsible for the application supporting that process.\n\nMuch of the backend had already been designed by the time I came on board. My work involved importing records from existing databases and integrating our service with other parts of the system, including shared services for customer information.\n\nEach team developed its own services, and much of the communication between them was asynchronous. This also influenced how we worked together when developing and testing new functionality.",
+                    "description": "I developed the backend for apartment ownership transfers and the API used by the Angular frontend.",
+                    "longDescription": "Transferring ownership of an apartment was one of several business processes being modernised at HSB. Our team was responsible for the application supporting that process.\n\nMuch of the backend had already been designed by the time I came on board. I implemented the transfer logic within that architecture. Our service used shared services for customer information and exposed an API that the frontend developers called from Angular.\n\nEach team developed its own services, and much of the communication between them was asynchronous. This also influenced how we worked together when developing and testing new functionality.",
                     "achievements": [
                         {
                             "title": "Service messaging",
@@ -735,21 +748,14 @@
                             "description": "I used MassTransit in the application code to send and receive messages over Azure Service Bus."
                         },
                         "System Integration": {
-                            "description": "Worked on legacy database imports and service integrations for apartment ownership transfer.",
+                            "description": "I integrated the transfer service with other teams’ services.",
                             "keySkill": true
                         },
                         "SQL Server": {
                             "keySkill": true
                         },
                         "Backend development": {
-                            "description": "Contributed to backend services for apartment ownership transfer."
-                        },
-                        "Database Integration": {
-                            "description": "Imported records from existing databases into the modern business system.",
-                            "keySkill": true
-                        },
-                        "Data Import and Export": {
-                            "description": "Imported legacy database records."
+                            "description": "I implemented the transfer logic behind the API used by the frontend team."
                         },
                         "Distributed Systems": {
                             "description": "I integrated the team’s service with services developed by other teams."
@@ -934,6 +940,10 @@
                 {
                     "id": "0:Commerce and business platform",
                     "title": "Commerce and business management platform",
+                    "selectionReason": "I built a shared platform that connected each client’s website to the orders, deliveries and invoices behind it. For a window-cleaning business, I modelled subscriptions so each recurring visit generated a new delivery against the original order.",
+                    "selected": true,
+                    "selectedStory": "recurring-orders",
+                    "selectedOrder": 3,
                     "highlightedRelationships": [
                         "clientCaseFor:reverse"
                     ],
@@ -1323,6 +1333,9 @@
                 {
                     "id": "0:PlantMaster",
                     "title": "PlantMaster",
+                    "selected": true,
+                    "selectionReason": "I helped bring two versions of PlantMaster back into one codebase. With customers already running the software, I also worked with a colleague on tools to upgrade their databases.",
+                    "selectedOrder": 10,
                     "contexts": {
                         "SAFe": {},
                         "Industrial systems": {},
@@ -1548,6 +1561,9 @@
                 {
                     "id": "0:Physical access control",
                     "title": "Axis Door Controller – Web interface",
+                    "selected": true,
+                    "selectionReason": "As the door controller gained support for more hardware, installers needed a way to configure it. I extended the controller’s built-in web interface so they could choose lock settings and authentication methods.",
+                    "selectedOrder": 11,
                     "startDate": "2017-05",
                     "endDate": "2018-04",
                     "contexts": {
@@ -1728,6 +1744,10 @@
                         {
                             "title": "Protected search results",
                             "description": "I used Windows authentication to retrieve protected results through the search API."
+                        },
+                        {
+                            "title": "Search result presentation",
+                            "description": "I built the frontend components that displayed results according to the classifications returned by the search API."
                         }
                     ],
                     "skills": {
@@ -2302,6 +2322,10 @@
             "projects": [
                 {
                     "title": "BLIS Messenger",
+                    "selected": true,
+                    "selectionReason": "During my internship, I built a Windows application that operators could use to send messages to emergency personnel and control equipment. I tested it with a product specialist who knew the hardware.",
+                    "selectedStory": "testing-blis-messenger",
+                    "selectedOrder": 13,
                     "screenshots": [
                         {
                             "src": "/assets/blis.png",
@@ -2361,6 +2385,10 @@
                         {
                             "title": "Hardware testing",
                             "description": "I tested Messenger with the product specialist, comparing the text we sent with what arrived on a TETRA radio or POCSAG pager."
+                        },
+                        {
+                            "title": "Desktop application structure",
+                            "description": "I built the MVVM infrastructure for Messenger, including a small container that supplied dependencies to the application’s components."
                         }
                     ]
                 },
@@ -2597,6 +2625,12 @@
             },
             "industries": [
                 "Healthcare"
+            ],
+            "achievements": [
+                {
+                    "title": "API for the cardiac care prototype",
+                    "description": "I built the server-side logic and the API that the iOS developers used to connect their application to the prototype."
+                }
             ]
         }
     ],
@@ -2971,11 +3005,11 @@
             "link": "https://marinasundstrom.github.io/neoCLR/",
             "title": "neoCLR",
             "type": "Independent",
-            "subtitle": "An experimental managed runtime written in Rust",
+            "subtitle": "Exploring runtime support for new language features",
             "startDate": "2026-09",
             "current": true,
-            "description": "I built an experimental runtime in Rust to explore how .NET-style programs execute and manage memory.",
-            "longDescription": "I started neoCLR to try out ideas about how a runtime should handle values and references. In one experiment, I made values the default and required explicit references. Writing programs that way convinced me to bring back the distinction between value types and reference types. I also use the runtime as an experimental target for the Raven compiler.",
+            "description": "I started neoCLR, an experimental runtime in Rust, to explore how a runtime could better support the language features I was designing for Raven.",
+            "longDescription": "I was working on unions, type unions and type intersections in Raven when I started wondering what I could do if I designed the runtime as well as the language. What would it take to support those features directly? That question led me to start neoCLR, an experimental runtime in Rust.\n\nAt first I directed a coding agent to build a small language called Neo so I could try out the runtime. As the work progressed, I realised I could target neoCLR directly from the Raven compiler. Raven is now the language of neoCLR’s built-in class library. Developing that library also helps me decide what to change in Raven.\n\nOne early experiment was to let the programmer choose whether an object lived on the stack or the heap. That raised another question for me. If I passed a reference to that object into a function, should I have to say so explicitly at the call site? Trying both ideas made me think about how much a programmer should have to keep track of just to call a function.\n\nI use Rust to build neoCLR, but the language I want to write applications in is a managed one. I like being able to pass an object to a method in .NET without having to think about where it lives. I moved away from explicit allocation and brought back the distinction between value types and reference types. That experience helped me decide where I want to push the CLR’s design. I’m particularly interested in what the runtime could do to support unions and intersections.",
             "repositorySkills": [
                 "Rust",
                 "Virtual machines"
@@ -2997,7 +3031,19 @@
                 "OpenAI Codex": {
                     "description": "I used Codex to assist with implementation and verification."
                 }
-            }
+            },
+            "achievements": [
+                {
+                    "title": "Bytecode verification",
+                    "description": "I built checks for stack types, local variable initialisation and return values in neoIL programs."
+                }
+            ],
+            "integratesWith": {
+                "independent:raven": "Raven is the language of neoCLR’s built-in class library, and its compiler targets neoCLR. I develop the compiler and runtime together."
+            },
+            "highlightedRelationships": [
+                "integratesWith"
+            ]
         },
         {
             "id": "checkedexceptions",
@@ -3070,7 +3116,13 @@
                 "Static Analysis",
                 "C#"
             ],
-            "repository": "https://github.com/marinasundstrom/CheckedExceptions"
+            "repository": "https://github.com/marinasundstrom/CheckedExceptions",
+            "achievements": [
+                {
+                    "title": "Exception contracts",
+                    "description": "I used C# attributes to declare which exceptions a method could throw and built control-flow analysis to check the method body against that declaration."
+                }
+            ]
         },
         {
             "id": "raven",
@@ -3087,6 +3139,10 @@
             "link": "https://marinasundstrom.github.io/raven/",
             "timelineHighlight": true,
             "title": "Raven",
+            "selected": true,
+            "selectionReason": "After building smaller compilers, I wanted to give a language of my own the kind of tooling I enjoyed in C#. With Raven, I’m exploring how one compiler can support both building a program and working on it in the editor.",
+            "selectedStory": "raven-language-design",
+            "selectedOrder": 4,
             "contexts": {
                 "Developer tooling": {},
                 "AI-assisted development": {
@@ -3107,7 +3163,7 @@
             "current": true,
             "highlight": true,
             "description": "I’m building a programming language for .NET, along with its compiler, SDK and developer tools.",
-            "longDescription": "Raven is a programming language I’m building for .NET. Alongside the compiler, I’m developing the tools I use to write and test Raven programs, including an editor extension and a playground that runs in the browser.\n\nI wanted to see how my ideas about language design would feel when I sat down to write a program. One question I keep coming back to is how to tell from the code that a value might be missing or an operation might fail.",
+            "longDescription": "Raven is a programming language I’m building for .NET. Alongside the compiler, I’m developing the tools I use to write and test Raven programs, including an editor extension and a playground that runs in the browser.\n\nI’d already built parsers and compilers before Raven. What I’d long dreamed of building was the kind of experience I knew from writing C# with Roslyn, where the compiler also helps the editor understand the program as I type. With Raven, I get to explore how those pieces fit together for a language of my own.\n\nI also use Raven in neoCLR, my experimental runtime. Its built-in class library is written in Raven. When something is awkward to express in the library, it gives me a concrete case to work through. That helps me decide which language features to focus on next and what the compiler needs to support.",
             "skills": {
                 "C#": {},
                 ".NET": {
@@ -3225,6 +3281,12 @@
                         }
                     ]
                 }
+            ],
+            "achievements": [
+                {
+                    "title": "Building with the .NET SDK",
+                    "description": "I integrated the Raven compiler with MSBuild so developers could build and run Raven projects with the familiar dotnet build and dotnet run commands."
+                }
             ]
         },
         {
@@ -3245,6 +3307,10 @@
             ],
             "timelineHighlight": true,
             "title": "YourBrand",
+            "selected": true,
+            "selectionReason": "Building a commerce platform for clients left me with ideas I wanted time to explore. I brought my product catalogue and finance projects together and built out the path from a customer placing an order to the business invoicing it.",
+            "selectedStory": "bringing-apps-together",
+            "selectedOrder": 8,
             "contexts": {
                 "Business systems": {},
                 "Commerce platforms": {},
@@ -3417,6 +3483,9 @@
             "link": "https://marinasundstrom.github.io/CloudShell/",
             "timelineHighlight": true,
             "title": "CloudShell",
+            "selectionReason": "I wanted developers to be able to describe an application in code and see how its services fit together in a self-hosted dashboard. I shaped the platform and its interactions, directing Codex through implementation and reviewing how each new feature felt alongside the rest.",
+            "selected": true,
+            "selectedOrder": 2,
             "contexts": {
                 "Developer tooling": {},
                 "AI-assisted development": {
@@ -3507,14 +3576,14 @@
                     "description": "Developed an idiomatic Python launcher SDK for defining application resource graphs."
                 },
                 "AI-integrated Software Engineering": {
-                    "description": "Integrated AI agents into the platform's design and development process, including collaborative UX exploration, architectural reasoning, iterative implementation, structured task delegation and verification of UI behaviour. Guided design decisions through continuous dialogue, feedback and evaluation of implemented solutions."
+                    "description": "I set the direction for each feature and reviewed the agent’s implementation as the dashboard and underlying platform evolved."
                 },
                 "Iterative Development": {},
                 "OpenAI ChatGPT": {
                     "description": "I used ChatGPT to explore technical questions and discuss implementation approaches."
                 },
                 "OpenAI Codex": {
-                    "description": "I used Codex to assist with implementation and verification."
+                    "description": "I used Codex to implement features and review interactions across dashboard views."
                 },
                 "Domain Modelling": {
                     "description": "I modelled resources, dependencies and resource providers for the control plane."
@@ -3531,7 +3600,8 @@
                 "ASP.NET Core",
                 "Infrastructure as Code"
             ],
-            "repository": "https://github.com/marinasundstrom/CloudShell"
+            "repository": "https://github.com/marinasundstrom/CloudShell",
+            "selectedStory": "cloudshell-dashboard-design"
         },
         {
             "id": "myservicebus",
@@ -3546,6 +3616,9 @@
             ],
             "link": "https://marinasundstrom.github.io/MyServiceBus/",
             "title": "MyServiceBus",
+            "selected": true,
+            "selectionReason": "How much application code would I need to change if I switched message brokers? I built versions of the same messaging framework for Java and .NET to explore that question.",
+            "selectedOrder": 6,
             "contexts": {
                 "Messaging middleware": {
                     "comment": "I built a common messaging API for .NET and Java applications to send and receive messages through different brokers."
@@ -3670,7 +3743,13 @@
                 "API Design",
                 "Distributed Systems"
             ],
-            "repository": "https://github.com/marinasundstrom/MyServiceBus"
+            "repository": "https://github.com/marinasundstrom/MyServiceBus",
+            "achievements": [
+                {
+                    "title": "Testing against cloud brokers",
+                    "description": "I used Codex to run complete messaging flows against Azure Service Bus and Amazon SQS, checking that the framework and its broker integrations worked together on the actual services."
+                }
+            ]
         },
         {
             "id": "access-control",
@@ -5465,6 +5544,9 @@
                 }
             ],
             "title": "Chat App",
+            "selected": true,
+            "selectionReason": "A technical assessment gave me a reason to take my chat application further. I built live messaging with Blazor and SignalR, then later brought it into YourBrand so people could use chat within the business system.",
+            "selectedOrder": 12,
             "type": "Independent",
             "subtitle": "Real-time messaging application",
             "startDate": "2023",

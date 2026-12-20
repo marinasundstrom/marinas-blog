@@ -25,7 +25,7 @@ async function match(t, terms) {
     const page = await open(t, "/cv/match");
     await page.getByRole("button", { name: "Check requirements" }).click();
     await page.locator("#interests").fill(terms);
-    await page.getByRole("button", { name: "Find examples" }).click();
+    await page.getByRole("search").getByRole("button", { name: "Check requirements" }).click();
     await page.locator(".work-example").first().waitFor();
     return page;
 }
@@ -597,7 +597,7 @@ test("discovery is the default and carries partial matches into a CV without ass
 
 test("shared Match tabs survive reload and browser history", async t => {
     const page = await open(t, "/cv/match?tab=tailor");
-    const active = name => page.getByRole("button", { name, exact: true }).getAttribute("aria-pressed");
+    const active = name => page.getByRole("group", { name: "Choose a view" }).getByRole("button", { name, exact: true }).getAttribute("aria-pressed");
     assert.equal(await active("Tailor CV"), "true");
     await page.getByRole("button", { name: "Check requirements" }).click();
     await page.waitForURL("**/cv/match?tab=requirements");
@@ -751,4 +751,68 @@ test("Consultant skill shortcuts narrow assignments and restore the broader resu
     assert.equal(params.has("skill"), false);
     assert.equal(params.get("scope"), "professional");
     assert.equal(params.get("role"), "Consultant");
+});
+
+test("skill-filtered results lead with the skill note and fall back to the project summary", async t => {
+    const page = await open(t, "/cv/match?role=Consultant&skill=MassTransit");
+    const result = title => page.locator(".assignment-projects .work-example").filter({ hasText: title });
+    const hsb = result("Apartment ownership transfer");
+    await hsb.waitFor();
+    assert.match(await hsb.locator(":scope > p").first().innerText(), /I used MassTransit in the application code/);
+    await page.goto("/cv/match?role=Consultant&skill=MFC");
+    const cellavision = result("Automated blood-cell analysis");
+    await cellavision.waitFor();
+    assert.match(await cellavision.locator(":scope > p").first().innerText(), /I developed features in the C\+\+ desktop application/);
+});
+
+test("Consultant skill survives all three views and can be removed while editing a shared CV", async t => {
+    const page = await open(t, "/cv/match?role=Consultant&scope=professional");
+    await page.setViewportSize({ width: 390, height: 844 });
+    const modes = page.getByRole("group", { name: "Choose a view" });
+    const criteria = page.locator("#match-criteria");
+    const chip = criteria.getByRole("button", { name: "Remove MFC skill filter" });
+    await page.locator(".assignment-skills summary").click();
+    await page.getByRole("button", { name: "MFC, 1 assignment" }).click();
+    await chip.waitFor();
+    await modes.getByRole("button", { name: "Check requirements" }).click();
+    await chip.waitFor();
+    await page.getByRole("search").getByRole("button", { name: "Check requirements" }).click();
+    await page.getByText("2 of 2 requirements documented.").waitFor();
+    await page.getByRole("button", { name: "Create tailored CV" }).click();
+    const shared = await open(t, page.url());
+    await shared.getByRole("button", { name: "Edit criteria" }).click();
+    const sharedChip = shared.locator("#match-criteria").getByRole("button", { name: "Remove MFC skill filter" });
+    await sharedChip.waitFor();
+    assert.match(await shared.locator(".cv-focus-summary").innerText(), /MFC/);
+    await sharedChip.click();
+    assert.equal(new URL(shared.url()).searchParams.has("skill"), false);
+    assert.doesNotMatch(await shared.locator(".cv-focus-summary").innerText(), /MFC/);
+    await shared.getByRole("button", { name: "Search the CV" }).click();
+    await shared.getByText("10 matching assignments", { exact: true }).waitFor();
+    await page.goto("/cv/match?tab=tailor&q=MFC");
+    await page.getByText("1 of 1 matching entry selected", { exact: true }).waitFor();
+});
+
+test("editing skills keeps the Match header stable across all three views", async t => {
+    const page = await open(t, "/cv/match?q=Blazor");
+    await page.setViewportSize({ width: 390, height: 844 });
+    const modes = page.getByRole("group", { name: "Choose a view" });
+    const tabsTop = () => modes.evaluate(el => Math.round(el.getBoundingClientRect().top + scrollY));
+    for (const view of ["Search the CV", "Check requirements", "Tailor CV"]) {
+        await modes.getByRole("button", { name: view }).click();
+        await page.locator(".report").waitFor();
+        if (view === "Tailor CV") await page.getByRole("button", { name: "Edit criteria" }).click();
+        const top = await tabsTop();
+        const input = page.locator("#interests");
+        await input.fill("Blazor, Az");
+        await page.getByRole("listbox").getByRole("option").first().click();
+        assert.equal(await tabsTop(), top);
+        assert.equal(await page.locator(".match-intro").count(), 0);
+        if (view === "Tailor CV") assert.ok(await page.locator(".cv-focus-summary").isVisible());
+        await input.press("Enter");
+        await page.locator(".report").waitFor();
+        assert.equal(await tabsTop(), top);
+    }
+    await page.getByRole("button", { name: "Clear", exact: true }).click();
+    await page.locator(".match-intro").waitFor();
 });

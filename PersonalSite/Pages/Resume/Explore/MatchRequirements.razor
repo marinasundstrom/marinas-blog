@@ -11,7 +11,7 @@
         {
             <div class="selection-summary">
                 <span role="status">
-                    @selected.Length of @matches.Length @(groups == null ? "selected" : "entries selected")
+                    @selected.Length of @matches.Length @(groups == null ? "selected" : matches.Length == 1 ? "entry selected" : "entries selected")
                     @if (selectedSamples.Length > 0)
                     {
                         <text> · @selectedSamples.Length @(selectedSamples.Length == 1 ? "work sample" : "work samples")</text>
@@ -104,12 +104,7 @@
     }
     @if (groups != null && !Page.checking)
     {
-        @if (Page.AssignmentSkill is { } selectedSkill)
-        {
-            <button type="button" class="context-chip" aria-label="Remove @selectedSkill skill filter"
-                    @onclick="() => Page.SetAssignmentSkill(null)">@selectedSkill <span aria-hidden="true">×</span></button>
-        }
-        else if (report.AssignmentSkills.Length > 0)
+        @if (Page.AssignmentSkill == null && report.AssignmentSkills.Length > 0)
         {
             <div class="assignment-skills">
                 <h3 class="h6">Filter assignments by skill</h3>

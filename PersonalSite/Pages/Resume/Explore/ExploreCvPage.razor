@@ -8,7 +8,8 @@
 
 <ResumeContainer Ready="@(search is not null)" Title="Match" CurrentPath="@CanonicalPath">
     <article class="explore-cv">
-        @{ var entered = search?.Parse(input) ?? []; }
+        @{ var entered = search?.Parse(input) ?? [];
+           var activeTerms = search?.Parse(string.Join(", ", input, AssignmentSkill)) ?? []; }
         <div class="d-print-none">
             @if (failed)
             {
@@ -23,7 +24,7 @@
             {
                 @* The static form is replaced when WebAssembly starts. Do not accept input until then. *@
                 <fieldset class="chooser" disabled="@(!OperatingSystem.IsBrowser())">
-                    @if (terms.Length == 0)
+                    @if (appliedTerms.Length == 0)
                     {
                         <div class="match-intro">
                             <div class="profile">
@@ -43,17 +44,17 @@
                         <button aria-pressed="@Pressed(!tailor && checking)" @onclick='() => NavigateView("requirements")'>Check requirements</button>
                         <button aria-pressed="@Pressed(tailor)" @onclick='() => NavigateView("tailor")'>Tailor CV</button>
                     </div>
-                    @if (tailor && terms.Length > 0)
+                    @if (tailor && appliedTerms.Length > 0)
                     {
                         <div class="cv-focus-summary">
-                            <span><strong>CV focus</strong> · @string.Join(" · ", terms)</span>
+                            <span><strong>CV focus</strong> · @string.Join(" · ", appliedTerms)</span>
                             <button type="button" class="btn btn-link btn-sm p-0" aria-controls="match-criteria"
                                     aria-expanded="@Pressed(editingCriteria)" @onclick="() => editingCriteria = !editingCriteria">
                                 @(editingCriteria ? "Hide criteria" : "Edit criteria")
                             </button>
                         </div>
                     }
-                    <div id="match-criteria" hidden="@(tailor && terms.Length > 0 && !editingCriteria)">
+                    <div id="match-criteria" hidden="@(tailor && appliedTerms.Length > 0 && !editingCriteria)">
                     <div role="search">
                         <div class="role-filters">
                             <div class="role-search">
@@ -101,10 +102,18 @@
                                 </div>
                             }
                         </div>
+                        @if (AssignmentSkill is { } selectedSkill)
+                        {
+                            <div class="context-picker mb-2">
+                                <span class="search-label">Selected skill</span>
+                                <button type="button" class="context-chip" aria-label="Remove @selectedSkill skill filter"
+                                        @onclick="() => SetAssignmentSkill(null)">@selectedSkill <span aria-hidden="true">×</span></button>
+                            </div>
+                        }
                         <label class="search-label" for="interests">@(checking ? "Which requirements should I check?" : "What experience are you looking for?")</label>
                         <div class="search-row">
                             <SkillInput @bind-Value="input" @bind-Value:after="ClearResults" Complete="search.Complete" Parse="search.Parse" Submit="Run" />
-                            <button class="action" disabled="@(entered.Length == 0 && selectedRole.Length == 0 && selectedContexts.Count == 0)" @onclick="Run">@(tailor ? "Preview CV" : "Find examples")</button>
+                            <button class="action" disabled="@(entered.Length == 0 && selectedRole.Length == 0 && selectedContexts.Count == 0)" @onclick="Run">@(tailor ? "Preview CV" : checking ? "Check requirements" : "Find examples")</button>
                         </div>
                         <small id="hint">@(tailor ? "Change the criteria to update the positions and projects available for your CV." : checking ? "Check each requirement against documented evidence." : "Results matching more of your interests appear first. Use the selectors to narrow your search.") @(OperatingSystem.IsBrowser()
                             ? "Separate terms with commas."
@@ -116,7 +125,7 @@
                             var active = entered.Contains(term, StringComparer.OrdinalIgnoreCase);
                             <button type="button" aria-pressed="@Pressed(active)" @onclick="() => Toggle(term)">@(active ? "✓" : "+") @term</button>
                         }
-                        @if (input.Length > 0 || selectedRole.Length > 0 || selectedContexts.Count > 0)
+                        @if (appliedTerms.Length > 0 || input.Length > 0 || selectedRole.Length > 0 || selectedContexts.Count > 0)
                         {
                             <button @onclick="Reset">Clear</button>
                         }
@@ -168,21 +177,21 @@
                                 </div>
                             }
                         </details>
-                        @if (entered.Any(t => search.Skill(t)?.Article?.Specializations is { Length: > 0 }))
+                        @if (activeTerms.Any(t => search.Skill(t)?.Article?.Specializations is { Length: > 0 }))
                         {
                             <small class="d-block mt-2">Results include work that uses a specialization of a selected skill.</small>
                         }
-                        @if (tailor && entered.Any(t => search.Skill(t) != null))
+                        @if (tailor && activeTerms.Any(t => search.Skill(t) != null))
                         {
                             <div class="selected-skills-heading"><strong>Selected skills</strong><SkillLevelLegend /></div>
                             <ul class="selected-skills">
-                                @foreach (var term in entered)
+                                @foreach (var term in activeTerms)
                                 {
                                     if (search.Skill(term) is not { } skill) continue;
                                     <li class="skill-name">@skill.Label <SkillCategory Name="@skill.Category" /> <SkillLevel Level="@(Convert.ToInt32(skill.Level))" /></li>
                                 }
                             </ul>
-                            var suggestions = search.Suggestions(entered).ToArray();
+                            var suggestions = search.Suggestions(activeTerms).ToArray();
                             @if (suggestions.Length > 0)
                             {
                                 <div class="examples" role="group" aria-label="Related skills">
@@ -196,7 +205,7 @@
                                 </div>
                             }
                         }
-                        @if (checking && entered.Any(t => search.Skill(t) != null))
+                        @if (checking && activeTerms.Any(t => search.Skill(t) != null))
                         {
                             <details @key="tailor" class="minimum-levels" open="@minimums.Values.Any(level => level > 0)">
                                 <summary>Minimum skill levels <small>(optional)</small></summary>
@@ -206,7 +215,7 @@
                                     {
                                         <div class="levels-legend"><SkillLevelLegend /></div>
                                     }
-                                @foreach (var term in entered)
+                                @foreach (var term in activeTerms)
                                 {
                                     if (search.Skill(term) is not { } skill) continue;
                                     <label>
@@ -398,6 +407,16 @@
         @{
             var evidence = term == null ? hit.Evidence.ToArray() : hit.ByTerm[term];
             var notes = evidence.Where(e => !(grouped && e.IsRole && e.Label == "Consultant") && !string.IsNullOrWhiteSpace(e.Note)).OrderByDescending(e => e.IsSkill).ToArray();
+            var skillTerms = term != null ? new[] { term } : AssignmentSkill != null ? new[] { AssignmentSkill } : terms;
+            var searchedSkills = skillTerms.Where(key => search!.Skill(key) != null).ToArray();
+            if (searchedSkills.Length > 0)
+            {
+                notes = searchedSkills.Where(hit.ByTerm.ContainsKey)
+                    .SelectMany(key => hit.ByTerm[key]
+                        .Where(field => field.IsSkill && !string.IsNullOrWhiteSpace(field.Note))
+                        .OrderByDescending(field => field.Label == search!.Skill(key)!.Label))
+                    .DistinctBy(field => field.Note).ToArray();
+            }
             var labels = evidence.Where(e => !e.IsContext && !e.IsRole).Select(e => e.Label).Distinct().ToArray();
         }
         @if (!checking)
@@ -410,7 +429,7 @@
                     <div class="evidence">Matched · @string.Join(" · ", labelsMatched)</div>
                 }
             }
-            @if (notes.Length > 0 && notes.All(note => note.Note != hit.Entry.Node.Description))
+            @if (searchedSkills.Length == 0 && notes.Length > 0 && notes.All(note => note.Note != hit.Entry.Node.Description))
             {
                 <p>@hit.Entry.Node.Description</p>
             }
@@ -419,7 +438,6 @@
         {
             <div class="evidence">@string.Join(" · ", labels)</div>
         }
-        @RoleSkillList(hit)
         @if (notes.Length == 0)
         {
             <p>@hit.Entry.Node.Description</p>
@@ -438,6 +456,7 @@
                 </details>
             }
         }
+        @RoleSkillList(hit)
         <div class="example-actions">
             @if (chooseExamples)
             {
@@ -554,6 +573,7 @@
 
     internal void SetAssignmentSkill(string? skill)
     {
+        if (AssignmentSkill is { } previous && !search!.Parse(input).Contains(previous)) minimums.Remove(previous);
         AssignmentSkill = skill;
         Run();
         StateHasChanged();
@@ -568,6 +588,7 @@
     }
     private CvMatchEngine? engine;
     internal MatchReport? report;
+    private string[] appliedTerms = [];
     internal string[] terms => report?.Terms ?? [];
     internal CvMatch[] matches => report?.Selectable ?? [];
     internal MatchedSample[] samples => report?.Samples ?? [];
@@ -605,7 +626,7 @@
         requireTogether = false;
         included.Clear();
         printFailed = false;
-        foreach (var key in minimums.Keys.Except(search!.Parse(input), StringComparer.OrdinalIgnoreCase).ToArray())
+        foreach (var key in minimums.Keys.Except(search!.Parse(string.Join(", ", input, AssignmentSkill)), StringComparer.OrdinalIgnoreCase).ToArray())
             minimums.Remove(key);
     }
 
@@ -616,6 +637,7 @@
     }
     private void Reset()
     {
+        appliedTerms = [];
         input = "";
         selectedRole = "";
         AssignmentSkill = null;
@@ -655,10 +677,11 @@
         var termsEntered = search!.Parse(input);
         input = string.Join(", ", termsEntered);
         var role = selectedRole.Length == 0 ? null : selectedRole;
-        var query = string.Join(", ", selectedContexts.Append(input));
+        var query = string.Join(", ", selectedContexts.Append(input).Append(AssignmentSkill));
         report = checking
             ? engine!.Evaluate(new(query, professionalOnly, minimums, requireTogether, role))
             : engine!.Search(input, role, selectedContexts, professionalOnly, AssignmentSkill);
+        appliedTerms = report.Terms;
         RefreshSelection();
         focusReport = terms.Length > 0;
     }
@@ -669,7 +692,6 @@
         var wasChecking = checking;
         checking = tab == "requirements" || (tab == "tailor" && checking);
         tailor = tab == "tailor";
-        if (checking) AssignmentSkill = null;
         if (wasChecking != checking || report == null) EvaluateCriteria();
         focusReport = terms.Length > 0;
         UpdateUrl(replace: false);

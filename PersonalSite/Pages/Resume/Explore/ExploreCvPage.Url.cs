@@ -41,7 +41,7 @@ public partial class ExploreCvPage
         checking = Tab == "requirements" || (tailor && Source == "requirements");
         input = Query ?? "";
         selectedRole = Role == null ? "" : search.Role(Role)?.Label ?? "";
-        AssignmentSkill = !checking && selectedRole == "Consultant" && SkillFilter != null ? search.Skill(SkillFilter)?.Label : null;
+        AssignmentSkill = selectedRole == "Consultant" && SkillFilter != null ? search.Skill(SkillFilter)?.Label : null;
         selectedContexts.Clear();
         selectedContexts.AddRange((Contexts ?? []).Select(value => search.Context(value)?.Label)
             .OfType<string>().Distinct());

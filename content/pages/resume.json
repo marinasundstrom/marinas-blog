@@ -3472,6 +3472,10 @@
             "id": "cloudshell",
             "screenshots": [
                 {
+                    "src": "/assets/projects/cloudshell-api-dashboard.png",
+                    "alt": "CloudShell Resource Manager with the API selected, showing its health, endpoint and connections to the frontend, SQL database and settings."
+                },
+                {
                     "src": "/assets/projects/cloudshell-resources.png",
                     "alt": "CloudShell dashboard showing the status of the SignalR frontend, API and container host."
                 },

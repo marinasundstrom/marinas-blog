@@ -102,7 +102,29 @@
             .SelectMany(role => (role.RoleSkills ?? []).Select(skill => (skill, role, entry: match.Entry))))
             .ToLookup(item => item.skill);
     }
-    @if (skillExamples.Count > 0)
+    @if (groups != null && !Page.checking)
+    {
+        @if (Page.AssignmentSkill is { } selectedSkill)
+        {
+            <button type="button" class="context-chip" aria-label="Remove @selectedSkill skill filter"
+                    @onclick="() => Page.SetAssignmentSkill(null)">@selectedSkill <span aria-hidden="true">×</span></button>
+        }
+        else if (report.AssignmentSkills.Length > 0)
+        {
+            <div class="assignment-skills">
+                <h3 class="h6">Filter assignments by skill</h3>
+                @SkillChoices(report.AssignmentSkills.Take(6))
+                @if (report.AssignmentSkills.Length > 6)
+                {
+                    <details>
+                        <summary>More skills (@(report.AssignmentSkills.Length - 6))</summary>
+                        @SkillChoices(report.AssignmentSkills.Skip(6).OrderBy(item => item.Skill, StringComparer.OrdinalIgnoreCase))
+                    </details>
+                }
+            </div>
+        }
+    }
+    else if (skillExamples.Count > 0)
     {
         <details @key="report" class="more-work">
             <summary>Skills used in the matching roles (@skillExamples.Count)</summary>
@@ -259,6 +281,13 @@
     private static string StatusLabel(MatchStatus status) => ExploreCvPage.StatusLabel(status);
     private void ClearSelection() => Page.ClearSelection();
     private RenderFragment WorkExample(CvMatch hit, string? term = null) => Page.WorkExample(hit, term);
+    private RenderFragment SkillChoices(IEnumerable<(string Skill, int Count)> skills) => @<div class="context-picker">
+        @foreach (var (skill, count) in skills)
+        {
+            <button type="button" class="context-chip" aria-label="@($"{skill}, {count} {(count == 1 ? "assignment" : "assignments")}")"
+                    @onclick="() => Page.SetAssignmentSkill(skill)">@skill (@count)</button>
+        }
+    </div>;
     private RenderFragment Assignment(AssignmentGroup group) => @<div class="consultant-assignment">
         @Page.WorkExample(group.Position, grouped: true)
         @if (group.Projects.Length > 0)

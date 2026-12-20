@@ -550,8 +550,18 @@
         focusReport = false;
     }
 
+    internal string? AssignmentSkill { get; private set; }
+
+    internal void SetAssignmentSkill(string? skill)
+    {
+        AssignmentSkill = skill;
+        Run();
+        StateHasChanged();
+    }
+
     private void RoleChanged()
     {
+        AssignmentSkill = null;
         ClearResults();
         Run();
         focusReport = false;
@@ -608,6 +618,7 @@
     {
         input = "";
         selectedRole = "";
+        AssignmentSkill = null;
         selectedContexts.Clear();
         professionalOnly = false;
         sampleChoices.Clear();
@@ -647,7 +658,7 @@
         var query = string.Join(", ", selectedContexts.Append(input));
         report = checking
             ? engine!.Evaluate(new(query, professionalOnly, minimums, requireTogether, role))
-            : engine!.Search(input, role, selectedContexts, professionalOnly);
+            : engine!.Search(input, role, selectedContexts, professionalOnly, AssignmentSkill);
         RefreshSelection();
         focusReport = terms.Length > 0;
     }
@@ -658,6 +669,7 @@
         var wasChecking = checking;
         checking = tab == "requirements" || (tab == "tailor" && checking);
         tailor = tab == "tailor";
+        if (checking) AssignmentSkill = null;
         if (wasChecking != checking || report == null) EvaluateCriteria();
         focusReport = terms.Length > 0;
         UpdateUrl(replace: false);

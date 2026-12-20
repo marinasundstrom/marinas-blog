@@ -532,3 +532,8 @@
 .explore-cv .skill-example { margin: .75rem 0 .75rem 1rem; }
 .explore-cv .skill-example small { display: block; }
 .explore-cv .skill-example p { margin: .25rem 0; }
+
+.explore-cv .assignment-skills { margin-block: 1rem; }
+.explore-cv .assignment-skills details { margin-top: .5rem; }
+.explore-cv .assignment-skills summary { color: var(--site-accent); }
+.explore-cv .assignment-skills details[open] summary { margin-bottom: .5rem; }

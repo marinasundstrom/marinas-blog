@@ -735,3 +735,20 @@ test("Consultant search groups assignment projects and shares independent CV cho
     assert.match(await entries.innerText(), /Automated blood-cell analysis/);
     assert.doesNotMatch(await entries.innerText(), /Roles performed · Consultant/);
 });
+
+test("Consultant skill shortcuts narrow assignments and restore the broader results", async t => {
+    const page = await open(t, "/cv/match?role=Consultant&scope=professional");
+    await page.getByText("10 matching assignments", { exact: true }).waitFor();
+    await page.getByText(/^More skills \(\d+\)$/).click();
+    await page.getByRole("button", { name: "MFC, 1 assignment", exact: true }).click();
+    await page.getByText("1 matching assignment", { exact: true }).waitFor();
+    assert.equal(new URL(page.url()).searchParams.get("skill"), "MFC");
+    await page.reload();
+    await page.locator(".consultant-assignment").getByRole("link", { name: /Automated blood-cell analysis/ }).waitFor();
+    await page.getByRole("button", { name: "Remove MFC skill filter" }).click();
+    await page.getByText("10 matching assignments", { exact: true }).waitFor();
+    const params = new URL(page.url()).searchParams;
+    assert.equal(params.has("skill"), false);
+    assert.equal(params.get("scope"), "professional");
+    assert.equal(params.get("role"), "Consultant");
+});

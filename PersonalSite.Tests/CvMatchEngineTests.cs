@@ -81,6 +81,24 @@ public class CvMatchEngineTests
     }
 
     [Fact]
+    public void ConsultantSkillCountsDistinctAssignmentsAndNarrowsExistingSearch()
+    {
+        var data = CvFixture.Create();
+        var position = data.Document.Experience[0];
+        data.Document.RoleCatalog["consultant"] = new("Consultant", "Client work");
+        position.RoleAssignments["consultant"] = new(Performed: true);
+        position.Skills["Backend"] = new();
+        var engine = new CvMatchEngine(new CvSearch(data));
+
+        var all = engine.Search("", "Consultant", ["Small team"], true);
+        Assert.Contains(("Backend", 1), all.AssignmentSkills);
+        Assert.Contains(("Android", 1), all.AssignmentSkills);
+        var narrowed = engine.Search("", "Consultant", ["Small team"], true, "Android");
+        Assert.Equal("Store · Client", Assert.Single(Assert.Single(narrowed.AssignmentGroups!).Projects).Entry.Title);
+        Assert.Empty(engine.Search("Store", "Consultant", ["Small team"], true, "Backend").Matches);
+    }
+
+    [Fact]
     public void AliasAndParentResolveOnceWithTheActualSkillAndItsNote()
     {
         var report = engine.Evaluate(new("dev, Development"));

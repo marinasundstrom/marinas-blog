@@ -18,6 +18,7 @@ internal sealed record MatchReport(string[] Terms, string[] Filters, Requirement
     CvMatch[] Matches, MatchedSample[] Samples)
 {
     public AssignmentGroup[]? AssignmentGroups { get; init; }
+    public (string Skill, int Count)[] AssignmentSkills { get; init; } = [];
     public CvMatch[] Selectable { get; init; } = Matches;
     public int Covered => Requirements.Count(r => r.Status == MatchStatus.Documented);
     public int Together => Matches.Count(m => m.ByTerm.Count == Terms.Length);
@@ -46,7 +47,7 @@ internal sealed record MatchedSample(WorkSample Sample, string[] Skills, CvEntry
 
 internal sealed class CvMatchEngine(CvSearch index)
 {
-    public MatchReport Search(string input, string? roleFilter, IReadOnlyList<string> contexts, bool professionalOnly)
+    public MatchReport Search(string input, string? roleFilter, IReadOnlyList<string> contexts, bool professionalOnly, string? assignmentSkill = null)
     {
         var interests = index.Parse(input);
         var terms = index.Parse(string.Join(", ", interests.Concat(contexts).Append(roleFilter ?? "")));
@@ -79,10 +80,30 @@ internal sealed class CvMatchEngine(CvSearch index)
             if (found.Count > 0)
                 results.Add(new(entry, found));
         }
+        (string Skill, int Count)[] assignmentSkills = [];
+        if (roleFilter == "Consultant")
+        {
+            var skillsByEntry = results.Where(hit => index.ConsultantAssignments.ContainsKey(hit.Entry.ContextId))
+                .ToDictionary(hit => hit.Entry.Node.Id, hit => hit.Entry.Fields
+                    .SelectMany(field => field.IsSkill ? new[] { field.Label } : field.RoleSkills ?? [])
+                    .ToHashSet(StringComparer.OrdinalIgnoreCase));
+            assignmentSkills = results.Where(hit => skillsByEntry.ContainsKey(hit.Entry.Node.Id))
+                .SelectMany(hit => skillsByEntry[hit.Entry.Node.Id].Select(skill => (skill, hit.Entry.ContextId)))
+                .Distinct().GroupBy(pair => pair.skill)
+                .Select(group => (Skill: group.Key, Count: group.Count()))
+                .OrderByDescending(item => item.Count).ThenBy(item => item.Skill, StringComparer.OrdinalIgnoreCase).ToArray();
+            if (assignmentSkill != null)
+            {
+                results.RemoveAll(hit => !skillsByEntry.TryGetValue(hit.Entry.Node.Id, out var skills) || !skills.Contains(assignmentSkill));
+                foreach (var hit in results)
+                    hit.ByTerm[assignmentSkill] = hit.Entry.Fields.Where(field => field.IsSkill && field.Label == assignmentSkill).ToArray();
+                terms = terms.Append(assignmentSkill).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+            }
+        }
         var ranked = Rank(results, discovery: true);
-        var samples = FindSamples(ranked, criteria.Any(c => c.skill != null), professionalOnly || contexts.Count > 0 || roleFilter != null, includeLinked: true)
+        var samples = FindSamples(ranked, assignmentSkill != null || criteria.Any(c => c.skill != null), professionalOnly || contexts.Count > 0 || roleFilter != null, includeLinked: true)
             .OrderByDescending(sample => sample.Skills.Length).ToArray();
-        return GroupConsultantAssignments(new(terms, contexts.ToArray(), [], ranked, samples), roleFilter);
+        return GroupConsultantAssignments(new(terms, contexts.ToArray(), [], ranked, samples) { AssignmentSkills = assignmentSkills }, roleFilter);
     }
 
     private static Regex TermPattern(string term) => new(@"(?<![\p{L}\d])" + Regex.Escape(term) +

@@ -8,6 +8,7 @@ public partial class ExploreCvPage
     [SupplyParameterFromQuery(Name = "from")] private string? Source { get; set; }
     [SupplyParameterFromQuery(Name = "q")] private string? Query { get; set; }
     [SupplyParameterFromQuery(Name = "role")] private string? Role { get; set; }
+    [SupplyParameterFromQuery(Name = "skill")] private string? SkillFilter { get; set; }
     [SupplyParameterFromQuery(Name = "context")] private string[]? Contexts { get; set; }
     [SupplyParameterFromQuery(Name = "scope")] private string? Scope { get; set; }
     [SupplyParameterFromQuery(Name = "all")] private string? Together { get; set; }
@@ -40,6 +41,7 @@ public partial class ExploreCvPage
         checking = Tab == "requirements" || (tailor && Source == "requirements");
         input = Query ?? "";
         selectedRole = Role == null ? "" : search.Role(Role)?.Label ?? "";
+        AssignmentSkill = !checking && selectedRole == "Consultant" && SkillFilter != null ? search.Skill(SkillFilter)?.Label : null;
         selectedContexts.Clear();
         selectedContexts.AddRange((Contexts ?? []).Select(value => search.Context(value)?.Label)
             .OfType<string>().Distinct());
@@ -79,6 +81,7 @@ public partial class ExploreCvPage
             ["from"] = tailor && checking ? "requirements" : null,
             ["q"] = input.Length > 0 ? input : null,
             ["role"] = selectedRole.Length > 0 ? selectedRole : null,
+            ["skill"] = AssignmentSkill,
             ["context"] = selectedContexts.ToArray(),
             ["scope"] = professionalOnly ? "professional" : null,
             ["all"] = requireTogether && checking ? "1" : null,

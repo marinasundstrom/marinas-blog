@@ -13,15 +13,19 @@ public record PortfolioDocument(string[] FeaturedProjects, string[] MoreProjects
             .ToLookup(e => e.Source, e => nodes[e.Target]);
 
         var catalog = data.Document.SampleCatalog;
-        PortfolioEntry[] Projects(IEnumerable<string> ids) => ids.Where(nodes.ContainsKey)
-            .Select(id =>
-            {
-                var link = ProjectLinks?.GetValueOrDefault(id);
-                var sample = link?.SampleKey is { } key ? catalog.GetValueOrDefault(key) : null;
-                var alternates = link?.AlternateVideos?.Select(key => catalog.GetValueOrDefault(key))
-                    .OfType<WorkSample>().Where(video => video.Type == WorkSampleType.TechnicalVideo).ToArray();
-                return new PortfolioEntry(nodes[id], skills[id].ToArray(), Link: link, LinkedSample: sample, AlternateVideos: alternates);
-            }).ToArray();
+        PortfolioEntry Entry(string id, WorkSample? workSample = null, string? sampleKey = null)
+        {
+            var link = ProjectLinks?.GetValueOrDefault(id);
+            if (sampleKey is not null && link?.SampleKey != sampleKey)
+                link = null;
+
+            var linkedSample = link?.SampleKey is { } key ? catalog.GetValueOrDefault(key) : null;
+            var alternates = link?.AlternateVideos?.Select(key => catalog.GetValueOrDefault(key))
+                .OfType<WorkSample>().Where(video => video.Type == WorkSampleType.TechnicalVideo).ToArray();
+            return new(nodes[id], skills[id].ToArray(), workSample, link, linkedSample, alternates);
+        }
+
+        PortfolioEntry[] Projects(IEnumerable<string> ids) => ids.Where(nodes.ContainsKey).Select(id => Entry(id)).ToArray();
 
         var samples = new List<PortfolioEntry>();
         var featuredCount = 0;
@@ -31,7 +35,7 @@ public record PortfolioDocument(string[] FeaturedProjects, string[] MoreProjects
             var target = sample.Targets().FirstOrDefault(nodes.ContainsKey);
             if (target is not null)
             {
-                samples.Add(new(nodes[target], skills[target].ToArray(), sample));
+                samples.Add(Entry(target, sample, key));
                 if (FeaturedSamples.Contains(key)) featuredCount++;
             }
         }

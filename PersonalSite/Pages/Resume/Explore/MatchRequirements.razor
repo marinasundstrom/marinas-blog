@@ -2,6 +2,7 @@
    var selected = matches.Where(m => included.Contains(m.Entry.Node.Id)).ToArray();
    var hasContent = selected.Length > 0 || selectedSamples.Length > 0;
    var report = Page.report!;
+   var groups = report.AssignmentGroups;
    var together = report.Together; var filters = report.Filters; var requirements = report.Requirements; var matchedCount = report.Covered; }
 <div class="report d-print-none">
     <div class="report-heading">
@@ -10,7 +11,7 @@
         {
             <div class="selection-summary">
                 <span role="status">
-                    @selected.Length of @matches.Length selected
+                    @selected.Length of @matches.Length @(groups == null ? "selected" : "entries selected")
                     @if (selectedSamples.Length > 0)
                     {
                         <text> · @selectedSamples.Length @(selectedSamples.Length == 1 ? "work sample" : "work samples")</text>
@@ -36,9 +37,21 @@
         {
             <small class="d-block">Professional experience only</small>
         }
+        @if (groups != null)
+        {
+            var assignments = groups.Count(group => group.Position.Entry.Node.Employer != null && group.Position.Entry.Node.Type == "experience");
+            <span>@assignments matching @(assignments == 1 ? "assignment" : "assignments")</span>
+            @if (groups.Length > assignments)
+            {
+                <span> · @(groups.Length - assignments) other consulting entries</span>
+            }
+        }
         @if (!Page.checking)
         {
-            <span>@matches.Length matching @(matches.Length == 1 ? "entry" : "entries")</span>
+            @if (groups == null)
+            {
+                <span>@matches.Length matching @(matches.Length == 1 ? "entry" : "entries")</span>
+            }
             @if (matches.Length == 0) { <p>Try a different search term or remove a filter.</p> }
         }
         else if (requireTogether && matches.Length == 0)
@@ -118,19 +131,39 @@
             }
         </details>
     }
-    @foreach (var hit in featured)
+    @if (groups != null)
     {
-        @WorkExample(hit)
+        @foreach (var group in groups.Take(3))
+        {
+            @Assignment(group)
+        }
+        @if (groups.Length > 3)
+        {
+            <details class="more-work" @key="report">
+                <summary>More consulting work (@(groups.Length - 3))</summary>
+                @foreach (var group in groups.Skip(3))
+                {
+                    @Assignment(group)
+                }
+            </details>
+        }
     }
-    @if (remaining.Length > 0)
+    else
     {
-        <details class="more-work" @key="terms">
-            <summary>More positions and projects (@remaining.Length)</summary>
-            @foreach (var hit in remaining)
-            {
-                @WorkExample(hit)
-            }
-        </details>
+        @foreach (var hit in featured)
+        {
+            @WorkExample(hit)
+        }
+        @if (remaining.Length > 0)
+        {
+            <details class="more-work" @key="terms">
+                <summary>More positions and projects (@remaining.Length)</summary>
+                @foreach (var hit in remaining)
+                {
+                    @WorkExample(hit)
+                }
+            </details>
+        }
     }
     @if (samples.Length > 0)
     {
@@ -226,5 +259,18 @@
     private static string StatusLabel(MatchStatus status) => ExploreCvPage.StatusLabel(status);
     private void ClearSelection() => Page.ClearSelection();
     private RenderFragment WorkExample(CvMatch hit, string? term = null) => Page.WorkExample(hit, term);
+    private RenderFragment Assignment(AssignmentGroup group) => @<div class="consultant-assignment">
+        @Page.WorkExample(group.Position, grouped: true)
+        @if (group.Projects.Length > 0)
+        {
+            <div class="assignment-projects">
+                <h3>@(group.Projects.Length == 1 ? "Project" : "Projects")</h3>
+                @foreach (var project in group.Projects)
+                {
+                    @Page.WorkExample(project, grouped: true, parent: group.Position.Entry)
+                }
+            </div>
+        }
+    </div>;
     private RenderFragment SampleLink(MatchedSample hit) => Page.SampleLink(hit);
 }

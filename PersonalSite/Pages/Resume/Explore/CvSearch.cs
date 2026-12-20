@@ -10,6 +10,7 @@ internal sealed record Evidence(string Label, string? Note = null, CompanyAlias[
 }
 internal sealed record CvEntry(GraphNode Node, string Title, string? Period, Evidence[] Fields, string ContextId, bool Current, string? LastDate)
 {
+    public string? EmploymentLink { get; init; }
     public bool Professional => Node.Type is "experience" or "project";
     public string Kind => Node.Type switch
     {
@@ -25,6 +26,28 @@ internal sealed class CvSearch
 {
     internal CvEntry[] Entries { get; }
     internal WorkSample[] Samples { get; }
+    internal IReadOnlyDictionary<string, CvEntry> ConsultantAssignments { get; }
+    private readonly HashSet<string> consultingEmployments;
+
+    // Scope a project to its assignment without changing its own performed roles.
+    internal IEnumerable<(CvEntry Entry, Evidence[] Fields)> Scope(string? role)
+    {
+        foreach (var entry in Entries)
+        {
+            if (role == "Consultant")
+            {
+                if (consultingEmployments.Contains(entry.Node.Id)) continue;
+                if (entry.Node.Type == "project" && ConsultantAssignments.TryGetValue(entry.ContextId, out var assignment))
+                {
+                    var inherited = assignment.Fields.Where(f => f.IsContext).Append(new Evidence(role, IsRole: true));
+                    yield return (entry, entry.Fields.Concat(inherited).DistinctBy(f => (f.Label, f.IsContext, f.IsRole, f.IsSkill)).ToArray());
+                    continue;
+                }
+            }
+            yield return (entry, entry.Fields);
+        }
+    }
+
     internal bool Demonstrates(GraphNode skill, string label) => evidenceLabels[skill.Label].Contains(label);
     private readonly Dictionary<string, GraphNode> skills;
     private readonly Dictionary<string, GraphNode> skillAliases;
@@ -91,6 +114,8 @@ internal sealed class CvSearch
         var parents = graph.Edges.Where(e => e.Type == "contains")
             .ToDictionary(e => e.Target, e => nodes[e.Source]);
 
+        var employmentByAssignment = graph.Edges.Where(edge => edge.Type == "clientAssignment")
+            .ToDictionary(edge => edge.Target, edge => nodes[edge.Source]);
         Entries = graph.Nodes.Where(n => n.Type is "experience" or "project" or "independent-project")
             .Select(node =>
             {
@@ -126,8 +151,14 @@ internal sealed class CvSearch
                     if (!string.IsNullOrWhiteSpace(value)) fields.Add(new(value));
 
                 return new CvEntry(node, title, node.Period ?? parent?.Period, fields.ToArray(), parent?.Id ?? node.Id,
-                    node.Current || (node.Period is null && parent?.Current == true), node.LastDate ?? parent?.LastDate);
+                    node.Current || (node.Period is null && parent?.Current == true), node.LastDate ?? parent?.LastDate)
+                    { EmploymentLink = employmentByAssignment.GetValueOrDefault(node.Id)?.ArticlePath };
             }).ToArray();
+
+        ConsultantAssignments = Entries.Where(entry => entry.Node.Type == "experience" && entry.Node.Employer != null &&
+            entry.Fields.Any(f => f.IsRole && f.Label == "Consultant")).ToDictionary(entry => entry.Node.Id);
+        consultingEmployments = employmentByAssignment.Where(pair => ConsultantAssignments.ContainsKey(pair.Key))
+            .Select(pair => pair.Value.Id).ToHashSet();
 
         Roles = Entries.SelectMany(entry => entry.Fields).Where(field => field.IsRole)
             .Select(field => roleNames[field.Label]).DistinctBy(role => role.Id).OrderBy(role => role.Label).ToArray();

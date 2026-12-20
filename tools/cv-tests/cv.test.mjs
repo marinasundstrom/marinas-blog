@@ -709,3 +709,29 @@ test("the Solid assignment leads into Mina sidor with distinct featured stories 
     await secondary.locator("p").first().waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
+
+test("Consultant search groups assignment projects and shares independent CV choices", async t => {
+    const page = await open(t, "/cv/match?role=Consultant");
+    await page.getByText("10 matching assignments", { exact: true }).waitFor();
+    await page.goto("/cv/match?role=Consultant&q=MFC&edit=1");
+    await page.getByText("1 matching assignment", { exact: true }).waitFor();
+    const group = page.locator(".consultant-assignment");
+    assert.equal(await group.count(), 1);
+    await group.getByRole("link", { name: "Tedsys AB", exact: true }).waitFor();
+    const position = group.getByRole("checkbox", { name: /Include in tailored CV — Software Engineer · CellaVision/ });
+    const project = group.getByRole("checkbox", { name: /Automated blood-cell analysis/ });
+    await position.check();
+    await project.uncheck();
+    assert.ok(await position.isChecked());
+    await project.check();
+    await position.uncheck();
+    assert.ok(await project.isChecked());
+    await group.getByText(/Matched · MFC/).first().waitFor();
+    await page.getByRole("button", { name: "Create tailored CV" }).click();
+    await page.reload();
+    const entries = page.locator(".cv-document .cv-entry");
+    await entries.first().waitFor();
+    assert.equal(await entries.count(), 1);
+    assert.match(await entries.innerText(), /Automated blood-cell analysis/);
+    assert.doesNotMatch(await entries.innerText(), /Roles performed · Consultant/);
+});

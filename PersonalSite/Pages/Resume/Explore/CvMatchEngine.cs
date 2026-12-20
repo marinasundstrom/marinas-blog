@@ -17,6 +17,8 @@ internal sealed record SelectionCoverage(int Covered, string[] Available, Requir
 internal sealed record MatchReport(string[] Terms, string[] Filters, RequirementResult[] Requirements,
     CvMatch[] Matches, MatchedSample[] Samples)
 {
+    public AssignmentGroup[]? AssignmentGroups { get; init; }
+    public CvMatch[] Selectable { get; init; } = Matches;
     public int Covered => Requirements.Count(r => r.Status == MatchStatus.Documented);
     public int Together => Matches.Count(m => m.ByTerm.Count == Terms.Length);
 
@@ -33,6 +35,8 @@ internal sealed record MatchReport(string[] Terms, string[] Filters, Requirement
     }
 }
 
+internal sealed record AssignmentGroup(CvMatch Position, CvMatch[] Projects);
+
 internal sealed record CvMatch(CvEntry Entry, Dictionary<string, Evidence[]> ByTerm)
 {
     public IEnumerable<Evidence> Evidence => ByTerm.Values.SelectMany(items => items).Distinct();
@@ -48,10 +52,10 @@ internal sealed class CvMatchEngine(CvSearch index)
         var terms = index.Parse(string.Join(", ", interests.Concat(contexts).Append(roleFilter ?? "")));
         var criteria = interests.Select(term => (term, skill: index.Skill(term), pattern: TermPattern(term))).ToArray();
         var results = new List<CvMatch>();
-        foreach (var entry in index.Entries)
+        foreach (var (entry, scopedFields) in index.Scope(roleFilter))
         {
             if (professionalOnly && !entry.Professional) continue;
-            var filters = entry.Fields.Where(f => (f.IsContext && contexts.Contains(f.Label)) ||
+            var filters = scopedFields.Where(f => (f.IsContext && contexts.Contains(f.Label)) ||
                 (f.IsRole && f.Label == roleFilter)).ToArray();
             if (filters.Length != contexts.Count + (roleFilter == null ? 0 : 1)) continue;
             var found = new Dictionary<string, Evidence[]>(StringComparer.OrdinalIgnoreCase);
@@ -78,7 +82,7 @@ internal sealed class CvMatchEngine(CvSearch index)
         var ranked = Rank(results, discovery: true);
         var samples = FindSamples(ranked, criteria.Any(c => c.skill != null), professionalOnly || contexts.Count > 0 || roleFilter != null, includeLinked: true)
             .OrderByDescending(sample => sample.Skills.Length).ToArray();
-        return new(terms, contexts.ToArray(), [], ranked, samples);
+        return GroupConsultantAssignments(new(terms, contexts.ToArray(), [], ranked, samples), roleFilter);
     }
 
     private static Regex TermPattern(string term) => new(@"(?<![\p{L}\d])" + Regex.Escape(term) +
@@ -98,19 +102,19 @@ internal sealed class CvMatchEngine(CvSearch index)
         var roleTerms = criteria.Where(c => c.role != null).Select(c => c.role!.Label).ToHashSet();
         var scoped = roleTerms.Count > 0 || filters.Length > 0 || request.ProfessionalOnly || requireTogether;
         var results = new List<CvMatch>();
-        foreach (var entry in index.Entries)
+        foreach (var (entry, scopedFields) in index.Scope(request.Role))
         {
             if (request.ProfessionalOnly && !entry.Professional) continue;
             var found = new Dictionary<string, Evidence[]>();
             // All contexts must apply to the same entry as the requested evidence.
             foreach (var filter in filters)
             {
-                var field = entry.Fields.FirstOrDefault(f => f.IsContext && f.Label == index.Context(filter)!.Label);
+                var field = scopedFields.FirstOrDefault(f => f.IsContext && f.Label == index.Context(filter)!.Label);
                 if (field != null) found.Add(filter, [field]);
             }
             if (found.Count != filters.Length) continue;
 
-            var matchingRoles = entry.Fields.Where(f => f.IsRole && roleTerms.Contains(f.Label)).ToArray();
+            var matchingRoles = scopedFields.Where(f => f.IsRole && roleTerms.Contains(f.Label)).ToArray();
             if (roleTerms.Count > 0 && matchingRoles.Length == 0) continue;
             if (request.Role is not null && !matchingRoles.Any(f => f.Label == request.Role)) continue;
             var roleSkills = matchingRoles.SelectMany(f => f.RoleSkills ?? []).ToHashSet();
@@ -120,10 +124,10 @@ internal sealed class CvMatchEngine(CvSearch index)
                 if ((skill?.Level ?? 0) < minimum) continue;
                 // A related product or project title cannot establish a named skill's proficiency.
                 var fields = role is not null
-                    ? entry.Fields.Where(f => f.IsRole && f.Label == role.Label).ToArray()
+                    ? scopedFields.Where(f => f.IsRole && f.Label == role.Label).ToArray()
                     : skill is null
                     ? entry.Fields.Where(f => !f.IsContext && !f.IsRole && f.Matches(pattern)).ToArray()
-                    : entry.Fields.Where(f => f.IsSkill && (matchingRoles.Length == 0 || roleSkills.Contains(f.Label)) && index.Demonstrates(skill, f.Label))
+                    : entry.Fields.Where(f => f.IsSkill && (matchingRoles.Length == 0 || (request.Role == "Consultant" && index.ConsultantAssignments.ContainsKey(entry.ContextId)) || roleSkills.Contains(f.Label)) && index.Demonstrates(skill, f.Label))
                         .OrderByDescending(f => f.Label == skill.Label).ToArray();
                 if (fields.Length > 0) found.Add(term, fields);
             }
@@ -145,7 +149,22 @@ internal sealed class CvMatchEngine(CvSearch index)
         }).ToArray();
         var samples = FindSamples(ranked, criteria.Any(c => c.skill != null), scoped)
             .OrderByDescending(s => s.Skills.Length).ToArray();
-        return new(terms, filters, requirements, ranked, samples);
+        return GroupConsultantAssignments(new(terms, filters, requirements, ranked, samples), request.Role);
+    }
+
+    private MatchReport GroupConsultantAssignments(MatchReport report, string? role)
+    {
+        if (role != "Consultant") return report;
+        var groups = report.Matches.GroupBy(hit => index.ConsultantAssignments.ContainsKey(hit.Entry.ContextId)
+            ? hit.Entry.ContextId : hit.Entry.Node.Id).Select(group =>
+        {
+            // A project-only skill match still needs a selectable assignment heading.
+            var position = group.FirstOrDefault(hit => hit.Entry.Node.Id == group.Key)
+                ?? new CvMatch(index.ConsultantAssignments[group.Key], new());
+            return new AssignmentGroup(position, group.Where(hit => hit.Entry.Node.Id != group.Key).ToArray());
+        }).ToArray();
+        return report with { AssignmentGroups = groups,
+            Selectable = groups.SelectMany(group => group.Projects.Prepend(group.Position)).ToArray() };
     }
 
     // A stable order also breaks ties when choosing examples for the short CV.

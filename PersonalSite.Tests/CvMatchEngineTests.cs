@@ -50,6 +50,36 @@ public class CvMatchEngineTests
         Assert.Empty(engine.Evaluate(new("Consultant, Backend", RequireTogether: true)).Matches);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ConsultantFilterGroupsOnlyMatchingProjectsWithTheirAssignment(bool checking)
+    {
+        var data = CvFixture.Create();
+        var position = data.Document.Experience[0];
+        data.Document.RoleCatalog["consultant"] = new("Consultant", "Client work");
+        data.Document.RoleCatalog["developer"] = new("Developer", "Implementation");
+        position.RoleAssignments["consultant"] = new(Performed: true);
+        data.Document.Experience[1].RoleAssignments["consultant"] = new(Performed: true);
+        position.Projects[0].RoleAssignments["developer"] = new(Performed: true);
+        var engine = new CvMatchEngine(new CvSearch(data));
+        MatchReport Find(string input) => checking
+            ? engine.Evaluate(new(input, Role: "Consultant"))
+            : engine.Search(input, "Consultant", [], false);
+
+        var all = Assert.Single(Find("").AssignmentGroups!);
+        Assert.Equal(2, all.Projects.Length);
+        Assert.NotNull(all.Position.Entry.EmploymentLink);
+        var narrowed = Find("Android");
+        var group = Assert.Single(narrowed.AssignmentGroups!);
+        var project = Assert.Single(group.Projects);
+        Assert.Equal("Store · Client", project.Entry.Title);
+        Assert.Contains(project.Evidence, field => field.IsSkill && field.Label == "Android");
+        Assert.Equal("Developer", Assert.Single(project.Entry.Fields, f => f.IsRole).Label);
+        Assert.DoesNotContain("Android", group.Position.ByTerm.Keys);
+        Assert.Equal(new[] { group.Position, project }, narrowed.Selectable);
+    }
+
     [Fact]
     public void AliasAndParentResolveOnceWithTheActualSkillAndItsNote()
     {

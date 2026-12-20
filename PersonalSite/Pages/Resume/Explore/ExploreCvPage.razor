@@ -75,7 +75,7 @@
                             @{
                                 var roleContexts = selectedRole.Length == 0
                                     ? search.ContextGroups.SelectMany(group => group).Select(node => node.Label).Order().ToArray()
-                                    : search.Entries.Where(entry => entry.Fields.Any(f => f.IsRole && f.Label == selectedRole))
+                                    : search.Scope(selectedRole).Where(entry => entry.Fields.Any(f => f.IsRole && f.Label == selectedRole))
                                         .SelectMany(entry => entry.Fields).Where(f => f.IsContext)
                                         .Select(f => f.Label).Distinct().Order().ToArray();
                             }
@@ -355,7 +355,7 @@
 
     private void RefreshSelection()
     {
-        included = CvMatchEngine.SelectExamples(matches, Limit).Select(m => m.Entry.Node.Id).ToHashSet();
+        included = CvMatchEngine.SelectExamples(report?.Matches ?? [], Limit).Select(m => m.Entry.Node.Id).ToHashSet();
         foreach (var match in matches)
         {
             var id = match.Entry.Node.Id;
@@ -393,16 +393,23 @@
         StateHasChanged();
     }
 
-    internal RenderFragment WorkExample(CvMatch hit, string? term = null) => @<section class="work-example">
-        @EntryLink(hit.Entry)
+    internal RenderFragment WorkExample(CvMatch hit, string? term = null, bool grouped = false, CvEntry? parent = null) => @<section class="work-example">
+        @EntryLink(hit.Entry, selectedRole == "Consultant", parent)
         @{
             var evidence = term == null ? hit.Evidence.ToArray() : hit.ByTerm[term];
-            var notes = evidence.Where(e => !string.IsNullOrWhiteSpace(e.Note)).OrderByDescending(e => e.IsSkill).ToArray();
+            var notes = evidence.Where(e => !(grouped && e.IsRole && e.Label == "Consultant") && !string.IsNullOrWhiteSpace(e.Note)).OrderByDescending(e => e.IsSkill).ToArray();
             var labels = evidence.Where(e => !e.IsContext && !e.IsRole).Select(e => e.Label).Distinct().ToArray();
         }
         @if (!checking)
         {
-            <div class="evidence">Matched · @string.Join(" · ", hit.ByTerm.Keys)</div>
+            @if (hit.ByTerm.Count > 0)
+            {
+                var labelsMatched = hit.ByTerm.Keys.Where(key => !((grouped || hit.Entry.Node.Type == "project") && key == "Consultant" && selectedRole == key));
+                @if (labelsMatched.Any())
+                {
+                    <div class="evidence">Matched · @string.Join(" · ", labelsMatched)</div>
+                }
+            }
             @if (notes.Length > 0 && notes.All(note => note.Note != hit.Entry.Node.Description))
             {
                 <p>@hit.Entry.Node.Description</p>
@@ -488,10 +495,23 @@
         }
     </div>;
 
-    internal static RenderFragment EntryLink(CvEntry entry) => @<div class="result">
-        <a class="d-print-none" href="@entry.Link">@entry.Title</a>
-        <a class="d-none d-print-inline" href="@SiteMetadata.AbsoluteUrl(entry.Link)">@entry.Title</a>
-        <small class="entry-kind @entry.Node.Type">@entry.Kind@if (entry.Period is not null) {<span> · @entry.Period</span>}</small>
+    internal static RenderFragment EntryLink(CvEntry entry, bool linkEmployer = false, CvEntry? parent = null) => @<div class="result">
+        <a class="d-print-none" href="@entry.Link">@(parent == null ? entry.Title : entry.Node.Label)</a>
+        <a class="d-none d-print-inline" href="@SiteMetadata.AbsoluteUrl(entry.Link)">@(parent == null ? entry.Title : entry.Node.Label)</a>
+        @if (parent == null || entry.Period != parent.Period)
+        {
+        <small class="entry-kind @entry.Node.Type">
+            @if (linkEmployer && entry.EmploymentLink is { } employment)
+            {
+                <text>Assignment via </text><a href="@employment">@entry.Node.Employer</a>
+            }
+            else
+            {
+                @entry.Kind
+            }
+            @if (entry.Period is not null) {<span> · @entry.Period</span>}
+        </small>
+        }
         @PerformedRoles(entry)
     </div>;
 
@@ -539,7 +559,7 @@
     private CvMatchEngine? engine;
     internal MatchReport? report;
     internal string[] terms => report?.Terms ?? [];
-    internal CvMatch[] matches => report?.Matches ?? [];
+    internal CvMatch[] matches => report?.Selectable ?? [];
     internal MatchedSample[] samples => report?.Samples ?? [];
 
     protected override Task OnInitializedAsync() => LoadAsync();

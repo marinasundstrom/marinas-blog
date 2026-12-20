@@ -27,7 +27,7 @@
             }
             else
             {
-                <strong>@selected.Length of @matches.Length matching entries selected</strong>
+                <strong>@selected.Length of @matches.Length @(Page.report.AssignmentGroups == null ? "matching entries" : "positions and projects") selected</strong>
                 @if (!hasContent && matches.Length > 0)
                 {
                     <span class="d-block">@(samples.Length > 0 ? "Choose a position, project or work sample to preview your CV." : "Choose a position or project to preview your CV.")</span>

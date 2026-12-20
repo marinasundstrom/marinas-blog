@@ -306,6 +306,32 @@
 
 .explore-cv .work-example summary { font-size: .9rem; }
 
+.explore-cv .consultant-assignment .result {
+    display: grid;
+    justify-content: start;
+}
+
+.explore-cv .assignment-projects {
+    border-inline-start: 2px solid var(--site-rule);
+    padding-inline-start: 1rem;
+    margin-block-start: .75rem;
+}
+
+.explore-cv .assignment-projects h3 {
+    font-size: .875rem;
+    color: var(--bs-secondary-color);
+    margin: 0;
+}
+
+.explore-cv .assignment-projects .work-example {
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.explore-cv .assignment-projects .work-example + .work-example { margin-top: .75rem; }
+.explore-cv .consultant-assignment .example-actions:empty { display: none; }
+
 .explore-cv .matched-samples { margin-top: 1.75rem; }
 
 .explore-cv .sample { margin-block: 1rem; }

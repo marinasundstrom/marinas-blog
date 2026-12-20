@@ -4282,7 +4282,7 @@
             "screenshots": [
                 {
                     "src": "/assets/commuter.jpg",
-                    "alt": "Commuter"
+                    "alt": "The iOS departure board for Malmö C, 107 metres away, lists trains by track with destinations, departure times and a service notice."
                 }
             ],
             "title": "Commuter",
@@ -4303,7 +4303,7 @@
                 "System Integration"
             ],
             "repository": "https://github.com/marinasundstrom/commuter",
-            "description": "I built a mobile app that shows upcoming departures from nearby stops in Skåne using Skånetrafiken’s API.",
+            "description": "I built a mobile departure board so I could tell when to leave for the bus. It finds nearby stops in Skåne and refreshes their departures every ten seconds using Skånetrafiken’s API.",
             "longDescription": "During my assignment at Tetra Pak, I wanted to know when to leave for the bus stop closest to work. I built Commuter around that question. The app used my location to find nearby stops and showed departures from Skånetrafiken’s API on an automatically updated board inspired by the displays at the stops.",
             "skills": {
                 "C#": {},

@@ -7,7 +7,7 @@
 
     <link itemprop="url" href="@CanonicalUrl" />
 
-    <div class="articles-layout">
+    <div class="articles-layout @(CurrentPage == 1 && !Filter.Active ? "articles-home" : null)">
 
         <section class="author-bio" itemprop="author" itemscope itemtype="https://schema.org/Person"
                  itemid="https://www.sundstrom.dev/#person">
@@ -26,6 +26,7 @@
                 I write about building software, the people behind it and how AI is changing our work.
             </p>
             <div class="author-links">
+                <a class="d-md-none" href="/cv">View CV <span aria-hidden="true">→</span></a>
                 <a href="/about-me" itemprop="url">More about me <span aria-hidden="true">→</span></a>
                 <a href="/about-me/working-with-me">Working with me <span aria-hidden="true">→</span></a>
             </div>

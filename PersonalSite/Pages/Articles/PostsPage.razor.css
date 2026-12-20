@@ -110,4 +110,13 @@ h2 {
         grid-template-rows: auto;
         grid-template-areas: "articles" "bio" "topics";
     }
+
+    .articles-home {
+        grid-template-areas: "bio" "articles" "topics";
+        row-gap: 1.5rem;
+    }
+
+    .articles-home .author-heading {
+        margin-bottom: .625rem;
+    }
 }

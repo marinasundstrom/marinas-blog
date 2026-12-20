@@ -715,6 +715,17 @@
             "title": "Software Developer",
             "employmentType": "Full-time",
             "company": "Nexer Group",
+            "roleAssignments": {
+                "consultant": {
+                    "performed": true,
+                    "description": "I worked as a consultant in Malmö. My main assignment was at HSB, where several teams were modernising the organisation’s business systems."
+                },
+                "software-developer": {
+                    "performed": true,
+                    "description": "At HSB, I developed the backend for apartment ownership transfers. I also built an application with fellow Nexer consultants during an internal hackathon.",
+                    "skills": ["Software development", ".NET", "C#"]
+                }
+            },
             "employerOnly": true,
             "companyLogo": "/assets/logos/nexer.jpg",
             "link": "https://nexergroup.com/",
@@ -748,6 +759,13 @@
                 {
                     "id": "bornholm-hackathon",
                     "title": "Nexer Azure Hackathon – Building a business application in two days",
+                    "roleAssignments": {
+                        "full-stack-developer": {
+                            "performed": true,
+                            "description": "I used ideas from YourBrand to set up a Blazor application with MudBlazor. A teammate took the frontend further while I built the ASP.NET Core backend, connected it to Azure SQL and deployed the application to Azure App Service.",
+                            "skills": ["Blazor", "MudBlazor", "ASP.NET Core", "Azure SQL Database", "Azure App Service"]
+                        }
+                    },
                     "startDate": "2022-04",
                     "endDate": "2022-04",
                     "contexts": {

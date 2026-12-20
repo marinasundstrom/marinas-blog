@@ -1,5 +1,9 @@
 {
     "projectLinks": {
+        "independent:neoclr": {
+            "label": "Explore Raven unions and intersections on neoCLR",
+            "url": "https://github.com/marinasundstrom/neoCLR/tree/main/samples/structural-values"
+        },
         "independent:myservicebus": {
             "label": "Explore the .NET and Java messaging sample",
             "url": "https://github.com/marinasundstrom/MyServiceBus/blob/main/docs/two-service-sample.md"

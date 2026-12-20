@@ -56,6 +56,7 @@
                     <ResumeProjectView @key="entry" Model="@entry.Project" Role="@entry.Role"
                                        Origin="@entry.Origin" FallbackPeriod="@entry.FallbackPeriod"
                                        ShowType="@(!individual)"
+                                       StoryLink="@(ViewState.ProjectView == ProjectMode.Selected ? StoryLink(entry) : null)"
                                        SelectionReason="@(ViewState.ProjectView == ProjectMode.Selected ? entry.Project.SelectionReason : null)"
                                        FallbackType="@(ViewState.ProjectView == ProjectMode.Selected ? entry.FallbackType : null)" />
                 }
@@ -92,6 +93,24 @@
         (ProjectMode.Work, "Work"),
         (ProjectMode.Individual, "Individual")
     ];
+
+    [Parameter, EditorRequired] public IReadOnlyDictionary<string, CvStory> Stories { get; set; } = null!;
+
+    private (string Title, string Url)? StoryLink(ProjectEntry entry)
+    {
+        var target = entry.Role is null ? CompetencyGraphBuilder.StandaloneProjectId(entry.Project)
+            : CompetencyGraphBuilder.WorkProjectId(entry.Role, entry.Project);
+        var key = entry.Project.SelectedStory ?? Stories.FirstOrDefault(pair => pair.Value.Projects?.Contains(target) == true).Key;
+        if (key is null || !Stories.TryGetValue(key, out var story)) return null;
+        if (story.Projects?.Contains(target) != true)
+        {
+            if (entry.Role is null) return null;
+            target = CompetencyGraphBuilder.ExperienceId(entry.Role);
+            if (story.Experiences?.Contains(target) != true) return null;
+        }
+        var title = story.Perspectives?.GetValueOrDefault(target)?.Title ?? story.Title;
+        return (title, $"{InteractiveCvPage.ArticleUrl(target)}#story-{key}");
+    }
 
     private void SetExpanded((ProjectMode View, ExperienceProjectType Type) key, bool expanded)
     {

@@ -177,6 +177,7 @@
                     "title": "Mina sidor – Customer self-service portal",
                     "selectionReason": "I drew on earlier work with Blazor and BankID to help build the replacement customer portal. I turned the design into reusable components and helped write tests for the sign-in flow.",
                     "selected": true,
+                    "selectedStory": "solid-my-pages",
                     "selectedOrder": 1,
                     "influencedBy": {
                         "independent:yourbrand": "I drew on YourBrand’s application structure when setting up the portal.",
@@ -939,8 +940,9 @@
                 {
                     "id": "0:Commerce and business platform",
                     "title": "Commerce and business management platform",
-                    "selectionReason": "A window-cleaning business needed to take one order for work that would repeat. I modelled the subscription so each time the work came due, the system created a new delivery against the original order.",
+                    "selectionReason": "I built a shared platform that connected each client’s website to the orders, deliveries and invoices behind it. For a window-cleaning business, I modelled subscriptions so each recurring visit generated a new delivery against the original order.",
                     "selected": true,
+                    "selectedStory": "recurring-orders",
                     "selectedOrder": 3,
                     "highlightedRelationships": [
                         "clientCaseFor:reverse"
@@ -2318,6 +2320,7 @@
                     "title": "BLIS Messenger",
                     "selected": true,
                     "selectionReason": "During my internship, I built a Windows application that operators could use to send messages to emergency personnel and control equipment. I tested it with a product specialist who knew the hardware.",
+                    "selectedStory": "testing-blis-messenger",
                     "selectedOrder": 13,
                     "screenshots": [
                         {
@@ -3106,6 +3109,7 @@
             "title": "Raven",
             "selected": true,
             "selectionReason": "I developed my own programming language and compiler for .NET to learn about compiler and language design and to test new ideas.",
+            "selectedStory": "raven-language-design",
             "selectedOrder": 4,
             "contexts": {
                 "Developer tooling": {},
@@ -3267,6 +3271,7 @@
             "title": "YourBrand",
             "selected": true,
             "selectionReason": "Building a commerce platform for clients left me with ideas I wanted time to explore. I brought my product catalogue and finance projects together and built out the path from a customer placing an order to the business invoicing it.",
+            "selectedStory": "bringing-apps-together",
             "selectedOrder": 8,
             "contexts": {
                 "Business systems": {},

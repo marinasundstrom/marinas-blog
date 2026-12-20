@@ -65,6 +65,12 @@
             {
                 <span class="selection-reason small text-body-secondary mt-1">@SelectionReason</span>
             }
+            @if (StoryLink is { } story)
+            {
+                <a class="selected-story small mt-1" href="@story.Url">
+                    Read the story · @story.Title<span aria-hidden="true">&nbsp;→</span>
+                </a>
+            }
         </span>
         <span class="resume-chevron" aria-hidden="true"></span>
     </summary>
@@ -131,6 +137,7 @@
     [Parameter] public bool ShowType { get; set; } = true;
 
     // The portfolio supplies context that is already visible in nested role/project lists.
+    [Parameter] public (string Title, string Url)? StoryLink { get; set; }
     [Parameter] public string? SelectionReason { get; set; }
     [Parameter] public string? FallbackType { get; set; }
     [Parameter] public string? Origin { get; set; }

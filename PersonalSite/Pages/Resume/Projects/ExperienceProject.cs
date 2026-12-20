@@ -142,6 +142,10 @@ public class ExperienceProject
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? SelectionReason { get; set; }
 
+    [JsonPropertyName("selectedStory")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? SelectedStory { get; set; }
+
     [JsonPropertyName("selectedOrder")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? SelectedOrder { get; set; }

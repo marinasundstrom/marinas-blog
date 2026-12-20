@@ -3809,6 +3809,9 @@
             "description": "I’m building Raven, a .NET language with its own compiler, SDK and editor tools, drawing on my experience with C# and Roslyn.",
             "longDescription": "With C Micro, I designed a small language and wrote my first compiler. Later, with VB Lite, I compiled a subset of Visual Basic and learned how to report errors against the original source. Raven grew out of both projects and something I had long wanted to try for myself: building a language with the kind of editor support I knew from C# and Roslyn.\n\nWhat interested me about Roslyn was how the compiler could help the editor understand a program while I was still writing it. I’m exploring that with Raven’s compiler and editor extension. I can also write and test small Raven programs in the browser playground.\n\nI started by writing the compiler myself, using AI to explore algorithms and discuss design choices. I wrote the first expression parser by hand, using the operator-precedence approach I knew from VB Lite. Today I decide how language features should behave, and coding agents write the parser code and its tests. Working this way has helped me add features faster and stabilise the compiler.\n\nI use Raven in neoCLR, my experimental runtime. Its built-in class library is written in Raven. When something is awkward to express in the library, it gives me a concrete case to work through and helps me decide what the language and compiler need next.",
             "skills": {
+                "User Experience": {
+                    "description": "I try language features in small Raven programs and in the neoCLR class library to see how they read and what feels awkward to write. I also design the editor feedback developers get while they are writing that code."
+                },
                 "C#": {},
                 ".NET": {
                     "keySkill": true
@@ -4067,7 +4070,9 @@
                 "Distributed Tracing": {},
                 "Structured Logging": {},
                 "Microsoft Aspire": {},
-                "User Experience": {},
+                "User Experience": {
+                    "description": "I designed the portal around two different routes to an invoice. A shop starts with a customer order, while a consultancy starts with time someone has recorded against an assignment."
+                },
                 "Distributed Monolith": {},
                 "Microservices": {},
                 "C#": {},
@@ -4167,7 +4172,7 @@
                     "description": "Designed developer-facing workflows, abstractions and SDKs that simplify application deployment, infrastructure management and resource modelling across programming languages."
                 },
                 "User Experience": {
-                    "description": "Actively shaped the platform's user experience through iterative design in collaboration with AI agents. Explored alternative layouts, information hierarchies, interaction patterns and resource management workflows, providing feedback and evaluating implemented designs."
+                    "description": "I directed Codex through successive versions of the dashboard and tried each one myself. I wanted developers inspecting a resource to be able to see its health and connections and then follow a request across services."
                 },
                 "Cloud-native Development": {
                     "keySkill": true,
@@ -4291,6 +4296,9 @@
             "description": "I built MyServiceBus for Java and .NET to recreate the messaging abstraction I had developed over RabbitMQ at Telavox.",
             "longDescription": "At Telavox, I built the messaging layer for the GDPR data retention service. It sent deletion requests over RabbitMQ to the systems that held customer records. I modelled its Java API for producers and consumers on MassTransit, which I knew from .NET.\n\nWhat finally prompted me to start MyServiceBus was hearing that MassTransit and MediatR planned to go commercial. I decided to revisit the messaging abstraction I had built at Telavox and implement it independently. With my own framework, I could try switching message brokers and see what changed for the code sending or handling a message. I built versions for Java and .NET, with a Kotlin API for the Java version.\n\nI wanted developers who knew MassTransit to recognise its messaging concepts in MyServiceBus. I also wanted the APIs to match where that felt natural. MassTransit uses C# extension methods for configuration. Java has no equivalent, so I approached configuration the way I would as a Java developer. The goal was an API I’d enjoy using in Java.",
             "skills": {
+                "User Experience": {
+                    "description": "I wanted developers familiar with MassTransit to recognise how to configure messaging, while giving Java developers an API that felt natural in Java. I also considered how developers would use the dashboard alongside the API."
+                },
                 "Java": {
                     "description": "Designed and implemented the Java version of the messaging framework.",
                     "keySkill": true
@@ -5457,6 +5465,9 @@
             "description": "I built a tool for consultants to maintain their profiles and for managers to present them to prospective clients.",
             "longDescription": "Showroom gave consultants a way to introduce themselves to prospective clients, ideally on video. At ESSIQ, another consultant had built an application around that idea. When he left for another company, he passed the idea on to me.\n\nBetween assignments, I built my own version in Blazor on ASP.NET Core, initially with ESSIQ’s branding. Consultants could update their profiles in their own words. A manager could choose someone for an assignment, send the client a link and ask for feedback. Designing those two views helped me think through how people could use the same profile for different purposes.\n\nShowroom also gave me something of my own to show the owner of Nordengren AI when we discussed a consulting assignment.",
             "skills": {
+                "User Experience": {
+                    "description": "I used ESSIQ’s branding for the first version and designed the profile for two audiences. Consultants could introduce themselves in their own words, and managers could share a profile with a client for feedback."
+                },
                 "Software Architecture": {
                     "keySkill": true,
                     "description": "I organized the code by feature around the tasks each user needed to perform."
@@ -5923,7 +5934,9 @@
             "description": "I built a product configurator to explore how customers could choose among product options and variants. I also explored when an offer price should replace the regular price.",
             "longDescription": "I’d wanted to build a product configurator since working on Coffee Shop and the commerce system at Nordengren AI. I was interested in both sides of the interface. A shop owner needed to define what was available, and a customer needed to see which choices they could make.\n\nI explored when to model a choice as an option on a product, when to give a variant its own definition and when to use both. I built the configurator in Blazor WebAssembly and supplied its data through an ASP.NET Core API. The catalogue became part of YourBrand. In eShop I used it on the storefront, where customers could see how their choices affected the price.",
             "skills": {
-                "User Experience": {},
+                "User Experience": {
+                    "description": "I designed the configurator around how a shop owner defines the available options and how a customer sees which combinations they can choose."
+                },
                 "ASP.NET Core": {
                     "description": "I built the APIs that supplied product data to the configurator.",
                     "keySkill": true
@@ -5973,6 +5986,9 @@
             "description": "I built a time reporting application for recording hours against project activities. It brought project membership, timesheets and expense reporting together.",
             "longDescription": "TimeReport grew out of my experience filling in timesheets as a subcontractor. Several companies could ask me to account for the same hours. When I designed my own application, I wanted to be able to look back over a week and see what I’d done on each assignment.\n\nConsultants could record time against a project activity and enter expenses for the same assignment. I later brought TimeReport into YourBrand, where reporting the hours worked and invoicing the client could sit alongside each other.",
             "skills": {
+                "User Experience": {
+                    "description": "My own experience reporting the same hours to several companies shaped the timesheet. I wanted a consultant to be able to look back over a week and see which activities they had worked on for each assignment."
+                },
                 "ASP.NET Core": {
                     "keySkill": true
                 },
@@ -6029,6 +6045,9 @@
             "description": "I brought product configuration, sales, ordering and finance together in an online store and its administration portal.",
             "longDescription": "In 2022, I forked YourBrand to focus on what it took to run an online store. I kept Product Catalog and Finance and left out the modules the shop didn’t need.\n\nI built the sales and ordering modules to connect the two. A customer could choose a product from the catalogue, customise it and place an order through the storefront. On the shop side, I built an administration portal for managing the catalogue and incoming orders, with invoicing handled by Finance.\n\nBy 2024, I wanted to keep developing the store and the rest of YourBrand in one place. I merged eShop back into YourBrand, including the storefront, the administration portal and the changes I’d made to the original modules.",
             "skills": {
+                "User Experience": {
+                    "description": "I designed the storefront so customers could see how their choices changed the price before placing an order. In the administration portal, I focused on what shop staff needed to manage the catalogue and incoming orders."
+                },
                 "ASP.NET Core": {
                     "keySkill": true
                 },
@@ -6093,6 +6112,9 @@
             "description": "I rewrote parts of eShop for .NET 8 and deployed the storefront and APIs on Azure Container Apps.",
             "longDescription": "With eShop I had a working storefront. I used it as the starting point for the YourBrand cloud rewrite because I wanted to learn what it took to run the store on Azure and try the features available in .NET 8.\n\nI moved the storefront to static server-side rendering with Blazor and deployed it alongside the APIs on Azure Container Apps. For each service, I had to decide which resources it could access and when it needed to run.\n\nIn 2024, I merged the rewritten application modules back into YourBrand. I kept the Azure deployment separate.",
             "skills": {
+                "User Experience": {
+                    "description": "I kept the shopping basket alongside the product options so customers could review their basket while choosing a colour and size."
+                },
                 "Microsoft Azure": {
                     "keySkill": true,
                     "description": "I provisioned the resources for the store and documented how to recreate the environment."

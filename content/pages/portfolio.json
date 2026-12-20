@@ -1,5 +1,9 @@
 {
     "projectLinks": {
+        "independent:myservicebus": {
+            "label": "Explore the .NET and Java messaging sample",
+            "url": "https://github.com/marinasundstrom/MyServiceBus/blob/main/docs/two-service-sample.md"
+        },
         "independent:checkedexceptions": {
             "label": "Watch how the analyzer flags unhandled exceptions",
             "sampleKey": "checkedexceptions-handling"

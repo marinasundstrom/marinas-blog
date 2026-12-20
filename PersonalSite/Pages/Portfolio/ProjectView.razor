@@ -29,7 +29,7 @@
     <p itemprop="description">@(Entry.Sample?.Description ?? Summary(project.Description ?? project.Category))</p>
     @if (Entry.Link is { } link && (Entry.LinkedSample?.Url ?? link.Url) is { } url)
     {
-        <a class="related" href="@url" aria-haspopup="@(Entry.LinkedSample?.Type == WorkSampleType.TechnicalVideo ? "dialog" : null)"><span class="oi oi-media-play" aria-hidden="true"></span>@link.Label</a>
+        <a class="related" href="@url" aria-haspopup="@(Entry.LinkedSample?.Type == WorkSampleType.TechnicalVideo ? "dialog" : null)"><span class="@(url.StartsWith("https://github.com/", StringComparison.OrdinalIgnoreCase) ? "oi oi-code" : "oi oi-media-play")" aria-hidden="true"></span>@link.Label</a>
     }
     @if (Entry.Skills.Length > 0)
     {

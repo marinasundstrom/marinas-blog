@@ -1148,7 +1148,7 @@
                 {
                     "id": "0:Commerce and business platform",
                     "title": "Commerce and business management platform",
-                    "selectionReason": "I designed a shared platform around the bookings coming in from client websites. For a window-cleaning business, that meant turning one order into a series of scheduled visits.",
+                    "selectionReason": "I built the APIs that connected client booking sites to a shared commerce platform. For a window-cleaning client, I implemented recurring deliveries so each visit could be recorded against the original order.",
                     "selected": true,
                     "selectedStory": "recurring-orders",
                     "selectedOrder": 2,

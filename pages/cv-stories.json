@@ -907,8 +907,8 @@
             "Domain Modelling"
         ],
         "paragraphs": [
-            "The subscription model I first built for a window-cleaning business later informed my work on YourBrand.",
-            "At Nordengren AI, I attached the subscription to the original order. Each time the subscription came due, it generated a delivery on that order. For the window cleaners, each delivery represented one visit to a customer.",
+            "Implementing subscriptions for a window-cleaning business gave me a starting point for my later work on YourBrand.",
+            "At Nordengren AI, the owner asked for deliveries by subscription. In the application, the subscription belonged to the original order and generated a delivery each time it came due. For the window cleaners, each delivery represented one visit to a customer.",
             "When I revisited subscriptions in YourBrand, I had the system copy the relevant details from the original order into a new one. Each occurrence then had its own order."
         ]
     },

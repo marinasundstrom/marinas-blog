@@ -626,7 +626,7 @@
         ],
         "paragraphs": [
             "When I started writing the Raven compiler, I used ChatGPT to look up algorithms and discuss how Roslyn worked. I brought the suggestions back into the code myself.",
-            "In 2025 I started giving Codex tasks directly in the repository. I decide how a language feature should behave, then use agents to implement changes, refactor code and write tests. I review the changes against the language design.",
+            "In 2025 I started giving Codex tasks directly in the repository. These days I rarely write code by hand. I choose which feature to work on next and describe how it should behave. The agents implement the changes and write tests. I review the result and give technical guidance when a change needs a different approach.",
             "I briefly tried Claude Code as well. At the time, I found it slower and more costly for my work, and I was already familiar with Codex, so I returned to it."
         ],
         "next": "context:Agentic development"

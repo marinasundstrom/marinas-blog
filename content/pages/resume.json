@@ -3009,7 +3009,7 @@
             "startDate": "2026-09",
             "current": true,
             "description": "I built an experimental runtime in Rust to explore how .NET-style programs execute and manage memory.",
-            "longDescription": "I started neoCLR to try out ideas about how a runtime should handle values and references. In one experiment, I made values the default and required explicit references. Writing programs that way convinced me to bring back the distinction between value types and reference types.\n\nI write neoCLR’s built-in class library in Raven. I develop the two projects together, using neoCLR as an experimental target for the Raven compiler and the library as a place to try the language on the runtime.",
+            "longDescription": "I started neoCLR to try out ideas about how a runtime should handle values and references. In one experiment, I made values the default and required explicit references. Writing programs that way convinced me to bring back the distinction between value types and reference types.\n\nneoCLR’s built-in class library is written in Raven. I develop the two projects together, using neoCLR as an experimental target for the Raven compiler and the library as a place to try the language on the runtime.",
             "repositorySkills": [
                 "Rust",
                 "Virtual machines"
@@ -3163,7 +3163,7 @@
             "current": true,
             "highlight": true,
             "description": "I’m building a programming language for .NET, along with its compiler, SDK and developer tools.",
-            "longDescription": "Raven is a programming language I’m building for .NET. Alongside the compiler, I’m developing the tools I use to write and test Raven programs, including an editor extension and a playground that runs in the browser.\n\nI wanted to see how my ideas about language design would feel when I sat down to write a program. One question I keep coming back to is how to tell from the code that a value might be missing or an operation might fail.",
+            "longDescription": "Raven is a programming language I’m building for .NET. Alongside the compiler, I’m developing the tools I use to write and test Raven programs, including an editor extension and a playground that runs in the browser.\n\nI wanted to see how my ideas about language design would feel in a working program. One question I keep coming back to is how to tell from the code that a value might be missing or an operation might fail.\n\nOne place I see those ideas in use is neoCLR, my experimental runtime. Its built-in class library is written in Raven. When something is awkward to express in the library, it gives me a concrete case to work through. That helps me decide which language features to focus on next and what the compiler needs to support.",
             "skills": {
                 "C#": {},
                 ".NET": {

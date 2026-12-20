@@ -34,7 +34,7 @@
                                 </div>
                             </div>
                             <p class="cv-intro">
-                                Explore where I’ve done similar work, then take a tailored CV with you.
+                                Search my experience by role, skill or work context. If you have specific requirements, check the evidence for each one. You can build a tailored CV from either view.
                             </p>
                         </div>
                     }
@@ -43,6 +43,17 @@
                         <button aria-pressed="@Pressed(!tailor && checking)" @onclick='() => NavigateView("requirements")'>Check requirements</button>
                         <button aria-pressed="@Pressed(tailor)" @onclick='() => NavigateView("tailor")'>Tailor CV</button>
                     </div>
+                    @if (tailor && terms.Length > 0)
+                    {
+                        <div class="cv-focus-summary">
+                            <span><strong>CV focus</strong> · @string.Join(" · ", terms)</span>
+                            <button type="button" class="btn btn-link btn-sm p-0" aria-controls="match-criteria"
+                                    aria-expanded="@Pressed(editingCriteria)" @onclick="() => editingCriteria = !editingCriteria">
+                                @(editingCriteria ? "Hide criteria" : "Edit criteria")
+                            </button>
+                        </div>
+                    }
+                    <div id="match-criteria" hidden="@(tailor && terms.Length > 0 && !editingCriteria)">
                     <div role="search">
                         <div class="role-filters">
                             <div class="role-search">
@@ -95,7 +106,7 @@
                             <SkillInput @bind-Value="input" @bind-Value:after="ClearResults" Complete="search.Complete" Parse="search.Parse" Submit="Run" />
                             <button class="action" disabled="@(entered.Length == 0 && selectedRole.Length == 0 && selectedContexts.Count == 0)" @onclick="Run">@(tailor ? "Preview CV" : "Find examples")</button>
                         </div>
-                        <small id="hint">@(checking ? "Check each requirement against documented evidence." : "Results matching more of your interests appear first. Use the selectors to narrow your search.") @(OperatingSystem.IsBrowser()
+                        <small id="hint">@(tailor ? "Change the criteria to update the positions and projects available for your CV." : checking ? "Check each requirement against documented evidence." : "Results matching more of your interests appear first. Use the selectors to narrow your search.") @(OperatingSystem.IsBrowser()
                             ? "Separate terms with commas."
                             : "Loading Match…")</small>
                     </div>
@@ -216,6 +227,7 @@
                             </details>
                         }
                     </details>
+                    </div>
                 </fieldset>
             }
         </div>
@@ -239,6 +251,7 @@
 
     private const int Limit = 6;
     internal CvSearch? search;
+    private bool editingCriteria;
     internal bool checking;
     internal bool failed, tailor, printFailed, includeLanguages;
     internal KeyValuePair<string, Language>[] languages = [];
@@ -621,6 +634,7 @@
 
     internal void NavigateView(string tab)
     {
+        editingCriteria = false;
         var wasChecking = checking;
         checking = tab == "requirements" || (tab == "tailor" && checking);
         tailor = tab == "tailor";

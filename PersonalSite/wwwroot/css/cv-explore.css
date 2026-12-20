@@ -488,6 +488,7 @@
     font-weight: 600;
 }
 .explore-cv .match-options[open] > summary { margin-bottom: .75rem; }
+.explore-cv .cv-focus-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; overflow-wrap: anywhere; }
 .explore-cv .role-filters { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin-bottom: 1rem; }
 .explore-cv .role-search { min-width: 0; }
 .explore-cv .role-search select { margin-top: .25rem; max-width: 100%; }

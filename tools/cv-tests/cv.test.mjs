@@ -72,6 +72,7 @@ test("professional scope narrows evidence and preserves manual CV choices throug
     const choice = page.locator(".picker input").first();
     await choice.check();
     const title = await cvEntries(page).innerText();
+    await page.getByRole("button", { name: "Edit criteria" }).click();
     await scope.uncheck();
     await scope.check();
     assert.equal(await cvEntries(page).innerText(), title);
@@ -189,6 +190,7 @@ test("selected work samples follow the filters and print independently of role c
     await second.check();
     const secondUrl = await preview.locator(".sample > a").getAttribute("href");
     assert.notEqual(secondUrl, url);
+    await page.getByRole("button", { name: "Edit criteria" }).click();
     await page.getByText("Browse skills and work contexts", { exact: true }).click();
     const scope = page.getByLabel(/Professional experience only/);
     await scope.check();
@@ -559,6 +561,10 @@ test("a recruiter can explore a role, narrow by context and print its skills", a
     assert.match(await preview.locator(".cv-focus-skills").innerText(), /MassTransit/);
     const shared = await open(t, page.url());
     await shared.locator(".cv-document").waitFor();
+    assert.ok(await shared.getByLabel("Explore by role").isHidden());
+    assert.match(await shared.locator(".cv-focus-summary").innerText(), /System Integrator/);
+    assert.match(await shared.locator(".cv-focus-summary").innerText(), /Business process automation/);
+    await shared.getByRole("button", { name: "Edit criteria" }).click();
     assert.equal(await shared.getByLabel("Explore by role").inputValue(), "System Integrator");
     assert.ok(await shared.getByRole("button", { name: "Remove Business process automation" }).isVisible());
     assert.match(await shared.locator(".cv-document").innerText(), /Apartment ownership transfer/);
@@ -603,6 +609,7 @@ test("a tailored CV link restores its criteria, exact selection, samples and pri
     const empty = await open(t, page.url());
     await empty.getByText(/0 of .* matching entries selected/).waitFor();
     assert.equal(await cvEntries(empty).count(), 0);
+    assert.ok(await empty.getByText("Choose a position, project or work sample to preview your CV.").isVisible());
 
     await page.locator(".picker input").first().check();
     await page.locator(".sample-picker summary").click();

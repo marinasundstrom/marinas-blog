@@ -34,6 +34,7 @@ public partial class ExploreCvPage
     {
         if (search == null || appliedUrl == Navigation.Uri) return;
         appliedUrl = Navigation.Uri;
+        editingCriteria = false;
         tailor = Tab == "tailor";
         chooseExamples = EditSelection == "1";
         checking = Tab == "requirements" || (tailor && Source == "requirements");

@@ -28,6 +28,10 @@
             else
             {
                 <strong>@selected.Length of @matches.Length matching entries selected</strong>
+                @if (!hasContent && matches.Length > 0)
+                {
+                    <span class="d-block">@(samples.Length > 0 ? "Choose a position, project or work sample to preview your CV." : "Choose a position or project to preview your CV.")</span>
+                }
                 @if (coverage is not null)
                 {
                     <span class="d-block">This selection covers @coverage.Covered of @requirements.Length @(requirements.Length == 1 ? "requirement" : "requirements").</span>

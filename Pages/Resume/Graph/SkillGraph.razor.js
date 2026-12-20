@@ -77,19 +77,35 @@ function appendKind(parent, node, label = nodeKind(node)) {
     return kind;
 }
 
-function appendRoleAssignment(parent, assignment, skillByName, nodeLink) {
+function appendRoleAssignment(parent, assignment, skillByName, nodeLink, overview) {
     if (assignment.description) parent.append("p").text(assignment.description);
+    else if (overview && assignment.performed && overview.work.description) {
+        parent.append("p").attr("class", "graph-connection-description").text(overview.work.description);
+    }
+    if (overview) {
+        for (const [label, contexts] of d3.group(overview.contexts,
+            context => context.category === "Software domain" ? "Software domain" : "Work context")) {
+            const row = parent.append("div").attr("class", "graph-assignment-context");
+            row.append("strong").text(label);
+            for (const context of contexts) nodeLink(row, context).text(context.label);
+        }
+    }
     const status = (value, yes, no) => value === true ? yes : value === false ? no : null;
     const facts = [
         status(assignment.formallyAssigned, "Formally assigned", "Not formally assigned"),
-        status(assignment.performed, "Performed", "Not performed"),
+        overview && assignment.performed ? null : status(assignment.performed, "Performed", "Not performed"),
         status(assignment.emergedInformally, "Emerged informally", "Did not emerge informally")
     ].filter(Boolean);
     if (facts.length) parent.append("p").attr("class", "graph-meta").text(facts.join(" · "));
     const { responsibilities, scope, mandate, contributions, skills } = assignment;
-    if (!(responsibilities?.length || scope || mandate || contributions?.length || skills?.length)) return;
+    if (!(responsibilities?.length || scope || mandate || contributions?.length || skills?.length || overview?.otherRoles.length)) return;
     const details = parent.append("details");
     details.append("summary").text("Assignment details");
+    if (overview?.otherRoles.length) {
+        details.append("strong").text("Other roles performed here");
+        const list = details.append("ul");
+        for (const role of overview.otherRoles) nodeLink(list.append("li"), role).text(role.label);
+    }
     if (responsibilities?.length) {
         details.append("strong").text("Responsibilities");
         const list = details.append("ul");
@@ -2068,6 +2084,9 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
         const connections = articleEdges.filter(e => e.source.id === selectedId ||
             (e.target.id === selectedId && e.type !== "applied"));
+        const roleWorkEdges = selected.type === "role"
+            ? d3.group(articleEdges.filter(edge => edge.type === "context" || edge.type === "roleAssignment"), edge => edge.source.id)
+            : null;
         function skillExample(sources) {
             const direct = sources.find(e => e.target.id === selectedId);
             return {
@@ -2177,6 +2196,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             return highlights.indexOf(reverse ? `${edge.type}:reverse` : edge.type);
         }
         function priority([, group]) {
+            if (selected.type === "role" && group[0].type === "roleAssignment") return 0;
             if (group[0].type === "clientAssignment") return 0;
             if (group[0].type === "contains" && group[0].source.id === selectedId) return 0;
             if (group[0].type === "applied" || (selected.type === "experience" && group[0].type === "workSkill")) return 1;
@@ -2433,6 +2453,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             const section = parent.append("section").attr("class", "graph-connection-group");
             if (nested && wideGroup(group) && parent !== lists.visible)
                 section.classed("graph-relationship-list", true);
+            if (selected.type === "role" && group[0].type === "roleAssignment") section.classed("graph-wide", true);
             const title = titles[heading] ?? heading;
             const groupHeader = section.append("div").attr("class", "graph-group-heading");
             sectionHeading(groupHeader.node(), title, nested ? "h3" : "h2");
@@ -2509,11 +2530,21 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 for (const edge of group) {
                     const item = section.append("div").attr("class", "graph-connection");
                     entryHeading(item, edge);
+                    let overview;
                     if (edge.viaWork)
                         nodeLink(item.append("div").attr("class", "graph-meta"), edge.viaWork).text("Via " + edge.viaWork.label);
-                    else if (selected.type === "role")
-                        appendMetadata(item.node(), edge.source);
-                    appendRoleAssignment(item, edge.assignment, name => nodesById.get("skill:" + name), nodeLink);
+                    else if (selected.type === "role") {
+                        const work = edge.source;
+                        appendMetadata(item.node(), work.type === "experience" ? { ...work, company: null } : work);
+                        const edges = roleWorkEdges.get(work.id);
+                        overview = {
+                            work,
+                            contexts: edges.filter(e => e.type === "context").map(e => e.target),
+                            otherRoles: edges.filter(e => e.type === "roleAssignment" && e.target.id !== selectedId && e.assignment?.performed)
+                                .map(e => e.target)
+                        };
+                    }
+                    appendRoleAssignment(item, edge.assignment, name => nodesById.get("skill:" + name), nodeLink, overview);
                 }
                 continue;
             }

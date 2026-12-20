@@ -2457,6 +2457,19 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     padding-block: .6rem;
     overflow-wrap: anywhere;
 }
+
+.skill-graph[b-jidc5tlazw]  .graph-assignment-context {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .15rem .75rem;
+    margin-block: .35rem;
+    font-size: .875rem;
+}
+
+.skill-graph[b-jidc5tlazw]  .graph-assignment-context strong {
+    color: var(--bs-secondary-color);
+}
 /* /Pages/Resume/LanguageList.razor.rz.scp.css */
 .level[b-si16pkfqm4], .period[b-si16pkfqm4] {
     color: var(--bs-secondary-color);

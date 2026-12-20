@@ -5,7 +5,9 @@ using PersonalSite.Pages.Resume.Projects;
 
 namespace PersonalSite.Pages.Portfolio;
 
-public record PortfolioEntry(GraphNode Project, GraphNode[] Skills, WorkSample? Sample = null)
+public record PortfolioLink(string Label, string Url);
+
+public record PortfolioEntry(GraphNode Project, GraphNode[] Skills, WorkSample? Sample = null, PortfolioLink? Link = null)
 {
     public string Title => Sample?.PortfolioTitle ??
         (Sample is null || Project.ProjectTypeLabel == ExperienceProjectType.Exploration.Label()

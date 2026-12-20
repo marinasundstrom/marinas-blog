@@ -27,6 +27,10 @@
         </screenshot-gallery>
     }
     <p itemprop="description">@(Entry.Sample?.Description ?? Summary(project.Description ?? project.Category))</p>
+    @if (Entry.Link is { } link)
+    {
+        <a class="related" href="@link.Url"><span class="oi oi-media-play" aria-hidden="true"></span>@link.Label</a>
+    }
     @if (Entry.Skills.Length > 0)
     {
         <div class="skills" role="group" aria-label="Key skills">

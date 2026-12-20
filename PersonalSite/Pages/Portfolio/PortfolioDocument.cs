@@ -3,7 +3,7 @@ using PersonalSite.Pages.Resume.Graph;
 
 namespace PersonalSite.Pages.Portfolio;
 
-public record PortfolioDocument(string[] FeaturedProjects, string[] MoreProjects, string[] FeaturedSamples, string[] MoreSamples)
+public record PortfolioDocument(string[] FeaturedProjects, string[] MoreProjects, string[] FeaturedSamples, string[] MoreSamples, Dictionary<string, PortfolioLink>? ProjectLinks = null)
 {
     internal Portfolio Build(ResumeData data)
     {
@@ -13,7 +13,7 @@ public record PortfolioDocument(string[] FeaturedProjects, string[] MoreProjects
             .ToLookup(e => e.Source, e => nodes[e.Target]);
 
         PortfolioEntry[] Projects(IEnumerable<string> ids) => ids.Where(nodes.ContainsKey)
-            .Select(id => new PortfolioEntry(nodes[id], skills[id].ToArray())).ToArray();
+            .Select(id => new PortfolioEntry(nodes[id], skills[id].ToArray(), Link: ProjectLinks?.GetValueOrDefault(id))).ToArray();
 
         var samples = new List<PortfolioEntry>();
         var catalog = data.Document.SampleCatalog;

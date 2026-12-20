@@ -1,4 +1,10 @@
 {
+    "projectLinks": {
+        "independent:raven": {
+            "label": "Try Raven in the playground",
+            "url": "https://marinasundstrom.github.io/raven/playground/?example=hello"
+        }
+    },
     "featuredProjects": [
         "independent:raven",
         "independent:yourbrand",

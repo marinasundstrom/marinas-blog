@@ -12,6 +12,9 @@ public record HiringNote(string Heading, string Summary);
 
 public class Experience
 {
+    [JsonPropertyName("roleAssignments")]
+    public Dictionary<string, RoleAssignment> RoleAssignments { get; set; } = [];
+
     [JsonPropertyName("hiringContext")]
     public HiringContext? HiringContext { get; set; }
 

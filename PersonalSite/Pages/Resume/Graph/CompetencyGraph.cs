@@ -37,6 +37,7 @@ public record GraphNode(
     ArticleDetails? Article = null,
     string? Logo = null,
     bool EmployerOnly = false,
+    string[]? RoleAliases = null,
     ProjectScreenshot[]? Screenshots = null,
     string[]? RepositorySkills = null
 )
@@ -72,5 +73,6 @@ public record GraphEdge(
     bool KeySkill = false,
     string? Description = null,
     string? RelationshipType = null,
-    int? Year = null
+    int? Year = null,
+    RoleAssignment? Assignment = null
 );

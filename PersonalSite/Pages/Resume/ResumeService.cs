@@ -43,9 +43,11 @@ public sealed class ResumeService(HttpClient http, ILogger<ResumeService> logger
         var document = LoadDocumentAsync();
         var skills = ReadAsync<Dictionary<string, Dictionary<string, SkillInfo>>>("skills");
         var contexts = ReadAsync<Dictionary<string, WorkContext>>("contexts");
-        await Task.WhenAll(document, skills, contexts);
+        var roles = LoadRoleCatalogAsync();
+        await Task.WhenAll(document, skills, contexts, roles);
         var resume = await document;
         resume.ContextCatalog = await contexts;
+        resume.RoleCatalog = await roles;
 
         foreach (var course in resume.Education.SelectMany(study => study.Courses))
             if (course.Language is { } name && resume.Languages.TryGetValue(name, out var language) && language.IncludeInCv)
@@ -59,6 +61,18 @@ public sealed class ResumeService(HttpClient http, ILogger<ResumeService> logger
                 role.Contexts.TryAdd(name, use);
         }
         return new(resume, await skills);
+    }
+
+    private async Task<Dictionary<string, ProfessionalRole>> LoadRoleCatalogAsync()
+    {
+        try
+        {
+            return await ReadAsync<Dictionary<string, ProfessionalRole>>("roles");
+        }
+        catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)
+        {
+            return [];
+        }
     }
 
     internal async Task<ResumeData> LoadWithSamplesAsync()

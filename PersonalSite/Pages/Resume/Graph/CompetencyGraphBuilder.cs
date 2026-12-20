@@ -56,7 +56,8 @@ public static class CompetencyGraphBuilder
             bool keySkill = false,
             string? description = null,
             SkillRelationshipType? relationshipType = null,
-            int? year = null)
+            int? year = null,
+            RoleAssignment? assignment = null)
         {
             if (!nodes.TryGetValue(source, out var sourceNode) ||
                 !nodes.TryGetValue(target, out var targetNode))
@@ -69,7 +70,7 @@ public static class CompetencyGraphBuilder
                 return;
 
             var relationshipKey = relationshipType?.ToString();
-            var symmetric = type == "integratesWith" ||
+            var symmetric = type is "integratesWith" or "relatedRole" ||
                 (relationshipKey is not null && !relationships[relationshipKey].Directional);
 
             var endpoints = symmetric
@@ -83,7 +84,31 @@ public static class CompetencyGraphBuilder
                 return;
 
             edges.Add(new GraphEdge(
-                source, target, type, keySkill, description, relationshipKey, year));
+                source, target, type, keySkill, description, relationshipKey, year, assignment));
+        }
+
+        foreach (var (key, role) in resume.RoleCatalog)
+            AddNode(new GraphNode($"role:{key}", role.Name, "role", Description: role.Description, RoleAliases: role.Aliases));
+
+        foreach (var (key, role) in resume.RoleCatalog)
+        foreach (var related in role.RelatedRoles ?? [])
+            AddEdge($"role:{key}", $"role:{related}", "relatedRole");
+
+        void AddRoleAssignments(string owner, Dictionary<string, RoleAssignment> assignments,
+            Dictionary<string, ExperienceSkill> applications)
+        {
+            foreach (var (key, assignment) in assignments)
+            {
+                var roleId = $"role:{key}";
+                if (!nodes.ContainsKey(roleId)) continue;
+                // Only an explicitly attributed skill with evidence in this context belongs to the role.
+                var skills = assignment.Performed == true
+                    ? (assignment.Skills ?? []).Where(applications.ContainsKey).Distinct().ToArray()
+                    : [];
+                AddEdge(owner, roleId, "roleAssignment", assignment: assignment with { Skills = skills });
+                foreach (var skill in skills)
+                    AddEdge(roleId, SkillId(skill), "roleSkill");
+            }
         }
 
         // Create all canonical skill nodes first.
@@ -212,6 +237,7 @@ public static class CompetencyGraphBuilder
 
             AddContexts(id, project.Contexts);
             AddSkillApplications(id, project.Skills);
+            AddRoleAssignments(id, project.RoleAssignments, project.Skills);
         }
 
         // Canonical company nodes, shared by employment and client assignments.
@@ -278,6 +304,7 @@ public static class CompetencyGraphBuilder
 
             AddContexts(id, experience.Contexts);
             AddSkillApplications(id, experience.Skills);
+            AddRoleAssignments(id, experience.RoleAssignments, experience.Skills);
 
             foreach (var project in experience.Projects)
                 AddProject(project, WorkProjectId(experience, project), id, experience.StartDate);

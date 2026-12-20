@@ -22,6 +22,9 @@ public record ProjectScreenshot(string Src, string Alt);
 
 public class ExperienceProject
 {
+    [JsonPropertyName("roleAssignments")]
+    public Dictionary<string, RoleAssignment> RoleAssignments { get; set; } = [];
+
     [JsonPropertyName("assessmentFor")]
     public HiringAssessment? AssessmentFor { get; set; }
 

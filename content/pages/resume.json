@@ -212,7 +212,7 @@
                             ]
                         }
                     },
-                    "selectionReason": "I drew on earlier work with Blazor and BankID to help build the replacement customer portal. I turned the design into reusable components and helped write tests for the sign-in flow.",
+                    "selectionReason": "I drew on earlier work with Blazor and BankID to help build a replacement insurance portal. I turned the supplied designs into reusable components and helped test how customers signed in.",
                     "selected": true,
                     "selectedStory": "solid-my-pages",
                     "selectedOrder": 3,
@@ -514,7 +514,7 @@
                         }
                     },
                     "selected": true,
-                    "selectionReason": "A colleague worked out which customer records were due for deletion. I built the Java messaging layer that let our service send deletion requests to the systems holding those records.",
+                    "selectionReason": "A consultant wrote the logic that identified records due for deletion. I built the Java messaging layer that sent deletion requests over RabbitMQ to each system holding its own copy of the customer’s data.",
                     "selectedOrder": 7,
                     "contexts": {
                         "Regulatory requirements": {},
@@ -647,7 +647,7 @@
                         }
                     },
                     "selected": true,
-                    "selectionReason": "I extended the product update pipeline to carry a comparison price through to CDON’s product pages, where shoppers could use it to assess an advertised discount.",
+                    "selectionReason": "I worked on both the product pages shoppers saw and the Azure Functions that supplied their data. To show a comparison price alongside a discount, I carried the new field through the product updates to the storefront.",
                     "selectedOrder": 5,
                     "contexts": {
                         "Small team": {},
@@ -855,7 +855,7 @@
                 {
                     "title": "Apartment ownership transfer",
                     "selected": true,
-                    "selectionReason": "I implemented the backend logic for apartment ownership transfers and connected the service to other teams’ services. The frontend developers used our API to build the transfer workflow.",
+                    "selectionReason": "I built the backend logic for transferring apartment ownership and connected it to the services that held customer information. The frontend developers used our API to build the transfer workflow in Angular.",
                     "selectedOrder": 9,
                     "contexts": {
                         "Small team": {},
@@ -1148,7 +1148,7 @@
                 {
                     "id": "0:Commerce and business platform",
                     "title": "Commerce and business management platform",
-                    "selectionReason": "I built a shared platform that connected each client’s website to the orders, deliveries and invoices behind it. For a window-cleaning business, I modelled subscriptions that generated a delivery for each cleaning visit under the original order.",
+                    "selectionReason": "I designed a shared platform around the bookings coming in from client websites. For a window-cleaning business, that meant turning one order into a series of scheduled visits.",
                     "selected": true,
                     "selectedStory": "recurring-orders",
                     "selectedOrder": 2,
@@ -1646,7 +1646,7 @@
                     "id": "0:PlantMaster",
                     "title": "PlantMaster",
                     "selected": true,
-                    "selectionReason": "Preparing a PlantMaster release also meant helping service staff upgrade existing installations. I worked with a colleague on a tool they could use to check customer databases before an upgrade.",
+                    "selectionReason": "I helped a colleague build a tool that service staff could use to check customer databases before upgrading PlantMaster. We built it with a WPF toolkit I’d developed in a side project.",
                     "selectedOrder": 10,
                     "contexts": {
                         "SAFe": {},
@@ -1913,7 +1913,7 @@
                     "id": "0:Physical access control",
                     "title": "Axis Door Controller – Web interface",
                     "selected": true,
-                    "selectionReason": "I extended the door controller’s built-in interface for SimonsVoss smart locks. I worked with product specialists and platform developers to decide which lock settings to expose in the browser.",
+                    "selectionReason": "I worked with product specialists and platform developers to bring SimonsVoss smart locks into the door controller’s web interface. I connected the settings on screen to the controller’s API.",
                     "selectedOrder": 11,
                     "startDate": "2017-05",
                     "endDate": "2018-04",
@@ -2869,7 +2869,7 @@
                 {
                     "title": "BLIS Messenger",
                     "selected": true,
-                    "selectionReason": "During my internship, I built a Windows application that operators could use to send messages to emergency personnel and control equipment. I tested it with a product specialist who knew the hardware.",
+                    "selectionReason": "I built the first version of BLIS Messenger during my internship. A product specialist and I tested it together, comparing the message I sent from the desktop with what arrived on a radio or pager.",
                     "selectedStory": "testing-blis-messenger",
                     "selectedOrder": 13,
                     "screenshots": [
@@ -3748,7 +3748,7 @@
             "timelineHighlight": true,
             "title": "Raven",
             "selected": true,
-            "selectionReason": "I’m designing Raven, a .NET language with the kind of editor support I know from C# and Roslyn. I decide how each feature should behave and guide coding agents as they implement and test the compiler changes.",
+            "selectionReason": "After building two smaller compilers, I wanted to design a language with the kind of editor support I knew from C# and Roslyn. I shape the language features and guide the agents that implement and test the compiler.",
             "selectedStory": "raven-language-design",
             "selectedOrder": 4,
             "contexts": {
@@ -3916,7 +3916,7 @@
             "timelineHighlight": true,
             "title": "YourBrand",
             "selected": true,
-            "selectionReason": "I brought Finance App, Product Catalog and TimeReport together to learn how to design a larger business system. I could follow an order from the product a customer chose through to the invoice and work out which module should handle each step.",
+            "selectionReason": "I brought Finance App, Product Catalog and TimeReport together to learn how to organise a larger business system. A shop billed for products and a consultancy billed for hours, but both needed the invoicing module I’d built.",
             "selectedStory": "bringing-apps-together",
             "selectedOrder": 8,
             "contexts": {
@@ -4095,7 +4095,7 @@
             "link": "https://marinasundstrom.github.io/CloudShell/",
             "timelineHighlight": true,
             "title": "CloudShell",
-            "selectionReason": "I shaped how developers describe an application in code and inspect its services in the CloudShell dashboard. I directed Codex on implementation and reviewed the interactions across views as the platform grew.",
+            "selectionReason": "I wanted developers running their own infrastructure to be able to describe an application in code and see its services in a dashboard. I designed those interactions and guided Codex as it implemented them.",
             "selected": true,
             "selectedOrder": 1,
             "contexts": {
@@ -4229,7 +4229,7 @@
             "link": "https://marinasundstrom.github.io/MyServiceBus/",
             "title": "MyServiceBus",
             "selected": true,
-            "selectionReason": "When MassTransit and MediatR announced plans to go commercial, I decided to build a messaging framework of my own. I drew on the RabbitMQ API I had designed at Telavox.",
+            "selectionReason": "When MassTransit and MediatR announced plans to go commercial, I revisited the RabbitMQ abstraction I’d built at Telavox. I wanted familiar messaging concepts to feel natural to developers working in either Java or .NET.",
             "selectedOrder": 6,
             "contexts": {
                 "Messaging middleware": {
@@ -6157,7 +6157,7 @@
             ],
             "title": "Chat App",
             "selected": true,
-            "selectionReason": "A technical assessment gave me a reason to take my chat application further. I built live messaging with Blazor and SignalR, then later brought it into YourBrand so people could use chat within the business system.",
+            "selectionReason": "I used a technical assessment to take a chat app I’d already started further. I built channels where people could exchange and edit messages in real time, then brought chat into YourBrand.",
             "selectedOrder": 12,
             "type": "Independent",
             "subtitle": "Real-time messaging application",

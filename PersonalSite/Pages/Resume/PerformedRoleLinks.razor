@@ -1,0 +1,16 @@
+@{ var roles = Assignments.Where(pair => pair.Value.Performed == true && Catalog.ContainsKey(pair.Key)).ToArray(); }
+@if (roles.Length > 0)
+{
+    <div class="small mb-2">
+        <strong>Roles performed</strong>
+        @foreach (var (key, _) in roles)
+        {
+            <a class="ms-2" href="@InteractiveCvPage.ArticleUrl($"role:{key}")">@Catalog[key].Name</a>
+        }
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public Dictionary<string, RoleAssignment> Assignments { get; set; } = [];
+    [CascadingParameter] private Dictionary<string, ProfessionalRole> Catalog { get; set; } = [];
+}

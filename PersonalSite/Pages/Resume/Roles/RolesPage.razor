@@ -14,7 +14,7 @@
     }
     else
     {
-        <p class="cv-intro">Explore my work by professional function. A position can involve several roles, each with its own responsibilities.</p>
+        <p class="cv-intro">Choose a role to see where I performed it, what I contributed and which skills I used. A single position or project can involve several roles.</p>
         @if (preferences.Length > 0)
         {
             <section>
@@ -38,7 +38,7 @@
         }
         @if (definitions.Length > 0)
         {
-            <h2>Role definitions</h2>
+            <h2>Other roles in the catalogue</h2>
             @RoleList(definitions)
         }
     }
@@ -82,7 +82,7 @@
                 <a href="@RoleUrl(key)">@role.Name <span aria-hidden="true">→</span></a>
                 @if (count > 0)
                 {
-                    <small class="text-body-secondary"> · @count @(count == 1 ? "assignment" : "assignments")</small>
+                    <small class="text-body-secondary"> · @count @(count == 1 ? "example" : "examples")</small>
                 }
                 <p>@role.Description</p>
             </li>

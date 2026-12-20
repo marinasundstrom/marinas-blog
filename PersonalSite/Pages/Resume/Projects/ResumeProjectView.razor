@@ -78,6 +78,7 @@
     {
         <div class="resume-detail">
             @{ var samples = Samples.GetValueOrDefault(NodeId) ?? []; }
+            <PerformedRoleLinks Assignments="@Model.RoleAssignments" />
             <WorkContexts Items="@Model.Contexts" />
 
             @if (!string.IsNullOrWhiteSpace(Model.Description))

@@ -27,6 +27,7 @@
             var resume = data.Resume.Document;
             var hasProjects = resume.Projects.Length > 0 || resume.Experience.Any(role => role.Projects.Any());
             <CascadingValue Value="@resume.ContextCatalog" IsFixed="true" @key="resume">
+            <CascadingValue Value="@resume.RoleCatalog" IsFixed="true">
             <CascadingValue Value="@resume.WorkSamples" IsFixed="true">
             <CascadingValue Value="@resume.Awards" IsFixed="true">
             <CascadingValue Value="@catalog" IsFixed="true" @key="catalog">
@@ -106,7 +107,7 @@
                                         Experience
                                     </span>
                                     <span class="resume-navigation-description">
-                                        Roles &amp; projects
+                                        Positions &amp; projects
                                     </span>
                                 </span>
 
@@ -242,6 +243,7 @@
             </CascadingValue>
             </CascadingValue>
             </CascadingValue>
+            </CascadingValue>
         }
     </article>
 </ResumeContainer>
@@ -284,7 +286,7 @@
     private (ExperienceMode, string)[] experienceViews =
     [
         (ExperienceMode.Selected, "Selected"),
-        (ExperienceMode.Concrete, "Concrete roles"),
+        (ExperienceMode.Concrete, "Positions & assignments"),
         (ExperienceMode.Employments, "Employments"),
         (ExperienceMode.All, "All")
     ];
@@ -298,10 +300,10 @@
 
     private string ExperienceHint => ViewState.ExperienceView switch
     {
-        ExperienceMode.Selected => "I chose these roles for what they taught me about building software and working with others.",
-        ExperienceMode.Concrete => "Direct roles and client assignments, including the consulting firm.",
+        ExperienceMode.Selected => "I chose these experiences for what they taught me about building software and working with others.",
+        ExperienceMode.Concrete => "Positions and client assignments, with the consulting employer shown where relevant.",
         ExperienceMode.Employments => "Employment and internships, excluding client assignments.",
-        _ => "All roles, including consulting firms and their client assignments."
+        _ => "All employment, internships and client assignments."
     };
 
     private string[] heldRoles = [];

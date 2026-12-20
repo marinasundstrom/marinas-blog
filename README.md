@@ -125,7 +125,7 @@ roles. Add an optional `selectionReason` to explain in one sentence why the
 role stands out. It appears beneath the dates only in Selected, even when
 the entry is collapsed. Set `selectedStory` to a key in `cv-stories.json`
 to link directly to a story on the role or one of its projects.
-With no selection, the CV opens on Concrete roles.
+With no selection, the CV opens on Positions & assignments.
 
 ## CV descriptions
 
@@ -488,7 +488,7 @@ The company preview and article explain the relationship. Keep the original name
 
 ## CV experience views
 
-The CV defaults to **Concrete roles**. Set `"employerOnly": true` on
+The CV defaults to **Positions & assignments**. Set `"employerOnly": true` on
 an employment record that simply summarizes work described in separate assignments.
 Direct roles remain visible even without a project list. **Employments** excludes
 client assignments marked `"consultant": true`. **All** includes every record.

@@ -75,6 +75,7 @@
                 </a>
             }
 
+            <PerformedRoleLinks Assignments="@experience.RoleAssignments" />
             <WorkContexts Items="@experience.Contexts" Industries="@experience.Industries" />
 
             @if (experience.LanguageSummary is { } languages)

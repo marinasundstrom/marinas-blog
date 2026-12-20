@@ -18,8 +18,8 @@ const eventLabels = {
 };
 
 const structural = {
-    roleAssignment: ["Professional roles", "Contextual assignments"],
-    roleSkill: ["Competencies evidenced in assignments", "Professional roles using this skill"],
+    roleAssignment: ["Professional roles", "Positions and projects"],
+    roleSkill: ["Skills used in this role", "Roles where I used this skill"],
     relatedRole: ["Related roles", "Related roles"],
     story: ["Story about", "Stories"],
     applied: ["Demonstrated skill", "Demonstrated in"],
@@ -36,7 +36,7 @@ const structural = {
     studied: ["Course skills", "Studied in"],
     coursework: ["School projects", "Education"],
     assessment: ["Hiring assessment for", "Hiring assessments"],
-    ledToRole: ["Led to role", "Projects that led to this role"],
+    ledToRole: ["Led to position", "Projects that led to this position"],
     origin: ["Started at", "Projects started here"],
     contains: ["Contains project", "Part of experience"],
     employment: ["Employment experience", "Employer"],
@@ -487,19 +487,21 @@ const sectionIcons = {
     "Skills used": "layers", "Work samples": "folder",
     "Employer": "briefcase", "Client company": "briefcase", "Consulting employer": "briefcase",
     "How I got hired": "person", "How I got the assignment": "person",
-    "Specializations": "layers", "Where I used this skill": "briefcase", "Roles": "briefcase",
+    "Professional roles": "briefcase", "Positions and projects": "briefcase", "Roles on projects": "code",
+    "Skills used in this role": "layers", "Roles where I used this skill": "briefcase",
+    "Specializations": "layers", "Where I used this skill": "briefcase", "Positions": "briefcase",
     "Client assignments": "briefcase", "Consulting assignments": "briefcase",
-    "Roles in this industry": "briefcase", "Work in this context": "briefcase",
+    "Positions in this industry": "briefcase", "Work in this context": "briefcase",
     "Work in this domain": "briefcase", "Projects": "code", "Sub-projects": "code",
     "School projects": "code", "Key contributions": "task",
     "Work context": "people", "Software domain": "grid-three-up", "Industries": "globe",
     "Relationships": "link-intact", "Stories": "book", "Courses": "book", "Studied in": "book", "Education": "book",
-    "Honors & awards": "star", "Activities": "list", "Parent project": "code", "Role": "briefcase"
+    "Honors & awards": "star", "Activities": "list", "Parent project": "code", "Position": "briefcase"
 };
 
 function workBreakdown(examples) {
     const types = d3.rollup(examples, items => items.length, edge => edge.source.type);
-    return [["experience", "role"], ["project", "work project"], ["independent-project", "standalone project"]]
+    return [["experience", "position"], ["project", "work project"], ["independent-project", "standalone project"]]
         .filter(([type]) => types.has(type))
         .map(([type, label]) => {
             const count = types.get(type);
@@ -1357,7 +1359,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 context.append(" · ", field);
         } else {
             context.textContent = browsing
-                ? "Select a role or skill to explore its connections."
+                ? "Select a position or skill to explore its connections."
                 : "Choose a category to show nodes.";
         }
 
@@ -1473,7 +1475,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const roles = [...work].filter(source => nodesById.get(source).type === "experience").length;
         const projects = work.size - roles;
         return "Applied in " + [
-            roles && `${roles} ${roles === 1 ? "role" : "roles"}`,
+            roles && `${roles} ${roles === 1 ? "position" : "positions"}`,
             projects && `${projects} ${projects === 1 ? "project" : "projects"}`
         ].filter(Boolean).join(" and ");
     }
@@ -1663,12 +1665,12 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             if (!link.via) continue;
             const via = link.via.map(id => nodesById.get(id));
             const kinds = new Set(via.map(node => node.type));
-            const label = node => node.type === "experience" ? "Role"
+            const label = node => node.type === "experience" ? "Position"
                 : node.type === "project" ? "Project" : nodeKind(node);
             link.description = via.map(node => label(node) + " · " + experienceLabel(node)).join("\n");
             link.viaLabel = kinds.size === 1 ? "Via " + label(via[0]).toLowerCase()
                 : kinds.size === 2 && kinds.has("experience") && kinds.has("project")
-                    ? "Via role & project" : "Indirect";
+                    ? "Via position & project" : "Indirect";
         }
 
         if (!readingArticle && !ids.has(selectedId))
@@ -2021,7 +2023,11 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         if (selected.type === "role") {
             if (selected.roleAliases?.length)
                 header.append("p").attr("class", "graph-meta").text("Also known as " + selected.roleAliases.join(", "));
-            header.append("a").attr("href", "/cv/roles").text("All professional roles");
+            const links = header.append("div").attr("class", "d-flex flex-wrap gap-3");
+            links.append("a").attr("href", "/cv/roles").text("All professional roles");
+            if (articleEdges.some(e => e.type === "roleAssignment" && e.target.id === selected.id && e.assignment?.performed))
+                links.append("a").attr("href", "/cv/match?role=" + encodeURIComponent(selected.label))
+                    .text("Find matches for this role");
             if (!articleEdges.some(e => e.type === "roleAssignment" && e.target.id === selected.id))
                 header.append("p").attr("class", "graph-meta").text("No experience or project assignments documented yet.");
         }
@@ -2045,13 +2051,13 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         function roleNavigation(parent) {
             if (selected.type !== "experience" || roles.length < 2) return;
             const index = roles.findIndex(role => role.id === selected.id);
-            const nav = parent.append("nav").attr("aria-label", "Browse roles")
+            const nav = parent.append("nav").attr("aria-label", "Browse positions")
                 .attr("class", "d-flex gap-3 my-3 small d-print-none");
             function addLink(role, previous) {
                 if (!role) return;
                 const link = nodeLink(nav, role).attr("rel", previous ? "prev" : "next")
                     .attr("class", previous ? "w-50" : "w-50 ms-auto text-end");
-                link.append("strong").text(previous ? "← Previous role" : "Next role →");
+                link.append("strong").text(previous ? "← Previous position" : "Next position →");
                 link.append("span").attr("class", "d-block").text(experienceLabel(role));
                 link.append("span").attr("class", "d-block text-body-secondary").text(role.period);
             }
@@ -2108,7 +2114,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             }
         }
         const groups = d3.group(articleLinks, edge => {
-            if (edge.type === "projectRole") return "Roles documented in projects";
+            if (edge.type === "projectRole") return "Roles on projects";
             if (edge.type === "contains" && edge.source.type === "independent-project")
                 return edge.source.id === selectedId ? "Sub-projects" : "Parent project";
             if (edge.type === "context" && edge.target.category === "Software domain")
@@ -2144,19 +2150,19 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             const roles = connections.filter(edge => otherNode(edge).type === "experience").length;
             const projects = work.size - roles;
             header.append("div").attr("class", "graph-summary")
-                .text(`${roles} ${roles === 1 ? "role" : "roles"} · ${projects} ${projects === 1 ? "project" : "projects"}`);
+                .text(`${roles} ${roles === 1 ? "position" : "positions"} · ${projects} ${projects === 1 ? "project" : "projects"}`);
         }
         const titles = {
             "Demonstrated skill": "Skills used",
             "Demonstrated in": "Where I used this skill",
             "Contains project": "Projects",
-            "Part of experience": "Role",
-            "Employment experience": "Roles",
+            "Part of experience": "Position",
+            "Employment experience": "Positions",
             "Client assignment": "Client assignments",
             "Assignment during employment": "Client assignments",
             "Consulting assignment": "Consulting assignments",
             "Industry experience": "Industries",
-            "Experience in industry": "Roles in this industry"
+            "Experience in industry": "Positions in this industry"
         };
         const projectLinks = [
             "influenced", "forkedFrom", "mergedBackInto", "partiallyMergedBackInto", "integratedInto",
@@ -2214,13 +2220,13 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         function evidenceKind(source) {
             if (source.type !== "experience") return "Project";
             if (source.employerOnly) return "Employment";
-            return source.employer ? "Client assignment" : "Role";
+            return source.employer ? "Client assignment" : "Position";
         }
 
         function evidenceLabel(source) {
             const kind = evidenceKind(source);
             if (source.id === selectedId)
-                return source.employerOnly ? "Employment-wide" : source.employer ? "Assignment-wide" : "Role-wide";
+                return source.employerOnly ? "Employment-wide" : source.employer ? "Assignment-wide" : "Position-wide";
             const name = source.type === "project" && source.company
                 ? source.label + " · " + source.company : experienceLabel(source);
             return kind + " · " + name;
@@ -2239,7 +2245,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             const parts = [];
             if (sources.delete(selected)) parts.push("this " + evidenceKind(selected).toLowerCase());
             const counts = d3.rollup(sources, items => items.length, evidenceKind);
-            for (const kind of ["Employment", "Role", "Client assignment", "Project"]) {
+            for (const kind of ["Employment", "Position", "Client assignment", "Project"]) {
                 const count = counts.get(kind);
                 if (count) parts.push(count + " " + kind.toLowerCase() + (count === 1 ? "" : "s"));
             }
@@ -2304,7 +2310,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                     item.append("div").attr("class", "graph-meta graph-specialization-count").text(workBreakdown(matches));
                 }
                 overview.append("small").attr("class", "text-body-secondary")
-                    .text("Each role or project counts once in the overview and can appear under several specializations.");
+                    .text("Each position or project counts once in the overview and can appear under several specializations.");
 
                 // Keep links to related skills without examples available below.
                 const heading = relationLabels.SpecializationOf[1];
@@ -2388,13 +2394,13 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                     nodeLink(block, skill).text(skill.label);
                     if (keySkill) keySkillMarker(block);
                 } else if (excerpt) {
-                    block.append("small").text(work.type === "experience" ? "Role excerpt" : "Project excerpt");
+                    block.append("small").text(work.type === "experience" ? "Position excerpt" : "Project excerpt");
                 }
                 block.append("p").text(text);
             }
             if (!notes.length && !stories.length && !samples.length && !specialties.length && work.description) {
                 const overview = how.append("div").attr("class", "graph-example-note");
-                overview.append("small").text(work.type === "experience" ? "Role overview" : "Project overview");
+                overview.append("small").text(work.type === "experience" ? "Position overview" : "Project overview");
                 overview.append("p").text(work.description);
             }
             if (specialties.length) {
@@ -2542,7 +2548,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                     const linked = otherNode(edge);
                     const event = edge.year && eventLabels[edge.type] ? `${eventLabels[edge.type]} ${edge.year}` : null;
                     const rolePeriod = linked.experienceId && !linked.ownPeriod;
-                    const period = rolePeriod ? `Role · ${linked.period}`
+                    const period = rolePeriod ? `Position · ${linked.period}`
                         : event ? `Project · ${linked.period}` : linked.period;
                     if (event || linked.period) {
                         const meta = item.append("div").attr("class", "graph-meta");
@@ -2638,7 +2644,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                     .attr("class", "graph-example-status") : null;
                 if (applications) {
                     const columns = section.append("div").attr("class", "graph-example-columns");
-                    columns.append("span").text("Role or project");
+                    columns.append("span").text("Position or project");
                     columns.append("span").text("How I used this skill");
                 }
                 const first = section.append("div");
@@ -2660,7 +2666,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                         });
                     }
                     const overlap = activeFacets.size
-                        ? ". Dates cover the role or project. Skills and contexts may apply to different phases."
+                        ? ". Dates cover the position or project. Skills and contexts may apply to different phases."
                         : "";
                     status?.text(entries.length
                         ? `${entries.length} of ${recent.length} examples · Most recent first${overlap}`

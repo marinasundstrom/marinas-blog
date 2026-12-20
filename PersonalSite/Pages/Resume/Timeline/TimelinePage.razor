@@ -7,10 +7,10 @@
 @inject ArticleService Articles
 @inject ResumeViewState ViewState
 
-<PageMetadata Title="Timeline" Canonical="@CanonicalPath" Description="Explore Marina Sundström’s roles, consulting assignments, projects, activities, articles and education by year." />
+<PageMetadata Title="Timeline" Canonical="@CanonicalPath" Description="Explore Marina Sundström’s positions, consulting assignments, projects, activities, articles and education by year." />
 
 <ResumeContainer Title="Timeline" CurrentPath="@CanonicalPath" Ready="@showEntries">
-    <p class="cv-intro">Explore my work, projects and writing by year. Choose Work projects or Stories in Categories for a closer look at each role.</p>
+    <p class="cv-intro">Follow my positions and client assignments by year. Open an entry to see my role and contributions, or choose Work projects and Stories to see them on the timeline.</p>
     @if (failed)
     {
         <p role="alert">Unable to load the timeline. <button class="btn btn-link" @onclick="LoadAsync">Retry</button></p>

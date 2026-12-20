@@ -71,7 +71,7 @@ internal record TimelineEntry(Track Track, DateTime? Start, int? LastYear, strin
                 var label = $"{project.Title} · {role.Company}";
                 AddProject(id, project, label, roleId);
                 var source = sources[id];
-                var projectPeriod = project.StartDate is null ? $"Role dates · {period}" : source.Period;
+                var projectPeriod = project.StartDate is null ? $"Position dates · {period}" : source.Period;
                 yield return new(Track.WorkProjects, source.Start, source.LastYear, projectPeriod,
                     project.Title, $"{role.Company} · {role.Title}{via}", Article(id));
                 foreach (var entry in Activities(project.Activities, label, Article(id), project.FormatPeriod() ?? period))

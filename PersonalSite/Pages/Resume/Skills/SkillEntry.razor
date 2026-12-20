@@ -146,7 +146,7 @@
                                 @foreach (var application in relatedExperiences)
                                 {
                                     var role = application.Experience;
-                                    <SkillApplication NodeId="@CompetencyGraphBuilder.ExperienceId(role)" Title="@role.Company" Subtitle="@role.Title"
+                                    <SkillApplication NodeId="@CompetencyGraphBuilder.ExperienceId(role)" Title="@role.Title" Subtitle="@role.Company"
                                                       Period="@role.StartDate.Year.ToString()" Project="@application.Project?.Title"
                                                       ProjectId="@(application.Project is { } project ? CompetencyGraphBuilder.WorkProjectId(role, project) : null)"
                                                       Evidence="@application.Evidence" />

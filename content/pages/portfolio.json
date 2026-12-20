@@ -1,5 +1,9 @@
 {
     "projectLinks": {
+        "independent:checkedexceptions": {
+            "label": "Watch how the analyzer flags unhandled exceptions",
+            "sampleKey": "checkedexceptions-handling"
+        },
         "independent:yourbrand": {
             "label": "Watch the YourBrand walkthrough",
             "sampleKey": "yourbrand-v4"

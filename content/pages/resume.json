@@ -150,6 +150,28 @@
             "consultant": true,
             "for": "Itm8",
             "company": "Solid Försäkring",
+            "roleAssignments": {
+                "consultant": {
+                    "performed": true,
+                    "description": "I joined Itm8’s team for my experience with Blazor.",
+                    "contributions": [
+                        "Helped colleagues who were new to Blazor get started as they joined the team."
+                    ]
+                },
+                "software-developer": {
+                    "performed": true,
+                    "description": "I started about a week before the other developers and continued developing and refactoring the application as the team grew.",
+                    "responsibilities": [
+                        {
+                            "description": "Set up the application structure and begin implementing Solid’s design.",
+                            "actuallyHeld": true
+                        }
+                    ],
+                    "skills": [
+                        "Full-Stack Development"
+                    ]
+                }
+            },
             "companyLogo": "/assets/logos/solid-forsakringar.jpg",
             "link": "https://www.solidab.se/",
             "workArrangement": "Hybrid",
@@ -175,6 +197,21 @@
                 {
                     "id": "0:My Pages",
                     "title": "Mina sidor – Customer self-service portal",
+                    "roleAssignments": {
+                        "full-stack-developer": {
+                            "performed": true,
+                            "description": "I built reusable Blazor components from Solid’s design and worked on the APIs behind the screens.",
+                            "contributions": [
+                                "Helped connect the sign-in flow to Solid’s existing BankID service and wrote authentication tests with the team."
+                            ],
+                            "skills": [
+                                "Blazor",
+                                "ASP.NET Core",
+                                "BankID",
+                                "Unit Testing"
+                            ]
+                        }
+                    },
                     "selectionReason": "I drew on earlier work with Blazor and BankID to help build the replacement customer portal. I turned the design into reusable components and helped write tests for the sign-in flow.",
                     "selected": true,
                     "selectedStory": "solid-my-pages",

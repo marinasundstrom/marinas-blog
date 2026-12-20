@@ -372,6 +372,18 @@
             },
             "employmentType": "Full-time",
             "company": "Telavox",
+            "roleAssignments": {
+                "software-developer": {
+                    "performed": true,
+                    "description": "I developed features in the core Java application and helped build a data retention service.",
+                    "contributions": [
+                        "Mapped the modules shared across products and teams so colleagues could trace their dependencies."
+                    ],
+                    "skills": [
+                        "Java"
+                    ]
+                }
+            },
             "companyLogo": "/assets/logos/telavox.jpg",
             "link": "https://www.telavox.com/",
             "workArrangement": "On-site",
@@ -407,6 +419,17 @@
                 {
                     "id": "0:Telecommunications platform",
                     "title": "Customer accounts and telecom service provisioning",
+                    "roleAssignments": {
+                        "backend-developer": {
+                            "performed": true,
+                            "description": "I worked on the backend logic for customer accounts and the telecom services provisioned for them in a Java application backed by MySQL.",
+                            "skills": [
+                                "Java",
+                                "MySQL",
+                                "Backend development"
+                            ]
+                        }
+                    },
                     "contexts": {
                         "Established product": {},
                         "Communication systems": {},
@@ -457,6 +480,39 @@
                 {
                     "id": "1:GDPR data retention service",
                     "title": "GDPR data retention service",
+                    "roleAssignments": {
+                        "system-integrator": {
+                            "performed": true,
+                            "description": "Each business system held its own customer records. I built the messaging layer that let the retention service send deletion requests to those systems.",
+                            "responsibilities": [
+                                {
+                                    "description": "Develop the messaging mechanism for notifying the other systems.",
+                                    "actuallyHeld": true
+                                }
+                            ],
+                            "skills": [
+                                "RabbitMQ",
+                                "System Integration",
+                                "Message-Driven Architecture"
+                            ]
+                        },
+                        "backend-developer": {
+                            "performed": true,
+                            "description": "I set up the Java service and its logging, and designed a producer and consumer API over RabbitMQ. A consultant developed the algorithms that identified records due for deletion.",
+                            "responsibilities": [
+                                {
+                                    "description": "Set up the service infrastructure.",
+                                    "actuallyHeld": true
+                                }
+                            ],
+                            "skills": [
+                                "Java",
+                                "Application Logging",
+                                "API Design",
+                                "RabbitMQ"
+                            ]
+                        }
+                    },
                     "selected": true,
                     "selectionReason": "A colleague worked out which customer records were due for deletion. I built the Java messaging layer that let our service send deletion requests to the systems holding those records.",
                     "selectedOrder": 7,

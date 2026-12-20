@@ -619,3 +619,49 @@ test("a tailored CV link restores its criteria, exact selection, samples and pri
     assert.equal(await shared.locator("#interests").inputValue(), "Service Discovery");
     assert.equal(await shared.locator(".cv-document").innerText(), await page.locator(".cv-document").innerText());
 });
+
+test("return from work articles to Match, role pages and Timeline restores the reading position", async t => {
+    const page = await open(t, "/cv/match?role=Backend%20Developer&context=Business%20systems");
+    async function roundTrip(link, label, browserBack = false) {
+        const url = page.url();
+        await link.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+        const top = await page.evaluate(() => scrollY);
+        await link.click();
+        const back = page.locator(".graph-info-top").getByRole("link", { name: "Back to " + label });
+        await back.waitFor();
+        assert.equal(await back.evaluate(el => el.href), url);
+        if (browserBack) await page.goBack();
+        else await back.click();
+        await page.waitForURL(url);
+        await link.waitFor();
+        await page.waitForFunction(y => Math.abs(scrollY - y) < 4, top, { timeout: 5000 });
+    }
+    await page.getByRole("button", { name: "Edit selection" }).click();
+    await page.getByRole("button", { name: "Clear selection", exact: true }).click();
+    const example = page.locator(".work-example").nth(2);
+    await example.getByRole("checkbox").check();
+    await roundTrip(example.locator(".result a:visible"), "Match results");
+    assert.ok(await example.getByRole("checkbox").isChecked());
+    assert.match(await page.locator(".selection-summary [role=status]").innerText(), /^1 of /);
+
+    await page.goto("/cv/roles");
+    await roundTrip(page.getByRole("link", { name: /Backend Developer/ }).last(), "Roles");
+    await page.getByRole("link", { name: /Backend Developer/ }).last().click();
+    const roleArticle = page.locator("article.graph-info");
+    const work = roleArticle.getByRole("link", { name: "Apartment ownership transfer", exact: true });
+    const details = work.locator("xpath=ancestor::div[contains(@class,'graph-connection')][not(contains(@class,'header'))][1]").locator("details").first();
+    await details.locator("summary").click();
+    await roundTrip(work, "Backend Developer");
+    await details.locator("xpath=self::details[@open]").waitFor();
+
+    await page.goto("/cv/timeline?year=2023");
+    const preset = page.getByLabel("Timeline view");
+    await preset.selectOption("Personal projects");
+    assert.equal(new URL(page.url()).searchParams.get("activity"), "Projects,OpenSource");
+    await preset.selectOption("Career");
+    await roundTrip(page.locator("section.year a[href*='/cv/graph/experience/']").last(), "Timeline", true);
+    assert.equal(await page.getByRole("combobox", { name: /^Year/ }).inputValue(), "2023");
+    assert.equal(await preset.inputValue(), "Career");
+    await page.getByRole("button", { name: "Work projects", exact: true }).click();
+    assert.equal(await preset.inputValue(), "Custom");
+});

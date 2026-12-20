@@ -17,7 +17,7 @@
                     }
                 </span>
                 <button type="button" class="btn btn-link btn-sm p-0" aria-expanded="@(Page.chooseExamples ? "true" : "false")"
-                        @onclick="() => Page.chooseExamples = !Page.chooseExamples">
+                        @onclick="Page.ToggleSelectionEditor">
                     @(Page.chooseExamples ? "Done editing" : "Edit selection")
                 </button>
                 <button class="secondary" @onclick='() => Page.NavigateView("tailor")'>Create tailored CV</button>

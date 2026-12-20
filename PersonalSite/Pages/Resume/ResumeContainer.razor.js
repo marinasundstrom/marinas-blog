@@ -3,10 +3,61 @@ const positions = new Map();
 // A history return can include an old section fragment even after the reader
 // scrolled beyond it. Fresh links to a section should still jump there.
 let historyDestination;
-window.addEventListener("popstate", () => { historyDestination = location.href; });
+globalThis.window?.addEventListener("popstate", () => { historyDestination = location.href; });
+
+// Keep return information in this tab's history, outside shareable article URLs.
+let pendingArticle;
+function recordArticleLink(event, container) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest("a[href]");
+    if (!link || link.classList.contains("graph-return") || link.target || link.origin !== location.origin ||
+        !/^\/cv\/graph\/(experience|project|independent|role)\//.test(link.pathname)) return;
+    const path = location.pathname;
+    let label;
+    if (path === "/cv/match") label = new URLSearchParams(location.search).get("tab") === "tailor" ? "tailored CV" : "Match results";
+    else if (path === "/cv/timeline") label = "Timeline";
+    else if (path === "/cv/roles") label = "Roles";
+    else if (path.startsWith("/cv/graph/role/")) label = container.querySelector("article.graph-info h1")?.textContent;
+    if (!label || path === link.pathname) return;
+
+    const scope = container.querySelector("article.graph-info:not([hidden])") ?? container;
+    const reading = {
+        url: location.href, top: window.scrollY,
+        details: Array.from(scope.querySelectorAll("details"), item => item.open)
+    };
+    history.replaceState({ ...history.state, cvReading: reading }, "");
+    pendingArticle = { url: location.href, key: window.navigation?.currentEntry?.key, label, destination: link.pathname };
+}
+
+export function articleReturn(path) {
+    if (pendingArticle?.destination === path) {
+        history.replaceState({ ...history.state, cvReturn: pendingArticle }, "");
+        pendingArticle = null;
+    }
+    const source = history.state?.cvReturn;
+    return source?.destination === path ? source : null;
+}
+
+export function restoreReading(scope) {
+    const saved = history.state?.cvReading;
+    if (!saved || saved.url !== location.href) return false;
+    scope.querySelectorAll("details").forEach((item, index) => {
+        if (index < saved.details.length) item.open = saved.details[index];
+    });
+    requestAnimationFrame(() => {
+        if (scope.isConnected && location.href === saved.url)
+            window.scrollTo({ top: saved.top, behavior: "instant" });
+    });
+    return true;
+}
 
 export function attach(container, path) {
-    const notes = path === "/cv/timeline" ? null : attachBadgeNotes(container);
+    const controller = new AbortController();
+    container.addEventListener("click", event => recordArticleLink(event, container),
+        { capture: true, signal: controller.signal });
+    const badgeNotes = path === "/cv/timeline" || path === "/cv/match" ? null : attachBadgeNotes(container);
+    const notes = { dispose() { controller.abort(); badgeNotes?.dispose(); } };
+    if (path === "/cv/match" || path === "/cv/roles") restoreReading(container);
     if (path !== "/cv" && path !== "/cv/timeline") return notes;
 
     const saved = positions.get(path);
@@ -29,7 +80,9 @@ export function attach(container, path) {
     }
     window.addEventListener("scroll", remember, { passive: true });
 
-    if (saved && saved.search === search && (!location.hash || returning)) {
+    if (restoreReading(container)) {
+        remember();
+    } else if (saved && saved.search === search && (!location.hash || returning)) {
         window.scrollTo({ top: saved.top, behavior: "instant" });
         remember();
     } else if (location.hash) {

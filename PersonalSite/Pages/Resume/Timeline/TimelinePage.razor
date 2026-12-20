@@ -23,6 +23,18 @@
     {
         var visible = showAllProjects ? entries : entries.Where(e => e.ShowByDefault).ToArray();
         <div class="filters d-print-none">
+            <label>Timeline view
+                <select class="form-select" value="@Preset" @onchange="SelectPreset">
+                    @foreach (var preset in presets)
+                    {
+                        <option value="@preset.Name">@preset.Name</option>
+                    }
+                    @if (Preset == "Custom")
+                    {
+                        <option value="Custom">Custom</option>
+                    }
+                </select>
+            </label>
             <div class="dropdown categories">
                 <span id="category-label">Categories</span>
                 <button class="form-select text-start" type="button" data-bs-toggle="dropdown"
@@ -140,6 +152,22 @@
     private bool showAllProjects;
     private static readonly Track[] defaults = tracks.Where(item => item is not (Track.Stories or Track.WorkProjects)).ToArray();
     private readonly HashSet<Track> selected = new(defaults);
+    private static readonly (string Name, Track[] Categories)[] presets =
+    [
+        ("Overview", defaults),
+        ("Career", [Track.Employment, Track.Assignments]),
+        ("Personal projects", [Track.OpenSource, Track.Projects])
+    ];
+    private string Preset => presets.FirstOrDefault(preset => selected.SetEquals(preset.Categories)).Name ?? "Custom";
+
+    private void SelectPreset(ChangeEventArgs args)
+    {
+        var categories = presets.First(preset => preset.Name == (string?)args.Value).Categories;
+        selected.Clear();
+        selected.UnionWith(categories);
+        UpdateUrl();
+    }
+
     private bool IsDefault => selected.SetEquals(defaults);
     private string CategorySummary => selected.Count switch
     {

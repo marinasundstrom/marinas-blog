@@ -18,6 +18,14 @@ public partial class ExploreCvPage
     [SupplyParameterFromQuery(Name = "levels")] private string? Levels { get; set; }
     [SupplyParameterFromQuery(Name = "languages")] private string? ShowLanguages { get; set; }
 
+    [SupplyParameterFromQuery(Name = "edit")] private string? EditSelection { get; set; }
+    internal void ToggleSelectionEditor()
+    {
+        chooseExamples = !chooseExamples;
+        UpdateUrl();
+        StateHasChanged();
+    }
+
     private string? appliedUrl;
 
     protected override void OnParametersSet() => RestoreUrl();
@@ -27,6 +35,7 @@ public partial class ExploreCvPage
         if (search == null || appliedUrl == Navigation.Uri) return;
         appliedUrl = Navigation.Uri;
         tailor = Tab == "tailor";
+        chooseExamples = EditSelection == "1";
         checking = Tab == "requirements" || (tailor && Source == "requirements");
         input = Query ?? "";
         selectedRole = Role == null ? "" : search.Role(Role)?.Label ?? "";
@@ -64,6 +73,7 @@ public partial class ExploreCvPage
         var saveEntries = terms.Length > 0 && (tailor || choices.Count > 0);
         var url = Navigation.GetUriWithQueryParameters(new Dictionary<string, object?>
         {
+            ["edit"] = chooseExamples && !tailor ? "1" : null,
             ["tab"] = tailor ? "tailor" : checking ? "requirements" : null,
             ["from"] = tailor && checking ? "requirements" : null,
             ["q"] = input.Length > 0 ? input : null,

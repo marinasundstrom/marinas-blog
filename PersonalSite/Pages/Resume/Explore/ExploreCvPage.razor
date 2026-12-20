@@ -6,7 +6,7 @@
 
 <PageMetadata Title="Match" Canonical="@CanonicalPath" />
 
-<ResumeContainer Title="Match" CurrentPath="@CanonicalPath">
+<ResumeContainer Ready="@(search is not null)" Title="Match" CurrentPath="@CanonicalPath">
     <article class="explore-cv">
         @{ var entered = search?.Parse(input) ?? []; }
         <div class="d-print-none">
@@ -455,7 +455,7 @@
         }
         @if (hit.Project is { } project)
         {
-            <small class="d-print-none">Project · <a href="@project.Link" target="_blank" rel="noopener">@project.Title</a></small>
+            <small class="d-print-none">Project · <a href="@project.Link">@project.Title</a></small>
         }
         @if (tailor)
         {
@@ -470,7 +470,7 @@
     </div>;
 
     internal static RenderFragment EntryLink(CvEntry entry) => @<div class="result">
-        <a class="d-print-none" href="@entry.Link" target="_blank" rel="noopener">@entry.Title</a>
+        <a class="d-print-none" href="@entry.Link">@entry.Title</a>
         <a class="d-none d-print-inline" href="@SiteMetadata.AbsoluteUrl(entry.Link)">@entry.Title</a>
         <small class="entry-kind @entry.Node.Type">@entry.Kind@if (entry.Period is not null) {<span> · @entry.Period</span>}</small>
         @PerformedRoles(entry)

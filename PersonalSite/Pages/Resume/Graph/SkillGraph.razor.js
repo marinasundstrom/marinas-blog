@@ -1,3 +1,5 @@
+import { articleReturn, restoreReading } from "../ResumeContainer.razor.js";
+
 const colors = {
     role: "#936040",
     skill: "#5286c1",
@@ -631,6 +633,23 @@ function appendStories(header, node, nodes, open) {
     });
 }
 
+function appendReturnLink(parent, path) {
+    const source = articleReturn(path);
+    if (!source) return false;
+    const link = append(parent, "a", "← Back to " + source.label);
+    link.className = "graph-return";
+    link.href = source.url;
+    link.addEventListener("click", event => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (source.key && window.navigation?.entries().some(entry => entry.key === source.key))
+            window.navigation.traverseTo(source.key);
+        else history.back();
+    });
+    return true;
+}
+
 // Keep direct article links readable when the external visualization is unavailable.
 function articleReader(container, nodes, stories, routes) {
     const message = append(container, "p", "The graph is unavailable. You can still read the stories below.");
@@ -640,7 +659,7 @@ function articleReader(container, nodes, stories, routes) {
     article.id = "article";
     article.className = "graph-info";
     function open(id, hash = "") {
-        history.pushState({ ...history.state, graphView: null }, "", nodes.get(id).articlePath + hash);
+        history.pushState({ ...history.state, cvReading: null, cvReturn: null, graphView: null }, "", nodes.get(id).articlePath + hash);
         render();
     }
     let mediaObserver;
@@ -653,6 +672,7 @@ function articleReader(container, nodes, stories, routes) {
         if (menu) menu.open = !node;
         if (!node) return;
         const header = append(article, "header");
+        appendReturnLink(header, node.articlePath);
         append(header, "div", nodeKind(node)).className = "graph-kind";
         const title = appendArticleTitle(header, node);
         appendMetadata(header, node, { nodes, open, includeProjectType: node.type !== "independent-project" });
@@ -663,7 +683,7 @@ function articleReader(container, nodes, stories, routes) {
         }
         appendNarrative(header, node, nodes, open);
         mediaObserver = appendEvidence(article, node, nodes, open);
-        if (focusStory()) return;
+        if (restoreReading(article) || focusStory()) return;
         title.focus({ preventScroll: true });
         article.scrollIntoView({ block: "start" });
     }
@@ -987,7 +1007,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         if (!sameNode || current.pathname !== new URL(url).pathname || current.hash !== new URL(url).hash) {
             saveView(window.scrollY);
             const graphView = sameNode ? { transform: history.state.graphView.transform, manualZoom } : null;
-            history.pushState({ ...history.state, graphView }, "", url);
+            history.pushState({ ...history.state, cvReading: null, cvReturn: null, graphView }, "", url);
         } else {
             history.replaceState(history.state, "", url);
         }
@@ -1387,11 +1407,12 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     function revealLinkedArticle() {
         if (!readingArticle) return;
         scrollFrame = requestAnimationFrame(() => {
-            if (readingArticle && !focusStory()) reveal(article, article.select("h1"));
+            if (readingArticle && !restoreReading(article.node()) && !focusStory()) reveal(article, article.select("h1"));
         });
     }
 
     function backToGraph(parent) {
+        const hasSource = appendReturnLink(parent.node(), location.pathname);
         const button = parent.append("button").attr("class", "graph-return").attr("type", "button")
             .on("click", () => {
                 readingArticle = false;
@@ -1405,8 +1426,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 // The sticky selection bar can already be pinned above the visible frame.
                 reveal(frame, svg);
             });
-        button.append("span").attr("aria-hidden", "true").text("← ");
-        button.node().append("Back to graph");
+        if (!hasSource) button.append("span").attr("aria-hidden", "true").text("← ");
+        button.node().append(hasSource ? "View in graph" : "Back to graph");
     }
 
     let links;
@@ -2922,6 +2943,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
         // Apply the saved position after the browser restores its own scroll state.
         const view = history.state?.graphView;
+        if (readingArticle && restoreReading(article.node())) return;
         if (view?.scrollY != null) {
             scrollFrame = requestAnimationFrame(() =>
                 window.scrollTo({ top: view.scrollY, behavior: "instant" }));
@@ -2937,7 +2959,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         svg.style("margin-top", null);
         if (location.href !== graphTab.href) {
             saveView(window.scrollY);
-            history.pushState({ ...history.state, graphView: null }, "", graphTab.href);
+            history.pushState({ ...history.state, cvReading: null, cvReturn: null, graphView: null }, "", graphTab.href);
         } else {
             history.replaceState({ ...history.state, graphView: null }, "");
         }

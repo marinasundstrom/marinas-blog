@@ -64,7 +64,7 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!Ready || initialized || CurrentPath == Explore.ExploreCvPage.CanonicalPath) return;
+        if (!Ready || initialized) return;
         initialized = true;
 
         try

@@ -2,7 +2,7 @@
 @inject ResumeService Resumes
 
 <PageMetadata Title="Professional roles" Canonical="/cv/roles" Description="Explore professional functions and the experiences and projects where they are documented." />
-<ResumeContainer Title="Professional roles" CurrentPath="/cv/roles">
+<ResumeContainer Ready="@(document is not null)" Title="Professional roles" CurrentPath="/cv/roles">
     @if (failed)
     {
         <p role="alert">Unable to load roles.</p>

@@ -64,17 +64,19 @@ Write `description` as a short summary that stands on its own wherever the
 role or project is mentioned. Give readers enough to recognise the work
 and understand my part in it.
 
-Each employment, assignment and project should tell a story that makes
-sense to someone arriving directly on that page.
+Each entry should make sense to someone arriving directly on its page.
 
 - An employment page gives an overview of my time with the organisation.
   For consulting roles, show how the client assignments fit into that period.
 - A role or assignment page brings the work together. Explain what I was
   responsible for, who I worked with and how the projects related to one
   another. A reader should understand my contribution without opening them.
-- A project page gives the specific context for that piece of work. What
-  were we trying to do, what was already in place and what did I contribute?
-  Include enough background for a reader who hasn't visited the role page.
+- On a project page, give the background that makes the work intelligible.
+  At Telavox, several systems kept records for the same customer. Once the
+  reader knows that, it makes sense to explain who identified records due
+  for deletion and how I notified the systems. Let those details show the
+  value of the contribution. Include the outcome when it is known and let
+  the material determine the order.
 
 Write `longDescription` as the opening of that article. Let the
 role or project suggest where to begin. At CellaVision, the reader enters
@@ -98,9 +100,11 @@ in their own words.
 For independent projects, distinguish what the application does from what
 prompted me to build it. When the history needs context, start with who
 uses the application and what they can do, as in Showroom. Then explain
-what sparked my interest and how the work began. When a question already
-makes the purpose clear, as in Commuter, lead with that question. Only
-describe a customer need as the starting point when it prompted the work.
+what sparked my interest and how the work began. Use a question sparingly,
+when it was genuinely on my mind and the account shows what I did to pursue
+it. A recollection or an observation can tell that personal story just as
+well. Only describe a customer need as the starting point when it prompted
+the work.
 
 Use the project title to show the scope of my work. For an integration,
 feature or investigation, name the task and the system it involved, such as
@@ -200,7 +204,8 @@ portal for Solid Försäkring.
 Let the tone reflect the responsibility I actually had.
 
 - **Independent projects** can express enthusiasm, motivation and ambitions.
-  Distinguish plans from working features.
+  Ground that enthusiasm in what I wanted to try, what I built or what I
+  learned. Distinguish plans from working features.
 - **Products I helped shape** can include personal decisions, shared work and
   changes in responsibility. I was the sole developer of the two BLIS
   applications during my internship and later worked on them with colleagues.

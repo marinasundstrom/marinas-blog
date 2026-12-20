@@ -1068,28 +1068,6 @@
                 }
             }
         },
-        "Episerver": {
-            "Level": 2,
-            "Description": "A content management and digital experience platform, now known as Optimizely CMS.",
-            "Summary": "Worked with an Episerver intranet integration at Skanska.",
-            "Contexts": [
-                "Professional"
-            ],
-            "RelatedSkills": {
-                "Web development": {
-                    "Type": "UsedFor"
-                }
-            },
-            "Aliases": [
-                "Optimizely",
-                "Optimizely CMS",
-                "Episerver CMS"
-            ],
-            "Link": {
-                "Title": "Website",
-                "Href": "https://www.optimizely.com/"
-            }
-        },
         "JSP": {
             "Level": 2,
             "Description": "JavaServer Pages, a server-side technology for generating dynamic web content in Java.",

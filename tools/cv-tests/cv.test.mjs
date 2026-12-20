@@ -676,3 +676,28 @@ test("return from work articles to Match, role pages and Timeline restores the r
     await page.getByRole("button", { name: "Work projects", exact: true }).click();
     assert.equal(await preset.inputValue(), "Custom");
 });
+
+test("the Solid assignment leads into Mina sidor with distinct featured stories on mobile", async t => {
+    const page = await open(t, "/cv/graph/experience/solid-försäkring-2025-01-20-software-developer");
+    await page.setViewportSize({ width: 390, height: 844 });
+    const article = page.locator("article.graph-info:visible");
+    const teamStory = article.getByRole("heading", { name: "Getting started with Blazor together" });
+    await teamStory.waitFor();
+    const highlights = article.locator(".reading-highlights a");
+    assert.deepEqual(await highlights.allTextContents(), ["Small team", "Knowledge sharing"]);
+    assert.equal(await article.locator(".story-title").count(), 1);
+    await article.locator(".narrative-intro").getByRole("link", { name: "Mina sidor", exact: true }).click();
+    await article.getByRole("heading", { name: "Testing BankID sign-in for My Pages" }).waitFor();
+    assert.equal(await article.locator(".story-title").first().textContent(), "Testing BankID sign-in for My Pages");
+    assert.deepEqual(await highlights.allTextContents(), ["Full-Stack Developer", "Integration with existing systems"]);
+    const secondary = article.locator(".secondary-story");
+    assert.equal(await secondary.evaluate(el => el.open), false);
+    await secondary.locator("summary").click();
+    assert.ok(await secondary.locator("p").first().isVisible());
+    await page.goBack();
+    await teamStory.waitFor();
+    const projectUrl = await article.locator(".narrative-intro a").getAttribute("href");
+    await page.goto(projectUrl + "#story-blazor-application-structure");
+    await secondary.locator("p").first().waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});

@@ -391,22 +391,21 @@
                 "paragraphs": [
                     "When I first met the owner of Nordengren AI, he told me about selling subscriptions to weekly magazines. At the time, he wanted to put his old sales database back to use. I showed him a storefront I’d built using parts of Coffee Shop, a project of my own. It could read his existing sales records.",
                     "When he hired me to build a new platform, I found myself thinking about those magazines again. A customer places one order. A week later, another issue is due. What does the system need to do then?",
-                    "The owner knew the business and looked after the database. I wrote the application. In our day-to-day conversations, I’d hear how a sale worked in practice and work out how to represent it in code. For subscriptions, I kept the original order and had the system create a new delivery each time the subscription came due."
+                    "The owner looked after the database and passed client requests on to me. I wrote the application and worked out how it should handle each case. For subscriptions, I kept the original order and had the system create a new delivery each time the subscription came due."
                 ]
             },
             "experience:Nordengren AI:2020-02-01:Software Developer:project:commerce-modernization": {
                 "title": "Connecting Coffee Shop to the old sales database",
                 "paragraphs": [
-                    "I had a head start. In my spare time I’d been building Coffee Shop, a small Blazor shop for selling coffee and pastries.",
-                    "I adapted parts of that storefront and built an ASP.NET Core backend that used SQL queries and stored procedures to read from the existing database. I could show the owner how a new interface could work with the data he already had.",
+                    "I built an ASP.NET Core backend that used SQL queries and stored procedures to read the sales records. That let me show the owner his own data in the new storefront.",
                     "Seeing the integration helped him decide to hire me full time to build the commerce platform."
                 ]
             },
             "independent:coffee-shop": {
                 "title": "Taking Coffee Shop beyond coffee and pastries",
                 "paragraphs": [
-                    "While I was building Coffee Shop, the owner of Nordengren AI told me he wanted a new application for his old sales database. I wondered how much of my storefront I could reuse.",
-                    "I adapted parts of Coffee Shop and connected them to the database through an ASP.NET Core backend. What started as a way to learn about e-commerce helped me show the owner I could handle the integration myself. He hired me full time in May 2020."
+                    "The owner initially saw me as a web designer. During my interview he’d described how he used to sell subscriptions to weekly magazines, and the sales records were still there in his old database.",
+                    "For the prototype, I wrote SQL queries and used stored procedures in an ASP.NET Core backend. When I showed him the storefront, he could see his own data in it. In May 2020, he hired me full time to build the new commerce platform."
                 ]
             },
             "independent:showroom": {
@@ -440,7 +439,7 @@
             "Product Engineering"
         ],
         "paragraphs": [
-            "The owner spoke to our clients, so I usually heard what they needed from him. I enjoyed talking through his ideas with him. The workload could be heavy, though, especially when priorities shifted quickly.",
+            "I got client feedback through the owner. He decided which changes a client needed before they could start using the service.",
             "We offered the platform as a service. Sometimes I could still see things I wanted to improve when the owner decided it was “good enough” for a client to start using it. He knew what they were waiting for and what could wait until the next release.",
             "I still think about that when I’m building something of my own. What would someone need to be able to do with this first version for it to be worth putting in their hands?"
         ]
@@ -480,8 +479,7 @@
             "experience:Nordengren AI:2020-02-01:Software Developer:project:0:Insurance commerce website": {
                 "title": "Signing an insurance policy with BankID",
                 "paragraphs": [
-                    "The policy a customer chose determined which questions I needed to ask on the next screen. For car insurance, for example, I needed the vehicle’s registration number.",
-                    "I built the forms in Blazor and connected them to BankID so the customer could sign the policy. I used BankID again in My Pages, this time to verify the customer’s identity before showing their policies."
+                    "I designed the form around the policy the customer had just chosen. If they selected car insurance, the next screen asked for the car’s registration number. That put the question where it made sense, before the customer signed with BankID."
                 ]
             }
         },
@@ -626,7 +624,7 @@
         ],
         "paragraphs": [
             "When I started writing the Raven compiler, I used ChatGPT to look up algorithms and discuss how Roslyn worked. I brought the suggestions back into the code myself.",
-            "In 2025 I started giving Codex tasks directly in the repository. These days I rarely write code by hand. I choose which feature to work on next and describe how it should behave. The agents implement the changes and write tests. I review the result and give technical guidance when a change needs a different approach.",
+            "In 2025 I started giving Codex tasks directly in the repository. These days I rarely write code by hand. I choose which feature to work on next and describe how it should behave. For a change to expression syntax, for example, the agents update the parser and write tests for the behaviour I’ve described. I review the result and give technical guidance when a change needs a different approach.",
             "I briefly tried Claude Code as well. At the time, I found it slower and more costly for my work, and I was already familiar with Codex, so I returned to it."
         ],
         "next": "context:Agentic development"
@@ -651,14 +649,13 @@
             "experience:Ericsson:2012-01-01:Software Developer:project:ev-charging": {
                 "title": "Paying for a charge from a phone",
                 "paragraphs": [
-                    "We tried a payment flow where the driver could top up an account and use the balance to pay for charging. I built a native Windows Phone prototype in C# and explored a second way to build the same flow using HTML, JavaScript and Cordova."
+                    "We had a charging station at the Ericsson office. While I worked on the phone apps, my teammates built the web portal and connected the station to Ericsson’s device manager. Our open demos gave colleagues outside the student team a chance to see what we were building."
                 ]
             },
             "experience:Ericsson:2012-06-01:Software Developer:project:ev-charging": {
                 "title": "From the phone to the web portal",
                 "paragraphs": [
-                    "During the university project, I worked on the mobile payment app. My teammates used Ericsson’s internal software components to work on the portal and connect the charging station to the device manager.",
-                    "Over the summer I continued developing the mobile clients and began contributing to the portal as well. It gave users an overview of the charging system and let them control it from a browser."
+                    "While I was building the payment app, my teammates were working with Ericsson’s internal software components. They used those components for the portal and to connect the charging station to the device manager. When I started working on the portal, I was picking up another part of the prototype we had built together."
                 ]
             }
         },
@@ -804,7 +801,7 @@
         ]
     },
     "forking-eshop": {
-        "title": "Why I forked YourBrand and later merged eShop back in",
+        "title": "How pizza toppings appear on an order",
         "topics": [
             "E-commerce",
             "Domain modelling"
@@ -826,9 +823,8 @@
             }
         },
         "paragraphs": [
-            "I forked YourBrand and kept two modules I already had, Product Catalog and Finance. To connect them, I built two more in eShop, one for sales and one for ordering.",
-            "I thought back to the restaurant ordering apps I’d used. A pizza was a useful example. I’d already explored how to define product options in Product Catalog. Now I had to work out how a customer’s choice of toppings changed the price and how those choices would appear on the order.",
-            "By 2024, I wanted to keep developing the store and the rest of YourBrand in one place. Bringing the work back took some effort. I had to fit the changes I’d made in eShop back into the original modules and make them work consistently with the rest of YourBrand."
+            "When I ate out, I often ordered on my phone. I paid attention to how the restaurant let me customise a dish. In eShop, I used a pizza to work through the same interaction from both sides of the counter.",
+            "I could already define the available toppings in Product Catalog. For the storefront, I worked out how choosing a topping changed the price. For the shop, I had to carry those choices through to the order so it showed which pizza the customer had asked for."
         ]
     },
     "showroom-to-yourbrand": {
@@ -911,8 +907,8 @@
             "Domain Modelling"
         ],
         "paragraphs": [
-            "When a subscription comes due, should the system create another delivery or a new order? I used both approaches in different projects.",
-            "On the commerce platform I built for Nordengren AI, I attached the subscription to an order. Each time it came due, the system generated another delivery for that order.",
+            "The subscription model I first built for a window-cleaning business later informed my work on YourBrand.",
+            "At Nordengren AI, I attached the subscription to the original order. Each time the subscription came due, it generated a delivery on that order. For the window cleaners, each delivery represented one visit to a customer.",
             "When I revisited subscriptions in YourBrand, I had the system copy the relevant details from the original order into a new one. Each occurrence then had its own order."
         ]
     },
@@ -1096,8 +1092,8 @@
             "AI-integrated Software Engineering"
         ],
         "paragraphs": [
-            "When I started CloudShell, I had a picture of how I wanted people to use the dashboard. I also had ideas about how the platform underneath it should be structured. As I chose each new feature, I described the interaction I had in mind and gave Codex the technical direction it needed. I left much of the implementation to the agent, tried the result and gave it feedback. The design took shape that way, one feature at a time.",
-            "Lately I’ve been spending more time looking at the dashboard as a whole. I asked Codex to go through every view and check whether similar interactions worked the same way across pages. I wanted someone who had learned their way around one view to be able to use that experience in the next."
+            "Early on, I reviewed the dashboard one feature at a time. As more views appeared, I found myself asking a different question when I tried a change: would someone who had already used another part of the dashboard know what to do here?",
+            "I asked Codex to go through every view and check where similar interactions behaved differently. That gave the agent a design task that cut across the whole dashboard, alongside the work on individual features."
         ]
     }
 }

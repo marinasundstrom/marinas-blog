@@ -1329,3 +1329,46 @@
 .skill-graph ::deep .graph-assignment-context strong {
     color: var(--bs-secondary-color);
 }
+
+
+.skill-graph ::deep .graph-info .narrative-header :is(.narrative-intro, .story-list) {
+    max-width: 64ch;
+}
+
+.skill-graph ::deep .narrative-intro > p:first-child {
+    font-size: 1.125rem;
+}
+
+.skill-graph ::deep .narrative-header .story-list {
+    border-block-start: 1px solid var(--site-rule);
+    margin-block-start: 1.5rem;
+}
+
+.skill-graph ::deep .narrative-header .story-meta,
+.skill-graph ::deep .narrative-header .story-topics {
+    font-size: .8125rem;
+}
+
+.skill-graph ::deep .secondary-story {
+    margin-block-start: 1.25rem;
+    border-block: 1px solid var(--site-rule);
+    padding-block: .75rem;
+}
+
+.skill-graph ::deep .secondary-story summary {
+    color: var(--site-accent);
+    cursor: pointer;
+}
+
+.skill-graph ::deep .secondary-story summary h2 {
+    display: inline;
+    margin: 0;
+    font-size: 1rem;
+}
+
+.skill-graph ::deep .reading-highlights {
+    margin-block-start: .5rem;
+    color: var(--bs-secondary-color);
+    font-size: .875rem;
+    line-height: 1.5;
+}

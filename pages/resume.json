@@ -178,7 +178,7 @@
                     "selectionReason": "I drew on earlier work with Blazor and BankID to help build the replacement customer portal. I turned the design into reusable components and helped write tests for the sign-in flow.",
                     "selected": true,
                     "selectedStory": "solid-my-pages",
-                    "selectedOrder": 1,
+                    "selectedOrder": 3,
                     "influencedBy": {
                         "independent:yourbrand": "I drew on YourBrand’s application structure when setting up the portal.",
                         "independent:yourbrand-cloud": "I drew on what I learned about Blazor’s static server-side rendering during the storefront rewrite when I set up Mina sidor.",
@@ -205,7 +205,7 @@
                             "comment": "We discussed frontend styling and agreed to use Bootstrap and component-specific CSS."
                         }
                     },
-                    "description": "I built the screens and worked on the APIs that let customers sign in with BankID and view their insurance policies.",
+                    "description": "Our team at Itm8 built Solid Försäkring’s customer portal. I set up the Blazor application, built screens from Solid’s design and helped connect them to its BankID and policy services.",
                     "longDescription": "For customers of Solid Försäkring, Mina sidor (My Pages) is where they can sign in with BankID and access information about their insurance policies.\n\nOur team at Itm8 was tasked with replacing the existing portal. Solid had already established the visual identity of the new application and provided services for authentication and retrieving insurance information.\n\nWe were building the new portal in Blazor, with an ASP.NET Core backend connecting it to Solid’s existing systems.",
                     "achievements": [
                         {
@@ -943,7 +943,7 @@
                     "selectionReason": "I built a shared platform that connected each client’s website to the orders, deliveries and invoices behind it. For a window-cleaning business, I modelled subscriptions so each recurring visit generated a new delivery against the original order.",
                     "selected": true,
                     "selectedStory": "recurring-orders",
-                    "selectedOrder": 3,
+                    "selectedOrder": 2,
                     "highlightedRelationships": [
                         "clientCaseFor:reverse"
                     ],
@@ -3472,12 +3472,16 @@
             "id": "cloudshell",
             "screenshots": [
                 {
-                    "src": "/assets/projects/cloudshell-resources.png",
-                    "alt": "CloudShell dashboard showing the status of the SignalR frontend, API and container host."
+                    "src": "/assets/projects/cloudshell-api-dashboard.png",
+                    "alt": "CloudShell Resource Manager with the API selected, showing its health, endpoint and connections to the frontend, SQL database and settings."
                 },
                 {
-                    "src": "/assets/projects/cloudshell-graph.png",
-                    "alt": "Resource graph showing how the SignalR frontend and API connect to the host network and depend on the container host."
+                    "src": "/assets/projects/cloudshell-replicas.png",
+                    "alt": "Environment map showing the SignalR frontend, the API and its three running replicas."
+                },
+                {
+                    "src": "/assets/projects/cloudshell-request-trace.png",
+                    "alt": "Request trace with eight spans across the frontend and API, showing the failed call and the successful fallback."
                 }
             ],
             "link": "https://marinasundstrom.github.io/CloudShell/",
@@ -3485,7 +3489,7 @@
             "title": "CloudShell",
             "selectionReason": "I wanted developers to be able to describe an application in code and see how its services fit together in a self-hosted dashboard. I shaped the platform and its interactions, directing Codex through implementation and reviewing how each new feature felt alongside the rest.",
             "selected": true,
-            "selectedOrder": 2,
+            "selectedOrder": 1,
             "contexts": {
                 "Developer tooling": {},
                 "AI-assisted development": {
@@ -4278,7 +4282,7 @@
             "screenshots": [
                 {
                     "src": "/assets/commuter.jpg",
-                    "alt": "Commuter"
+                    "alt": "The iOS departure board for Malmö C, 107 metres away, lists trains by track with destinations, departure times and a service notice."
                 }
             ],
             "title": "Commuter",
@@ -4299,7 +4303,7 @@
                 "System Integration"
             ],
             "repository": "https://github.com/marinasundstrom/commuter",
-            "description": "I built a mobile app that shows upcoming departures from nearby stops in Skåne using Skånetrafiken’s API.",
+            "description": "I built a mobile departure board so I could tell when to leave for the bus. It finds nearby stops in Skåne and refreshes their departures every ten seconds using Skånetrafiken’s API.",
             "longDescription": "During my assignment at Tetra Pak, I wanted to know when to leave for the bus stop closest to work. I built Commuter around that question. The app used my location to find nearby stops and showed departures from Skånetrafiken’s API on an automatically updated board inspired by the displays at the stops.",
             "skills": {
                 "C#": {},
@@ -4338,7 +4342,7 @@
             "screenshots": [
                 {
                     "src": "/assets/audioplayer.png",
-                    "alt": "Audio Player app"
+                    "alt": "The phone’s speaker remote playing Dawn of Tomorrow, with pause, previous track, next track and volume controls."
                 }
             ],
             "title": "Mobile remote for Axis network speakers",

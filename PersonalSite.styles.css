@@ -537,6 +537,15 @@ h2[b-i0aj60at34] {
         grid-template-rows: auto;
         grid-template-areas: "articles" "bio" "topics";
     }
+
+    .articles-home[b-i0aj60at34] {
+        grid-template-areas: "bio" "articles" "topics";
+        row-gap: 1.5rem;
+    }
+
+    .articles-home .author-heading[b-i0aj60at34] {
+        margin-bottom: .625rem;
+    }
 }
 /* /Pages/Articles/TableOfContents.razor.rz.scp.css */
 .toc[b-ge6ftnqfbm] {
@@ -855,6 +864,7 @@ a[b-7589bh6t3o] { text-decoration: none; }
     min-height: 2.75rem;
     margin-top: .35rem;
 }
+.related + .related[b-7589bh6t3o] { margin-inline-start: .75rem; }
 .related:hover[b-7589bh6t3o] { text-decoration: underline; }
 .arrow[b-7589bh6t3o], a:hover[b-7589bh6t3o], a:focus-visible[b-7589bh6t3o] { color: var(--site-accent); }
 .arrow[b-7589bh6t3o] { white-space: pre; margin-inline-start: .1em; font-size: .8em; }

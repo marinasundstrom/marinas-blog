@@ -1,4 +1,4 @@
-<span class="cv-badge @Kind" data-preview="@Preview" data-preview-title="@(Preview is null ? null : Name)">
+<span class="cv-badge @Kind" data-preview="@Preview" data-preview-level="@PreviewLevel" data-preview-title="@(Preview is null ? null : Name)">
     <a href="@InteractiveCvPage.ArticleUrl(NodeId)">
         @Name
         @if (Relationship is not null)
@@ -17,6 +17,7 @@
     [Parameter, EditorRequired] public string Name { get; set; } = null!;
     [Parameter, EditorRequired] public string NodeId { get; set; } = null!;
     [Parameter, EditorRequired] public string Kind { get; set; } = null!;
+    [Parameter] public int? PreviewLevel { get; set; }
     [Parameter] public string? Preview { get; set; }
     [Parameter] public string? Relationship { get; set; }
 }

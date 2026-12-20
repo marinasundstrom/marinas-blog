@@ -14,7 +14,7 @@ internal sealed class SkillCatalog
     private readonly ILookup<string, SkillProject> projects;
     private readonly ILookup<string, ActivityReference> activities;
 
-    private readonly Dictionary<string, (string Name, string Preview, string? Hint)> previews = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, (string Name, string Preview, string? Hint, int Level)> previews = new(StringComparer.OrdinalIgnoreCase);
 
     public bool HasStacks => data.Stacks.Count > 0;
 
@@ -39,9 +39,9 @@ internal sealed class SkillCatalog
         foreach (var (name, info) in skills)
         {
             var hint = resolver.SpecializationHint(name);
-            var lines = new[] { $"{area} · {info.ProficiencyLabel()}", hint, info.ExperienceSummary,
+            var lines = new[] { info.Level is >= 1 and <= 5 ? area : $"{area} · {info.ProficiencyLabel()}", hint, info.ExperienceSummary,
                 info.Summary, ApplicationSummary(name) };
-            previews[name] = (name, string.Join("\n\n", lines.Where(line => !string.IsNullOrWhiteSpace(line))), hint);
+            previews[name] = (name, string.Join("\n\n", lines.Where(line => !string.IsNullOrWhiteSpace(line))), hint, info.Level);
         }
     }
 
@@ -49,6 +49,8 @@ internal sealed class SkillCatalog
 
     public string SkillId(string name) =>
         CompetencyGraphBuilder.SkillId(previews.TryGetValue(name, out var skill) ? skill.Name : name);
+
+    public int? GetLevel(string name) => previews.TryGetValue(name, out var skill) && skill.Level is >= 1 and <= 5 ? skill.Level : null;
 
     public string? GetPreview(string name, string? note = null)
     {

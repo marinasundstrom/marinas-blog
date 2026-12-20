@@ -1,3 +1,5 @@
+import { renderSkillLevel } from "./Skills/SkillLevel.razor.js";
+
 // One reading position per view, scoped to this tab's running app.
 const positions = new Map();
 // A history return can include an old section fragment even after the reader
@@ -142,6 +144,13 @@ function attachBadgeNotes(container) {
                 fallbackPlacements: ["bottom", "right", "left"],
                 animation: false
             });
+            const level = Number(data.previewLevel);
+            if (Number.isInteger(level) && level >= 1 && level <= 5) {
+                tag.addEventListener("inserted.bs.popover", () => {
+                    const body = document.getElementById(tag.getAttribute("aria-describedby"))?.querySelector(".popover-body");
+                    if (body) body.prepend(renderSkillLevel(body, level, null, { expanded: true }));
+                }, { once: true });
+            }
             popover.show();
         }
         if (pin) {

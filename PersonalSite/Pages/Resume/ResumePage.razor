@@ -56,11 +56,36 @@
                 </div>
                 <header class="resume-intro">
 
+                    <nav class="resume-navigation" aria-labelledby="explore-background">
+                        <div id="explore-background" class="resume-navigation-label">Explore my background</div>
+                        <div class="resume-navigation-grid">
+                            @foreach (var (url, icon, title, detail) in ExploreLinks)
+                            {
+                                <a href="@url" class="resume-navigation-link">
+                                    <i class="oi oi-@icon" aria-hidden="true"></i>
+                                    <span class="resume-navigation-heading">
+                                        <span class="resume-navigation-title">@title</span>
+                                        <span class="resume-navigation-description">@detail</span>
+                                    </span>
+                                </a>
+                            }
+                        </div>
+                        <div class="resume-section-links">
+                            <span>On this page</span>
+                            <a href="/cv#experience">Experience</a>
+                            <a href="/cv#education">Education</a>
+                            @if (hasProjects)
+                            {
+                                <a href="/cv#projects">Projects</a>
+                            }
+                            <a href="/cv#skills">Skills</a>
+                        </div>
+                    </nav>
+
                     <section class="resume-summary" aria-label="Professional summary">
 
                         <h2 id="summary"><ResumeSectionLabel Icon="person">Summary</ResumeSectionLabel></h2>
                         <PersonalSite.Markdown.MarkdownView Content="@data.Summary" />
-                        <a class="working-profile-link" href="/about-me/working-with-me">Working with me <span aria-hidden="true">→</span></a>
                         @if (resume.HighlightedSkills.Length > 0)
                         {
                             <section class="highlighted-skills" aria-labelledby="highlighted-skills-heading">
@@ -89,82 +114,6 @@
                         <ContextOverview Resume="@resume" />
 
                     </section>
-
-                    <nav class="resume-navigation" aria-label="CV sections">
-
-                        <div class="resume-navigation-label">
-                            Explore my background
-                        </div>
-
-                        <div class="resume-navigation-grid">
-
-                            <a href="/cv#experience" class="resume-navigation-link">
-
-                                <i class="oi oi-briefcase" aria-hidden="true"></i>
-
-                                <span class="resume-navigation-heading">
-                                    <span class="resume-navigation-title">
-                                        Experience
-                                    </span>
-                                    <span class="resume-navigation-description">
-                                        Positions &amp; projects
-                                    </span>
-                                </span>
-
-                                <i class="oi oi-chevron-bottom navigation-arrow" aria-hidden="true"></i>
-
-                            </a>
-
-                            <a href="/cv#education" class="resume-navigation-link">
-
-                                <i class="oi oi-book" aria-hidden="true"></i>
-
-                                <span class="resume-navigation-heading">
-                                    <span class="resume-navigation-title">
-                                        Education
-                                    </span>
-                                    <span class="resume-navigation-description">
-                                        Studies &amp; languages
-                                    </span>
-                                </span>
-
-                                <i class="oi oi-chevron-bottom navigation-arrow" aria-hidden="true"></i>
-
-                            </a>
-
-                            @if (hasProjects)
-                            {
-                                <a href="/cv#projects" class="resume-navigation-link">
-                                    <i class="oi oi-code" aria-hidden="true"></i>
-                                    <span class="resume-navigation-heading">
-                                        <span class="resume-navigation-title">Projects</span>
-                                        <span class="resume-navigation-description">Applied expertise</span>
-                                    </span>
-                                    <i class="oi oi-chevron-bottom navigation-arrow" aria-hidden="true"></i>
-                                </a>
-                            }
-
-                            <a href="/cv#skills" class="resume-navigation-link">
-
-                                <i class="oi oi-layers" aria-hidden="true"></i>
-
-                                <span class="resume-navigation-heading">
-                                    <span class="resume-navigation-title">
-                                        Skills
-                                    </span>
-                                    <span class="resume-navigation-description">
-                                        Technical expertise
-                                    </span>
-                                </span>
-
-                                <i class="oi oi-chevron-bottom navigation-arrow" aria-hidden="true"></i>
-
-                            </a>
-
-                        </div>
-
-                    </nav>
-
                 </header>
 
                 @if (stage >= Stage.Work)
@@ -249,6 +198,14 @@
 </ResumeContainer>
 
 @code {
+    private static readonly (string Url, string Icon, string Title, string Detail)[] ExploreLinks =
+    [
+        ("/cv/roles", "briefcase", "Explore work by role", "What I contributed in each position or project"),
+        ("/cv/match", "magnifying-glass", "Find relevant experience", "Search by skill or work context and build a tailored CV"),
+        ("/cv/timeline?activity=Employment,Assignments", "calendar", "Follow my career", "My positions and client assignments by year"),
+        ("/about-me/working-with-me", "people", "Working with me", "How I approach the work and collaborate with others")
+    ];
+
     private const int PreviewCount = 5;
     private const string CvTitle = "CV: " + SiteMetadata.Name;
     private const string SiteUrl = SiteMetadata.SiteUrl;

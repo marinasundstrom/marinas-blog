@@ -590,6 +590,15 @@
             "title": "Senior Developer",
             "employmentType": "Full-time",
             "company": "CDON",
+            "roleAssignments": {
+                "software-developer": {
+                    "performed": true,
+                    "description": "I worked in a small team responsible for the product pages on CDON’s Nordic marketplace. We worked on how product information reached the storefront and how shoppers saw it.",
+                    "skills": [
+                        "Full-Stack Development"
+                    ]
+                }
+            },
             "contexts": {
                 "Commerce platforms": {},
                 "Small team": {},
@@ -625,6 +634,18 @@
             "projects": [
                 {
                     "title": "CDON Marketplace – Product pages",
+                    "roleAssignments": {
+                        "full-stack-developer": {
+                            "performed": true,
+                            "description": "I carried a new comparison-price field through the product update pipeline so it could be displayed alongside the discounted price. My work spanned the data contracts used by Azure Functions and the storefront built with ASP.NET Core and Razor Pages.",
+                            "skills": [
+                                "Azure Functions",
+                                "ASP.NET Core",
+                                "Razor Pages",
+                                "Full-Stack Development"
+                            ]
+                        }
+                    },
                     "selected": true,
                     "selectionReason": "When a marketplace shows a discount, which price should shoppers compare it with? I carried a new price field through the product update pipeline so it could be displayed on the product page.",
                     "selectedOrder": 5,

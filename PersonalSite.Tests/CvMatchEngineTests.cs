@@ -8,6 +8,34 @@ public class CvMatchEngineTests
     private readonly CvMatchEngine engine = new(new CvSearch(CvFixture.Create()));
 
     [Fact]
+    public void RoleRequirementsUsePerformedAssignmentsAndPreservePositionTitles()
+    {
+        var data = CvFixture.Create();
+        data.Document.RoleCatalog["consultant"] = new("Consultant", "Client work", ["Consulting specialist"]);
+        var position = data.Document.Experience[0];
+        position.RoleAssignments["consultant"] = new(FormallyAssigned: true, Performed: false);
+        position.Projects[0].RoleAssignments["consultant"] = new("Advised the client.", Performed: true, Skills: ["Android"]);
+        position.Projects[0].Skills["Backend"] = new();
+        var index = new CvSearch(data);
+        Assert.Equal("role", Assert.Single(index.Complete("Consulting spec")).Type);
+
+        var engine = new CvMatchEngine(index);
+        var report = engine.Evaluate(new("Consulting specialist, CONSULTANT"));
+        Assert.Equal("Consultant", Assert.Single(report.Requirements).Term);
+        var project = Assert.Single(report.Matches);
+        Assert.Equal("Store · Client", project.Entry.Title);
+        var role = Assert.Single(project.Evidence);
+        Assert.True(role.IsRole);
+        Assert.False(role.IsSkill);
+        Assert.Equal("Advised the client.", role.Note);
+        Assert.Equal(1, report.AssessSelection(new HashSet<string> { project.Entry.Node.Id }).Covered);
+        Assert.Single(engine.Evaluate(new("Commerce, Android", Role: "Consultant")).Matches);
+        Assert.Empty(engine.Evaluate(new("Small team, Android", Role: "Consultant")).Matches);
+        Assert.Single(engine.Evaluate(new("Consultant, Android", RequireTogether: true)).Matches);
+        Assert.Empty(engine.Evaluate(new("Consultant, Backend", RequireTogether: true)).Matches);
+    }
+
+    [Fact]
     public void AliasAndParentResolveOnceWithTheActualSkillAndItsNote()
     {
         var report = engine.Evaluate(new("dev, Development"));

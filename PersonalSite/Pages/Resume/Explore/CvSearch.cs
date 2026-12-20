@@ -3,7 +3,7 @@ using PersonalSite.Pages.Resume.Graph;
 
 namespace PersonalSite.Pages.Resume.Explore;
 
-internal sealed record Evidence(string Label, string? Note = null, CompanyAlias[]? Aliases = null, bool IsSkill = false, bool IsContext = false, bool KeySkill = false)
+internal sealed record Evidence(string Label, string? Note = null, CompanyAlias[]? Aliases = null, bool IsSkill = false, bool IsContext = false, bool KeySkill = false, bool IsRole = false, string[]? RoleSkills = null)
 {
     public bool Matches(Regex pattern) =>
         pattern.IsMatch(Label) || Aliases?.Any(alias => pattern.IsMatch(alias.Name)) == true;
@@ -13,7 +13,7 @@ internal sealed record CvEntry(GraphNode Node, string Title, string? Period, Evi
     public bool Professional => Node.Type is "experience" or "project";
     public string Kind => Node.Type switch
     {
-        "experience" => Node.Employer is null ? "Role" : $"Assignment via {Node.Employer}",
+        "experience" => Node.Employer is null ? "Position" : $"Assignment via {Node.Employer}",
         "project" => "Work project",
         _ => Node.ProjectTypeLabel ?? "Standalone project"
     };
@@ -29,6 +29,10 @@ internal sealed class CvSearch
     private readonly Dictionary<string, GraphNode> skills;
     private readonly Dictionary<string, GraphNode> skillAliases;
     private readonly Dictionary<string, GraphNode> contexts;
+
+    private readonly Dictionary<string, GraphNode> roleNames;
+    public GraphNode[] Roles { get; }
+    public GraphNode? Role(string term) => roleNames.GetValueOrDefault(term);
 
     public GraphNode? Context(string term) => contexts.GetValueOrDefault(term);
     public IEnumerable<IGrouping<string?, GraphNode>> ContextGroups =>
@@ -50,12 +54,12 @@ internal sealed class CvSearch
 
     public GraphNode? Skill(string term) => skills.GetValueOrDefault(term) ?? skillAliases.GetValueOrDefault(term);
 
-    public IEnumerable<GraphNode> Complete(string fragment) => skills.Keys.Concat(skillAliases.Keys).Concat(contexts.Keys)
+    public IEnumerable<GraphNode> Complete(string fragment) => skills.Keys.Concat(skillAliases.Keys).Concat(contexts.Keys).Concat(roleNames.Keys)
         .Where(name => name.Contains(fragment, StringComparison.OrdinalIgnoreCase))
         .OrderByDescending(name => name == "Microsoft Azure" && "Azure".StartsWith(fragment, StringComparison.OrdinalIgnoreCase))
         .ThenByDescending(name => name.StartsWith(fragment, StringComparison.OrdinalIgnoreCase))
         .ThenBy(name => name, StringComparer.OrdinalIgnoreCase)
-        .Select(name => Skill(name) ?? contexts[name])
+        .Select(name => Skill(name) ?? Context(name) ?? roleNames[name])
         .DistinctBy(node => node.Id);
 
     public CvSearch(ResumeData data)
@@ -77,6 +81,12 @@ internal sealed class CvSearch
             StringComparer.OrdinalIgnoreCase);
         contexts = graph.Nodes.Where(n => n.Type == "context")
             .ToDictionary(n => n.Label, StringComparer.OrdinalIgnoreCase);
+        roleNames = new(StringComparer.OrdinalIgnoreCase);
+        foreach (var role in graph.Nodes.Where(node => node.Type == "role"))
+        {
+            roleNames[role.Label] = role;
+            foreach (var alias in role.RoleAliases ?? []) roleNames[alias] = role;
+        }
         var outgoing = graph.Edges.ToLookup(e => e.Source);
         var parents = graph.Edges.Where(e => e.Type == "contains")
             .ToDictionary(e => e.Target, e => nodes[e.Source]);
@@ -95,6 +105,9 @@ internal sealed class CvSearch
                     var skill = nodes[edge.Target];
                     fields.Add(new(skill.Label, edge.Description, IsSkill: true, KeySkill: edge.KeySkill));
                 }
+
+                foreach (var edge in outgoing[node.Id].Where(e => e.Type == "roleAssignment" && e.Assignment?.Performed == true))
+                    fields.Add(new(nodes[edge.Target].Label, edge.Assignment!.Description, IsRole: true, RoleSkills: edge.Assignment.Skills));
 
                 foreach (var edge in outgoing[node.Id].Where(e => e.Type == "context"))
                     fields.Add(new(nodes[edge.Target].Label, edge.Description, IsContext: true));
@@ -115,6 +128,9 @@ internal sealed class CvSearch
                 return new CvEntry(node, title, node.Period ?? parent?.Period, fields.ToArray(), parent?.Id ?? node.Id,
                     node.Current || (node.Period is null && parent?.Current == true), node.LastDate ?? parent?.LastDate);
             }).ToArray();
+
+        Roles = Entries.SelectMany(entry => entry.Fields).Where(field => field.IsRole)
+            .Select(field => roleNames[field.Label]).DistinctBy(role => role.Id).OrderBy(role => role.Label).ToArray();
 
         var documented = Entries.SelectMany(entry => entry.Fields)
             .Where(field => field.IsSkill).Select(field => field.Label).ToHashSet();
@@ -139,6 +155,6 @@ internal sealed class CvSearch
             "csharp" => "C#",
             "dotnet" => ".NET",
             "azure" => "Microsoft Azure",
-            _ => Skill(term)?.Label ?? term
+            _ => Skill(term)?.Label ?? Role(term)?.Label ?? term
         }).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
 }

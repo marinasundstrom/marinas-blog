@@ -205,7 +205,7 @@
                             "comment": "We discussed frontend styling and agreed to use Bootstrap and component-specific CSS."
                         }
                     },
-                    "description": "I built the screens and worked on the APIs that let customers sign in with BankID and view their insurance policies.",
+                    "description": "Our team at Itm8 built Solid Försäkring’s customer portal. I set up the Blazor application, built screens from Solid’s design and helped connect them to its BankID and policy services.",
                     "longDescription": "For customers of Solid Försäkring, Mina sidor (My Pages) is where they can sign in with BankID and access information about their insurance policies.\n\nOur team at Itm8 was tasked with replacing the existing portal. Solid had already established the visual identity of the new application and provided services for authentication and retrieving insurance information.\n\nWe were building the new portal in Blazor, with an ASP.NET Core backend connecting it to Solid’s existing systems.",
                     "achievements": [
                         {

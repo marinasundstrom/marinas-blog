@@ -66,19 +66,19 @@
         "audio-player-demo"
     ],
     "selected": [
-        "experience:Solid Försäkring:2025-01-20:Software Developer:project:0:My Pages",
         "independent:raven",
-        "blis-story",
         "independent:yourbrand",
+        "experience:Solid Försäkring:2025-01-20:Software Developer:project:0:My Pages",
+        "blis-story",
         "independent:cloudshell",
         "independent:access-control",
         "independent:maui-blazor-hybrid",
         "independent:service-discovery-demo"
     ],
     "projects": [
-        "experience:Solid Försäkring:2025-01-20:Software Developer:project:0:My Pages",
         "independent:raven",
         "independent:yourbrand",
+        "experience:Solid Försäkring:2025-01-20:Software Developer:project:0:My Pages",
         "independent:checkedexceptions",
         "independent:myservicebus",
         "independent:neoclr",

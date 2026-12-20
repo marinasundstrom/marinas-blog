@@ -1744,6 +1744,10 @@
                         {
                             "title": "Protected search results",
                             "description": "I used Windows authentication to retrieve protected results through the search API."
+                        },
+                        {
+                            "title": "Search result presentation",
+                            "description": "I built the frontend components that displayed results according to the classifications returned by the search API."
                         }
                     ],
                     "skills": {
@@ -2381,6 +2385,10 @@
                         {
                             "title": "Hardware testing",
                             "description": "I tested Messenger with the product specialist, comparing the text we sent with what arrived on a TETRA radio or POCSAG pager."
+                        },
+                        {
+                            "title": "Desktop application structure",
+                            "description": "I built the MVVM infrastructure for Messenger, including a small container that supplied dependencies to the application’s components."
                         }
                     ]
                 },
@@ -2617,6 +2625,12 @@
             },
             "industries": [
                 "Healthcare"
+            ],
+            "achievements": [
+                {
+                    "title": "API for the cardiac care prototype",
+                    "description": "I built the server-side logic and the API that the iOS developers used to connect their application to the prototype."
+                }
             ]
         }
     ],
@@ -3017,7 +3031,13 @@
                 "OpenAI Codex": {
                     "description": "I used Codex to assist with implementation and verification."
                 }
-            }
+            },
+            "achievements": [
+                {
+                    "title": "Bytecode verification",
+                    "description": "I built checks for stack types, local variable initialisation and return values in neoIL programs."
+                }
+            ]
         },
         {
             "id": "checkedexceptions",
@@ -3090,7 +3110,13 @@
                 "Static Analysis",
                 "C#"
             ],
-            "repository": "https://github.com/marinasundstrom/CheckedExceptions"
+            "repository": "https://github.com/marinasundstrom/CheckedExceptions",
+            "achievements": [
+                {
+                    "title": "Exception contracts",
+                    "description": "I used C# attributes to declare which exceptions a method could throw and built control-flow analysis to check the method body against that declaration."
+                }
+            ]
         },
         {
             "id": "raven",
@@ -3248,6 +3274,12 @@
                             "description": "Designed LED and temperature-monitor examples to demonstrate hardware interaction and Raven language features."
                         }
                     ]
+                }
+            ],
+            "achievements": [
+                {
+                    "title": "Building with the .NET SDK",
+                    "description": "I integrated the Raven compiler with MSBuild so developers could build and run Raven projects with the familiar dotnet build and dotnet run commands."
                 }
             ]
         },
@@ -3704,7 +3736,13 @@
                 "API Design",
                 "Distributed Systems"
             ],
-            "repository": "https://github.com/marinasundstrom/MyServiceBus"
+            "repository": "https://github.com/marinasundstrom/MyServiceBus",
+            "achievements": [
+                {
+                    "title": "Testing against cloud brokers",
+                    "description": "I used Codex to run complete messaging flows against Azure Service Bus and Amazon SQS, checking that the framework and its broker integrations worked together on the actual services."
+                }
+            ]
         },
         {
             "id": "access-control",

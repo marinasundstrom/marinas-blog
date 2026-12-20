@@ -1,12 +1,12 @@
 <details class="cv-presentation d-print-none">
     <summary>
         <span class="cv-presentation-heading">CV presentation</span>
-        <small>@(cvStructure switch { ExploreCvPage.CvStructure.RoleBased => "Role-based", ExploreCvPage.CvStructure.ProjectBased => "Project-based", ExploreCvPage.CvStructure.SeparateSections => "Separate sections", _ => "Chronological" })@(includeSkillLevels ? " · Skill levels" : "")@(includeLanguages && languages.Length > 0 ? " · Languages" : "")</small>
+        <small>@(cvStructure switch { ExploreCvPage.CvStructure.RoleBased => "Position-based", ExploreCvPage.CvStructure.ProjectBased => "Project-based", ExploreCvPage.CvStructure.SeparateSections => "Separate sections", _ => "Chronological" })@(includeSkillLevels ? " · Skill levels" : "")@(includeLanguages && languages.Length > 0 ? " · Languages" : "")</small>
     </summary>
     <div class="cv-presentation-options">
     <label for="cv-structure" class="form-label">CV structure</label>
     <select id="cv-structure" class="form-select" @bind="cvStructure" aria-describedby="cv-structure-hint">
-        <option value="@ExploreCvPage.CvStructure.RoleBased">Role-based (default)</option>
+        <option value="@ExploreCvPage.CvStructure.RoleBased">Position-based (default)</option>
         <option value="@ExploreCvPage.CvStructure.ProjectBased">Project-based</option>
         <option value="@ExploreCvPage.CvStructure.SeparateSections">Separate sections</option>
         <option value="@ExploreCvPage.CvStructure.Chronological">Chronological</option>

@@ -476,3 +476,19 @@
 }
 
 .explore-cv .cv-preview-heading { margin-top: 1.5rem; }
+
+.explore-cv .chooser [role="search"] { margin-top: 1.25rem; }
+.explore-cv .match-options {
+    margin-block: 1rem;
+    padding-block: .75rem;
+    border-block: 1px solid var(--site-rule);
+}
+.explore-cv .match-options > summary {
+    color: var(--site-accent);
+    font-weight: 600;
+}
+.explore-cv .match-options[open] > summary { margin-bottom: .75rem; }
+.explore-cv .role-filters { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin-bottom: 1rem; }
+.explore-cv .role-search { min-width: 0; }
+.explore-cv .role-search select { margin-top: .25rem; max-width: 100%; }
+.explore-cv .result > .d-block { flex-basis: 100%; }

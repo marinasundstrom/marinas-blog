@@ -26,10 +26,10 @@
             }
         </header>
     }
-    @if (selected.Length > 0)
+    @{ var focusLabels = selected.SelectMany(m => m.Evidence).SelectMany(e => e.IsSkill ? new[] { e.Label } : e.RoleSkills ?? []).Distinct(StringComparer.OrdinalIgnoreCase).ToArray(); }
+    @if (focusLabels.Length > 0)
     {
         <h3>Skills</h3>
-        var focusLabels = selected.SelectMany(m => m.Evidence).Select(e => e.Label).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
         <div class="focus cv-focus-skills">
             @foreach (var label in focusLabels)
             {

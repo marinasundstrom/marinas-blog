@@ -22,7 +22,7 @@
             {
                 @* The static form is replaced when WebAssembly starts. Do not accept input until then. *@
                 <fieldset class="chooser" disabled="@(!OperatingSystem.IsBrowser())">
-                    @if (!tailor || terms.Length == 0)
+                    @if (terms.Length == 0)
                     {
                         <div class="match-intro">
                             <div class="profile">
@@ -33,154 +33,186 @@
                                 </div>
                             </div>
                             <p class="cv-intro">
-                                <strong class="d-block">Do I have the experience you’re looking for? Let’s find out!</strong>
-                                Find matching roles and projects, then print a tailored CV or save it as a PDF.
+                                Explore where I’ve done similar work, then take a tailored CV with you.
                             </p>
                         </div>
                     }
                     <div role="group" aria-label="Choose a view" class="cv-modes">
-                        <button aria-pressed="@Pressed(!tailor)" @onclick="() => ChangeMode(false)">Check requirements</button>
+                        <button aria-pressed="@Pressed(!tailor)" @onclick="() => ChangeMode(false)">Explore matches</button>
                         <button aria-pressed="@Pressed(tailor)" @onclick="() => ChangeMode(true)">Tailor CV</button>
                     </div>
-                    <p class="instructions">@(tailor ? "Enter the skills that matter for the role, then preview my CV and choose which roles and projects to include."
-                        : "Try a skill like Blazor to see where I’ve used it and explore examples of my work.")</p>
                     <div role="search">
-                        <label class="search-label" for="interests">@(tailor ? "Skills, interests or work contexts" : "Skills, work contexts, industries, companies or projects")</label>
+                        <div class="role-filters">
+                            <div class="role-search">
+                                <label class="search-label" for="match-role">Explore by role</label>
+                                <select class="form-select" id="match-role" @bind="selectedRole" @bind:after="RoleChanged">
+                                    <option value="">All roles</option>
+                                    @foreach (var role in search.Roles)
+                                    {
+                                        <option value="@role.Label">@role.Label</option>
+                                    }
+                                </select>
+                            </div>
+                            @if (selectedRole.Length > 0)
+                            {
+                                var roleContexts = search.Entries
+                                    .Where(entry => entry.Fields.Any(f => f.IsRole && f.Label == selectedRole))
+                                    .SelectMany(entry => entry.Fields).Where(f => f.IsContext)
+                                    .Select(f => f.Label).Distinct().Order().ToArray();
+                                @if (roleContexts.Length > 0)
+                                {
+                                    <div class="role-search">
+                                        <label class="search-label" for="match-context">Narrow by work context</label>
+                                        <select @key="input" class="form-select" id="match-context" @onchange="AddContext">
+                                            <option value="">Add a context…</option>
+                                            @foreach (var context in roleContexts)
+                                            {
+                                                <option value="@context" disabled="@entered.Contains(context, StringComparer.OrdinalIgnoreCase)">@context</option>
+                                            }
+                                        </select>
+                                    </div>
+                                }
+                            }
+                        </div>
+                        <label class="search-label" for="interests">Which skills or work contexts interest you?</label>
                         <div class="search-row">
                             <SkillInput @bind-Value="input" @bind-Value:after="ClearResults" Complete="search.Complete" Parse="search.Parse" Submit="Run" />
-                            <button class="action" disabled="@(entered.Length == 0)" @onclick="Run">@(tailor ? "Find matches" : "Check matches")</button>
+                            <button class="action" disabled="@(entered.Length == 0 && selectedRole.Length == 0)" @onclick="Run">@(tailor ? "Preview CV" : "Find examples")</button>
                         </div>
                         <small id="hint">@(OperatingSystem.IsBrowser()
                             ? "Separate terms with commas. Your search stays in this browser."
                             : "Loading Match…")</small>
                     </div>
                     <div class="examples">
-                        @foreach (var term in new[] { "C#", ".NET", "Microsoft Azure", "Blazor", "React", "System integration" })
+                        @foreach (var term in selectedRole.Length == 0 ? new[] { "C#", "Blazor", "System Integration" } : Array.Empty<string>())
                         {
                             var active = entered.Contains(term, StringComparer.OrdinalIgnoreCase);
                             <button type="button" aria-pressed="@Pressed(active)" @onclick="() => Toggle(term)">@(active ? "✓" : "+") @term</button>
                         }
-                        @if (input.Length > 0)
+                        @if (input.Length > 0 || selectedRole.Length > 0)
                         {
                             <button @onclick="Reset">Clear</button>
                         }
                     </div>
-                    <label class="form-check my-3">
-                        <input type="checkbox" class="form-check-input" @bind="professionalOnly" @bind:after="ScopeChanged" />
-                        Professional experience only
-                        <small class="d-block">Include roles, consulting assignments and their projects.</small>
-                    </label>
-                    @if (search.SkillsByCategory.Count > 0)
-                    {
-                        var categories = search.SkillsByCategory;
-                        var category = categories.ContainsKey(browseCategory) ? browseCategory : categories.Keys.First();
-                        <details class="browse">
-                            <summary>Browse skills by category</summary>
-                            <select class="form-select" aria-label="Skill category" @bind="browseCategory">
-                                @foreach (var (name, names) in categories)
-                                {
-                                    <option value="@name">@name (@names.Length)</option>
-                                }
-                            </select>
-                            <div class="examples" role="group" aria-label="@category">
-                                @foreach (var name in categories[category])
-                                {
-                                    var active = entered.Contains(name, StringComparer.OrdinalIgnoreCase);
-                                    <button type="button" aria-pressed="@Pressed(active)" @onclick="() => Toggle(name)">
-                                        @(active ? "✓" : "+") @name <SkillLevel Level="@(Convert.ToInt32(search.Skill(name)?.Level))" Interactive="false" />
-                                    </button>
-                                }
-                            </div>
-                        </details>
-                    }
-                    <details class="browse">
-                        <summary>Browse software domains and work contexts</summary>
-                        <small>Choose what the software does and how the team worked. Each result must include all selected filters.</small>
-                        @foreach (var group in search.ContextGroups)
+                    <details class="match-options">
+                        <summary>Browse skills and work contexts</summary>
+                        <label class="form-check my-3">
+                            <input type="checkbox" class="form-check-input" @bind="professionalOnly" @bind:after="ScopeChanged" />
+                            Professional experience only
+                            <small class="d-block">Include positions, consulting assignments and their projects.</small>
+                        </label>
+                        @if (search.SkillsByCategory.Count > 0)
                         {
-                            <div class="examples" role="group" aria-label="@group.Key">
-                                <strong class="w-100">@group.Key</strong>
-                                @foreach (var item in group)
+                            var categories = search.SkillsByCategory;
+                            var category = categories.ContainsKey(browseCategory) ? browseCategory : categories.Keys.First();
+                            <details class="browse">
+                                <summary>Browse skills by category</summary>
+                                <select class="form-select" aria-label="Skill category" @bind="browseCategory">
+                                    @foreach (var (name, names) in categories)
+                                    {
+                                        <option value="@name">@name (@names.Length)</option>
+                                    }
+                                </select>
+                                <div class="examples" role="group" aria-label="@category">
+                                    @foreach (var name in categories[category])
+                                    {
+                                        var active = entered.Contains(name, StringComparer.OrdinalIgnoreCase);
+                                        <button type="button" aria-pressed="@Pressed(active)" @onclick="() => Toggle(name)">
+                                            @(active ? "✓" : "+") @name <SkillLevel Level="@(Convert.ToInt32(search.Skill(name)?.Level))" Interactive="false" />
+                                        </button>
+                                    }
+                                </div>
+                            </details>
+                        }
+                        <details class="browse">
+                            <summary>Browse software domains and work contexts</summary>
+                            <small>Choose what the software does and how the team worked. Each result must include all selected filters.</small>
+                            @foreach (var group in search.ContextGroups)
+                            {
+                                <div class="examples" role="group" aria-label="@group.Key">
+                                    <strong class="w-100">@group.Key</strong>
+                                    @foreach (var item in group)
+                                    {
+                                        var active = entered.Contains(item.Label, StringComparer.OrdinalIgnoreCase);
+                                        <button type="button" aria-pressed="@Pressed(active)" @onclick="() => Toggle(item.Label)">
+                                            @(active ? "✓" : "+") @item.Label
+                                        </button>
+                                    }
+                                </div>
+                            }
+                        </details>
+                        @if (entered.Any(t => search.Context(t) != null))
+                        {
+                            <div class="examples" role="group" aria-label="Selected work contexts">
+                                <small class="w-100">Only show work in these contexts</small>
+                                @foreach (var term in entered)
                                 {
-                                    var active = entered.Contains(item.Label, StringComparer.OrdinalIgnoreCase);
-                                    <button type="button" aria-pressed="@Pressed(active)" @onclick="() => Toggle(item.Label)">
-                                        @(active ? "✓" : "+") @item.Label
+                                    if (search.Context(term) is not { } context) continue;
+                                    <button type="button" aria-label="Remove @context.Label" @onclick="() => Toggle(term)">
+                                        @context.Label ×
                                     </button>
                                 }
                             </div>
+                        }
+                        @if (entered.Any(t => search.Skill(t)?.Article?.Specializations is { Length: > 0 }))
+                        {
+                            <small class="d-block mt-2">Results include work that uses a specialization of a selected skill.</small>
+                        }
+                        @if (tailor && entered.Any(t => search.Skill(t) != null))
+                        {
+                            <div class="selected-skills-heading"><strong>Selected skills</strong><SkillLevelLegend /></div>
+                            <ul class="selected-skills">
+                                @foreach (var term in entered)
+                                {
+                                    if (search.Skill(term) is not { } skill) continue;
+                                    <li class="skill-name">@skill.Label <SkillCategory Name="@skill.Category" /> <SkillLevel Level="@(Convert.ToInt32(skill.Level))" /></li>
+                                }
+                            </ul>
+                            var suggestions = search.Suggestions(entered).ToArray();
+                            @if (suggestions.Length > 0)
+                            {
+                                <div class="examples" role="group" aria-label="Related skills">
+                                    <small class="w-100">Add related skills to broaden your CV</small>
+                                    @foreach (var suggestion in suggestions)
+                                    {
+                                        <button type="button" class="skill-name" @onclick="() => Toggle(suggestion.Label)">
+                                            + @suggestion.Label <SkillCategory Name="@suggestion.Category" /> <SkillLevel Level="@(Convert.ToInt32(suggestion.Level))" Interactive="false" />
+                                        </button>
+                                    }
+                                </div>
+                            }
+                        }
+                        @if (entered.Any(t => search.Skill(t) != null))
+                        {
+                            <details @key="tailor" class="minimum-levels" open="@minimums.Values.Any(level => level > 0)">
+                                <summary>Minimum skill levels <small>(optional)</small></summary>
+                                <fieldset class="levels">
+                                    <legend class="visually-hidden">Minimum skill levels <small>(optional)</small></legend>
+                                    @if (!tailor)
+                                    {
+                                        <div class="levels-legend"><SkillLevelLegend /></div>
+                                    }
+                                @foreach (var term in entered)
+                                {
+                                    if (search.Skill(term) is not { } skill) continue;
+                                    <label>
+                                        <span class="requirement-skill">
+                                            <span class="skill-name">@skill.Label <SkillCategory Name="@skill.Category" /></span>
+                                            <span class="requirement-proficiency"><SkillLevel Level="@(Convert.ToInt32(skill.Level))" Interactive="false" /> <small>@(skill.ProficiencyLabel ?? "Unrated")</small></span>
+                                        </span>
+                                        <select class="form-select" aria-label="Minimum level for @skill.Label" value="@minimums.GetValueOrDefault(term)" @onchange="e => SetMinimum(term, e)">
+                                            <option value="0">Any level</option>
+                                            @for (int level = 1; level <= 5; level++)
+                                            {
+                                                <option value="@level">@SkillLabels.ProficiencyLabel(level)</option>
+                                            }
+                                        </select>
+                                    </label>
+                                }
+                                </fieldset>
+                            </details>
                         }
                     </details>
-                    @if (entered.Any(t => search.Context(t) != null))
-                    {
-                        <div class="examples" role="group" aria-label="Selected work contexts">
-                            <small class="w-100">Only show work in these contexts</small>
-                            @foreach (var term in entered)
-                            {
-                                if (search.Context(term) is not { } context) continue;
-                                <button type="button" aria-label="Remove @context.Label" @onclick="() => Toggle(term)">
-                                    @context.Label ×
-                                </button>
-                            }
-                        </div>
-                    }
-                    @if (entered.Any(t => search.Skill(t)?.Article?.Specializations is { Length: > 0 }))
-                    {
-                        <small class="d-block mt-2">Results include work that uses a specialization of a selected skill.</small>
-                    }
-                    @if (tailor && entered.Any(t => search.Skill(t) != null))
-                    {
-                        <div class="selected-skills-heading"><strong>Selected skills</strong><SkillLevelLegend /></div>
-                        <ul class="selected-skills">
-                            @foreach (var term in entered)
-                            {
-                                if (search.Skill(term) is not { } skill) continue;
-                                <li class="skill-name">@skill.Label <SkillCategory Name="@skill.Category" /> <SkillLevel Level="@(Convert.ToInt32(skill.Level))" /></li>
-                            }
-                        </ul>
-                        var suggestions = search.Suggestions(entered).ToArray();
-                        @if (suggestions.Length > 0)
-                        {
-                            <div class="examples" role="group" aria-label="Related skills">
-                                <small class="w-100">Add related skills to broaden your CV</small>
-                                @foreach (var suggestion in suggestions)
-                                {
-                                    <button type="button" class="skill-name" @onclick="() => Toggle(suggestion.Label)">
-                                        + @suggestion.Label <SkillCategory Name="@suggestion.Category" /> <SkillLevel Level="@(Convert.ToInt32(suggestion.Level))" Interactive="false" />
-                                    </button>
-                                }
-                            </div>
-                        }
-                    }
-                    @if (entered.Any(t => search.Skill(t) != null))
-                    {
-                        <details @key="tailor" class="minimum-levels @(tailor ? "minimum-levels-tailor" : "minimum-levels-check")" open="@(!tailor || minimums.Values.Any(level => level > 0))">
-                            <summary>Minimum skill levels <small>(optional)</small></summary>
-                            <fieldset class="levels">
-                                <legend class="@(tailor ? "visually-hidden" : "")">Minimum skill levels <small>(optional)</small></legend>
-                                @if (!tailor)
-                                {
-                                    <div class="levels-legend"><SkillLevelLegend /></div>
-                                }
-                            @foreach (var term in entered)
-                            {
-                                if (search.Skill(term) is not { } skill) continue;
-                                <label>
-                                    <span class="requirement-skill">
-                                        <span class="skill-name">@skill.Label <SkillCategory Name="@skill.Category" /></span>
-                                        <span class="requirement-proficiency"><SkillLevel Level="@(Convert.ToInt32(skill.Level))" Interactive="false" /> <small>@(skill.ProficiencyLabel ?? "Unrated")</small></span>
-                                    </span>
-                                    <select class="form-select" aria-label="Minimum level for @skill.Label" value="@minimums.GetValueOrDefault(term)" @onchange="e => SetMinimum(term, e)">
-                                        <option value="0">Any level</option>
-                                        @for (int level = 1; level <= 5; level++)
-                                        {
-                                            <option value="@level">@SkillLabels.ProficiencyLabel(level)</option>
-                                        }
-                                    </select>
-                                </label>
-                            }
-                            </fieldset>
-                        </details>
-                    }
                 </fieldset>
             }
         </div>
@@ -212,10 +244,10 @@
     internal CvStructure cvStructure = CvStructure.RoleBased;
     internal string StructureHint => cvStructure switch
     {
-        CvStructure.RoleBased => "Group work projects under their professional roles, with independent projects separately.",
-        CvStructure.ProjectBased => "Lead with projects and retain selected role-level experience in a separate section.",
+        CvStructure.RoleBased => "Group work projects under their positions, with independent projects separately.",
+        CvStructure.ProjectBased => "Lead with projects and retain selected position-level experience in a separate section.",
         CvStructure.SeparateSections => "List professional experience, work projects and independent projects separately.",
-        _ => "Combine selected roles and projects in reverse chronological order."
+        _ => "Combine selected positions and projects in reverse chronological order."
     };
 
     internal static string RoleKey(CvMatch hit) => hit.Entry.ContextId;
@@ -251,7 +283,8 @@
                 <small class="d-block">@context</small>
             }
         }
-        <div class="focus">@string.Join(" · ", hit.Evidence.Select(e => e.Label).Distinct())</div>
+        <div class="focus">@string.Join(" · ", hit.Evidence.Where(e => !e.IsRole).Select(e => e.Label).Distinct())</div>
+        @RoleSkillList(hit)
         <p>@hit.Entry.Node.Description</p>
         @foreach (var item in hit.Evidence.Where(e => !string.IsNullOrWhiteSpace(e.Note)))
         {
@@ -335,12 +368,13 @@
         @{
             var evidence = term == null ? hit.Evidence.ToArray() : hit.ByTerm[term];
             var notes = evidence.Where(e => !string.IsNullOrWhiteSpace(e.Note)).OrderByDescending(e => e.IsSkill).ToArray();
-            var labels = evidence.Where(e => !e.IsContext).Select(e => e.Label).Distinct().ToArray();
+            var labels = evidence.Where(e => !e.IsContext && !e.IsRole).Select(e => e.Label).Distinct().ToArray();
         }
         @if (labels.Length > 0)
         {
             <div class="evidence">@string.Join(" · ", labels)</div>
         }
+        @RoleSkillList(hit)
         @if (notes.Length == 0)
         {
             <p>@hit.Entry.Node.Description</p>
@@ -360,13 +394,16 @@
             }
         }
         <div class="example-actions">
-            <label>
-                <input type="checkbox"
-                       aria-label="Include in tailored CV — @hit.Entry.Title"
-                       checked="@included.Contains(hit.Entry.Node.Id)"
-                       @onchange="e => SetIncluded(hit.Entry.Node.Id, e.Value is true)" />
-                Include in tailored CV
-            </label>
+            @if (chooseExamples)
+            {
+                <label>
+                    <input type="checkbox"
+                           aria-label="Include in tailored CV — @hit.Entry.Title"
+                           checked="@included.Contains(hit.Entry.Node.Id)"
+                           @onchange="e => SetIncluded(hit.Entry.Node.Id, e.Value is true)" />
+                    Include in tailored CV
+                </label>
+            }
             @if (hit.Entry.Node.Repository is { } repository &&
                 (!terms.Any(t => search!.Skill(t) != null) ||
                  evidence.Any(e => e.IsSkill && hit.Entry.Node.RepositorySkills?.Contains(e.Label) == true)))
@@ -405,7 +442,7 @@
         {
             <small class="d-none d-print-block">@hit.Sample.Url</small>
         }
-        else
+        else if (chooseExamples)
         {
             <div class="example-actions">
                 <label>@SampleCheckbox(hit.Sample) Include in tailored CV</label>
@@ -417,11 +454,53 @@
         <a class="d-print-none" href="@entry.Link" target="_blank" rel="noopener">@entry.Title</a>
         <a class="d-none d-print-inline" href="@SiteMetadata.AbsoluteUrl(entry.Link)">@entry.Title</a>
         <small class="entry-kind @entry.Node.Type">@entry.Kind@if (entry.Period is not null) {<span> · @entry.Period</span>}</small>
+        @PerformedRoles(entry)
     </div>;
+
+    private static RenderFragment RoleSkillList(CvMatch hit) => @<text>
+        @foreach (var role in hit.Evidence.Where(e => e.RoleSkills is { Length: > 0 }))
+        {
+            <small class="d-block">@role.Label skills · @string.Join(" · ", role.RoleSkills!)</small>
+        }
+    </text>;
+
+    internal static RenderFragment PerformedRoles(CvEntry entry) => @<text>
+        @if (entry.Fields.Any(e => e.IsRole))
+        {
+            <small class="d-block">Roles performed · @string.Join(" · ", entry.Fields.Where(e => e.IsRole).Select(e => e.Label))</small>
+        }
+    </text>;
 
     private readonly Dictionary<string, int> minimums = new(StringComparer.OrdinalIgnoreCase);
     private string browseCategory = "Competence areas";
+    internal bool chooseExamples;
+    [SupplyParameterFromQuery(Name = "role")] public string? RequestedRole { get; set; }
+    private string? lastRequestedRole;
+    private string selectedRole = "";
+
+    protected override void OnParametersSet()
+    {
+        if (search is null || lastRequestedRole == RequestedRole) return;
+        lastRequestedRole = RequestedRole;
+        selectedRole = RequestedRole is null ? "" : search.Role(RequestedRole)?.Label ?? "";
+        RoleChanged();
+    }
     private string input = "";
+
+    private void AddContext(ChangeEventArgs args)
+    {
+        if (args.Value is not string { Length: > 0 } context) return;
+        Toggle(context);
+        Run();
+        focusReport = false;
+    }
+
+    private void RoleChanged()
+    {
+        ClearResults();
+        if (selectedRole.Length > 0 || search!.Parse(input).Length > 0) Run();
+        focusReport = false;
+    }
     private CvMatchEngine? engine;
     internal MatchReport? report;
     internal string[] terms => report?.Terms ?? [];
@@ -472,6 +551,7 @@
     private void Reset()
     {
         input = "";
+        selectedRole = "";
         professionalOnly = false;
         sampleChoices.Clear();
         choices.Clear();
@@ -497,8 +577,8 @@
 
     private void Run()
     {
-        report = engine!.Evaluate(new(input, professionalOnly, minimums, requireTogether));
-        input = string.Join(", ", terms);
+        report = engine!.Evaluate(new(input, professionalOnly, minimums, requireTogether, selectedRole.Length == 0 ? null : selectedRole));
+        input = string.Join(", ", search!.Parse(input));
         RefreshSelection();
         focusReport = terms.Length > 0;
     }

@@ -6,13 +6,13 @@
 <div class="report d-print-none">
     <div class="report-heading">
         <h2 tabindex="-1" @ref="Page.reportTitle"><ResumeSectionLabel Icon="briefcase">Relevant experience</ResumeSectionLabel></h2>
-        @if (matches.Length > 0) { <button class="secondary" @onclick="() => Page.ChangeMode(true)">Tailor CV from these matches</button> }
+        @if (matches.Length > 0) { <button class="secondary" @onclick="() => Page.ChangeMode(true)">Create tailored CV</button> }
     </div>
     @if (requirements.Length > 1)
     {
         <label class="form-check mt-3 d-print-none">
             <input type="checkbox" class="form-check-input" @bind="requireTogether" @bind:after="ScopeChanged" />
-            Show only roles or projects that meet all requirements
+            Show only positions or projects that meet all requirements
         </label>
     }
     <div role="status" class="status d-print-none">
@@ -22,7 +22,7 @@
         }
         @if (requireTogether && matches.Length == 0)
         {
-            <p>No single role or project meets all requirements with these filters. Uncheck the option above to see separate examples.</p>
+            <p>No single position or project meets all requirements with these filters. Uncheck the option above to see separate examples.</p>
         }
         else
         {
@@ -41,14 +41,21 @@
             else if (requirements.Length > 1 && matchedCount == requirements.Length)
             {
                 <span class="d-block">@(together switch {
-                    0 => "These requirements are covered across separate roles or projects.",
-                    1 => "One role or project covers them all.",
-                    _ => $"{together} roles or projects each cover them all."
+                    0 => "These requirements are covered across separate positions or projects.",
+                    1 => "One position or project covers them all.",
+                    _ => $"{together} positions or projects each cover them all."
                 })</span>
             }
         }
     </div>
     @if (matches.Length > 0)
+    {
+        <label class="form-check">
+            <input type="checkbox" class="form-check-input" @bind="Page.chooseExamples" />
+            Choose examples for my CV
+        </label>
+    }
+    @if (matches.Length > 0 && Page.chooseExamples)
     {
         <div class="selection-summary">
             <small role="status">@selected.Length of @matches.Length entries selected for the tailored CV@if (selectedSamples.Length > 0)
@@ -78,6 +85,15 @@
             }
         </div>
     }
+    @{ var roleSkills = matches.SelectMany(match => match.Evidence)
+           .SelectMany(field => field.RoleSkills ?? []).Distinct().Order().ToArray(); }
+    @if (roleSkills.Length > 0)
+    {
+        <details class="more-work">
+            <summary>Skills used in the matching roles (@roleSkills.Length)</summary>
+            <p>@string.Join(" · ", roleSkills)</p>
+        </details>
+    }
     @foreach (var hit in featured)
     {
         @WorkExample(hit)
@@ -85,7 +101,7 @@
     @if (remaining.Length > 0)
     {
         <details class="more-work" @key="terms">
-            <summary>More roles and projects (@remaining.Length)</summary>
+            <summary>More positions and projects (@remaining.Length)</summary>
             @foreach (var hit in remaining)
             {
                 @WorkExample(hit)
@@ -114,8 +130,8 @@
     }
     @if (requirements.Length > 0)
     {
-        <section class="coverage">
-            <h3><ResumeSectionLabel Icon="task">Evidence by requirement</ResumeSectionLabel></h3>
+        <details class="coverage more-work">
+            <summary>Evidence by requirement (@requirements.Length)</summary>
             @if (requirements.Any(r => r.Skill != null))
             {
                 <small>Skill levels are my overall self-assessments. Examples reflect the filters you selected.</small>
@@ -136,6 +152,10 @@
                                     <SkillLevel Level="@(Convert.ToInt32(skill.Level))" />
                                 </div>
                                 <small>@(skill.ProficiencyLabel ?? "Unrated")@(minimum > 0 ? $" · Minimum {SkillLabels.ProficiencyLabel(minimum)}" : "")</small>
+                            }
+                            else if (search!.Role(term) is { } role)
+                            {
+                                <a href="@role.ArticlePath">@role.Label</a> <small>Role</small>
                             }
                             else
                             {
@@ -159,7 +179,7 @@
                     </li>
                 }
             </ul>
-        </section>
+        </details>
     }
 </div>
 @code {

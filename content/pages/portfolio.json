@@ -1,5 +1,9 @@
 {
     "projectLinks": {
+        "independent:yourbrand": {
+            "label": "Watch the YourBrand walkthrough",
+            "sampleKey": "yourbrand-v4"
+        },
         "independent:raven": {
             "label": "Try Raven in the playground",
             "url": "https://marinasundstrom.github.io/raven/playground/?example=hello"

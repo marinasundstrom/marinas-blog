@@ -12,11 +12,16 @@ public record PortfolioDocument(string[] FeaturedProjects, string[] MoreProjects
         var skills = graph.Edges.Where(e => e.Type == "applied" && e.KeySkill)
             .ToLookup(e => e.Source, e => nodes[e.Target]);
 
+        var catalog = data.Document.SampleCatalog;
         PortfolioEntry[] Projects(IEnumerable<string> ids) => ids.Where(nodes.ContainsKey)
-            .Select(id => new PortfolioEntry(nodes[id], skills[id].ToArray(), Link: ProjectLinks?.GetValueOrDefault(id))).ToArray();
+            .Select(id =>
+            {
+                var link = ProjectLinks?.GetValueOrDefault(id);
+                var sample = link?.SampleKey is { } key ? catalog.GetValueOrDefault(key) : null;
+                return new PortfolioEntry(nodes[id], skills[id].ToArray(), Link: link, LinkedSample: sample);
+            }).ToArray();
 
         var samples = new List<PortfolioEntry>();
-        var catalog = data.Document.SampleCatalog;
         var featuredCount = 0;
         foreach (var key in FeaturedSamples.Concat(MoreSamples).Distinct())
         {

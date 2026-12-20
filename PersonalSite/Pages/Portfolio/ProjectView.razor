@@ -31,6 +31,10 @@
     {
         <a class="related" href="@url" aria-haspopup="@(Entry.LinkedSample?.Type == WorkSampleType.TechnicalVideo ? "dialog" : null)"><span class="@(url.StartsWith("https://github.com/", StringComparison.OrdinalIgnoreCase) ? "oi oi-code" : "oi oi-media-play")" aria-hidden="true"></span>@link.Label</a>
     }
+    @foreach (var video in Entry.AlternateVideos ?? [])
+    {
+        <a class="related" href="@video.Url" aria-haspopup="dialog"><span class="oi oi-media-play" aria-hidden="true"></span>Watch in @video.Language</a>
+    }
     @if (Entry.Skills.Length > 0)
     {
         <div class="skills" role="group" aria-label="Key skills">

@@ -1,5 +1,14 @@
 {
     "projectLinks": {
+        "independent:maui-blazor-hybrid": {
+            "label": "Watch the mobile app use its Web API",
+            "sampleKey": "maui-blazor-walkthrough"
+        },
+        "independent:service-discovery-demo": {
+            "label": "Watch the client find two APIs by name (English)",
+            "sampleKey": "service-discovery-en",
+            "alternateVideos": ["service-discovery-sv"]
+        },
         "independent:audio-player": {
             "label": "Watch me control an Axis speaker from my phone",
             "sampleKey": "audio-player-demo"

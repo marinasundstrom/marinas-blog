@@ -18,7 +18,9 @@ public record PortfolioDocument(string[] FeaturedProjects, string[] MoreProjects
             {
                 var link = ProjectLinks?.GetValueOrDefault(id);
                 var sample = link?.SampleKey is { } key ? catalog.GetValueOrDefault(key) : null;
-                return new PortfolioEntry(nodes[id], skills[id].ToArray(), Link: link, LinkedSample: sample);
+                var alternates = link?.AlternateVideos?.Select(key => catalog.GetValueOrDefault(key))
+                    .OfType<WorkSample>().Where(video => video.Type == WorkSampleType.TechnicalVideo).ToArray();
+                return new PortfolioEntry(nodes[id], skills[id].ToArray(), Link: link, LinkedSample: sample, AlternateVideos: alternates);
             }).ToArray();
 
         var samples = new List<PortfolioEntry>();

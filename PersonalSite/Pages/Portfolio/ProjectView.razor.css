@@ -30,6 +30,7 @@ a { text-decoration: none; }
     min-height: 2.75rem;
     margin-top: .35rem;
 }
+.related + .related { margin-inline-start: .75rem; }
 .related:hover { text-decoration: underline; }
 .arrow, a:hover, a:focus-visible { color: var(--site-accent); }
 .arrow { white-space: pre; margin-inline-start: .1em; font-size: .8em; }

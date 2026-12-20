@@ -1,4 +1,5 @@
 const colors = {
+    role: "#936040",
     skill: "#5286c1",
     experience: "#389782",
     company: "#64748b",
@@ -17,6 +18,9 @@ const eventLabels = {
 };
 
 const structural = {
+    roleAssignment: ["Professional roles", "Contextual assignments"],
+    roleSkill: ["Competencies evidenced in assignments", "Professional roles using this skill"],
+    relatedRole: ["Related roles", "Related roles"],
     story: ["Story about", "Stories"],
     applied: ["Demonstrated skill", "Demonstrated in"],
     influenced: ["Influenced", "Influenced by"],
@@ -53,7 +57,7 @@ const contextFields = (n, includeKind = true, company = (name, id, prefix) => pr
 ].filter(Boolean);
 const metadata = n => [...contextFields(n), n.period].filter(Boolean);
 const nodeKind = d => d.type === "independent-project" ? d.projectTypeLabel || "Standalone project" :
-    ({story: "Story", skill: "Skill", experience: "Professional experience", company: "Company", education: "Education", project: "Work project", industry: "Industry", context: "Work context"})[d.type];
+    ({role: "Professional role", story: "Story", skill: "Skill", experience: "Professional experience", company: "Company", education: "Education", project: "Work project", industry: "Industry", context: "Work context"})[d.type];
 
 // Quote only a sentence that names the skill, preserving the original wording.
 function skillExcerpt(description, skill) {
@@ -71,6 +75,52 @@ function appendKind(parent, node, label = nodeKind(node)) {
     kind.append("span").attr("class", "graph-legend-dot").style("background", colors[node.type]);
     kind.append("span").text(label);
     return kind;
+}
+
+function appendRoleAssignment(parent, assignment, skillByName, nodeLink) {
+    if (assignment.description) parent.append("p").text(assignment.description);
+    const status = (value, yes, no) => value === true ? yes : value === false ? no : null;
+    const facts = [
+        status(assignment.formallyAssigned, "Formally assigned", "Not formally assigned"),
+        status(assignment.performed, "Performed", "Not performed"),
+        status(assignment.emergedInformally, "Emerged informally", "Did not emerge informally")
+    ].filter(Boolean);
+    if (facts.length) parent.append("p").attr("class", "graph-meta").text(facts.join(" · "));
+    const { responsibilities, scope, mandate, contributions, skills } = assignment;
+    if (!(responsibilities?.length || scope || mandate || contributions?.length || skills?.length)) return;
+    const details = parent.append("details");
+    details.append("summary").text("Assignment details");
+    if (responsibilities?.length) {
+        details.append("strong").text("Responsibilities");
+        const list = details.append("ul");
+        for (const r of responsibilities) {
+            const item = list.append("li");
+            item.append("span").text(r.description);
+            const states = [status(r.formallyAssigned, "Formally assigned", "Not formally assigned"),
+                status(r.actuallyHeld, "Held in practice", "Not held in practice")].filter(Boolean);
+            if (states.length) item.append("div").attr("class", "graph-meta").text(states.join(" · "));
+            if (r.explanation) item.append("p").text(r.explanation);
+        }
+    }
+    for (const [label, value] of [["Scope", scope], ["Mandate", mandate]]) {
+        if (value) {
+            details.append("strong").text(label);
+            details.append("p").text(value);
+        }
+    }
+    if (contributions?.length) {
+        details.append("strong").text("Contributions");
+        const list = details.append("ul");
+        for (const text of contributions) list.append("li").text(text);
+    }
+    if (skills?.length) {
+        details.append("strong").text("Skills applied in this role");
+        const list = details.append("ul");
+        for (const name of skills) {
+            const skill = skillByName(name);
+            if (skill) nodeLink(list.append("li"), skill).text(skill.label);
+        }
+    }
 }
 
 function repositoryIcon(url) {
@@ -816,7 +866,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     const aliases = new Map(Object.entries(data.companyAliases));
     for (const node of allNodes) {
         const companies = node.type === "company" ? [node.label] : [node.company, node.employer, node.projectCompany];
-        node.aliases = node.type === "skill"
+        node.aliases = node.type === "role" ? (node.roleAliases ?? []).map(name => ({ name }))
+            : node.type === "skill"
             ? (node.article?.skillAliases ?? []).map(name => ({ name }))
             : companies.flatMap(name => aliases.get(name?.trim()) ?? []);
     }
@@ -1046,6 +1097,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             });
     }
     const labels = {
+        role: "Professional roles",
         skill: "Skills",
         experience: "Experience",
         company: "Companies",
@@ -1877,7 +1929,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const rank = node => {
             // Assignments inherit aliases for discovery, but only the company owns the name.
             const names = [node.label.toLowerCase()];
-            if (node.type === "company" || node.type === "skill") names.push(...node.aliases.map(alias => alias.name.toLowerCase()));
+            if (["company", "skill", "role"].includes(node.type)) names.push(...node.aliases.map(alias => alias.name.toLowerCase()));
             if (names.includes(fragment)) return 0;
             if (names.some(name => name.startsWith(fragment))) return 1;
             return 2;
@@ -1966,6 +2018,13 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             nodes: nodesById, open: openArticle, includeProjectType: selected.type !== "independent-project"
         });
         const articleData = selected.article;
+        if (selected.type === "role") {
+            if (selected.roleAliases?.length)
+                header.append("p").attr("class", "graph-meta").text("Also known as " + selected.roleAliases.join(", "));
+            header.append("a").attr("href", "/cv/roles").text("All professional roles");
+            if (!articleEdges.some(e => e.type === "roleAssignment" && e.target.id === selected.id))
+                header.append("p").attr("class", "graph-meta").text("No experience or project assignments documented yet.");
+        }
         if (articleData?.specializationPaths?.length) {
             const nav = header.append("nav").attr("class", "graph-skill-paths").attr("aria-label", "Broader skills");
             nav.append("span").text("Specialization of");
@@ -2040,7 +2099,16 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             for (const { source, target } of summary.projects)
                 articleLinks.push({ type: "context", source: target, target: selected, viaWork: source });
         }
+        if (selected.type === "experience") {
+            const projects = new Set(connections.filter(e => e.type === "contains" && e.source.id === selectedId)
+                .map(e => e.target.id));
+            for (const edge of articleEdges) {
+                if (edge.type === "roleAssignment" && projects.has(edge.source.id))
+                    articleLinks.push({ ...edge, type: "projectRole", source: selected, viaWork: edge.source });
+            }
+        }
         const groups = d3.group(articleLinks, edge => {
+            if (edge.type === "projectRole") return "Roles documented in projects";
             if (edge.type === "contains" && edge.source.type === "independent-project")
                 return edge.source.id === selectedId ? "Sub-projects" : "Parent project";
             if (edge.type === "context" && edge.target.category === "Software domain")
@@ -2429,6 +2497,18 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 const role = section.append("div").attr("class", "graph-meta");
                 nodeLink(role, employment).attr("class", "graph-reference").append("span").text(employment.label);
                 if (employment.period) role.append("span").text(" · " + employment.period);
+                continue;
+            }
+            if (group[0].assignment) {
+                for (const edge of group) {
+                    const item = section.append("div").attr("class", "graph-connection");
+                    entryHeading(item, edge);
+                    if (edge.viaWork)
+                        nodeLink(item.append("div").attr("class", "graph-meta"), edge.viaWork).text("Via " + edge.viaWork.label);
+                    else if (selected.type === "role")
+                        appendMetadata(item.node(), edge.source);
+                    appendRoleAssignment(item, edge.assignment, name => nodesById.get("skill:" + name), nodeLink);
+                }
                 continue;
             }
             if (group[0].type === "activity") {

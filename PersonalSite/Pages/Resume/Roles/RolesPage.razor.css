@@ -1,0 +1,14 @@
+.role-list {
+    max-width: 48rem;
+}
+.role-list li {
+    padding-block: .75rem;
+    border-bottom: 1px solid var(--site-rule);
+}
+.role-list a {
+    color: var(--site-accent);
+    font-weight: 600;
+}
+.role-list p {
+    margin: .25rem 0 0;
+}

@@ -1,0 +1,91 @@
+@page "/cv/roles"
+@inject ResumeService Resumes
+
+<PageMetadata Title="Professional roles" Canonical="/cv/roles" Description="Explore professional functions and the experiences and projects where they are documented." />
+<ResumeContainer Title="Professional roles" CurrentPath="/cv/roles">
+    @if (failed)
+    {
+        <p role="alert">Unable to load roles.</p>
+        <button class="btn btn-outline-secondary" @onclick="LoadAsync">Retry</button>
+    }
+    else if (document is null)
+    {
+        <p role="status">Loading roles…</p>
+    }
+    else
+    {
+        <p class="cv-intro">Explore my work by professional function. A position can involve several roles, each with its own responsibilities.</p>
+        @if (preferences.Length > 0)
+        {
+            <section>
+                <h2>Roles of interest</h2>
+                <ul>
+                    @foreach (var key in preferences)
+                    {
+                        <li><a href="@RoleUrl(key)">@document.RoleCatalog[key].Name</a></li>
+                    }
+                </ul>
+            </section>
+        }
+        @if (documented.Length > 0)
+        {
+            <h2>Documented roles</h2>
+            @RoleList(documented)
+        }
+        else
+        {
+            <p class="text-body-secondary">Experience and project assignments haven’t been documented yet.</p>
+        }
+        @if (definitions.Length > 0)
+        {
+            <h2>Role definitions</h2>
+            @RoleList(definitions)
+        }
+    }
+</ResumeContainer>
+
+@code {
+    private ResumeDocument? document;
+    private bool failed;
+    private string[] documented = [], definitions = [], preferences = [];
+    private ILookup<string, RoleAssignment>? contexts;
+
+    private static string RoleUrl(string key) => InteractiveCvPage.ArticleUrl($"role:{key}");
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        failed = false;
+        try
+        {
+            document = (await Resumes.LoadAsync()).Document;
+            contexts = document.RoleAssignments().ToLookup(pair => pair.Key, pair => pair.Value);
+            var ordered = document.RoleCatalog.Keys.OrderBy(key => document.RoleCatalog[key].Name);
+            documented = ordered.Where(contexts.Contains).ToArray();
+            definitions = ordered.Where(key => !contexts.Contains(key)).ToArray();
+            preferences = document.Profile?.JobSearch?.Active == true
+                ? (document.Profile.PreferredRoleIds ?? []).Where(document.RoleCatalog.ContainsKey).Distinct().ToArray() : [];
+        }
+        catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException or OperationCanceledException)
+        {
+            failed = true;
+        }
+    }
+
+    private RenderFragment RoleList(string[] keys) => @<ul class="list-unstyled role-list">
+        @foreach (var key in keys)
+        {
+            var role = document!.RoleCatalog[key];
+            var count = contexts![key].Count();
+            <li>
+                <a href="@RoleUrl(key)">@role.Name <span aria-hidden="true">→</span></a>
+                @if (count > 0)
+                {
+                    <small class="text-body-secondary"> · @count @(count == 1 ? "assignment" : "assignments")</small>
+                }
+                <p>@role.Description</p>
+            </li>
+        }
+    </ul>;
+}

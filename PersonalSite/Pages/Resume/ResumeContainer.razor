@@ -56,7 +56,7 @@
 
     private static readonly (string Path, string Label)[] Views =
         [("/cv", "CV"), (Timeline.TimelinePage.CanonicalPath, "Timeline"),
-         (Graph.InteractiveCvPage.CanonicalPath, "Graph"), (Explore.ExploreCvPage.CanonicalPath, "Match")];
+         ("/cv/roles", "Roles"), (Graph.InteractiveCvPage.CanonicalPath, "Graph"), (Explore.ExploreCvPage.CanonicalPath, "Match")];
 
     private ElementReference container;
     private IJSObjectReference? bindings;

@@ -3358,6 +3358,21 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     color: var(--site-accent);
     font-size: .85em;
 }
+/* /Pages/Resume/Roles/RolesPage.razor.rz.scp.css */
+.role-list[b-kul5clolqs] {
+    max-width: 48rem;
+}
+.role-list li[b-kul5clolqs] {
+    padding-block: .75rem;
+    border-bottom: 1px solid var(--site-rule);
+}
+.role-list a[b-kul5clolqs] {
+    color: var(--site-accent);
+    font-weight: 600;
+}
+.role-list p[b-kul5clolqs] {
+    margin: .25rem 0 0;
+}
 /* /Pages/Resume/Skills/ResumeSkillsView.razor.rz.scp.css */
 .skills-toggle[b-13wos3sre4] {
     display: inline-flex;

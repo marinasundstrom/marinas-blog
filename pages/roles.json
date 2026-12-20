@@ -1,0 +1,47 @@
+{
+    "software-engineer": {
+        "name": "Software Engineer",
+        "description": "Designs, builds and maintains software, weighing technical choices against how a system will be used and operated.",
+        "relatedRoles": ["software-developer"]
+    },
+    "software-developer": {
+        "name": "Software Developer",
+        "description": "Turns requirements into working software and adapts it through testing, feedback and maintenance."
+    },
+    "consultant": {
+        "name": "Consultant",
+        "description": "Brings expertise to a client engagement, working with the client to understand its needs and deliver an agreed piece of work."
+    },
+    "backend-developer": {
+        "name": "Backend Developer",
+        "description": "Builds the services, data access and business logic behind an application."
+    },
+    "frontend-developer": {
+        "name": "Frontend Developer",
+        "description": "Builds the interfaces people use and connects their interactions to application behaviour."
+    },
+    "full-stack-developer": {
+        "name": "Full-Stack Developer",
+        "description": "Works across the user interface and the services that support it to deliver an application feature.",
+        "aliases": ["Full stack developer"],
+        "relatedRoles": ["frontend-developer", "backend-developer"]
+    },
+    "system-integrator": {
+        "name": "System Integrator",
+        "description": "Connects existing systems so data and operations can cross their boundaries reliably.",
+        "aliases": ["Systems integrator"]
+    },
+    "software-architect": {
+        "name": "Software Architect",
+        "description": "Shapes how software is structured and helps teams evaluate design decisions and their consequences."
+    },
+    "technical-lead": {
+        "name": "Technical Lead",
+        "description": "Guides the technical work of a team and helps colleagues coordinate decisions and delivery.",
+        "aliases": ["Tech lead"]
+    },
+    "product-developer": {
+        "name": "Product Developer",
+        "description": "Develops a product by connecting user needs with design, implementation and feedback."
+    }
+}

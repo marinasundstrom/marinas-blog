@@ -30,9 +30,9 @@
     {
         <p itemprop="description">@description</p>
     }
-    @if (Entry.Link is { } link && (Entry.LinkedSample is { } sample ? PortfolioEntry.SampleUrl(sample) : link.Url) is { } url)
+    @if (Entry.Link is { } link && Entry.LinkUrl is { } url)
     {
-        <a class="related" href="@url" aria-haspopup="@(Entry.LinkedSample?.Type == WorkSampleType.TechnicalVideo ? "dialog" : null)"><span class="@("oi oi-" + (Entry.LinkedSample?.Icon ?? (url.StartsWith("https://github.com/", StringComparison.OrdinalIgnoreCase) ? "code" : "media-play")))" aria-hidden="true"></span>@link.Label</a>
+        <a class="related" href="@url" aria-haspopup="@(Entry.LinkedSample?.Type == WorkSampleType.TechnicalVideo ? "dialog" : null)"><span class="oi oi-@Entry.LinkIcon" aria-hidden="true"></span>@link.Label</a>
     }
     @foreach (var video in Entry.AlternateVideos ?? [])
     {

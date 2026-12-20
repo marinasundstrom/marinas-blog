@@ -3009,7 +3009,7 @@
             "startDate": "2026-09",
             "current": true,
             "description": "I built an experimental runtime in Rust to explore how .NET-style programs execute and manage memory.",
-            "longDescription": "I started neoCLR to try out ideas about how a runtime should handle values and references. In one experiment, I made values the default and required explicit references. Writing programs that way convinced me to bring back the distinction between value types and reference types. I also use the runtime as an experimental target for the Raven compiler.",
+            "longDescription": "I started neoCLR to try out ideas about how a runtime should handle values and references. In one experiment, I made values the default and required explicit references. Writing programs that way convinced me to bring back the distinction between value types and reference types.\n\nI write neoCLR’s built-in class library in Raven. I develop the two projects together, using neoCLR as an experimental target for the Raven compiler and the library as a place to try the language on the runtime.",
             "repositorySkills": [
                 "Rust",
                 "Virtual machines"
@@ -3037,6 +3037,12 @@
                     "title": "Bytecode verification",
                     "description": "I built checks for stack types, local variable initialisation and return values in neoIL programs."
                 }
+            ],
+            "integratesWith": {
+                "independent:raven": "Raven is the language of neoCLR’s built-in class library, and its compiler targets neoCLR. I develop the compiler and runtime together."
+            },
+            "highlightedRelationships": [
+                "integratesWith"
             ]
         },
         {

@@ -842,6 +842,10 @@
                 "backend-developer": {
                     "performed": true,
                     "description": "I worked on the service behind HSB’s apartment transfer application in a team with separate frontend developers."
+                },
+                "consultant": {
+                    "performed": true,
+                    "description": "Through Nexer Group, I joined the team working on apartment ownership transfers at HSB."
                 }
             },
             "description": "I worked on apartment ownership transfers as part of HSB’s business systems modernisation programme, developing the backend service used by our frontend team.",
@@ -1013,6 +1017,10 @@
                 "software-developer": {
                     "performed": true,
                     "description": "I worked with colleagues in India to understand where pet insurance fitted into the existing claims application."
+                },
+                "consultant": {
+                    "performed": true,
+                    "description": "Skymill placed me on the claims management assignment at Trygg-Hansa, where I worked with consultants based in India."
                 }
             },
             "description": "I worked with consultants based in India to trace how Trygg-Hansa’s claims application handled questionnaires as the team adapted it for pet insurance.",
@@ -1418,6 +1426,10 @@
                     "skills": [
                         "Full-Stack Development"
                     ]
+                },
+                "consultant": {
+                    "performed": true,
+                    "description": "Through ESSIQ, I was brought in to design an insurance website for one of the owner’s clients."
                 }
             },
             "description": "On a consulting assignment through ESSIQ, I built an insurance website in Blazor and prototyped a storefront for Nordengren AI’s existing sales database.",
@@ -1632,6 +1644,10 @@
                 "software-engineer": {
                     "performed": true,
                     "description": "I helped the team prepare new PlantMaster releases and supported upgrades for existing installations."
+                },
+                "consultant": {
+                    "performed": true,
+                    "description": "On assignment through ESSIQ, I worked with the PlantMaster team on releases for existing customers."
                 }
             },
             "description": "On assignment through ESSIQ, I helped prepare new releases of PlantMaster, Tetra Pak’s industrial production management software.",
@@ -1769,6 +1785,10 @@
                         "Pact",
                         "Contract testing"
                     ]
+                },
+                "consultant": {
+                    "performed": true,
+                    "description": "I joined the camera management team through ESSIQ during its transition towards cloud services."
                 }
             },
             "description": "On assignment through ESSIQ, I developed Windows camera management software and investigated contract testing as Axis moved towards shared cloud services.",
@@ -1885,6 +1905,10 @@
                     "skills": [
                         "Frontend development"
                     ]
+                },
+                "consultant": {
+                    "performed": true,
+                    "description": "Through Tedsys, I worked as part of the R&D team building web interfaces for door controllers and intercoms."
                 }
             },
             "description": "On assignment through Tedsys, I worked with the R&D team at Axis to build the embedded web interfaces for door controllers and network intercoms.",
@@ -2114,6 +2138,10 @@
                 "system-integrator": {
                     "performed": true,
                     "description": "I integrated the employee-facing search interface with Skanska’s search provider."
+                },
+                "consultant": {
+                    "performed": true,
+                    "description": "My assignment through Tedsys was to bring enterprise search into Skanska’s new intranet."
                 }
             },
             "description": "On assignment through Tedsys, I built the search interface for Skanska’s new intranet and connected it to the enterprise search API.",
@@ -2219,6 +2247,10 @@
                     "skills": [
                         ".NET"
                     ]
+                },
+                "consultant": {
+                    "performed": true,
+                    "description": "I worked through Tedsys on CellaVision’s desktop software and backend services for blood-cell analysis."
                 }
             },
             "description": "On assignment through Tedsys, I worked on the desktop application and backend services for blood-cell analysis and contributed to a separate classification training application.",
@@ -2365,6 +2397,10 @@
                 "software-engineer": {
                     "performed": true,
                     "description": "I maintained the internal application used to quote and book charter flights."
+                },
+                "consultant": {
+                    "performed": true,
+                    "description": "This was my first client assignment through Tedsys. I worked on the system staff used to prepare charter quotations and manage bookings."
                 }
             },
             "description": "On my first consulting assignment through Tedsys, I maintained and extended the system BRA staff used to prepare charter flight quotations and manage bookings.",

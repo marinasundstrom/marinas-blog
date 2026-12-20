@@ -680,8 +680,8 @@
             "Roslyn"
         ],
         "paragraphs": [
-            "I wanted to see how far I could get with a C# attribute and a Roslyn analyzer. The attribute lists the exceptions a method can throw. The interesting part was working out which exceptions could actually reach the caller.",
-            "For example, a method might call another method that throws an exception and then catch it locally. I had to follow the control flow through the method to distinguish that case from one where the caller still needs to handle the exception."
+            "I used an attribute to express an exception contract in ordinary C#. To check that contract, I needed to account for what happened inside the method as well as which methods it called.",
+            "A method can call int.Parse inside a try block and catch FormatException locally. In that case the caller still needs to account for OverflowException. I used Roslyn’s control-flow analysis to distinguish the exception caught inside the method from the one that could reach its caller."
         ]
     },
     "accounting-app-to-finance-app": {

@@ -3483,7 +3483,7 @@
             "link": "https://marinasundstrom.github.io/CloudShell/",
             "timelineHighlight": true,
             "title": "CloudShell",
-            "selectionReason": "I wanted developers running their own infrastructure to have some of the conveniences of a cloud platform. I built libraries that let them use a language they already know to describe what their application needs, from a database to a message broker.",
+            "selectionReason": "I wanted developers to be able to describe an application in code and see how its services fit together in a self-hosted dashboard. I shaped the platform and its interactions, directing Codex through implementation and reviewing how each new feature felt alongside the rest.",
             "selected": true,
             "selectedOrder": 2,
             "contexts": {

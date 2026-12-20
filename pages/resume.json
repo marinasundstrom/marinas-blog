@@ -5480,6 +5480,20 @@
             }
         },
         {
+            "id": "learning-csharp",
+            "title": "Learning C#",
+            "type": "Exploration",
+            "startDate": "2007-06",
+            "endDate": "2007-08",
+            "description": "I learned C# by working through the Swedish-language edition of Visual C# Step by Step 2005.",
+            "longDescription": "During the summer of 2007, while studying at John Bauergymnasiet, I read the Swedish-language edition of Visual C# Step by Step 2005 and worked through the exercises as I went. The book covered the full C# language as it stood at the time.",
+            "skills": {
+                "C#": {
+                    "keySkill": true
+                }
+            }
+        },
+        {
             "id": "json-parser",
             "title": "JSON parser – Exploring structured text in C#",
             "subtitle": "Learning how to parse structured text",

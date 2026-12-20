@@ -3089,20 +3089,21 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
 
 .highlighted-skills[b-duje4fbsg8] { margin-top: 1.25rem; }
 
-.working-profile-link[b-duje4fbsg8] {
-    display: inline-flex;
-    align-items: center;
-    gap: .35rem;
-    min-height: 44px;
-    color: var(--site-accent);
-    font-weight: 600;
+.resume-navigation[b-duje4fbsg8] {
+    margin-bottom: 1.5rem;
 }
 
-/* Section navigation */
-.resume-navigation[b-duje4fbsg8] {
-    margin-top: 1.75rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--bs-border-color);
+.resume-section-links[b-duje4fbsg8] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem .75rem;
+    margin-top: 1rem;
+    font-size: .85rem;
+}
+
+.resume-section-links span[b-duje4fbsg8] {
+    color: var(--bs-secondary-color);
 }
 
 .resume-navigation-label[b-duje4fbsg8] {
@@ -3171,10 +3172,6 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     color: var(--bs-secondary-color);
 }
 
-.resume-navigation-link>.navigation-arrow[b-duje4fbsg8] {
-    font-size: .65rem;
-}
-
 /* Let each column expand independently, keeping the reading order on smaller screens. */
 @media screen and (min-width: 1200px) {
     .resume-intro[b-duje4fbsg8], .resume-columns[b-duje4fbsg8] {
@@ -3189,9 +3186,8 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     }
 
     .resume-navigation[b-duje4fbsg8] {
-        margin-top: 0;
-        padding-top: 0;
-        border-top: 0;
+        grid-column: 2;
+        grid-row: 1;
     }
 
     .resume-navigation-grid[b-duje4fbsg8] {
@@ -3200,6 +3196,8 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     }
 
     .resume-summary[b-duje4fbsg8] {
+        grid-column: 1;
+        grid-row: 1;
         max-width: var(--cv-reading-width);
     }
 
@@ -3239,7 +3237,9 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
 }
 
 @media screen and (max-width: 767.98px) {
-    .resume-navigation[b-duje4fbsg8] { display: none; }
+    .resume-section-links[b-duje4fbsg8], .resume-navigation-description[b-duje4fbsg8] { display: none; }
+    .resume-navigation-grid[b-duje4fbsg8] { gap: .35rem; }
+    .resume-navigation-link[b-duje4fbsg8] { padding: .5rem; gap: .45rem; min-height: 44px; }
 
     .resume-toc[b-duje4fbsg8] {
         --toc-height: 2.9rem;

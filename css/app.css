@@ -329,17 +329,6 @@ hr {
   border-color: transparent;
 }
 
-.cv-badge .skill-level {
-  gap: 3px;
-  margin-inline: 3px;
-  padding-right: 5px;
-}
-
-.cv-badge .skill-level-dot {
-  width: 5px;
-  height: 5px;
-}
-
 .skill-level {
   position: relative;
   cursor: help;

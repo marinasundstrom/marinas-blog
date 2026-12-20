@@ -178,7 +178,7 @@
                     "selectionReason": "I drew on earlier work with Blazor and BankID to help build the replacement customer portal. I turned the design into reusable components and helped write tests for the sign-in flow.",
                     "selected": true,
                     "selectedStory": "solid-my-pages",
-                    "selectedOrder": 1,
+                    "selectedOrder": 3,
                     "influencedBy": {
                         "independent:yourbrand": "I drew on YourBrand’s application structure when setting up the portal.",
                         "independent:yourbrand-cloud": "I drew on what I learned about Blazor’s static server-side rendering during the storefront rewrite when I set up Mina sidor.",
@@ -943,7 +943,7 @@
                     "selectionReason": "I built a shared platform that connected each client’s website to the orders, deliveries and invoices behind it. For a window-cleaning business, I modelled subscriptions so each recurring visit generated a new delivery against the original order.",
                     "selected": true,
                     "selectedStory": "recurring-orders",
-                    "selectedOrder": 3,
+                    "selectedOrder": 2,
                     "highlightedRelationships": [
                         "clientCaseFor:reverse"
                     ],
@@ -3489,7 +3489,7 @@
             "title": "CloudShell",
             "selectionReason": "I wanted developers to be able to describe an application in code and see how its services fit together in a self-hosted dashboard. I shaped the platform and its interactions, directing Codex through implementation and reviewing how each new feature felt alongside the rest.",
             "selected": true,
-            "selectedOrder": 2,
+            "selectedOrder": 1,
             "contexts": {
                 "Developer tooling": {},
                 "AI-assisted development": {

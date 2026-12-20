@@ -303,6 +303,19 @@
             "title": "Software Developer",
             "employmentType": "Full-time",
             "company": "Itm8",
+            "roleAssignments": {
+                "consultant": {
+                    "performed": true,
+                    "description": "I worked as a software consultant with Itm8 in Malmö. My main client assignment was with Solid Försäkring."
+                },
+                "software-developer": {
+                    "performed": true,
+                    "description": "I developed client software as part of a small Itm8 team. On the Solid Försäkring assignment, I brought my experience with .NET and Blazor to the team building the new customer portal.",
+                    "skills": [
+                        ".NET"
+                    ]
+                }
+            },
             "employerOnly": true,
             "companyLogo": "/assets/logos/itm8.jpg",
             "link": "https://www.itm8.se/",

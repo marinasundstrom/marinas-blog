@@ -3140,7 +3140,7 @@
             "timelineHighlight": true,
             "title": "Raven",
             "selected": true,
-            "selectionReason": "I developed my own programming language and compiler for .NET to learn about compiler and language design and to test new ideas.",
+            "selectionReason": "After building smaller compilers, I wanted to give a language of my own the kind of tooling I enjoyed in C#. With Raven, I’m exploring how one compiler can support both building a program and working on it in the editor.",
             "selectedStory": "raven-language-design",
             "selectedOrder": 4,
             "contexts": {
@@ -3163,7 +3163,7 @@
             "current": true,
             "highlight": true,
             "description": "I’m building a programming language for .NET, along with its compiler, SDK and developer tools.",
-            "longDescription": "Raven is a programming language I’m building for .NET. Alongside the compiler, I’m developing the tools I use to write and test Raven programs, including an editor extension and a playground that runs in the browser.\n\nI started Raven to learn how to design a language and build its compiler. Having a language of my own lets me try out a feature, write a small program that uses it and decide what I’d change.\n\nI also use Raven in neoCLR, my experimental runtime. Its built-in class library is written in Raven. When something is awkward to express in the library, it gives me a concrete case to work through. That helps me decide which language features to focus on next and what the compiler needs to support.",
+            "longDescription": "Raven is a programming language I’m building for .NET. Alongside the compiler, I’m developing the tools I use to write and test Raven programs, including an editor extension and a playground that runs in the browser.\n\nI’d already built parsers and compilers before Raven. What I’d long dreamed of building was the kind of experience I knew from writing C# with Roslyn, where the compiler also helps the editor understand the program as I type. With Raven, I get to explore how those pieces fit together for a language of my own.\n\nI also use Raven in neoCLR, my experimental runtime. Its built-in class library is written in Raven. When something is awkward to express in the library, it gives me a concrete case to work through. That helps me decide which language features to focus on next and what the compiler needs to support.",
             "skills": {
                 "C#": {},
                 ".NET": {

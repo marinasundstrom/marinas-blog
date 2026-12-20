@@ -54,6 +54,12 @@
                                         <option value="@role.Label">@role.Label</option>
                                     }
                                 </select>
+                                @if (search.Role(selectedRole) is { } roleOverview)
+                                {
+                                    <a class="small" href="@InteractiveCvPage.ArticleUrl(roleOverview.Id)">
+                                        View role overview<span class="visually-hidden"> for @roleOverview.Label</span> <span aria-hidden="true">→</span>
+                                    </a>
+                                }
                             </div>
                             @{
                                 var roleContexts = selectedRole.Length == 0

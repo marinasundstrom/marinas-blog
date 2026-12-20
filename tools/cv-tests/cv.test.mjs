@@ -518,6 +518,12 @@ test("role pages distinguish direct assignments, project evidence and preference
     assert.equal(await page.getByLabel("Explore by role").inputValue(), "Backend Developer");
     await page.getByRole("button", { name: "Remove Business systems" }).waitFor();
     assert.equal(await page.locator(".report .status").innerText(), "1 matching entry");
+    const filteredUrl = page.url();
+    await page.getByRole("link", { name: "View role overview for Backend Developer" }).click();
+    await article.getByRole("heading", { name: "Backend Developer", exact: true }).waitFor();
+    await article.getByRole("link", { name: /Back to Match results/ }).first().click();
+    await page.waitForURL(filteredUrl);
+    await page.getByRole("button", { name: "Remove Business systems" }).waitFor();
     await page.goBack();
     const matchUrl = await article.getByRole("link", { name: "Find matches for this role" }).getAttribute("href");
     await page.goto(matchUrl);

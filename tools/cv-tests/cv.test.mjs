@@ -65,7 +65,6 @@ test("professional scope narrows evidence and preserves manual CV choices throug
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
     await page.getByRole("button", { name: "Create tailored CV" }).click();
-    await page.getByText("Edit selection and layout", { exact: true }).click();
     await page.getByText("Choose positions and projects", { exact: true }).click();
     await page.getByRole("button", { name: "Clear selection" }).click();
     const status = page.locator(".report .status");
@@ -122,7 +121,6 @@ test("a skill link in Match opens its graph article and returns to the graph", a
 test("Tailor CV can add missing evidence without replacing chosen entries", async t => {
     const page = await match(t, "Blazor, ASP.NET Core, MissingSkillForTest");
     await page.getByRole("button", { name: "Create tailored CV" }).click();
-    await page.getByText("Edit selection and layout", { exact: true }).click();
     const status = page.locator(".report .status");
     assert.match(await status.innerText(), /No documented example — MissingSkillForTest/);
     await page.getByText("Choose positions and projects", { exact: true }).click();
@@ -162,7 +160,6 @@ test("choosing evidence in Match updates every copy and carries over to the CV",
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
     await page.getByRole("button", { name: "Create tailored CV" }).click();
-    await page.getByText("Edit selection and layout", { exact: true }).click();
     assert.equal(await cvEntries(page).innerText(), title);
     await page.getByText("Choose positions and projects", { exact: true }).click();
     await page.locator(".picker input:checked").uncheck();
@@ -182,7 +179,6 @@ test("selected work samples follow the filters and print independently of role c
     await first.getByRole("checkbox").check();
     assert.match(await page.locator(".report-heading [role=status]").innerText(), /· 1 work sample$/);
     await page.getByRole("button", { name: "Create tailored CV" }).click();
-    await page.getByText("Edit selection and layout", { exact: true }).click();
     const picker = page.locator(".sample-picker");
     const preview = page.locator(".cv-samples");
     assert.equal(await preview.locator(".sample > a").getAttribute("href"), url);
@@ -199,8 +195,6 @@ test("selected work samples follow the filters and print independently of role c
     assert.ok(await preview.isHidden());
     await scope.uncheck();
     assert.equal(await preview.locator(".sample > a").getAttribute("href"), secondUrl);
-    if (!await page.getByText("Choose positions and projects", { exact: true }).isVisible())
-        await page.getByText("Edit selection and layout", { exact: true }).click();
     await page.getByText("Choose positions and projects", { exact: true }).click();
     await page.getByRole("button", { name: "Clear selection" }).click();
     assert.match(await page.locator(".report .status").innerText(), /covers 0 of 1/);
@@ -403,7 +397,6 @@ test("dense selections use a fixed zoom and show relationships in previews", asy
 test("CV structures preserve selected entries and coverage, with contextual roles only in role-based layout", async t => {
     const page = await match(t, "Blazor, ASP.NET Core");
     await page.getByRole("button", { name: "Create tailored CV" }).click();
-    await page.getByText("Edit selection and layout", { exact: true }).click();
     const presentation = page.locator(".cv-presentation");
     await presentation.waitFor();
     await presentation.locator("summary").click();
@@ -441,7 +434,6 @@ test("CV structures preserve selected entries and coverage, with contextual role
 test("CV presentation toggles skill levels and languages in preview and print", async t => {
     const page = await match(t, "Blazor");
     await page.getByRole("button", { name: "Create tailored CV" }).click();
-    await page.getByText("Edit selection and layout", { exact: true }).click();
     const presentation = page.locator(".cv-presentation");
     await presentation.locator("summary").click();
     const levels = presentation.getByLabel("Include skill levels in CV");
@@ -606,7 +598,6 @@ test("shared Match tabs survive reload and browser history", async t => {
 test("a tailored CV link restores its criteria, exact selection, samples and print layout in a fresh session", async t => {
     const page = await match(t, "Service Discovery");
     await page.getByRole("button", { name: "Create tailored CV" }).click();
-    await page.getByText("Edit selection and layout", { exact: true }).click();
     await page.getByText("Choose positions and projects", { exact: true }).click();
     await page.getByRole("button", { name: "Clear selection" }).click();
     const empty = await open(t, page.url());

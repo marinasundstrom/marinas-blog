@@ -64,55 +64,55 @@
         }
         else
         {
-            <details class="match-options">
-                <summary>Edit selection and layout</summary>
-                <details class="picker d-print-none">
-                    <summary>Choose positions and projects</summary>
-                    <div class="examples">
-                        <button @onclick="Suggest">Suggested selection</button>
-                        <button @onclick="() => SelectAll(true)">Select all</button>
-                        <button @onclick="() => SelectAll(false)">Clear selection</button>
-                    </div>
-                    @foreach (var match in matches)
-                    {
-                        var entry = match.Entry;
-                        <label>
-                            <input type="checkbox" checked="@included.Contains(entry.Node.Id)"
-                                   @onchange="e => SetIncluded(entry.Node.Id, e.Value is true)" />
-                            <span>
-                                @entry.Title <small>@entry.Kind · @entry.Period</small>
-                                @ExploreCvPage.PerformedRoles(entry)
-                                @if (requirements.Length > 0)
-                                {
-                                    <small class="evidence">@string.Join(" · ", match.Evidence.Where(e => !e.IsContext && !e.IsRole).Select(e => e.Label).Distinct())</small>
-                                }
-                            </span>
-                        </label>
-                    }
-                </details>
-                @if (samples.Length > 0)
+            <details class="picker d-print-none">
+                <summary>Choose positions and projects</summary>
+                <div class="examples">
+                    <button @onclick="Suggest">Suggested selection</button>
+                    <button @onclick="() => SelectAll(true)">Select all</button>
+                    <button @onclick="() => SelectAll(false)">Clear selection</button>
+                </div>
+                @foreach (var match in matches)
                 {
-                    <details class="picker sample-picker d-print-none">
-                        <summary>Choose work samples (@selectedSamples.Length of @samples.Length)</summary>
-                        <small>Include links to selected work samples in the CV. Only positions and projects count towards requirement coverage.</small>
-                        @foreach (var hit in samples)
-                        {
-                            <label>
-                                @SampleCheckbox(hit.Sample)
-                                <span>
-                                    @hit.Sample.Title
-                                    <small>@SampleKind(hit.Sample)@if (hit.Project is { } project) {<text> · @project.Title</text>}</small>
-                                    @if (hit.Skills.Length > 0)
-                                    {
-                                        <small class="evidence">@string.Join(" · ", hit.Skills)</small>
-                                    }
-                                </span>
-                            </label>
-                        }
-                    </details>
+                    var entry = match.Entry;
+                    <label>
+                        <input type="checkbox" checked="@included.Contains(entry.Node.Id)"
+                               @onchange="e => SetIncluded(entry.Node.Id, e.Value is true)" />
+                        <span>
+                            @entry.Title <small>@entry.Kind · @entry.Period</small>
+                            @ExploreCvPage.PerformedRoles(entry)
+                            @if (requirements.Length > 0)
+                            {
+                                <small class="evidence">@string.Join(" · ", match.Evidence.Where(e => !e.IsContext && !e.IsRole).Select(e => e.Label).Distinct())</small>
+                            }
+                        </span>
+                    </label>
                 }
-                <CvPresentation Page="Page" />
             </details>
+        }
+        @if (samples.Length > 0)
+        {
+            <details class="picker sample-picker d-print-none">
+                <summary>Choose work samples (@selectedSamples.Length of @samples.Length)</summary>
+                <small>Include links to selected work samples in the CV.@if (Page.checking) {<text> Only positions and projects count towards requirement coverage.</text>}</small>
+                @foreach (var hit in samples)
+                {
+                    <label>
+                        @SampleCheckbox(hit.Sample)
+                        <span>
+                            @hit.Sample.Title
+                            <small>@SampleKind(hit.Sample)@if (hit.Project is { } project) {<text> · @project.Title</text>}</small>
+                            @if (hit.Skills.Length > 0)
+                            {
+                                <small class="evidence">@string.Join(" · ", hit.Skills)</small>
+                            }
+                        </span>
+                    </label>
+                }
+            </details>
+        }
+        @if (matches.Length > 0 || samples.Length > 0)
+        {
+            <CvPresentation Page="Page" />
         }
         @if (hasContent)
         {

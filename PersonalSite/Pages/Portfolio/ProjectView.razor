@@ -9,7 +9,7 @@
        aria-label="@(Entry.Sample?.Language is { } language ? $"{Entry.Title} ({language})" : Entry.Title)">
         <h3><span itemprop="name">@Entry.Title</span><span class="arrow" aria-hidden="true"> ➞</span></h3>
     </a>
-    @if (project.Screenshots is { Length: > 0 } images)
+    @if (Entry.Sample is null && project.Screenshots is { Length: > 0 } images)
     {
         <screenshot-gallery class="screenshots" role="group" aria-label="@(Entry.Title + " screenshots")">
             @for (var i = 0; i < images.Length; i++)
@@ -26,10 +26,13 @@
             }
         </screenshot-gallery>
     }
-    <p itemprop="description">@(Entry.Sample?.Description ?? Summary(project.Description ?? project.Category))</p>
-    @if (Entry.Link is { } link && (Entry.LinkedSample?.Url ?? link.Url) is { } url)
+    @if ((Entry.Sample is null ? Summary(project.Description ?? project.Category) : Entry.Sample.Description) is { } description)
     {
-        <a class="related" href="@url" aria-haspopup="@(Entry.LinkedSample?.Type == WorkSampleType.TechnicalVideo ? "dialog" : null)"><span class="@(url.StartsWith("https://github.com/", StringComparison.OrdinalIgnoreCase) ? "oi oi-code" : "oi oi-media-play")" aria-hidden="true"></span>@link.Label</a>
+        <p itemprop="description">@description</p>
+    }
+    @if (Entry.Link is { } link && (Entry.LinkedSample is { } sample ? PortfolioEntry.SampleUrl(sample) : link.Url) is { } url)
+    {
+        <a class="related" href="@url" aria-haspopup="@(Entry.LinkedSample?.Type == WorkSampleType.TechnicalVideo ? "dialog" : null)"><span class="@("oi oi-" + (Entry.LinkedSample?.Icon ?? (url.StartsWith("https://github.com/", StringComparison.OrdinalIgnoreCase) ? "code" : "media-play")))" aria-hidden="true"></span>@link.Label</a>
     }
     @foreach (var video in Entry.AlternateVideos ?? [])
     {
@@ -46,8 +49,8 @@
     }
     @if (Entry.Sample is not null)
     {
-        var label = project.Type == "skill" ? "View skill" : "View project";
-        <a class="related" href="@project.ArticlePath">@label<span class="visually-hidden"> @project.Label</span><span aria-hidden="true"> ➞</span></a>
+        var label = project.Type == "skill" ? "Skill" : "Project";
+        <a class="related" href="@project.ArticlePath">@label · @project.Label<span aria-hidden="true"> ➞</span></a>
     }
 </article>
 

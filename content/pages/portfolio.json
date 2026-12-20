@@ -7,7 +7,9 @@
         "independent:service-discovery-demo": {
             "label": "Watch the client find two APIs by name (English)",
             "sampleKey": "service-discovery-en",
-            "alternateVideos": ["service-discovery-sv"]
+            "alternateVideos": [
+                "service-discovery-sv"
+            ]
         },
         "independent:audio-player": {
             "label": "Watch me control an Axis speaker from my phone",
@@ -36,31 +38,17 @@
         "independent:raven": {
             "label": "Try Raven in the playground",
             "url": "https://marinasundstrom.github.io/raven/playground/?example=hello"
+        },
+        "experience:Teleservice Skåne AB:2014-01-01:Software Developer:project:0:BLIS Messenger": {
+            "label": "Read how I tested BLIS Messenger with pagers",
+            "sampleKey": "blis-story"
         }
     },
-    "featuredProjects": [
-        "independent:raven",
-        "independent:yourbrand",
-        "independent:checkedexceptions",
-        "independent:myservicebus",
-        "independent:neoclr",
-        "independent:cloudshell"
-    ],
-    "featuredSamples": [
+    "samples": [
         "access-control-push",
         "blis-story",
         "maui-blazor-walkthrough",
-        "service-discovery-en"
-    ],
-    "moreProjects": [
-        "independent:access-control",
-        "independent:commuter",
-        "independent:audio-player",
-        "experience:Teleservice Skåne AB:2014-01-01:Software Developer:project:0:BLIS Messenger",
-        "independent:service-discovery-demo",
-        "independent:maui-blazor-hybrid"
-    ],
-    "moreSamples": [
+        "service-discovery-en",
         "service-discovery-sv",
         "checkedexceptions-handling",
         "checkedexceptions-refactoring",
@@ -68,5 +56,31 @@
         "yourbrand-storefront",
         "access-control-web",
         "audio-player-demo"
+    ],
+    "selected": [
+        "independent:raven",
+        "independent:yourbrand",
+        "independent:checkedexceptions",
+        "independent:myservicebus",
+        "independent:neoclr",
+        "independent:cloudshell",
+        "independent:access-control",
+        "blis-story",
+        "independent:maui-blazor-hybrid",
+        "independent:service-discovery-demo"
+    ],
+    "projects": [
+        "independent:raven",
+        "independent:yourbrand",
+        "independent:checkedexceptions",
+        "independent:myservicebus",
+        "independent:neoclr",
+        "independent:cloudshell",
+        "independent:access-control",
+        "experience:Teleservice Skåne AB:2014-01-01:Software Developer:project:0:BLIS Messenger",
+        "independent:maui-blazor-hybrid",
+        "independent:service-discovery-demo",
+        "independent:commuter",
+        "independent:audio-player"
     ]
 }

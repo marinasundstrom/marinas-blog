@@ -15,7 +15,7 @@
     <link itemprop="url" href="@SiteMetadata.AbsoluteUrl("/portfolio")" />
     <p class="portfolio-intro">
         I build developer tools, business applications and software that connects to hardware.
-        Open a project to see how I built it, or browse the code and walkthroughs.
+        Explore the projects, try the demos or read the stories behind the work.
     </p>
     @if (failed)
     {
@@ -30,16 +30,15 @@
     {
         @if (View == "projects")
         {
-            @Section("Projects", [.. portfolio.Projects, .. portfolio.MoreProjects])
+            @Section("Projects", portfolio.Projects)
         }
         else if (View == "samples")
         {
-            @Section("Walkthroughs and articles", portfolio.Samples)
+            @Section("Videos and articles", portfolio.Samples)
         }
         else
         {
-            @Section("Selected projects", portfolio.Projects)
-            @Section("Selected work samples", portfolio.Samples.Take(portfolio.FeaturedCount).ToArray())
+            @Section("Selected work", portfolio.Selected)
         }
     }
     <p class="more">
@@ -52,7 +51,7 @@
 @code {
     [SupplyParameterFromQuery(Name = "view")] public string? View { get; set; }
     private static readonly (string Path, string Label)[] Views =
-        [("/portfolio", "Selected"), ("/portfolio?view=projects", "Projects"), ("/portfolio?view=samples", "Work samples")];
+        [("/portfolio", "Selected"), ("/portfolio?view=projects", "All projects"), ("/portfolio?view=samples", "Videos and articles")];
     private string CurrentPath => View is "projects" or "samples" ? $"/portfolio?view={View}" : "/portfolio";
 
     private const string Description = "Software projects, source code and technical walkthroughs by Marina Sundström.";

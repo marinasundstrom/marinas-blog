@@ -494,6 +494,11 @@ test("role pages distinguish direct assignments, project evidence and preference
     assert.equal(await held.getByRole("link", { name: /Technical Lead/ }).count(), 0);
     await page.getByRole("navigation", { name: "CV navigation" }).getByRole("link", { name: "Roles", exact: true }).click();
     await page.getByRole("heading", { name: "Roles of interest" }).waitFor();
+    const consultant = page.locator(".role-list li").filter({ has: page.getByRole("link", { name: /Consultant/ }) });
+    assert.equal(await consultant.count(), 1);
+    assert.match(await consultant.innerText(), /1 position\s*· 1 project/);
+    const backend = page.locator(".role-list li").filter({ has: page.getByRole("link", { name: /Backend Developer/ }) });
+    assert.match(await backend.locator("small").innerText(), /^\s*· 1 project\s*$/);
     await page.getByRole("link", { name: /Backend Developer/ }).click();
     const article = page.locator("article.graph-info");
     await article.getByRole("heading", { name: "Positions and projects" }).waitFor();

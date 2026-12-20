@@ -85,11 +85,18 @@ public class ResumeDocument
     [JsonPropertyName("projects")]
     public StandaloneProject[] Projects { get; set; } = [];
 
-    internal IEnumerable<KeyValuePair<string, RoleAssignment>> RoleAssignments() =>
-        Experience.SelectMany(e => e.RoleAssignments)
-            .Concat(Experience.SelectMany(e => e.Projects).SelectMany(p => p.RoleAssignments))
-            .Concat(StandaloneEntries().SelectMany(e => e.Project.RoleAssignments))
-            .Where(pair => RoleCatalog.ContainsKey(pair.Key));
+    internal IEnumerable<(string Key, RoleAssignment Value, bool IsProject)> RoleAssignments()
+    {
+        foreach (var position in Experience)
+        foreach (var (key, assignment) in position.RoleAssignments)
+            if (RoleCatalog.ContainsKey(key)) yield return (key, assignment, false);
+
+        var projects = Experience.SelectMany(position => position.Projects)
+            .Concat(StandaloneEntries().Select(entry => entry.Project));
+        foreach (var project in projects)
+        foreach (var (key, assignment) in project.RoleAssignments)
+            if (RoleCatalog.ContainsKey(key)) yield return (key, assignment, true);
+    }
 
     internal IEnumerable<ActivityReference> ActivityReferences()
     {

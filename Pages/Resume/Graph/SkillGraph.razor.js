@@ -2840,6 +2840,8 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
             if (counts.length) {
                 const section = body.append("section").attr("class", "graph-wide");
                 sectionHeading(section.append("div").attr("class", "graph-group-heading").node(), "Work contexts in this role");
+                section.append("p").attr("class", "graph-meta")
+                    .text("Choose a context to explore its positions and projects in Match.");
                 const links = section.append("div").attr("class", "graph-tags");
                 for (const [context, count] of counts) {
                     const query = new URLSearchParams({ role: selected.label, context });

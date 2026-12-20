@@ -1,5 +1,9 @@
 {
     "projectLinks": {
+        "independent:audio-player": {
+            "label": "Watch me control an Axis speaker from my phone",
+            "sampleKey": "audio-player-demo"
+        },
         "independent:access-control": {
             "label": "Watch an RFID scan trigger a phone notification",
             "sampleKey": "access-control-push"

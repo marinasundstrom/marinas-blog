@@ -42,6 +42,48 @@ internal sealed record MatchedSample(WorkSample Sample, string[] Skills, CvEntry
 
 internal sealed class CvMatchEngine(CvSearch index)
 {
+    public MatchReport Search(string input, string? roleFilter, IReadOnlyList<string> contexts, bool professionalOnly)
+    {
+        var interests = index.Parse(input);
+        var terms = index.Parse(string.Join(", ", interests.Concat(contexts).Append(roleFilter ?? "")));
+        var criteria = interests.Select(term => (term, skill: index.Skill(term), pattern: TermPattern(term))).ToArray();
+        var results = new List<CvMatch>();
+        foreach (var entry in index.Entries)
+        {
+            if (professionalOnly && !entry.Professional) continue;
+            var filters = entry.Fields.Where(f => (f.IsContext && contexts.Contains(f.Label)) ||
+                (f.IsRole && f.Label == roleFilter)).ToArray();
+            if (filters.Length != contexts.Count + (roleFilter == null ? 0 : 1)) continue;
+            var found = new Dictionary<string, Evidence[]>(StringComparer.OrdinalIgnoreCase);
+            foreach (var (term, skill, pattern) in criteria)
+            {
+                var fields = entry.Fields.Where(f => f.Matches(pattern) ||
+                    (skill != null && f.IsSkill && index.Demonstrates(skill, f.Label))).ToArray();
+                if (fields.Length == 0)
+                {
+                    var note = entry.Fields.Select(f => f.Note).Prepend(entry.Node.Description)
+                        .Concat((entry.Node.Article?.Achievements ?? []).Select(a => a.Title + " · " + a.Description))
+                        .Concat(entry.Node.Article?.LongDescription?.Split('\n', StringSplitOptions.RemoveEmptyEntries) ?? [])
+                        .FirstOrDefault(text => text != null && pattern.IsMatch(text));
+                    if (note != null) fields = [new Evidence(term, note)];
+                }
+                if (fields.Length > 0) found[term] = fields;
+            }
+            if (interests.Length > 0 && found.Count == 0) continue;
+
+            foreach (var filter in filters) found[filter.Label] = [filter];
+            if (found.Count > 0)
+                results.Add(new(entry, found));
+        }
+        var ranked = Rank(results, discovery: true);
+        var samples = FindSamples(ranked, criteria.Any(c => c.skill != null), professionalOnly || contexts.Count > 0 || roleFilter != null, includeLinked: true)
+            .OrderByDescending(sample => sample.Skills.Length).ToArray();
+        return new(terms, contexts.ToArray(), [], ranked, samples);
+    }
+
+    private static Regex TermPattern(string term) => new(@"(?<![\p{L}\d])" + Regex.Escape(term) +
+        @"(?![\p{L}\d+#])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
     public MatchReport Evaluate(MatchRequest request)
     {
         var terms = index.Parse(string.Join(", ", request.Role, request.Input));
@@ -49,8 +91,7 @@ internal sealed class CvMatchEngine(CvSearch index)
         var criteria = terms.Except(filters).Select(term =>
         {
             var skill = index.Skill(term);
-            var pattern = new Regex(@"(?<![\p{L}\d])" + Regex.Escape(term) + @"(?![\p{L}\d+#])",
-                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            var pattern = TermPattern(term);
             return (term, skill, role: index.Role(term), pattern, minimum: request.Minimums?.GetValueOrDefault(term) ?? 0);
         }).ToArray();
         var requireTogether = request.RequireTogether && criteria.Length > 1;
@@ -92,16 +133,7 @@ internal sealed class CvMatchEngine(CvSearch index)
             if (found.Count > filters.Length || (filters.Length > 0 && criteria.Length == 0))
                 results.Add(new(entry, found));
         }
-        // A stable order also breaks ties when choosing examples for the short CV.
-        var ranked = results.OrderByDescending(m => m.ByTerm.Count)
-            .ThenBy(m => m.Entry.Node.EmployerOnly)
-            .ThenByDescending(m => m.Entry.Professional)
-            .ThenByDescending(m => m.Evidence.Any(e => e.IsSkill && !string.IsNullOrWhiteSpace(e.Note)))
-            .ThenByDescending(m => m.Evidence.Any(e => e.KeySkill))
-            .ThenByDescending(m => m.Entry.Current)
-            .ThenByDescending(m => m.Entry.LastDate, StringComparer.Ordinal)
-            .ThenBy(m => m.Entry.Node.Id, StringComparer.Ordinal).ToArray();
-
+        var ranked = Rank(results);
         var requirements = criteria.Select(c =>
         {
             var examples = ranked.Where(m => m.ByTerm.ContainsKey(c.term)).ToArray();
@@ -116,7 +148,18 @@ internal sealed class CvMatchEngine(CvSearch index)
         return new(terms, filters, requirements, ranked, samples);
     }
 
-    private IEnumerable<MatchedSample> FindSamples(CvMatch[] matches, bool skillSearch, bool filtered)
+    // A stable order also breaks ties when choosing examples for the short CV.
+    private static CvMatch[] Rank(IEnumerable<CvMatch> results, bool discovery = false) => results.OrderByDescending(m => m.ByTerm.Count)
+            .ThenByDescending(m => discovery ? m.ByTerm.Values.Count(fields => fields.Any(f => f.IsRole || f.IsSkill || f.IsContext)) : 0)
+            .ThenBy(m => m.Entry.Node.EmployerOnly)
+            .ThenByDescending(m => m.Entry.Professional)
+            .ThenByDescending(m => m.Evidence.Any(e => e.IsSkill && !string.IsNullOrWhiteSpace(e.Note)))
+            .ThenByDescending(m => m.Evidence.Any(e => e.KeySkill))
+            .ThenByDescending(m => m.Entry.Current)
+            .ThenByDescending(m => m.Entry.LastDate, StringComparer.Ordinal)
+            .ThenBy(m => m.Entry.Node.Id, StringComparer.Ordinal).ToArray();
+
+    private IEnumerable<MatchedSample> FindSamples(CvMatch[] matches, bool skillSearch, bool filtered, bool includeLinked = false)
     {
         if (matches.Length == 0) yield break;
         var byId = matches.ToDictionary(m => m.Entry.Node.Id);
@@ -129,7 +172,7 @@ internal sealed class CvMatchEngine(CvSearch index)
             var evidence = linked.Length > 0 ? linked : matches;
             var skills = evidence.SelectMany(m => m.Evidence).Where(e => e.IsSkill)
                 .Select(e => e.Label).Intersect(sample.Skills ?? [], StringComparer.OrdinalIgnoreCase).ToArray();
-            if (skillSearch && skills.Length == 0) continue;
+            if (skillSearch && skills.Length == 0 && !(includeLinked && linked.Length > 0)) continue;
             yield return new(sample, skills, linked.FirstOrDefault()?.Entry);
         }
     }

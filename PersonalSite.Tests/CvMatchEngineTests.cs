@@ -8,6 +8,21 @@ public class CvMatchEngineTests
     private readonly CvMatchEngine engine = new(new CvSearch(CvFixture.Create()));
 
     [Fact]
+    public void SearchRanksOverlappingInterestsAndOnlyRequiresExplicitFilters()
+    {
+        var index = new CvMatchEngine(new CvSearch(CvFixture.Create()));
+        var report = index.Search("Android, Commerce, Small team", null, [], false);
+        Assert.Empty(report.Requirements);
+        Assert.Equal("Store · Client", report.Matches.First().Entry.Title);
+        Assert.Equal(2, report.Matches.First().ByTerm.Count);
+        Assert.Contains(report.Matches, hit => hit.Entry.Title == "Demo");
+        Assert.Contains(report.Matches, hit => hit.Entry.Title == "Developer · Client");
+        Assert.Single(index.Search("Android", null, ["Commerce"], false).Matches);
+        Assert.Empty(index.Evaluate(new("Android, Commerce, Small team")).Matches);
+        Assert.Equal("Store · Client", Assert.Single(index.Search("checkout", null, [], false).Matches).Entry.Title);
+    }
+
+    [Fact]
     public void RoleRequirementsUsePerformedAssignmentsAndPreservePositionTitles()
     {
         var data = CvFixture.Create();

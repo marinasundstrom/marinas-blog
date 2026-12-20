@@ -2,6 +2,7 @@
 @using System.Text.Json
 @inject ResumeService Resumes
 @inject IJSRuntime JS
+@inject NavigationManager Navigation
 
 <PageMetadata Title="Match" Canonical="@CanonicalPath" />
 
@@ -38,8 +39,9 @@
                         </div>
                     }
                     <div role="group" aria-label="Choose a view" class="cv-modes">
-                        <button aria-pressed="@Pressed(!tailor)" @onclick="() => ChangeMode(false)">Explore matches</button>
-                        <button aria-pressed="@Pressed(tailor)" @onclick="() => ChangeMode(true)">Tailor CV</button>
+                        <button aria-pressed="@Pressed(!tailor && !checking)" @onclick='() => NavigateView("search")'>Search the CV</button>
+                        <button aria-pressed="@Pressed(!tailor && checking)" @onclick='() => NavigateView("requirements")'>Check requirements</button>
+                        <button aria-pressed="@Pressed(tailor)" @onclick='() => NavigateView("tailor")'>Tailor CV</button>
                     </div>
                     <div role="search">
                         <div class="role-filters">
@@ -53,34 +55,42 @@
                                     }
                                 </select>
                             </div>
-                            @if (selectedRole.Length > 0)
+                            @{
+                                var roleContexts = selectedRole.Length == 0
+                                    ? search.ContextGroups.SelectMany(group => group).Select(node => node.Label).Order().ToArray()
+                                    : search.Entries.Where(entry => entry.Fields.Any(f => f.IsRole && f.Label == selectedRole))
+                                        .SelectMany(entry => entry.Fields).Where(f => f.IsContext)
+                                        .Select(f => f.Label).Distinct().Order().ToArray();
+                            }
+                            @if (roleContexts.Length > 0 || selectedContexts.Count > 0)
                             {
-                                var roleContexts = search.Entries
-                                    .Where(entry => entry.Fields.Any(f => f.IsRole && f.Label == selectedRole))
-                                    .SelectMany(entry => entry.Fields).Where(f => f.IsContext)
-                                    .Select(f => f.Label).Distinct().Order().ToArray();
-                                @if (roleContexts.Length > 0)
-                                {
-                                    <div class="role-search">
-                                        <label class="search-label" for="match-context">Narrow by work context</label>
-                                        <select @key="input" class="form-select" id="match-context" @onchange="AddContext">
+                                <div class="role-search">
+                                    <label class="search-label" for="match-context">Narrow by work context</label>
+                                    <div class="context-picker">
+                                        <select @key="string.Join(',', selectedContexts)" class="form-select" id="match-context" @onchange="AddContext">
                                             <option value="">Add a context…</option>
                                             @foreach (var context in roleContexts)
                                             {
-                                                <option value="@context" disabled="@entered.Contains(context, StringComparer.OrdinalIgnoreCase)">@context</option>
+                                                <option value="@context" disabled="@selectedContexts.Contains(context)">@context</option>
                                             }
                                         </select>
+                                        @foreach (var context in selectedContexts)
+                                        {
+                                            <button type="button" class="context-chip" aria-label="Remove @context" @onclick="() => ToggleContext(context)">
+                                                @context <span aria-hidden="true">×</span>
+                                            </button>
+                                        }
                                     </div>
-                                }
+                                </div>
                             }
                         </div>
-                        <label class="search-label" for="interests">Which skills or work contexts interest you?</label>
+                        <label class="search-label" for="interests">@(checking ? "Which requirements should I check?" : "What experience are you looking for?")</label>
                         <div class="search-row">
                             <SkillInput @bind-Value="input" @bind-Value:after="ClearResults" Complete="search.Complete" Parse="search.Parse" Submit="Run" />
-                            <button class="action" disabled="@(entered.Length == 0 && selectedRole.Length == 0)" @onclick="Run">@(tailor ? "Preview CV" : "Find examples")</button>
+                            <button class="action" disabled="@(entered.Length == 0 && selectedRole.Length == 0 && selectedContexts.Count == 0)" @onclick="Run">@(tailor ? "Preview CV" : "Find examples")</button>
                         </div>
-                        <small id="hint">@(OperatingSystem.IsBrowser()
-                            ? "Separate terms with commas. Your search stays in this browser."
+                        <small id="hint">@(checking ? "Check each requirement against documented evidence." : "Results matching more of your interests appear first. Use the selectors to narrow your search.") @(OperatingSystem.IsBrowser()
+                            ? "Separate terms with commas."
                             : "Loading Match…")</small>
                     </div>
                     <div class="examples">
@@ -89,7 +99,7 @@
                             var active = entered.Contains(term, StringComparer.OrdinalIgnoreCase);
                             <button type="button" aria-pressed="@Pressed(active)" @onclick="() => Toggle(term)">@(active ? "✓" : "+") @term</button>
                         }
-                        @if (input.Length > 0 || selectedRole.Length > 0)
+                        @if (input.Length > 0 || selectedRole.Length > 0 || selectedContexts.Count > 0)
                         {
                             <button @onclick="Reset">Clear</button>
                         }
@@ -133,27 +143,14 @@
                                     <strong class="w-100">@group.Key</strong>
                                     @foreach (var item in group)
                                     {
-                                        var active = entered.Contains(item.Label, StringComparer.OrdinalIgnoreCase);
-                                        <button type="button" aria-pressed="@Pressed(active)" @onclick="() => Toggle(item.Label)">
+                                        var active = selectedContexts.Contains(item.Label);
+                                        <button type="button" aria-pressed="@Pressed(active)" @onclick="() => ToggleContext(item.Label)">
                                             @(active ? "✓" : "+") @item.Label
                                         </button>
                                     }
                                 </div>
                             }
                         </details>
-                        @if (entered.Any(t => search.Context(t) != null))
-                        {
-                            <div class="examples" role="group" aria-label="Selected work contexts">
-                                <small class="w-100">Only show work in these contexts</small>
-                                @foreach (var term in entered)
-                                {
-                                    if (search.Context(term) is not { } context) continue;
-                                    <button type="button" aria-label="Remove @context.Label" @onclick="() => Toggle(term)">
-                                        @context.Label ×
-                                    </button>
-                                }
-                            </div>
-                        }
                         @if (entered.Any(t => search.Skill(t)?.Article?.Specializations is { Length: > 0 }))
                         {
                             <small class="d-block mt-2">Results include work that uses a specialization of a selected skill.</small>
@@ -182,7 +179,7 @@
                                 </div>
                             }
                         }
-                        @if (entered.Any(t => search.Skill(t) != null))
+                        @if (checking && entered.Any(t => search.Skill(t) != null))
                         {
                             <details @key="tailor" class="minimum-levels" open="@minimums.Values.Any(level => level > 0)">
                                 <summary>Minimum skill levels <small>(optional)</small></summary>
@@ -236,6 +233,7 @@
 
     private const int Limit = 6;
     internal CvSearch? search;
+    internal bool checking;
     internal bool failed, tailor, printFailed, includeLanguages;
     internal KeyValuePair<string, Language>[] languages = [];
     internal bool professionalOnly, requireTogether;
@@ -305,8 +303,8 @@
 
     internal void ClearSelection()
     {
-        SelectAll(false);
         sampleChoices.Clear();
+        SelectAll(false);
         StateHasChanged();
     }
 
@@ -314,6 +312,7 @@
     {
         if (include) sampleChoices.Add(url);
         else sampleChoices.Remove(url);
+        UpdateUrl();
         StateHasChanged();
     }
 
@@ -331,6 +330,7 @@
     {
         choices.Clear();
         RefreshSelection();
+        UpdateUrl();
         StateHasChanged();
     }
 
@@ -348,20 +348,31 @@
 
     internal void SelectAll(bool value)
     {
-        foreach (var match in matches) SetIncluded(match.Entry.Node.Id, value);
+        foreach (var match in matches) UpdateEntry(match.Entry.Node.Id, value);
+        UpdateUrl();
         StateHasChanged();
     }
 
     internal void SetIncluded(string id, bool value)
     {
+        UpdateEntry(id, value);
+        UpdateUrl();
+        StateHasChanged();
+    }
+
+    private void UpdateEntry(string id, bool value)
+    {
         choices[id] = value;
         if (value) included.Add(id);
         else included.Remove(id);
-        StateHasChanged();
     }
     internal ElementReference reportTitle;
     private bool focusReport;
-    internal void RefreshPresentation() => StateHasChanged();
+    internal void RefreshPresentation()
+    {
+        UpdateUrl();
+        StateHasChanged();
+    }
 
     internal RenderFragment WorkExample(CvMatch hit, string? term = null) => @<section class="work-example">
         @EntryLink(hit.Entry)
@@ -370,7 +381,15 @@
             var notes = evidence.Where(e => !string.IsNullOrWhiteSpace(e.Note)).OrderByDescending(e => e.IsSkill).ToArray();
             var labels = evidence.Where(e => !e.IsContext && !e.IsRole).Select(e => e.Label).Distinct().ToArray();
         }
-        @if (labels.Length > 0)
+        @if (!checking)
+        {
+            <div class="evidence">Matched · @string.Join(" · ", hit.ByTerm.Keys)</div>
+            @if (notes.Length > 0 && notes.All(note => note.Note != hit.Entry.Node.Description))
+            {
+                <p>@hit.Entry.Node.Description</p>
+            }
+        }
+        else if (labels.Length > 0)
         {
             <div class="evidence">@string.Join(" · ", labels)</div>
         }
@@ -474,23 +493,20 @@
     private readonly Dictionary<string, int> minimums = new(StringComparer.OrdinalIgnoreCase);
     private string browseCategory = "Competence areas";
     internal bool chooseExamples;
-    [SupplyParameterFromQuery(Name = "role")] public string? RequestedRole { get; set; }
-    private string? lastRequestedRole;
     private string selectedRole = "";
-
-    protected override void OnParametersSet()
-    {
-        if (search is null || lastRequestedRole == RequestedRole) return;
-        lastRequestedRole = RequestedRole;
-        selectedRole = RequestedRole is null ? "" : search.Role(RequestedRole)?.Label ?? "";
-        RoleChanged();
-    }
     private string input = "";
+
+    private readonly List<string> selectedContexts = [];
 
     private void AddContext(ChangeEventArgs args)
     {
         if (args.Value is not string { Length: > 0 } context) return;
-        Toggle(context);
+        ToggleContext(context);
+    }
+
+    private void ToggleContext(string context)
+    {
+        if (!selectedContexts.Remove(context)) selectedContexts.Add(context);
         Run();
         focusReport = false;
     }
@@ -498,7 +514,7 @@
     private void RoleChanged()
     {
         ClearResults();
-        if (selectedRole.Length > 0 || search!.Parse(input).Length > 0) Run();
+        Run();
         focusReport = false;
     }
     private CvMatchEngine? engine;
@@ -525,6 +541,7 @@
             languages = data.Document.SpokenLanguages.ToArray();
             search = new(data);
             engine = new(search);
+            RestoreUrl();
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
         {
@@ -552,10 +569,12 @@
     {
         input = "";
         selectedRole = "";
+        selectedContexts.Clear();
         professionalOnly = false;
         sampleChoices.Clear();
         choices.Clear();
         ClearResults();
+        UpdateUrl();
     }
 
     internal void ScopeChanged()
@@ -577,18 +596,31 @@
 
     private void Run()
     {
-        report = engine!.Evaluate(new(input, professionalOnly, minimums, requireTogether, selectedRole.Length == 0 ? null : selectedRole));
-        input = string.Join(", ", search!.Parse(input));
+        EvaluateCriteria();
+        UpdateUrl();
+    }
+
+    private void EvaluateCriteria()
+    {
+        var termsEntered = search!.Parse(input);
+        input = string.Join(", ", termsEntered);
+        var role = selectedRole.Length == 0 ? null : selectedRole;
+        var query = string.Join(", ", selectedContexts.Append(input));
+        report = checking
+            ? engine!.Evaluate(new(query, professionalOnly, minimums, requireTogether, role))
+            : engine!.Search(input, role, selectedContexts, professionalOnly);
         RefreshSelection();
         focusReport = terms.Length > 0;
     }
 
-    internal void ChangeMode(bool value)
+    internal void NavigateView(string tab)
     {
-        if (tailor == value) return;
-        tailor = value;
-        printFailed = false;
+        var wasChecking = checking;
+        checking = tab == "requirements" || (tab == "tailor" && checking);
+        tailor = tab == "tailor";
+        if (wasChecking != checking || report == null) EvaluateCriteria();
         focusReport = terms.Length > 0;
+        UpdateUrl(replace: false);
         StateHasChanged();
     }
 

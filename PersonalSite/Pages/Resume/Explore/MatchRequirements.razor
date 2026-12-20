@@ -5,8 +5,8 @@
    var together = report.Together; var filters = report.Filters; var requirements = report.Requirements; var matchedCount = report.Covered; }
 <div class="report d-print-none">
     <div class="report-heading">
-        <h2 tabindex="-1" @ref="Page.reportTitle"><ResumeSectionLabel Icon="briefcase">Relevant experience</ResumeSectionLabel></h2>
-        @if (matches.Length > 0) { <button class="secondary" @onclick="() => Page.ChangeMode(true)">Create tailored CV</button> }
+        <h2 tabindex="-1" @ref="Page.reportTitle"><ResumeSectionLabel Icon="briefcase">@(Page.checking ? "Requirement matches" : "Search results")</ResumeSectionLabel></h2>
+        @if (matches.Length > 0) { <button class="secondary" @onclick='() => Page.NavigateView("tailor")'>Create tailored CV</button> }
     </div>
     @if (requirements.Length > 1)
     {
@@ -20,7 +20,12 @@
         {
             <small class="d-block">Professional experience only</small>
         }
-        @if (requireTogether && matches.Length == 0)
+        @if (!Page.checking)
+        {
+            <span>@matches.Length matching @(matches.Length == 1 ? "entry" : "entries")</span>
+            @if (matches.Length == 0) { <p>Try a different search term or remove a filter.</p> }
+        }
+        else if (requireTogether && matches.Length == 0)
         {
             <p>No single position or project meets all requirements with these filters. Uncheck the option above to see separate examples.</p>
         }
@@ -72,26 +77,40 @@
             }
         </div>
     }
-    @{ var featured = CvMatchEngine.SelectExamples(matches, 3);
+    @{ var featured = Page.checking ? CvMatchEngine.SelectExamples(matches, 3) : matches.Take(3).ToArray();
        var remaining = matches.Except(featured).ToArray(); }
-    @if (filters.Length > 0)
-    {
-        <div class="contexts">
-            <span>Work context</span>
-            @foreach (var filter in filters)
-            {
-                var context = search!.Context(filter)!;
-                <a href="@InteractiveCvPage.ArticleUrl(context.Id)">@context.Label</a>
-            }
-        </div>
+    @{
+        var skillExamples = matches.SelectMany(match => match.Evidence
+            .SelectMany(role => (role.RoleSkills ?? []).Select(skill => (skill, role, entry: match.Entry))))
+            .ToLookup(item => item.skill);
     }
-    @{ var roleSkills = matches.SelectMany(match => match.Evidence)
-           .SelectMany(field => field.RoleSkills ?? []).Distinct().Order().ToArray(); }
-    @if (roleSkills.Length > 0)
+    @if (skillExamples.Count > 0)
     {
-        <details class="more-work">
-            <summary>Skills used in the matching roles (@roleSkills.Length)</summary>
-            <p>@string.Join(" · ", roleSkills)</p>
+        <details @key="report" class="more-work">
+            <summary>Skills used in the matching roles (@skillExamples.Count)</summary>
+            @foreach (var skill in skillExamples.OrderBy(group => group.Key))
+            {
+                <details class="role-skill-examples">
+                    <summary>@skill.Key</summary>
+                    @foreach (var example in skill.GroupBy(item => item.entry).OrderBy(group => group.Key.Node.Type == "experience"))
+                    {
+                        var entry = example.Key;
+                        var skillNote = entry.Fields.FirstOrDefault(field => field.IsSkill && field.Label == skill.Key)?.Note;
+                        <div class="skill-example">
+                            <a href="@entry.Link">@entry.Title</a>
+                            <small>@entry.Kind · @entry.Period</small>
+                            @foreach (var item in example)
+                            {
+                                <p><strong>@item.role.Label</strong> · @(item.role.Note ?? entry.Node.Description)</p>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(skillNote) && example.All(item => item.role.Note != skillNote))
+                            {
+                                <p>@skillNote</p>
+                            }
+                        </div>
+                    }
+                </details>
+            }
         </details>
     }
     @foreach (var hit in featured)

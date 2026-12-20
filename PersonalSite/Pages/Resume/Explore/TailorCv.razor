@@ -1,3 +1,6 @@
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+
 @{ var selectedSamples = samples.Where(s => sampleChoices.Contains(s.Sample.Url)).ToArray();
    var selected = matches.Where(m => included.Contains(m.Entry.Node.Id)).ToArray();
    var hasContent = selected.Length > 0 || selectedSamples.Length > 0;
@@ -18,7 +21,7 @@
             {
                 <small class="d-block">Professional experience only</small>
             }
-            @if (requireTogether && matches.Length == 0)
+            @if (Page.checking && requireTogether && matches.Length == 0)
             {
                 <p>No single position or project meets all requirements with these filters. Uncheck the option above to see separate examples.</p>
             }
@@ -57,7 +60,7 @@
         }
         @if (matches.Length == 0)
         {
-            @if (!requireTogether) { <p>Try a broader term or remove a work context.</p> }
+            @if (!Page.checking || !requireTogether) { <p>Try a broader term or remove a work context.</p> }
         }
         else
         {
@@ -115,8 +118,12 @@
         {
             <div class="report-heading cv-preview-heading">
                 <h2><ResumeSectionLabel Icon="document">CV preview</ResumeSectionLabel></h2>
-                <button class="secondary" @onclick="Page.Print">Print / Save PDF</button>
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="secondary" type="button" @onclick="CopyLink">Copy link</button>
+                    <button class="secondary" @onclick="Page.Print">Print / Save PDF</button>
+                </div>
             </div>
+            <div role="status">@(feedbackUrl == Navigation.Uri ? copyFeedback : null)</div>
         }
     </div>
     @if (hasContent)
@@ -125,6 +132,23 @@
     }
 </div>
 @code {
+    private string? feedbackUrl, copyFeedback;
+
+    private async Task CopyLink()
+    {
+        var url = Navigation.Uri;
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", url);
+            copyFeedback = "Link copied.";
+        }
+        catch (JSException)
+        {
+            copyFeedback = "Copy the link from your browser’s address bar.";
+        }
+        feedbackUrl = url;
+    }
+
     [Parameter, EditorRequired] public ExploreCvPage Page { get; set; } = default!;
     private CvMatch[] matches => Page.matches;
     private MatchedSample[] samples => Page.samples;

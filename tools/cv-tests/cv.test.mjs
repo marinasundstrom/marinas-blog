@@ -23,6 +23,7 @@ async function open(t, route) {
 
 async function match(t, terms) {
     const page = await open(t, "/cv/match");
+    await page.getByRole("button", { name: "Check requirements" }).click();
     await page.locator("#interests").fill(terms);
     await page.getByRole("button", { name: "Find examples" }).click();
     await page.locator(".work-example").first().waitFor();
@@ -164,7 +165,7 @@ test("choosing evidence in Match updates every copy and carries over to the CV",
     assert.equal(await cvEntries(page).innerText(), title);
     await page.getByText("Choose positions and projects", { exact: true }).click();
     await page.locator(".picker input:checked").uncheck();
-    await page.getByRole("button", { name: "Explore matches" }).click();
+    await page.getByRole("button", { name: "Check requirements" }).click();
     assert.ok(!await example.getByRole("checkbox").isChecked());
     await summary.getByRole("button", { name: "Use suggested selection" }).click();
     assert.ok(await example.getByRole("checkbox").isChecked());
@@ -515,7 +516,18 @@ test("a recruiter can explore a role, narrow by context and print its skills", a
     const page = await open(t, "/cv/match");
     await page.getByLabel("Explore by role").selectOption("System Integrator");
     await page.getByLabel("Narrow by work context").selectOption("Business process automation");
-    await page.locator("#interests").fill("Business process automation, MassTransit");
+    const chip = page.getByRole("button", { name: "Remove Business process automation" });
+    assert.ok(await chip.isVisible());
+    assert.equal(await page.locator("#interests").inputValue(), "");
+    await page.getByText(/^Skills used in the matching roles/).click();
+    const skill = page.locator(".role-skill-examples").filter({ has: page.locator("summary", { hasText: /^MassTransit$/ }) });
+    await skill.locator("summary").click();
+    assert.ok(await skill.getByRole("link", { name: /Apartment ownership transfer/ }).isVisible());
+    assert.match(await skill.innerText(), /existing MassTransit setup/);
+    await chip.click();
+    assert.equal(await chip.count(), 0);
+    await page.getByLabel("Narrow by work context").selectOption("Business process automation");
+    await page.locator("#interests").fill("MassTransit");
     await page.getByRole("button", { name: "Find examples" }).click();
     const example = page.locator(".work-example:visible").filter({ hasText: "Apartment ownership transfer" }).first();
     await example.waitFor();
@@ -526,5 +538,68 @@ test("a recruiter can explore a role, narrow by context and print its skills", a
     assert.match(await preview.innerText(), /Apartment ownership transfer/);
     assert.match(await preview.innerText(), /Roles performed.*System Integrator/);
     assert.match(await preview.locator(".cv-focus-skills").innerText(), /MassTransit/);
+    const shared = await open(t, page.url());
+    await shared.locator(".cv-document").waitFor();
+    assert.equal(await shared.getByLabel("Explore by role").inputValue(), "System Integrator");
+    assert.ok(await shared.getByRole("button", { name: "Remove Business process automation" }).isVisible());
+    assert.match(await shared.locator(".cv-document").innerText(), /Apartment ownership transfer/);
     assert.doesNotMatch(await preview.locator(".cv-focus-skills").innerText(), /System Integrator/);
+});
+
+test("discovery is the default and carries partial matches into a CV without assessing requirements", async t => {
+    const page = await open(t, "/cv/match");
+    assert.equal(await page.getByRole("button", { name: "Search the CV" }).getAttribute("aria-pressed"), "true");
+    await page.locator("#interests").fill("Blazor, MissingSkillForTest");
+    await page.getByRole("button", { name: "Find examples" }).click();
+    await page.locator(".work-example:visible").first().waitFor();
+    assert.match(await page.locator(".report .status").innerText(), /matching entr/);
+    await page.getByRole("button", { name: "Create tailored CV" }).click();
+    assert.ok(await cvEntries(page).count() > 0);
+    assert.doesNotMatch(await page.locator(".report .status").innerText(), /requirement/i);
+    await page.getByRole("button", { name: "Check requirements" }).click();
+    assert.match(await page.locator(".report .status").innerText(), /1 of 2/);
+});
+
+test("shared Match tabs survive reload and browser history", async t => {
+    const page = await open(t, "/cv/match?tab=tailor");
+    const active = name => page.getByRole("button", { name, exact: true }).getAttribute("aria-pressed");
+    assert.equal(await active("Tailor CV"), "true");
+    await page.getByRole("button", { name: "Check requirements" }).click();
+    await page.waitForURL("**/cv/match?tab=requirements");
+    await page.getByRole("button", { name: "Tailor CV", exact: true }).click();
+    await page.waitForURL("**/cv/match?tab=tailor&from=requirements");
+    await page.reload();
+    assert.equal(await active("Tailor CV"), "true");
+    await page.goBack();
+    assert.equal(await active("Check requirements"), "true");
+    await page.goForward();
+    assert.equal(await active("Tailor CV"), "true");
+});
+
+test("a tailored CV link restores its criteria, exact selection, samples and print layout in a fresh session", async t => {
+    const page = await match(t, "Service Discovery");
+    await page.getByRole("button", { name: "Create tailored CV" }).click();
+    await page.getByText("Edit selection and layout", { exact: true }).click();
+    await page.getByText("Choose positions and projects", { exact: true }).click();
+    await page.getByRole("button", { name: "Clear selection" }).click();
+    const empty = await open(t, page.url());
+    await empty.getByText(/0 of .* matching entries selected/).waitFor();
+    assert.equal(await cvEntries(empty).count(), 0);
+
+    await page.locator(".picker input").first().check();
+    await page.locator(".sample-picker summary").click();
+    await page.locator(".sample-picker input").first().check();
+    await page.locator(".cv-presentation summary").click();
+    await page.getByLabel("CV structure", { exact: true }).selectOption("Chronological");
+    await page.getByLabel("Include languages in CV").check();
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    const copy = page.getByRole("button", { name: "Copy link" });
+    await copy.click();
+    await page.getByText("Link copied.", { exact: true }).waitFor();
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    assert.equal(copied, page.url());
+    const shared = await open(t, copied);
+    await shared.locator(".cv-document").waitFor();
+    assert.equal(await shared.locator("#interests").inputValue(), "Service Discovery");
+    assert.equal(await shared.locator(".cv-document").innerText(), await page.locator(".cv-document").innerText());
 });

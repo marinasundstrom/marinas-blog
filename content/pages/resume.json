@@ -5480,6 +5480,24 @@
             }
         },
         {
+            "id": "early-explorations",
+            "title": "Early explorations in programming",
+            "type": "Exploration",
+            "startDate": "1999",
+            "endDate": "2005",
+            "timelineHighlight": true,
+            "description": "I made my first websites in FrontPage, experimented with forms and databases in Access, and wrote small scripts in VBScript. By 2005, I was trying out Visual Basic .NET and Windows Forms.",
+            "skills": {
+                "Microsoft FrontPage": {},
+                "Microsoft Access": {},
+                "VBScript": {},
+                "Classic ASP": {},
+                "HTML Applications (HTA)": {},
+                "Visual Basic .NET": {},
+                "Windows Forms": {}
+            }
+        },
+        {
             "id": "learning-csharp",
             "title": "Learning C#",
             "type": "Exploration",

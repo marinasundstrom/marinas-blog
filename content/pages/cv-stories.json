@@ -913,7 +913,7 @@
         ]
     },
     "early-explorations": {
-        "title": "Early explorations in programming",
+        "title": "Before we had internet at home",
         "topics": [
             "Learning",
             "Early programming"
@@ -926,7 +926,9 @@
                 "end": 2005
             }
         ],
-        "projects": [],
+        "projects": [
+            "independent:early-explorations"
+        ],
         "skills": [
             "Microsoft FrontPage",
             "Microsoft Access",

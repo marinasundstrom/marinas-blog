@@ -3476,12 +3476,12 @@
                     "alt": "CloudShell Resource Manager with the API selected, showing its health, endpoint and connections to the frontend, SQL database and settings."
                 },
                 {
-                    "src": "/assets/projects/cloudshell-frontend-dashboard.png",
-                    "alt": "CloudShell Resource Manager with the frontend selected, showing its dashboard panels and dependency on the API."
+                    "src": "/assets/projects/cloudshell-replicas.png",
+                    "alt": "Environment map showing the SignalR frontend, the API and its three running replicas."
                 },
                 {
-                    "src": "/assets/projects/cloudshell-sql-server-dashboard.png",
-                    "alt": "CloudShell Resource Manager with SQL Server selected, showing the Databases panel link, a registered database and recent activity."
+                    "src": "/assets/projects/cloudshell-request-trace.png",
+                    "alt": "Request trace with eight spans across the frontend and API, showing the failed call and the successful fallback."
                 }
             ],
             "link": "https://marinasundstrom.github.io/CloudShell/",

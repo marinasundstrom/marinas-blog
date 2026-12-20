@@ -1316,3 +1316,16 @@
     padding-block: .6rem;
     overflow-wrap: anywhere;
 }
+
+.skill-graph ::deep .graph-assignment-context {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .15rem .75rem;
+    margin-block: .35rem;
+    font-size: .875rem;
+}
+
+.skill-graph ::deep .graph-assignment-context strong {
+    color: var(--bs-secondary-color);
+}

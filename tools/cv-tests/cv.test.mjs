@@ -480,8 +480,8 @@ test("role pages distinguish direct assignments, project evidence and preference
             roleAssignments: { consultant: { performed: true }, "technical-lead": { formallyAssigned: true } },
             projects: [{
                 id: "example", title: "Example project", contexts: { "Business systems": {} }, skills: { "C#": {}, Blazor: {} },
-                roleAssignments: { "backend-developer": {
-                    performed: true, emergedInformally: true, skills: ["C#"],
+                roleAssignments: { consultant: { performed: true }, "backend-developer": {
+                    description: "I maintained the service API.", performed: true, emergedInformally: true, skills: ["C#"],
                     responsibilities: [{ description: "Maintain the test endpoint.", actuallyHeld: true }]
                 } }
             }]
@@ -497,7 +497,12 @@ test("role pages distinguish direct assignments, project evidence and preference
     await page.getByRole("link", { name: /Backend Developer/ }).click();
     const article = page.locator("article.graph-info");
     await article.getByRole("heading", { name: "Positions and projects" }).waitFor();
+    const assignment = article.locator(".graph-connection").filter({ has: page.getByRole("link", { name: "Example project", exact: true }) });
+    assert.ok(await assignment.getByText("I maintained the service API.").isVisible());
+    assert.ok(await assignment.getByRole("link", { name: "Business systems", exact: true }).isVisible());
+    assert.equal(await assignment.getByRole("link", { name: "Small team", exact: true }).count(), 0);
     await article.locator("summary").filter({ hasText: "Assignment details" }).click();
+    assert.ok(await assignment.getByRole("link", { name: "Consultant", exact: true }).isVisible());
     assert.match(await article.innerText(), /Maintain the test endpoint/);
     assert.match(await article.innerText(), /Held in practice/);
     assert.doesNotMatch(await article.innerText(), /Not formally assigned|Blazor/);
@@ -518,8 +523,9 @@ test("role pages distinguish direct assignments, project evidence and preference
     await article.getByRole("heading", { name: "Professional roles" }).waitFor();
     await page.goto("/cv/graph/experience/example-2020-01-01-test-position");
     await article.getByRole("heading", { name: "Roles on projects" }).waitFor();
-    assert.equal(await article.getByRole("link", { name: "Via Example project" }).count(), 1);
-    assert.equal(await article.getByRole("link", { name: "Consultant", exact: true }).count(), 1);
+    assert.equal(await article.getByRole("link", { name: "Via Example project" }).count(), 2);
+    const directRoles = article.locator("section").filter({ has: page.getByRole("heading", { name: "Professional roles", exact: true }) });
+    assert.equal(await directRoles.getByRole("link", { name: "Consultant", exact: true }).count(), 1);
 });
 
 test("a recruiter can explore a role, narrow by context and print its skills", async t => {

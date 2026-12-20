@@ -204,8 +204,16 @@ function addMediaShortcuts(article) {
 
 
 function appendMetadata(header, node, { nodes, open, includeProjectType = true } = {}) {
+    const position = node.type === "project" ? nodes?.get(node.experienceId) : null;
+    const employment = nodes?.get((position ?? node).consultingEmploymentId);
     function company(name, id, prefix) {
-        const target = nodes?.get(id);
+        let target = nodes?.get(id);
+        if (!prefix && position) {
+            target = position;
+            name = position.label + " at " + name;
+        } else if (prefix && employment) {
+            target = employment;
+        }
         if (!target) return prefix + name;
         const fragment = document.createDocumentFragment();
         fragment.append(prefix);
@@ -398,6 +406,8 @@ function focusStory() {
     if (!location.hash.startsWith("#story-")) return false;
     const heading = document.getElementById(location.hash.slice(1));
     if (!heading) return false;
+    const disclosure = heading.closest("details.secondary-story");
+    if (disclosure) disclosure.open = true;
     heading.focus({ preventScroll: true });
     heading.scrollIntoView({ block: "start", behavior: "instant" });
     return true;
@@ -557,12 +567,389 @@ function appendEvidence(article, node, nodes, open) {
         return addMediaShortcuts(article);
 }
 
+// Highlight selected context and link existing prose on these role and project pages.
+const solidAssignment = "experience:Solid Försäkring:2025-01-20:Software Developer";
+const minaSidor = solidAssignment + ":project:0:My Pages";
+const telavoxPosition = "experience:Telavox:2023-03-27:Software Developer";
+const provisioning = telavoxPosition + ":project:0:Telecommunications platform";
+const retention = telavoxPosition + ":project:1:GDPR data retention service";
+const cdonPosition = "experience:CDON:2022-11-14:Senior Developer";
+const marketplaceProductPages = cdonPosition + ":project:0:CDON Marketplace – Product pages";
+const nexerPosition = "experience:Nexer Group:2022-04-04:Software Developer";
+const bornholmHackathon = nexerPosition + ":project:bornholm-hackathon";
+const hsbAssignment = "experience:HSB:2022-04-20:Software Developer";
+const apartmentTransfer = hsbAssignment + ":project:0:Apartment ownership transfer";
+const skymillPosition = "experience:Skymill:2021-12-16:Software Engineer";
+const tryggHansaAssignment = "experience:Trygg Hansa:2022-01-11:.NET Developer";
+const petClaims = tryggHansaAssignment + ":project:0:Claims management";
+const skanskaAssignment = "experience:Skanska AB:2017-02-01:Software Developer";
+const skanskaSearch = skanskaAssignment + ":project:0:Enterprise search integration";
+const cellaVisionAssignment = "experience:CellaVision:2016-08-01:Software Engineer";
+const bloodCellTraining = cellaVisionAssignment + ":project:1:Blood-cell classification training application";
+const bloodCellAnalysis = cellaVisionAssignment + ":project:0:Automated blood-cell analysis software";
+const bthStudy = "education:bth-software-engineering";
+const bthInnovation = "experience:BTH Innovation:2011-06-01:Student Web Developer";
+const ericssonInternship = "experience:Ericsson:2012-01-01:Software Developer";
+const internshipChargingProject = ericssonInternship + ":project:ev-charging";
+const ericssonSummer = "experience:Ericsson:2012-06-01:Software Developer";
+const summerChargingProject = ericssonSummer + ":project:ev-charging";
+const teleserviceInternship = "experience:Teleservice Skåne AB:2014-01-01:Software Developer";
+const internshipMessenger = teleserviceInternship + ":project:0:BLIS Messenger";
+const internshipProgrammer = teleserviceInternship + ":project:1:BLIS Programmer";
+const teleservicePosition = "experience:Teleservice Skåne AB:2014-08-01:System Developer";
+const blisProgrammer = teleservicePosition + ":project:3:BLIS Programmer";
+const blisMessenger = teleservicePosition + ":project:2:BLIS Messenger";
+const broadbandRegister = teleservicePosition + ":project:0:TBR – Broadband and fibre provisioning";
+const supportTickets = teleservicePosition + ":project:ticketing-and-incidents";
+const braAssignment = "experience:BRA - Braathens Regional Airlines:2016-05-01:Software Engineer";
+const charterBooking = braAssignment + ":project:0:Charter flight quotation and booking";
+const tedsysPosition = "experience:Tedsys AB:2016-05-01:Software Developer";
+const axisWebAssignment = "experience:AXIS Communications:2017-05-01:Web Developer";
+const doorStation = axisWebAssignment + ":project:1:Door Station";
+const doorController = axisWebAssignment + ":project:0:Physical access control";
+const axisEngineeringAssignment = "experience:AXIS Communications:2018-04-01:Software Engineer";
+const cameraManagement = axisEngineeringAssignment + ":project:0:Camera management software";
+const essiqPosition = "experience:ESSIQ AB:2018-04-01:Software Engineer";
+const tetraPakAssignment = "experience:Tetra Pak:2019-01-01:.NET Senior Expert";
+const plantMaster = tetraPakAssignment + ":project:0:PlantMaster";
+const nordengrenAssignment = "experience:Nordengren AI:2020-02-01:Software Developer";
+const legacyStorefront = nordengrenAssignment + ":project:commerce-modernization";
+const insurancePortal = nordengrenAssignment + ":project:0:Insurance commerce website";
+const nordengrenEmployment = "experience:Nordengren AI:2020-05-01:Senior Software Developer";
+const cleaningWebsites = nordengrenEmployment + ":project:cleaning-service-websites";
+const commercePlatform = nordengrenEmployment + ":project:0:Commerce and business platform";
+const readingLayouts = new Map([
+    [solidAssignment, {
+        lead: "blazor-application-structure", source: minaSidor,
+        links: [["Mina sidor", minaSidor]],
+        highlights: ["context:Small team", "context:Knowledge sharing"]
+    }],
+    [minaSidor, {
+        lead: "solid-my-pages",
+        highlights: ["role:full-stack-developer", "context:Integration with existing systems"]
+    }],
+    [telavoxPosition, {
+        highlights: ["context:Established product", "context:Shared codebase"],
+        links: [
+            ["managing customer accounts and provisioning telecom services", provisioning],
+            ["GDPR data retention initiative", retention]
+        ]
+    }],
+    [provisioning, {
+        lead: "mapping-telavox",
+        highlights: ["role:backend-developer", "context:Communication systems"]
+    }],
+    [retention, {
+        highlights: ["role:system-integrator", "context:Regulatory requirements"],
+        links: [["MyServiceBus", "independent:myservicebus"]]
+    }],
+    [cdonPosition, {
+        highlights: ["context:Small team", "context:Commerce platforms"],
+        links: [["product pages of CDON’s Nordic marketplace", marketplaceProductPages]]
+    }],
+    [marketplaceProductPages, {
+        highlights: ["role:full-stack-developer", "context:Working within established architecture"]
+    }],
+    [nexerPosition, {
+        highlights: ["role:consultant"],
+        links: [
+            ["assignment at HSB", hsbAssignment],
+            ["internal hackathon", bornholmHackathon]
+        ]
+    }],
+    [bornholmHackathon, {
+        highlights: ["role:full-stack-developer", "context:Prototyping"],
+        links: [["YourBrand", "independent:yourbrand"]]
+    }],
+    [hsbAssignment, {
+        lead: "hsb-standardisation",
+        highlights: ["role:backend-developer", "context:Cross-team collaboration"],
+        links: [["consultant with Nexer Group", nexerPosition], ["apartment ownership transfers", apartmentTransfer]]
+    }],
+    [apartmentTransfer, {
+        lead: "yourbrand-local-development",
+        highlights: ["role:backend-developer", "role:system-integrator"],
+        links: [["HSB assignment", hsbAssignment], ["Nexer Group", nexerPosition]]
+    }],
+    [skymillPosition, {
+        lead: "bringing-apps-together",
+        highlights: ["role:consultant"],
+        links: [["Trygg-Hansa", tryggHansaAssignment]]
+    }],
+    [tryggHansaAssignment, {
+        highlights: ["context:Distributed development teams", "context:Established product"],
+        links: [["Skymill", skymillPosition], ["pet insurance claims management", petClaims]]
+    }],
+    [petClaims, {
+        highlights: ["context:Internal systems", "context:Working within established architecture"]
+    }],
+    ["company:ESSIQ AB", {
+        links: [["senior consultant", essiqPosition],
+            ["Axis Communications", axisEngineeringAssignment],
+            ["Tetra Pak", tetraPakAssignment], ["Nordengren AI", nordengrenAssignment]]
+    }],
+    ["company:TETRA PAK", {
+        links: [["ESSIQ", essiqPosition], ["year in Lund", tetraPakAssignment], ["PlantMaster", plantMaster]]
+    }],
+    ["company:NORDENGREN AI", {
+        links: [["consulting assignment through ESSIQ", nordengrenAssignment],
+            ["joined full-time", nordengrenEmployment]]
+    }],
+    [plantMaster, {
+        highlights: ["role:full-stack-developer", "context:Industrial systems"]
+    }],
+    [essiqPosition, {
+        highlights: ["role:consultant", "context:Consulting assignment"],
+        links: [["Axis Communications", axisEngineeringAssignment],
+            ["Tetra Pak", tetraPakAssignment],
+            ["Nordengren AI", nordengrenAssignment]]
+    }],
+    [tedsysPosition, {
+        highlights: ["role:consultant", "context:Consulting assignment"],
+        links: [["BRA", braAssignment],
+            ["CellaVision", cellaVisionAssignment],
+            ["Skanska", skanskaAssignment],
+            ["Axis Communications", axisWebAssignment]]
+    }],
+    [cellaVisionAssignment, {
+        highlights: ["role:software-engineer", "context:Healthcare software"],
+        links: [["Tedsys", tedsysPosition],
+            ["automated blood-cell analysis", bloodCellAnalysis],
+            ["classification training application", bloodCellTraining]]
+    }],
+    [cellaVisionAssignment + ":project:file-upload-tool", {
+        highlights: ["role:frontend-developer"]
+    }],
+    [bloodCellTraining, {
+        highlights: ["role:frontend-developer", "context:Healthcare software"],
+        links: [["desktop analysis software", bloodCellAnalysis]]
+    }],
+    [bloodCellAnalysis, {
+        highlights: ["role:full-stack-developer", "context:Hardware–software integration"]
+    }],
+    ["independent:cloudshell", {
+        lead: "cloudshell-dashboard-design",
+        highlights: ["context:Developer tooling", "context:Agentic development"]
+    }],
+    ["independent:yourbrand", {
+        highlights: ["context:Business systems"],
+        links: [["Finance App", "independent:finance-app"], ["Product Catalog", "independent:product-catalog"],
+            ["TimeReport", "independent:time-report"], ["commerce platform at Nordengren AI", commercePlatform]]
+    }],
+    ["independent:myservicebus", {
+        highlights: ["context:Messaging middleware"],
+        links: [["GDPR data retention service", retention]]
+    }],
+    ["independent:checkedexceptions", {
+        lead: "checked-exceptions",
+        highlights: ["context:Developer tooling"]
+    }],
+    ["independent:neoclr", {
+        links: [["Raven", "independent:raven"]]
+    }],
+    ["independent:raven", {
+        highlights: ["context:Developer tooling"],
+        links: [["C Micro", "independent:c-micro"], ["VB Lite", "independent:vb-lite"],
+            ["neoCLR", "independent:neoclr"]]
+    }],
+    ["independent:vb-lite", {
+        highlights: ["context:Developer tooling"],
+        links: [["C Micro", "independent:c-micro"], ["Blekinge Institute of Technology", bthStudy]]
+    }],
+    ["independent:c-micro", {
+        lead: "c-micro-revisited",
+        highlights: ["context:Developer tooling"],
+        links: [["John Bauergymnasiet", "education:john-bauergymnasiet-it"]]
+    }],
+    ["education:john-bauergymnasiet-it", {
+        links: [["C Micro", "independent:c-micro"]]
+    }],
+    [bthStudy, {
+        links: [["BTH Innovation", bthInnovation], ["Ericsson in Karlskrona", ericssonInternship],
+            ["electric vehicle charging project", internshipChargingProject]]
+    }],
+    [bthInnovation, {
+        highlights: ["role:frontend-developer", "context:Domain expert collaboration"],
+        links: [["Blekinge Institute of Technology", bthStudy]]
+    }],
+    [ericssonInternship, {
+        highlights: ["role:software-developer", "context:University–industry collaboration"],
+        links: [["mobile payment prototypes", internshipChargingProject]]
+    }],
+    [internshipChargingProject, {
+        lead: "charging-prototype",
+        highlights: ["role:frontend-developer", "context:Prototyping"]
+    }],
+    [ericssonSummer, {
+        highlights: ["role:software-developer", "context:Prototyping"],
+        links: [["electric vehicle charging project", summerChargingProject],
+            ["internship", ericssonInternship]]
+    }],
+    [summerChargingProject, {
+        lead: "charging-prototype",
+        highlights: ["role:frontend-developer", "context:Prototyping"],
+        links: [["during my internship", internshipChargingProject]]
+    }],
+    [teleserviceInternship, {
+        lead: "testing-blis-messenger",
+        highlights: ["context:Sole developer", "context:Joint testing with product specialists"],
+        links: [["BLIS Messenger", internshipMessenger], ["BLIS Programmer", internshipProgrammer]]
+    }],
+    [teleservicePosition, {
+        lead: "teleservice-support-systems",
+        highlights: ["context:Shared technical responsibility", "context:Direct user collaboration"],
+        links: [["internship", teleserviceInternship],
+            ["BLIS Messenger", blisMessenger],
+            ["BLIS Programmer", blisProgrammer],
+            ["broadband register", broadbandRegister],
+            ["ticketing system", supportTickets]]
+    }],
+    [teleservicePosition + ":project:1:FDT item-register tool", {
+        highlights: ["role:software-developer", "context:Integration with existing systems"]
+    }],
+    [teleservicePosition + ":project:blis-alarm-monitoring", {
+        highlights: ["role:full-stack-developer", "context:Device management"]
+    }],
+    [blisProgrammer, {
+        highlights: ["role:software-developer", "context:Shared technical responsibility"],
+        links: [["first version", internshipProgrammer]]
+    }],
+    [internshipProgrammer, {
+        lead: "blis-programmer",
+        highlights: ["context:Sole developer", "context:Joint testing with product specialists"],
+        links: [["BLIS Messenger", internshipMessenger]]
+    }],
+    [internshipMessenger, {
+        highlights: ["context:Sole developer", "context:Joint testing with product specialists"],
+        links: [["BLIS Programmer", internshipProgrammer]]
+    }],
+    [blisMessenger, {
+        highlights: ["role:software-developer", "context:Shared technical responsibility"],
+        links: [["first version", internshipMessenger]]
+    }],
+    [supportTickets, {
+        highlights: ["role:system-integrator", "context:Internal systems"],
+        links: [["broadband register", broadbandRegister]]
+    }],
+    [broadbandRegister, {
+        highlights: ["context:Direct user collaboration", "context:Integration with existing systems"],
+        links: [["ticketing system", supportTickets]]
+    }],
+    [braAssignment, {
+        highlights: ["role:software-engineer", "context:Internal systems"],
+        links: [["Tedsys", tedsysPosition],
+            ["charter booking system", charterBooking]]
+    }],
+    [charterBooking, {
+        highlights: ["role:software-developer", "context:Integration with existing systems"]
+    }],
+    [skanskaAssignment, {
+        highlights: ["role:system-integrator", "context:Internal systems"],
+        links: [["Tedsys", tedsysPosition],
+            ["enterprise search", skanskaSearch]]
+    }],
+    [skanskaSearch, {
+        highlights: ["role:full-stack-developer", "context:Integration with existing systems"]
+    }],
+    [axisWebAssignment, {
+        lead: "axis-r-and-d-team",
+        highlights: ["role:frontend-developer", "context:Cross-functional team"],
+        links: [["Tedsys", tedsysPosition],
+            ["door controllers", doorController],
+            ["network intercoms", doorStation]]
+    }],
+    [doorStation, {
+        lead: "axis-r-and-d-team",
+        highlights: ["role:frontend-developer", "context:Greenfield development"]
+    }],
+    [doorController, {
+        lead: "axis-door-locks",
+        highlights: ["role:frontend-developer", "context:Hardware–software integration"]
+    }],
+    [axisEngineeringAssignment, {
+        highlights: ["context:Device management", "context:Cross-team collaboration"],
+        links: [["ESSIQ", essiqPosition],
+            ["camera management software", cameraManagement]]
+    }],
+    [cameraManagement, {
+        highlights: ["role:software-developer", "context:Device management"]
+    }],
+    [tetraPakAssignment, {
+        highlights: ["context:Industrial systems", "context:Distributed development teams"],
+        links: [["ESSIQ", essiqPosition], ["PlantMaster", plantMaster]]
+    }],
+    [nordengrenAssignment, {
+        lead: "coffee-shop-to-nordengren",
+        highlights: ["role:full-stack-developer"],
+        links: [["insurance website", insurancePortal],
+            ["storefront prototype", legacyStorefront]]
+    }],
+    [insurancePortal, {
+        lead: "nordengren-customer-onboarding",
+        highlights: ["role:full-stack-developer"]
+    }],
+    [legacyStorefront, {
+        lead: "coffee-shop-to-nordengren",
+        highlights: ["role:full-stack-developer", "context:Integration with existing systems"],
+        links: [["Coffee Shop", "independent:coffee-shop"]]
+    }],
+    [nordengrenEmployment, {
+        lead: "nordengren-good-enough",
+        highlights: ["context:Sole developer", "context:Direct collaboration with business owners"],
+        links: [["shared commerce platform", commercePlatform]]
+    }],
+    [commercePlatform, {
+        lead: "recurring-orders",
+        highlights: ["role:backend-developer", "context:Commerce platforms"],
+        links: [["window-cleaning business", cleaningWebsites],
+            ["Showroom", "independent:showroom"]]
+    }],
+    [cleaningWebsites, {
+        highlights: ["role:full-stack-developer", "context:Integration with existing systems"],
+        links: [["shared commerce platform", commercePlatform]]
+    }],
+    [nordengrenEmployment + ":project:chef-storefront-design", {
+        lead: "chef-storefront-design",
+        highlights: ["role:frontend-developer"],
+        links: [["commerce platform", commercePlatform]]
+    }],
+    [nordengrenEmployment + ":project:company-website", {
+        highlights: ["role:frontend-developer"]
+    }]
+]);
+
 function appendNarrative(header, node, nodes, open) {
+    const layout = readingLayouts.get(node.id);
+    if (layout) {
+        header.classList.add("narrative-header");
+        if (node.readingHighlights?.length) {
+            const line = append(header, "div");
+            line.className = "reading-highlights";
+            for (const related of node.readingHighlights) {
+                if (line.childElementCount) line.append(" · ");
+                articleLink(line, related, related.label, open);
+            }
+        }
+    }
     const project = node.type === "project" || node.type === "independent-project";
     if (project) appendLinks(header, node, node.article?.reference, true);
     const description = node.article?.longDescription?.trim() || node.description;
     if (description) {
-        for (const paragraph of description.split(/\n\s*\n/)) append(header, "p", paragraph);
+        const intro = layout ? append(header, "div") : header;
+        if (layout) intro.className = "narrative-intro";
+        for (const paragraph of description.split(/\n\s*\n/)) {
+            const line = append(intro, "p");
+            let remaining = paragraph;
+            for (const [phrase, id] of layout?.links ?? []) {
+                const start = remaining.indexOf(phrase);
+                const target = nodes.get(id);
+                if (start < 0 || !target) continue;
+                line.append(remaining.slice(0, start));
+                articleLink(line, target, phrase, open);
+                remaining = remaining.slice(start + phrase.length);
+            }
+            line.append(remaining);
+        }
     }
     if (node.type === "skill") {
         appendLinks(header, node, node.article?.reference);
@@ -584,18 +971,30 @@ function appendNarrative(header, node, nodes, open) {
         sectionHeading(section, hiring.heading);
         append(section, "p", hiring.summary);
     }
-    if (node.stories?.length) appendStories(header, node, nodes, open);
+    const entries = [...(node.stories ?? [])];
+    if (layout?.source) {
+        const lead = nodes.get(layout.source)?.stories?.find(entry => entry.story.id === layout.lead);
+        if (lead && !entries.includes(lead)) entries.unshift(lead);
+    }
+    if (entries.length) appendStories(header, node, nodes, open, entries, layout);
 }
 
-function appendStories(header, node, nodes, open) {
+function appendStories(header, node, nodes, open, entries, layout) {
     const isSkill = node.type === "skill";
     const controls = isSkill ? append(header, "div") : null;
     if (controls) {
         controls.className = "story-heading";
         sectionHeading(controls, "Stories");
     }
-    renderStories(header, node.stories, controls, (list, { story, owners, roles }) => {
-        const heading = append(list, isSkill ? "h3" : "h2");
+    if (layout?.lead) entries = [...entries].sort((a, b) => Number(b.story.id === layout.lead) - Number(a.story.id === layout.lead));
+    const render = (list, { story, owners, roles }) => {
+        let headingParent = list;
+        if (layout?.lead && story.id !== layout.lead) {
+            list = append(list, "details");
+            list.className = "secondary-story";
+            headingParent = append(list, "summary");
+        }
+        const heading = append(headingParent, isSkill ? "h3" : "h2");
         heading.className = "story-title";
         heading.id = `story-${story.id}`;
         heading.tabIndex = -1;
@@ -604,7 +1003,7 @@ function appendStories(header, node, nodes, open) {
         const perspective = story.perspectives?.[node.id];
         const onProject = projects.some(owner => owner.id === node.id);
         const title = perspective?.title ?? story.title;
-        if (project && !onProject && !perspective) articleLink(heading, project, title, open, story.id);
+        if (project && !onProject && !perspective && !layout?.lead) articleLink(heading, project, title, open, story.id);
         else heading.textContent = title;
 
         const period = story.period?.trim() || owners[0]?.period;
@@ -631,7 +1030,14 @@ function appendStories(header, node, nodes, open) {
         const next = nodes.get(story.next);
         if (next && next.id !== node.id && !owners.some(owner => owner.id === next.id) && !roles.some(role => role.id === next.id))
             articleLink(list, next, `Explore ${next.label} →`, open);
-    });
+    };
+    if (layout?.lead) {
+        const list = append(header, "div");
+        list.className = "story-list";
+        for (const entry of entries) render(list, entry);
+    } else {
+        renderStories(header, entries, controls, render);
+    }
 }
 
 function appendReturnLink(parent, path) {
@@ -700,8 +1106,20 @@ function articleReader(container, nodes, stories, routes) {
 export async function createGraph(container, data, canonicalPath, storyCatalog, samples, owner) {
     for (const node of data.nodes) node.samples = samples[node.id] ?? [];
     const nodes = new Map(data.nodes.map(node => [node.id, node]));
+    for (const [id, layout] of readingLayouts) {
+        const node = nodes.get(id);
+        if (!node) continue;
+        node.readingHighlights = (layout.highlights ?? []).filter(target => data.edges.some(edge =>
+            edge.source === id && edge.target === target && (edge.type === "context" ||
+                (edge.type === "roleAssignment" && edge.assignment?.performed))))
+            .map(target => nodes.get(target)).filter(Boolean);
+    }
     // Resolve article context independently of canvas filters and the availability of D3.
     for (const edge of data.edges) {
+        if (edge.type === "clientAssignment") {
+            nodes.get(edge.target).consultingEmploymentId = edge.source;
+            continue;
+        }
         if (edge.type === "contains" && nodes.get(edge.source)?.type === "experience") {
             const project = nodes.get(edge.target);
             const parent = nodes.get(edge.source);
@@ -2547,8 +2965,11 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
                 continue;
             }
             if (group[0].assignment) {
+                const list = selected.type === "role"
+                    ? section.append("div").attr("class", "graph-role-list")
+                    : section;
                 for (const edge of group) {
-                    const item = section.append("div").attr("class", "graph-connection");
+                    const item = list.append("div").attr("class", "graph-connection");
                     entryHeading(item, edge);
                     let overview;
                     if (edge.viaWork)

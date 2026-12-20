@@ -2470,6 +2470,49 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
 .skill-graph[b-jidc5tlazw]  .graph-assignment-context strong {
     color: var(--bs-secondary-color);
 }
+
+
+.skill-graph[b-jidc5tlazw]  .graph-info .narrative-header :is(.narrative-intro, .story-list) {
+    max-width: 64ch;
+}
+
+.skill-graph[b-jidc5tlazw]  .narrative-intro > p:first-child {
+    font-size: 1.125rem;
+}
+
+.skill-graph[b-jidc5tlazw]  .narrative-header .story-list {
+    border-block-start: 1px solid var(--site-rule);
+    margin-block-start: 1.5rem;
+}
+
+.skill-graph[b-jidc5tlazw]  .narrative-header .story-meta,
+.skill-graph[b-jidc5tlazw]  .narrative-header .story-topics {
+    font-size: .8125rem;
+}
+
+.skill-graph[b-jidc5tlazw]  .secondary-story {
+    margin-block-start: 1.25rem;
+    border-block: 1px solid var(--site-rule);
+    padding-block: .75rem;
+}
+
+.skill-graph[b-jidc5tlazw]  .secondary-story summary {
+    color: var(--site-accent);
+    cursor: pointer;
+}
+
+.skill-graph[b-jidc5tlazw]  .secondary-story summary h2 {
+    display: inline;
+    margin: 0;
+    font-size: 1rem;
+}
+
+.skill-graph[b-jidc5tlazw]  .reading-highlights {
+    margin-block-start: .5rem;
+    color: var(--bs-secondary-color);
+    font-size: .875rem;
+    line-height: 1.5;
+}
 /* /Pages/Resume/LanguageList.razor.rz.scp.css */
 .level[b-si16pkfqm4], .period[b-si16pkfqm4] {
     color: var(--bs-secondary-color);

@@ -145,9 +145,10 @@ test("Tailor CV can add missing evidence without replacing chosen entries", asyn
 test("choosing evidence in Match updates every copy and carries over to the CV", async t => {
     const page = await match(t, "Blazor");
     await page.setViewportSize({ width: 375, height: 820 });
-    await page.getByLabel("Choose examples for my CV").check();
-    const summary = page.locator(".selection-summary");
-    await summary.getByRole("button", { name: "Clear selection" }).click();
+    const summary = page.locator(".report-heading .selection-summary");
+    assert.match(await summary.getByRole("status").innerText(), /^\d+ of \d+ selected$/);
+    await summary.getByRole("button", { name: "Edit selection" }).click();
+    await page.getByRole("button", { name: "Clear selection" }).click();
     assert.match(await summary.innerText(), /^0 of /);
     const example = page.locator(".work-example").first();
     const title = await example.locator(".result a:visible").innerText();
@@ -167,18 +168,19 @@ test("choosing evidence in Match updates every copy and carries over to the CV",
     await page.locator(".picker input:checked").uncheck();
     await page.getByRole("button", { name: "Check requirements" }).click();
     assert.ok(!await example.getByRole("checkbox").isChecked());
-    await summary.getByRole("button", { name: "Use suggested selection" }).click();
+    await page.getByRole("button", { name: "Use suggested selection" }).click();
     assert.ok(await example.getByRole("checkbox").isChecked());
 });
 
 test("selected work samples follow the filters and print independently of role coverage", async t => {
     const page = await match(t, "Service Discovery");
-    await page.getByLabel("Choose examples for my CV").check();
+    await page.getByRole("button", { name: "Edit selection", exact: true }).click();
     const videos = page.locator(".matched-samples .sample").filter({ has: page.locator('a[aria-haspopup="dialog"]') });
     const first = videos.first();
     const url = await first.locator("a").first().getAttribute("href");
     assert.equal(await page.locator(".matched-samples input:checked").count(), 0);
     await first.getByRole("checkbox").check();
+    assert.match(await page.locator(".report-heading [role=status]").innerText(), /· 1 work sample$/);
     await page.getByRole("button", { name: "Create tailored CV" }).click();
     await page.getByText("Edit selection and layout", { exact: true }).click();
     const picker = page.locator(".sample-picker");
@@ -474,10 +476,10 @@ test("role pages distinguish direct assignments, project evidence and preference
     await page.route("**/pages/resume.json", route => route.fulfill({ json: {
         profile: { location: "", email: "", jobSearch: { active: true, preferences: "" }, preferredRoleIds: ["consultant"] },
         experience: [{
-            title: "Test position", company: "Example", startDate: "2020-01-01", endDate: "2020-12-31",
+            title: "Test position", company: "Example", contexts: { "Small team": {} }, startDate: "2020-01-01", endDate: "2020-12-31",
             roleAssignments: { consultant: { performed: true }, "technical-lead": { formallyAssigned: true } },
             projects: [{
-                id: "example", title: "Example project", skills: { "C#": {}, Blazor: {} },
+                id: "example", title: "Example project", contexts: { "Business systems": {} }, skills: { "C#": {}, Blazor: {} },
                 roleAssignments: { "backend-developer": {
                     performed: true, emergedInformally: true, skills: ["C#"],
                     responsibilities: [{ description: "Maintain the test endpoint.", actuallyHeld: true }]
@@ -499,6 +501,14 @@ test("role pages distinguish direct assignments, project evidence and preference
     assert.match(await article.innerText(), /Maintain the test endpoint/);
     assert.match(await article.innerText(), /Held in practice/);
     assert.doesNotMatch(await article.innerText(), /Not formally assigned|Blazor/);
+    const contexts = article.locator("section").filter({ has: page.getByRole("heading", { name: "Work contexts in this role" }) });
+    const contextLink = contexts.getByRole("link", { name: "Business systems (1)", exact: true });
+    assert.equal(await contexts.getByRole("link").count(), 1);
+    await contextLink.click();
+    assert.equal(await page.getByLabel("Explore by role").inputValue(), "Backend Developer");
+    await page.getByRole("button", { name: "Remove Business systems" }).waitFor();
+    assert.equal(await page.locator(".report .status").innerText(), "1 matching entry");
+    await page.goBack();
     const matchUrl = await article.getByRole("link", { name: "Find matches for this role" }).getAttribute("href");
     await page.goto(matchUrl);
     await page.locator(".work-example").first().waitFor();

@@ -6,7 +6,23 @@
 <div class="report d-print-none">
     <div class="report-heading">
         <h2 tabindex="-1" @ref="Page.reportTitle"><ResumeSectionLabel Icon="briefcase">@(Page.checking ? "Requirement matches" : "Search results")</ResumeSectionLabel></h2>
-        @if (matches.Length > 0) { <button class="secondary" @onclick='() => Page.NavigateView("tailor")'>Create tailored CV</button> }
+        @if (matches.Length > 0)
+        {
+            <div class="selection-summary">
+                <span role="status">
+                    @selected.Length of @matches.Length selected
+                    @if (selectedSamples.Length > 0)
+                    {
+                        <text> · @selectedSamples.Length @(selectedSamples.Length == 1 ? "work sample" : "work samples")</text>
+                    }
+                </span>
+                <button type="button" class="btn btn-link btn-sm p-0" aria-expanded="@(Page.chooseExamples ? "true" : "false")"
+                        @onclick="() => Page.chooseExamples = !Page.chooseExamples">
+                    @(Page.chooseExamples ? "Done editing" : "Edit selection")
+                </button>
+                <button class="secondary" @onclick='() => Page.NavigateView("tailor")'>Create tailored CV</button>
+            </div>
+        }
     </div>
     @if (requirements.Length > 1)
     {
@@ -53,20 +69,9 @@
             }
         }
     </div>
-    @if (matches.Length > 0)
-    {
-        <label class="form-check">
-            <input type="checkbox" class="form-check-input" @bind="Page.chooseExamples" />
-            Choose examples for my CV
-        </label>
-    }
     @if (matches.Length > 0 && Page.chooseExamples)
     {
         <div class="selection-summary">
-            <small role="status">@selected.Length of @matches.Length entries selected for the tailored CV@if (selectedSamples.Length > 0)
-                {
-                    <text> · @selectedSamples.Length @(selectedSamples.Length == 1 ? "work sample" : "work samples")</text>
-                }</small>
             @if (hasContent)
             {
                 <button type="button" class="btn btn-link btn-sm p-0" @onclick="ClearSelection">Clear selection</button>
@@ -188,7 +193,10 @@
                         else
                         {
                             <details class="requirement-examples" @key="requirement">
-                                <summary>@outcome@if (!professionalOnly) {<text> · @examples.Count(e => e.Entry.Professional) professional</text>}</summary>
+                                <summary>
+                                    @outcome
+                                    @if (!professionalOnly) {<text> · @examples.Count(e => e.Entry.Professional) professional</text>}
+                                </summary>
                                 @foreach (var example in examples)
                                 {
                                     @WorkExample(example, term)

@@ -244,8 +244,7 @@
     [
         (ExperienceMode.Selected, "Selected"),
         (ExperienceMode.Concrete, "Positions & assignments"),
-        (ExperienceMode.Employments, "Employments"),
-        (ExperienceMode.All, "All")
+        (ExperienceMode.Employments, "Employments")
     ];
 
     private bool IncludeExperience(Experience role) => ViewState.ExperienceView switch
@@ -259,8 +258,7 @@
     {
         ExperienceMode.Selected => "I chose these experiences for what they taught me about building software and working with others.",
         ExperienceMode.Concrete => "Positions and client assignments, with the consulting employer shown where relevant.",
-        ExperienceMode.Employments => "Employment and internships, excluding client assignments.",
-        _ => "All employment, internships and client assignments."
+        _ => "Employment and internships, excluding client assignments."
     };
 
     private string[] heldRoles = [];

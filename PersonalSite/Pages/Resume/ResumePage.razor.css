@@ -556,10 +556,3 @@
     .resume-page ::deep :is(.resume-meta, .resume-tag) { font-size: .8125rem; }
     .resume-page ::deep .resume-detail { font-size: .9375rem; }
 }
-
-@media (max-width: 575px) {
-    .resume-page ::deep .cv-modes[aria-label="Experience view"]:has(button:nth-child(4)) {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-    }
-}

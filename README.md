@@ -488,10 +488,10 @@ The company preview and article explain the relationship. Keep the original name
 
 ## CV experience views
 
-The CV defaults to **Positions & assignments**. Set `"employerOnly": true` on
+The CV opens on **Selected** when experiences are featured. In **Positions & assignments**, set `"employerOnly": true` on
 an employment record that simply summarizes work described in separate assignments.
 Direct roles remain visible even without a project list. **Employments** excludes
-client assignments marked `"consultant": true`. **All** includes every record.
+client assignments marked `"consultant": true`.
 
 ## Timeline projects
 

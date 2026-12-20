@@ -21,6 +21,6 @@ internal sealed class ResumeViewState
     public string TimelineUrl { get; set; } = Timeline.TimelinePage.CanonicalPath;
 }
 
-internal enum ExperienceMode { Selected, Concrete, Employments, All }
+internal enum ExperienceMode { Selected, Concrete, Employments }
 
 internal enum ProjectMode { Selected, Work, Individual }

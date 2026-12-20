@@ -252,20 +252,28 @@ test("role articles link both ways across the timeline even with roles hidden on
     assert.equal(page.url(), new URL(route, page.url()).href);
 });
 
-test("role navigation stops at the oldest and newest roles", async t => {
-    const page = await open(t, "/cv/graph/experience/hsb-2022-04-20-software-developer");
+test("position navigation follows the Timeline in both directions", async t => {
+    const page = await open(t, "/cv/timeline?activity=Employment,Assignments");
+    const rows = page.locator(".year li.Employment a, .year li.Assignments a");
+    await rows.first().waitFor();
+    const newestFirst = await rows.evaluateAll(links => links.map(link => new URL(link.href).pathname));
+    for (const [assignment, employment] of [["hsb", "nexer-group"], ["bra-braathens-regional-airlines", "tedsys-ab"]]) {
+        const index = newestFirst.findIndex(path => path.includes("/experience/" + assignment + "-"));
+        assert.ok(index >= 0);
+        assert.ok(newestFirst[index + 1].includes("/experience/" + employment + "-"));
+    }
+    await rows.first().click();
     const nav = page.getByRole("navigation", { name: "Browse positions" });
-    await nav.waitFor({ timeout: 15000 });
-    for (const direction of ["prev", "next"]) {
-        const visited = new Set([page.url()]);
-        const link = nav.locator('a[rel="' + direction + '"]');
-        while (await link.count()) {
-            await link.click();
-            assert.ok(!visited.has(page.url()), "role navigation should not loop");
-            visited.add(page.url());
-        }
-        assert.ok(visited.size > 1);
-        assert.equal(await nav.getByRole("link").count(), 1);
+    await nav.waitFor();
+    assert.equal(await nav.locator('[rel="next"]').count(), 0);
+    for (const older of newestFirst.slice(1)) {
+        await nav.locator('[rel="prev"]').click();
+        assert.equal(new URL(page.url()).pathname, older);
+    }
+    assert.equal(await nav.locator('[rel="prev"]').count(), 0);
+    for (const newer of newestFirst.slice(0, -1).reverse()) {
+        await nav.locator('[rel="next"]').click();
+        assert.equal(new URL(page.url()).pathname, newer);
     }
 });
 

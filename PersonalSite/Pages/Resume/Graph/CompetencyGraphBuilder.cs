@@ -441,7 +441,8 @@ public static class CompetencyGraphBuilder
             nodes.Values.ToArray(),
             edges,
             relationships,
-            resume.CompanyAliases
+            resume.CompanyAliases,
+            resume.ExperiencesInCareerOrder().Select(ExperienceId).ToArray()
         );
     }
 }

@@ -9,7 +9,8 @@ public record CompetencyGraph(
     IReadOnlyList<GraphNode> Nodes,
     IReadOnlyList<GraphEdge> Edges,
     IReadOnlyDictionary<string, RelationshipLabels> Relationships,
-    IReadOnlyDictionary<string, CompanyAlias[]> CompanyAliases
+    IReadOnlyDictionary<string, CompanyAlias[]> CompanyAliases,
+    IReadOnlyList<string> ExperienceIdsInCareerOrder
 );
 
 public record GraphNode(

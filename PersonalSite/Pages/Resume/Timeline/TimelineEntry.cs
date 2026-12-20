@@ -52,7 +52,7 @@ internal record TimelineEntry(Track Track, DateTime? Start, int? LastYear, strin
                 sources[id] = (parent.Start, parent.LastYear, parent.Period, label);
         }
 
-        foreach (var role in resume.Experience)
+        foreach (var role in resume.ExperiencesInCareerOrder().Reverse())
         {
             var via = role.Consultant && !string.IsNullOrEmpty(role.For) ? $" · via {role.For}" : "";
             var roleId = CompetencyGraphBuilder.ExperienceId(role);

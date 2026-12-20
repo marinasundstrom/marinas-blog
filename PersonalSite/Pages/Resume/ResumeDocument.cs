@@ -63,6 +63,13 @@ public class ResumeDocument
     [JsonPropertyName("experience")]
     public Experience[] Experience { get; set; } = null!;
 
+    // When both begin on the same day, the employment precedes the assignment.
+    public IEnumerable<Experience> ExperiencesInCareerOrder() => Experience
+        .OrderBy(role => role.StartDate)
+        .ThenBy(role => role.Consultant)
+        .ThenBy(role => role.Company, StringComparer.Ordinal)
+        .ThenBy(role => role.Title, StringComparer.Ordinal);
+
     [JsonPropertyName("languages")]
     public Dictionary<string, Language> Languages { get; set; } = [];
 

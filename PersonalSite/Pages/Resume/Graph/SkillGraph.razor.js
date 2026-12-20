@@ -221,6 +221,17 @@ function appendMetadata(header, node, { nodes, open, includeProjectType = true }
         return fragment;
     }
 
+    if (open && node.industryIds?.size) {
+        const industries = [...node.industryIds].map(id => nodes.get(id))
+            .sort((a, b) => a.label.localeCompare(b.label));
+        const line = append(header, "div", industries.length === 1 ? "Industry · " : "Industries · ");
+        line.className = "graph-meta";
+        industries.forEach((industry, index) => {
+            if (index) line.append(" · ");
+            articleLink(line, industry, industry.label, open);
+        });
+    }
+
     const fields = contextFields(node, includeProjectType, company);
     if (node.type === "company")
         for (const alias of node.aliases ?? [])
@@ -1116,6 +1127,11 @@ export async function createGraph(container, data, canonicalPath, storyCatalog, 
     }
     // Resolve article context independently of canvas filters and the availability of D3.
     for (const edge of data.edges) {
+        if (edge.type === "industry") {
+            const company = nodes.get(nodes.get(edge.source)?.companyId);
+            if (company) (company.industryIds ??= new Set()).add(edge.target);
+            continue;
+        }
         if (edge.type === "clientAssignment") {
             nodes.get(edge.target).consultingEmploymentId = edge.source;
             continue;
@@ -1269,9 +1285,6 @@ export function workSummary(owner, edges) {
 
 function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     const allNodes = data.nodes.map(n => ({ ...n }));
-    // Use all roles, including assignments, regardless of the visible graph categories.
-    const roles = allNodes.filter(node => node.type === "experience")
-        .sort((a, b) => a.period.localeCompare(b.period));
     const allEdges = data.edges.map(e => ({ ...e }));
     // A shared story has one canvas node. Reading it opens its existing article anchor.
     for (const { story, owners, destination } of stories) {
@@ -1294,6 +1307,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
 
     // Resolve work-project context from the complete graph, before filtering.
     const nodesById = new Map(allNodes.map(n => [n.id, n]));
+    const roles = data.experienceIdsInCareerOrder.map(id => nodesById.get(id));
     // Canvas filters must not remove evidence or project links from articles.
     const articleEdges = data.edges.map(e => ({
         ...e, source: nodesById.get(e.source), target: nodesById.get(e.target)

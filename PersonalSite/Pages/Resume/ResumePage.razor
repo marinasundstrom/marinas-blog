@@ -78,7 +78,7 @@
                             {
                                 <a href="/cv#projects">Projects</a>
                             }
-                            <a href="/cv#skills">Skills</a>
+                            <a href="/cv#skills" @onclick='() => JumpToSection("skills")' @onclick:preventDefault>Skills</a>
                         </div>
                     </nav>
 
@@ -267,10 +267,27 @@
     private void JumpToSection(string section)
     {
         sectionsExpanded = false;
+
+        Console.WriteLine(section);
+
+        if (section == "skills")
+        {
+            ViewState.SkillsExpanded = true;
+        }
+
         Navigation.NavigateTo($"/cv#{section}");
     }
 
-    protected override Task OnInitializedAsync() => LoadAsync();
+    protected override async Task OnInitializedAsync() 
+    {
+        await LoadAsync();
+
+        var section = new Uri(Navigation.Uri).Fragment;
+        if(section == "#skills") 
+        {
+            ViewState.SkillsExpanded = true;
+        }
+    }
 
     private async Task LoadAsync()
     {

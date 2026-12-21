@@ -98,4 +98,19 @@
     private SkillCatalog Catalog { get; set; } = null!;
 
     private static readonly (bool, string)[] SkillViews = [(false, "Competence areas"), (true, "Technology stacks")];
+
+    protected override void OnInitialized()
+    {
+        ViewState.StateChanged += OnStateChanged;
+    }
+
+    private void OnStateChanged(object? sender, EventArgs e)
+    {
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        ViewState.StateChanged -= OnStateChanged;
+    }
 }

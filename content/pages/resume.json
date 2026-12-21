@@ -11,11 +11,14 @@
     "highlightedSkills": [
         "C#",
         ".NET",
-        "Backend development",
-        "System Integration",
-        "Software Architecture",
-        "Product Engineering",
-        "Full-Stack Development"
+        "ASP.NET Core",
+        "Blazor",
+        "System Design",
+        "Domain Modelling",
+        "API Design",
+        "Distributed Systems",
+        "Developer Experience",
+        "AI-integrated Software Engineering"
     ],
     "companyProfiles": {
         "Solid Försäkring": {

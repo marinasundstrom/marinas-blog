@@ -20,6 +20,17 @@
         "Developer Experience",
         "AI-integrated Software Engineering"
     ],
+    "highlightedRoles": [
+        "software-engineer",
+        "software-developer",
+        "full-stack-developer",
+        "backend-developer",
+        "frontend-developer",
+        "system-integrator",
+        "software-architect",
+        "product-developer",
+        "consultant"
+    ],
     "companyProfiles": {
         "Solid Försäkring": {
             "description": "Solid Försäkring provides insurance through retail and other business partners. Customers can manage their policies through the Mina sidor portal."
@@ -1119,11 +1130,57 @@
             "startDate": "2020-05-01",
             "endDate": "2021-09-20",
             "roleAssignments": {
+                "software-developer": {
+                    "formallyAssigned": true,
+                    "performed": true,
+                    "description": "As the sole developer, I was responsible for designing, implementing and evolving the shared commerce platform and its associated client applications. I determined the technical approach and worked across the entire application stack.",
+                    "responsibilities": [
+                        {
+                            "description": "Develop and maintain the shared commerce and business management platform.",
+                            "actuallyHeld": true
+                        },
+                        {
+                            "description": "Determine the application architecture, technical approach and implementation.",
+                            "actuallyHeld": true
+                        },
+                        {
+                            "description": "Develop and integrate customer-facing websites and administration interfaces with the shared business platform.",
+                            "actuallyHeld": true
+                        }
+                    ],
+                    "contributions": [
+                        "Designed and implemented the platform's application architecture and business logic.",
+                        "Developed APIs and data models supporting multiple client applications.",
+                        "Introduced Git into the development workflow."
+                    ],
+                    "skills": [
+                        "C#",
+                        ".NET",
+                        "ASP.NET Core",
+                        "Blazor",
+                        "Full-Stack Development",
+                        "Software Architecture",
+                        "System Integration"
+                    ]
+                },
                 "product-developer": {
                     "performed": true,
-                    "description": "I worked directly with the owner to turn client needs into a shared commerce platform and websites for individual businesses.",
+                    "description": "I worked directly with the business owner to translate evolving client needs into product functionality, adapting the shared commerce platform to different business models and operational workflows.",
+                    "responsibilities": [
+                        {
+                            "description": "Translate business requirements into application functionality and domain models.",
+                            "actuallyHeld": true
+                        },
+                        {
+                            "description": "Adapt the platform and customer-facing experiences to the needs of individual businesses.",
+                            "actuallyHeld": true
+                        }
+                    ],
                     "skills": [
-                        "Product Engineering"
+                        "Product Engineering",
+                        "Requirements Engineering",
+                        "Domain Modelling",
+                        "User Experience"
                     ]
                 }
             },
@@ -1187,6 +1244,14 @@
                         }
                     },
                     "roleAssignments": {
+                        "backend-developer": {
+                            "performed": true,
+                            "description": "I implemented the business logic and the APIs that connected each client’s website to the platform.",
+                            "skills": [
+                                "ASP.NET Core",
+                                "REST APIs"
+                            ]
+                        },
                         "software-architect": {
                             "performed": true,
                             "formallyAssigned": false,
@@ -1194,14 +1259,6 @@
                             "skills": [
                                 "Software Architecture",
                                 "Domain Modelling"
-                            ]
-                        },
-                        "backend-developer": {
-                            "performed": true,
-                            "description": "I implemented the business logic and the APIs that connected each client’s website to the platform.",
-                            "skills": [
-                                "ASP.NET Core",
-                                "REST APIs"
                             ]
                         }
                     },

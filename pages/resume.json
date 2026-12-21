@@ -3772,6 +3772,7 @@
             "id": "raven",
             "influencedBy": {
                 "independent:c-micro": "With Raven I came back to something I first tried in C Micro, designing a language of my own and building a compiler for it.",
+                "independent:checkedexceptions": "Making exception contracts explicit in C# influenced how I approached error handling in Raven.",
                 "independent:vb-lite": "In VB Lite I worked on parsing expressions and reporting errors against the original source. I revisited both problems when building Raven’s compiler and developer tools."
             },
             "screenshots": [

@@ -3,7 +3,7 @@
 
 @{ var projectTypeLabel = ShowType ? Model.Type.Label() ?? FallbackType : null; }
 
-<details class="resume-item resume-project-item">
+<details class="resume-item resume-project-item resume-editorial-item">
     <summary class="resume-row" @onclick="() => ViewState.LoadedDetails.Add(NodeId)">
         @if (!string.IsNullOrWhiteSpace(Model.Logo))
         {
@@ -61,10 +61,12 @@
                     }
                 </span>
             }
+            <PerformedRoleLinks Assignments="@Model.RoleAssignments" />
             @if (!string.IsNullOrWhiteSpace(SelectionReason))
             {
                 <span class="selection-reason small text-body-secondary mt-1">@SelectionReason</span>
             }
+            <AppliedSkills Skills="@Model.Skills" Summary="true" />
             @if (StoryLink is { } story)
             {
                 <a class="selected-story small mt-1" href="@story.Url">
@@ -78,7 +80,6 @@
     {
         <div class="resume-detail">
             @{ var samples = Samples.GetValueOrDefault(NodeId) ?? []; }
-            <PerformedRoleLinks Assignments="@Model.RoleAssignments" />
             <WorkContexts Items="@Model.Contexts" />
 
             @if (!string.IsNullOrWhiteSpace(Model.Description))

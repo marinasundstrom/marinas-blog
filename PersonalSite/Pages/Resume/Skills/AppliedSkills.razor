@@ -3,33 +3,34 @@
     var keySkills = Skills.Where(skill => skill.Value.KeySkill).ToArray();
     var additionalSkills = Skills.Where(skill => !skill.Value.KeySkill).ToArray();
 
-    <section class="experience-detail-section">
+    if (Summary)
+    {
         @if (keySkills.Length > 0)
         {
-            <h6 class="detail-heading">
-                <ResumeSectionLabel Icon="star">@(IsRole ? "Key skills in this position" : "Key skills")</ResumeSectionLabel>
-            </h6>
-            @Tags(keySkills)
+            <span class="resume-tags resume-summary-skills" aria-label="Key skills">
+                @foreach (var (name, skill) in keySkills.Take(5))
+                {
+                    <ResumeSkillTag @key="name" Name="@name" Description="@skill.Description" />
+                }
+            </span>
         }
-
-        @if (additionalSkills.Length > 0)
+    }
+    else
+    {
+        var remaining = keySkills.Skip(5).Concat(additionalSkills).ToArray();
+        @if (remaining.Length > 0)
         {
-            <details open="@(keySkills.Length == 0)">
-                <summary class="section-toggle detail-heading">
-                    <ResumeSectionLabel Icon="layers">@(keySkills.Length > 0 ? "Additional skills" : "Skills") (@additionalSkills.Length)</ResumeSectionLabel>
-                    <span class="resume-chevron" aria-hidden="true"></span>
-                </summary>
-                @Tags(additionalSkills)
-            </details>
+            <section class="experience-detail-section">
+                <details open="@(keySkills.Length == 0)">
+                    <summary class="section-toggle detail-heading">
+                        <ResumeSectionLabel Icon="layers">@(keySkills.Length > 0 ? "Additional skills" : "Skills") (@remaining.Length)</ResumeSectionLabel>
+                        <span class="resume-chevron" aria-hidden="true"></span>
+                    </summary>
+                    @Tags(remaining)
+                </details>
+            </section>
         }
-
-        @if (Skills.Values.Any(skill => !string.IsNullOrWhiteSpace(skill.Description)))
-        {
-            <small class="text-muted">
-                Highlighted skills have notes for this @(IsRole ? "position" : "project"). Select ⓘ to preview or the skill name to explore.
-            </small>
-        }
-    </section>
+    }
 }
 
 @code {
@@ -38,6 +39,9 @@
 
     [Parameter]
     public bool IsRole { get; set; }
+
+    [Parameter]
+    public bool Summary { get; set; }
 
     private static RenderFragment Tags(IEnumerable<KeyValuePair<string, ExperienceSkill>> skills) =>
         @<div class="resume-tags">

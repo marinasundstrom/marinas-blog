@@ -8,7 +8,7 @@
     DateTime? endDate = experience.GetEndDate();
 }
 
-<details class="resume-item">
+<details class="resume-item resume-editorial-item">
     <summary class="resume-row" @onclick="() => ViewState.LoadedDetails.Add(CompetencyGraphBuilder.ExperienceId(Model))">
         @if (ShowLogo && !string.IsNullOrWhiteSpace(experience.CompanyLogo))
         {
@@ -50,10 +50,12 @@
                     <text> · </text><ResumeSectionLabel Icon="map-marker">@experience.Location</ResumeSectionLabel>
                 }
             </span>
+            <PerformedRoleLinks Assignments="@experience.RoleAssignments" />
             @if (!string.IsNullOrWhiteSpace(SelectionReason))
             {
                 <span class="selection-reason small text-body-secondary mt-1">@SelectionReason</span>
             }
+            <AppliedSkills Skills="@experience.Skills" Summary="true" />
             @if (StoryLink is { } story)
             {
                 <a class="selected-story small mt-1" href="@story.Url">
@@ -68,14 +70,6 @@
     @if (ViewState.LoadedDetails.Contains(CompetencyGraphBuilder.ExperienceId(Model)))
     {
         <div class="resume-detail">
-            @if (!string.IsNullOrWhiteSpace(experience.Link))
-            {
-                <a class="resume-org-link" href="@experience.Link" target="_blank" rel="noopener noreferrer">
-                    <ResumeSectionLabel Icon="browser">@experience.Company website</ResumeSectionLabel>
-                </a>
-            }
-
-            <PerformedRoleLinks Assignments="@experience.RoleAssignments" />
             <WorkContexts Items="@experience.Contexts" Industries="@experience.Industries" />
 
             @if (experience.LanguageSummary is { } languages)
@@ -90,6 +84,13 @@
                     <p class="small text-body-secondary mb-0">@experience.DepartureNote</p>
                 }
             </div>
+
+            @if (!string.IsNullOrWhiteSpace(experience.Link))
+            {
+                <a class="resume-org-link" href="@experience.Link" target="_blank" rel="noopener noreferrer">
+                    <ResumeSectionLabel Icon="browser">@experience.Company website</ResumeSectionLabel>
+                </a>
+            }
 
             @if (experience.HiringNote is { } hiring)
             {

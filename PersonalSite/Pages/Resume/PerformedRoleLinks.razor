@@ -1,13 +1,13 @@
 @{ var roles = Assignments.Where(pair => pair.Value.Performed == true && Catalog.ContainsKey(pair.Key)).ToArray(); }
 @if (roles.Length > 0)
 {
-    <div class="small mb-2">
-        <strong>Roles performed</strong>
+    <span class="resume-performed-roles">
+        <span class="resume-role-label">Roles:</span>
         @foreach (var (key, _) in roles)
         {
-            <a class="ms-2" href="@InteractiveCvPage.ArticleUrl($"role:{key}")">@Catalog[key].Name</a>
+            <a class="resume-role-link" href="@InteractiveCvPage.ArticleUrl($"role:{key}")">@Catalog[key].Name</a>
         }
-    </div>
+    </span>
 }
 
 @code {

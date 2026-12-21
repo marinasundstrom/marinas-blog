@@ -556,3 +556,59 @@
     .resume-page ::deep :is(.resume-meta, .resume-tag) { font-size: .8125rem; }
     .resume-page ::deep .resume-detail { font-size: .9375rem; }
 }
+
+/* Editorial experience and project entries: stable summary, lightweight disclosure. */
+.resume-page ::deep :is(.resume-editorial-item, .resume-group) + .resume-editorial-item,
+.resume-page ::deep .resume-editorial-item + :is(.resume-item, .resume-group) {
+    border-top: 1px solid var(--bs-border-color);
+}
+.resume-page ::deep .resume-editorial-item[open] {
+    margin-block: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.resume-page ::deep .resume-editorial-item[open] > .resume-row {
+    padding-inline: .35rem;
+    border-radius: 4px;
+}
+.resume-page ::deep .resume-editorial-item[open] > .resume-detail {
+    margin: 0 .35rem .85rem 1.05rem;
+    padding: .2rem 0 .25rem .85rem;
+    border-inline-start: 2px solid var(--bs-border-color);
+}
+.resume-page ::deep .resume-editorial-item > .resume-row {
+    align-items: flex-start;
+}
+.resume-page ::deep .resume-editorial-item > .resume-row > .resume-chevron {
+    margin-top: .5rem;
+}
+.resume-page ::deep .resume-summary-skills {
+    margin: .35rem 0 .15rem;
+    gap: .25rem;
+}
+.resume-page ::deep .resume-performed-roles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .15rem .5rem;
+    font-size: .75rem;
+    line-height: 1.5;
+}
+.resume-page ::deep .resume-role-label { color: var(--bs-secondary-color); }
+.resume-page ::deep .resume-role-link { color: var(--site-accent); }
+.resume-page ::deep .resume-editorial-item > .resume-detail > .experience-detail-section {
+    margin-bottom: .85rem;
+}
+.resume-page ::deep .resume-editorial-item > .resume-detail > .experience-detail-section:last-child {
+    margin-bottom: 0;
+}
+.resume-page ::deep .resume-editorial-item > .resume-detail .detail-heading {
+    margin: .65rem 0 .35rem;
+}
+@media (max-width: 575.98px) {
+    .resume-page ::deep .resume-editorial-item[open] > .resume-detail {
+        margin-inline-start: .65rem;
+        padding-inline-start: .65rem;
+    }
+}

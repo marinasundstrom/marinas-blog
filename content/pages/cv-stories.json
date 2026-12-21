@@ -684,6 +684,27 @@
             "A method can call int.Parse inside a try block and catch FormatException locally. In that case the caller still needs to account for OverflowException. I used Roslyn’s control-flow analysis to distinguish the exception caught inside the method from the one that could reach its caller."
         ]
     },
+    "making-errors-explicit": {
+        "title": "Making errors explicit, from C# to Raven",
+        "topics": [
+            "Error handling",
+            "Language design"
+        ],
+        "projects": [
+            "independent:checkedexceptions",
+            "independent:raven",
+            "independent:neoclr"
+        ],
+        "skills": [
+            "Programming language design"
+        ],
+        "paragraphs": [
+            "When I built CheckedExceptions, I wanted to see which exceptions a C# method could throw while I was writing the code that called it. The analyzer let me declare those exceptions on the method and see which ones I still needed to handle. That experience stayed with me when I started thinking about error handling in Raven.",
+            "Rust’s enums interested me because they can represent both a successful result and the different ways an operation can fail, with data specific to each case. I explored that idea through Raven’s own enums, looking at how it would read to call a method and handle its possible outcomes.",
+            "In neoCLR’s class library, which I write in Raven, I use Result to make success and failure explicit. A failure can carry an error value. When a method reports several kinds of failure, that value can be a union. Each case names one failure and can hold objects that give the caller more context about what happened.",
+            "When I design a method, I want its error union to list only the failures that method reports. A single JsonError case would tell me that something went wrong with JSON, but I’d still have to look elsewhere to find out which failures to handle. Naming those cases individually puts that information in the method’s return type."
+        ]
+    },
     "accounting-app-to-finance-app": {
         "title": "Designing the bookkeeping screen",
         "topics": [

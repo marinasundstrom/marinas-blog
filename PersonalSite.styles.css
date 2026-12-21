@@ -3395,6 +3395,62 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     .resume-page[b-duje4fbsg8]  :is(.resume-meta, .resume-tag) { font-size: .8125rem; }
     .resume-page[b-duje4fbsg8]  .resume-detail { font-size: .9375rem; }
 }
+
+/* Editorial experience and project entries: stable summary, lightweight disclosure. */
+.resume-page[b-duje4fbsg8]  :is(.resume-editorial-item, .resume-group) + .resume-editorial-item,
+.resume-page[b-duje4fbsg8]  .resume-editorial-item + :is(.resume-item, .resume-group) {
+    border-top: 1px solid var(--bs-border-color);
+}
+.resume-page[b-duje4fbsg8]  .resume-editorial-item[open] {
+    margin-block: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.resume-page[b-duje4fbsg8]  .resume-editorial-item[open] > .resume-row {
+    padding-inline: .35rem;
+    border-radius: 4px;
+}
+.resume-page[b-duje4fbsg8]  .resume-editorial-item[open] > .resume-detail {
+    margin: 0 .35rem .85rem 1.05rem;
+    padding: .2rem 0 .25rem .85rem;
+    border-inline-start: 2px solid var(--bs-border-color);
+}
+.resume-page[b-duje4fbsg8]  .resume-editorial-item > .resume-row {
+    align-items: flex-start;
+}
+.resume-page[b-duje4fbsg8]  .resume-editorial-item > .resume-row > .resume-chevron {
+    margin-top: .5rem;
+}
+.resume-page[b-duje4fbsg8]  .resume-summary-skills {
+    margin: .35rem 0 .15rem;
+    gap: .25rem;
+}
+.resume-page[b-duje4fbsg8]  .resume-performed-roles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .15rem .5rem;
+    font-size: .75rem;
+    line-height: 1.5;
+}
+.resume-page[b-duje4fbsg8]  .resume-role-label { color: var(--bs-secondary-color); }
+.resume-page[b-duje4fbsg8]  .resume-role-link { color: var(--site-accent); }
+.resume-page[b-duje4fbsg8]  .resume-editorial-item > .resume-detail > .experience-detail-section {
+    margin-bottom: .85rem;
+}
+.resume-page[b-duje4fbsg8]  .resume-editorial-item > .resume-detail > .experience-detail-section:last-child {
+    margin-bottom: 0;
+}
+.resume-page[b-duje4fbsg8]  .resume-editorial-item > .resume-detail .detail-heading {
+    margin: .65rem 0 .35rem;
+}
+@media (max-width: 575.98px) {
+    .resume-page[b-duje4fbsg8]  .resume-editorial-item[open] > .resume-detail {
+        margin-inline-start: .65rem;
+        padding-inline-start: .65rem;
+    }
+}
 /* /Pages/Resume/ResumeSectionLabel.razor.rz.scp.css */
 .section-label[b-o4cv3nw5iq] {
     display: inline-flex;

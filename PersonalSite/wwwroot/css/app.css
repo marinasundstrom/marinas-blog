@@ -475,3 +475,11 @@ hr {
 @media (max-width: 767.98px) {
   .graph-info .graph-specializations { grid-template-columns: minmax(0, 1fr); }
 }
+
+.resume-performed-roles {
+  padding-block-start: clamp(.375rem, 1vw, .625rem);
+}
+
+.selection-reason {
+  padding-block: clamp(.375rem, 1vw, .625rem);
+}

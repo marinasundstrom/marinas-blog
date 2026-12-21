@@ -2,7 +2,7 @@
 @if (roles.Length > 0)
 {
     <span class="resume-performed-roles">
-        <span class="resume-role-label">Roles:</span>
+        <span class="resume-role-label">Roles performed:</span>
         @foreach (var (key, _) in roles)
         {
             <a class="resume-role-link" href="@InteractiveCvPage.ArticleUrl($"role:{key}")">@Catalog[key].Name</a>

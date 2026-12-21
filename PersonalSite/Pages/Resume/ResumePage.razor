@@ -98,21 +98,27 @@
                                 </div>
                             </section>
                         }
-                        @if (heldRoles.Length > 0)
+                        @if (resume.HighlightedRoles.Length > 0)
                         {
-                            <section class="highlighted-skills" aria-labelledby="held-roles-heading">
-                                <h3 id="held-roles-heading"><ResumeSectionLabel Icon="briefcase">Role experience</ResumeSectionLabel></h3>
+                            <section class="highlighted-skills" aria-labelledby="role-experience-heading">
+                                <h3 id="role-experience-heading">
+                                    <ResumeSectionLabel Icon="briefcase">Role experience</ResumeSectionLabel>
+                                </h3>
                                 <div class="resume-tags">
-                                    @foreach (var key in heldRoles)
+                                    @foreach (var key in resume.HighlightedRoles)
                                     {
-                                        var role = resume.RoleCatalog[key];
-                                        <BadgeLink Kind="overview" Name="@role.Name" NodeId="@($"role:{key}")" Preview="@role.Description" />
+                                        if (resume.RoleCatalog.TryGetValue(key, out var role))
+                                        {
+                                            <BadgeLink Kind="overview"
+                                                    Name="@role.Name"
+                                                    NodeId="@($"role:{key}")"
+                                                    Preview="@role.Description" />
+                                        }
                                     }
                                 </div>
                             </section>
                         }
                         <ContextOverview Resume="@resume" />
-
                     </section>
                 </header>
 
@@ -261,7 +267,6 @@
         _ => "Employment and internships, excluding client assignments."
     };
 
-    private string[] heldRoles = [];
     private bool sectionsExpanded;
 
     private void JumpToSection(string section)
@@ -304,8 +309,6 @@
             stories = await storyTask;
             catalog = ViewState.Catalog ??= new SkillCatalog(data);
             var resume = data.Resume.Document;
-            heldRoles = resume.RoleAssignments().Where(pair => pair.Value.Performed == true)
-                .Select(pair => pair.Key).Distinct().OrderBy(key => resume.RoleCatalog[key].Name).ToArray();
             selectedRoles = resume.Experience
                 .Where(role => role.SelectedOrder.HasValue)
                 .OrderBy(role => role.SelectedOrder)

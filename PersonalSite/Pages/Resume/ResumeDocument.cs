@@ -51,6 +51,9 @@ public class ResumeDocument
     [JsonPropertyName("highlightedSkills")]
     public string[] HighlightedSkills { get; set; } = [];
 
+    [JsonPropertyName("highlightedRoles")]
+    public string[] HighlightedRoles { get; set; } = [];
+
     [JsonPropertyName("companyProfiles")]
     public Dictionary<string, CompanyProfile> CompanyProfiles { get; set; } = [];
 

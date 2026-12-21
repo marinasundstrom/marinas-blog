@@ -20,6 +20,17 @@
         "Developer Experience",
         "AI-integrated Software Engineering"
     ],
+    "highlightedRoles": [
+        "software-engineer",
+        "software-developer",
+        "full-stack-developer",
+        "backend-developer",
+        "frontend-developer",
+        "system-integrator",
+        "software-architect",
+        "product-developer",
+        "consultant"
+    ],
     "companyProfiles": {
         "Solid Försäkring": {
             "description": "Solid Försäkring provides insurance through retail and other business partners. Customers can manage their policies through the Mina sidor portal."

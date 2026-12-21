@@ -16,7 +16,7 @@ internal sealed class ResumeViewState
     public HashSet<string> LoadedDetails { get; } = [];
     public SkillCatalog? Catalog { get; set; }
     public bool ShowStacks { get; set; }
-    public bool SkillsExpanded { get; set; } = true;
+    public bool SkillsExpanded { get; set; } = false;
     public SkillSortMode SortMode { get; set; }
     public string TimelineUrl { get; set; } = Timeline.TimelinePage.CanonicalPath;
 }

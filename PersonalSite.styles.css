@@ -2600,6 +2600,13 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
 /* /Pages/Resume/ResumeContainer.razor.rz.scp.css */
 .resume-container[b-znm5ycdx5b] {
     --cv-reading-width: 57.5rem;
+    --cv-badge-height: 1.625rem;
+    --cv-badge-font-size: .8125rem;
+    --cv-badge-line-height: 1.4;
+    --cv-badge-padding-x: .5rem;
+    --cv-badge-padding-y: .15rem;
+    --cv-badge-radius: .3rem;
+    --cv-badge-action-width: 1.75rem;
 }
 
 /* Keep the footer below the viewport while sections are being built. */
@@ -2747,16 +2754,37 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     .resume-container:has(.explore-cv)[b-znm5ycdx5b] { max-width: none; padding: 0; }
 }
 
+/* Prominent summary badges when the desktop layout has room. */
+@media screen and (min-width: 1200px) {
+    .resume-container[b-znm5ycdx5b]  .resume-summary {
+        --cv-badge-height: 1.875rem;
+        --cv-badge-font-size: .875rem;
+        --cv-badge-padding-x: .625rem;
+        --cv-badge-padding-y: .25rem;
+        --cv-badge-action-width: 1.875rem;
+    }
+}
+
 /* Shared by BadgeLink and badges rendered inside the interactive article. */
 .resume-container[b-znm5ycdx5b]  .cv-badge {
     display: inline-flex;
+    align-items: stretch;
+    box-sizing: border-box;
+    min-width: 0;
     max-width: 100%;
-    font-size: .75rem;
+    min-height: var(--cv-badge-height);
+    font-size: var(--cv-badge-font-size);
     font-weight: 500;
-    line-height: 1.5;
+    line-height: var(--cv-badge-line-height);
     color: var(--bs-secondary-color);
     background: var(--bs-secondary-bg);
-    border-radius: .3rem;
+    border-radius: var(--cv-badge-radius);
+}
+
+.resume-container[b-znm5ycdx5b]  .cv-badge:not(:has(a, button)) {
+    align-items: center;
+    padding: var(--cv-badge-padding-y) var(--cv-badge-padding-x);
+    overflow-wrap: anywhere;
 }
 
 .resume-container[b-znm5ycdx5b]  .cv-badge.skill-note {
@@ -2767,13 +2795,14 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
 
 .resume-container[b-znm5ycdx5b]  .cv-badge.context { background: #d9efec; color: #155e58; }
 [data-bs-theme="dark"] .resume-container[b-znm5ycdx5b]  .cv-badge.context { background: #214643; color: #a4e3db; }
-.resume-container[b-znm5ycdx5b]  .cv-badge.overview { background: var(--site-tint); color: var(--site-accent); font-size: .85rem; }
-.resume-container[b-znm5ycdx5b]  .cv-badge.overview a { padding: .3rem .65rem; }
+.resume-container[b-znm5ycdx5b]  .cv-badge.overview { background: var(--site-tint); color: var(--site-accent); }
 
 .resume-container[b-znm5ycdx5b]  .cv-badge a, .resume-container[b-znm5ycdx5b]  .cv-badge button {
-    min-height: 1.625rem;
-    min-width: 1.625rem;
-    padding: .15rem .5rem;
+    box-sizing: border-box;
+    min-height: var(--cv-badge-height);
+    min-width: var(--cv-badge-height);
+    padding: var(--cv-badge-padding-y) var(--cv-badge-padding-x);
+    font: inherit;
     color: inherit;
     border-radius: inherit;
 }
@@ -2781,6 +2810,7 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
 .resume-container[b-znm5ycdx5b]  .cv-badge a {
     display: block;
     align-content: center;
+    flex: 1 1 auto;
     overflow-wrap: anywhere;
     text-decoration: none;
 }
@@ -2789,13 +2819,14 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 1.75rem;
+    flex: 0 0 auto;
+    min-width: var(--cv-badge-action-width);
     padding-inline: .35rem;
-    font-size: .85rem;
+    font-size: 1em;
     background: transparent;
     border: 0;
     border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-    border-radius: 0 .3rem .3rem 0;
+    border-radius: 0 var(--cv-badge-radius) var(--cv-badge-radius) 0;
 }
 
 .resume-container[b-znm5ycdx5b]  .cv-badge a:focus-visible, .resume-container[b-znm5ycdx5b]  .cv-badge button:focus-visible {
@@ -2809,12 +2840,6 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
 }
 
 .resume-container[b-znm5ycdx5b]  .cv-badge button[aria-expanded="true"] { background: color-mix(in srgb, currentColor 16%, transparent); }
-
-@media screen and (any-pointer: coarse) {
-    .resume-container[b-znm5ycdx5b]  .cv-badge { font-size: .8125rem; }
-    .resume-container[b-znm5ycdx5b]  .cv-badge a, .resume-container[b-znm5ycdx5b]  .cv-badge button { min-height: 2.75rem; min-width: 2.75rem; }
-    .resume-container[b-znm5ycdx5b]  .cv-badge button { font-size: 1rem; }
-}
 
 @media print {
     .resume-container[b-znm5ycdx5b]  .cv-badge button { display: none; }

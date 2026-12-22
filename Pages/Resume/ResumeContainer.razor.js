@@ -208,3 +208,13 @@ function attachBadgeNotes(container) {
         }
     };
 }
+
+// Called after Blazor has rendered the expanded section and closed the TOC.
+export async function scrollToSection(section) {
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    if (location.hash !== `#${section}`) return;
+    const target = document.getElementById(section);
+    if (target?.closest(".resume-page")) {
+        target.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+}

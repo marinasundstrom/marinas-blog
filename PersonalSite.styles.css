@@ -1261,6 +1261,14 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
 .graph-info[b-us0na7cjen]  .graph-work-entry p { font-size: .875rem; margin: .25rem 0 0; }
 .graph-info[b-us0na7cjen]  .graph-count { color: var(--bs-secondary-color); font-size: .8rem; font-weight: 400; }
 .graph-at-glance:not(:has(.graph-overview-group, .graph-visuals))[b-us0na7cjen] { display: none; }
+
+/* Keep the proficiency label and indicator aligned without relying on Razor whitespace. */
+.graph-info > header > .graph-proficiency[b-us0na7cjen] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .25rem .625rem;
+}
 /* /Pages/Resume/Graph/SkillGraph.razor.rz.scp.css */
 .skill-graph[b-jidc5tlazw] {
     min-width: 0;

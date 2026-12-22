@@ -2,7 +2,9 @@
     "software-engineer": {
         "name": "Software Engineer",
         "description": "Designs, builds and maintains software, weighing technical choices against how a system will be used and operated.",
-        "relatedRoles": ["software-developer"]
+        "relatedRoles": [
+            "software-developer"
+        ]
     },
     "software-developer": {
         "name": "Software Developer",
@@ -24,13 +26,20 @@
     "full-stack-developer": {
         "name": "Full-Stack Developer",
         "description": "Works across the user interface and the services that support it to deliver an application feature.",
-        "aliases": ["Full stack developer"],
-        "relatedRoles": ["frontend-developer", "backend-developer"]
+        "aliases": [
+            "Full stack developer"
+        ],
+        "relatedRoles": [
+            "frontend-developer",
+            "backend-developer"
+        ]
     },
     "system-integrator": {
         "name": "System Integrator",
         "description": "Connects existing systems so data and operations can cross their boundaries reliably.",
-        "aliases": ["Systems integrator"]
+        "aliases": [
+            "Systems integrator"
+        ]
     },
     "software-architect": {
         "name": "Software Architect",
@@ -39,7 +48,9 @@
     "technical-lead": {
         "name": "Technical Lead",
         "description": "Guides the technical work of a team and helps colleagues coordinate decisions and delivery.",
-        "aliases": ["Tech lead"]
+        "aliases": [
+            "Tech lead"
+        ]
     },
     "product-developer": {
         "name": "Product Developer",

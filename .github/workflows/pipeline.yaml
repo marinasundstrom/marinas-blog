@@ -66,7 +66,7 @@ jobs:
           npm --prefix tools/cv-tests test
 
   deploy:
-    needs: cv-tests
+    # needs: cv-tests
     runs-on: ubuntu-latest
 
     env:

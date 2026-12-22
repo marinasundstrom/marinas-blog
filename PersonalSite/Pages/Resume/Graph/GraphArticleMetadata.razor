@@ -21,7 +21,17 @@
         }
     </div>
 }
-@if (!string.IsNullOrWhiteSpace(Metadata)) { <div class="graph-meta">@Metadata</div> }
+@if (!string.IsNullOrWhiteSpace(Metadata) || !string.IsNullOrWhiteSpace(Location))
+{
+    <div class="graph-meta">
+        @Metadata
+        @if (!string.IsNullOrWhiteSpace(Location))
+        {
+            @if (!string.IsNullOrWhiteSpace(Metadata)) { <text> · </text> }
+            <span><i class="oi oi-map-marker" aria-hidden="true"></i> @Location</span>
+        }
+    </div>
+}
 @code {
     [Parameter, EditorRequired] public GraphNode Node { get; set; } = null!;
     [Parameter, EditorRequired] public CompetencyGraph Graph { get; set; } = null!;
@@ -30,5 +40,6 @@
     private GraphNode? Position => Parent?.Type == "experience" ? Parent : null;
     private GraphNode Owner => Position ?? Node;
     private string? CompanyName => Owner.Company;
-    private string Metadata => string.Join(" · ", new[] { Node.Category, Node.Type == "independent-project" ? null : Node.ProjectTypeLabel, Node.BusinessArea, Node.OpenSource ? "Open source" : null, Node.Period ?? Parent?.Period, Node.Article?.WorkArrangement, Node.Article?.Location }.Where(s => !string.IsNullOrWhiteSpace(s)));
+    private string? Location => Node.Article?.Location;
+    private string Metadata => string.Join(" · ", new[] { Node.Category, Node.Type == "independent-project" ? null : Node.ProjectTypeLabel, Node.BusinessArea, Node.OpenSource ? "Open source" : null, Node.Period ?? Parent?.Period, Node.Article?.WorkArrangement }.Where(s => !string.IsNullOrWhiteSpace(s)));
 }

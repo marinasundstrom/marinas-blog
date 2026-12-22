@@ -1588,7 +1588,7 @@
             "roleAssignments": {
                 "frontend-developer": {
                     "performed": true,
-                    "description": "I was brought in as a software developer with an expected role described as “web designer”: designing and developing the web application using modern .NET technologies, while another consultant was expected to develop stored procedures in the existing commerce database.",
+                    "description": "The owner’s initial division of development work defined my role as a “web designer”. I designed and developed the web application in modern .NET technologies, but discovering the purchase workflow and connecting it to existing systems extended the work beyond frontend development.",
                     "skills": [
                         "Blazor",
                         "Frontend development",
@@ -1603,7 +1603,7 @@
                 },
                 "full-stack-developer": {
                     "performed": true,
-                    "description": "I built the insurance website and explored how a new storefront could use the owner’s existing commerce database.",
+                    "description": "I designed and built the insurance storefront, took responsibility for BankID integration and explored how a new storefront could use the owner’s existing commerce database.",
                     "skills": [
                         "Blazor",
                         "ASP.NET Core",
@@ -1625,7 +1625,7 @@
                     "comment": "I worked with the business owner on the insurance purchase workflow."
                 },
                 "Defined technical responsibility": {
-                    "comment": "The initial division of work placed the web application with me and stored procedure development with another consultant."
+                    "comment": "The owner had defined the division of work in advance: I would develop the web application and another consultant would develop stored procedures. The actual work extended beyond that initial division."
                 }
             },
             "employmentType": "Contract",
@@ -1640,9 +1640,9 @@
             "startDate": "2020-02-01",
             "endDate": "2020-05-01",
             "description": "On a consulting assignment through ESSIQ, I built an insurance website in Blazor and prototyped a storefront for Nordengren AI’s existing sales database.",
-            "longDescription": "My final consulting assignment through ESSIQ was with Nordengren AI. The owner envisioned me as a “web designer”, responsible for designing and developing the web application using modern .NET technologies. Another consultant was expected to write stored procedures in the existing commerce database. In practice, the collaboration did not develop as I had hoped, as my expectations of how we would work together differed from the arrangement.\n\nI designed and built an insurance website in Blazor for one of the owner’s clients. Customers could browse policies, sign for their chosen cover with BankID and view their policies in My Pages.\n\nAlongside this work, I drew on my independent Coffee Shop project to build a new storefront over the existing commerce database. Demonstrating what I could build beyond the web interface prompted the owner to reconsider the original approach and pursue a new commerce platform, which I was subsequently hired to develop full-time.",
+            "longDescription": "My final consulting assignment through ESSIQ was with Nordengren AI. The business owner had a clearly defined plan for the roles he needed and how development work would be divided. Within that plan, he described my role as a “web designer”, responsible for designing and developing the web application using modern .NET technologies. Another consultant was expected to develop stored procedures in the existing commerce database. This division of responsibilities was the starting point for the assignment. In practice, our expectations of how the work would be carried out together differed.\n\nI designed and built an insurance storefront in Blazor for one of the owner’s clients, intended to connect to the existing database through stored procedures. Designing the application was itself a discovery process: I worked with the owner to understand the insurance purchase workflow and translate it into a customer-facing application. I also took responsibility for integrating BankID after the owner’s request for an additional consultant through ESSIQ had been declined. Customers could browse policies, sign for their chosen cover with BankID and view their policies in My Pages.\n\nAlongside this work, I drew on my independent Coffee Shop project to build a new storefront over the existing commerce database. Demonstrating what I could build beyond the web interface prompted the owner to reconsider the original approach and pursue a new commerce platform, which I was subsequently hired to develop full-time.",
             "hiringContext": {
-                "summary": "The owner had seen Showroom, an application I built to help consulting firms present their consultants. He brought me in through ESSIQ with the expectation that I would act as a “web designer”, developing the web application in modern .NET technologies while another consultant developed stored procedures in the existing commerce database.",
+                "summary": "The owner had seen Showroom, an application I built to help consulting firms present their consultants. He had already defined the roles he needed for his project and brought me in through ESSIQ as what he called a “web designer”, with responsibility for the web application while another consultant was expected to develop stored procedures.",
                 "personId": "person-03",
                 "involvement": "hiring-manager",
                 "project": "independent:showroom"
@@ -1675,7 +1675,7 @@
                         },
                         "system-integrator": {
                             "performed": true,
-                            "description": "I integrated BankID for policy signing and customer authentication.",
+                            "description": "I took responsibility for integrating BankID for policy signing and customer authentication after the request for an additional consultant was declined.",
                             "skills": [
                                 "BankID",
                                 "Authentication",
@@ -1684,7 +1684,7 @@
                         },
                         "product-developer": {
                             "performed": true,
-                            "description": "I worked with the business owner on the online insurance purchase flow and customer portal.",
+                            "description": "I worked with the business owner to discover and shape the insurance purchase workflow and translate it into a customer-facing storefront and self-service portal.",
                             "skills": [
                                 "Web Design",
                                 "User Experience",
@@ -1703,11 +1703,11 @@
                         "Greenfield development": {},
                         "Commerce platforms": {},
                         "Domain expert collaboration": {
-                            "comment": "I worked with the business owner on the insurance purchase workflow."
+                            "comment": "Designing the storefront involved discovering the insurance purchase workflow together with the business owner."
                         }
                     },
                     "description": "I designed and developed a Blazor application for purchasing insurance policies online, with BankID integration and a self-service portal for existing customers.",
-                    "longDescription": "I worked with the owner of Nordengren AI to design the online purchase flow for an insurance company. I built the screens in Blazor so customers could browse the available cover, choose a policy, enter the details it required and sign it with BankID.\n\nFor returning customers, I built Mina sidor (My Pages). Customers could sign in with BankID to see the policies they already held.",
+                    "longDescription": "I worked with the owner of Nordengren AI to design a storefront for one of his insurance clients. The application was intended to integrate with the existing database through stored procedures. Designing the storefront was itself a discovery process, involving understanding the insurance purchase workflow and working out how customers would interact with it.\n\nThe owner had previously approached ESSIQ about bringing in another consultant to integrate BankID, but the request was declined. I took on the integration myself. I built the screens in Blazor so customers could browse the available cover, choose a policy, enter the details it required and sign it with BankID.\n\nFor returning customers, I built Mina sidor (My Pages). Customers could sign in with BankID to see the policies they already held.",
                     "skills": {
                         ".NET": {},
                         "C#": {

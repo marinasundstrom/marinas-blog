@@ -269,29 +269,41 @@
 
     private bool sectionsExpanded;
 
+    private string? pendingSection;
+
     private void JumpToSection(string section)
     {
         sectionsExpanded = false;
-
-        Console.WriteLine(section);
 
         if (section == "skills")
         {
             ViewState.SkillsExpanded = true;
         }
 
-        Navigation.NavigateTo($"/cv#{section}");
+        pendingSection = section;
     }
 
-    protected override async Task OnInitializedAsync() 
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        await LoadAsync();
+        if (stage != Stage.Complete || pendingSection is not { } section)
+            return;
 
-        var section = new Uri(Navigation.Uri).Fragment;
-        if(section == "#skills") 
+        pendingSection = null;
+        Navigation.NavigateTo($"/cv#{section}");
+
+        await using var module = await JS.InvokeAsync<IJSObjectReference>(
+            "import", "./Pages/Resume/ResumeContainer.razor.js");
+        await module.InvokeVoidAsync("scrollToSection", section);
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (new Uri(Navigation.Uri).Fragment == "#skills")
         {
             ViewState.SkillsExpanded = true;
         }
+
+        await LoadAsync();
     }
 
     private async Task LoadAsync()

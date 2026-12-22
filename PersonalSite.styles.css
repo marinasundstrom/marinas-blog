@@ -1212,12 +1212,12 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
 .graph-info[b-us0na7cjen]  .graph-badge:hover { background: var(--skill-tag-hover); }
 .graph-info[b-us0na7cjen]  .graph-badge[data-kind="role"] { border-color: #93604088; background: color-mix(in srgb, #936040 12%, var(--bs-body-bg)); color: var(--bs-body-color); }
 .graph-info[b-us0na7cjen]  .graph-badge[data-kind="context"] { border-color: #32889988; background: color-mix(in srgb, #328899 12%, var(--bs-body-bg)); color: var(--bs-body-color); }
-.graph-kind-dot[b-us0na7cjen] { display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; background: #64748b; margin-inline-end: .4rem; }
-.graph-kind-dot[data-kind="skill"][b-us0na7cjen] { background: #5286c1; }
-.graph-kind-dot[data-kind="role"][b-us0na7cjen] { background: #936040; }
-.graph-kind-dot[data-kind="experience"][b-us0na7cjen] { background: #389782; }
-.graph-kind-dot[data-kind="project"][b-us0na7cjen] { background: #9575bd; }
-.graph-kind-dot[data-kind="independent-project"][b-us0na7cjen] { background: #c276a0; }
+.graph-info[b-us0na7cjen]  .graph-kind-dot { display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; background: #64748b; margin-inline-end: .4rem; }
+.graph-info[b-us0na7cjen]  .graph-kind-dot[data-kind="skill"] { background: #5286c1; }
+.graph-info[b-us0na7cjen]  .graph-kind-dot[data-kind="role"] { background: #936040; }
+.graph-info[b-us0na7cjen]  .graph-kind-dot[data-kind="experience"] { background: #389782; }
+.graph-info[b-us0na7cjen]  .graph-kind-dot[data-kind="project"] { background: #9575bd; }
+.graph-info[b-us0na7cjen]  .graph-kind-dot[data-kind="independent-project"] { background: #c276a0; }
 .graph-intro[b-us0na7cjen] { margin-block: .6rem; }
 .graph-detail-grid[b-us0na7cjen] { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem 1.5rem; margin-block: 1rem; align-items: start; }
 .graph-detail-grid[b-us0na7cjen]  .graph-group { border-top: 1px solid var(--site-rule); padding-block: .5rem; min-width: 0; }
@@ -1268,6 +1268,27 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
     align-items: center;
     flex-wrap: wrap;
     gap: .25rem .625rem;
+}
+
+/* Shared CV visual vocabulary; article layout and reading hierarchy are unchanged. */
+.graph-info[b-us0na7cjen]  .graph-kind-dot[data-kind="open-source"] { background: #d0793c; }
+.graph-info[b-us0na7cjen]  .graph-kind-dot[data-kind="educational-project"] { background: #72849e; }
+.graph-info[b-us0na7cjen]  .graph-kind-dot[data-kind="consulting-employment"] { background: #64748b; }
+.graph-info[b-us0na7cjen]  .graph-related-link .graph-kind-dot { width: .625rem; height: .625rem; }
+.graph-info[b-us0na7cjen]  .graph-tags[data-kind="role"] { gap: .3rem .75rem; align-items: baseline; }
+.graph-info[b-us0na7cjen]  .graph-role-link { color: var(--site-accent); font-size: var(--cv-badge-font-size, .875rem); }
+.graph-info[b-us0na7cjen]  .graph-industry {
+    display: inline-flex;
+    align-items: center;
+    border-radius: .3rem;
+    padding: .15rem .5rem;
+    color: var(--industry-tag-color);
+    background: var(--industry-tag-bg);
+    font-size: var(--cv-badge-font-size, .875rem);
+    font-weight: 500;
+}
+@media (any-pointer: coarse) {
+    .graph-info[b-us0na7cjen]  .graph-industry { min-height: 2.75rem; }
 }
 /* /Pages/Resume/Graph/SkillGraph.razor.rz.scp.css */
 .skill-graph[b-jidc5tlazw] {

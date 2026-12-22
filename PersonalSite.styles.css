@@ -1138,6 +1138,129 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
 .suggestion-meta[b-phcrecy9uz] { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: flex-start; gap: .2rem; }
 .suggestion-level[b-phcrecy9uz] { flex: 0 0 auto; display: inline-flex; align-items: center; }
 .suggestion-level[b-phcrecy9uz]  .skill-level-static { cursor: default; }
+/* /Pages/Resume/Graph/GraphArticle.razor.rz.scp.css */
+/* Native article layout. The wrapper anchors styles across Razor component boundaries. */
+.skill-graph[b-us0na7cjen] {
+    min-width: 0;
+    --article-heading: clamp(1.1rem, 2vw, 1.2rem);
+    --article-gap: clamp(1.25rem, 3vw, 2rem);
+}
+.graph-info[b-us0na7cjen] {
+    max-width: var(--cv-reading-width, 76rem);
+    margin: 2rem auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.graph-info[b-us0na7cjen]  h1 {
+    display: flex;
+    align-items: center;
+    gap: .4em;
+    margin: .35rem 0 .45rem;
+    font-size: clamp(1.6rem, 4vw, 2.15rem);
+    font-weight: 700;
+}
+.article-logo[b-us0na7cjen] { width: 1.25em; height: 1.25em; object-fit: contain; flex: none; border-radius: .18em; }
+.graph-kind[b-us0na7cjen], .graph-return[b-us0na7cjen] { font-size: .875rem; font-weight: 600; }
+.graph-kind[b-us0na7cjen] { color: var(--bs-secondary-color); margin-top: .5rem; }
+.graph-return[b-us0na7cjen] { display: inline-block; padding-block: .5rem; }
+.graph-info[b-us0na7cjen]  .graph-meta { color: var(--bs-secondary-color); font-size: .85rem; margin-block: .35rem; }
+.graph-info > header > .graph-meta[b-us0na7cjen] { font-size: .95rem; }
+.graph-info[b-us0na7cjen]  p { max-width: 74ch; line-height: 1.65; }
+.graph-info > header[b-us0na7cjen]  p { margin-block: .75rem; }
+.graph-summary[b-us0na7cjen] { font-weight: 600; }
+.graph-project-links[b-us0na7cjen] { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-block: .75rem; font-size: .9rem; }
+.graph-project-links:empty[b-us0na7cjen] { display: none; }
+.graph-info[b-us0na7cjen]  section { min-width: 0; margin-block: var(--article-gap); }
+.graph-info[b-us0na7cjen]  h2 { font-size: var(--article-heading); font-weight: 650; line-height: 1.35; margin-block: 0 .75rem; }
+.graph-info[b-us0na7cjen]  h3 { font-size: 1rem; }
+.graph-info[b-us0na7cjen]  .graph-contributions ul { padding-inline-start: 1.25rem; }
+.graph-info[b-us0na7cjen]  .graph-group > ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.graph-info[b-us0na7cjen]  .graph-group > ul > li { min-width: 0; padding-block: .65rem; border-top: 1px solid var(--site-rule); }
+.graph-info[b-us0na7cjen]  .graph-group > ul > li > a { font-weight: 600; }
+.graph-info[b-us0na7cjen]  .graph-group p { font-size: .9375rem; margin-block: .35rem; }
+.graph-info[b-us0na7cjen]  .graph-group details { margin-top: .5rem; font-size: .875rem; }
+.graph-info[b-us0na7cjen]  summary { cursor: pointer; color: var(--site-accent); font-weight: 600; }
+.graph-info[b-us0na7cjen]  details[open] > summary { margin-bottom: .5rem; }
+.graph-info[b-us0na7cjen]  .story-list { max-width: 74ch; border-top: 1px solid var(--site-rule); padding-top: var(--article-gap); }
+.graph-info[b-us0na7cjen]  .story-list h2 { font-size: var(--text-h3); }
+.graph-info[b-us0na7cjen]  .story-list p { margin-block: .65rem; }
+.graph-info[b-us0na7cjen]  .story-list h2[id] { scroll-margin-top: 1rem; }
+.graph-info[b-us0na7cjen]  .graph-work-samples ul { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.graph-info[b-us0na7cjen]  .graph-work-samples li { min-width: 0; }
+.graph-info[b-us0na7cjen]  .graph-work-samples a { font-weight: 600; }
+.graph-info[b-us0na7cjen]  .graph-work-samples p { margin: .25rem 0 0; font-size: .9375rem; }
+.graph-info[b-us0na7cjen]  .project-screenshots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; }
+.graph-info[b-us0na7cjen]  .project-screenshots img { display: block; width: 100%; height: auto; border: 1px solid var(--site-rule); border-radius: .4rem; }
+.graph-info[b-us0na7cjen]  .resume-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+@media (max-width: 767.98px) {
+    .graph-info[b-us0na7cjen] { margin-block: 1.25rem; }
+    .graph-info[b-us0na7cjen]  summary, .graph-return[b-us0na7cjen] { min-height: 44px; align-content: center; }
+}
+@media print {
+    .graph-info[b-us0na7cjen] { display: block; max-width: none; margin: 0; }
+    .graph-return[b-us0na7cjen] { display: none; }
+    .graph-info[b-us0na7cjen]  h2 { break-after: avoid; }
+    .graph-info[b-us0na7cjen]  .graph-group > ul > li { break-inside: avoid; }
+}
+
+/* Compact portfolio overview; narrative and evidence remain accessible below. */
+.graph-info[b-us0na7cjen] { display: block; margin-block: 1rem; }
+.graph-info[b-us0na7cjen]  .graph-overview-group { margin-block: .8rem; }
+.graph-info[b-us0na7cjen]  .graph-overview-group h2 { font-size: .9rem; margin-bottom: .35rem; }
+.graph-info[b-us0na7cjen]  .graph-tags { display: flex; flex-wrap: wrap; gap: .3rem; }
+.graph-info[b-us0na7cjen]  .graph-badge { display: inline-flex; align-items: center; gap: .3rem; padding: .18rem .55rem; border: 1px solid var(--skill-tag-border); background: var(--skill-tag-bg); color: var(--skill-tag-text); border-radius: .4rem; font-size: clamp(.78rem, 1.2vw, .9rem); line-height: 1.5; }
+.graph-info[b-us0na7cjen]  .graph-badge:hover { background: var(--skill-tag-hover); }
+.graph-info[b-us0na7cjen]  .graph-badge[data-kind="role"] { border-color: #93604088; background: color-mix(in srgb, #936040 12%, var(--bs-body-bg)); color: var(--bs-body-color); }
+.graph-info[b-us0na7cjen]  .graph-badge[data-kind="context"] { border-color: #32889988; background: color-mix(in srgb, #328899 12%, var(--bs-body-bg)); color: var(--bs-body-color); }
+.graph-kind-dot[b-us0na7cjen] { display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; background: #64748b; margin-inline-end: .4rem; }
+.graph-kind-dot[data-kind="skill"][b-us0na7cjen] { background: #5286c1; }
+.graph-kind-dot[data-kind="role"][b-us0na7cjen] { background: #936040; }
+.graph-kind-dot[data-kind="experience"][b-us0na7cjen] { background: #389782; }
+.graph-kind-dot[data-kind="project"][b-us0na7cjen] { background: #9575bd; }
+.graph-kind-dot[data-kind="independent-project"][b-us0na7cjen] { background: #c276a0; }
+.graph-intro[b-us0na7cjen] { margin-block: .6rem; }
+.graph-detail-grid[b-us0na7cjen] { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem 1.5rem; margin-block: 1rem; align-items: start; }
+.graph-detail-grid[b-us0na7cjen]  .graph-group { border-top: 1px solid var(--site-rule); padding-block: .5rem; min-width: 0; }
+.graph-detail-grid[b-us0na7cjen]  .graph-count { color: var(--bs-secondary-color); font-weight: 400; font-size: .8rem; }
+.graph-detail-grid[b-us0na7cjen]  .graph-contributions { grid-column: 1 / -1; margin-block: .5rem; }
+.graph-disclosure[b-us0na7cjen] { border-top: 1px solid var(--site-rule); padding-block: .65rem; }
+.graph-info[b-us0na7cjen]  .graph-media, .graph-info[b-us0na7cjen]  .graph-work-samples { margin-block: 1rem; }
+.graph-info[b-us0na7cjen]  .project-screenshots { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: .5rem; padding-bottom: .35rem; }
+.graph-info[b-us0na7cjen]  .project-screenshots a { flex: 0 0 clamp(8rem, 20vw, 13rem); }
+.graph-info[b-us0na7cjen]  .project-screenshots img { height: 6rem; object-fit: contain; background: var(--card-surface); }
+.graph-info[b-us0na7cjen]  .graph-work-samples ul { grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .5rem 1rem; }
+@media (max-width: 767.98px) { .graph-detail-grid[b-us0na7cjen] { grid-template-columns: minmax(0,1fr); } }
+
+/* Portfolio overview: shared CV badges, evidence alongside facts, not a TOC. */
+.graph-top-nav[b-us0na7cjen] { display:flex; justify-content:space-between; gap:1rem; }
+.graph-parent[b-us0na7cjen] { font-size:.9rem; margin-block:.25rem; }
+.graph-at-glance[b-us0na7cjen] { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem 2rem; align-items:start; border-block:1px solid var(--site-rule); padding-block:.75rem; margin-block:1rem; }
+.graph-facts[b-us0na7cjen], .graph-visuals[b-us0na7cjen] { min-width:0; }
+.graph-info[b-us0na7cjen]  .graph-overview-group h2 .oi { color:var(--site-accent); margin-inline-end:.3rem; }
+.graph-info[b-us0na7cjen]  .graph-more { margin-top:.4rem; font-size:.85rem; }
+.graph-info[b-us0na7cjen]  .graph-overview-group:first-child { margin-top:0; }
+.graph-info[b-us0na7cjen]  .graph-overview-group:last-child { margin-bottom:0; }
+.graph-info[b-us0na7cjen]  .graph-visuals section:first-child { margin-top:0; }
+.graph-info[b-us0na7cjen]  .graph-visuals .project-screenshots { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); overflow:visible; }
+.graph-info[b-us0na7cjen]  .graph-visuals .project-screenshots a:first-child { grid-column:1/-1; }
+.graph-info[b-us0na7cjen]  .graph-visuals .project-screenshots img { height:auto; aspect-ratio:16/10; object-fit:contain; }
+.graph-info[b-us0na7cjen]  .graph-visuals .project-screenshots a:first-child img { aspect-ratio:16/9; }
+.graph-info[b-us0na7cjen]  .story-list { max-width:none; padding-block:.7rem; }
+.graph-info[b-us0na7cjen]  .story-list p { max-width:74ch; }
+.graph-info[b-us0na7cjen]  .story-list:target { scroll-margin-top:var(--header-offset); }
+@media (min-width:992px) { .graph-at-glance:has(.graph-visuals)[b-us0na7cjen] { grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); } }
+@media print { .graph-top-nav[b-us0na7cjen] { display:none; } .graph-at-glance[b-us0na7cjen] { display:block; } }
+
+/* Context links and primary work, shared by company and experience pages. */
+.graph-info[b-us0na7cjen]  .graph-parent { font-size: .95rem; margin-block: .25rem; }
+.graph-info[b-us0na7cjen]  .graph-parent a { font-weight: 600; }
+.graph-info[b-us0na7cjen]  .graph-primary-work { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap: .75rem 1.5rem; }
+.graph-info[b-us0na7cjen]  .graph-work-group { margin-block: .75rem; min-width: 0; }
+.graph-info[b-us0na7cjen]  .graph-work-entry { border-top: 1px solid var(--site-rule); padding-block: .55rem; }
+.graph-info[b-us0na7cjen]  .graph-work-entry > a { font-weight: 600; }
+.graph-info[b-us0na7cjen]  .graph-work-entry p { font-size: .875rem; margin: .25rem 0 0; }
+.graph-info[b-us0na7cjen]  .graph-count { color: var(--bs-secondary-color); font-size: .8rem; font-weight: 400; }
+.graph-at-glance:not(:has(.graph-overview-group, .graph-visuals))[b-us0na7cjen] { display: none; }
 /* /Pages/Resume/Graph/SkillGraph.razor.rz.scp.css */
 .skill-graph[b-jidc5tlazw] {
     min-width: 0;

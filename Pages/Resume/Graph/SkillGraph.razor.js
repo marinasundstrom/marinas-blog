@@ -1077,8 +1077,9 @@ function articleReader(container, nodes, stories, routes) {
     article.id = "article";
     article.className = "graph-info";
     function open(id, hash = "") {
-        history.pushState({ ...history.state, cvReading: null, cvReturn: null, graphView: null }, "", nodes.get(id).articlePath + hash);
-        render();
+        const node = nodes.get(id);
+        if (!node) return;
+        return routes.navigate(node.articlePath + hash);
     }
     let mediaObserver;
     function render() {
@@ -1159,6 +1160,9 @@ export async function createGraph(container, data, canonicalPath, storyCatalog, 
     const routes = {
         current: () => byPath.get(currentPath()),
         includesPage: () => currentPath() === canonicalPath || !!routes.current(),
+        navigate(path) {
+            return owner.invokeMethodAsync("NavigateToArticle", path);
+        },
         notify(node) {
             if (!container.isConnected) return;
             const title = node?.type === "experience" && node.company ? node.label + " · " + node.company : node?.label;
@@ -1386,7 +1390,11 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         const route = routes.current();
         selectedId = route?.id ?? nodesById.get(p.get("node"))?.id ?? null;
         storyHash = route && location.hash.startsWith("#story-") ? location.hash : "";
-        readingArticle = !!route || (!!selectedId && nodesById.get(selectedId).type !== "story" && location.hash === "#article");
+        readingArticle = false;
+        if (selectedId && location.hash === "#article") {
+            const target = nodesById.get(selectedId);
+            if (target?.articlePath) location.replace(target.articlePath);
+        }
         displayMode = ["simple", "selected", "all"].includes(p.get("mode")) ? p.get("mode") : "selected";
         keySkillsOnly = p.get("key") === "1";
         for (const [set, keys, param] of [[enabledTypes, typeKeys, "types"], [enabledRelations, relationKeys, "relations"]]) {
@@ -1761,18 +1769,11 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
     }
 
     function openArticle(id, hash = "") {
-        cancelAnimationFrame(scrollFrame);
         const node = nodesById.get(id);
+        if (!node) return;
         if (node.type === "story") return openArticle(node.destination, node.hash);
-        storyHash = hash;
-        const changed = selectedId !== id;
-        selectedId = id;
-        readingArticle = true;
-        showSelection();
-        if (changed && enabledTypes.has(node.type)) {
-            followSelection();
-        }
-        if (!focusStory()) reveal(article, article.select("h1"));
+        saveView(window.scrollY);
+        return routes.navigate(node.articlePath + hash);
     }
 
     function reveal(target, focus = target) {

@@ -4221,6 +4221,7 @@
         },
         {
             "id": "raven",
+            "indexable": true,
             "influencedBy": {
                 "independent:c-micro": "With Raven I came back to something I first tried in C Micro, designing a language of my own and building a compiler for it.",
                 "independent:checkedexceptions": "Making exception contracts explicit in C# influenced how I approached error handling in Raven.",
@@ -4435,6 +4436,7 @@
         },
         {
             "id": "yourbrand",
+            "indexable": true,
             "influencedBy": {
                 "experience:Nordengren AI:2020-05-01:Senior Software Developer:project:0:Commerce and business platform": "What I learned about orders, subscriptions and invoicing at Nordengren AI shaped how I designed the sales and finance modules in YourBrand.",
                 "independent:point-of-sale": "Exploring how checkout services exchanged messages helped me decide to start the projects that became YourBrand."
@@ -4662,6 +4664,7 @@
         },
         {
             "id": "cloudshell",
+            "indexable": true,
             "screenshots": [
                 {
                     "src": "/assets/projects/cloudshell-api-dashboard.png",
@@ -4843,6 +4846,7 @@
         },
         {
             "id": "myservicebus",
+            "indexable": true,
             "influencedBy": {
                 "experience:Telavox:2023-03-27:Software Developer:project:1:GDPR data retention service": "When I started MyServiceBus, I wanted to recreate the messaging abstraction I had built for the GDPR data retention service at Telavox."
             },
@@ -7197,6 +7201,7 @@
         },
         {
             "id": "chatapp",
+            "indexable": true,
             "screenshots": [
                 {
                     "src": "/assets/projects/chatapp.png",

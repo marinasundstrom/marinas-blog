@@ -137,6 +137,10 @@ public class ExperienceProject
     [JsonPropertyName("current")]
     public bool Current { get; set; }
 
+    [JsonPropertyName("indexable")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Indexable { get; set; }
+
     [JsonPropertyName("selected")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool Selected { get; set; }

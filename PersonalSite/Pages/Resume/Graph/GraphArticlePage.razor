@@ -3,7 +3,7 @@
 @inject ResumeService Resumes
 @inject NavigationManager Navigation
 
-<PageMetadata Title="@(Node?.Label ?? "CV article")" Description="@(Node?.Summary ?? Node?.Description ?? "Explore professional experience and competencies.")" Canonical="@(Node?.ArticlePath ?? InteractiveCvPage.CanonicalPath)" NoIndex="true" />
+<PageMetadata Title="@(Node?.Label ?? "CV article")" Description="@(Node?.Summary ?? Node?.Description ?? "Explore professional experience and competencies.")" Canonical="@(Node?.ArticlePath ?? InteractiveCvPage.CanonicalPath)" NoIndex="@(Error is not null || Node?.Indexable != true)" />
 <ResumeContainer Title="Graph" CurrentPath="@InteractiveCvPage.CanonicalPath" HeaderPending="@(Data is null && Error is null)" HideTitle="true">
     <article class="sections resume-page">
         @if (Error is not null)

@@ -1185,6 +1185,20 @@
         {
             "title": "Senior Software Developer",
             "roleAssignments": {
+                "full-stack-developer": {
+                    "performed": true,
+                    "description": "As the sole developer, I developed functionality across the shared commerce platform and its client applications, from customer-facing websites and Blazor administration interfaces to ASP.NET Core APIs, business logic and data persistence. I adapted both frontend and backend functionality as client needs evolved.",
+                    "skills": [
+                        "C#",
+                        ".NET",
+                        "Blazor",
+                        "ASP.NET Core",
+                        "REST APIs",
+                        "Entity Framework Core",
+                        "SQL Server",
+                        "Full-Stack Development"
+                    ]
+                },
                 "frontend-developer": {
                     "performed": true,
                     "description": "As the sole developer in my full-time position, I built customer-facing websites and administration interfaces alongside the shared backend platform. This was a broader responsibility than the web-focused consulting assignment that preceded it.",
@@ -1315,19 +1329,27 @@
                 "System Integration": {},
                 "Domain Modelling": {},
                 "User Experience": {},
-                "Frontend development": {}
+                "Frontend development": {},
+                "REST APIs": {},
+                "Entity Framework Core": {},
+                "SQL Server": {}
             },
             "projects": [
                 {
                     "id": "0:Commerce and business platform",
                     "title": "Commerce and business management platform",
                     "roleAssignments": {
-                        "backend-developer": {
+                        "full-stack-developer": {
                             "performed": true,
-                            "description": "I implemented the business logic and the APIs that connected each client’s website to the platform.",
+                            "description": "As the sole developer, I worked across the entire application stack, developing the Blazor administration portal and customer-facing applications, ASP.NET Core APIs, business logic and persistence using Entity Framework Core and SQL Server.",
                             "skills": [
+                                "C#",
+                                "Blazor",
                                 "ASP.NET Core",
-                                "REST APIs"
+                                "REST APIs",
+                                "Entity Framework Core",
+                                "SQL Server",
+                                "Full-Stack Development"
                             ]
                         },
                         "software-architect": {
@@ -1386,7 +1408,7 @@
                             "comment": "I extended the shared platform as new client needs emerged."
                         }
                     },
-                    "description": "I designed and developed a shared commerce platform that handled customer records, orders, subscriptions, deliveries, payments and invoicing for multiple businesses.",
+                    "description": "As the sole developer, I designed and developed a shared commerce platform across its administration interface, APIs, business logic and persistence, supporting customer records, orders, subscriptions, deliveries, payments and invoicing for multiple businesses.",
                     "longDescription": "Each client had its own website, but orders placed on those sites went through the same platform. I designed the data models behind it and built the APIs that connected the sites to shared services for orders, deliveries, payments and invoicing.\n\nThe window-cleaning business needed to manage repeat visits as well as take bookings. We attached a subscription to the order so it could generate a delivery for each cleaning visit. When we built a website for a second cleaning company, its needs were different, so I adapted both the backend and the administration portal.\n\nThis was my first time applying Clean Architecture. I drew on ideas from Showroom and built the platform with ASP.NET Core, Entity Framework Core and SQL Server.",
                     "achievements": [
                         {
@@ -1449,7 +1471,11 @@
                         },
                         "System Integration": {},
                         "Requirements Engineering": {},
-                        "Product Engineering": {}
+                        "Product Engineering": {},
+                        "Full-Stack Development": {
+                            "description": "Developed the platform across its user interfaces, APIs, business logic and persistence.",
+                            "keySkill": true
+                        }
                     },
                     "businessArea": "Commerce & Business Operations"
                 },

@@ -397,6 +397,20 @@
                 "Title": "Documentation",
                 "Href": "https://learn.microsoft.com/dotnet/visual-basic/"
             }
+        },
+        "Ruby": {
+            "Description": "A dynamic general-purpose programming language.",
+            "Summary": "I used Ruby on Rails for the server-side logic of a cardiac rehabilitation prototype at BTH Innovation.",
+            "Contexts": [
+                "Professional"
+            ],
+            "RelatedSkills": {
+                "Ruby on Rails": {
+                    "Type": "Related"
+                }
+            },
+            "FirstDocumentedYear": 2011,
+            "LastDocumentedYear": 2012
         }
     },
     "Platforms and frameworks": {
@@ -1617,6 +1631,41 @@
                 "Title": "Website",
                 "Href": "https://cakephp.org/"
             }
+        },
+        "IdentityServer": {
+            "Description": "An identity provider framework for OpenID Connect and OAuth 2.0.",
+            "Summary": "I used IdentityServer as the identity provider for YourBrand.",
+            "Contexts": [
+                "Independent"
+            ],
+            "RelatedSkills": {
+                "Authentication": {
+                    "Type": "Related"
+                },
+                ".NET": {
+                    "Type": "Related"
+                }
+            }
+        },
+        "Ruby on Rails": {
+            "Description": "A web application framework written in Ruby.",
+            "Summary": "I built the management website, server-side logic and API for a cardiac rehabilitation prototype at BTH Innovation.",
+            "Contexts": [
+                "Professional"
+            ],
+            "RelatedSkills": {
+                "Ruby": {
+                    "Type": "Related"
+                },
+                "Web development": {
+                    "Type": "Related"
+                },
+                "API Design": {
+                    "Type": "Related"
+                }
+            },
+            "FirstDocumentedYear": 2011,
+            "LastDocumentedYear": 2012
         }
     },
     "System integration and messaging": {

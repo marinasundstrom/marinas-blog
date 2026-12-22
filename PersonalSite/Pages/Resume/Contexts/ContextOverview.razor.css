@@ -47,3 +47,23 @@ button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media print {
     button { display: none; }
 }
+
+/* Inherit summary spacing while retaining defaults in other views. */
+@media screen {
+    .context-overview {
+        margin-top: var(--cv-summary-group-space, 1.25rem);
+    }
+
+    .context-heading {
+        margin-bottom: var(--cv-summary-heading-space, .4rem);
+    }
+
+    ul {
+        gap: var(--cv-summary-badge-row-gap, .4rem) var(--cv-summary-badge-column-gap, .4rem);
+    }
+
+    h4 {
+        margin-top: var(--cv-summary-group-space, 1rem);
+        margin-bottom: var(--cv-summary-heading-space, .45rem);
+    }
+}

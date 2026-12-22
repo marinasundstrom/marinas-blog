@@ -954,6 +954,26 @@ button:focus-visible[b-re20822tzw] { outline: 2px solid currentColor; outline-of
 @media print {
     button[b-re20822tzw] { display: none; }
 }
+
+/* Inherit summary spacing while retaining defaults in other views. */
+@media screen {
+    .context-overview[b-re20822tzw] {
+        margin-top: var(--cv-summary-group-space, 1.25rem);
+    }
+
+    .context-heading[b-re20822tzw] {
+        margin-bottom: var(--cv-summary-heading-space, .4rem);
+    }
+
+    ul[b-re20822tzw] {
+        gap: var(--cv-summary-badge-row-gap, .4rem) var(--cv-summary-badge-column-gap, .4rem);
+    }
+
+    h4[b-re20822tzw] {
+        margin-top: var(--cv-summary-group-space, 1rem);
+        margin-bottom: var(--cv-summary-heading-space, .45rem);
+    }
+}
 /* /Pages/Resume/Contexts/WorkContexts.razor.rz.scp.css */
 .work-contexts[b-cjua6tlysx] {
     display: grid;
@@ -3635,6 +3655,140 @@ li div[b-si16pkfqm4]::first-letter { text-transform: uppercase; }
     .resume-page[b-duje4fbsg8]  .resume-editorial-item[open] > .resume-detail {
         margin-inline-start: .65rem;
         padding-inline-start: .65rem;
+    }
+}
+
+
+/* Full CV: separate semantic groups without increasing badge dimensions.
+   Scoped to this page so graph articles retain their own spacing. */
+@media screen {
+    .resume-page[b-duje4fbsg8] {
+        --cv-entry-space: .85rem;
+        --cv-group-space: .65rem;
+        --cv-detail-space: 1.05rem;
+        --cv-tag-gap: .35rem;
+    }
+
+    .resume-page[b-duje4fbsg8]  .resume-editorial-item > .resume-row {
+        padding-block: var(--cv-entry-space);
+    }
+
+    .resume-page[b-duje4fbsg8]  .resume-editorial-item .resume-performed-roles {
+        margin-top: .35rem;
+        row-gap: .25rem;
+    }
+
+    .resume-page[b-duje4fbsg8]  .resume-editorial-item .selection-reason {
+        padding-block: .2rem;
+    }
+
+    .resume-page[b-duje4fbsg8]  .resume-editorial-item .resume-summary-skills {
+        margin-block: .45rem .15rem;
+        gap: var(--cv-tag-gap);
+    }
+
+    .resume-page[b-duje4fbsg8]  .resume-editorial-item[open] > .resume-detail {
+        padding-block: .4rem .5rem;
+        margin-bottom: var(--cv-detail-space);
+    }
+
+    .resume-page[b-duje4fbsg8]  .resume-editorial-item > .resume-detail > .work-contexts {
+        row-gap: var(--cv-group-space);
+        margin-bottom: var(--cv-detail-space);
+    }
+
+    .resume-page[b-duje4fbsg8]  .resume-editorial-item > .resume-detail > .work-contexts dd,
+    .resume-page[b-duje4fbsg8]  .resume-editorial-item > .resume-detail .resume-tags {
+        gap: var(--cv-tag-gap);
+    }
+
+    .resume-page[b-duje4fbsg8]  .resume-editorial-item > .resume-detail > .experience-detail-section {
+        margin-bottom: var(--cv-detail-space);
+    }
+
+    .resume-page[b-duje4fbsg8]  .resume-editorial-item > .resume-detail > .experience-detail-section:last-child {
+        margin-bottom: 0;
+    }
+
+    .resume-page[b-duje4fbsg8]  .resume-editorial-item > .resume-detail .detail-heading {
+        margin-block: .75rem .5rem;
+    }
+
+    .resume-page[b-duje4fbsg8]  .resume-editorial-item > .resume-detail .section-toggle + .resume-tags {
+        margin-top: var(--cv-group-space);
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .resume-page[b-duje4fbsg8] {
+        --cv-entry-space: 1rem;
+        --cv-group-space: .75rem;
+        --cv-detail-space: 1.25rem;
+        --cv-tag-gap: .45rem;
+    }
+}
+
+@media screen and (max-width: 575.98px) {
+    .resume-page[b-duje4fbsg8] {
+        --cv-entry-space: .8rem;
+        --cv-group-space: .55rem;
+        --cv-detail-space: 1rem;
+        --cv-tag-gap: .35rem;
+    }
+
+    .resume-page[b-duje4fbsg8]  .resume-editorial-item[open] > .resume-detail {
+        margin-inline: .35rem 0;
+        padding-inline-start: .55rem;
+    }
+
+    /* Labels stack on mobile: keep each label close to its own badges. */
+    .resume-page[b-duje4fbsg8]  .resume-editorial-item > .resume-detail > .work-contexts {
+        row-gap: .25rem;
+    }
+
+    .resume-page[b-duje4fbsg8]  .resume-editorial-item > .resume-detail > .work-contexts dd + dt {
+        margin-top: .5rem;
+    }
+}
+
+/* Professional summary: prominent badges with responsive group spacing. */
+@media screen {
+    .resume-summary[b-duje4fbsg8] {
+        --cv-summary-group-space: 1.5rem;
+        --cv-summary-heading-space: .65rem;
+        --cv-summary-badge-row-gap: .45rem;
+        --cv-summary-badge-column-gap: .5rem;
+    }
+
+    .resume-summary .highlighted-skills[b-duje4fbsg8] {
+        margin-top: var(--cv-summary-group-space);
+    }
+
+    .resume-summary .highlighted-skills h3[b-duje4fbsg8] {
+        margin-bottom: var(--cv-summary-heading-space);
+    }
+
+    .resume-summary .highlighted-skills .resume-tags[b-duje4fbsg8] {
+        margin: 0;
+        gap: var(--cv-summary-badge-row-gap) var(--cv-summary-badge-column-gap);
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .resume-summary[b-duje4fbsg8] {
+        --cv-summary-group-space: 1.85rem;
+        --cv-summary-heading-space: .8rem;
+        --cv-summary-badge-row-gap: .6rem;
+        --cv-summary-badge-column-gap: .65rem;
+    }
+}
+
+@media screen and (max-width: 575.98px) {
+    .resume-summary[b-duje4fbsg8] {
+        --cv-summary-group-space: 1.25rem;
+        --cv-summary-heading-space: .5rem;
+        --cv-summary-badge-row-gap: .35rem;
+        --cv-summary-badge-column-gap: .4rem;
     }
 }
 /* /Pages/Resume/ResumeSectionLabel.razor.rz.scp.css */

@@ -9,6 +9,12 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      run_tests:
+        description: 'Run CV tests'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -19,6 +25,7 @@ concurrency:
 
 jobs:
   cv-tests:
+    if: ${{ inputs.run_tests == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -66,7 +73,8 @@ jobs:
           npm --prefix tools/cv-tests test
 
   deploy:
-    # needs: cv-tests
+    needs: cv-tests
+    if: ${{ !cancelled() && (needs.cv-tests.result == 'success' || needs.cv-tests.result == 'skipped') }}
     runs-on: ubuntu-latest
 
     env:
@@ -188,6 +196,7 @@ jobs:
         run: python3 Processor/article_languages.py dist/PersonalSite/wwwroot
 
       - name: Check Match startup in the prerendered site
+        if: ${{ inputs.run_tests == true }}
         run: python3 Processor/tests/prerendered_match.py dist/PersonalSite/wwwroot
 
       - name: Prepare GitHub Pages

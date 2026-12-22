@@ -1,0 +1,54 @@
+@using PersonalSite.Markdown
+<AwardList NodeId="@Node.Id" />
+@if (Node.Article?.Activities is { Length: > 0 } activities)
+{
+    <ActivityList Items="@activities" />
+}
+@foreach (var group in Node.Article?.RelatedActivities ?? [])
+{
+    <section><h2>@group.Title · Independent</h2><ActivityList Items="@group.Activities" /></section>
+}
+@if (Node.Article?.Courses is { Length: > 0 } courses)
+{
+    <section><h2>Courses</h2>
+        @foreach (var course in courses)
+        {
+            <div class="py-2">
+                <strong>@course.Title</strong>
+                @if (course.CurrentProficiency is { } level) { <span> · @level today</span> }
+                @if (course.Note is { } note) { <p>@note</p> }
+                <div class="resume-tags">
+                    @foreach (var skill in course.Skills ?? []) { <ResumeSkillTag Name="@skill" /> }
+                </div>
+            </div>
+        }
+    </section>
+}
+@if (Node.Article?.SpecializationHint is { } hint) { <p>@hint</p> }
+@if (Node.Article?.SpecializationPaths is { Length: > 0 } paths)
+{
+    <section><h2>Specialization paths</h2>
+        @foreach (var path in paths)
+        {
+            <p>
+                @foreach (var id in path)
+                {
+                    @if (Graph.Nodes.FirstOrDefault(n => n.Id == id) is { } related)
+                    {
+                        <a href="@related.ArticlePath">@related.Label</a><text> · </text>
+                    }
+                }
+            </p>
+        }
+    </section>
+}
+@if (Graph.CompanyAliases.TryGetValue(Node.Label, out var aliases) && aliases.Length > 0)
+{
+    <section><h2>Company names</h2><ul>
+        @foreach (var alias in aliases) { <li>@alias.Name @alias.Relationship</li> }
+    </ul></section>
+}
+@code {
+    [Parameter, EditorRequired] public GraphNode Node { get; set; } = null!;
+    [Parameter, EditorRequired] public CompetencyGraph Graph { get; set; } = null!;
+}

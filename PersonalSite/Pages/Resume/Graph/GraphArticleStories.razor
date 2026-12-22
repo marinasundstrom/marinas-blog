@@ -1,0 +1,31 @@
+@foreach (var entry in Data.Stories.Where(pair => Matches(pair.Value)))
+{
+    var story = entry.Value;
+    var perspective = story.Perspectives?.GetValueOrDefault(Node.Id);
+    <details class="story-list" id="@($"story-{entry.Key}")" open="@(IsTarget(entry.Key))">
+        <summary>@(perspective?.Title ?? story.Title)</summary>
+        @if (story.Period is not null) { <p class="graph-meta">@story.Period</p> }
+        @if (story.Topics is { Length: > 0 } topics) { <p class="graph-meta">@string.Join(" · ", topics)</p> }
+        @foreach (var paragraph in perspective?.Paragraphs ?? story.Paragraphs) { <p>@paragraph</p> }
+        @foreach (var id in (story.Experiences ?? []).Concat(story.Projects ?? []).Distinct().Where(id => id != Node.Id))
+        {
+            @if (Graph.Nodes.FirstOrDefault(n => n.Id == id) is { } related)
+            {
+                <p><a href="@($"{related.ArticlePath}#story-{entry.Key}")">@related.Label</a></p>
+            }
+        }
+        @if (story.Next is { } next && Data.Stories.TryGetValue(next, out var following))
+        {
+            var destination = Graph.Nodes.FirstOrDefault(n => (following.Projects ?? []).Contains(n.Id) || (following.Experiences ?? []).Contains(n.Id));
+            @if (destination is not null) { <p><a href="@($"{destination.ArticlePath}#story-{next}")">Next: @following.Title</a></p> }
+        }
+    </details>
+}
+@code {
+    [Parameter, EditorRequired] public GraphNode Node { get; set; } = null!;
+    [Parameter, EditorRequired] public InteractiveCvData Data { get; set; } = null!;
+    [Parameter, EditorRequired] public CompetencyGraph Graph { get; set; } = null!;
+    [Inject] private NavigationManager Navigation { get; set; } = null!;
+    private bool IsTarget(string id) => new Uri(Navigation.Uri).Fragment == $"#story-{id}";
+    private bool Matches(CvStory story) => (story.Experiences ?? []).Contains(Node.Id) || (story.Projects ?? []).Contains(Node.Id) || (Node.Type == "skill" && (story.Skills ?? []).Contains(Node.Label, StringComparer.OrdinalIgnoreCase));
+}

@@ -1,5 +1,6 @@
 @using Microsoft.JSInterop
 @implements IAsyncDisposable
+@inject NavigationManager Navigation
 @inject IJSRuntime JSRuntime
 
 <div class="skill-graph">
@@ -17,6 +18,12 @@
 
     [JSInvokable]
     public Task SetArticle(string? title, string? path) => ArticleChanged.InvokeAsync((title, path));
+
+    [JSInvokable]
+    public void NavigateToArticle(string path)
+    {
+        Navigation.NavigateTo(path, forceLoad: false);
+    }
 
     private ElementReference container;
     private IJSObjectReference? module;

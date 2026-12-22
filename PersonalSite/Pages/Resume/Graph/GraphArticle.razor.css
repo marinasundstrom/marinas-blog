@@ -1,0 +1,122 @@
+/* Native article layout. The wrapper anchors styles across Razor component boundaries. */
+.skill-graph {
+    min-width: 0;
+    --article-heading: clamp(1.1rem, 2vw, 1.2rem);
+    --article-gap: clamp(1.25rem, 3vw, 2rem);
+}
+.graph-info {
+    max-width: var(--cv-reading-width, 76rem);
+    margin: 2rem auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.graph-info ::deep h1 {
+    display: flex;
+    align-items: center;
+    gap: .4em;
+    margin: .35rem 0 .45rem;
+    font-size: clamp(1.6rem, 4vw, 2.15rem);
+    font-weight: 700;
+}
+.article-logo { width: 1.25em; height: 1.25em; object-fit: contain; flex: none; border-radius: .18em; }
+.graph-kind, .graph-return { font-size: .875rem; font-weight: 600; }
+.graph-kind { color: var(--bs-secondary-color); margin-top: .5rem; }
+.graph-return { display: inline-block; padding-block: .5rem; }
+.graph-info ::deep .graph-meta { color: var(--bs-secondary-color); font-size: .85rem; margin-block: .35rem; }
+.graph-info > header > .graph-meta { font-size: .95rem; }
+.graph-info ::deep p { max-width: 74ch; line-height: 1.65; }
+.graph-info > header ::deep p { margin-block: .75rem; }
+.graph-summary { font-weight: 600; }
+.graph-project-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-block: .75rem; font-size: .9rem; }
+.graph-project-links:empty { display: none; }
+.graph-info ::deep section { min-width: 0; margin-block: var(--article-gap); }
+.graph-info ::deep h2 { font-size: var(--article-heading); font-weight: 650; line-height: 1.35; margin-block: 0 .75rem; }
+.graph-info ::deep h3 { font-size: 1rem; }
+.graph-info ::deep .graph-contributions ul { padding-inline-start: 1.25rem; }
+.graph-info ::deep .graph-group > ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.graph-info ::deep .graph-group > ul > li { min-width: 0; padding-block: .65rem; border-top: 1px solid var(--site-rule); }
+.graph-info ::deep .graph-group > ul > li > a { font-weight: 600; }
+.graph-info ::deep .graph-group p { font-size: .9375rem; margin-block: .35rem; }
+.graph-info ::deep .graph-group details { margin-top: .5rem; font-size: .875rem; }
+.graph-info ::deep summary { cursor: pointer; color: var(--site-accent); font-weight: 600; }
+.graph-info ::deep details[open] > summary { margin-bottom: .5rem; }
+.graph-info ::deep .story-list { max-width: 74ch; border-top: 1px solid var(--site-rule); padding-top: var(--article-gap); }
+.graph-info ::deep .story-list h2 { font-size: var(--text-h3); }
+.graph-info ::deep .story-list p { margin-block: .65rem; }
+.graph-info ::deep .story-list h2[id] { scroll-margin-top: 1rem; }
+.graph-info ::deep .graph-work-samples ul { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.graph-info ::deep .graph-work-samples li { min-width: 0; }
+.graph-info ::deep .graph-work-samples a { font-weight: 600; }
+.graph-info ::deep .graph-work-samples p { margin: .25rem 0 0; font-size: .9375rem; }
+.graph-info ::deep .project-screenshots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; }
+.graph-info ::deep .project-screenshots img { display: block; width: 100%; height: auto; border: 1px solid var(--site-rule); border-radius: .4rem; }
+.graph-info ::deep .resume-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+@media (max-width: 767.98px) {
+    .graph-info { margin-block: 1.25rem; }
+    .graph-info ::deep summary, .graph-return { min-height: 44px; align-content: center; }
+}
+@media print {
+    .graph-info { display: block; max-width: none; margin: 0; }
+    .graph-return { display: none; }
+    .graph-info ::deep h2 { break-after: avoid; }
+    .graph-info ::deep .graph-group > ul > li { break-inside: avoid; }
+}
+
+/* Compact portfolio overview; narrative and evidence remain accessible below. */
+.graph-info { display: block; margin-block: 1rem; }
+.graph-info ::deep .graph-overview-group { margin-block: .8rem; }
+.graph-info ::deep .graph-overview-group h2 { font-size: .9rem; margin-bottom: .35rem; }
+.graph-info ::deep .graph-tags { display: flex; flex-wrap: wrap; gap: .3rem; }
+.graph-info ::deep .graph-badge { display: inline-flex; align-items: center; gap: .3rem; padding: .18rem .55rem; border: 1px solid var(--skill-tag-border); background: var(--skill-tag-bg); color: var(--skill-tag-text); border-radius: .4rem; font-size: clamp(.78rem, 1.2vw, .9rem); line-height: 1.5; }
+.graph-info ::deep .graph-badge:hover { background: var(--skill-tag-hover); }
+.graph-info ::deep .graph-badge[data-kind="role"] { border-color: #93604088; background: color-mix(in srgb, #936040 12%, var(--bs-body-bg)); color: var(--bs-body-color); }
+.graph-info ::deep .graph-badge[data-kind="context"] { border-color: #32889988; background: color-mix(in srgb, #328899 12%, var(--bs-body-bg)); color: var(--bs-body-color); }
+.graph-kind-dot { display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; background: #64748b; margin-inline-end: .4rem; }
+.graph-kind-dot[data-kind="skill"] { background: #5286c1; }
+.graph-kind-dot[data-kind="role"] { background: #936040; }
+.graph-kind-dot[data-kind="experience"] { background: #389782; }
+.graph-kind-dot[data-kind="project"] { background: #9575bd; }
+.graph-kind-dot[data-kind="independent-project"] { background: #c276a0; }
+.graph-intro { margin-block: .6rem; }
+.graph-detail-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem 1.5rem; margin-block: 1rem; align-items: start; }
+.graph-detail-grid ::deep .graph-group { border-top: 1px solid var(--site-rule); padding-block: .5rem; min-width: 0; }
+.graph-detail-grid ::deep .graph-count { color: var(--bs-secondary-color); font-weight: 400; font-size: .8rem; }
+.graph-detail-grid ::deep .graph-contributions { grid-column: 1 / -1; margin-block: .5rem; }
+.graph-disclosure { border-top: 1px solid var(--site-rule); padding-block: .65rem; }
+.graph-info ::deep .graph-media, .graph-info ::deep .graph-work-samples { margin-block: 1rem; }
+.graph-info ::deep .project-screenshots { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: .5rem; padding-bottom: .35rem; }
+.graph-info ::deep .project-screenshots a { flex: 0 0 clamp(8rem, 20vw, 13rem); }
+.graph-info ::deep .project-screenshots img { height: 6rem; object-fit: contain; background: var(--card-surface); }
+.graph-info ::deep .graph-work-samples ul { grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .5rem 1rem; }
+@media (max-width: 767.98px) { .graph-detail-grid { grid-template-columns: minmax(0,1fr); } }
+
+/* Portfolio overview: shared CV badges, evidence alongside facts, not a TOC. */
+.graph-top-nav { display:flex; justify-content:space-between; gap:1rem; }
+.graph-parent { font-size:.9rem; margin-block:.25rem; }
+.graph-at-glance { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem 2rem; align-items:start; border-block:1px solid var(--site-rule); padding-block:.75rem; margin-block:1rem; }
+.graph-facts, .graph-visuals { min-width:0; }
+.graph-info ::deep .graph-overview-group h2 .oi { color:var(--site-accent); margin-inline-end:.3rem; }
+.graph-info ::deep .graph-more { margin-top:.4rem; font-size:.85rem; }
+.graph-info ::deep .graph-overview-group:first-child { margin-top:0; }
+.graph-info ::deep .graph-overview-group:last-child { margin-bottom:0; }
+.graph-info ::deep .graph-visuals section:first-child { margin-top:0; }
+.graph-info ::deep .graph-visuals .project-screenshots { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); overflow:visible; }
+.graph-info ::deep .graph-visuals .project-screenshots a:first-child { grid-column:1/-1; }
+.graph-info ::deep .graph-visuals .project-screenshots img { height:auto; aspect-ratio:16/10; object-fit:contain; }
+.graph-info ::deep .graph-visuals .project-screenshots a:first-child img { aspect-ratio:16/9; }
+.graph-info ::deep .story-list { max-width:none; padding-block:.7rem; }
+.graph-info ::deep .story-list p { max-width:74ch; }
+.graph-info ::deep .story-list:target { scroll-margin-top:var(--header-offset); }
+@media (min-width:992px) { .graph-at-glance:has(.graph-visuals) { grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); } }
+@media print { .graph-top-nav { display:none; } .graph-at-glance { display:block; } }
+
+/* Context links and primary work, shared by company and experience pages. */
+.graph-info ::deep .graph-parent { font-size: .95rem; margin-block: .25rem; }
+.graph-info ::deep .graph-parent a { font-weight: 600; }
+.graph-info ::deep .graph-primary-work { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap: .75rem 1.5rem; }
+.graph-info ::deep .graph-work-group { margin-block: .75rem; min-width: 0; }
+.graph-info ::deep .graph-work-entry { border-top: 1px solid var(--site-rule); padding-block: .55rem; }
+.graph-info ::deep .graph-work-entry > a { font-weight: 600; }
+.graph-info ::deep .graph-work-entry p { font-size: .875rem; margin: .25rem 0 0; }
+.graph-info ::deep .graph-count { color: var(--bs-secondary-color); font-size: .8rem; font-weight: 400; }
+.graph-at-glance:not(:has(.graph-overview-group, .graph-visuals)) { display: none; }

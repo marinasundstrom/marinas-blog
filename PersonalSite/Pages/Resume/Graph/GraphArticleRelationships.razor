@@ -1,0 +1,37 @@
+@foreach (var group in Connections.GroupBy(x => Heading(x.Edge)).OrderBy(g => g.Key))
+{
+    <details class="graph-group" open="@(group.Any(x => x.Other.Type is "experience" or "project" or "independent-project" or "company") && group.Count() <= 4)">
+        <summary>@group.Key <span class="graph-count">@group.Count()</span></summary>
+        <ul>
+            @foreach (var item in group.OrderBy(x => x.Other.Label))
+            {
+                <li>
+                    <a class="graph-related-link" href="@item.Other.ArticlePath">@item.Other.Label →</a>
+                    @if (item.Other.Company is not null) { <span class="graph-meta"> · @item.Other.Company</span> }
+                    @if (item.Edge.KeySkill) { <KeySkillMarker /> }
+                    @if (item.Other.Period is not null) { <span class="graph-meta"> · @item.Other.Period</span> }
+                    @if (item.Edge.Description is not null) { <p>@item.Edge.Description</p> }
+                    @if (item.Edge.Assignment is { } assignment)
+                    {
+                        <GraphRoleAssignment Assignment="@assignment" />
+                    }
+                </li>
+            }
+        </ul>
+    </details>
+}
+@code {
+    [Parameter, EditorRequired] public GraphNode Node { get; set; } = null!;
+    [Parameter, EditorRequired] public CompetencyGraph Graph { get; set; } = null!;
+    private IEnumerable<(GraphEdge Edge, GraphNode Other)> Connections =>
+        from edge in Graph.Edges
+        where (edge.Source == Node.Id || edge.Target == Node.Id)
+         && !GraphWorkScope.IsPrimary(Node, edge)
+         && !(edge.Target == Node.Id && (edge.Type is "employment" or "assignment" or "consultancy" or "clientAssignment" or "contains"))
+         && !(edge.Source == Node.Id && (edge.Type == "applied" || edge.Type == "context" || edge.Type == "industry" || edge.Type == "roleSkill") && string.IsNullOrWhiteSpace(edge.Description))
+        join other in Graph.Nodes on (edge.Source == Node.Id ? edge.Target : edge.Source) equals other.Id
+        select (edge, other);
+    private string Heading(GraphEdge edge) => edge.RelationshipType is { } type && Graph.Relationships.TryGetValue(type, out var labels)
+        ? (edge.Source == Node.Id ? labels.Forward : labels.Reverse)
+        : GraphArticleLabels.Relationship(edge.Type, edge.Source == Node.Id);
+}

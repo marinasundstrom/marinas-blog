@@ -1,0 +1,34 @@
+@if (CompanyName is not null || Parent is not null)
+{
+    <div class="graph-parent">
+        @if (CompanyName is not null)
+        {
+            var label = Position is not null ? $"{Position.Label} at {CompanyName}" : CompanyName;
+            var target = Position ?? Find(Owner.CompanyId);
+            @if (target is not null) { <a href="@target.ArticlePath">@label</a> }
+            else { <span>@label</span> }
+            @if (Owner.Employer is { } employer)
+            {
+                var employment = Graph.Edges.Where(e => e.Type == "clientAssignment" && e.Target == Owner.Id).Select(e => Find(e.Source)).FirstOrDefault() ?? Find(Owner.EmployerId);
+                <text> · Via </text>
+                @if (employment is not null) { <a href="@employment.ArticlePath">@employer</a> }
+                else { <span>@employer</span> }
+            }
+        }
+        else if (Parent is { } parent)
+        {
+            <a href="@parent.ArticlePath">@parent.Label</a>
+        }
+    </div>
+}
+@if (!string.IsNullOrWhiteSpace(Metadata)) { <div class="graph-meta">@Metadata</div> }
+@code {
+    [Parameter, EditorRequired] public GraphNode Node { get; set; } = null!;
+    [Parameter, EditorRequired] public CompetencyGraph Graph { get; set; } = null!;
+    private GraphNode? Find(string? id) => Graph.Nodes.FirstOrDefault(n => n.Id == id);
+    private GraphNode? Parent => Graph.Edges.Where(e => e.Type == "contains" && e.Target == Node.Id).Select(e => Find(e.Source)).FirstOrDefault();
+    private GraphNode? Position => Parent?.Type == "experience" ? Parent : null;
+    private GraphNode Owner => Position ?? Node;
+    private string? CompanyName => Owner.Company;
+    private string Metadata => string.Join(" · ", new[] { Node.Category, Node.Type == "independent-project" ? null : Node.ProjectTypeLabel, Node.BusinessArea, Node.OpenSource ? "Open source" : null, Node.Period ?? Parent?.Period, Node.Article?.WorkArrangement, Node.Article?.Location }.Where(s => !string.IsNullOrWhiteSpace(s)));
+}

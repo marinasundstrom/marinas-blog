@@ -1,0 +1,35 @@
+@if (Items.Length > 0)
+{
+    <div class="graph-primary-work">
+        @foreach (var group in Items.GroupBy(x => Heading(x.Edge.Type)).OrderBy(g => g.Key == "Positions" ? 0 : g.Key == "Client assignments" ? 1 : 2))
+        {
+            var entries = group.OrderByDescending(x => x.Other.Current).ThenByDescending(x => x.Other.LastDate).ToArray();
+            <section class="graph-work-group">
+                <h2>@group.Key <span class="graph-count">@entries.Length</span></h2>
+                <div class="graph-work-list">
+                    @foreach (var item in entries.Take(4)) { @Entry(item.Other) }
+                </div>
+                @if (entries.Length > 4)
+                {
+                    <details class="graph-more"><summary>More (@(entries.Length - 4))</summary><div class="graph-work-list">
+                        @foreach (var item in entries.Skip(4)) { @Entry(item.Other) }
+                    </div></details>
+                }
+            </section>
+        }
+    </div>
+}
+@code {
+    [Parameter, EditorRequired] public GraphNode Node { get; set; } = null!;
+    [Parameter, EditorRequired] public CompetencyGraph Graph { get; set; } = null!;
+    private (GraphEdge Edge, GraphNode Other)[] Items => (from edge in Graph.Edges
+        where GraphWorkScope.IsPrimary(Node, edge)
+        join other in Graph.Nodes on edge.Target equals other.Id
+        select (edge, other)).ToArray();
+    private static string Heading(string type) => type switch { "employment" => "Positions", "assignment" or "clientAssignment" => "Client assignments", "consultancy" => "Consulting assignments", _ => "Projects" };
+    private RenderFragment Entry(GraphNode item) => @<div class="graph-work-entry">
+        <a href="@item.ArticlePath" class="graph-related-link">@item.Label@if (item.Company is not null && item.Company != Node.Label) { <text> · @item.Company</text> } →</a>
+        <div class="graph-meta">@string.Join(" · ", new[] { item.Category, item.Period, item.Employer is null ? null : "Via " + item.Employer }.Where(s => !string.IsNullOrWhiteSpace(s)))</div>
+        @if (!string.IsNullOrWhiteSpace(item.Description)) { <p>@item.Description</p> }
+    </div>;
+}

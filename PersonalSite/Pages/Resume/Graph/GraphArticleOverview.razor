@@ -1,0 +1,36 @@
+@foreach (var group in Items.GroupBy(x => x.Other.Type == "context" && x.Other.Category == "Software domain" ? "domain" : x.Other.Type).OrderBy(g => g.Key == "role" ? 0 : g.Key == "skill" ? 1 : 2))
+{
+    var ordered = group.OrderByDescending(x => x.Edge.KeySkill).ThenBy(x => x.Other.Label).ToArray();
+    var primary = group.Key == "skill" && ordered.Any(x => x.Edge.KeySkill) ? ordered.Where(x => x.Edge.KeySkill).ToArray() : ordered.Take(10).ToArray();
+    var remaining = ordered.Except(primary).ToArray();
+    <section class="graph-overview-group">
+        <h2><span class="oi oi-@Icon(group.Key)" aria-hidden="true"></span> @Heading(group.Key)</h2>
+        <div class="graph-tags">
+            @foreach (var item in primary) { <GraphNodeBadge Node="@item.Other" Edge="@item.Edge" /> }
+        </div>
+        @if (remaining.Length > 0)
+        {
+            <details class="graph-more"><summary>Additional @Heading(group.Key).ToLowerInvariant() (@remaining.Length)</summary><div class="graph-tags">
+                @foreach (var item in remaining) { <GraphNodeBadge Node="@item.Other" Edge="@item.Edge" /> }
+            </div></details>
+        }
+    </section>
+}
+@code {
+    [Parameter, EditorRequired] public GraphNode Node { get; set; } = null!;
+    [Parameter, EditorRequired] public CompetencyGraph Graph { get; set; } = null!;
+    private static string Heading(string kind) => kind switch { "skill" => "Skills used", "domain" => "Software domain", _ => GraphArticleLabels.Kind(kind) };
+    private static string Icon(string kind) => kind switch { "skill" => "layers", "role" => "briefcase", "domain" => "grid-three-up", "industry" => "globe", _ => "people" };
+    private IEnumerable<(GraphEdge Edge, GraphNode Other)> Items
+    {
+        get
+        {
+            var scope = GraphWorkScope.WorkIds(Node, Graph);
+            return
+        (from edge in Graph.Edges
+         where (edge.Source == Node.Id || (Node.Type is "company" or "experience" && scope.Contains(edge.Source) && edge.Type is ("applied" or "industry"))) && (edge.Type == "applied" || edge.Type == "roleSkill" || edge.Type == "context" || edge.Type == "industry" || (edge.Type == "roleAssignment" && edge.Assignment != null && edge.Assignment.Performed == true))
+         join other in Graph.Nodes on edge.Target equals other.Id
+         select (edge, other)).OrderByDescending(x => x.edge.KeySkill).DistinctBy(x => x.other.Id);
+        }
+    }
+}

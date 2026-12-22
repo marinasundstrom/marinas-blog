@@ -1,0 +1,12 @@
+@if (Node.Type == "skill")
+{
+    <ResumeSkillTag Name="@Node.Label" Description="@Edge.Description" />
+}
+else
+{
+    <BadgeLink Name="@Node.Label" NodeId="@Node.Id" Kind="@(Node.Type == "context" ? "context" : "overview")" Preview="@(Edge.Description ?? Node.Description ?? Node.Summary)" />
+}
+@code {
+    [Parameter, EditorRequired] public GraphNode Node { get; set; } = null!;
+    [Parameter, EditorRequired] public GraphEdge Edge { get; set; } = null!;
+}

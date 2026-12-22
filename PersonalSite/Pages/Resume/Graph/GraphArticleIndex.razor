@@ -1,0 +1,18 @@
+<details class="mt-3">
+    <summary>Browse CV articles</summary>
+    @foreach (var group in Graph.Nodes.GroupBy(n => n.Type).OrderBy(g => g.Key))
+    {
+        <section class="my-3">
+            <h2 class="h5">@GraphArticleLabels.Kind(group.Key)</h2>
+            <ul>
+                @foreach (var node in group.OrderBy(n => n.Label))
+                {
+                    <li><a href="@node.ArticlePath">@node.Label</a> @node.Company</li>
+                }
+            </ul>
+        </section>
+    }
+</details>
+@code {
+    [Parameter, EditorRequired] public CompetencyGraph Graph { get; set; } = null!;
+}

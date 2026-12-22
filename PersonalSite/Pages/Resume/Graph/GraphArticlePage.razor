@@ -1,0 +1,58 @@
+@page "/cv/graph/{Kind}/{Slug}"
+@using System.Text.Json
+@inject ResumeService Resumes
+@inject NavigationManager Navigation
+
+<PageMetadata Title="@(Node?.Label ?? "CV article")" Description="@(Node?.Summary ?? Node?.Description ?? "Explore professional experience and competencies.")" Canonical="@(Node?.ArticlePath ?? InteractiveCvPage.CanonicalPath)" NoIndex="true" />
+<ResumeContainer Title="Graph" CurrentPath="@InteractiveCvPage.CanonicalPath" HeaderPending="@(Data is null && Error is null)" HideTitle="true">
+    <article class="sections resume-page">
+        @if (Error is not null)
+        {
+            <p role="alert">@Error</p>
+            <button class="btn btn-outline-secondary" @onclick="LoadAsync">Retry</button>
+        }
+        else if (Data is null)
+        {
+            <p role="status">Loading article…</p>
+        }
+        else if (Node is null)
+        {
+            <h1>Article not found</h1>
+            <a href="/cv/graph">Browse CV graph</a>
+        }
+        else
+        {
+            <CascadingValue Value="@Data.Resume.Document.Awards">
+                <CascadingValue Value="@Catalog">
+                    <GraphArticle @key="Node.Id" Node="@Node" Graph="@(Graph!)" Data="@Data" />
+                </CascadingValue>
+            </CascadingValue>
+        }
+    </article>
+</ResumeContainer>
+@code {
+    [Parameter] public string? Kind { get; set; }
+    [Parameter] public string? Slug { get; set; }
+    private InteractiveCvData? Data;
+    private CompetencyGraph? Graph;
+    private GraphNode? Node;
+    private SkillCatalog? Catalog;
+    private string? Error;
+    protected override Task OnParametersSetAsync() => LoadAsync();
+    private async Task LoadAsync()
+    {
+        Error = null;
+        try
+        {
+            Data ??= await Resumes.LoadInteractiveAsync();
+            Catalog ??= new SkillCatalog(new ResumePageData(Data.Resume, string.Empty, new()));
+            Graph ??= CompetencyGraphBuilder.Build(Data.Resume.Document, Data.Resume.SkillAreas);
+            var path = $"/cv/graph/{Kind}/{Slug}";
+            Node = Graph.Nodes.FirstOrDefault(n => string.Equals(Uri.UnescapeDataString(n.ArticlePath), Uri.UnescapeDataString(path), StringComparison.OrdinalIgnoreCase));
+        }
+        catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException)
+        {
+            Error = "Unable to load the article. Please try again.";
+        }
+    }
+}

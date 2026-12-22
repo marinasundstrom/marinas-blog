@@ -1,0 +1,63 @@
+@using PersonalSite.Markdown
+<div class="skill-graph">
+    <article id="article" class="graph-info">
+        <header>
+            <nav class="graph-top-nav" aria-label="Portfolio navigation"><a class="graph-return" href="/cv">← CV</a><a class="graph-return" href="@($"/cv/graph?node={Uri.EscapeDataString(Node.Id)}")">View in graph →</a></nav>
+            <div class="graph-kind"><span class="graph-kind-dot" data-kind="@Node.Type"></span>@GraphArticleLabels.PageKind(Node)</div>
+            <h1>
+                @if (!string.IsNullOrWhiteSpace(Node.Logo)) { <img class="article-logo" src="@Node.Logo" alt="" /> }
+                <span>@Node.Label</span>
+            </h1>
+            <GraphArticleMetadata Node="@Node" Graph="@Graph" />
+            @if (Node.Level is > 0)
+            {
+                <p class="graph-meta">@Node.ProficiencyLabel @if (Node.Level is int level) { <SkillLevel Level="@level" Interactive="false" /> }</p>
+            }
+            @if (Node.Article?.ExperienceSummary is { } experience) { <p class="graph-summary">@experience</p> }
+            @if (Node.Article?.LanguageSummary is { } language) { <p>@language</p> }
+            @if (Node.RoleAliases is { Length: > 0 }) { <p>Also known as @string.Join(", ", Node.RoleAliases)</p> }
+            @if (Node.Article?.SkillAliases is { Length: > 0 } aliases) { <p>Also known as @string.Join(", ", aliases)</p> }
+            <div class="graph-project-links">
+                @if (SafeUrl(Node.Link)) { <a href="@Node.Link" target="_blank" rel="noopener noreferrer">@(Node.LinkTitle ?? "Website")</a> }
+                @if (SafeUrl(Node.Repository)) { <a href="@Node.Repository" target="_blank" rel="noopener noreferrer"><span class="oi oi-code" aria-hidden="true"></span> Repository</a> }
+                @if (Node.Article?.Reference is { } reference && SafeUrl(reference.Href)) { <a href="@reference.Href" target="_blank" rel="noopener noreferrer">@reference.Title</a> }
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Node.Description)) { <p class="graph-intro">@Node.Description</p> }
+        </header>
+        <div class="graph-at-glance">
+            <div class="graph-facts"><GraphArticleOverview Node="@Node" Graph="@Graph" /></div>
+            @if (Node.Screenshots is { Length: > 0 } || Data.Resume.Document.WorkSamples.ContainsKey(Node.Id))
+            { <aside class="graph-visuals"><GraphArticleEvidence Node="@Node" Data="@Data" /></aside> }
+        </div>
+        <GraphArticleWork Node="@Node" Graph="@Graph" />
+        @if (Node.Article?.Achievements is { Length: > 0 } achievements)
+        {
+            <section class="graph-contributions"><h2>Key contributions</h2><AchievementList Items="@achievements" /></section>
+        }
+        @if (HasDetail)
+        {
+        <details class="graph-disclosure" open>
+            <summary>Detailed description</summary>
+            @if (!string.IsNullOrWhiteSpace(Node.Article?.LongDescription) && Node.Article.LongDescription != Node.Description) { <MarkdownView Content="@Node.Article.LongDescription" /> }
+            @if (!string.IsNullOrWhiteSpace(Node.Summary) && Node.Summary != Node.Description)
+            {
+                <section><h2>My experience</h2><MarkdownView Content="@Node.Summary" /></section>
+            }
+            @if (Node.Article?.DepartureNote is { } departure) { <p class="small text-body-secondary">@departure</p> }
+            @if (Node.Article?.HiringNote is { } hiring) { <section class="graph-hiring"><h2>@hiring.Heading</h2><p>@hiring.Summary</p></section> }
+        </details>
+        }
+        <GraphArticleStories Node="@Node" Data="@Data" Graph="@Graph" />
+        <GraphArticleAdditional Node="@Node" Graph="@Graph" />
+        <div class="graph-detail-grid">
+            <GraphArticleRelationships Node="@Node" Graph="@Graph" />
+        </div>
+    </article>
+</div>
+@code {
+    [Parameter, EditorRequired] public GraphNode Node { get; set; } = null!;
+    [Parameter, EditorRequired] public CompetencyGraph Graph { get; set; } = null!;
+    [Parameter, EditorRequired] public InteractiveCvData Data { get; set; } = null!;
+    private bool HasDetail => (!string.IsNullOrWhiteSpace(Node.Article?.LongDescription) && Node.Article.LongDescription != Node.Description) || (!string.IsNullOrWhiteSpace(Node.Summary) && Node.Summary != Node.Description) || Node.Article?.DepartureNote is not null || Node.Article?.HiringNote is not null;
+    internal static bool SafeUrl(string? url) => Uri.TryCreate(url, UriKind.Absolute, out var uri) && (uri.Scheme == "http" || uri.Scheme == "https");
+}

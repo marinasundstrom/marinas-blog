@@ -1,0 +1,19 @@
+@if (Node.Screenshots is { Length: > 0 } screenshots)
+{
+    <section class="graph-media"><h2>Screenshots (@screenshots.Length)</h2><screenshot-gallery class="project-screenshots" role="group" aria-label="@(Node.Label + " screenshots")">
+        @foreach (var shot in screenshots) { <a href="@shot.Src" target="_blank" rel="noopener" aria-haspopup="dialog"><img src="@shot.Src" alt="@shot.Alt" loading="lazy" /></a> }
+    </screenshot-gallery></section>
+}
+@if (Data.Resume.Document.WorkSamples.TryGetValue(Node.Id, out var samples) && samples is not null)
+{
+    <section class="graph-work-samples"><h2>Work samples</h2><ul>
+        @foreach (var sample in samples)
+        {
+            <li><div><a href="@sample.Url" aria-haspopup="@(sample.Type == WorkSampleType.TechnicalVideo ? "dialog" : null)" target="_blank" rel="noopener noreferrer"><span class="oi oi-@sample.Icon" aria-hidden="true"></span> @sample.Title</a><p>@sample.Description</p></div></li>
+        }
+    </ul></section>
+}
+@code {
+    [Parameter, EditorRequired] public GraphNode Node { get; set; } = null!;
+    [Parameter, EditorRequired] public InteractiveCvData Data { get; set; } = null!;
+}

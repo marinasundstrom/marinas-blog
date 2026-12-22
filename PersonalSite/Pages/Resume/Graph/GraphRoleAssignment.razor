@@ -1,0 +1,23 @@
+@using PersonalSite.Pages.Resume.Experiences
+@if (Assignment.Description is not null) { <p>@Assignment.Description</p> }
+<p class="graph-meta">@string.Join(" · ", new[] { Status(Assignment.FormallyAssigned, "Formally assigned", "Not formally assigned"), Status(Assignment.Performed, "Performed", "Not performed"), Status(Assignment.EmergedInformally, "Emerged informally", "Did not emerge informally") }.Where(x => x is not null))</p>
+<details>
+    <summary>Assignment details</summary>
+    @if (Assignment.Scope is not null) { <strong>Scope</strong><p>@Assignment.Scope</p> }
+    @if (Assignment.Mandate is not null) { <strong>Mandate</strong><p>@Assignment.Mandate</p> }
+    @if (Assignment.Responsibilities is { } responsibilities)
+    {
+        <strong>Responsibilities</strong><ul>
+            @foreach (var responsibility in responsibilities)
+            {
+                <li>@responsibility.Description <div class="graph-meta">@Status(responsibility.FormallyAssigned, "Formally assigned", "Not formally assigned") · @Status(responsibility.ActuallyHeld, "Held in practice", "Not held in practice")</div><p>@responsibility.Explanation</p></li>
+            }
+        </ul>
+    }
+    @if (Assignment.Contributions is { } contributions) { <strong>Contributions</strong><ul>@foreach (var contribution in contributions) { <li>@contribution</li> }</ul> }
+    @if (Assignment.Skills is { } skills) { <strong>Skills applied in this role</strong><ul>@foreach (var skill in skills) { <li><a href="@InteractiveCvPage.ArticleUrl($"skill:{skill}")">@skill</a></li> }</ul> }
+</details>
+@code {
+    [Parameter, EditorRequired] public RoleAssignment Assignment { get; set; } = null!;
+    private static string? Status(bool? value, string yes, string no) => value is true ? yes : value is false ? no : null;
+}

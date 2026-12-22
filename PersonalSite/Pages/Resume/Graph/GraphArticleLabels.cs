@@ -2,6 +2,13 @@ namespace PersonalSite.Pages.Resume.Graph;
 
 internal static class GraphArticleLabels
 {
+    public static string MarkerKind(GraphNode node) => node.Type switch
+    {
+        "experience" when node.EmployerOnly => "consulting-employment",
+        "independent-project" when node.ProjectTypeLabel == "Educational project" => "educational-project",
+        "independent-project" when node.OpenSource => "open-source",
+        _ => node.Type
+    };
     public static string PageKind(GraphNode node) => node.Type switch
     {
         "experience" when node.Employer is not null => "Client assignment",

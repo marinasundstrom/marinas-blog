@@ -2,6 +2,14 @@
 {
     <ResumeSkillTag Name="@Node.Label" Description="@Edge.Description" />
 }
+else if (Node.Type == "role")
+{
+    <a class="graph-role-link" href="@Node.ArticlePath">@Node.Label</a>
+}
+else if (Node.Type == "industry")
+{
+    <a class="graph-industry" href="@Node.ArticlePath">@Node.Label</a>
+}
 else
 {
     <BadgeLink Name="@Node.Label" NodeId="@Node.Id" Kind="@(Node.Type == "context" ? "context" : "overview")" Preview="@(Edge.Description ?? Node.Description ?? Node.Summary)" />

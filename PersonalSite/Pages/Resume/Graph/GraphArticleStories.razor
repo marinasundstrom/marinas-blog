@@ -3,7 +3,7 @@
     var story = entry.Value;
     var perspective = story.Perspectives?.GetValueOrDefault(Node.Id);
     <details class="story-list" id="@($"story-{entry.Key}")" open="@(IsTarget(entry.Key))">
-        <summary>@(perspective?.Title ?? story.Title)</summary>
+        <summary><ResumeSectionLabel Icon="book">@(perspective?.Title ?? story.Title)</ResumeSectionLabel></summary>
         @if (story.Period is not null) { <p class="graph-meta">@story.Period</p> }
         @if (story.Topics is { Length: > 0 } topics) { <p class="graph-meta">@string.Join(" · ", topics)</p> }
         @foreach (var paragraph in perspective?.Paragraphs ?? story.Paragraphs) { <p>@paragraph</p> }

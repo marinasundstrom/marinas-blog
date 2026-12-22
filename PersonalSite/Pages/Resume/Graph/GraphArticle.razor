@@ -3,7 +3,7 @@
     <article id="article" class="graph-info">
         <header>
             <nav class="graph-top-nav" aria-label="Portfolio navigation"><a class="graph-return" href="/cv">← CV</a><a class="graph-return" href="@($"/cv/graph?node={Uri.EscapeDataString(Node.Id)}")">View in graph →</a></nav>
-            <div class="graph-kind"><span class="graph-kind-dot" data-kind="@Node.Type"></span>@GraphArticleLabels.PageKind(Node)</div>
+            <div class="graph-kind"><span class="graph-kind-dot" data-kind="@GraphArticleLabels.MarkerKind(Node)" aria-hidden="true"></span>@GraphArticleLabels.PageKind(Node)</div>
             <h1>
                 @if (!string.IsNullOrWhiteSpace(Node.Logo)) { <img class="article-logo" src="@Node.Logo" alt="" /> }
                 <span>@Node.Label</span>
@@ -24,8 +24,8 @@
             @if (Node.RoleAliases is { Length: > 0 }) { <p>Also known as @string.Join(", ", Node.RoleAliases)</p> }
             @if (Node.Article?.SkillAliases is { Length: > 0 } aliases) { <p>Also known as @string.Join(", ", aliases)</p> }
             <div class="graph-project-links">
-                @if (SafeUrl(Node.Link)) { <a href="@Node.Link" target="_blank" rel="noopener noreferrer">@(Node.LinkTitle ?? "Website")</a> }
-                @if (SafeUrl(Node.Repository)) { <a href="@Node.Repository" target="_blank" rel="noopener noreferrer"><span class="oi oi-code" aria-hidden="true"></span> Repository</a> }
+                @if (SafeUrl(Node.Link)) { <a href="@Node.Link" target="_blank" rel="noopener noreferrer"><ResumeSectionLabel Icon="browser">@(Node.LinkTitle ?? "Website")</ResumeSectionLabel></a> }
+                @if (SafeUrl(Node.Repository)) { <RepositoryLink Url="@Node.Repository" /> }
                 @if (Node.Article?.Reference is { } reference && SafeUrl(reference.Href)) { <a href="@reference.Href" target="_blank" rel="noopener noreferrer">@reference.Title</a> }
             </div>
             @if (!string.IsNullOrWhiteSpace(Node.Description)) { <p class="graph-intro">@Node.Description</p> }
@@ -38,7 +38,7 @@
         <GraphArticleWork Node="@Node" Graph="@Graph" />
         @if (Node.Article?.Achievements is { Length: > 0 } achievements)
         {
-            <section class="graph-contributions"><h2>Key contributions</h2><AchievementList Items="@achievements" /></section>
+            <section class="graph-contributions"><h2><ResumeSectionLabel Icon="task">Key contributions</ResumeSectionLabel></h2><AchievementList Items="@achievements" /></section>
         }
         @if (HasDetail)
         {
@@ -50,7 +50,7 @@
                 <section><h2>My experience</h2><MarkdownView Content="@Node.Summary" /></section>
             }
             @if (Node.Article?.DepartureNote is { } departure) { <p class="small text-body-secondary">@departure</p> }
-            @if (Node.Article?.HiringNote is { } hiring) { <section class="graph-hiring"><h2>@hiring.Heading</h2><p>@hiring.Summary</p></section> }
+            @if (Node.Article?.HiringNote is { } hiring) { <section class="graph-hiring"><h2><ResumeSectionLabel Icon="people">@hiring.Heading</ResumeSectionLabel></h2><p>@hiring.Summary</p></section> }
         </details>
         }
         <GraphArticleStories Node="@Node" Data="@Data" Graph="@Graph" />

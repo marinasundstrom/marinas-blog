@@ -6,7 +6,7 @@
             @foreach (var item in group.OrderBy(x => x.Other.Label))
             {
                 <li>
-                    <a class="graph-related-link" href="@item.Other.ArticlePath">@item.Other.Label →</a>
+                    <a class="graph-related-link" href="@item.Other.ArticlePath">@if (item.Other.Type is "experience" or "project" or "independent-project") { <span class="graph-kind-dot" data-kind="@GraphArticleLabels.MarkerKind(item.Other)" aria-hidden="true"></span> }@item.Other.Label →</a>
                     @if (item.Other.Company is not null) { <span class="graph-meta"> · @item.Other.Company</span> }
                     @if (item.Edge.KeySkill) { <KeySkillMarker /> }
                     @if (item.Other.Period is not null) { <span class="graph-meta"> · @item.Other.Period</span> }

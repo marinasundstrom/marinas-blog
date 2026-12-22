@@ -5,7 +5,7 @@
         {
             var entries = group.OrderByDescending(x => x.Other.Current).ThenByDescending(x => x.Other.LastDate).ToArray();
             <section class="graph-work-group">
-                <h2>@group.Key <span class="graph-count">@entries.Length</span></h2>
+                <h2><ResumeSectionLabel Icon='@(group.Key == "Projects" ? "code" : "briefcase")'>@group.Key</ResumeSectionLabel> <span class="graph-count">@entries.Length</span></h2>
                 <div class="graph-work-list">
                     @foreach (var item in entries.Take(4)) { @Entry(item.Other) }
                 </div>
@@ -28,7 +28,7 @@
         select (edge, other)).ToArray();
     private static string Heading(string type) => type switch { "employment" => "Positions", "assignment" or "clientAssignment" => "Client assignments", "consultancy" => "Consulting assignments", _ => "Projects" };
     private RenderFragment Entry(GraphNode item) => @<div class="graph-work-entry">
-        <a href="@item.ArticlePath" class="graph-related-link">@item.Label@if (item.Company is not null && item.Company != Node.Label) { <text> · @item.Company</text> } →</a>
+        <a href="@item.ArticlePath" class="graph-related-link"><span class="graph-kind-dot" data-kind="@GraphArticleLabels.MarkerKind(item)" aria-hidden="true"></span>@item.Label@if (item.Company is not null && item.Company != Node.Label) { <text> · @item.Company</text> } →</a>
         <div class="graph-meta">@string.Join(" · ", new[] { item.Category, item.Period, item.Employer is null ? null : "Via " + item.Employer }.Where(s => !string.IsNullOrWhiteSpace(s)))</div>
         @if (!string.IsNullOrWhiteSpace(item.Description)) { <p>@item.Description</p> }
     </div>;

@@ -4,13 +4,13 @@
     var primary = group.Key == "skill" && ordered.Any(x => x.Edge.KeySkill) ? ordered.Where(x => x.Edge.KeySkill).ToArray() : ordered.Take(10).ToArray();
     var remaining = ordered.Except(primary).ToArray();
     <section class="graph-overview-group">
-        <h2><span class="oi oi-@Icon(group.Key)" aria-hidden="true"></span> @Heading(group.Key)</h2>
-        <div class="graph-tags">
+        <h2><ResumeSectionLabel Icon="@Icon(group.Key)">@Heading(group.Key)</ResumeSectionLabel></h2>
+        <div class="graph-tags" data-kind="@group.Key">
             @foreach (var item in primary) { <GraphNodeBadge Node="@item.Other" Edge="@item.Edge" /> }
         </div>
         @if (remaining.Length > 0)
         {
-            <details class="graph-more"><summary>Additional @Heading(group.Key).ToLowerInvariant() (@remaining.Length)</summary><div class="graph-tags">
+            <details class="graph-more"><summary>Additional @Heading(group.Key).ToLowerInvariant() (@remaining.Length)</summary><div class="graph-tags" data-kind="@group.Key">
                 @foreach (var item in remaining) { <GraphNodeBadge Node="@item.Other" Edge="@item.Edge" /> }
             </div></details>
         }

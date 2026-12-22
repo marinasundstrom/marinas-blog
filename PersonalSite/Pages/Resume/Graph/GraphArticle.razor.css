@@ -120,3 +120,11 @@
 .graph-info ::deep .graph-work-entry p { font-size: .875rem; margin: .25rem 0 0; }
 .graph-info ::deep .graph-count { color: var(--bs-secondary-color); font-size: .8rem; font-weight: 400; }
 .graph-at-glance:not(:has(.graph-overview-group, .graph-visuals)) { display: none; }
+
+/* Keep the proficiency label and indicator aligned without relying on Razor whitespace. */
+.graph-info > header > .graph-proficiency {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .25rem .625rem;
+}

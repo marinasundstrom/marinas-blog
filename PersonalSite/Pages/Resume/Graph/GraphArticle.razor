@@ -11,7 +11,13 @@
             <GraphArticleMetadata Node="@Node" Graph="@Graph" />
             @if (Node.Level is > 0)
             {
-                <p class="graph-meta">@Node.ProficiencyLabel @if (Node.Level is int level) { <SkillLevel Level="@level" Interactive="false" /> }</p>
+                <p class="graph-meta graph-proficiency">
+                    <span>@Node.ProficiencyLabel</span>
+                    @if (Node.Level is int level)
+                    {
+                        <SkillLevel Level="@level" Interactive="false" />
+                    }
+                </p>
             }
             @if (Node.Article?.ExperienceSummary is { } experience) { <p class="graph-summary">@experience</p> }
             @if (Node.Article?.LanguageSummary is { } language) { <p>@language</p> }

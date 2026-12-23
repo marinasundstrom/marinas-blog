@@ -1317,6 +1317,18 @@ button:hover[b-phcrecy9uz], button[aria-selected="true"][b-phcrecy9uz] {
 @media (min-width: 992px) {
     .graph-visuals[b-us0na7cjen] { border-inline-start: 1px solid var(--site-rule); padding-inline-start: 1.25rem; }
 }
+
+/* Narrative hierarchy and compact application evidence. */
+.graph-info > header > .graph-intro[b-us0na7cjen] { font-size: clamp(1rem, 1.5vw, 1.125rem); line-height: 1.55; max-width: 74ch; }
+.graph-info[b-us0na7cjen]  .graph-stories .story-list { padding-block: .65rem; scroll-margin-top: calc(var(--header-offset, 4rem) + 1rem); }
+.graph-info[b-us0na7cjen]  .graph-stories .story-list:last-child { border-bottom: 1px solid var(--site-rule); }
+.graph-info[b-us0na7cjen]  .graph-application-group { margin-block: 1rem; }
+.graph-info[b-us0na7cjen]  .graph-application-group h3 { font-weight: 600; margin-bottom: .5rem; }
+.graph-info[b-us0na7cjen]  .graph-application-entry { border-top: 1px solid var(--site-rule); padding-block: .6rem; }
+.graph-info[b-us0na7cjen]  .graph-application-entry > a { font-weight: 600; }
+.graph-info[b-us0na7cjen]  .graph-application-entry p { margin: .25rem 0 0; font-size: .9375rem; }
+.graph-definition[b-us0na7cjen] { color: var(--bs-secondary-color); }
+.graph-definition p[b-us0na7cjen] { font-size: .95rem; }
 /* /Pages/Resume/Graph/SkillGraph.razor.rz.scp.css */
 .skill-graph[b-jidc5tlazw] {
     min-width: 0;

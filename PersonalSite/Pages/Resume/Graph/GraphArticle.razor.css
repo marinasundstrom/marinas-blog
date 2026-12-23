@@ -156,3 +156,15 @@
 @media (min-width: 992px) {
     .graph-visuals { border-inline-start: 1px solid var(--site-rule); padding-inline-start: 1.25rem; }
 }
+
+/* Narrative hierarchy and compact application evidence. */
+.graph-info > header > .graph-intro { font-size: clamp(1rem, 1.5vw, 1.125rem); line-height: 1.55; max-width: 74ch; }
+.graph-info ::deep .graph-stories .story-list { padding-block: .65rem; scroll-margin-top: calc(var(--header-offset, 4rem) + 1rem); }
+.graph-info ::deep .graph-stories .story-list:last-child { border-bottom: 1px solid var(--site-rule); }
+.graph-info ::deep .graph-application-group { margin-block: 1rem; }
+.graph-info ::deep .graph-application-group h3 { font-weight: 600; margin-bottom: .5rem; }
+.graph-info ::deep .graph-application-entry { border-top: 1px solid var(--site-rule); padding-block: .6rem; }
+.graph-info ::deep .graph-application-entry > a { font-weight: 600; }
+.graph-info ::deep .graph-application-entry p { margin: .25rem 0 0; font-size: .9375rem; }
+.graph-definition { color: var(--bs-secondary-color); }
+.graph-definition p { font-size: .95rem; }

@@ -1,0 +1,44 @@
+@if (Node.Type == "skill" || Node.Type == "role")
+{
+    var items = Applications.ToArray();
+    @if (items.Length > 0)
+    {
+        <section class="graph-applications">
+            <h2><ResumeSectionLabel Icon="briefcase">@(Node.Type == "skill" ? "Applications" : "Where I've worked in this role")</ResumeSectionLabel></h2>
+            @foreach (var group in items.GroupBy(x => x.Other.Type == "independent-project" ? "Independent projects" : x.Other.Type == "education" ? "Education" : "Professional experience").OrderBy(g => g.Key == "Professional experience" ? 0 : g.Key == "Independent projects" ? 1 : 2))
+            {
+                var ordered = group.OrderByDescending(x => x.Edge.KeySkill).ThenByDescending(x => !string.IsNullOrWhiteSpace(x.Edge.Description ?? x.Edge.Assignment?.Description)).ThenByDescending(x => x.Other.LastDate).ThenBy(x => x.Other.Label).ToArray();
+                <div class="graph-application-group">
+                    <h3>@group.Key <span class="graph-count">@ordered.Length</span></h3>
+                    @foreach (var item in ordered.Take(4)) { @Entry(item) }
+                    @if (ordered.Length > 4)
+                    {
+                        <details class="graph-more"><summary>Show all remaining (@(ordered.Length - 4))</summary>
+                            @foreach (var item in ordered.Skip(4)) { @Entry(item) }
+                        </details>
+                    }
+                </div>
+            }
+        </section>
+    }
+}
+@code {
+    [Parameter, EditorRequired] public GraphNode Node { get; set; } = null!;
+    [Parameter, EditorRequired] public CompetencyGraph Graph { get; set; } = null!;
+    internal static bool IsApplication(GraphNode node, GraphEdge edge) => edge.Target == node.Id &&
+        (node.Type == "skill" && edge.Type is ("applied" or "studied") || node.Type == "role" && edge.Type == "roleAssignment" && edge.Assignment?.Performed == true);
+    private IEnumerable<(GraphEdge Edge, GraphNode Other)> Applications =>
+        from edge in Graph.Edges
+        where IsApplication(Node, edge)
+        join other in Graph.Nodes on edge.Source equals other.Id
+        select (edge, other);
+    private RenderFragment Entry((GraphEdge Edge, GraphNode Other) item) => @<div class="graph-application-entry">
+        <a href="@item.Other.ArticlePath">@item.Other.Label</a>
+        @if (item.Edge.KeySkill) { <KeySkillMarker /> }
+        @{ var parent = Graph.Edges.Where(e => e.Type == "contains" && e.Target == item.Other.Id).Select(e => Graph.Nodes.FirstOrDefault(n => n.Id == e.Source)).FirstOrDefault();
+           var metadata = string.Join(" · ", new[] { item.Other.Company ?? parent?.Company, item.Other.Period ?? parent?.Period }.Where(x => !string.IsNullOrWhiteSpace(x))); }
+        @if (metadata.Length > 0) { <div class="graph-meta">@metadata</div> }
+        @if ((item.Edge.Description ?? item.Edge.Assignment?.Description) is { } note && !string.IsNullOrWhiteSpace(note)) { <p>@note</p> }
+        @if (item.Edge.Assignment is { } assignment) { <details class="graph-more"><summary>Role details</summary><GraphRoleAssignment Assignment="@assignment" /></details> }
+    </div>;
+}

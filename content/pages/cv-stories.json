@@ -21,20 +21,20 @@
         "paragraphs": [
             "When I rewrote Österlentracker’s SMS service in C#, I ported a task queue from JavaScript to handle outgoing messages. I used Mono to run the service on Linux on my Raspberry Pi and sent AT commands to the GSM modem over a serial connection.",
             "One day, the person running Österlentracker asked me how many text messages we’d sent on a particular occasion. I couldn’t tell him. I’d kept the logs in the same folder as the application and had accidentally deleted them.",
-            "That question has stayed with me. It taught me to keep logs separate from the application and to think about which numbers someone might want to look up later."
+            "The incident made me reconsider where I stored application logs and which message counts I needed to retain."
         ],
         "perspectives": {
             "independent:osterlentracker-sms": {
-                "title": "How many messages did we send?",
+                "title": "SMS logging and message counts",
                 "paragraphs": [
                     "One day, the person running Österlentracker asked me how many text messages we’d sent on a particular occasion. I couldn’t tell him. I’d kept the logs in the same folder as the application and had accidentally deleted them.",
-                    "That question has stayed with me. It taught me to keep logs separate from the application and to think about which numbers someone might want to look up later."
+                    "The incident made me reconsider where I stored application logs and which message counts I needed to retain."
                 ]
             }
         }
     },
     "osterlentracker-community-prototype": {
-        "title": "Why we kept rewriting Österlentracker",
+        "title": "Experimental rewrites of Österlentracker",
         "topics": [
             "Prototyping",
             "Technology choices"
@@ -66,7 +66,7 @@
         }
     },
     "tplink-refactoring": {
-        "title": "A refactoring that never made it into Git",
+        "title": "Uncommitted refactoring of the TP-Link client",
         "topics": [
             "Refactoring"
         ],
@@ -83,7 +83,7 @@
         ]
     },
     "hsb-standardisation": {
-        "title": "Learning to appreciate standardisation",
+        "title": "Shared service conventions at HSB",
         "topics": [
             "Standardisation",
             "Cross-team collaboration"
@@ -92,13 +92,13 @@
             "experience:HSB:2022-04-20:Software Developer"
         ],
         "paragraphs": [
-            "I remember finding the uniform structure of the services somewhat repetitive. Over time, I came to appreciate the value of that consistency in a project involving several development teams.",
+            "I initially found the uniform structure of the services repetitive. Over time, I came to appreciate the consistency across the development teams.",
             "When services follow a recognisable structure, it becomes easier for developers to move between them and understand where things belong.",
             "Looking back at YourBrand, I can see how I gradually adopted some of those same conventions myself."
         ]
     },
     "yourbrand-local-development": {
-        "title": "How much of a distributed system can I run locally?",
+        "title": "Local development of distributed services",
         "topics": [
             "Developer experience",
             "Local development"
@@ -120,21 +120,21 @@
         ],
         "perspectives": {
             "experience:HSB:2022-04-20:Software Developer:project:0:Apartment ownership transfer": {
-                "title": "Debugging a service across team boundaries",
+                "title": "Debugging messages in the shared test environment",
                 "paragraphs": [
                     "When I helped colleagues debug an ownership transfer, we could run our service on a laptop. To follow the messages it exchanged with other teams’ services, we still had to connect to Azure Service Bus in the shared test environment. We also depended on the data available there.",
                     "That experience stayed with me. In my own YourBrand project, I wanted to be able to follow a message all the way from one service to the next on my machine."
                 ]
             },
             "independent:yourbrand": {
-                "title": "Running the services together on my laptop",
+                "title": "Local services with Docker Compose",
                 "paragraphs": [
                     "On a consulting assignment, I’d needed access to a shared test environment to debug messages between services. In YourBrand, I wanted to do that work on my laptop.",
                     "I used Docker Compose to start the services and their dependencies, including RabbitMQ. With service discovery, the services could find one another. I could follow a message from the code that sent it to the handler that received it, all on the same machine."
                 ]
             },
             "independent:yourbrand-cloud": {
-                "title": "Keeping the store runnable without Azure",
+                "title": "Local and Azure message brokers",
                 "paragraphs": [
                     "I already had a local setup for YourBrand with RabbitMQ running in Docker. When I moved the storefront to Azure, I wanted to try Azure Service Bus and still be able to work on the store with the cloud environment shut down.",
                     "MassTransit let me choose the message broker when I configured each service. I could step through a message handler locally with RabbitMQ and run the same code in Azure with Service Bus."
@@ -148,7 +148,7 @@
         ]
     },
     "yourbrand-cart-scaling": {
-        "title": "Deciding when to start a service",
+        "title": "Service activation and scaling in Azure Container Apps",
         "topics": [
             "System design",
             "Cloud scaling"
@@ -169,7 +169,7 @@
         ]
     },
     "yourbrand-cloud-costs": {
-        "title": "Why the Azure bill grew while the store was idle",
+        "title": "Database polling and Azure operating costs",
         "topics": [
             "Operating costs",
             "Database polling"
@@ -185,7 +185,7 @@
         "paragraphs": [
             "I expected the cost of running the YourBrand store to drop when nobody was using it. But one service kept querying an Azure SQL database every few seconds. I was paying for database activity around the clock, and the container app never scaled down to zero.",
             "It was a lot of money for a personal project. I’m still grateful to the Azure support team for waiving most of the charge.",
-            "A few seconds had seemed like a reasonable interval between checks. Now, when I design a background task, I ask what it will keep running and how much that will cost over a quiet weekend."
+            "The polling interval was only a few seconds. This made me more attentive to the ongoing resource use of background tasks, even when an application has no users."
         ]
     },
     "testing-blis-messenger": {
@@ -210,7 +210,7 @@
         ]
     },
     "teleservice-support-systems": {
-        "title": "Beyond the broadband register",
+        "title": "Integration of broadband and support systems",
         "topics": [
             "Internal tools",
             "System integration"
@@ -226,11 +226,11 @@
         "paragraphs": [
             "Working on the broadband register, I got used to thinking in terms of customers and their connections. My colleagues in support had a wider view. A ticket might concern a fibre connection, but it could just as easily be about an IT service we managed for a business or a municipality.",
             "I helped connect the broadband register to the ticketing system.",
-            "One thing I liked about building internal tools at Teleservice was how close I was to the people using them. I could work directly with colleagues in other parts of the company, and an informal conversation was often enough to get an idea for an improvement."
+            "I worked directly with colleagues using the internal tools. Informal conversations often gave me ideas for changes to the applications."
         ]
     },
     "blis-programmer": {
-        "title": "From an Excel worksheet to BLIS Programmer",
+        "title": "Replacing the BLIS configuration worksheet",
         "topics": [
             "Modernization",
             "Technician tools"
@@ -244,7 +244,7 @@
         ],
         "perspectives": {
             "experience:Teleservice Skåne AB:2014-01-01:Software Developer:project:1:BLIS Programmer": {
-                "title": "From an Excel worksheet to BLIS Programmer",
+                "title": "Replacing the BLIS configuration worksheet",
                 "paragraphs": [
                     "The original tool was an Excel worksheet. Technicians entered settings in cells, and formulas generated the instructions. I had to make sure that entering the same settings in my WPF interface produced the same instructions.",
                     "We usually sent the instructions over a serial connection and tested them on the controller."
@@ -257,7 +257,7 @@
         ]
     },
     "axis-r-and-d-team": {
-        "title": "Being part of the R&D team as a consultant",
+        "title": "Working in the Axis New Business R&D team",
         "topics": [
             "Teamwork",
             "Product development"
@@ -275,14 +275,14 @@
             "Redux"
         ],
         "paragraphs": [
-            "What I remember most about working in Axis New Business is how easy it was to join in. I was there on a consulting assignment, and my colleagues included me in discussions about the products as readily as they did in discussions about the code.",
+            "I worked in Axis New Business as a consultant. My colleagues included me in discussions about both the products and the code.",
             "My part was the web interface. On the access controllers, that meant working out which settings an installer needed for a particular lock. On the Door Station, we were building a new installer interface in React. In both cases I needed to understand what the device could do and how someone would use it.",
             "React was new to me. I was used to working with MVVM and services, so it took me a while to get my head around how we organised the Door Station application and managed its state with Redux.",
-            "I could take a question to a product specialist, talk through an API with the platform developers or get feedback from a tester who’d tried the feature on the hardware. If I didn’t know whom to ask, someone would put me in touch with the right person. That’s a big part of why I felt I belonged there."
+            "I discussed configuration requirements with product specialists, APIs with platform developers and hardware behaviour with testers. Colleagues directed me to the relevant person when I had questions. I felt part of the team."
         ]
     },
     "axis-trying-scrum": {
-        "title": "Trying Scrum as a team",
+        "title": "Scrum and Kanban at Axis",
         "topics": [
             "Agile development",
             "Knowledge sharing"
@@ -309,13 +309,13 @@
             "experience:AXIS Communications:2017-05-01:Web Developer"
         ],
         "paragraphs": [
-            "Some of my fondest memories from Axis are of the time we spent together as a team.",
+            "At Axis New Business, we spent time together outside our development tasks.",
             "We often had lunch together and took breaks for fika, the Swedish tradition of getting together over coffee. We also organised activities outside work. On one occasion, we played brännboll, a Swedish bat-and-ball game, and had a few beers.",
-            "Whether we were sharing our progress during a demo or chatting over coffee, those moments helped me feel part of the team."
+            "These informal activities contributed to my sense of belonging in the team."
         ]
     },
     "axis-door-locks": {
-        "title": "What does the installer need to see?",
+        "title": "Configuring SimonsVoss locks at Axis",
         "topics": [
             "Hardware integration",
             "Cross-team collaboration"
@@ -334,7 +334,7 @@
         ]
     },
     "blazor-application-structure": {
-        "title": "Getting started with Blazor together",
+        "title": "Establishing the Blazor application structure",
         "topics": [
             "Application design",
             "Knowledge sharing"
@@ -352,11 +352,11 @@
         "paragraphs": [
             "I had about a week on Mina sidor before the other developers on our Itm8 team joined. Solid Försäkring had supplied a design and a Blazor template. I set up the frontend and backend and started building the first screens. I replaced much of the template with my own code and continued to refactor the application as the project progressed. I drew on the work I’d done on the YourBrand storefront, where I’d learned to render pages from Blazor components using static server-side rendering.",
             "One decision was still open when the others arrived. I’d tried Tailwind CSS and hadn’t got it working well with the template. I talked it over with the frontend developers. We knew Bootstrap better, so we decided to use it for the styles we shared across pages and keep each component’s own CSS alongside its markup.",
-            "Some of my colleagues were new to Blazor. As we worked on the pages, I could help them find their way around the components. I liked that one of our first decisions together had already changed the way I’d started building them."
+            "Some colleagues were new to Blazor. As we developed the pages, I helped them understand the components and the application structure."
         ]
     },
     "coffee-shop-to-nordengren": {
-        "title": "How Showroom and Coffee Shop led to two roles",
+        "title": "The Nordengren AI assignment and subsequent employment",
         "topics": [
             "E-commerce",
             "Modernization"
@@ -379,18 +379,18 @@
         ],
         "perspectives": {
             "experience:Nordengren AI:2020-02-01:Software Developer": {
-                "title": "Showing what I could build behind the screens",
+                "title": "Prototyping a storefront using the existing database",
                 "paragraphs": [
-                    "The owner initially thought of me as a “web designer”. I wanted to show him I could do the integration work behind the screens too.",
+                    "The owner initially described my role as a “web designer”. Alongside the insurance website, I explored integrating a storefront with his existing database.",
                     "During my interview, he’d told me about selling subscriptions to weekly magazines through his old sales system. He wanted to put its database back to use. I saw a chance to try that idea with parts of Coffee Shop, a Blazor app I was building in my spare time.",
                     "I showed him a new storefront connected to his old database. In May 2020, he offered me a full-time role building the commerce platform."
                 ]
             },
             "experience:Nordengren AI:2020-05-01:Senior Software Developer": {
-                "title": "What happens after the first order?",
+                "title": "Subscription and delivery modelling",
                 "paragraphs": [
                     "When I first met the owner of Nordengren AI, he told me about selling subscriptions to weekly magazines. At the time, he wanted to put his old sales database back to use. I showed him a storefront I’d built using parts of Coffee Shop, a project of my own. It could read his existing sales records.",
-                    "When he hired me to build a new platform, I found myself thinking about those magazines again. A customer places one order. A week later, another issue is due. What does the system need to do then?",
+                    "After I was hired to build the new platform, I returned to the problem of recurring deliveries, such as weekly magazine subscriptions.",
                     "The owner looked after the database and passed client requests on to me. I wrote the application and worked out how it should handle each case. For subscriptions, I kept the original order and had the system create a new delivery each time the subscription came due."
                 ]
             },
@@ -402,30 +402,30 @@
                 ]
             },
             "independent:coffee-shop": {
-                "title": "Taking Coffee Shop beyond coffee and pastries",
+                "title": "Adapting Coffee Shop for Nordengren AI",
                 "paragraphs": [
                     "The owner initially saw me as a web designer. During my interview he’d described how he used to sell subscriptions to weekly magazines, and the sales records were still there in his old database.",
                     "For the prototype, I wrote SQL queries and used stored procedures in an ASP.NET Core backend. When I showed him the storefront, he could see his own data in it. In May 2020, he hired me full time to build the new commerce platform."
                 ]
             },
             "independent:showroom": {
-                "title": "When Showroom helped me land an assignment",
+                "title": "Showroom and the Nordengren AI assignment",
                 "paragraphs": [
-                    "It turned out that the best example of my own work was Showroom itself. After seeing it, the owner of Nordengren AI hired me through ESSIQ to design an insurance website.",
-                    "Another personal project, Coffee Shop, helped me show him what I could build behind the interface. I adapted parts of it into a storefront for his old sales database. That work led to a full-time job."
+                    "After seeing Showroom, the owner of Nordengren AI hired me through ESSIQ to design an insurance website.",
+                    "I later adapted parts of Coffee Shop into a storefront connected to his existing sales database. In May 2020, he hired me full-time to develop the new commerce platform."
                 ]
             }
         },
         "paragraphs": [
-            "Showroom was an application I built to help consulting firms present their consultants to prospective customers. It ended up doing that for me. The owner of Nordengren AI saw potential in my work on Showroom.",
+            "I built Showroom to help consulting firms present their consultants to prospective customers. The owner of Nordengren AI had seen the application before hiring me.",
             "When I interviewed for the Software Developer assignment at Nordengren AI, the owner told me about a system he had used to manage sales and campaigns for his clients. He spoke in particular about selling subscriptions to weekly magazines. The system was no longer in use, but his original plan was to build a new application around its database.",
             "He hired me through ESSIQ to design a website for one of his clients, an insurance company. At first, he saw me as a “web designer”. I wanted to show him I could build what happened behind the screens, too. In my spare time, I was building Coffee Shop, a Blazor app where I experimented with product options, discounts and checkout using coffee and pastries.",
             "As a side project alongside the insurance work, I tried out his idea for the old database. I adapted parts of Coffee Shop into a new storefront and connected it to the database myself using SQL queries and stored procedures.",
-            "That side project showed him I could handle the integration and help him rebuild his business. In May 2020, he hired me full time. Subscriptions came up again when I designed how the new commerce platform would handle recurring deliveries and invoicing."
+            "After seeing the prototype and my independent projects, the owner hired me full-time in May 2020 to develop a new commerce platform. I later modelled subscriptions, recurring deliveries and invoicing in that platform."
         ]
     },
     "nordengren-good-enough": {
-        "title": "Deciding when the software was good enough",
+        "title": "Release priorities at Nordengren AI",
         "topics": [
             "Business priorities",
             "Iterative development"
@@ -441,11 +441,11 @@
         "paragraphs": [
             "I got client feedback through the owner. He decided which changes a client needed before they could start using the service.",
             "We offered the platform as a service. Sometimes I could still see things I wanted to improve when the owner decided it was “good enough” for a client to start using it. He knew what they were waiting for and what could wait until the next release.",
-            "I still think about that when I’m building something of my own. What would someone need to be able to do with this first version for it to be worth putting in their hands?"
+            "In my independent projects, I still consider which functionality is necessary for a first usable version."
         ]
     },
     "chef-storefront-design": {
-        "title": "Designing for someone who came for a recipe",
+        "title": "Storefront design for recipes and products",
         "topics": [
             "Interface design",
             "E-commerce"
@@ -457,8 +457,8 @@
             "User Experience"
         ],
         "paragraphs": [
-            "What I enjoyed about designing a storefront for a chef was thinking about the different reasons someone might visit. If I came looking for something to cook, how would I discover the chef’s products without losing my place in the recipe?",
-            "The exercise helped me put my finger on what I enjoy about software development. I like having a concrete business problem to solve and the creative freedom to work out how the interface should look and feel."
+            "I considered how visitors arriving for a recipe could discover the chef’s products without losing their place in the recipe.",
+            "I enjoyed working on the interface because I had a concrete business problem and freedom to explore its visual design."
         ]
     },
     "nordengren-customer-onboarding": {
@@ -556,7 +556,7 @@
         "next": "context:Business systems"
     },
     "c-micro-revisited": {
-        "title": "Looking back at my first compiler",
+        "title": "Recovering and porting C Micro",
         "topics": [
             "Compiler design",
             "Code review"
@@ -578,7 +578,7 @@
         ]
     },
     "raven-language-design": {
-        "title": "Trying out language ideas in Raven",
+        "title": "Variable declaration syntax in Raven",
         "topics": [
             "Language design"
         ],
@@ -597,7 +597,7 @@
         ],
         "paragraphs": [
             "Raven started with a C-like syntax. When I wrote small programs in it, I found that I preferred to see the name of a variable before its type. I changed the syntax to put the type annotation after the name.",
-            "That’s one of the things I enjoy about working on Raven. I can try an idea in a program, change the compiler and run the same program again."
+            "I tested syntax changes by writing small programs, modifying the compiler and running the programs again."
         ]
     },
     "raven-coding-agents": {
@@ -630,7 +630,7 @@
         "next": "context:Agentic development"
     },
     "charging-prototype": {
-        "title": "The mobile side of a charging prototype",
+        "title": "Mobile clients for the EV charging prototype",
         "topics": [
             "Prototyping"
         ],
@@ -647,20 +647,20 @@
         ],
         "perspectives": {
             "experience:Ericsson:2012-01-01:Software Developer:project:ev-charging": {
-                "title": "Paying for a charge from a phone",
+                "title": "Mobile payment prototype",
                 "paragraphs": [
                     "We had a charging station at the Ericsson office. While I worked on the phone apps, my teammates built the web portal and connected the station to Ericsson’s device manager. Our open demos gave colleagues outside the student team a chance to see what we were building."
                 ]
             },
             "experience:Ericsson:2012-06-01:Software Developer:project:ev-charging": {
-                "title": "From the phone to the web portal",
+                "title": "Development of the charging web portal",
                 "paragraphs": [
                     "While I was building the payment app, my teammates were working with Ericsson’s internal software components. They used those components for the portal and to connect the charging station to the device manager. When I started working on the portal, I was picking up another part of the prototype we had built together."
                 ]
             }
         },
         "paragraphs": [
-            "How could a driver pay to charge an electric vehicle from a phone? That was the question I took on in a university project at Ericsson. While I built the payment app, my teammates worked on the web portal and connected the charging station to the device manager using Ericsson’s internal software components.",
+            "In a university project at Ericsson, I worked on mobile payment for electric vehicle charging. My teammates worked on the web portal and connected the charging station to the device manager using Ericsson’s internal software components.",
             "We tried a flow where the driver could top up an account and use the balance to pay for charging. I built a native Windows Phone prototype in C# and explored a second approach using HTML, JavaScript and Cordova.",
             "When the university project ended in June, I stayed on at Ericsson for the summer. I continued building the mobile clients and also contributed to the web portal for the same prototype."
         ]
@@ -685,7 +685,7 @@
         ]
     },
     "making-errors-explicit": {
-        "title": "Making errors explicit, from C# to Raven",
+        "title": "Exception contracts and result types",
         "topics": [
             "Error handling",
             "Language design"
@@ -719,14 +719,14 @@
             "User Experience"
         ],
         "paragraphs": [
-            "I started with the Swedish BAS chart of accounts. When someone entered a transaction, how could I show them which accounts it affected?",
+            "I started with the Swedish BAS chart of accounts and considered how the interface could show which accounts a transaction affected.",
             "I read up on bookkeeping and looked at how Bokio and Fortnox presented it to the person entering a transaction. As I modelled accounts, vouchers and entries, I used those examples to decide what to show on the bookkeeping screen.",
             "I called it Accounting App until I added invoicing. That was when I changed the name to Finance App. The work later became the basis for the finance module in YourBrand."
         ],
         "next": "independent:yourbrand"
     },
     "point-of-sale-receipts": {
-        "title": "What goes on a receipt?",
+        "title": "Receipt design in Point of Sale",
         "topics": [
             "Point of sale",
             "Information design"
@@ -740,12 +740,12 @@
             "User Experience"
         ],
         "paragraphs": [
-            "I spent a surprising amount of time looking at receipts that summer. I was working on my point-of-sale app, and I wanted the receipt it produced to look like one I might actually get at a till.",
-            "Whenever I went shopping, I’d look at what that particular shop had put on the receipt. Comparing receipts from different shops around Sweden helped me decide which details to include on mine."
+            "While developing my point-of-sale app in summer 2021, I studied the receipts issued by shops.",
+            "I compared receipts from different shops around Sweden to decide which details to include in the application’s receipts."
         ]
     },
     "configuring-products": {
-        "title": "When is a product choice a variant?",
+        "title": "Product variants and option groups",
         "topics": [
             "Product configuration",
             "Domain modelling"
@@ -762,7 +762,7 @@
         "paragraphs": [
             "I often went out to eat on my own. I’d sit there thinking about whatever I was building at the time. When I could order on my phone, I’d find myself looking at the restaurant’s app or website and thinking about how I’d build the same screen.",
             "Those ordering screens gave me ideas for Product Catalog that I later carried into eShop and YourBrand.",
-            "The question was how to describe what a customer could buy. Should I list each variant as a separate choice, let the customer pick from groups of options, or combine the two approaches?",
+            "I explored representing product choices as individual variants, groups of options or a combination of the two.",
             "I built the views and the logic for handling those choices in Blazor WebAssembly. The configurator got its product data from APIs I wrote in ASP.NET Core."
         ]
     },
@@ -784,7 +784,7 @@
         ]
     },
     "bringing-apps-together": {
-        "title": "How the separate applications became YourBrand",
+        "title": "Combining applications in YourBrand",
         "topics": [
             "Business systems",
             "Application integration"
@@ -808,7 +808,7 @@
         ],
         "perspectives": {
             "experience:Skymill:2021-12-16:Software Engineer": {
-                "title": "How consulting gave me a starting point for YourBrand",
+                "title": "Consulting workflows in YourBrand",
                 "paragraphs": [
                     "I thought about what a consultancy like Skymill might need. A manager could use Showroom to introduce a consultant to a prospective client. Once the assignment started, the consultant could record hours in TimeReport, and the firm could invoice the client through Finance App.",
                     "I brought those three applications together in a single portal as part of my own project, YourBrand."
@@ -822,7 +822,7 @@
         ]
     },
     "forking-eshop": {
-        "title": "How pizza toppings appear on an order",
+        "title": "Representing pizza toppings in eShop orders",
         "topics": [
             "E-commerce",
             "Domain modelling"
@@ -836,7 +836,7 @@
         ],
         "perspectives": {
             "independent:yourbrand": {
-                "title": "Bringing sales and ordering back into YourBrand",
+                "title": "Merging eShop into YourBrand",
                 "paragraphs": [
                     "I forked YourBrand to build an online store called eShop. I kept Product Catalog and Finance, left out the modules I didn’t need and added sales and ordering.",
                     "By 2024, I wanted to develop the store and the rest of the system in one place again. The difficult part of the merge was reconciling changes I’d made to the original modules while building the storefront and its administration portal."
@@ -876,14 +876,14 @@
         ],
         "perspectives": {
             "independent:showroom": {
-                "title": "Separating the work of viewing and editing a profile",
+                "title": "Separate requests for viewing and editing profiles",
                 "paragraphs": [
                     "In Showroom, I used MediatR for the first time. I wrote a query to retrieve a profile and a separate command to update it. Each had its own handler. I later used the same approach on the commerce platform at Nordengren AI.",
                     "I kept developing Showroom independently. When I moved it into YourBrand, I replaced the original Bootstrap interface with MudBlazor so the profiles would fit the rest of the portal."
                 ]
             },
             "independent:yourbrand": {
-                "title": "Fitting consultant profiles into the portal",
+                "title": "Integrating Showroom into the YourBrand portal",
                 "paragraphs": [
                     "The consultant profiles in YourBrand grew out of Showroom, a project I started between assignments at ESSIQ. A colleague who was leaving had passed on the idea of letting consultants introduce themselves to prospective clients through a link their manager could share.",
                     "I’d built Showroom’s profile screens with Blazor and Bootstrap. When I brought them into the portal, I rewrote them using the same MudBlazor components as the other modules."
@@ -934,7 +934,7 @@
         ]
     },
     "early-explorations": {
-        "title": "Before we had internet at home",
+        "title": "Early experiments with web and desktop software",
         "topics": [
             "Learning",
             "Early programming"
@@ -967,7 +967,7 @@
         ]
     },
     "early-invoicing-modernization": {
-        "title": "My first attempt at modernising an invoicing application",
+        "title": "Early invoicing application modernisation",
         "topics": [
             "Modernization",
             "Learning",
@@ -1001,7 +1001,7 @@
         ]
     },
     "exploring-ai-applications": {
-        "title": "Exploring how to apply AI in software",
+        "title": "AI integration in todo and document applications",
         "topics": [
             "AI integration",
             "Learning"
@@ -1027,7 +1027,7 @@
         ]
     },
     "exploring-voip": {
-        "title": "Learning how a PBX works with AI as a development tool",
+        "title": "Exploring VoIP with Asterisk",
         "topics": [
             "Telecommunications",
             "AI-assisted development",
@@ -1052,7 +1052,7 @@
         ]
     },
     "raven-embedded-iot": {
-        "title": "Taking Raven onto microcontrollers",
+        "title": "Experimental nanoFramework support in Raven",
         "topics": [
             "Developer tooling",
             "Embedded systems",
@@ -1074,11 +1074,11 @@
         "paragraphs": [
             "I added experimental support for .NET nanoFramework to Raven, integrating the target into the existing SDK build workflow rather than creating a separate project system.",
             "I came up with samples to show what writing embedded applications in Raven could look like. Alongside a simple LED example, I designed a temperature monitor that represents an unavailable sensor, a comfortable temperature and an overheating condition as distinct cases of a union. Pattern matching then determines how the GPIO alarm should respond.",
-            "The examples gave me a way to demonstrate how Raven’s language features can be applied to hardware-facing software, as well as how developers can build and package applications for nanoFramework."
+            "The samples illustrate the use of Raven’s language features in hardware-facing software and the SDK workflow for building and packaging nanoFramework applications."
         ]
     },
     "chatapp-to-yourbrand": {
-        "title": "From a standalone chat app to YourBrand",
+        "title": "Integration of Chat App into YourBrand",
         "topics": [
             "Real-time communication",
             "Application integration"
@@ -1101,7 +1101,7 @@
         ]
     },
     "cloudshell-dashboard-design": {
-        "title": "Keeping the CloudShell dashboard consistent as it grew",
+        "title": "Reviewing interaction consistency in CloudShell",
         "topics": [
             "User experience",
             "AI-assisted development"
@@ -1115,8 +1115,8 @@
             "AI-integrated Software Engineering"
         ],
         "paragraphs": [
-            "Early on, I reviewed the dashboard one feature at a time. As more views appeared, I found myself asking a different question when I tried a change: would someone who had already used another part of the dashboard know what to do here?",
-            "I asked Codex to go through every view and check where similar interactions behaved differently. That gave the agent a design task that cut across the whole dashboard, alongside the work on individual features."
+            "Initially I reviewed the dashboard feature by feature. As more views were added, I began reviewing whether similar interactions behaved consistently across the application.",
+            "I asked Codex to review every view and identify differences in similar interactions, in addition to its work on individual features."
         ]
     }
 }

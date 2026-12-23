@@ -28,13 +28,16 @@
                 @if (SafeUrl(Node.Repository)) { <RepositoryLink Url="@Node.Repository" /> }
                 @if (Node.Article?.Reference is { } reference && SafeUrl(reference.Href)) { <a href="@reference.Href" target="_blank" rel="noopener noreferrer">@reference.Title</a> }
             </div>
-            @if (!string.IsNullOrWhiteSpace(Node.Description)) { <p class="graph-intro">@Node.Description</p> }
+            @if (Node.Type == "skill" && !string.IsNullOrWhiteSpace(Node.Summary))
+            { <div class="graph-intro"><MarkdownView Content="@Node.Summary" /></div> }
+            else if (!string.IsNullOrWhiteSpace(Node.Description)) { <p class="graph-intro">@Node.Description</p> }
         </header>
         <div class="graph-at-glance">
             <div class="graph-facts"><GraphArticleOverview Node="@Node" Graph="@Graph" /></div>
             @if (Node.Screenshots is { Length: > 0 } || Data.Resume.Document.WorkSamples.ContainsKey(Node.Id))
             { <aside class="graph-visuals"><GraphArticleEvidence Node="@Node" Data="@Data" /></aside> }
         </div>
+        <GraphArticleApplications Node="@Node" Graph="@Graph" />
         <GraphArticleWork Node="@Node" Graph="@Graph" />
         @if (Node.Article?.Achievements is { Length: > 0 } achievements)
         {
@@ -43,9 +46,9 @@
         @if (HasDetail)
         {
         <details class="graph-disclosure" open>
-            <summary>Detailed description</summary>
+            <summary>@DetailHeading</summary>
             @if (!string.IsNullOrWhiteSpace(Node.Article?.LongDescription) && Node.Article.LongDescription != Node.Description) { <MarkdownView Content="@Node.Article.LongDescription" /> }
-            @if (!string.IsNullOrWhiteSpace(Node.Summary) && Node.Summary != Node.Description)
+            @if (Node.Type != "skill" && !string.IsNullOrWhiteSpace(Node.Summary) && Node.Summary != Node.Description)
             {
                 <section><h2>My experience</h2><MarkdownView Content="@Node.Summary" /></section>
             }
@@ -54,6 +57,10 @@
         </details>
         }
         <GraphArticleStories Node="@Node" Data="@Data" Graph="@Graph" />
+        @if (Node.Type == "skill" && !string.IsNullOrWhiteSpace(Node.Summary) && !string.IsNullOrWhiteSpace(Node.Description) && Node.Description != Node.Summary)
+        {
+            <section class="graph-definition"><h2>About @Node.Label</h2><p>@Node.Description</p></section>
+        }
         <GraphArticleAdditional Node="@Node" Graph="@Graph" />
         <div class="graph-detail-grid">
             <GraphArticleRelationships Node="@Node" Graph="@Graph" />
@@ -64,6 +71,16 @@
     [Parameter, EditorRequired] public GraphNode Node { get; set; } = null!;
     [Parameter, EditorRequired] public CompetencyGraph Graph { get; set; } = null!;
     [Parameter, EditorRequired] public InteractiveCvData Data { get; set; } = null!;
-    private bool HasDetail => (!string.IsNullOrWhiteSpace(Node.Article?.LongDescription) && Node.Article.LongDescription != Node.Description) || (!string.IsNullOrWhiteSpace(Node.Summary) && Node.Summary != Node.Description) || Node.Article?.DepartureNote is not null || Node.Article?.HiringNote is not null;
+    private bool HasDetail => (!string.IsNullOrWhiteSpace(Node.Article?.LongDescription) && Node.Article.LongDescription != Node.Description) || (Node.Type != "skill" && !string.IsNullOrWhiteSpace(Node.Summary) && Node.Summary != Node.Description) || Node.Article?.DepartureNote is not null || Node.Article?.HiringNote is not null;
+    private string DetailHeading => Node.Type switch
+    {
+        "experience" when Node.Employer is not null => "Scope of the assignment",
+        "experience" => "About my work",
+        "project" => "About the project",
+        "independent-project" => "Design and development",
+        "role" => "How I've worked in this role",
+        "skill" => "My experience",
+        _ => "Further details"
+    };
     internal static bool SafeUrl(string? url) => Uri.TryCreate(url, UriKind.Absolute, out var uri) && (uri.Scheme == "http" || uri.Scheme == "https");
 }

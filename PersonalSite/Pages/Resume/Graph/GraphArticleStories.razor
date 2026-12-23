@@ -1,9 +1,17 @@
-@foreach (var entry in Data.Stories.Where(pair => Matches(pair.Value)))
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@{ var entries = Data.Stories.Where(pair => Matches(pair.Value)).ToArray(); }
+@if (entries.Length > 0)
+{
+<section class="graph-stories" aria-labelledby="graph-stories-heading">
+<h2 id="graph-stories-heading"><ResumeSectionLabel Icon="book">Stories and reflections</ResumeSectionLabel></h2>
+@foreach (var entry in entries)
 {
     var story = entry.Value;
     var perspective = story.Perspectives?.GetValueOrDefault(Node.Id);
     <details class="story-list" id="@($"story-{entry.Key}")" open="@(IsTarget(entry.Key))">
-        <summary><ResumeSectionLabel Icon="book">@(perspective?.Title ?? story.Title)</ResumeSectionLabel></summary>
+        <summary>@(perspective?.Title ?? story.Title)</summary>
         @if (story.Period is not null) { <p class="graph-meta">@story.Period</p> }
         @if (story.Topics is { Length: > 0 } topics) { <p class="graph-meta">@string.Join(" · ", topics)</p> }
         @foreach (var paragraph in perspective?.Paragraphs ?? story.Paragraphs) { <p>@paragraph</p> }
@@ -21,11 +29,37 @@
         }
     </details>
 }
+</section>
+}
 @code {
     [Parameter, EditorRequired] public GraphNode Node { get; set; } = null!;
     [Parameter, EditorRequired] public InteractiveCvData Data { get; set; } = null!;
     [Parameter, EditorRequired] public CompetencyGraph Graph { get; set; } = null!;
     [Inject] private NavigationManager Navigation { get; set; } = null!;
+    private IJSObjectReference? module;
+    private string? handledUri;
+    private bool disposed;
+    protected override void OnInitialized() => Navigation.LocationChanged += LocationChanged;
+    private void LocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs args)
+    {
+        if (!disposed) _ = InvokeAsync(StateHasChanged);
+    }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        var uri = Navigation.Uri;
+        if (disposed || handledUri == uri) return;
+        handledUri = uri;
+        var fragment = new Uri(uri).Fragment;
+        if (!fragment.StartsWith("#story-", StringComparison.Ordinal)) return;
+        module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./Pages/Resume/Graph/GraphArticleStories.razor.js");
+        if (!disposed) await module.InvokeVoidAsync("revealStory", uri);
+    }
+    public async ValueTask DisposeAsync()
+    {
+        disposed = true;
+        Navigation.LocationChanged -= LocationChanged;
+        if (module is not null) await module.DisposeAsync();
+    }
     private bool IsTarget(string id) => new Uri(Navigation.Uri).Fragment == $"#story-{id}";
     private bool Matches(CvStory story) => (story.Experiences ?? []).Contains(Node.Id) || (story.Projects ?? []).Contains(Node.Id) || (Node.Type == "skill" && (story.Skills ?? []).Contains(Node.Label, StringComparer.OrdinalIgnoreCase));
 }

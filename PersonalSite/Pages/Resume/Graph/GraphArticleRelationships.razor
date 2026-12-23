@@ -27,6 +27,7 @@
         from edge in Graph.Edges
         where (edge.Source == Node.Id || edge.Target == Node.Id)
          && !GraphWorkScope.IsPrimary(Node, edge)
+         && !GraphArticleApplications.IsApplication(Node, edge)
          && !(edge.Target == Node.Id && (edge.Type is "employment" or "assignment" or "consultancy" or "clientAssignment" or "contains"))
          && !(edge.Source == Node.Id && (edge.Type == "applied" || edge.Type == "context" || edge.Type == "industry" || edge.Type == "roleSkill") && string.IsNullOrWhiteSpace(edge.Description))
         join other in Graph.Nodes on (edge.Source == Node.Id ? edge.Target : edge.Source) equals other.Id

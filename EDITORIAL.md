@@ -193,6 +193,18 @@ the emphasis changes. On a consulting role, explain how the work led to a
 job offer. On the project, show how you connected the storefront to the old
 database. Keep the facts consistent and skip details the page already gives.
 
+## Story titles and tone
+
+Write stories as factual, first-person accounts of engineering work and
+professional experiences. Use descriptive titles that identify the task,
+technical subject, event or working environment. Avoid promotional framing,
+rhetorical hooks and artificial narrative conclusions.
+
+Include personal observations when they explain a decision, motivation,
+difficulty or preference. Do not turn every experience into a lesson or an
+argument for a professional strength. Let readers draw their own conclusions
+from the work. Apply the same approach to page-specific perspectives.
+
 ## Voice and evidence
 
 Write as one developer explaining the work to another. Use plain language so

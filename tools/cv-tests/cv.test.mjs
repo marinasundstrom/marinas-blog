@@ -26,7 +26,7 @@ async function match(t, terms) {
     await page.getByRole("button", { name: "Check requirements" }).click();
     await page.locator("#interests").fill(terms);
     await page.getByRole("search").getByRole("button", { name: "Check requirements" }).click();
-    await page.locator(".work-example").first().waitFor();
+    await page.locator(".work-example:visible").first().waitFor();
     return page;
 }
 
@@ -45,7 +45,7 @@ test("a missing requirement can exclude partial matches and the filter is revers
     assert.match(await status.innerText(), /No single position or project/);
     assert.equal(await page.locator(".work-example").count(), 0);
     await together.uncheck();
-    await page.locator(".work-example").first().waitFor();
+    await page.locator(".work-example:visible").first().waitFor();
 });
 
 test("professional scope narrows evidence and preserves manual CV choices through printing", async t => {
@@ -57,7 +57,6 @@ test("professional scope narrows evidence and preserves manual CV choices throug
     assert.ok(await independent.count() > 0);
     await scope.check();
     assert.equal(await independent.count(), 0);
-    await page.locator(".coverage > summary").click();
     const evidence = page.locator(".requirement-examples").first();
     await evidence.locator("summary").click();
     await evidence.locator(".work-example").first().waitFor();
@@ -111,7 +110,6 @@ test("graph categories toggle work projects and stories independently", async t 
 
 test("a skill link in Match opens its graph article and returns to the graph", async t => {
     const page = await match(t, "Blazor");
-    await page.locator(".coverage > summary").click();
     await page.locator(".outcomes").getByRole("link", { name: "Blazor", exact: true }).click();
     await page.waitForURL("**/cv/graph/skill/blazor");
     await page.locator(".graph-info h1").getByText("Blazor", { exact: true }).waitFor();
@@ -149,12 +147,11 @@ test("choosing evidence in Match updates every copy and carries over to the CV",
     await summary.getByRole("button", { name: "Edit selection" }).click();
     await page.getByRole("button", { name: "Clear selection" }).click();
     assert.match(await summary.innerText(), /^0 of /);
-    const example = page.locator(".work-example").first();
+    const example = page.locator(".report > .work-example").first();
     const title = await example.locator(".result a:visible").innerText();
-    await page.locator(".coverage > summary").click();
     const details = page.locator(".requirement-examples");
     await details.locator("summary").click();
-    const copy = details.getByRole("checkbox", { name: "Include in tailored CV — " + title, exact: true });
+    const copy = page.locator(".outcomes").getByRole("checkbox", { name: "Include in tailored CV — " + title, exact: true });
     await copy.check();
     assert.ok(await example.getByRole("checkbox").isChecked());
     assert.match(await summary.innerText(), /^1 of /);
@@ -763,4 +760,39 @@ test("story continuations open the configured graph article", async t => {
         await page.waitForURL(new URL(`/cv/graph/${destination}`, page.url()).href);
         await page.getByRole("heading", { level: 1, name: title, exact: true }).waitFor();
     }
+});
+
+test("mobile requirement evidence leads to a tailored CV with a shared project", async t => {
+    const page = await open(t, "/cv/match");
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.getByRole("button", { name: "Check requirements" }).click();
+    await page.locator("#interests").fill("ASP.NET Core, System Integration");
+    await page.getByRole("search").getByRole("button", { name: "Check requirements" }).click();
+
+    const evidence = page.getByRole("region", { name: "Evidence by requirement" });
+    for (const skill of ["ASP.NET Core", "System Integration"]) {
+        const row = evidence.locator(".outcomes > li").filter({ has: page.getByRole("link", { name: skill, exact: true }) });
+        await row.locator(".requirement-proof p").first().waitFor();
+    }
+    const projects = evidence.getByRole("region", { name: "Skills used together on a project" });
+    const project = projects.getByRole("link").first();
+    const title = await project.innerText();
+    assert.ok(await evidence.evaluate(el => el.compareDocumentPosition(document.querySelector(".report > .work-example")) & Node.DOCUMENT_POSITION_FOLLOWING));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
+    await page.getByRole("button", { name: "Edit selection" }).click();
+    await page.getByRole("button", { name: "Clear selection", exact: true }).click();
+    await projects.getByRole("checkbox", { name: "Include in tailored CV — " + title, exact: true }).check();
+    await page.getByRole("button", { name: "Create tailored CV" }).click();
+    await page.locator(".cv-document").waitFor();
+    assert.deepEqual(await cvEntries(page).allInnerTexts(), [title]);
+    assert.match(await page.locator(".report .status").innerText(), /covers 2 of 2/);
+});
+
+test("separately documented skills do not imply a shared project", async t => {
+    const page = await match(t, "Silverlight, Apache Cordova");
+    await page.getByText("2 of 2 requirements documented.").waitFor();
+    const projects = page.getByRole("region", { name: "Skills used together on a project" });
+    assert.match(await projects.innerText(), /No single project documents all 2 skills/);
+    assert.equal(await projects.getByRole("link").count(), 0);
 });

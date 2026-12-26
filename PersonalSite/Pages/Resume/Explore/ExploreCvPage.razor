@@ -460,13 +460,7 @@
         <div class="example-actions">
             @if (chooseExamples)
             {
-                <label>
-                    <input type="checkbox"
-                           aria-label="Include in tailored CV — @hit.Entry.Title"
-                           checked="@included.Contains(hit.Entry.Node.Id)"
-                           @onchange="e => SetIncluded(hit.Entry.Node.Id, e.Value is true)" />
-                    Include in tailored CV
-                </label>
+                @EntryChoice(hit.Entry)
             }
             @if (hit.Entry.Node.Repository is { } repository &&
                 (!terms.Any(t => search!.Skill(t) != null) ||
@@ -484,6 +478,12 @@
         WorkSampleType.LiveDemo => "Live demo",
         _ => sample.Type.ToString()
     };
+
+    internal RenderFragment EntryChoice(CvEntry entry) => @<label>
+        <input type="checkbox" aria-label="Include in tailored CV — @entry.Title"
+               checked="@included.Contains(entry.Node.Id)" @onchange="e => SetIncluded(entry.Node.Id, e.Value is true)" />
+        Include in tailored CV
+    </label>;
 
     internal RenderFragment SampleCheckbox(WorkSample sample) => @<input type="checkbox"
         aria-label="Include in tailored CV — @sample.Title" checked="@sampleChoices.Contains(sample.Url)"

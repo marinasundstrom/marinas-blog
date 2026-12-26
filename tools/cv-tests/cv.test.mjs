@@ -484,6 +484,11 @@ test("a recruiter can explore a role, narrow by context and print its skills", a
     await skill.locator("summary").click();
     assert.ok(await skill.getByRole("link", { name: /Apartment ownership transfer/ }).isVisible());
     assert.match(await skill.innerText(), /existing MassTransit setup/);
+    await page.getByRole("button", { name: "Create tailored CV" }).click();
+    await page.locator(".cv-document .cv-entry").first().waitFor();
+    assert.equal(await page.locator(".cv-document .cv-focus-skills").count(), 0);
+    assert.match(await page.locator(".cv-document").innerText(), /System Integrator skills/);
+    await page.getByRole("button", { name: "Search the CV", exact: true }).click();
     await chip.click();
     assert.equal(await chip.count(), 0);
     await page.getByLabel("Narrow by work context").selectOption("Business process automation");
@@ -787,6 +792,22 @@ test("mobile requirement evidence leads to a tailored CV with a shared project",
     await page.locator(".cv-document").waitFor();
     assert.deepEqual(await cvEntries(page).allInnerTexts(), [title]);
     assert.match(await page.locator(".report .status").innerText(), /covers 2 of 2/);
+    const skills = page.locator(".cv-focus-skills .cv-focus-skill");
+    const labels = (await skills.allInnerTexts()).map(s => s.trim());
+    assert.deepEqual(labels, ["ASP.NET Core", "System Integration"]);
+    const supporting = page.locator(".cv-document .cv-entry .entry-skills");
+    const extra = await supporting.innerText();
+    assert.match(extra, /Blazor/);
+    assert.match(extra, /BankID/);
+    assert.doesNotMatch(extra, /ASP.NET Core|System Integration/);
+    await page.emulateMedia({ media: "print" });
+    assert.ok(await skills.first().isVisible());
+    assert.deepEqual((await skills.allInnerTexts()).map(s => s.trim()), labels);
+    assert.ok(await supporting.isVisible());
+    await page.emulateMedia({ media: "screen" });
+    await page.getByText("Choose positions and projects", { exact: true }).click();
+    await page.locator(".picker input:checked").uncheck();
+    assert.equal(await skills.count(), 0);
 });
 
 test("separately documented skills do not imply a shared project", async t => {

@@ -26,7 +26,9 @@
             }
         </header>
     }
-    @{ var focusLabels = selected.SelectMany(m => m.Evidence).SelectMany(e => e.IsSkill ? new[] { e.Label } : e.RoleSkills ?? []).Distinct(StringComparer.OrdinalIgnoreCase).ToArray(); }
+    @{ var focusLabels = Page.terms.Where(term => search!.Skill(term) is { } skill &&
+           (selected.Any(m => m.ByTerm.TryGetValue(term, out var fields) && fields.Any(f => f.IsSkill))
+            || selectedSamples.Any(sample => sample.Skills.Any(label => search.Demonstrates(skill, label))))).ToArray(); }
     @if (focusLabels.Length > 0)
     {
         <h3>Skills</h3>

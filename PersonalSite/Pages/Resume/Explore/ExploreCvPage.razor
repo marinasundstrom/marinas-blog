@@ -316,6 +316,17 @@
         {
             <p><strong>@item.Label</strong> — @item.Note</p>
         }
+        @{
+            var shown = hit.Evidence.SelectMany(e => e.IsSkill ? new[] { e.Label } : e.RoleSkills ?? [])
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var additional = hit.Entry.Fields.Where(e => e.IsSkill && !shown.Contains(e.Label))
+                .OrderByDescending(e => e.KeySkill).ThenByDescending(e => !string.IsNullOrWhiteSpace(e.Note))
+                .Select(e => e.Label).Distinct(StringComparer.OrdinalIgnoreCase).Take(5).ToArray();
+        }
+        @if (additional.Length > 0)
+        {
+            <small class="entry-skills d-block">@(shown.Count > 0 ? "Other skills used" : "Skills used") · @string.Join(" · ", additional)</small>
+        }
     </section>;
 
     internal string? profileLocation, profileEmail;

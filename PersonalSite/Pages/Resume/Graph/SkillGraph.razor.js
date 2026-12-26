@@ -1,5 +1,5 @@
 import { renderSkillLevel } from "../Skills/SkillLevel.razor.js";
-import { articleReturn, restoreReading } from "../ResumeContainer.razor.js";
+import { articleReturn, bindArticleReturn, restoreReading } from "../ResumeContainer.razor.js";
 
 const colors = {
     role: "#936040",
@@ -1056,15 +1056,7 @@ function appendReturnLink(parent, path) {
     if (!source) return false;
     const link = append(parent, "a", "← Back to " + source.label);
     link.className = "graph-return";
-    link.href = source.url;
-    link.addEventListener("click", event => {
-        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        event.stopPropagation();
-        if (source.key && window.navigation?.entries().some(entry => entry.key === source.key))
-            window.navigation.traverseTo(source.key);
-        else history.back();
-    });
+    bindArticleReturn(link, source);
     return true;
 }
 
@@ -1773,7 +1765,7 @@ function renderGraph(container, data, canonicalPath, d3, stories, routes) {
         if (!node) return;
         if (node.type === "story") return openArticle(node.destination, node.hash);
         saveView(window.scrollY);
-        return routes.navigate(node.articlePath + hash);
+        return routes.navigate(stateUrl(canonicalPath, true, id, hash));
     }
 
     function reveal(target, focus = target) {

@@ -9,12 +9,6 @@ on:
     branches:
       - main
   workflow_dispatch:
-    inputs:
-      run_tests:
-        description: 'Run CV tests'
-        type: boolean
-        required: false
-        default: false
 
 permissions:
   contents: write
@@ -25,7 +19,6 @@ concurrency:
 
 jobs:
   cv-tests:
-    if: ${{ inputs.run_tests == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -43,6 +36,9 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: tools/cv-tests/package-lock.json
+
+      - name: Validate CV stories and project references
+        run: python3 Processor/tests/cv_stories.py
 
       - name: Test graph connections
         run: node --test Processor/tests/graph_edges.mjs
@@ -74,7 +70,6 @@ jobs:
 
   deploy:
     needs: cv-tests
-    if: ${{ !cancelled() && (needs.cv-tests.result == 'success' || needs.cv-tests.result == 'skipped') }}
     runs-on: ubuntu-latest
 
     env:
@@ -196,7 +191,6 @@ jobs:
         run: python3 Processor/article_languages.py dist/PersonalSite/wwwroot
 
       - name: Check Match startup in the prerendered site
-        if: ${{ inputs.run_tests == true }}
         run: python3 Processor/tests/prerendered_match.py dist/PersonalSite/wwwroot
 
       - name: Prepare GitHub Pages

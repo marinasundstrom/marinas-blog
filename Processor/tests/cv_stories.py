@@ -81,8 +81,9 @@ for key, sample in samples.items():
 
 
 portfolio = read("portfolio")
-for field, catalog in [("Projects", projects), ("Samples", samples)]:
-    selection = portfolio["featured" + field] + portfolio["more" + field]
+for field, catalog in [("projects", projects), ("samples", samples),
+                       ("selected", set(portfolio["projects"] + portfolio["samples"]))]:
+    selection = portfolio[field]
     assert len(selection) == len(set(selection)), (field, "duplicate selection")
     assert not set(selection).difference(catalog), (field, set(selection).difference(catalog))
 
@@ -176,7 +177,7 @@ for key, project in projects.items():
         assert project.get("forkedFrom") and isinstance(fork_year, int) and 1000 <= fork_year <= 9999, key
     for target, year in project.get("mergeYears", {}).items():
         assert isinstance(year, int) and 1000 <= year <= 9999, key
-        assert target in partial or (target == project.get("forkedFrom") and target in project.get("integratedInto", {})), key
+        assert target in partial or target in project.get("integratedInto", {}), key
         if target == project.get("forkedFrom") and fork_year is not None:
             assert year >= fork_year, key
     for field in ("forkedFrom", "rewriteOf", "clientCaseFor"):

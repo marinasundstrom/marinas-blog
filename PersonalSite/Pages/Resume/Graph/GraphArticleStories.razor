@@ -22,10 +22,9 @@
                 <p><a href="@($"{related.ArticlePath}#story-{entry.Key}")">@related.Label</a></p>
             }
         }
-        @if (story.Next is { } next && Data.Stories.TryGetValue(next, out var following))
+        @if (story.Next is { } next && next != Node.Id && Graph.Nodes.FirstOrDefault(n => n.Id == next) is { } destination)
         {
-            var destination = Graph.Nodes.FirstOrDefault(n => (following.Projects ?? []).Contains(n.Id) || (following.Experiences ?? []).Contains(n.Id));
-            @if (destination is not null) { <p><a href="@($"{destination.ArticlePath}#story-{next}")">Next: @following.Title</a></p> }
+            <p><a href="@destination.ArticlePath">Explore @destination.Label →</a></p>
         }
     </details>
 }

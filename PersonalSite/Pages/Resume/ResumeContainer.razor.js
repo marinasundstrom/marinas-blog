@@ -40,6 +40,26 @@ export function articleReturn(path) {
     return source?.destination === path ? source : null;
 }
 
+export function restoreArticleNavigation(article) {
+    if (!article.isConnected) return;
+    const source = articleReturn(location.pathname);
+    if (source) bindArticleReturn(article.querySelector("[data-article-return]"), source);
+    restoreReading(article);
+}
+
+export function bindArticleReturn(link, source) {
+    link.textContent = "← Back to " + source.label.trim();
+    link.href = source.url;
+    link.addEventListener("click", event => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (source.key && window.navigation?.entries().some(entry => entry.key === source.key))
+            window.navigation.traverseTo(source.key);
+        else history.back();
+    });
+}
+
 export function restoreReading(scope) {
     const saved = history.state?.cvReading;
     if (!saved || saved.url !== location.href) return false;

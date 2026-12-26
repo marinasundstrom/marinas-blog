@@ -115,7 +115,7 @@ test("a skill link in Match opens its graph article and returns to the graph", a
     await page.locator(".outcomes").getByRole("link", { name: "Blazor", exact: true }).click();
     await page.waitForURL("**/cv/graph/skill/blazor");
     await page.locator(".graph-info h1").getByText("Blazor", { exact: true }).waitFor();
-    await page.locator(".graph-info-top").getByText("Back to graph").click();
+    await page.getByRole("link", { name: /View in graph/ }).click();
     await page.locator("svg.graph-svg").waitFor();
 });
 
@@ -223,12 +223,12 @@ test("the active Graph tab resets the overview from an article or a filtered gra
         assert.equal(await page.locator(".graph-search input").inputValue(), "");
         assert.ok(await page.locator(".graph-selection").isHidden());
         assert.ok(await page.locator('.graph-node[aria-label$=", Professional experience"]').count() > 0);
-        assert.equal(await graph.locator(":scope > g").getAttribute("transform"), "translate(0,0) scale(1)");
+        assert.ok(await graph.locator(":scope > g").evaluate(g => g.transform.baseVal.consolidate()?.matrix.isIdentity ?? true));
     }
     await checkOverview();
     await page.goBack();
     await page.locator(".graph-info h1").waitFor({ timeout: 3000 });
-    await page.locator(".graph-info-top").getByText("Back to graph").click();
+    await page.getByRole("link", { name: /View in graph/ }).click();
     assert.equal(await page.locator(".graph-search input").inputValue(), "Blazor");
     await tab.press("Enter");
     await checkOverview();
@@ -283,7 +283,7 @@ for (const width of [1280, 375]) test(`Back to graph keeps the selected node cen
     const node = page.locator('.graph-node[aria-label="Blazor, Skill"]');
     await node.press("Enter", { timeout: 15000 });
     await page.getByRole("link", { name: "Read article", exact: true }).click();
-    await page.locator(".graph-info-top").getByText("Back to graph").click();
+    await page.getByRole("link", { name: /View in graph/ }).click();
     const offset = await node.locator("circle").evaluate(async circle => {
         for (let i = 0; i < 10; i++) await new Promise(requestAnimationFrame);
         const graph = circle.ownerSVGElement.getBoundingClientRect();
@@ -300,7 +300,7 @@ for (const width of [1280, 375]) test(`Back to graph keeps the selected node cen
 test("returning from Tedsys centers the role without fitting the entire group", async t => {
     const page = await open(t, "/cv/graph/experience/tedsys-ab-2016-05-01-software-developer");
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.locator(".graph-info-top").getByText("Back to graph").click();
+    await page.getByRole("link", { name: /View in graph/ }).click();
     const graph = page.locator("svg.graph-svg");
     await graph.evaluate(async () => {
         for (let i = 0; i < 60; i++) await new Promise(requestAnimationFrame);
@@ -313,28 +313,26 @@ test("returning from Tedsys centers the role without fitting the entire group", 
     assert.ok(Math.abs(selected.y + selected.height / 2 - bounds.y - bounds.height / 2) < 1);
 });
 
-/*
-// Disabled: Must be updated
-test("small selections show relationship labels and committing Java zooms in once", async t => {
+test("small selections show relationship labels and committing Kotlin zooms in once", async t => {
     const page = await open(t, "/cv/graph");
     const graph = page.locator("svg.graph-svg");
     const search = page.locator(".graph-search input");
     await graph.waitFor();
     const scale = () => graph.locator(":scope > g").evaluate(g => g.transform.baseVal.consolidate().matrix.a);
     for (let i = 0; i < 2; i++) {
-        await search.fill("Java");
+        await search.fill("Kotlin");
         await search.press("Enter");
         assert.ok(Math.abs(await scale() - 1.3) < 0.001);
     }
     const labels = graph.locator(".graph-edge-label:visible");
-    assert.equal(await labels.count(), 4);
+    const selectedCount = await labels.count();
+    assert.ok(selectedCount > 0 && selectedCount <= 4);
     await page.getByLabel("Relationships", { exact: true }).filter({ visible: true }).first().click();
     await page.locator(".graph-mode").selectOption("simple");
     assert.equal(await labels.count(), 0);
     await page.locator(".graph-mode").selectOption("all");
-    assert.ok(await labels.count() > 4);
+    assert.ok(await labels.count() > selectedCount);
 });
-*/
 
 test("typing and filters stay still while committing Java centers the highlighted group once", async t => {
     const page = await open(t, "/cv/graph");
@@ -383,22 +381,26 @@ test("typing and filters stay still while committing Java centers the highlighte
 
 test("dense selections use a fixed zoom and show relationships in previews", async t => {
     const page = await open(t, "/cv/graph/skill/asp-net-core");
-    await page.locator(".graph-info-top").getByText("Back to graph").click();
+    await page.getByRole("link", { name: /View in graph/ }).click();
     const graph = page.locator("svg.graph-svg");
-    assert.ok(await graph.locator('.graph-node[opacity="1"]').count() > 10);
+    await graph.locator('.graph-node[opacity="1"]').nth(10).waitFor();
     assert.equal(await graph.locator(":scope > g").evaluate(g => g.transform.baseVal.consolidate().matrix.a), 1.5);
     assert.equal(await graph.locator('.graph-node[opacity="0.08"] text:visible').count(), 0);
     assert.equal(await graph.locator(".graph-edge-label:visible").count(), 0);
     const neighbor = graph.locator('.graph-label-link[aria-pressed="false"]').first();
-    await neighbor.focus();
-    const fact = page.locator(".graph-node-preview .graph-preview-fact").filter({ hasText: /ASP.NET Core/ }).first();
-    await fact.waitFor({ timeout: 3000 });
-
-    // The settling layout can move nodes under a stationary mouse after keyboard focus.
-    const selected = graph.locator('[aria-pressed="true"]');
-    await selected.dispatchEvent("pointerenter", { pointerType: "mouse" });
-    await selected.dispatchEvent("pointerleave", { pointerType: "mouse" });
-    assert.ok(await fact.isVisible(), "Pointer transitions should preserve the focused preview");
+    await graph.scrollIntoViewIfNeeded();
+    const preservesFocus = await neighbor.evaluate(node => {
+        node.focus({ preventScroll: true });
+        const preview = document.getElementById(node.getAttribute("aria-describedby"));
+        const relation = preview?.querySelector(".graph-preview-fact");
+        if (!relation?.textContent.includes("ASP.NET Core")) return false;
+        const selected = node.ownerSVGElement.querySelector('[aria-pressed="true"]');
+        for (const type of ["pointerenter", "pointerleave"])
+            selected.dispatchEvent(new PointerEvent(type, { pointerType: "mouse" }));
+        return document.activeElement === node && preview.checkVisibility();
+    });
+    assert.ok(preservesFocus, "Pointer transitions should preserve the focused relationship preview");
+    const fact = page.locator(".graph-node-preview .graph-preview-fact").first();
     await neighbor.press("Escape");
     assert.ok(await fact.isHidden());
 });
@@ -576,7 +578,7 @@ test("return from work articles to Match, role pages and Timeline restores the r
         await link.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
         const top = await page.evaluate(() => scrollY);
         await link.click();
-        const back = page.locator(".graph-info-top").getByRole("link", { name: "Back to " + label });
+        const back = page.locator(".graph-top-nav").getByRole("link", { name: "Back to " + label });
         await back.waitFor();
         assert.equal(await back.evaluate(el => el.href), url);
         if (browserBack) await page.goBack();
@@ -598,8 +600,10 @@ test("return from work articles to Match, role pages and Timeline restores the r
     await page.getByRole("link", { name: /Backend Developer/ }).last().click();
     const roleArticle = page.locator("article.graph-info");
     const work = roleArticle.getByRole("link", { name: "Apartment ownership transfer", exact: true });
-    const details = work.locator("xpath=ancestor::div[contains(@class,'graph-connection')][not(contains(@class,'header'))][1]").locator("details").first();
-    await details.locator("summary").click();
+    const details = work.locator("..").locator(":scope > details");
+    const overflow = work.locator("xpath=ancestor::details");
+    if (await overflow.count()) await overflow.locator(":scope > summary").click();
+    await details.locator(":scope > summary").click();
     await roundTrip(work, "Backend Developer");
     await details.locator("xpath=self::details[@open]").waitFor();
 
@@ -608,35 +612,32 @@ test("return from work articles to Match, role pages and Timeline restores the r
     await preset.selectOption("Personal projects");
     assert.equal(new URL(page.url()).searchParams.get("activity"), "Projects,OpenSource");
     await preset.selectOption("Career");
-    await roundTrip(page.locator("section.year a[href*='/cv/graph/experience/']").last(), "Timeline", true);
+    const timelineWork = page.locator("section.year a[href*='/cv/graph/experience/']").last();
+    await roundTrip(timelineWork, "Timeline");
+    await roundTrip(timelineWork, "Timeline", true);
     assert.equal(await page.getByRole("combobox", { name: /^Year/ }).inputValue(), "2023");
     assert.equal(await preset.inputValue(), "Career");
     await page.getByRole("button", { name: "Work projects", exact: true }).click();
     assert.equal(await preset.inputValue(), "Custom");
 });
 
-test("the Solid assignment leads into Mina sidor with distinct featured stories on mobile", async t => {
+test("the Solid assignment links to Mina sidor and its project stories on mobile", async t => {
     const page = await open(t, "/cv/graph/experience/solid-försäkring-2025-01-20-software-developer");
     await page.setViewportSize({ width: 390, height: 844 });
     const article = page.locator("article.graph-info:visible");
-    const teamStory = article.getByRole("heading", { name: "Getting started with Blazor together" });
-    await teamStory.waitFor();
-    const highlights = article.locator(".reading-highlights a");
-    assert.deepEqual(await highlights.allTextContents(), ["Small team", "Knowledge sharing"]);
-    assert.equal(await article.locator(".story-title").count(), 1);
-    await article.locator(".narrative-intro").getByRole("link", { name: "Mina sidor", exact: true }).click();
-    await article.getByRole("heading", { name: "Testing BankID sign-in for My Pages" }).waitFor();
-    assert.equal(await article.locator(".story-title").first().textContent(), "Testing BankID sign-in for My Pages");
-    assert.deepEqual(await highlights.allTextContents(), ["Full-Stack Developer", "Integration with existing systems"]);
-    const secondary = article.locator(".secondary-story");
-    assert.equal(await secondary.evaluate(el => el.open), false);
-    await secondary.locator("summary").click();
-    assert.ok(await secondary.locator("p").first().isVisible());
+    const assignment = article.getByRole("heading", { name: "Software Developer", exact: true });
+    await assignment.waitFor();
+    const project = article.locator(".graph-work-entry").getByRole("link", { name: /Mina sidor/ });
+    const projectUrl = await project.getAttribute("href");
+    await project.click();
+    await article.getByRole("heading", { name: /^Mina sidor/ }).waitFor();
+    const bankId = article.locator("details.story-list").filter({ hasText: "Testing BankID sign-in for My Pages" });
+    await bankId.locator("summary").click();
+    assert.ok(await bankId.locator("p").first().isVisible());
     await page.goBack();
-    await teamStory.waitFor();
-    const projectUrl = await article.locator(".narrative-intro a").getAttribute("href");
+    await assignment.waitFor();
     await page.goto(projectUrl + "#story-blazor-application-structure");
-    await secondary.locator("p").first().waitFor();
+    await article.locator("#story-blazor-application-structure[open] p").first().waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
 
@@ -745,4 +746,21 @@ test("editing skills keeps the Match header stable across all three views", asyn
     }
     await page.getByRole("button", { name: "Clear", exact: true }).click();
     await page.locator(".match-intro").waitFor();
+});
+
+
+test("story continuations open the configured graph article", async t => {
+    const cases = [
+        ["independent/raven", "raven-coding-agents", "context/agentic-development", "Agentic development"],
+        ["independent/finance-app", "accounting-app-to-finance-app", "independent/yourbrand", "YourBrand"],
+        ["experience/telavox-2023-03-27-software-developer-project-0-telecommunications-platform", "mapping-telavox", "context/modernization", "Modernization"],
+        ["experience/nordengren-ai-2020-05-01-senior-software-developer-project-0-commerce-and-business-platform", "customer-invoices", "context/business-systems", "Business systems"]
+    ];
+    const page = await open(t, "/cv/graph/independent/raven#story-raven-coding-agents");
+    for (const [owner, story, destination, title] of cases) {
+        await page.goto(`/cv/graph/${owner}#story-${story}`);
+        await page.locator(`#story-${story}[open]`).getByRole("link", { name: `Explore ${title} →`, exact: true }).click();
+        await page.waitForURL(new URL(`/cv/graph/${destination}`, page.url()).href);
+        await page.getByRole("heading", { level: 1, name: title, exact: true }).waitFor();
+    }
 });

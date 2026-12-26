@@ -1,8 +1,10 @@
 @using PersonalSite.Markdown
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
 <div class="skill-graph">
-    <article id="article" class="graph-info">
+    <article @ref="article" id="article" class="graph-info">
         <header>
-            <nav class="graph-top-nav" aria-label="Portfolio navigation"><a class="graph-return" href="/cv">← CV</a><a class="graph-return" href="@($"/cv/graph?node={Uri.EscapeDataString(Node.Id)}")">View in graph →</a></nav>
+            <nav class="graph-top-nav" aria-label="Portfolio navigation"><a class="graph-return" data-article-return href="/cv">← CV</a><a class="graph-return" href="@GraphUrl">View in graph →</a></nav>
             <div class="graph-kind"><span class="graph-kind-dot" data-kind="@GraphArticleLabels.MarkerKind(Node)" aria-hidden="true"></span>@GraphArticleLabels.PageKind(Node)</div>
             <h1>
                 @if (!string.IsNullOrWhiteSpace(Node.Logo)) { <img class="article-logo" src="@Node.Logo" alt="" /> }
@@ -65,12 +67,43 @@
         <div class="graph-detail-grid">
             <GraphArticleRelationships Node="@Node" Graph="@Graph" />
         </div>
+        @if (Node.Type == "experience")
+        {
+            var positions = Data.Resume.Document.ExperiencesInCareerOrder().Select(CompetencyGraphBuilder.ExperienceId).ToArray();
+            var index = Array.IndexOf(positions, Node.Id);
+            @if (index >= 0 && positions.Length > 1)
+            {
+                <nav aria-label="Browse positions" class="d-flex gap-3 my-3 small d-print-none">
+                    @if (index > 0) { @PositionLink(positions[index - 1], true) }
+                    @if (index + 1 < positions.Length) { @PositionLink(positions[index + 1], false) }
+                </nav>
+            }
+        }
     </article>
 </div>
 @code {
     [Parameter, EditorRequired] public GraphNode Node { get; set; } = null!;
     [Parameter, EditorRequired] public CompetencyGraph Graph { get; set; } = null!;
     [Parameter, EditorRequired] public InteractiveCvData Data { get; set; } = null!;
+    private ElementReference article;
+    private string GraphUrl => Navigation.GetUriWithQueryParameters(Navigation.BaseUri + "cv/graph" + new Uri(Navigation.Uri).Query,
+        new Dictionary<string, object?> { ["node"] = Node.Id });
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./Pages/Resume/ResumeContainer.razor.js");
+        await module.InvokeVoidAsync("restoreArticleNavigation", article);
+    }
+
+    private RenderFragment PositionLink(string id, bool previous) => @<text>
+        @{ var position = Graph.Nodes.First(n => n.Id == id); }
+        <a href="@(position.ArticlePath + new Uri(Navigation.Uri).Query)" rel="@(previous ? "prev" : "next")"
+           class="@(previous ? "w-50" : "w-50 ms-auto text-end")">
+            <strong>@(previous ? "← Previous position" : "Next position →")</strong>
+            <span class="d-block">@position.Label · @position.Company</span>
+            <span class="d-block text-body-secondary">@position.Period</span>
+        </a>
+    </text>;
     private bool HasDetail => (!string.IsNullOrWhiteSpace(Node.Article?.LongDescription) && Node.Article.LongDescription != Node.Description) || (Node.Type != "skill" && !string.IsNullOrWhiteSpace(Node.Summary) && Node.Summary != Node.Description) || Node.Article?.DepartureNote is not null || Node.Article?.HiringNote is not null;
     private string DetailHeading => Node.Type switch
     {
